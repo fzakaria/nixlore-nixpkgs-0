@@ -1,31 +1,53 @@
-From: "klea" <klea@iwnp.org>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] shellnoob: use hash instead of sha256
-Date: Mon, 31 Aug 2026 23:51:00 +0000
-Message-ID: <558623.patch.7b6774340bfd@nixpkgs.nixlore.dev>
-In-Reply-To: <558623@nixpkgs.nixlore.dev>
-References: <558623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: catch up missed timer runs (Persistent=true)
+Date: Mon, 31 Aug 2026 23:55:48 +0000
+Message-ID: <558600.c5486458093@nixpkgs.nixlore.dev>
+In-Reply-To: <558600@nixpkgs.nixlore.dev>
+References: <558600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558623/commits/7b6774340bfde1851ad038dbd99b32f75f600a97
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558600#issuecomment-5486458093
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shellnoob/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Ah, we need to keep the possibility to disable the timer with `cfg.interval = []`, eg.:
 
-diff --git a/pkgs/by-name/sh/shellnoob/package.nix b/pkgs/by-name/sh/shellnoob/package.nix
-index c63ce9e95ec6..4d77baaa05c1 100644
---- a/pkgs/by-name/sh/shellnoob/package.nix
-+++ b/pkgs/by-name/sh/shellnoob/package.nix
-@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation {
-     owner = "reyammer";
-     repo = "shellnoob";
-     rev = "72cf49804d8ea3de1faa7fae5794449301987bff";
--    sha256 = "xF9OTFFe8godW4+z9MFaFEkjE9FB42bKWwdl9xRcmEo=";
-+    hash = "sha256-xF9OTFFe8godW4+z9MFaFEkjE9FB42bKWwdl9xRcmEo=";
-   };
+```diff
+diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+index d4f37ac129..da5a21b37f 100644
+--- a/nixos/modules/services/backup/syncoid.nix
++++ b/nixos/modules/services/backup/syncoid.nix
+@@ -473,17 +473,21 @@
+       )
+     ) cfg.commands;
  
-   buildInputs = [
+-    systemd.timers = lib.mapAttrs' (
++    systemd.timers = lib.concatMapAttrs (
+       name: c:
+-      lib.nameValuePair "syncoid-${escapeUnitName name}" {
+-        wantedBy = [ "timers.target" ];
+-        timerConfig = {
+-          OnCalendar = cfg.interval;
+-          # Backup timers should catch up on missed windows (e.g. the
+-          # machine was powered off), like restic and btrbk do.
+-          Persistent = true;
+-        };
+-      }
++      lib.optionalAttrs
++        (config.systemd.services."syncoid-${escapeUnitName name}".enable && cfg.interval != [ ])
++        {
++          "syncoid-${escapeUnitName name}" = {
++            wantedBy = [ "timers.target" ];
++            timerConfig = {
++              OnCalendar = cfg.interval;
++              # Backup timers should catch up on missed windows (e.g. the
++              # machine was powered off), like restic and btrbk do.
++              Persistent = true;
++            };
++          };
++        }
+     ) cfg.commands;
+   };
+```
