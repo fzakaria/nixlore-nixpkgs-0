@@ -1,30 +1,51 @@
-From: "SUBHAM-ROY" <SUBHAM-ROY@users.noreply.github.com>
+From: "nitinbhat972" <nitinbhat972@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptvnator: 0.22.0 -> 0.23.0
-Date: Mon, 31 Aug 2026 10:59:11 +0000
-Message-ID: <558200.rc3893833041@nixpkgs.nixlore.dev>
-In-Reply-To: <558200.rc3893037368@nixpkgs.nixlore.dev>
-References: <558200@nixpkgs.nixlore.dev> <558200.rc3893037368@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cwal: 0.9.0 -> 0.10.1
+Date: Mon, 31 Aug 2026 11:00:18 +0000
+Message-ID: <558351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558200#discussion_r3893833041
-X-GitHub-Login: SUBHAM-ROY
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558351
+X-GitHub-Login: nitinbhat972
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ip/iptvnator/package.nix b/pkgs/by-name/ip/iptvnator/package.nix
-> @@ -97,17 +89,14 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -            {"from": "dist/apps/remote-control-web", "to": "remote-control-web", "filter": ["**/*"]},
-> -            {"from": "dist/apps/electron-backend", "to": "electron-backend", "filter": ["**/*"]},
-> -            {"from": "dist/apps/web", "to": "web", "filter": ["**/*"]},
-> -            "!**/*.map"
-> -          ]' \
-> +        | .afterPack = null
-> +        | (["**/*", "!**/*.map"] as $packFilter
-> +           | .files = (["package.json"] + (["remote-control-web", "electron-backend", "web"] | map({from: "dist/apps/\(.)", to: ., filter: $packFilter}))))' \
+- migrate build from cmake to nob (CMakeLists removed upstream)
+- remove cmake from nativeBuildInputs, use cc nob.c -o nob && ./nob build
+- patch INSTALL_DIR to $out and use nob install
 
-Yeah, true. But I left it as is since it works, and still not too complicated enough. 
+## Things done
 
-Maybe if it keeps getting more complex in the next release, I will add a patch ?
-But if you feel adding a patch right now might be better, I am open to that too
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558351
+base-commit: 5da832c963f27315d25fa4641e40143050c4b1b9
