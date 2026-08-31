@@ -1,24 +1,27 @@
-From: "layus" <layus@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
-Date: Mon, 31 Aug 2026 22:29:44 +0000
-Message-ID: <556272.rc3898988049@nixpkgs.nixlore.dev>
-In-Reply-To: <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
-References: <556272@nixpkgs.nixlore.dev> <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodebb: init at 4.15.1
+Date: Mon, 31 Aug 2026 22:30:09 +0000
+Message-ID: <556079.rc3898990880@nixpkgs.nixlore.dev>
+In-Reply-To: <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
+References: <556079@nixpkgs.nixlore.dev> <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#discussion_r3898988049
-X-GitHub-Login: layus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556079#discussion_r3898990880
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
-> @@ -144,7 +144,10 @@ def osabi_are_compatible(wanted: str, got: str) -> bool:
->  
->  def glob(path: Path, pattern: str, recursive: bool) -> Iterator[Path]:
->      if path.is_dir():
-> -        return path.rglob(pattern) if recursive else path.glob(pattern)
-> +        # Sort siblings: readdir order is not reproducible.
-> +        return iter(sorted(
+> diff --git a/nixos/modules/services/web-apps/nodebb.nix b/nixos/modules/services/web-apps/nodebb.nix
+> @@ -0,0 +1,392 @@
+> [...]
+> +    );
+> +in
+> +{
+> +  options.services.nodebb = {
+> +    enable = lib.mkEnableOption "NodeBB";
+> +    package = lib.mkPackageOption pkgs "nodebb" { };
+> +
+> +    createLocally = lib.mkEnableOption "a local database for NodeBB";
 
-I think iter() is not needed here. A list is technically also an iterator.
+maybe have `database.createLocally` as option name? is more self-explanatory
