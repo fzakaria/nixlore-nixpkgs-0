@@ -1,18 +1,48 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] draupnir: hostfix for broken nodejs 24.19
-Date: Mon, 31 Aug 2026 01:54:27 +0000
-Message-ID: <557949.c5472740197@nixpkgs.nixlore.dev>
-In-Reply-To: <557949@nixpkgs.nixlore.dev>
-References: <557949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verible: 0.0.4023 -> 0.0.4148
+Date: Mon, 31 Aug 2026 01:55:40 +0000
+Message-ID: <557719.c5472747189@nixpkgs.nixlore.dev>
+In-Reply-To: <557719@nixpkgs.nixlore.dev>
+References: <557719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557949#issuecomment-5472740197
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557719#issuecomment-5472747189
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure this is the right solution. I can't find a concrete nodejs support policy for Draupnir, but the install from source documentation points to NodeJS 24 as only supported version.
+## :x: `nixpkgs-review` result
 
-Personally, I feel like this is the wrong way to fix this compared to reverting whichever NodeJS 24 bump broke NodeJS itself.
-Perhaps others could share some thoughts too?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 557719`
+Commit: [`a44b0fec21724302a2648613a9f7757dec22eb64`](https://github.com/NixOS/nixpkgs/commit/a44b0fec21724302a2648613a9f7757dec22eb64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a44b0fec21724302a2648613a9f7757dec22eb64..pull/557719/head))
+Merge: [`d1a08239de4cfe008bb2009c3c83d1dbeab9a115`](https://github.com/NixOS/nixpkgs/commit/d1a08239de4cfe008bb2009c3c83d1dbeab9a115)
+
+Triggered by @evanwporter (115374841)
+Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/33347313179/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- verible
+- veridian
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- verible
+- veridian
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- verible
