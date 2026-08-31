@@ -1,15 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio: 0.4.21.2 -> 0.4.23.1
-Date: Mon, 31 Aug 2026 17:22:25 +0000
-Message-ID: <558194.c5481928173@nixpkgs.nixlore.dev>
-In-Reply-To: <558194@nixpkgs.nixlore.dev>
-References: <558194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yaziPlugins: update on 2026-08-31
+Date: Mon, 31 Aug 2026 17:22:30 +0000
+Message-ID: <558317.merged.1788196950@nixpkgs.nixlore.dev>
+In-Reply-To: <558317@nixpkgs.nixlore.dev>
+References: <558317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558194#issuecomment-5481928173
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558317
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I re ran (result above) the review gha with aarch64-darwin disabled (it wants the unfree flag but it isn't set).
+Merged into master as 332fd73dec3eaf9ac2d9ae0a86650eb45a7c432d.
