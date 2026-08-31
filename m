@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] better-commits: 1.26.0 -> 1.26.1
-Date: Mon, 31 Aug 2026 20:10:34 +0000
-Message-ID: <557950.merged.1788207034@nixpkgs.nixlore.dev>
-In-Reply-To: <557950@nixpkgs.nixlore.dev>
-References: <557950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-markdown-preview: 1.11.1 -> 1.11.2
+Date: Mon, 31 Aug 2026 20:13:32 +0000
+Message-ID: <557923.merged.1788207212@nixpkgs.nixlore.dev>
+In-Reply-To: <557923@nixpkgs.nixlore.dev>
+References: <557923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557923
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a9e87b187b1ce9787019fdc3d7649d5f8a82c3.
+Merged into master as d78fc78f2a8834184d883ae7133c7f45582d5142.
