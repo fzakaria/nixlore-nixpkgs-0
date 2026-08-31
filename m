@@ -1,27 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/github-script: convert to ES modules
-Date: Mon, 31 Aug 2026 20:05:12 +0000
-Message-ID: <558135.rc3897937369@nixpkgs.nixlore.dev>
-In-Reply-To: <558135.patch.eb501c45ae84@nixpkgs.nixlore.dev>
-References: <558135@nixpkgs.nixlore.dev> <558135.patch.eb501c45ae84@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redmine: 7.0.0 -> 7.0.1
+Date: Mon, 31 Aug 2026 20:05:26 +0000
+Message-ID: <558495.merged.1788206726@nixpkgs.nixlore.dev>
+In-Reply-To: <558495@nixpkgs.nixlore.dev>
+References: <558495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558135#discussion_r3897937369
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558495
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
-> @@ -82,13 +85,15 @@ jobs:
-> [...]
->                'ci/github-script/prepare.js',
->                'ci/github-script/reviewers.js',
->                'ci/github-script/reviews.js',
-> +              'ci/github-script/supportedBranches.js',
->                'ci/github-script/supportedSystems.js',
->                'ci/github-script/withRateLimit.js',
->                'ci/pinned.json',
-> -              'ci/supportedBranches.js',
-
-Same
+Merged into master as fd5919a5fbd628c90223b49c639cc69cdc83380a.
