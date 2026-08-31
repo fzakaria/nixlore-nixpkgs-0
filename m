@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.telmate_proxmox: 3.0.2-rc07 -> 3.0.2-rc10
+Subject: Re: [PATCH 0/1] terraform-providers.huaweicloud_huaweicloud: 1.97.1 -> 1.97.2
 Date: Mon, 31 Aug 2026 22:29:02 +0000
-Message-ID: <558421.merged.1788215342@nixpkgs.nixlore.dev>
-In-Reply-To: <558421@nixpkgs.nixlore.dev>
-References: <558421@nixpkgs.nixlore.dev>
+Message-ID: <558468.merged.1788215342@nixpkgs.nixlore.dev>
+In-Reply-To: <558468@nixpkgs.nixlore.dev>
+References: <558468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558468
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a94a3e4328f310357d58b336a06b3cb11ba625a.
+Merged into master as 084f16759d6e0008803d99644a5228f4495c3fe1.
