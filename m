@@ -1,29 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyweatherflowudp: 1.5.2 -> 1.6.0
-Date: Mon, 31 Aug 2026 17:57:29 +0000
-Message-ID: <558381.c5482341288@nixpkgs.nixlore.dev>
-In-Reply-To: <558381@nixpkgs.nixlore.dev>
-References: <558381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.np2kai: 0-unstable-2026-06-19 -> 0-unstable-2026-08-24
+Date: Mon, 31 Aug 2026 17:59:41 +0000
+Message-ID: <558485.r5069586246@nixpkgs.nixlore.dev>
+In-Reply-To: <558485@nixpkgs.nixlore.dev>
+References: <558485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558381#issuecomment-5482341288
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558485#pullrequestreview-5069586246
+X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558381`
-Commit: `9870f117dc2ab903187a0c7d71d5cd55996f46fa`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.pyweatherflowudp
-- python314Packages.pyweatherflowudp
-- tests.home-assistant-components.weatherflow
+Reviewed-by: igorcafe <igorcafe@users.noreply.github.com>
