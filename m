@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgpt: 2.13.0 -> 2.14.0
-Date: Mon, 31 Aug 2026 06:35:47 +0000
-Message-ID: <558020.merged.1788158147@nixpkgs.nixlore.dev>
-In-Reply-To: <558020@nixpkgs.nixlore.dev>
-References: <558020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stirling-pdf: skip tests failing due to expired certs
+Date: Mon, 31 Aug 2026 06:46:58 +0000
+Message-ID: <557809.r5063782855@nixpkgs.nixlore.dev>
+In-Reply-To: <557809@nixpkgs.nixlore.dev>
+References: <557809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558020
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557809#pullrequestreview-5063782855
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60fa1a139878fe7c7a417239807a22715db1d0c3.
+Approved.
+
+Reviewed-by: britter <britter@users.noreply.github.com>
