@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dracula-theme: 4.0.0-unstable-2026-05-21 -> 4.0.0-unstable-2026-08-24
-Date: Mon, 31 Aug 2026 17:39:11 +0000
-Message-ID: <558483.patch.403c1e35dcd4@nixpkgs.nixlore.dev>
-In-Reply-To: <558483@nixpkgs.nixlore.dev>
-References: <558483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.15.1 -> 1.15.2
+Date: Mon, 31 Aug 2026 17:39:50 +0000
+Message-ID: <558099.c5482140728@nixpkgs.nixlore.dev>
+In-Reply-To: <558099@nixpkgs.nixlore.dev>
+References: <558099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558483/commits/403c1e35dcd41235c2719a0ef15c83c841e7700e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558099#issuecomment-5482140728
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/dracula-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dr/dracula-theme/package.nix b/pkgs/by-name/dr/dracula-theme/package.nix
-index 0ca9cedd91f0..98865263a467 100644
---- a/pkgs/by-name/dr/dracula-theme/package.nix
-+++ b/pkgs/by-name/dr/dracula-theme/package.nix
-@@ -10,7 +10,7 @@ let
- in
- stdenvNoCC.mkDerivation {
-   pname = "dracula-theme";
--  version = "4.0.0-unstable-2026-05-21";
-+  version = "4.0.0-unstable-2026-08-24";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -18,8 +18,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "dracula";
-     repo = "gtk";
--    rev = "81d0287950e8093dd8f8c753347763bce8588465";
--    hash = "sha256-gbotOIGG55oqQZZNDkc9s5fPXvJQr+YHqxt5ZWS5bF8=";
-+    rev = "71640b9456110f3bac2130d0b387a3154a9fb4d2";
-+    hash = "sha256-95Lfr4yiu7Yyff/pVgLCyKRX/btjdTASIqJ785XePG0=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 558099`
+Commit: [`e93e67fb80dcf978602fc15094f441580e6e95c7`](https://github.com/NixOS/nixpkgs/commit/e93e67fb80dcf978602fc15094f441580e6e95c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e93e67fb80dcf978602fc15094f441580e6e95c7..pull/558099/head))
+Merge: [`c07dd7fee15850fff0af01fc46eda1f796bbd46e`](https://github.com/NixOS/nixpkgs/commit/c07dd7fee15850fff0af01fc46eda1f796bbd46e)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33420109756/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- opengist
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- opengist
