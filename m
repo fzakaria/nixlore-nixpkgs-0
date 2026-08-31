@@ -1,36 +1,30 @@
-From: "mausch" <mausch@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-workspaces: 2025.1.5526-1 -> 2026.0.5677-1
-Date: Mon, 31 Aug 2026 18:37:25 +0000
-Message-ID: <558407.c5482797158@nixpkgs.nixlore.dev>
-In-Reply-To: <558407@nixpkgs.nixlore.dev>
-References: <558407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] yanic: 1.8.3 -> 1.9.0
+Date: Mon, 31 Aug 2026 18:37:52 +0000
+Message-ID: <558487.c5482802115@nixpkgs.nixlore.dev>
+In-Reply-To: <558487@nixpkgs.nixlore.dev>
+References: <558487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558407#issuecomment-5482797158
-X-GitHub-Login: mausch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558487#issuecomment-5482802115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ran an analysis with GPT-5.6 Sol. These are the dependencies it shows as potential culprits.
-This fails after entering credentials so I don't think we can automate the test? How did you bisect?
-I'm currently testing the previous version of gstreamer+plugins which means lots of rebuilding.
-If someone tests another dependency drop a comment so we don't overlap.
+@herbetom wants to merge this PR.
 
-| Dependency | Working | New | Assessment |
-| :--- | :--- | :--- | :--- |
-| GStreamer | 1.28.5 | 1.28.6 | High likelihood |
-| gst-plugins-base | 1.28.5 | 1.28.6 | High likelihood |
-| gst-plugins-bad | 1.28.5 | 1.28.6 | Medium-high; may be dynamically loaded |
-| glibc | 2.42-67 | 2.42-84 | Medium-high |
-| nghttp2 | 1.69.0 | 1.70.0 | Medium |
-| libffi | 3.7.1 | 3.8.0 | Low-medium; used through GLib/GObject |
-| systemd/libudev | 261.1 | 261.2 | Low; likely peripherals/device discovery |
-| FFmpeg headless | 9.0 | 9.0.1 | Low-medium; streaming decode path |
-| libcamera | 0.7.0 | 0.7.2 | Low |
-| publicsuffix-list | 2026-07-25 | 2026-08-14 | Low |
-| unbound | 1.25.2 | 1.26.0 | Low-medium; DNS/TLS transitive path |
-| expat | 2.8.2 | 2.8.3 | Low |
-| libffi | 3.7.1 | 3.8.0 | Low-medium |
-| systemd | 261.1 | 261.2 | Low |
-| SDL3 | 3.4.12 | 3.4.14 | Very low |
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: herbetom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: herbetom is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
