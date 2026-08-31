@@ -1,38 +1,40 @@
-From: "ravi-arnan" <ravi-arnan@users.noreply.github.com>
+From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/programs.proxychains: fix assertion logic
-Date: Mon, 31 Aug 2026 17:20:15 +0000
-Message-ID: <558448.c5481904104@nixpkgs.nixlore.dev>
-In-Reply-To: <558448@nixpkgs.nixlore.dev>
-References: <558448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xautolock: use escapeShellArg for ExecStart arguments
+Date: Mon, 31 Aug 2026 17:20:53 +0000
+Message-ID: <558461.c5481910927@nixpkgs.nixlore.dev>
+In-Reply-To: <558461@nixpkgs.nixlore.dev>
+References: <558461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558448#issuecomment-5481904104
-X-GitHub-Login: ravi-arnan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558461#issuecomment-5481910927
+X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Reviewed by reading `nixos/modules/services/x11/xautolock.nix`. I did not run a package build: the module produces no derivation of its own, and the flake
+  checks available exercise NixOS evaluation generally rather than this module.
 
-Thanks for the review — and for reading the module rather than just the diff.
+  The change is a real improvement — `-locker '${cfg.locker}'` breaks outright on any value containing a single quote, and `escapeShellArg` fixes the common
+  cases.
 
-On the non-blocking question: `random` + `length = null` is intentional, and
-it is a real, distinct configuration. In proxychains-ng, `chain_len` is the
-only thing that sets `proxychains_max_chain`, which defaults to 1
-([libproxychains.c](https://github.com/rofl0r/proxychains-ng/blob/master/src/libproxychains.c),
-`unsigned int proxychains_max_chain = 1;` and the `chain_len` branch in
-`get_chain_data`). The `RANDOM_TYPE` case in `connect_proxy_chain` then
-builds a chain of `max_chain` proxies — so without `chain_len`, random mode
-picks a single random proxy per connection, and with `chain_len = 5` it picks
-a random chain of five. That matches the option description: "Each connection
-will be done via random proxy (or proxy chain, see `chain.length`)".
+  question (non-blocking): would `utils.escapeSystemdExecArgs` be a better fit here? `ExecStart` is assembled with `concatStringsSep " "` into a single
+  string, so systemd parses it with its own quoting rules rather than a shell, and `escapeShellArg` emits POSIX *shell* quoting. The two agree on simple
+  values but not on all:
 
-The module already generates that case correctly: the `chain_len` line is
-only emitted when `type == "random"`, and the parser treats a missing value
-(`toString null` = `""`) as 0, which it maps to 1. So `random` + `null`
-passes the assertion and produces a valid `random_chain` config with no
-`chain_len` line — exactly the default-proxychains behavior. The two
-options are independent on purpose.
+  ```
+  escapeShellArg "/bin/slock"  ->  '/bin/slock'    fine either way
+  escapeShellArg "lock'er"     ->  'lock'\''er'    shell idiom
+  ```
 
-Disclosure: this reply was drafted with LLM assistance (Claude, via Claude
-Code). I checked the proxychains-ng parser and the module's config file
-generation myself; the reasoning above is mine.
+  The second relies on a shell concatenating adjacent quoted segments around `\'`. I haven't tested whether systemd's parser treats that identically, so I'm
+  asking rather than asserting.
+
+  `nixos/lib/utils.nix` defines `escapeSystemdExecArgs` for this case, and modules including `gpsd`, `glances`, `pgscv` and `rtkit` already use it via the
+  `utils` module argument. It takes a list, which would also let the surrounding `"-time ${toString cfg.time}"` strings become separate arguments rather
+  than relying on the join.
+
+  Either way this PR is better than what's there now — the question is whether it goes far enough, not an objection to it.
+
+  Disclosure: this comment was drafted with LLM assistance (Claude, via Claude Code). I read the module, checked `escapeShellArg`'s output and located
+  `escapeSystemdExecArgs` myself; the systemd-parsing question is one I'm raising, not one I've resolved.
