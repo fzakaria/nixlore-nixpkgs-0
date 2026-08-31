@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mtul0729" <mtul0729@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb-zed: 1.2.0 -> 1.2.1
-Date: Mon, 31 Aug 2026 11:13:40 +0000
-Message-ID: <556818.merged.1788174820@nixpkgs.nixlore.dev>
-In-Reply-To: <556818@nixpkgs.nixlore.dev>
-References: <556818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] siyuan: 3.7.3 -> 3.8.2
+Date: Mon, 31 Aug 2026 11:16:47 +0000
+Message-ID: <556604.c5477535289@nixpkgs.nixlore.dev>
+In-Reply-To: <556604@nixpkgs.nixlore.dev>
+References: <556604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556818
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556604#issuecomment-5477535289
+X-GitHub-Login: mtul0729
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 282b9d1d465c24aed713bd4e8281a64936a27721.
+Closing note: this PR also fixes #553008, #558331, #558335, #520495, and #520513. (The last two — #520495 and #520513 — should have been closed when siyuan was bumped to 3.7.3.)
