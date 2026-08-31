@@ -1,27 +1,17 @@
-From: "bradfitz" <bradfitz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailcat: init at 0.3.0
-Date: Mon, 31 Aug 2026 04:05:59 +0000
-Message-ID: <556808.rc3891628170@nixpkgs.nixlore.dev>
-In-Reply-To: <556808.rc3889643708@nixpkgs.nixlore.dev>
-References: <556808@nixpkgs.nixlore.dev> <556808.rc3889643708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyper8: fix build failure on `*-linux` platforms
+Date: Mon, 31 Aug 2026 04:18:18 +0000
+Message-ID: <556857.c5473648381@nixpkgs.nixlore.dev>
+In-Reply-To: <556857@nixpkgs.nixlore.dev>
+References: <556857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556808#discussion_r3891628170
-X-GitHub-Login: bradfitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556857#issuecomment-5473648381
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tailcat/package.nix b/pkgs/by-name/ta/tailcat/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  subPackages = [ "cmd/tailcat" ];
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-`tailcat` author here. This `-X main.version` on line 29 looks right to me (it's what we do elsewhere for release binaries) but I built this anyway to verify and it works and outputs the correct version.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7485
