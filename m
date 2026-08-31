@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "klea" <klea@iwnp.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] signal-desktop: Add comment explaining expiration date
-Date: Mon, 31 Aug 2026 23:18:46 +0000
-Message-ID: <558616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: Add comment explaining expiration date
+Date: Mon, 31 Aug 2026 23:18:47 +0000
+Message-ID: <558616.patch.e5edee80f03f@nixpkgs.nixlore.dev>
+In-Reply-To: <558616@nixpkgs.nixlore.dev>
+References: <558616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558616/commits/e5edee80f03ff9ebf2093846bb00d5e546c809cb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558172.
+I noticed there was a SOURCE_DATE_EPOCH without explanation, so I'm
+adding a comment explaining the need to update it.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+With contributions from GitHub user eclairevoyant.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e17fda833c628de4d67911c64064aa77685f69bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558616
-base-commit: 0900211e63eda833a4ede9d95c4ce664841ad086
+ pkgs/by-name/si/signal-desktop/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+index 598dc91697ef..0ff11ef9c128 100644
+--- a/pkgs/by-name/si/signal-desktop/package.nix
++++ b/pkgs/by-name/si/signal-desktop/package.nix
+@@ -197,6 +197,8 @@ stdenv.mkDerivation (finalAttrs: {
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+     SIGNAL_ENV = "production";
++    # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
++    # We set the source-changed date to match the corresponding upstream release date.
+     SOURCE_DATE_EPOCH = 1787765339;
+   };
+ 
