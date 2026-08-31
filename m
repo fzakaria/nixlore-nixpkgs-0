@@ -1,22 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aks-mcp-server: fix darwin tests
-Date: Sun, 30 Aug 2026 22:28:52 +0000
-Message-ID: <552659.rc3890716814@nixpkgs.nixlore.dev>
-In-Reply-To: <552659.patch.df4bd2f479a4@nixpkgs.nixlore.dev>
-References: <552659@nixpkgs.nixlore.dev> <552659.patch.df4bd2f479a4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-sat: 1.9.dev7 -> 1.9.dev15
+Date: Mon, 31 Aug 2026 08:11:32 +0000
+Message-ID: <552630.c5475606841@nixpkgs.nixlore.dev>
+In-Reply-To: <552630@nixpkgs.nixlore.dev>
+References: <552630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552659#discussion_r3890716814
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552630#issuecomment-5475606841
+X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ak/aks-mcp-server/package.nix b/pkgs/by-name/ak/aks-mcp-server/package.nix
-> @@ -49,6 +49,10 @@ buildGoModule (finalAttrs: {
->      "-skip=TestClient"
->    ];
->  
-> +  preCheck = ''
+## `nixpkgs-review` result
 
-Why not make this conditional on darwin?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 552630`
+Commit: `1af3c0f85faa5122ceadf9ca5652c57bfec50d2e`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- portmod
+- python313Packages.python-sat
+- python314Packages.python-sat
