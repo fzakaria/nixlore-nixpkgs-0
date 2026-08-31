@@ -1,12 +1,12 @@
 From: "prauscher" <prauscher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wmbusmeters: init at 3.0.0
-Date: Mon, 31 Aug 2026 19:51:19 +0000
-Message-ID: <470414.rc3897836750@nixpkgs.nixlore.dev>
-In-Reply-To: <470414.rc3897419337@nixpkgs.nixlore.dev>
-References: <470414@nixpkgs.nixlore.dev> <470414.rc3897419337@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 19:52:11 +0000
+Message-ID: <470414.rc3897842697@nixpkgs.nixlore.dev>
+In-Reply-To: <470414.rc3897412184@nixpkgs.nixlore.dev>
+References: <470414@nixpkgs.nixlore.dev> <470414.rc3897412184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470414#discussion_r3897836750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470414#discussion_r3897842697
 X-GitHub-Login: prauscher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/wm/wmbusmeters/package.nix b/pkgs/by-name/wm/wmbusmeters/package.nix
 > @@ -0,0 +1,99 @@
 > [...]
-> +  buildInputs = [
-> +    rtl-sdr
-> +    libxml2
-> +  ];
+> +    gzip -v9 -n -c wmbusmeters.1 > $out/man/man1/wmbusmeters.1.gz
+> +  '';
 > +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +    libxml2.dev
+> +  doCheck = true;
+> +  checkTarget = "test";
+> +  preCheck = ''
+> +    # avoid building of xmq and skip these tests
+> +    substituteInPlace Makefile --replace-fail "test: build/xmq" "test:"
 
-done, thank you :)
+done,  thank you :)
