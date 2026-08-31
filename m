@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgsStatic.shishi: fix build
-Date: Thu, 27 Aug 2026 20:35:05 +0000
-Message-ID: <543385.merged.1787862905@nixpkgs.nixlore.dev>
-In-Reply-To: <543385@nixpkgs.nixlore.dev>
-References: <543385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darwin.sigtool: modernize
+Date: Mon, 31 Aug 2026 03:06:03 +0000
+Message-ID: <543400.closed.1788145563@nixpkgs.nixlore.dev>
+In-Reply-To: <543400@nixpkgs.nixlore.dev>
+References: <543400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543385
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543400
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5f86b188fc799e7e9e9e99adebc51bc78a6ac81.
+Closed without merging.
