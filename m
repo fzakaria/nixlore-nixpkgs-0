@@ -1,21 +1,27 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "gamebeaker" <gamebeaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/spice-vdagent: Fix desktop resize with user service
-Date: Sun, 30 Aug 2026 18:36:33 +0000
-Message-ID: <542968.r5061596834@nixpkgs.nixlore.dev>
-In-Reply-To: <542968@nixpkgs.nixlore.dev>
-References: <542968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyMediaManager: init at 5.3.2
+Date: Mon, 31 Aug 2026 13:07:13 +0000
+Message-ID: <543024.rc3894713607@nixpkgs.nixlore.dev>
+In-Reply-To: <543024.rc3833057860@nixpkgs.nixlore.dev>
+References: <543024@nixpkgs.nixlore.dev> <543024.rc3833057860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542968#pullrequestreview-5061596834
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543024#discussion_r3894713607
+X-GitHub-Login: gamebeaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ti/tinymediamanager/package.nix b/pkgs/by-name/ti/tinymediamanager/package.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +    "aarch64-linux" = {
+> +      arch = "arm64";
+> +      binaryname = "tinyMediaManager-arm";
+> +    };
+> +  };
+> +
+> +  # Select the source based on the current system
+> +  sysSrc =
 
-LGTM.
-Tested successfully, this fixes resizing.
-Confirmed the service is [the same as defined upstream](https://gitlab.freedesktop.org/spice/linux/vd_agent/-/blob/master/data/spice-vdagent.service?ref_type=heads).
-
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+i can't rename it to src as later there is a variable already named src.
