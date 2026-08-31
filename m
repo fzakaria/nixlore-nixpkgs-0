@@ -1,35 +1,56 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260821 -> 1.0.2.20260830
-Date: Mon, 31 Aug 2026 08:08:28 +0000
-Message-ID: <558256.c5475572743@nixpkgs.nixlore.dev>
-In-Reply-To: <558256@nixpkgs.nixlore.dev>
-References: <558256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nmap: fix build withLua = false
+Date: Mon, 31 Aug 2026 08:08:30 +0000
+Message-ID: <558289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558256#issuecomment-5475572743
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558289
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Currently building Nmap using `withLua = false` fails with
+```
+nmap.cc: In function 'void nmap_free_mem()':
+nmap.cc:1861:3: error: 'close_nse' was not declared in this scope
+ 1861 |   close_nse();
+      |   ^~~~~~~~~
+```
+This has already been fixed upstream, so we just backport the patch.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 558256`
-Commit: `965bebe6686d8f9a019db93d22167cbe028f7640`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- parsedmarc
-- pretalx
-- python313Packages.checkdmarc
-- python313Packages.parsedmarc
-- python313Packages.publicsuffixlist
-- python314Packages.checkdmarc
-- python314Packages.parsedmarc
-- python314Packages.publicsuffixlist
-- trustymail
+GitHub: https://github.com/NixOS/nixpkgs/pull/558289
+base-commit: 86ebbbd9827b8a94cd020a503f0891e358620c47
