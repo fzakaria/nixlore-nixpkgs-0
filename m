@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitbox: 4.51.3 -> 4.51.4
+Subject: Re: [PATCH 0/1] k8sgpt: 0.4.36 -> 0.4.37
 Date: Mon, 31 Aug 2026 18:41:05 +0000
-Message-ID: <556946.merged.1788201665@nixpkgs.nixlore.dev>
-In-Reply-To: <556946@nixpkgs.nixlore.dev>
-References: <556946@nixpkgs.nixlore.dev>
+Message-ID: <556947.merged.1788201665@nixpkgs.nixlore.dev>
+In-Reply-To: <556947@nixpkgs.nixlore.dev>
+References: <556947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556947
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6a51b63e11cfef6ecf507468a212bdb0fc2d54b.
+Merged into master as 99a668fcf6e7f8ca7c0e09f272de8813f53885f8.
