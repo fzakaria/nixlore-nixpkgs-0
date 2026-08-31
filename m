@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coc-java: 1.26.1 -> 1.56.0
-Date: Mon, 31 Aug 2026 21:17:25 +0000
-Message-ID: <558556.patch.2ec80b071139@nixpkgs.nixlore.dev>
-In-Reply-To: <558556@nixpkgs.nixlore.dev>
-References: <558556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.leveldb-haskell: remove override
+Date: Mon, 31 Aug 2026 21:17:26 +0000
+Message-ID: <558557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558556/commits/2ec80b0711393ec90c3ab17ed9118e94ac0042f0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558557
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coc-java/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #541820
+  - [pinned commit](https://github.com/kim/leveldb-haskell/commit/3a505f3a7de0f5d14463538d7c2c9a9881a60eb9)
+  - [tags](https://github.com/kim/leveldb-haskell/tags)
+## Things done
 
-diff --git a/pkgs/by-name/co/coc-java/package.nix b/pkgs/by-name/co/coc-java/package.nix
-index 48cc8ca2a813..3ae05f197911 100644
---- a/pkgs/by-name/co/coc-java/package.nix
-+++ b/pkgs/by-name/co/coc-java/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "coc-java";
--  version = "1.26.1";
-+  version = "1.56.0";
- 
-   src = fetchFromGitHub {
-     owner = "neoclide";
-     repo = "coc-java";
-     tag = finalAttrs.version;
--    hash = "sha256-OKqZk1pt8qt6O+kHYdhAAha5S8YTJBFQPn7oIrjGZgI=";
-+    hash = "sha256-ez2ZFFiHy4p56RT0RvdimSiX5SCPYzkn5FS3armOy/0=";
-   };
- 
--  npmDepsHash = "sha256-FF7EAf6SvO1sGMIE8FCS7MbnpVwVUwVg0SVUsX+i7zg=";
-+  npmDepsHash = "sha256-GtRvLza13eB/jM1O7PIqKC9atp8s8dD6qHEPhd2S7Ds=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558557
+base-commit: ee351eedd537c99d13c820fa8a6e9d680c07000b
