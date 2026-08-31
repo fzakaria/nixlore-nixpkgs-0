@@ -1,34 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cjson: enable windows cross compilation
-Date: Mon, 31 Aug 2026 06:59:44 +0000
-Message-ID: <557929.c5474882946@nixpkgs.nixlore.dev>
-In-Reply-To: <557929@nixpkgs.nixlore.dev>
-References: <557929@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixtamal:_1.10.0_=E2=86=92_1.10.1?=
+Date: Mon, 31 Aug 2026 07:04:52 +0000
+Message-ID: <557919.r5063892287@nixpkgs.nixlore.dev>
+In-Reply-To: <557919@nixpkgs.nixlore.dev>
+References: <557919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557929#issuecomment-5474882946
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557919#pullrequestreview-5063892287
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Dolphindalt wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Dolphindalt is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: Dolphindalt is a maintainer of all touched packages on the master branch.
-
-> [!TIP]
-> Maintainers eligible to merge are:
-> - matthiasbeyer
-
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: eureka-cpu <eureka-cpu@users.noreply.github.com>
