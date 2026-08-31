@@ -1,39 +1,75 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyinstaller-hooks-contrib: 2026.6 -> 2026.7
-Date: Mon, 31 Aug 2026 04:45:01 +0000
-Message-ID: <558241.patch.1928e23c2116@nixpkgs.nixlore.dev>
-In-Reply-To: <558241@nixpkgs.nixlore.dev>
-References: <558241@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-render-docs: mention documentation.nixos.checkRedirects in redirect error
+Date: Mon, 31 Aug 2026 04:45:07 +0000
+Message-ID: <558242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558241/commits/1928e23c21165a20a37a809509d1e51cebf5017b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558242
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pyinstaller-hooks-contrib/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix b/pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix
-index 38bf42d4f09d..9f230fde98c9 100644
---- a/pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix
-+++ b/pkgs/development/python-modules/pyinstaller-hooks-contrib/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyinstaller-hooks-contrib";
--  version = "2026.6";
-+  version = "2026.7";
- 
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "pyinstaller_hooks_contrib";
-     inherit version;
--    hash = "sha256-vvUALDL09QvVWwBdoSz/ZOyoeD5+r4agamJBAWS6tyU=";
-+    hash = "sha256-X7yqyyLE9KrIaaEn3OKD9npLTPzDfUlvJEZgPm1orvo=";
-   };
- 
-   build-system = [ setuptools ];
+When the redirect check fails, every remedy the error message offers assumes the
+reader is working inside a nixpkgs checkout:
+```
+    Added new content?
+        $ redirects add-content <identifier> <path>
+...
+    NOTE: Run the right nix-shell to make this command available.
+        Nixpkgs:
+        $ nix-shell doc
+        NixOS:
+        $ nix-shell nixos/doc/manual
+
+NOTE: If your build passes locally and you see this message in CI, you probably
+need a rebase.
+```
+But the check is also reachable from an ordinary NixOS configuration: any
+out-of-tree module setting `meta.doc` contributes an identifier that
+`nixos/doc/manual/redirects.json` cannot list, so `nixos-manual-html` fails and
+`nixos-rebuild` stops. This was reported in #412451 and resolved in #412731 by
+adding `documentation.nixos.checkRedirects`.
+
+That option is the right escape hatch, but nothing in the error message points
+to it, so a user who hits this has no way to get from the failure to the fix.
+This adds one note:
+```
+    NOTE: Building a NixOS configuration rather than working on nixpkgs itself?
+        An out-of-tree module that sets `meta.doc` contributes identifiers that
+        nixos/doc/manual/redirects.json cannot list. Skip this check with the
+        NixOS option:
+
+            documentation.nixos.checkRedirects = false;
+```
+No behaviour change -- the text of one existing error message only.
+
+## Reproducer
+
+`mymod.md`:
+```markdown
+# My Fake Thing {#module-services-myfakething}
+```
+`mymod.nix`:
+```nix
+{ lib, ... }:
+{
+  options.services.myFakeThing.enable = lib.mkEnableOption "my fake thing";
+  meta.doc = ./mymod.md;
+}
+```
+Adding `mymod.nix` to a configuration and building
+`config.system.build.manual.manualHTML` fails with
+`module-services-myfakething`. Confirmed on `nixos-26.05` (`a9e6d84`) and
+`nixos-unstable` (`2c423e0`).
+
+## Things done
+
+- Built on platform(s): x86_64-linux
+- Text-only change to an existing diagnostic; no functional change.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558242
+base-commit: 7a659f969382cb4f9044222f55e5e006f14e6565
