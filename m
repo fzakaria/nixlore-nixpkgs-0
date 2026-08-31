@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fosrl-gerbil: 1.5.0 -> 1.5.1
-Date: Mon, 31 Aug 2026 14:37:04 +0000
-Message-ID: <558422.patch.8a9c2b17b3d6@nixpkgs.nixlore.dev>
-In-Reply-To: <558422@nixpkgs.nixlore.dev>
-References: <558422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2026-08-02 -> 0-unstable-2026-08-27
+Date: Mon, 31 Aug 2026 14:37:37 +0000
+Message-ID: <558360.c5479920444@nixpkgs.nixlore.dev>
+In-Reply-To: <558360@nixpkgs.nixlore.dev>
+References: <558360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558422/commits/8a9c2b17b3d69823dd41ce36b5fad31bb6b53371
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558360#issuecomment-5479920444
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/fosrl-gerbil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@thiagokokada wants to merge this PR.
 
-diff --git a/pkgs/by-name/fo/fosrl-gerbil/package.nix b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-index 46086935a7a8..33d81a5d3a65 100644
---- a/pkgs/by-name/fo/fosrl-gerbil/package.nix
-+++ b/pkgs/by-name/fo/fosrl-gerbil/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gerbil";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "fosrl";
-     repo = "gerbil";
-     tag = finalAttrs.version;
--    hash = "sha256-3OzkSQRvyBgtdb8eInAC75F1EcTzAplP1PIQzTpO4j0=";
-+    hash = "sha256-XBUW7orZ6qeEPDE4BAn10d3GUssEgLSBD36kf65J3rg=";
-   };
- 
--  vendorHash = "sha256-bTUUGVn4vKEoxd95iCGw9AFrRZmYSs5eQc8Lan+wSDw=";
-+  vendorHash = "sha256-fQa+0260McrgOYHfNATLZ8D4NlO80x3V67jcADIBBbQ=";
- 
-   # patch out the /usr/sbin/iptables
-   postPatch = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: thiagokokada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :x: thiagokokada is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
