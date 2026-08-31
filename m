@@ -1,31 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/go2rtc: update config reference url
-Date: Mon, 31 Aug 2026 14:06:59 +0000
-Message-ID: <558410.patch.9bf15bed71f2@nixpkgs.nixlore.dev>
-In-Reply-To: <558410@nixpkgs.nixlore.dev>
-References: <558410@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_minizinc:_2.10.0_=E2=86=92_2.10.1?=
+Date: Mon, 31 Aug 2026 14:07:18 +0000
+Message-ID: <558252.merged.1788185238@nixpkgs.nixlore.dev>
+In-Reply-To: <558252@nixpkgs.nixlore.dev>
+References: <558252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558410/commits/9bf15bed71f2b5cd91c0ac88bd2444889dd3ea8b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558252
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/video/go2rtc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/video/go2rtc/default.nix b/nixos/modules/services/video/go2rtc/default.nix
-index 5f90943fdc2b..bd7cc6f13a03 100644
---- a/nixos/modules/services/video/go2rtc/default.nix
-+++ b/nixos/modules/services/video/go2rtc/default.nix
-@@ -35,7 +35,7 @@ in
-       description = ''
-         go2rtc configuration as a Nix attribute set.
- 
--        See the [wiki](https://github.com/AlexxIT/go2rtc/wiki/Configuration) for possible configuration options.
-+        See the [wiki](https://github.com/AlexxIT/go2rtc/blob/master/internal/app/README.md) for possible configuration options.
-       '';
-       type = submodule {
-         freeformType = format.type;
+Merged into master as b03ddd03e2194cff38d6f0f36ef9735209cd90a1.
