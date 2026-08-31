@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytransportnswv2: 3.2.0 -> 3.3.3
-Date: Mon, 31 Aug 2026 08:08:05 +0000
-Message-ID: <558274.c5475568661@nixpkgs.nixlore.dev>
-In-Reply-To: <558274@nixpkgs.nixlore.dev>
-References: <558274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260821 -> 1.0.2.20260830
+Date: Mon, 31 Aug 2026 08:08:28 +0000
+Message-ID: <558256.c5475572743@nixpkgs.nixlore.dev>
+In-Reply-To: <558256@nixpkgs.nixlore.dev>
+References: <558256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558274#issuecomment-5475568661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558256#issuecomment-5475572743
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558274`
-Commit: `117cf99877e0fc97c0529ee29981739179790137`
+Command: `nixpkgs-review pr 558256`
+Commit: `965bebe6686d8f9a019db93d22167cbe028f7640`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 9 packages built:
 
-- python313Packages.pytransportnswv2
-- python314Packages.pytransportnswv2
+- parsedmarc
+- pretalx
+- python313Packages.checkdmarc
+- python313Packages.parsedmarc
+- python313Packages.publicsuffixlist
+- python314Packages.checkdmarc
+- python314Packages.parsedmarc
+- python314Packages.publicsuffixlist
+- trustymail
