@@ -1,79 +1,46 @@
-From: "mdorman" <mdorman@users.noreply.github.com>
+From: "adibhanna" <adibhanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: emacs: built-in `xref` package shadowed by elpa package dependencies
-Date: Mon, 31 Aug 2026 14:53:20 +0000
-Message-ID: <558430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zennotes-desktop: 2.39.0 -> 2.45.0
+Date: Mon, 31 Aug 2026 14:53:44 +0000
+Message-ID: <558431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558430
-X-GitHub-Login: mdorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558431
+X-GitHub-Login: adibhanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Update `zennotes-desktop` to v2.45.0 (this PR started at 2.40.0 and has been restacked as upstream released 2.41.0, 2.42.0, 2.43.0, 2.44.0 and 2.45.0; the diff is still the three-line version and hash bump against current master).
 
-- Unstable (26.11)
+Changelog: https://github.com/ZenNotes/zennotes/releases/tag/v2.45.0
 
-### Describe the bug
+Verification:
 
-Upon upgrading to emacs-31.1, I attempted to use the new `xref-edit` mode, only to be told that no such thing existed.
+- The source and npm fixed-output hashes were computed by the upstream Nix update workflow using `nix-prefetch-github` and `prefetch-npm-deps` (ZenNotes/zennotes run 33932421672).
+- That workflow built the upstream desktop and server Nix packages successfully on x86_64-linux, and the upstream Nix build workflow rebuilt them from the committed hashes on the release commit (run 33932697424).
+- The package diff was rebased onto current nixpkgs master and retains Electron 42; only `version`, `npmDepsHash`, and the source `hash` change.
+- The exact nixpkgs package was not built locally because Nix is unavailable on the release host; this PR relies on nixpkgs CI for that final package build.
 
-I have tracked the problem to various elpa packages that I include (via a nix expression) depending on `xref`, which pulls in the older `xref-1.7.0` version without that functionality---and it ends up taking precedence.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-### Steps to reproduce
-
-Construct an `emacsWithPackage` expression that uses, say, `project` to get the more up to date version, you'll find that you have `xref` loaded from `site-lisp`, and it will be the older version.
-
-### Expected behaviour
-
-Well, really, we want the version in emacs itself to take precedence...or at least have the option?  Obviously sometimes you **do** want the newer version.  I'm not sure how best to square this circle.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.2, NixOS, 26.11 (Zokor), 26.11.20260830.23175a8`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - nixpkgs: `/nix/store/85wnyg0m5nxfpfryysqh0g881zf6ddw6-source`
-
-
-### Notify maintainers
-
-
+Automation disclosure: Claude Code (Anthropic) assisted with the version and hash update and with drafting this PR description, under the upstream maintainer's direction. The three-line package diff was reviewed directly, and the hashes were independently produced and build-verified by the deterministic ZenNotes Nix workflows linked above.
 
 ---
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/558430
+GitHub: https://github.com/NixOS/nixpkgs/pull/558431
+base-commit: 62f65fcdbd46943de5a366686f9f168522414093
