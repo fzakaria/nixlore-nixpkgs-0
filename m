@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iptvnator: 0.22.0 -> 0.23.0
-Date: Mon, 31 Aug 2026 09:02:20 +0000
-Message-ID: <558200.r5064725348@nixpkgs.nixlore.dev>
-In-Reply-To: <558200@nixpkgs.nixlore.dev>
-References: <558200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_testing: 7.2-rc7 -> 7.3-rc1
+Date: Mon, 31 Aug 2026 09:02:39 +0000
+Message-ID: <558246.c5476137755@nixpkgs.nixlore.dev>
+In-Reply-To: <558246@nixpkgs.nixlore.dev>
+References: <558246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558200#pullrequestreview-5064725348
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558246#issuecomment-5476137755
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM mostly.
+`PCIE_CADENCE_DEBUGFS` adds some debugfs nodes that show link training status and such, it could be useful on hardware that uses that IP, most common probably being Cix P1.
