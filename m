@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] latexml-oxide: init at 0.7.6
-Date: Mon, 31 Aug 2026 08:12:50 +0000
-Message-ID: <543239.c5475621963@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 12:05:01 +0000
+Message-ID: <543239.merged.1788177901@nixpkgs.nixlore.dev>
 In-Reply-To: <543239@nixpkgs.nixlore.dev>
 References: <543239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239#issuecomment-5475621963
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3286
+Merged into master as e2234c8d63becb8c48bdf8a029b8f50acf161212.
