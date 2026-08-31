@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Richienb" <Richienb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dirsearch: 0.4.3 -> 0.5.0
-Date: Mon, 31 Aug 2026 22:57:58 +0000
-Message-ID: <558553.merged.1788217078@nixpkgs.nixlore.dev>
-In-Reply-To: <558553@nixpkgs.nixlore.dev>
-References: <558553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: use production channel
+Date: Mon, 31 Aug 2026 23:12:12 +0000
+Message-ID: <558549.c5486022202@nixpkgs.nixlore.dev>
+In-Reply-To: <558549@nixpkgs.nixlore.dev>
+References: <558549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558553
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558549#issuecomment-5486022202
+X-GitHub-Login: Richienb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 18ea6889be3041b2514781e2645632f32ab64919.
+Note that opencode appears to create a seperate database for each "channel", so to migrate sessions after upgrading, it is also necessary to rename the database file in `~/.local/share/opencode` (after making backups!).
