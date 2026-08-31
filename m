@@ -1,12 +1,12 @@
 From: "81reap" <81reap@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] duckdb-odbc: init at 1.5.5.0
-Date: Mon, 31 Aug 2026 16:44:39 +0000
-Message-ID: <552148.rc3896475806@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 16:47:28 +0000
+Message-ID: <552148.rc3896494532@nixpkgs.nixlore.dev>
 In-Reply-To: <552148.rc3896287759@nixpkgs.nixlore.dev>
 References: <552148@nixpkgs.nixlore.dev> <552148.rc3896287759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552148#discussion_r3896475806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552148#discussion_r3896494532
 X-GitHub-Login: 81reap
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  strictDeps = true;
 
-thanks for the fix!
-
-edit :: reverted see comment below
+@dtomvan seems like the linter is failing now. I have force pushed up the original stack of commits to fix it
