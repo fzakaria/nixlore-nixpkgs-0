@@ -1,36 +1,22 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dusk: init at 0-unstable-2026-04-29
-Date: Mon, 31 Aug 2026 01:11:18 +0000
-Message-ID: <558209.c5472481579@nixpkgs.nixlore.dev>
-In-Reply-To: <558209@nixpkgs.nixlore.dev>
-References: <558209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: Add comment explaining expiration date
+Date: Mon, 31 Aug 2026 01:13:01 +0000
+Message-ID: <558172.rc3891104434@nixpkgs.nixlore.dev>
+In-Reply-To: <558172.rc3890761252@nixpkgs.nixlore.dev>
+References: <558172@nixpkgs.nixlore.dev> <558172.rc3890761252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558209#issuecomment-5472481579
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558172#discussion_r3891104434
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
+> @@ -197,6 +197,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    env = {
+>      ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+>      SIGNAL_ENV = "production";
+> +    # Signal hardcodes a expiration date for releases, to not let you send messages from versions older than 90 days.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
-
-Command: `nixpkgs-review pr 558209`
-Commit: [`1cbf73bcd979086fe506b2b7e89471d1756b9cd2`](https://github.com/NixOS/nixpkgs/commit/1cbf73bcd979086fe506b2b7e89471d1756b9cd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1cbf73bcd979086fe506b2b7e89471d1756b9cd2..pull/558209/head))
-Merge: [`dbb49db73aa43cd525232473759e4a1db1f0bbaa`](https://github.com/NixOS/nixpkgs/commit/dbb49db73aa43cd525232473759e4a1db1f0bbaa)
-
-Triggered by @evanwporter (115374841)
-Logs: https://github.com/evanwporter/nixpkgs-review-gha/actions/runs/33346654467/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- dusk
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- dusk
+I think in this case a comment is merited, as upstream uses it for more than just setting the date&time of the build (which is the typical case).
