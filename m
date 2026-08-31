@@ -1,15 +1,16 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] font-manager: fix build
-Date: Mon, 31 Aug 2026 10:14:55 +0000
-Message-ID: <556842.closed.1788171295@nixpkgs.nixlore.dev>
-In-Reply-To: <556842@nixpkgs.nixlore.dev>
-References: <556842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amazon-ssm-agent: 3.3.5068.0 -> 3.3.5226.0
+Date: Mon, 31 Aug 2026 10:23:08 +0000
+Message-ID: <556959.c5476983475@nixpkgs.nixlore.dev>
+In-Reply-To: <556959@nixpkgs.nixlore.dev>
+References: <556959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556842
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556959#issuecomment-5476983475
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #558341
