@@ -1,31 +1,19 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hoogle: fix version
-Date: Mon, 31 Aug 2026 21:13:02 +0000
-Message-ID: <558552.patch.cd641314f125@nixpkgs.nixlore.dev>
-In-Reply-To: <558552@nixpkgs.nixlore.dev>
-References: <558552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-runner: 12.13.2 -> 13.1.0
+Date: Mon, 31 Aug 2026 21:13:06 +0000
+Message-ID: <558473.r5071290941@nixpkgs.nixlore.dev>
+In-Reply-To: <558473@nixpkgs.nixlore.dev>
+References: <558473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558552/commits/cd641314f125a15165bd3c1cba2c49d991ade4de
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558473#pullrequestreview-5071290941
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index d9615fe10f1c..f510e9b0b664 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2341,7 +2341,7 @@ with haskellLib;
- 
-   # Latest release depends on crypton-connection ==0.3.2 https://github.com/ndmitchell/hoogle/issues/435
-   hoogle = overrideSrc {
--    version = "unstable-2024-07-29";
-+    version = "5.0.18.4-unstable-2024-07-28";
-     src = pkgs.fetchFromGitHub {
-       owner = "ndmitchell";
-       repo = "hoogle";
+I think we should backport it, this is one of those services that doesn't do well if the world keeps updating around it and it doesn't keep up.
+
+Reviewed-by: tebriel <tebriel@users.noreply.github.com>
