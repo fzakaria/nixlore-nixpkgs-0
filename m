@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cmake: enable strictDeps, enable structuredAttrs
-Date: Mon, 31 Aug 2026 11:19:07 +0000
-Message-ID: <551850.merged.1788175147@nixpkgs.nixlore.dev>
-In-Reply-To: <551850@nixpkgs.nixlore.dev>
-References: <551850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnupg: enable strictDeps, enable structuredAttrs, modernize
+Date: Mon, 31 Aug 2026 11:49:40 +0000
+Message-ID: <551848.r5066063827@nixpkgs.nixlore.dev>
+In-Reply-To: <551848@nixpkgs.nixlore.dev>
+References: <551848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551850
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551848#pullrequestreview-5066063827
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ac4ab81fd94bf40d2debc3ce6e9a55ca558e0707.
+Approved.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
