@@ -1,21 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/polkit: `pkexec` refuses authentication for AD/LDAP users logged in via SSH (but logged in via TTY works!)
-Date: Mon, 31 Aug 2026 18:13:14 +0000
-Message-ID: <557335.c5482516071@nixpkgs.nixlore.dev>
-In-Reply-To: <557335@nixpkgs.nixlore.dev>
-References: <557335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-easy-search: init at 1.0.0
+Date: Mon, 31 Aug 2026 18:24:37 +0000
+Message-ID: <557152.c5482651921@nixpkgs.nixlore.dev>
+In-Reply-To: <557152@nixpkgs.nixlore.dev>
+References: <557152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557335#issuecomment-5482516071
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557152#issuecomment-5482651921
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@liberodark](https://github.com/liberodark) IIRC, you run an SSSD setup too. Can you try to reproduce this one?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Hi,
-
-I can try when have time.
-
-Best Regards
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7489
