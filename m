@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttl: 0.21.0 -> 0.22.0
-Date: Mon, 31 Aug 2026 20:46:06 +0000
-Message-ID: <557834.r5071020218@nixpkgs.nixlore.dev>
-In-Reply-To: <557834@nixpkgs.nixlore.dev>
-References: <557834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixelflasher: 9.1.5.0 -> 9.2.1.0
+Date: Mon, 31 Aug 2026 20:47:45 +0000
+Message-ID: <557838.r5071033275@nixpkgs.nixlore.dev>
+In-Reply-To: <557838@nixpkgs.nixlore.dev>
+References: <557838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557834#pullrequestreview-5071020218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557838#pullrequestreview-5071033275
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
