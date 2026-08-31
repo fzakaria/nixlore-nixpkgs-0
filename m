@@ -1,144 +1,60 @@
-From: "Cass" <44643640+cxandru@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typst: resolve transitive dependencies correctly
-Date: Mon, 31 Aug 2026 17:23:02 +0000
-Message-ID: <558476.patch.51127857f716@nixpkgs.nixlore.dev>
-In-Reply-To: <558476@nixpkgs.nixlore.dev>
-References: <558476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/home-assistant: dont stop trying to start
+Date: Mon, 31 Aug 2026 17:23:12 +0000
+Message-ID: <558477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558476/commits/51127857f7167b003bfd137d3f6cadcbd00c5146
-X-GitHub-Login: cxandru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558477
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously `paths` was calculated using `fold'`, which didn't account
-for transitive depenendencies more than one level deep, e.g. fletcher
-> cetz > oxifmt. Replace with calculation using `genericClosure` (this
-is also used by `build-tex-env`).
+With on-failure, home-assistant stops trying to restart after 5 attempts. For a service as critical as home-assistant (that can handle lights, keylocks etc), I think it's worth trying as much as possible.
+For instance in my case, home-assistant couldn't start because I have `configWritable = true` and the preStart script would run  `cp --no-preserve=mode ${configFile} "${cfg.configDir}/configuration.yaml"` which would fail because of absence of disk space.
 
-Assisted-by: Claude Opus 5 (claude.ai)
+After cleaning up disk space I was surprised not to see home-assistant back up. Turns out it had exhausted its number of attempts.
+
+RestartSteps = 4; # advised by man systemd.service
+
+Arbitrary choices:
+RestartSec = "1s";
+RestartMaxDelaySec = "15s";
+
+NB: I dont mind keeping this in my config but I thought it would be a saner default.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ty/typst/package.nix             |  3 +
- .../ty/typst/tests/transitive-deps.nix        | 65 +++++++++++++++++++
- pkgs/by-name/ty/typst/wrapper.nix             | 21 +++++-
- 3 files changed, 86 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ty/typst/tests/transitive-deps.nix
-
-diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
-index a021056a1980..08b28018f617 100644
---- a/pkgs/by-name/ty/typst/package.nix
-+++ b/pkgs/by-name/ty/typst/package.nix
-@@ -73,6 +73,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     packages = callPackage ./typst-packages.nix { };
-     wrapper = callPackage ./wrapper.nix { };
-     withPackages = ps: finalAttrs.passthru.wrapper { packages = ps; };
-+    tests = {
-+      transitive-deps = callPackage ./tests/transitive-deps.nix { };
-+    };
-   };
- 
-   meta = {
-diff --git a/pkgs/by-name/ty/typst/tests/transitive-deps.nix b/pkgs/by-name/ty/typst/tests/transitive-deps.nix
-new file mode 100644
-index 000000000000..bc80a4da90f9
---- /dev/null
-+++ b/pkgs/by-name/ty/typst/tests/transitive-deps.nix
-@@ -0,0 +1,65 @@
-+{
-+  runCommand,
-+  buildTypstPackage,
-+  typst,
-+}:
-+
-+let
-+  mkPkg =
-+    pname: typstDeps: entrypointContent:
-+    buildTypstPackage {
-+      inherit pname typstDeps;
-+      version = "0.1.0";
-+      src =
-+        runCommand "typst-${pname}-src"
-+          {
-+            manifest = ''
-+              [package]
-+              name = "${pname}"
-+              version = "0.1.0"
-+              entrypoint = "lib.typ"
-+            '';
-+            inherit entrypointContent;
-+          }
-+          ''
-+            mkdir -p "$out"
-+            printf '%s' "$manifest" > "$out/typst.toml"
-+            printf '%s' "$entrypointContent" > "$out/lib.typ"
-+          '';
-+    };
-+
-+  leaf = mkPkg "test-leaf" [ ] ''
-+    #let leaf-value = "reached the leaf"
-+  '';
-+
-+  mid = mkPkg "test-mid" [ leaf ] ''
-+    #import "@preview/test-leaf:0.1.0": leaf-value
-+    #let mid-value = leaf-value
-+  '';
-+
-+  top = mkPkg "test-top" [ mid ] ''
-+    #import "@preview/test-mid:0.1.0": mid-value
-+    #let top-value = mid-value
-+  '';
-+
-+  env =
-+    (typst.passthru.wrapper.override {
-+      typstPackages = { inherit leaf mid top; };
-+    })
-+      { packages = p: [ p.top ]; };
-+in
-+runCommand "typst-transitive-deps"
-+  {
-+    nativeBuildInputs = [ env ];
-+    doc = ''
-+      #import "@preview/test-top:0.1.0": top-value
-+      #top-value
-+    '';
-+  }
-+  ''
-+    root="${env}/lib/typst/packages/preview"
-+    printf '%s' "$doc" > doc.typ
-+    mkdir -p $out
-+    typst compile doc.typ "$out/doc.pdf"
-+    test -s "$out/doc.pdf"
-+  ''
-diff --git a/pkgs/by-name/ty/typst/wrapper.nix b/pkgs/by-name/ty/typst/wrapper.nix
-index e7966787195c..dfddd3ee56f3 100644
---- a/pkgs/by-name/ty/typst/wrapper.nix
-+++ b/pkgs/by-name/ty/typst/wrapper.nix
-@@ -17,9 +17,24 @@ lib.makeOverridable (
-     inherit (typst) meta;
-     name = "${typst.name}-env";
- 
--    paths = lib.foldl' (acc: p: acc ++ lib.singleton p ++ p.propagatedBuildInputs) [ ] (
--      packages typstPkgs
--    );
-+    paths =
-+      let
-+        selected = packages typstPkgs;
-+      in
-+      map (e: e.pkg) (
-+        builtins.genericClosure {
-+          startSet = map (p: {
-+            key = p.outPath;
-+            pkg = p;
-+          }) selected;
-+          operator =
-+            { pkg, ... }:
-+            map (d: {
-+              key = d.outPath;
-+              pkg = d;
-+            }) (pkg.propagatedBuildInputs or [ ]);
-+        }
-+      );
- 
-     pathsToLink = [ "/lib/typst-packages" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/558477
+base-commit: 0c57bb12426cdf87fcea5791106fda922f16cd58
