@@ -1,13 +1,13 @@
-From: "djacu" <djacu@users.noreply.github.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] shinestacker: init at 1.16.2
-Date: Sun, 30 Aug 2026 00:29:27 +0000
-Message-ID: <498415.rc3888068730@nixpkgs.nixlore.dev>
-In-Reply-To: <498415.patch.82698c6ad52e@nixpkgs.nixlore.dev>
-References: <498415@nixpkgs.nixlore.dev> <498415.patch.82698c6ad52e@nixpkgs.nixlore.dev>
+Date: Mon, 31 Aug 2026 01:36:53 +0000
+Message-ID: <498415.rc3891168851@nixpkgs.nixlore.dev>
+In-Reply-To: <498415.rc3888068730@nixpkgs.nixlore.dev>
+References: <498415@nixpkgs.nixlore.dev> <498415.rc3888068730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#discussion_r3888068730
-X-GitHub-Login: djacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498415#discussion_r3891168851
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,4 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,48 @@
 > +{
 
-Accidental duplicate file?
+No, its a dependency of shinestacker
