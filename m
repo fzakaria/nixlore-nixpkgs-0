@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.149.0 -> 0.151.0
-Date: Mon, 31 Aug 2026 04:52:55 +0000
-Message-ID: <557695.c5473893315@nixpkgs.nixlore.dev>
-In-Reply-To: <557695@nixpkgs.nixlore.dev>
-References: <557695@nixpkgs.nixlore.dev>
+Subject: Re: mesa: No EGL / GL configurations available across GPU terminals (Kitty, Ghostty, Alacritty) on Intel Broadwell
+Date: Mon, 31 Aug 2026 05:06:16 +0000
+Message-ID: <557626.c5473983316@nixpkgs.nixlore.dev>
+In-Reply-To: <557626@nixpkgs.nixlore.dev>
+References: <557626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557695#issuecomment-5473893315
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557626#issuecomment-5473983316
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3285
+Are you using the Hyprland flake? You need to make sure to build Hyprland against your nixpkgs version and not whatever is pinned in the flake.
