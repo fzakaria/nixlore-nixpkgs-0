@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] gajim: 2.5.0 -> 2.6.0
-Date: Mon, 31 Aug 2026 05:39:04 +0000
-Message-ID: <558245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nbxmpp: 7.3.0 -> 7.4.0
+Date: Mon, 31 Aug 2026 05:39:05 +0000
+Message-ID: <558245.patch.75d79ee795ce@nixpkgs.nixlore.dev>
+In-Reply-To: <558245@nixpkgs.nixlore.dev>
+References: <558245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558245/commits/75d79ee795cec660407646a6fb35501cbe83d068
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557553.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 626c8ab1afb86c27c00767788f73acf569fd7e02)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558245
-base-commit: 7c60c5efd9e16a8ed23dd6f7282dc7a9b764b466
+ pkgs/development/python-modules/nbxmpp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
+index 0914bf671345..a3aba80f0b33 100644
+--- a/pkgs/development/python-modules/nbxmpp/default.nix
++++ b/pkgs/development/python-modules/nbxmpp/default.nix
+@@ -16,7 +16,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "nbxmpp";
+-  version = "7.3.0";
++  version = "7.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitLab {
+@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "gajim";
+     repo = "python-nbxmpp";
+     tag = finalAttrs.version;
+-    hash = "sha256-UsWCZ5g7LJImqc32kBfyLaGrT3DKsl8/muWUbPufmXs=";
++    hash = "sha256-Xg2RFEUbvshVDjWftnAx4nbOor1q8naeG2vvukDFwHY=";
+   };
+ 
+   nativeBuildInputs = [
