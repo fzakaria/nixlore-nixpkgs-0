@@ -1,20 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: Add gram-extensions output
-Date: Mon, 31 Aug 2026 09:50:21 +0000
-Message-ID: <558314.c5476653945@nixpkgs.nixlore.dev>
-In-Reply-To: <558314@nixpkgs.nixlore.dev>
-References: <558314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] scs: 3.2.11 -> 3.3.0
+Date: Mon, 31 Aug 2026 09:53:34 +0000
+Message-ID: <558267.merged.1788170014@nixpkgs.nixlore.dev>
+In-Reply-To: <558267@nixpkgs.nixlore.dev>
+References: <558267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558314#issuecomment-5476653945
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558267
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm generally fine with adding this to the package, but preferably in a separate output and behind a flag (that is enabled by default), like remote server currently is done.
-Then it can also just sit in `bin`, no need for libexec.
-
-I'm myself building extensions without the gram-extension helper, which works fine: https://codeberg.org/niklaskorz/nix-gram-extensions
-
-Unfortunately, this too is not ready for upstreaming at the moment as it's waiting for the addition of wasip2 to nixpkgs 😄
+Merged into master as e0e996e7fbd5f8499f5379c850506f87f8e613e7.
