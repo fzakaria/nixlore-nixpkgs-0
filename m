@@ -1,27 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpawolf: init at 1.2.0
-Date: Mon, 31 Aug 2026 09:49:55 +0000
-Message-ID: <558308.c5476649469@nixpkgs.nixlore.dev>
-In-Reply-To: <558308@nixpkgs.nixlore.dev>
-References: <558308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gram: Add gram-extensions output
+Date: Mon, 31 Aug 2026 09:50:21 +0000
+Message-ID: <558314.c5476653945@nixpkgs.nixlore.dev>
+In-Reply-To: <558314@nixpkgs.nixlore.dev>
+References: <558314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558308#issuecomment-5476649469
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558314#issuecomment-5476653945
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'm generally fine with adding this to the package, but preferably in a separate output and behind a flag (that is enabled by default), like remote server currently is done.
+Then it can also just sit in `bin`, no need for libexec.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm myself building extensions without the gram-extension helper, which works fine: https://codeberg.org/niklaskorz/nix-gram-extensions
 
-Command: `nixpkgs-review pr 558308`
-Commit: `6cc5d7c01467bfd3cda04adaf8620b4775ba3c26`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wpawolf
+Unfortunately, this too is not ready for upstreaming at the moment as it's waiting for the addition of wasip2 to nixpkgs 😄
