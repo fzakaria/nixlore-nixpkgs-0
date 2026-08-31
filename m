@@ -1,43 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.probatio: 0.11.1 -> 0.11.4
-Date: Mon, 31 Aug 2026 21:56:56 +0000
-Message-ID: <558590.patch.7e8f368b835a@nixpkgs.nixlore.dev>
-In-Reply-To: <558590@nixpkgs.nixlore.dev>
-References: <558590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
+Date: Mon, 31 Aug 2026 21:58:44 +0000
+Message-ID: <558575.c5485250801@nixpkgs.nixlore.dev>
+In-Reply-To: <558575@nixpkgs.nixlore.dev>
+References: <558575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558590/commits/7e8f368b835a716c77006091af12b56be62cee64
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#issuecomment-5485250801
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/probatio/compare/v0.11.1...v0.11.4
+## :x: `nixpkgs-review` result
 
-Changelog: https://github.com/frenck/probatio/releases/tag/v0.11.4
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 558575`
+Commit: [`f0061ff5099cc9b40d94e37890de4a3c09a39d74`](https://github.com/NixOS/nixpkgs/commit/f0061ff5099cc9b40d94e37890de4a3c09a39d74) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f0061ff5099cc9b40d94e37890de4a3c09a39d74..pull/558575/head))
+Merge: [`a24cd218324089a10d534b78748c1a36a8b7ff6f`](https://github.com/NixOS/nixpkgs/commit/a24cd218324089a10d534b78748c1a36a8b7ff6f)
+
+Triggered by @ReStranger (69393944)
+Logs: https://github.com/ReStranger/nixpkgs-review-gha/actions/runs/33443600695/attempts/1
+
 ---
- pkgs/development/python-modules/probatio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/probatio/default.nix b/pkgs/development/python-modules/probatio/default.nix
-index 348c0fa4cbe3..24cbfc0e1a6b 100644
---- a/pkgs/development/python-modules/probatio/default.nix
-+++ b/pkgs/development/python-modules/probatio/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "probatio";
--  version = "0.11.1";
-+  version = "0.11.4";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "frenck";
-     repo = "probatio";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vYo6q/Rvy31iBC4n+d1mYrhKpBP/03ojthzB1PdvBEs=";
-+    hash = "sha256-rYYYSoPsVtB3IFtetz/04YDhk7R2oHwm7NTgugK/1fc=";
-   };
- 
-   build-system = [ hatchling ];
+- pi-coding-agent
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- pi-coding-agent
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- pi-coding-agent
