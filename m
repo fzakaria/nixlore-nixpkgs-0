@@ -1,26 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
-Date: Mon, 31 Aug 2026 10:57:54 +0000
-Message-ID: <557740.rc3893825567@nixpkgs.nixlore.dev>
-In-Reply-To: <557740.rc3893110637@nixpkgs.nixlore.dev>
-References: <557740@nixpkgs.nixlore.dev> <557740.rc3893110637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.litellm: 1.97.0 -> 1.98.0
+Date: Mon, 31 Aug 2026 11:33:17 +0000
+Message-ID: <557939.rc3894039204@nixpkgs.nixlore.dev>
+In-Reply-To: <557939.rc3891164016@nixpkgs.nixlore.dev>
+References: <557939@nixpkgs.nixlore.dev> <557939.rc3891164016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3893825567
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557939#discussion_r3894039204
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
-> @@ -68,10 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
->      changelog = "https://github.com/bragefuglseth/keypunch/releases/tag/v${finalAttrs.version}";
->      license = lib.licenses.gpl3Plus;
->      mainProgram = "keypunch";
-> -    maintainers = with lib.maintainers; [
-> -      tomasajt
-> -      getchoo
-> -    ];
-> +    maintainers = with lib.maintainers; [ tomasajt ];
+> diff --git a/pkgs/development/python-modules/litellm/default.nix b/pkgs/development/python-modules/litellm/default.nix
+> @@ -94,11 +94,13 @@ buildPythonPackage rec {
+> 
+>    postPatch = ''
+>      substituteInPlace pyproject.toml \
+> -      --replace-fail "maturin==1.9.4" "maturin==${maturin.version}"
+> +      --replace-fail "maturin==1.9.4" "maturin==${maturin.version}" \
+> +      --replace-fail "boto3>=1.43.1,<2.0" "boto3==${boto3.version}"
 
-Once again, your usage of the word 'cleanup' is misleading - just explain what is the change in the commit message - don't use such a general and broad title. As I requested in my previous comment, please keep the 1 line per maintainer.
+Done
