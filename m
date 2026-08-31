@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "metakunt" <metakunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2026-08-17 -> 0-unstable-2026-08-27
-Date: Mon, 31 Aug 2026 09:22:54 +0000
-Message-ID: <558305.r5064902332@nixpkgs.nixlore.dev>
-In-Reply-To: <558305@nixpkgs.nixlore.dev>
-References: <558305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshell 0.0.36 -> 0.0.116
+Date: Mon, 31 Aug 2026 09:23:08 +0000
+Message-ID: <558109.rc3893187301@nixpkgs.nixlore.dev>
+In-Reply-To: <558109.rc3892932150@nixpkgs.nixlore.dev>
+References: <558109@nixpkgs.nixlore.dev> <558109.rc3892932150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558305#pullrequestreview-5064902332
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558109#discussion_r3893187301
+X-GitHub-Login: metakunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/openshell/package.nix b/pkgs/by-name/op/openshell/package.nix
+> @@ -39,9 +39,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>      substituteInPlace Cargo.toml \
+> -      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli"]'
+> +      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli", "crates/openshell-server", "crates/openshell-driver-vm"]'
+> +  '';
+> +
+> +  postInstall = ''
+> +    mkdir -p $out/lib/systemd/user
+> +    cp ./deploy/deb/openshell-gateway.service $out/lib/systemd/user/openshell-gateway.service
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+I think so, but I have removed it according to the comment above.
