@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: 2.1.10 -> 2.1.12
-Date: Mon, 31 Aug 2026 08:14:50 +0000
-Message-ID: <558290.patch.dc54bedff24c@nixpkgs.nixlore.dev>
-In-Reply-To: <558290@nixpkgs.nixlore.dev>
-References: <558290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] replibyte: fix `aarch64-darwin` build
+Date: Mon, 31 Aug 2026 08:15:49 +0000
+Message-ID: <558284.c5475657638@nixpkgs.nixlore.dev>
+In-Reply-To: <558284@nixpkgs.nixlore.dev>
+References: <558284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558290/commits/dc54bedff24c993388df5dd49ff53b6adcd327bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558284#issuecomment-5475657638
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lefthook/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#558284](https://github.com/NixOS/nixpkgs/pull/558284)
 
-diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
-index 4d5afcd48a16..5e5c7b9ce1b7 100644
---- a/pkgs/by-name/le/lefthook/package.nix
-+++ b/pkgs/by-name/le/lefthook/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "lefthook";
--  version = "2.1.10";
-+  version = "2.1.12";
- 
-   src = fetchFromGitHub {
-     owner = "evilmartians";
-     repo = "lefthook";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-GR97Z9wnM6z6gNIcf35leBGkhdj1d6OHQ9oFnaz3f1s=";
-+    hash = "sha256-lYZ76qEF1oIZ4YKoNNIU0j4dncZRTqC0hi2Sb1uxMPI=";
-   };
- 
-   vendorHash = "sha256-G+v6ZqnkcFdPDzXlN89oqD7mOnHfq1tvIkFxdoVnBNo=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 558284`
+Commit: [`a906f9e6860c798e690722f08182e1c071dcc278`](https://github.com/NixOS/nixpkgs/commit/a906f9e6860c798e690722f08182e1c071dcc278) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a906f9e6860c798e690722f08182e1c071dcc278..pull/558284/head))
+Merge: [`76c41ffadb5ce8e1a217eb01b1e3cc64f89cd60a`](https://github.com/NixOS/nixpkgs/commit/76c41ffadb5ce8e1a217eb01b1e3cc64f89cd60a)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/33371374736/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- replibyte
