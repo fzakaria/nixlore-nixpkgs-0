@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-procps: 0.0.1-unstable-2026-08-15 -> 0.0.1-unstable-2026-08-23
-Date: Mon, 31 Aug 2026 21:13:11 +0000
-Message-ID: <557718.r5071291908@nixpkgs.nixlore.dev>
-In-Reply-To: <557718@nixpkgs.nixlore.dev>
-References: <557718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 2.13.1 -> 2.13.2
+Date: Mon, 31 Aug 2026 21:14:29 +0000
+Message-ID: <557816.merged.1788210869@nixpkgs.nixlore.dev>
+In-Reply-To: <557816@nixpkgs.nixlore.dev>
+References: <557816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557718#pullrequestreview-5071291908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557816
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5c730edee7d6fa5bdcf1368cf07e752bbcd51cbc.
