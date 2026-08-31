@@ -1,50 +1,41 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.leveldb-haskell: remove override
-Date: Mon, 31 Aug 2026 21:17:26 +0000
-Message-ID: <558557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.leveldb-haskell: remove override
+Date: Mon, 31 Aug 2026 21:17:27 +0000
+Message-ID: <558557.patch.28a242bfd60a@nixpkgs.nixlore.dev>
+In-Reply-To: <558557@nixpkgs.nixlore.dev>
+References: <558557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558557/commits/28a242bfd60a59d7a3bbf93beddc3100312e450d
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #541820
-  - [pinned commit](https://github.com/kim/leveldb-haskell/commit/3a505f3a7de0f5d14463538d7c2c9a9881a60eb9)
-  - [tags](https://github.com/kim/leveldb-haskell/tags)
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558557
-base-commit: ee351eedd537c99d13c820fa8a6e9d680c07000b
+ .../haskell-modules/configuration-common.nix         | 12 ------------
+ 1 file changed, 12 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index d9615fe10f1c..cd3ee18a92f3 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -423,18 +423,6 @@ with haskellLib;
+     sha256 = "sha256-b29AVDiEMcShceRJyKEauK/411UkOh3ME9AnKEYvcEs=";
+   }) super.lifted-base;
+ 
+-  leveldb-haskell = overrideCabal (drv: {
+-    version = "2024-05-05-unstable";
+-    # Fix tests on mtl ≥ 2.3
+-    # https://github.com/kim/leveldb-haskell/pull/42
+-    src = pkgs.fetchFromGitHub {
+-      owner = "kim";
+-      repo = "leveldb-haskell";
+-      rev = "3a505f3a7de0f5d14463538d7c2c9a9881a60eb9";
+-      sha256 = "sha256-okUn5ZuWcj8vPr0GWXvO1LygNCrDfttkDaUoOt+FLA0=";
+-    };
+-  }) super.leveldb-haskell;
+-
+   # 2025-08-08: Allow QuickCheck >= 2.15 in selective's test-suite
+   # https://github.com/snowleopard/selective/pull/81
+   selective = doJailbreak super.selective;
