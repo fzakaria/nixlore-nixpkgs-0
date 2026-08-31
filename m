@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tyler274" <tyler274@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.coveralls: fix src hash
-Date: Mon, 24 Aug 2026 15:08:44 +0000
-Message-ID: <475425.merged.1787584124@nixpkgs.nixlore.dev>
-In-Reply-To: <475425@nixpkgs.nixlore.dev>
-References: <475425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] relibc: init
+Date: Mon, 31 Aug 2026 14:27:09 +0000
+Message-ID: <475237.c5479789532@nixpkgs.nixlore.dev>
+In-Reply-To: <475237@nixpkgs.nixlore.dev>
+References: <475237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475425
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/475237#issuecomment-5479789532
+X-GitHub-Login: tyler274
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff2e155be198f16afe6a43d9b5c61a166ad9a8b0.
+I'm interested, working on a lot of Rust rewrites I'd like to wire into my NixOS system.
