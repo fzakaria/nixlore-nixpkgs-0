@@ -1,42 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] azurite: 3.35.0 -> 3.37.0
-Date: Mon, 31 Aug 2026 22:04:09 +0000
-Message-ID: <558594.patch.aaef923e34eb@nixpkgs.nixlore.dev>
-In-Reply-To: <558594@nixpkgs.nixlore.dev>
-References: <558594@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hypr: fix version; enable strictDeps, structuredAttrs
+Date: Mon, 31 Aug 2026 22:04:19 +0000
+Message-ID: <558595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558594/commits/aaef923e34ebee8b2f917810138ca271253cab27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558595
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/az/azurite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #541820
+  - [pinned commit](https://github.com/hyprwm/hypr/commit/af4641847b578b233a6f06806f575b3f320d74da)
+  - [tags](https://github.com/hyprwm/Hypr/tags)
+## Things done
 
-diff --git a/pkgs/by-name/az/azurite/package.nix b/pkgs/by-name/az/azurite/package.nix
-index a46a7c0b8f64..7bd89abea9c8 100644
---- a/pkgs/by-name/az/azurite/package.nix
-+++ b/pkgs/by-name/az/azurite/package.nix
-@@ -11,16 +11,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "azurite";
--  version = "3.35.0";
-+  version = "3.37.0";
- 
-   src = fetchFromGitHub {
-     owner = "Azure";
-     repo = "Azurite";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sVYiHQJ3nR5vM+oPAHzr/MjuNBMY14afqCHpw32WCiQ=";
-+    hash = "sha256-gqWwUpUKaMzc9TiIhgubak+NQCX9dvqLQDg6Eysaw14=";
-   };
- 
--  npmDepsHash = "sha256-UBHjb65Ud7IANsR30DokbI/16+dVjDEtfhqRPAQhGUw=";
-+  npmDepsHash = "sha256-ZgYGURSFc/4xx6QqJA5wMFzbWSaAH39ztcfBEqCfmVg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558595
+base-commit: e3ead570b69373adeb4b60466aaf2cc527941d39
