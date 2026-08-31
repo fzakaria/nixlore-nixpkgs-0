@@ -1,26 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodebb: init at 4.15.1
-Date: Mon, 31 Aug 2026 22:26:44 +0000
-Message-ID: <556079.rc3898967428@nixpkgs.nixlore.dev>
-In-Reply-To: <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
-References: <556079@nixpkgs.nixlore.dev> <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
+Date: Mon, 31 Aug 2026 22:29:44 +0000
+Message-ID: <556272.rc3898988049@nixpkgs.nixlore.dev>
+In-Reply-To: <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
+References: <556272@nixpkgs.nixlore.dev> <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556079#discussion_r3898967428
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#discussion_r3898988049
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -1235,6 +1235,17 @@ in
->    nixseparatedebuginfod2 = runTest ./nixseparatedebuginfod2.nix;
->    nmtrust = runTest ./nmtrust.nix;
->    node-red = runTest ./node-red.nix;
-> +  nodebb = runTest {
-> +    imports = [ ./nodebb.nix ];
-> +    _module.args.database = "postgres";
-> +  };
-> +  nodebb-mongo-createlocally-fails = pkgs.callPackage ./nodebb-eval.nix {
+> diff --git a/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py b/pkgs/by-name/au/auto-patchelf/source/auto-patchelf.py
+> @@ -144,7 +144,10 @@ def osabi_are_compatible(wanted: str, got: str) -> bool:
+>  
+>  def glob(path: Path, pattern: str, recursive: bool) -> Iterator[Path]:
+>      if path.is_dir():
+> -        return path.rglob(pattern) if recursive else path.glob(pattern)
+> +        # Sort siblings: readdir order is not reproducible.
+> +        return iter(sorted(
 
-its a bit confusing to have different test cases for one project in all-tests. maybe just one nodebb entry here and an entry point default.nix with different subtests (like in nextcloud test case)?
+I think iter() is not needed here. A list is technically also an iterator.
