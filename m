@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: 1.7.8 -> 1.8.0
-Date: Mon, 31 Aug 2026 19:16:19 +0000
-Message-ID: <558438.c5483258565@nixpkgs.nixlore.dev>
-In-Reply-To: <558438@nixpkgs.nixlore.dev>
-References: <558438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zennotes-desktop: 2.39.0 -> 2.45.0
+Date: Mon, 31 Aug 2026 19:18:01 +0000
+Message-ID: <558431.c5483280354@nixpkgs.nixlore.dev>
+In-Reply-To: <558431@nixpkgs.nixlore.dev>
+References: <558431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558438#issuecomment-5483258565
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558431#issuecomment-5483280354
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@TornaxO7 wants to merge this PR.
+## :x: `nixpkgs-review` result for [#558431](https://github.com/NixOS/nixpkgs/pull/558431)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: TornaxO7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: TornaxO7 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 558431`
+Commit: [`9f6555702956ea648d0618cf4f48b4b49a61dabe`](https://github.com/NixOS/nixpkgs/commit/9f6555702956ea648d0618cf4f48b4b49a61dabe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f6555702956ea648d0618cf4f48b4b49a61dabe..pull/558431/head))
+Merge: [`729a88d46b1920a450969830d9b959f4b53a7490`](https://github.com/NixOS/nixpkgs/commit/729a88d46b1920a450969830d9b959f4b53a7490)
+
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/33409410271/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- zennotes-desktop
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- zennotes-desktop
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 1 package failed to build:
+
+- zennotes-desktop
