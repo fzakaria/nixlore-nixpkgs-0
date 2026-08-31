@@ -1,50 +1,49 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdxgen: 11.10.0 -> 13.0.1; add ngi team & basic tests
-Date: Mon, 31 Aug 2026 15:58:30 +0000
-Message-ID: <558435.c5480929379@nixpkgs.nixlore.dev>
-In-Reply-To: <558435@nixpkgs.nixlore.dev>
-References: <558435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uppy-companion: save 40mb on installation
+Date: Mon, 31 Aug 2026 15:58:40 +0000
+Message-ID: <558456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558435#issuecomment-5480929379
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558456
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#558435](https://github.com/NixOS/nixpkgs/pull/558435)
+Instead of trimming deps after install, just prune before and then we don't have to manually filter either. Problem solved! Saves ~40mb of installation size with literally 0 downside.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 558435`
-Commit: [`55ab7c1d82581d698dec0aa09ec2e0dbdaff0cd5`](https://github.com/NixOS/nixpkgs/commit/55ab7c1d82581d698dec0aa09ec2e0dbdaff0cd5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55ab7c1d82581d698dec0aa09ec2e0dbdaff0cd5..pull/558435/head))
-Merge: [`ba6b02789b7b8435a892921af1f217c180d5aab3`](https://github.com/NixOS/nixpkgs/commit/ba6b02789b7b8435a892921af1f217c180d5aab3)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/33410276179
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cdxgen
-- dep-scan
-- dep-scan.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- cdxgen
-- dep-scan
-- dep-scan.dist
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- cdxgen
-- dep-scan
-- dep-scan.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/558456
+base-commit: 8ef04855c03d646fc67f21f16580c0e99e81dd6b
