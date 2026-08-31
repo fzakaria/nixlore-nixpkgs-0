@@ -1,13 +1,13 @@
-From: "mirkolenz" <mirkolenz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llama-cpp: simplify derivation and update script, 0.2.0 -> 0.3.0
-Date: Mon, 31 Aug 2026 09:49:40 +0000
-Message-ID: <558301.c5476646840@nixpkgs.nixlore.dev>
-In-Reply-To: <558301@nixpkgs.nixlore.dev>
-References: <558301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpawolf: init at 1.2.0
+Date: Mon, 31 Aug 2026 09:49:55 +0000
+Message-ID: <558308.c5476649469@nixpkgs.nixlore.dev>
+In-Reply-To: <558308@nixpkgs.nixlore.dev>
+References: <558308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558301#issuecomment-5476646840
-X-GitHub-Login: mirkolenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558308#issuecomment-5476649469
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,52 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
-Commit: `7083d6289569550c53e28e8b627441835b9a76a3`
+Command: `nixpkgs-review pr 558308`
+Commit: `6cc5d7c01467bfd3cda04adaf8620b4775ba3c26`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+  :white_check_mark: 1 package built:
 
-- haskellPackages.llama-cpp-hs
-- local-ai
-- tabby
-
-  :white_check_mark: 5 packages built:
-
-- llama-cpp
-- llama-cpp-cuda
-- llama-cpp-rocm
-- llama-cpp-vulkan
-- ramalama
-
----
-### `aarch64-linux`
-
-  :fast_forward: 3 packages marked as broken and skipped:
-
-- haskellPackages.llama-cpp-hs
-- local-ai
-- tabby
-
-  :white_check_mark: 4 packages built:
-
-- llama-cpp
-- llama-cpp-cuda
-- llama-cpp-vulkan
-- ramalama
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- haskellPackages.llama-cpp-hs
-- tabby
-
-  :white_check_mark: 3 packages built:
-
-- llama-cpp
-- llama-cpp-vulkan
-- ramalama
+- wpawolf
