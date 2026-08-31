@@ -1,49 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] servo: 0.4.0 -> 0.5.0
-Date: Mon, 31 Aug 2026 16:28:20 +0000
-Message-ID: <558463.patch.5aae7d1c4987@nixpkgs.nixlore.dev>
-In-Reply-To: <558463@nixpkgs.nixlore.dev>
-References: <558463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprwhspr-rs: 0.3.32 -> 0.3.33
+Date: Mon, 31 Aug 2026 16:31:22 +0000
+Message-ID: <558213.c5481324602@nixpkgs.nixlore.dev>
+In-Reply-To: <558213@nixpkgs.nixlore.dev>
+References: <558213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558463/commits/5aae7d1c4987ce02f4442adad0f855ce36f9114e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558213#issuecomment-5481324602
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/servo/servo/releases/tag/v0.5.0
----
- pkgs/by-name/se/servo/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@CodeF53 wants to merge this PR.
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 96dd5c8acb64..67cd8eae20af 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -69,13 +69,13 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "servo";
--  version = "0.4.0";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "servo";
-     repo = "servo";
--    tag = finalAttrs.version;
--    hash = "sha256-oA6fFvSajUHFxyu5kgT3BZ8oxWNMdkdaov6tVkxgNrE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cJtmh/gzwno1gIqHPFgDsynGi//BvV9UyevuAbllRtg=";
-     # Breaks reproducibility depending on whether the picked commit
-     # has other ref-names or not, which may change over time, i.e. with
-     # "ref-names: HEAD -> main" as long this commit is the branch HEAD
-@@ -85,7 +85,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     '';
-   };
- 
--  cargoHash = "sha256-kFuW2RoE37ClYAEcEcRudQoUsRsjbUeEBbz/6d96FPU=";
-+  cargoHash = "sha256-zZeHqxBvs5M0/TO/ifM1m5F0mSdT4cTJzoW2ja1+s28=";
- 
-   # set `HOME` to a temp dir for write access
-   # Fix invalid option errors during linking (https://github.com/mozilla/nixpkgs-mozilla/commit/c72ff151a3e25f14182569679ed4cd22ef352328)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: CodeF53 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CodeF53 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
