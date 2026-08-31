@@ -1,50 +1,34 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hypr: fix version; enable strictDeps, structuredAttrs
-Date: Mon, 31 Aug 2026 22:04:19 +0000
-Message-ID: <558595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hypr: fix version; enable strictDeps, structuredAttrs
+Date: Mon, 31 Aug 2026 22:04:20 +0000
+Message-ID: <558595.patch.6d75a6a168b1@nixpkgs.nixlore.dev>
+In-Reply-To: <558595@nixpkgs.nixlore.dev>
+References: <558595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558595/commits/6d75a6a168b1c31900aea358f814de53e7ba932a
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #541820
-  - [pinned commit](https://github.com/hyprwm/hypr/commit/af4641847b578b233a6f06806f575b3f320d74da)
-  - [tags](https://github.com/hyprwm/Hypr/tags)
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558595
-base-commit: e3ead570b69373adeb4b60466aaf2cc527941d39
+ pkgs/applications/window-managers/hyprwm/hypr/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/window-managers/hyprwm/hypr/default.nix b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+index 4aa1d9559d3b..cd4c5113e79e 100644
+--- a/pkgs/applications/window-managers/hyprwm/hypr/default.nix
++++ b/pkgs/applications/window-managers/hyprwm/hypr/default.nix
+@@ -22,7 +22,10 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "hypr";
+-  version = "unstable-2023-01-26";
++  version = "1.1.3-unstable-2023-01-26";
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
