@@ -1,30 +1,19 @@
-From: "Fijxu" <fijxu@nadeko.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] invidious: add fijxu as maintainer
-Date: Mon, 31 Aug 2026 19:52:50 +0000
-Message-ID: <558518.patch.dfde5222f951@nixpkgs.nixlore.dev>
-In-Reply-To: <558518@nixpkgs.nixlore.dev>
-References: <558518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] expat: 2.8.3 -> 2.8.4
+Date: Mon, 31 Aug 2026 19:53:02 +0000
+Message-ID: <558484.r5070564863@nixpkgs.nixlore.dev>
+In-Reply-To: <558484@nixpkgs.nixlore.dev>
+References: <558484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558518/commits/dfde5222f951d9485d69f82edfb74afb8b3bf366
-X-GitHub-Login: Fijxu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558484#pullrequestreview-5070564863
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/invidious/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/by-name/in/invidious/package.nix b/pkgs/by-name/in/invidious/package.nix
-index 96353a25ddf6..e02c1c28e43b 100644
---- a/pkgs/by-name/in/invidious/package.nix
-+++ b/pkgs/by-name/in/invidious/package.nix
-@@ -155,6 +155,7 @@ crystal.buildCrystalPackage rec {
-     maintainers = with lib.maintainers; [
-       _999eagle
-       GaetanLepage
-+      Fijxu
-     ];
-     platforms = lib.platforms.linux;
-   };
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
