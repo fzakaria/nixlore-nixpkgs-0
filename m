@@ -1,40 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plezy: 2.17.0 -> 2.19.0
-Date: Mon, 31 Aug 2026 12:43:43 +0000
-Message-ID: <558374.c5478542161@nixpkgs.nixlore.dev>
-In-Reply-To: <558374@nixpkgs.nixlore.dev>
-References: <558374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arity: 0.19.1 -> 0.22.0
+Date: Mon, 31 Aug 2026 12:43:48 +0000
+Message-ID: <558371.c5478543139@nixpkgs.nixlore.dev>
+In-Reply-To: <558371@nixpkgs.nixlore.dev>
+References: <558371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558374#issuecomment-5478542161
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558371#issuecomment-5478543139
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@jolars wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jolars is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jolars is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 558374`
-Commit: [`63e13278586ae036d921499454327fdeb88fee0b`](https://github.com/NixOS/nixpkgs/commit/63e13278586ae036d921499454327fdeb88fee0b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63e13278586ae036d921499454327fdeb88fee0b..pull/558374/head))
-Merge: [`147f841375209654eb060253dcf5c7b942c29772`](https://github.com/NixOS/nixpkgs/commit/147f841375209654eb060253dcf5c7b942c29772)
-
-Triggered by @BatteredBunny (52951851)
-Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/33392683333/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- plezy
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- plezy
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
