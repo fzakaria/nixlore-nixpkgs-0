@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gumbo: 0.13.2 -> 0.14.1
-Date: Mon, 31 Aug 2026 15:18:21 +0000
-Message-ID: <558440.patch.fcaa24d46f08@nixpkgs.nixlore.dev>
-In-Reply-To: <558440@nixpkgs.nixlore.dev>
-References: <558440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel: 20260722 -> 20260822
+Date: Mon, 31 Aug 2026 15:19:22 +0000
+Message-ID: <558432.merged.1788189562@nixpkgs.nixlore.dev>
+In-Reply-To: <558432@nixpkgs.nixlore.dev>
+References: <558432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558440/commits/fcaa24d46f08c0b0de62550c2200f24782c8960e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558432
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gumbo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gu/gumbo/package.nix b/pkgs/by-name/gu/gumbo/package.nix
-index 82c8adf62351..04eef3dc9616 100644
---- a/pkgs/by-name/gu/gumbo/package.nix
-+++ b/pkgs/by-name/gu/gumbo/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gumbo";
--  version = "0.13.2";
-+  version = "0.14.1";
- 
-   src = fetchFromCodeberg {
-     owner = "gumbo-parser";
-     repo = "gumbo-parser";
-     rev = finalAttrs.version;
--    hash = "sha256-8mri7mLZkuIZgzE6p0yc41bNNyzGTV9V90OiA/9TkkU=";
-+    hash = "sha256-ir63pDxENWAz1PNPBfjev2Sg46yaRNkE6cBjeuIudfY=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Merged into master as 8aea7d0e7f9b91ae60d98c1411b1169aa0da7929.
