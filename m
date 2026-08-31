@@ -1,42 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "LovesTha" <LovesTha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastapi-sso: 0.21.1 -> 0.22.0
-Date: Mon, 31 Aug 2026 21:40:15 +0000
-Message-ID: <558565.patch.30d8394cdfdf@nixpkgs.nixlore.dev>
-In-Reply-To: <558565@nixpkgs.nixlore.dev>
-References: <558565@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_Atuin_18.19.0_=E2=86=92_18.20.1?=
+Date: Mon, 31 Aug 2026 21:40:22 +0000
+Message-ID: <558566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558565/commits/30d8394cdfdfc79209e0334f50be0ab8cf3e0475
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558566
+X-GitHub-Login: LovesTha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tomasvotava/fastapi-sso/compare/0.21.1...0.22.0
+### Nixpkgs version
 
-Changelog: https://github.com/tomasvotava/fastapi-sso/releases/tag/0.22.0
+- Unstable (26.11)
+
+### Package name
+
+atuin
+
+### Upstream version
+
+18.20.1
+
+### Nixpkgs version
+
+18.19.0
+
+### Changelog
+
+https://github.com/atuinsh/atuin/releases/tag/v18.20.1
+
+### Additional context
+
+https://github.com/atuinsh/atuin/pull/3975 fixes an ugly warning with a valid keybinding configuration with newer nushell versions.
+
+### Notify maintainers
+
+@SuperSandro2000 @Sciencentistguy @0x4A6F @R-VdP
+
 ---
- pkgs/development/python-modules/fastapi-sso/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastapi-sso/default.nix b/pkgs/development/python-modules/fastapi-sso/default.nix
-index d82d532c9618..8b8152a16576 100644
---- a/pkgs/development/python-modules/fastapi-sso/default.nix
-+++ b/pkgs/development/python-modules/fastapi-sso/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastapi-sso";
--  version = "0.21.1";
-+  version = "0.22.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tomasvotava";
-     repo = "fastapi-sso";
-     tag = finalAttrs.version;
--    hash = "sha256-/5YuHLDYLnVQc/34OdlRTCJAVL2z6MZV8stSV/tpte4=";
-+    hash = "sha256-dEyM/K0ljzFERMOth4Z9iQWnksbh98KybJ8kNJ5N7ic=";
-   };
- 
-   build-system = [ poetry-core ];
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/558566
