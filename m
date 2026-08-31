@@ -1,17 +1,25 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "darth-malu" <darth-malu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf: skip tests failing due to expired certs
-Date: Mon, 31 Aug 2026 06:46:58 +0000
-Message-ID: <557809.r5063782855@nixpkgs.nixlore.dev>
-In-Reply-To: <557809@nixpkgs.nixlore.dev>
-References: <557809@nixpkgs.nixlore.dev>
+Subject: Re: mesa: No EGL / GL configurations available across GPU terminals (Kitty, Ghostty, Alacritty) on Intel Broadwell
+Date: Mon, 31 Aug 2026 06:55:09 +0000
+Message-ID: <557626.c5474844075@nixpkgs.nixlore.dev>
+In-Reply-To: <557626@nixpkgs.nixlore.dev>
+References: <557626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557809#pullrequestreview-5063782855
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557626#issuecomment-5474844075
+X-GitHub-Login: darth-malu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Yes, I am using the hyprland flake.
 
-Reviewed-by: britter <britter@users.noreply.github.com>
+A snippet of my flake.nix:
+
+```
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    hyprland = {
+      url = "github:hyprwm/Hyprland";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+```
