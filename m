@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] gh-stack: use installAgentSkills
-Date: Mon, 31 Aug 2026 02:13:32 +0000
-Message-ID: <558216.patch.4e3c8834c51f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] herdr: use installAgentSkills
+Date: Mon, 31 Aug 2026 02:13:33 +0000
+Message-ID: <558216.patch.613d063fda1d@nixpkgs.nixlore.dev>
 In-Reply-To: <558216@nixpkgs.nixlore.dev>
 References: <558216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558216/commits/4e3c8834c51f9777a3fba716fd60687a5e863893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558216/commits/613d063fda1db96e8b907ebb60d1a1793e8be1e9
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- pkgs/by-name/gh/gh-stack/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/he/herdr/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/gh/gh-stack/package.nix b/pkgs/by-name/gh/gh-stack/package.nix
-index b3f836cde536..5d1da6f7991c 100644
---- a/pkgs/by-name/gh/gh-stack/package.nix
-+++ b/pkgs/by-name/gh/gh-stack/package.nix
-@@ -5,6 +5,7 @@
-   versionCheckHook,
-   nix-update-script,
-   gitMinimal,
+diff --git a/pkgs/by-name/he/herdr/package.nix b/pkgs/by-name/he/herdr/package.nix
+index b2ae8bae6a4c..117bd3516811 100644
+--- a/pkgs/by-name/he/herdr/package.nix
++++ b/pkgs/by-name/he/herdr/package.nix
+@@ -4,6 +4,7 @@
+   rustPlatform,
+   fetchFromGitHub,
+   zig_0_15,
 +  installAgentSkills,
- }:
+   installShellFiles,
+   cctools,
+   xcbuild,
+@@ -34,6 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- buildGoModule (finalAttrs: {
-@@ -22,17 +23,16 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-0Xtr/MOpX4u5GnbRdNxKPA0GpSzi8PIbVc9MmP05De4=";
- 
--  nativeCheckInputs = [ gitMinimal ];
--
-   ldflags = [
-     "-s"
--    "-w"
-     "-X=github.com/github/gh-stack/cmd.Version=${finalAttrs.version}"
-   ];
+   nativeBuildInputs = [
+     zig_0_15.hook
++    installAgentSkills
+     installShellFiles
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [
+@@ -55,11 +57,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     chmod -R u+w "$ZIG_GLOBAL_CACHE_DIR/p"
+   '';
  
 -  postInstall = ''
--    install -Dm444 skills/gh-stack/SKILL.md $out/share/skills/gh-stack/gh-stack/SKILL.md
--  '';
-+  nativeBuildInputs = [
-+    installAgentSkills
-+  ];
-+
-+  nativeCheckInputs = [ gitMinimal ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+-    mkdir --parents "$out"/share/herdr/skills/herdr
+-    "$out"/bin/herdr --skill > "$_"/SKILL.md
+-  ''
+-  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     installShellCompletion --cmd herdr \
+       --bash <("$out/bin/herdr" completion bash) \
+       --fish <("$out/bin/herdr" completion fish) \
