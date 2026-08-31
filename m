@@ -1,76 +1,65 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.tensordict: 0.13.0 -> 0.14.1
-Date: Mon, 31 Aug 2026 11:27:35 +0000
-Message-ID: <558357.patch.5cd23f0e57a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.torchrl: 0.13.3 -> 0.14.0
+Date: Mon, 31 Aug 2026 11:27:36 +0000
+Message-ID: <558357.patch.f17ee1e2a4be@nixpkgs.nixlore.dev>
 In-Reply-To: <558357@nixpkgs.nixlore.dev>
 References: <558357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558357/commits/5cd23f0e57a179ec85c6b54cbdd65d226374e20f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558357/commits/f17ee1e2a4beeb3b1295140d5d8881e3cd30ff10
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/tensordict/compare/v0.13.0...v0.14.1
-
-Changelogs:
-- https://github.com/pytorch/tensordict/releases/tag/v0.14.0
-- https://github.com/pytorch/tensordict/releases/tag/v0.14.1
+Diff: https://github.com/pytorch/rl/compare/v0.13.3...6e18e35b2c68be1a56afebfb0676d217925114cd
 ---
- .../python-modules/tensordict/default.nix     | 21 +++++++------------
- 1 file changed, 7 insertions(+), 14 deletions(-)
+ .../development/python-modules/torchrl/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensordict/default.nix b/pkgs/development/python-modules/tensordict/default.nix
-index 86d298667fd7..49da92ead869 100644
---- a/pkgs/development/python-modules/tensordict/default.nix
-+++ b/pkgs/development/python-modules/tensordict/default.nix
-@@ -29,7 +29,7 @@
+diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
+index e69d8c102bac..9f442c370fc0 100644
+--- a/pkgs/development/python-modules/torchrl/default.nix
++++ b/pkgs/development/python-modules/torchrl/default.nix
+@@ -76,15 +76,18 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "tensordict";
--  version = "0.13.0";
-+  version = "0.14.1";
+   pname = "torchrl";
+-  version = "0.13.3";
++  version = "0.14.0";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -37,7 +37,7 @@ buildPythonPackage (finalAttrs: {
++  # No tags have been made for 0.14.0
++  # https://github.com/pytorch/rl/pull/4108#issuecomment-5558175190
+   src = fetchFromGitHub {
      owner = "pytorch";
-     repo = "tensordict";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-JL6S3Wc9PJbskOPhsr+0QFunZBkMcJCsvhLlz6ggAQ4=";
-+    hash = "sha256-p1h1JqstEwkrzhEIe3bxGVNBZRy8NS4wUzCRwQ8Aitk=";
+     repo = "rl";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-GdiGZZlx8olRMzl4CJD11S1+q0+pOeCD2wrDPcji5p0=";
++    # tag = "v${finalAttrs.version}";
++    rev = "6e18e35b2c68be1a56afebfb0676d217925114cd";
++    hash = "sha256-a1Ehbr6N5w9sVH1ygFhlPEm8J51zIrXB37N18OQqiDM=";
    };
  
    postPatch = ''
-@@ -79,6 +79,11 @@ buildPythonPackage (finalAttrs: {
+@@ -191,8 +194,8 @@ buildPythonPackage (finalAttrs: {
+   '';
+ 
+   nativeCheckInputs = [
+-    h5py
+     gymnasium
++    h5py
+     imageio
+     pytest-rerunfailures
      pytestCheckHook
-   ];
- 
-+  disabledTestPaths = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Hangs forever
-+    "test/distributed/test_distributed.py"
-+  ];
-+
-   disabledTests = [
-     # TypeError: not all arguments converted during string formatting
-     "test_dtensor"
-@@ -108,18 +113,6 @@ buildPythonPackage (finalAttrs: {
-     "test_multiprocessing"
-   ];
- 
--  disabledTestPaths = [
--    # torch._dynamo.exc.Unsupported: Graph break due to unsupported builtin None.ReferenceType.__new__.
--    "test/test_compile.py"
--  ]
--  ++ lib.optionals stdenv.hostPlatform.isDarwin [
--    # Hangs forever
--    "test/test_distributed.py"
--    # Hangs after testing due to pool usage
--    "test/test_h5.py"
--    "test/test_memmap.py"
--  ];
--
+@@ -310,7 +313,8 @@ buildPythonPackage (finalAttrs: {
    meta = {
-     description = "Pytorch dedicated tensor container";
-     changelog = "https://github.com/pytorch/tensordict/releases/tag/${finalAttrs.src.tag}";
+     description = "Modular, primitive-first, python-first PyTorch library for Reinforcement Learning";
+     homepage = "https://github.com/pytorch/rl";
+-    changelog = "https://github.com/pytorch/rl/releases/tag/${finalAttrs.src.tag}";
++    # TODO: uncomment when src is using a git tag again
++    # changelog = "https://github.com/pytorch/rl/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
