@@ -1,129 +1,23 @@
-From: "lPhiNix" <152783810+lPhiNix@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atlauncher-bin: init at 3.4.41.2
-Date: Mon, 31 Aug 2026 15:36:55 +0000
-Message-ID: <558450.patch.995e0eea9656@nixpkgs.nixlore.dev>
-In-Reply-To: <558450@nixpkgs.nixlore.dev>
-References: <558450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdxgen: 11.10.0 -> 13.0.1; add ngi team & basic tests
+Date: Mon, 31 Aug 2026 15:38:43 +0000
+Message-ID: <558435.c5480687121@nixpkgs.nixlore.dev>
+In-Reply-To: <558435@nixpkgs.nixlore.dev>
+References: <558435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558450/commits/995e0eea9656c06533c019dd49554e8c5264392c
-X-GitHub-Login: lPhiNix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558435#issuecomment-5480687121
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix            |  6 ++
- pkgs/by-name/at/atlauncher-bin/package.nix | 86 ++++++++++++++++++++++
- 2 files changed, 92 insertions(+)
- create mode 100644 pkgs/by-name/at/atlauncher-bin/package.nix
+I tried [running `nixpkgs-review-gha`](https://github.com/eljamm/nixpkgs-review-gha/actions/runs/33408622569), but it failed with:
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 0b9f471f26ad..468fbd4f656e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16764,6 +16764,12 @@
-     githubId = 4030336;
-     name = "Luna Perroni";
-   };
-+  lPhiNix = {
-+    github = "lPhiNix";
-+    githubId = 152783810;
-+    name = "lPhiNix";
-+    email = "pmp.contact@proton.me";
-+  };
-   lpostula = {
-     email = "lois@postu.la";
-     github = "loispostula";
-diff --git a/pkgs/by-name/at/atlauncher-bin/package.nix b/pkgs/by-name/at/atlauncher-bin/package.nix
-new file mode 100644
-index 000000000000..3b5b16ba1fe0
---- /dev/null
-+++ b/pkgs/by-name/at/atlauncher-bin/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  fetchurl,
-+  jre,
-+  makeWrapper,
-+  stdenvNoCC,
-+  libglvnd,
-+  libpulseaudio,
-+  udev,
-+  libxxf86vm,
-+  libxcursor,
-+  libx11,
-+}:
-+let
-+  version = "3.4.41.2";
-+  runtimeLibraries = [
-+    libglvnd
-+    libpulseaudio
-+    udev
-+    libx11
-+    libxcursor
-+    libxxf86vm
-+  ];
-+  assets = fetchurl {
-+    url = "https://github.com/ATLauncher/ATLauncher/archive/refs/tags/v${version}.tar.gz";
-+    hash = "sha256-kQHZcoJLArYoQivZ/c9UTGoXIXXUwFnVK84leyZ7KHM=";
-+  };
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "atlauncher-bin";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = "https://github.com/ATLauncher/ATLauncher/releases/download/v${finalAttrs.version}/ATLauncher-${finalAttrs.version}.jar";
-+    hash = "sha256-XtOR4SV2qEy/g+GTac6A85dxatZxDksF+nKNqxvYlBQ=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/{bin,share/java}
-+    cp $src $out/share/java/ATLauncher.jar
-+
-+    makeWrapper ${lib.getExe jre} $out/bin/atlauncher \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibraries}" \
-+      --add-flags "-jar $out/share/java/ATLauncher.jar" \
-+      --add-flags "--working-dir \"\''${XDG_DATA_HOME:-\$HOME/.local/share}/ATLauncher\"" \
-+      --add-flags "--no-launcher-update"
-+
-+    runHook postInstall
-+  '';
-+
-+  postInstall = ''
-+    assetsDir="$TMPDIR/atlauncher-assets"
-+    mkdir -p "$assetsDir"
-+    tar xzf ${assets} -C "$assetsDir" --strip-components=1
-+    commonDir="$assetsDir/packaging/linux/_common"
-+
-+    install -D -m444 "$commonDir/atlauncher.desktop" -t $out/share/applications
-+    install -D -m444 "$commonDir/atlauncher.metainfo.xml" -t $out/share/metainfo
-+    install -D -m444 "$commonDir/atlauncher.png" -t $out/share/icons/hicolor/128x128/apps
-+    install -D -m444 "$commonDir/atlauncher.svg" -t $out/share/icons/hicolor/scalable/apps
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/ATLauncher/ATLauncher/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    description = "Simple and easy to use Minecraft launcher which contains many different modpacks (official binary distribution)";
-+    downloadPage = "https://atlauncher.com/downloads";
-+    homepage = "https://atlauncher.com";
-+    license = lib.licenses.gpl3;
-+    mainProgram = "atlauncher";
-+    maintainers = with lib.maintainers; [
-+      getpsyched
-+      lPhiNix
-+    ];
-+    platforms = lib.platforms.all;
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+  };
-+})
+```shellSession
+error: hash mismatch in fixed-output derivation '/nix/store/fil3i7cws1jbc3q84dfjskj9qp47d1w8-cdxgen-pnpm-deps.drv':
+         specified: sha256-9YHeEXqyQElYKqo2QHZ+I8ljluWn0RzfhxpuZwcx0vw=
+            got:    sha256-hVa6Um0WkcsI8MwwkqwFwOqESTMzR2Ox9DSmESzEDfQ=
+```
+
+I don't know why, but recently pnpm deps have been non-reproducible for me. This also [happened with another project I maintain](https://github.com/NixOS/nixpkgs/pull/557495#discussion_r3886112698).
