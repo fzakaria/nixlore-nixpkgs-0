@@ -1,51 +1,46 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docling-serve: drop withCPU toggle
-Date: Mon, 31 Aug 2026 13:33:26 +0000
-Message-ID: <558394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sing-box: 1.13.19 -> 1.13.21
+Date: Mon, 31 Aug 2026 13:33:27 +0000
+Message-ID: <558391.c5479125056@nixpkgs.nixlore.dev>
+In-Reply-To: <558391@nixpkgs.nixlore.dev>
+References: <558391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558394
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558391#issuecomment-5479125056
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+## :x: `nixpkgs-review` result
 
-Address https://github.com/NixOS/nixpkgs/pull/549079#issuecomment-5422131199
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-`withCPU` was a no-op in nixpkgs anyway (it only propagated to `torch`).
+Command: `nixpkgs-review pr 558391 -p sing-box -p sing-box.tests`
+Commit: [`952ba4199e4b7a8328ded01ef0b560687888cd0f`](https://github.com/NixOS/nixpkgs/commit/952ba4199e4b7a8328ded01ef0b560687888cd0f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/952ba4199e4b7a8328ded01ef0b560687888cd0f..pull/558391/head))
+Merge: [`3c82bcb48cfbc03b8fb9157714cf3270ecb03294`](https://github.com/NixOS/nixpkgs/commit/3c82bcb48cfbc03b8fb9157714cf3270ecb03294)
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/33396897594/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558394
-base-commit: 36768503100eb2fb2b579967cb37aa7297815b90
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- sing-box
+- sing-box.tests.sing-box
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- sing-box.tests.sing-box
+:white_check_mark: 1 package built:
+
+- sing-box
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sing-box
