@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex-security: init at 0.1.31
-Date: Sun, 30 Aug 2026 19:25:51 +0000
-Message-ID: <548525.c5470769156@nixpkgs.nixlore.dev>
-In-Reply-To: <548525@nixpkgs.nixlore.dev>
-References: <548525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala: 0.56.18 -> 0.56.19
+Date: Mon, 31 Aug 2026 06:12:45 +0000
+Message-ID: <548397.c5474475023@nixpkgs.nixlore.dev>
+In-Reply-To: <548397@nixpkgs.nixlore.dev>
+References: <548397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548525#issuecomment-5470769156
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548397#issuecomment-5474475023
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7484
+Sorry about that. Opened https://github.com/NixOS/nixpkgs/pull/558253 to make sure we get pinged for future updates.
