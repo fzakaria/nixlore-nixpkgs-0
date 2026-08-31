@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darkly: 0.5.38 -> 0.5.39
-Date: Mon, 31 Aug 2026 05:26:12 +0000
-Message-ID: <558244.patch.e8457b5ce278@nixpkgs.nixlore.dev>
-In-Reply-To: <558244@nixpkgs.nixlore.dev>
-References: <558244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] installAgentSkills: init hook and convert various
+Date: Mon, 31 Aug 2026 05:27:21 +0000
+Message-ID: <558216.rc3891928218@nixpkgs.nixlore.dev>
+In-Reply-To: <558216.rc3891542655@nixpkgs.nixlore.dev>
+References: <558216@nixpkgs.nixlore.dev> <558216.rc3891542655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558244/commits/e8457b5ce27837be3c7aff24d33eee92c085e427
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558216#discussion_r3891928218
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/darkly/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/hooks/installAgentSkills.section.md b/doc/hooks/installAgentSkills.section.md
+> @@ -0,0 +1,37 @@
+> +# `installAgentSkills` {#installAgentSkills}
+> +
+> +This hook automatically installs LLM agent skills into the proper location in `$out/share/skills/$pname/$skill/`.
 
-diff --git a/pkgs/by-name/da/darkly/package.nix b/pkgs/by-name/da/darkly/package.nix
-index 992bd1a12c02..efffe57bfddc 100644
---- a/pkgs/by-name/da/darkly/package.nix
-+++ b/pkgs/by-name/da/darkly/package.nix
-@@ -10,13 +10,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "darkly";
--  version = "0.5.38";
-+  version = "0.5.39";
- 
-   src = fetchFromGitHub {
-     owner = "Bali10050";
-     repo = "Darkly";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-u12imjPk4ZhOen/PgnLiNPML+5NmuKO0Ja4wQKU/Y8E=";
-+    hash = "sha256-a2+yPzqXAlnErn1KGW28UBlqapBmySvLPWOskVFB/Hg=";
-   };
- 
-   nativeBuildInputs = [
+sure, I'll add a note.
