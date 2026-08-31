@@ -1,49 +1,49 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libretroPackages: add meta.{hydraPlatforms,platforms}
-Date: Mon, 31 Aug 2026 15:18:04 +0000
-Message-ID: <558439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libretroPackages: add meta.{hydraPlatforms,platforms}
+Date: Mon, 31 Aug 2026 15:18:05 +0000
+Message-ID: <558439.patch.2de6a0c0b2c3@nixpkgs.nixlore.dev>
+In-Reply-To: <558439@nixpkgs.nixlore.dev>
+References: <558439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558439/commits/2de6a0c0b2c3b922097c8c91791107fd18069f61
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is to workaround `@nixpkgs-merge-bot` validations.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558439
-base-commit: 1e5b45683f40755c3475539c27900cabd9a6c44c
+ pkgs/by-name/li/libretroPackages/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/li/libretroPackages/package.nix b/pkgs/by-name/li/libretroPackages/package.nix
+index 3fea67669375..7da626224340 100644
+--- a/pkgs/by-name/li/libretroPackages/package.nix
++++ b/pkgs/by-name/li/libretroPackages/package.nix
+@@ -15,16 +15,19 @@ stdenvNoCC.mkDerivation {
+   dontUnpack = true;
+ 
+   installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-
+-    runHook postInstall
++    echo >&2 "'libretroPackages' is a package set, not an installable package."
++    echo >&2 "Use an individual core instead, e.g., 'libretro.mgba'."
++    exit 1
+   '';
+ 
+   meta = {
+     description = "Dummy package for the libretro package set";
+-    platforms = [ ];
++    hydraPlatforms = [ ];
++    # XXX: nixpkgs-merge-bot needs this package to evaluate clearly to allow
++    # the individual cores to be merged, and that members that want to merge
++    # via bot to be added to this list instead of each individual core.
++    platforms = lib.platforms.all;
+     teams = [ lib.teams.libretro ];
++    members = [ ];
+   };
+ }
