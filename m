@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lenovo-legion: 0.0.22-unstable-2026-08-21 -> 0.0.22-unstable-2026-08-28
-Date: Mon, 31 Aug 2026 22:02:45 +0000
-Message-ID: <558592.patch.97ff8588835f@nixpkgs.nixlore.dev>
-In-Reply-To: <558592@nixpkgs.nixlore.dev>
-References: <558592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] nixos/hddtemp: fix start script to work with strictShellChecks enabled
+Date: Mon, 31 Aug 2026 22:03:44 +0000
+Message-ID: <558593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558592/commits/97ff8588835fe0817e238c542bc35c1c10e4b716
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558593
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lenovo-legion/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #469112.
 
-diff --git a/pkgs/by-name/le/lenovo-legion/package.nix b/pkgs/by-name/le/lenovo-legion/package.nix
-index a43b91095cf0..7118836f0019 100644
---- a/pkgs/by-name/le/lenovo-legion/package.nix
-+++ b/pkgs/by-name/le/lenovo-legion/package.nix
-@@ -9,14 +9,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "lenovo-legion-app";
--  version = "0.0.22-unstable-2026-08-21";
-+  version = "0.0.22-unstable-2026-08-28";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "johnfanv2";
-     repo = "LenovoLegionLinux";
--    rev = "2539d5923076bebaee7db014930b22a666a1c5e9";
--    hash = "sha256-BbmPOwsQ/S+UQWI9103jDDunHA67xTJgpV+afQZDpH4=";
-+    rev = "3893e203332d60effea688a3043abd86046997ad";
-+    hash = "sha256-e/h/n4cYw/T+6iroF0SD564MNbi6aX+usVp0+e5LNak=";
-   };
- 
-   sourceRoot = "${src.name}/python/legion_linux";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558593
+base-commit: 0900211e63eda833a4ede9d95c4ce664841ad086
