@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.exrex: 0.11.0 -> 0.12.0
-Date: Wed, 26 Aug 2026 12:10:25 +0000
-Message-ID: <515155.closed.1787746225@nixpkgs.nixlore.dev>
-In-Reply-To: <515155@nixpkgs.nixlore.dev>
-References: <515155@nixpkgs.nixlore.dev>
+Subject: Re: Split outputs across nixpkgs to shrink runtime closures
+Date: Mon, 31 Aug 2026 14:01:18 +0000
+Message-ID: <515268.c5479464454@nixpkgs.nixlore.dev>
+In-Reply-To: <515268@nixpkgs.nixlore.dev>
+References: <515268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515155
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/515268#issuecomment-5479464454
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/conventions-for-service-modules/79706/10
