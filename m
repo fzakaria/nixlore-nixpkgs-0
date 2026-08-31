@@ -1,47 +1,51 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] binutils-unwrapped.plugin-api-header: enable strictDeps, enable structuredAttrs
-Date: Mon, 31 Aug 2026 17:29:26 +0000
-Message-ID: <558478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] binutils-unwrapped.plugin-api-header: enable strictDeps, enable structuredAttrs
+Date: Mon, 31 Aug 2026 17:29:27 +0000
+Message-ID: <558478.patch.090ab095fa3a@nixpkgs.nixlore.dev>
+In-Reply-To: <558478@nixpkgs.nixlore.dev>
+References: <558478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558478/commits/090ab095fa3a73e70d8595653a82261a28f97747
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558478
-base-commit: 3c1d3e38e09c2539433985575ca19555f49df25c
+ .../tools/misc/binutils/default.nix           | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 60ee7b916d5f..30afe28c4a53 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -344,14 +344,20 @@ stdenv.mkDerivation (finalAttrs: {
+     # The plugin API is not a function of any targets. Expose it separately,
+     # currently only used by LLVM for enabling BFD to do LTO with LLVM bitcode.
+     # (Tar will exit with an error if there are no matches).
+-    plugin-api-header = runCommand "libbfd-plugin-api-header" { } ''
+-      mkdir -p $out
+-      tar --directory=$out \
+-      --extract \
+-      --file=${finalAttrs.src} \
+-      --strip-components=1 \
+-        --wildcards '*'/include/plugin-api.h
+-    '';
++    plugin-api-header =
++      runCommand "libbfd-plugin-api-header"
++        {
++          strictDeps = true;
++          __structuredAttrs = true;
++        }
++        ''
++          mkdir -p $out
++          tar --directory=$out \
++          --extract \
++          --file=${finalAttrs.src} \
++          --strip-components=1 \
++            --wildcards '*'/include/plugin-api.h
++        '';
+   };
+ 
+   __structuredAttrs = true;
