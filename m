@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] opengist: 1.15.1 -> 1.15.2
-Date: Mon, 31 Aug 2026 21:24:23 +0000
-Message-ID: <558497.merged.1788211463@nixpkgs.nixlore.dev>
-In-Reply-To: <558497@nixpkgs.nixlore.dev>
-References: <558497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dirsearch: 0.4.3 -> 0.5.0
+Date: Mon, 31 Aug 2026 21:24:30 +0000
+Message-ID: <558553.c5484813229@nixpkgs.nixlore.dev>
+In-Reply-To: <558553@nixpkgs.nixlore.dev>
+References: <558553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558497
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558553#issuecomment-5484813229
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8447f8e34815e55d1ecad1f8d6866927887dcd9e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558553`
+Commit: `ee059b09ced627fb5c5d2d1e3107a6261ea79957`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.dirsearch
+- python314Packages.dirsearch
