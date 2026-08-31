@@ -1,15 +1,34 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ak2k" <ak2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] r2modman: 3.2.18 -> 3.2.20
-Date: Mon, 31 Aug 2026 20:57:52 +0000
-Message-ID: <556060.c5484465774@nixpkgs.nixlore.dev>
-In-Reply-To: <556060@nixpkgs.nixlore.dev>
-References: <556060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
+Date: Mon, 31 Aug 2026 21:35:30 +0000
+Message-ID: <556272.c5484959225@nixpkgs.nixlore.dev>
+In-Reply-To: <556272@nixpkgs.nixlore.dev>
+References: <556272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556060#issuecomment-5484465774
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#issuecomment-5484959225
+X-GitHub-Login: ak2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh sorry I totally forgot about this PR. I couldn't test launching games as my Steam is currently borked. I think `pnpm prune --prod` should do the trick. Thanks for noticing!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556272 --package antigravity-cli --package amp-cli --package droidmote --package msecli --package unison-ucm --package android-cli --package powershell --package pulumi-bin`
+Commit: `1f36808cb18722e737b1c7d70ff0d43b28da9e21`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- amp-cli
+- android-cli
+- antigravity-cli
+- droidmote
+- msecli
+- powershell
+- pulumi-bin
+- unison-ucm
