@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Brian McGee" <brian@bmcgee.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] treefmt: 2.5.0 -> 2.6.0
-Date: Mon, 31 Aug 2026 19:29:18 +0000
-Message-ID: <558512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treefmt: 2.5.0 -> 2.6.0
+Date: Mon, 31 Aug 2026 19:29:19 +0000
+Message-ID: <558512.patch.63dcb60c61ed@nixpkgs.nixlore.dev>
+In-Reply-To: <558512@nixpkgs.nixlore.dev>
+References: <558512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558512/commits/63dcb60c61ede1e51c1d24b9ad21b83b5d16519e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558500.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 0da5a7f649f910a6d26c8cfb521d20c0b05348f0)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558512
-base-commit: 9954a02b4dde303369be154ba829554b2b366617
+ pkgs/by-name/tr/treefmt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/tr/treefmt/package.nix b/pkgs/by-name/tr/treefmt/package.nix
+index 4f78a463fdd6..ca2942fa502f 100644
+--- a/pkgs/by-name/tr/treefmt/package.nix
++++ b/pkgs/by-name/tr/treefmt/package.nix
+@@ -8,16 +8,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "treefmt";
+-  version = "2.5.0";
++  version = "2.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "numtide";
+     repo = "treefmt";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-aZzbw5dQGLNqvfENNX6dtkxgjjMeL53l4mIeVpQpprA=";
++    hash = "sha256-WWAK8DxJNoNONDX/Lyak4PkvetVTKPtUtwg2LS7Qe6s=";
+   };
+ 
+-  vendorHash = "sha256-FoXzUsioqTcdtNNKL9X9MhCXysH+bxabITqOUd+bmHE=";
++  vendorHash = "sha256-0lYflU2o+hGDGhGzRZIeZy9fv0X58Foqgu0E4lZtwB4=";
+ 
+   subPackages = [ "." ];
+ 
