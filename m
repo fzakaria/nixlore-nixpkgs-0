@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasticscm-client-core-unwrapped: 11.0.16.10350 -> 11.0.16.10371
-Date: Mon, 31 Aug 2026 18:09:30 +0000
-Message-ID: <556541.merged.1788199770@nixpkgs.nixlore.dev>
-In-Reply-To: <556541@nixpkgs.nixlore.dev>
-References: <556541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] s-tui: 1.4.0 -> 1.5.0
+Date: Mon, 31 Aug 2026 18:09:31 +0000
+Message-ID: <556302.r5069663437@nixpkgs.nixlore.dev>
+In-Reply-To: <556302@nixpkgs.nixlore.dev>
+References: <556302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556302#pullrequestreview-5069663437
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f1feb8373c79833983cae40ceac390caea1dff4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
