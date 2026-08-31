@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opengist: 1.15.1 -> 1.15.2
-Date: Mon, 31 Aug 2026 18:41:55 +0000
-Message-ID: <558099.c5482847231@nixpkgs.nixlore.dev>
-In-Reply-To: <558099@nixpkgs.nixlore.dev>
-References: <558099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] yanic: 1.8.3 -> 1.9.0
+Date: Mon, 31 Aug 2026 18:42:57 +0000
+Message-ID: <558487.merged.1788201777@nixpkgs.nixlore.dev>
+In-Reply-To: <558487@nixpkgs.nixlore.dev>
+References: <558487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558099#issuecomment-5482847231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558487
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #558497
+Merged into release-26.05 as fec036ce627f4df05d346c19b00a9891ccfe55fd.
