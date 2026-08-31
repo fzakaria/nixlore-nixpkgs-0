@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hashicorp_azurerm: 5.0.1 -> 5.3.0
-Date: Mon, 31 Aug 2026 08:37:49 +0000
-Message-ID: <558296.patch.45f832030152@nixpkgs.nixlore.dev>
-In-Reply-To: <558296@nixpkgs.nixlore.dev>
-References: <558296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] h: modernize
+Date: Mon, 31 Aug 2026 08:39:07 +0000
+Message-ID: <558132.merged.1788165547@nixpkgs.nixlore.dev>
+In-Reply-To: <558132@nixpkgs.nixlore.dev>
+References: <558132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558296/commits/45f8320301525371a3091f22caaa700544f53a5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558132
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4d10c7882ec8..79fa6ee91807 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -544,11 +544,11 @@
-     "vendorHash": null
-   },
-   "hashicorp_azurerm": {
--    "hash": "sha256-iskhDSt6pjQjdiqhlVd7PmOewTduOxRL9KWPoIHKLLU=",
-+    "hash": "sha256-WD/xcpyF5TEw0k19muyw8Y5U62ozGvPyk7dONEtapI4=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/azurerm",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-azurerm",
--    "rev": "v5.0.1",
-+    "rev": "v5.3.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+Merged into master as 360eb6ca8a4b36986d8729afe3c249697e56d89f.
