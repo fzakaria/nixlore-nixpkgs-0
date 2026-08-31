@@ -1,15 +1,24 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] signal-desktop: 8.24.0 -> 8.25.0
-Date: Mon, 31 Aug 2026 05:38:23 +0000
-Message-ID: <558157.merged.1788154703@nixpkgs.nixlore.dev>
-In-Reply-To: <558157@nixpkgs.nixlore.dev>
-References: <558157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] gajim: 2.5.0 -> 2.6.0
+Date: Mon, 31 Aug 2026 05:39:04 +0000
+Message-ID: <558245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558157
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558245
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7c60c5efd9e16a8ed23dd6f7282dc7a9b764b466.
+Bot-based backport to `release-26.05`, triggered by a label in #557553.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558245
+base-commit: 7c60c5efd9e16a8ed23dd6f7282dc7a9b764b466
