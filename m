@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-ping-exporter: 1.2.1 -> 1.2.3
-Date: Mon, 31 Aug 2026 19:09:13 +0000
-Message-ID: <557283.r5070198371@nixpkgs.nixlore.dev>
-In-Reply-To: <557283@nixpkgs.nixlore.dev>
-References: <557283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-metricsdrilldown-app: 2.5.0 -> 2.5.1
+Date: Mon, 31 Aug 2026 19:10:33 +0000
+Message-ID: <557164.r5070208267@nixpkgs.nixlore.dev>
+In-Reply-To: <557164@nixpkgs.nixlore.dev>
+References: <557164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557283#pullrequestreview-5070198371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557164#pullrequestreview-5070208267
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
