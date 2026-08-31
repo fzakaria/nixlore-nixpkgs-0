@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mieru: 3.35.0 -> 3.36.0
-Date: Mon, 31 Aug 2026 18:17:43 +0000
-Message-ID: <556312.merged.1788200263@nixpkgs.nixlore.dev>
-In-Reply-To: <556312@nixpkgs.nixlore.dev>
-References: <556312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dendropy: 5.0.11 -> 5.0.13
+Date: Mon, 31 Aug 2026 18:18:41 +0000
+Message-ID: <556228.r5069743396@nixpkgs.nixlore.dev>
+In-Reply-To: <556228@nixpkgs.nixlore.dev>
+References: <556228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556228#pullrequestreview-5069743396
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6424fd157b4cfbcc2bb027d0731c1c45af9bdd38.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
