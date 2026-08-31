@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "emilioziniades" <emilioziniades@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] maintainers: remove steamwalker
-Date: Mon, 31 Aug 2026 09:03:12 +0000
-Message-ID: <552267.c5476143263@nixpkgs.nixlore.dev>
-In-Reply-To: <552267@nixpkgs.nixlore.dev>
-References: <552267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: re-add server
+Date: Mon, 31 Aug 2026 11:01:20 +0000
+Message-ID: <552347.c5477383393@nixpkgs.nixlore.dev>
+In-Reply-To: <552347@nixpkgs.nixlore.dev>
+References: <552347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552267#issuecomment-5476143263
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552347#issuecomment-5477383393
+X-GitHub-Login: emilioziniades
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Failed due to https://github.com/NixOS/nixpkgs/pull/551833 but that is not backportable due to breaking changes.
-
-I guess we can live with this maintainer entry in stable. No action needed.
+I would say let's get this PR merged as-is, since `cook server` being unavailable is not ideal
