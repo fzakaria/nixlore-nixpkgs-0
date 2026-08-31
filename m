@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] centrifugo: 6.9.2 -> 6.9.3
-Date: Mon, 31 Aug 2026 08:34:18 +0000
-Message-ID: <558294.patch.e9c3744c7218@nixpkgs.nixlore.dev>
-In-Reply-To: <558294@nixpkgs.nixlore.dev>
-References: <558294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openshell 0.0.36 -> 0.0.116
+Date: Mon, 31 Aug 2026 08:34:25 +0000
+Message-ID: <558109.rc3892883355@nixpkgs.nixlore.dev>
+In-Reply-To: <558109.patch.d07f35fa448b@nixpkgs.nixlore.dev>
+References: <558109@nixpkgs.nixlore.dev> <558109.patch.d07f35fa448b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558294/commits/e9c3744c72183afa9b7fc85fef26e3bafb87eab9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558109#discussion_r3892883355
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ce/centrifugo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/op/openshell/package.nix b/pkgs/by-name/op/openshell/package.nix
+> @@ -41,7 +41,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        --replace-fail 'version = "0.0.0"' 'version = "${finalAttrs.version}"'
+>      # only build openshell-cli crate
+>      substituteInPlace Cargo.toml \
+> -      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli"]'
+> +      --replace-fail 'members = ["crates/*"]' 'members = ["crates/openshell-cli", "crates/openshell-server"]'
+> +  '';
+> +
+> +  postInstall = ''
 
-diff --git a/pkgs/by-name/ce/centrifugo/package.nix b/pkgs/by-name/ce/centrifugo/package.nix
-index 37b15ee9787f..b392ca3cf8dc 100644
---- a/pkgs/by-name/ce/centrifugo/package.nix
-+++ b/pkgs/by-name/ce/centrifugo/package.nix
-@@ -16,16 +16,16 @@ let
- in
- buildGoModule (finalAttrs: {
-   pname = "centrifugo";
--  version = "6.9.2";
-+  version = "6.9.3";
- 
-   src = fetchFromGitHub {
-     owner = "centrifugal";
-     repo = "centrifugo";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rNh2fM+/j6/br1Cz1m3OxA3mi+TmaMjms2fgAr+4IA4=";
-+    hash = "sha256-VGD2sOcnEnUC4p3sNGBf231/N98lyLKWvTTBu9JAqqI=";
-   };
- 
--  vendorHash = "sha256-zAXXsfV8Av5D7nCl7tRLIBW/HmzXgZyokNsC/c6+Ssg=";
-+  vendorHash = "sha256-DeimAevGCOlu74bgZdOE4/SCbTo3TXS12CqZRhk94/s=";
- 
-   ldflags = [
-     "-s"
+This would install systemd unit on darwin too, consider gating it with `lib.optionalString stdenv.hostPlatform.isLinux`.
