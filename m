@@ -1,17 +1,27 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.licenses: Add cwe-tou as a license.
-Date: Mon, 31 Aug 2026 03:00:49 +0000
-Message-ID: <557991.r5062802118@nixpkgs.nixlore.dev>
-In-Reply-To: <557991@nixpkgs.nixlore.dev>
-References: <557991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-if-email-exists: init at 0.11.7
+Date: Mon, 31 Aug 2026 03:02:34 +0000
+Message-ID: <558032.rc3891427924@nixpkgs.nixlore.dev>
+In-Reply-To: <558032.patch.75157248e25c@nixpkgs.nixlore.dev>
+References: <558032@nixpkgs.nixlore.dev> <558032.patch.75157248e25c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557991#pullrequestreview-5062802118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558032#discussion_r3891427924
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ch/check-if-email-exists/package.nix b/pkgs/by-name/ch/check-if-email-exists/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +
+> +  env.OPENSSL_NO_VENDOR = 1;
+> +
+> +  checkFlags = [
+> +    "--skip=smtp::tests::should_timeout"
+> +    "--skip=tests::test_input_foo_bar_baz"
+> +  ];
+> +
 
-tbh I really dislike adding every license to our licenses list. I think for one-off license requirements its much better to just use unfree
+perhaps we can add a lil `versionCheckHook`?
