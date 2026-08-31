@@ -1,15 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: 0.33.1 -> 0.34.0
-Date: Mon, 31 Aug 2026 09:00:40 +0000
-Message-ID: <557665.merged.1788166840@nixpkgs.nixlore.dev>
-In-Reply-To: <557665@nixpkgs.nixlore.dev>
-References: <557665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] various: gnome-circle 2026-08-29 updates
+Date: Mon, 31 Aug 2026 09:11:25 +0000
+Message-ID: <557740.rc3893110637@nixpkgs.nixlore.dev>
+In-Reply-To: <557740.patch.72402b97d81b@nixpkgs.nixlore.dev>
+References: <557740@nixpkgs.nixlore.dev> <557740.patch.72402b97d81b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557665
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557740#discussion_r3893110637
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37cb0d842842aba5fa663afeb00eaa7b091329d1.
+> diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
+> @@ -68,10 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      changelog = "https://github.com/bragefuglseth/keypunch/releases/tag/v${finalAttrs.version}";
+>      license = lib.licenses.gpl3Plus;
+>      mainProgram = "keypunch";
+> -    maintainers = with lib.maintainers; [
+> -      tomasajt
+> -      getchoo
+> -    ];
+> +    maintainers = with lib.maintainers; [ tomasajt ];
+
+Removing a maintainer shall not be considered a cleanup! Did you discuss this with @getchoo? Also, I'd advise to keep the 1 line per maintainer, especially if this list should be edited in the future.
