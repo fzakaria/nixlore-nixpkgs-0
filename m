@@ -1,39 +1,50 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "LinuxWhatA" <LinuxWhatA@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] worktrunk: move stale $HOME comment
-Date: Mon, 31 Aug 2026 02:13:38 +0000
-Message-ID: <558216.patch.172f42efb7c3@nixpkgs.nixlore.dev>
-In-Reply-To: <558216@nixpkgs.nixlore.dev>
-References: <558216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma-applet-netspeed-widget: init at 3.1
+Date: Mon, 31 Aug 2026 02:15:22 +0000
+Message-ID: <558217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558216/commits/172f42efb7c3caf21c60da30a94b002d20026398
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558217
+X-GitHub-Login: LinuxWhatA
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wo/worktrunk/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Plasma 5 and 6 widget that displays the currently used network bandwidth
+https://github.com/dfaust/plasma-applet-netspeed-widget
 
-diff --git a/pkgs/by-name/wo/worktrunk/package.nix b/pkgs/by-name/wo/worktrunk/package.nix
-index 46c4653b75d6..a1ab063cf5bc 100644
---- a/pkgs/by-name/wo/worktrunk/package.nix
-+++ b/pkgs/by-name/wo/worktrunk/package.nix
-@@ -33,6 +33,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   nativeBuildInputs = [
-     installShellFiles
-     installAgentSkills
-+    # wt reads config from $HOME when generating completions
-     writableTmpDirAsHomeHook
-   ];
- 
-@@ -43,8 +44,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     installSkill skills/wt-switch-create worktrunk
-   ''
-   + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--
--    # wt reads config from $HOME; provide a throwaway dir so it doesn't fail.
-     installShellCompletion --cmd wt \
-       --bash <($out/bin/wt config shell completions bash) \
-       --fish <($out/bin/wt config shell completions fish) \
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558217
+base-commit: 0dda6ad393229d57fdecd78b61815ec4da0db36b
