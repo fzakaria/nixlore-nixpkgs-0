@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Cameron Brown" <me@cbrxyz.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] beancount: 3.2.0 -> 3.2.3, fava: 1.30.12 -> 1.30.13
-Date: Mon, 31 Aug 2026 18:52:31 +0000
-Message-ID: <558502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] beancount: 3.2.0 -> 3.2.3
+Date: Mon, 31 Aug 2026 18:52:32 +0000
+Message-ID: <558502.patch.9741d212818e@nixpkgs.nixlore.dev>
+In-Reply-To: <558502@nixpkgs.nixlore.dev>
+References: <558502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558502/commits/9741d212818ea0afa8e6ac1ca68eaf8b8cfbb65a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #523226.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 88e9b2dfd225e25c25768635baedb8cfaa553b31)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558502
-base-commit: 9954a02b4dde303369be154ba829554b2b366617
+ .../python-modules/beancount/default.nix      | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/python-modules/beancount/default.nix b/pkgs/development/python-modules/beancount/default.nix
+index cc2b0bafc2dc..30c70abcf82b 100644
+--- a/pkgs/development/python-modules/beancount/default.nix
++++ b/pkgs/development/python-modules/beancount/default.nix
+@@ -16,7 +16,7 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "3.2.0";
++  version = "3.2.3";
+   pname = "beancount";
+   pyproject = true;
+ 
+@@ -24,21 +24,15 @@ buildPythonPackage rec {
+     owner = "beancount";
+     repo = "beancount";
+     tag = version;
+-    hash = "sha256-XWTgaBvB4/SONL44afvprZwJUVrkoda5XLGNxad0kec=";
++    hash = "sha256-WM8SM2ZHphafzXHyVi4Fo9tgsClAnmLsZKZUsf2Twmg=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "accept-date-range-error-message-from-py3.14";
+-      url = "https://salsa.debian.org/python-team/packages/beancount/-/raw/debian/sid/debian/patches/0003-Accept-date-range-error-message-from-py3.14.patch";
+-      hash = "sha256-wqMTGSi4Gn5VADjV4MjZhFNWB3ThUhxvLYK7sentScQ=";
+-    })
+-    (fetchpatch2 {
+-      name = "skip-ref-count-test-with-py3.14";
+-      url = "https://salsa.debian.org/python-team/packages/beancount/-/raw/debian/sid/debian/patches/0004-Skip-refcount-test-with-py3.14.patch";
+-      hash = "sha256-6P9xe15WBGaWpVYB2HfGfFHLMMmGkfnDwdjdktlSNxk=";
+-    })
+-  ];
++  postPatch = ''
++    # We don't need the python binary wrappers, since we provide them via nativeBuildInputs
++    substituteInPlace pyproject.toml \
++      --replace-fail "'flex-bin ; sys_platform == \"linux\" or sys_platform == \"darwin\"'," "" \
++      --replace-fail "'bison-bin ; sys_platform == \"linux\" or sys_platform == \"darwin\"'," ""
++  '';
+ 
+   build-system = [
+     meson
