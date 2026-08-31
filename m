@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xarray-einstats: 0.10.0 -> 0.11.0
-Date: Mon, 31 Aug 2026 22:43:19 +0000
-Message-ID: <558583.c5485764356@nixpkgs.nixlore.dev>
-In-Reply-To: <558583@nixpkgs.nixlore.dev>
-References: <558583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.avwx-engine: 1.9.8 -> 1.9.9
+Date: Mon, 31 Aug 2026 22:43:21 +0000
+Message-ID: <558571.c5485764757@nixpkgs.nixlore.dev>
+In-Reply-To: <558571@nixpkgs.nixlore.dev>
+References: <558571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558583#issuecomment-5485764356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558571#issuecomment-5485764757
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558583`
-Commit: `ede135e85ba080e480bbfb4c15105916e2a9cd69`
+Command: `nixpkgs-review pr 558571`
+Commit: `ce3636b3d1a984caa7e4939f127816a415380262`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 2 packages built:
 
-- python313Packages.arviz
-- python313Packages.arviz-plots
-- python313Packages.bambi
-- python313Packages.corner
-- python313Packages.nutpie
-- python313Packages.pymc
-- python313Packages.xarray-einstats
-- python314Packages.arviz
-- python314Packages.arviz-plots
-- python314Packages.corner
-- python314Packages.pymc
-- python314Packages.xarray-einstats
+- python313Packages.avwx-engine
+- python314Packages.avwx-engine
