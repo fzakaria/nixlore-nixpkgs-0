@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qbz: 1.2.15 -> 2.0.2
-Date: Mon, 31 Aug 2026 06:23:48 +0000
-Message-ID: <542241.merged.1788157428@nixpkgs.nixlore.dev>
-In-Reply-To: <542241@nixpkgs.nixlore.dev>
-References: <542241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: support aarch64-darwin
+Date: Mon, 31 Aug 2026 17:51:34 +0000
+Message-ID: <542339.c5482272006@nixpkgs.nixlore.dev>
+In-Reply-To: <542339@nixpkgs.nixlore.dev>
+References: <542339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542241
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542339#issuecomment-5482272006
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3f0e4c5c8a4f3fb3c4f263ac5ddc621f24f82472.
+Thanks @zh4ngx — pulled in your clean rebase onto master (4.3.73) with the prefetched Darwin hash, and invited you as a collaborator on my fork with write access.
+
+Force-pushed `beeper-aarch64-darwin` onto current master (Linux hashes unchanged; Darwin zip hash verified). CI is green.
