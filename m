@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_minizinc:_2.10.0_=E2=86=92?= =?utf-8?q?_2.10.1?=
-Date: Mon, 31 Aug 2026 14:07:45 +0000
-Message-ID: <558411@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_minizinc:_2.10.0_=E2=86=92_2.10.1?=
+Date: Mon, 31 Aug 2026 14:07:46 +0000
+Message-ID: <558411.patch.b819bb1c5daa@nixpkgs.nixlore.dev>
+In-Reply-To: <558411@nixpkgs.nixlore.dev>
+References: <558411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558411/commits/b819bb1c5daa1f5389d8b3e8e19befd63eb01827
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558252.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 93a1f228f2a5d5f65a5d1312931485ff73d52bfa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558411
-base-commit: 68777210cd7f124b02e334e03cd366117355ab0b
+ pkgs/by-name/mi/minizinc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/minizinc/package.nix b/pkgs/by-name/mi/minizinc/package.nix
+index 5bf1b75350e7..dbba9e4c1740 100644
+--- a/pkgs/by-name/mi/minizinc/package.nix
++++ b/pkgs/by-name/mi/minizinc/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "minizinc";
+-  version = "2.10.0";
++  version = "2.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "MiniZinc";
+     repo = "libminizinc";
+     tag = finalAttrs.version;
+-    hash = "sha256-pQsH0ofXPW52CnhH2qO9XmFGO8rGxojCNxRNIGiemmU=";
++    hash = "sha256-FYXofYaAGYMIlzwQV2rP+1Sv8OYbaqH4jHzB4J4c8G4=";
+   };
+ 
+   nativeBuildInputs = [
