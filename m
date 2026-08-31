@@ -1,17 +1,51 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/github-script: convert to ES modules
-Date: Mon, 31 Aug 2026 20:04:20 +0000
-Message-ID: <558135.rc3897931622@nixpkgs.nixlore.dev>
-In-Reply-To: <558135.patch.eb501c45ae84@nixpkgs.nixlore.dev>
-References: <558135@nixpkgs.nixlore.dev> <558135.patch.eb501c45ae84@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] noctalia-greeter: 1.2.1 -> 1.3.0
+Date: Mon, 31 Aug 2026 20:04:56 +0000
+Message-ID: <558523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558135#discussion_r3897931622
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558523
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/github-script/supportedBranches.js b/ci/github-script/supportedBranches.js
+Automatic update by [nix-update](https://github.com/Mic92/nix-update).
 
-Should moving this file into `ci/github-script` be a separate commit? I don't follow how it relates to using ESM 🙂
+Changelog: https://github.com/noctalia-dev/noctalia-greeter/compare/v1.2.1...v1.3.0
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558523
+base-commit: d7d5012a4a0351efc9c35f6958cbc8347f42958c
