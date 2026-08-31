@@ -1,31 +1,34 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "sjcobb2022" <sjcobb2022@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/systemd-networkd-vrf: fix race when checking routing tables
-Date: Mon, 31 Aug 2026 21:38:27 +0000
-Message-ID: <558121.rc3898609221@nixpkgs.nixlore.dev>
-In-Reply-To: <558121.patch.79d02968222b@nixpkgs.nixlore.dev>
-References: <558121@nixpkgs.nixlore.dev> <558121.patch.79d02968222b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgactive: 2.1.8 -> 2.1.9
+Date: Mon, 31 Aug 2026 21:39:43 +0000
+Message-ID: <558554.c5485013670@nixpkgs.nixlore.dev>
+In-Reply-To: <558554@nixpkgs.nixlore.dev>
+References: <558554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558121#discussion_r3898609221
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558554#issuecomment-5485013670
+X-GitHub-Login: sjcobb2022
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/systemd-networkd-vrf.nix b/nixos/tests/systemd-networkd-vrf.nix
-> @@ -146,6 +146,14 @@ in
-> [...]
-> +        # network.target does not wait for networkd to finish configuring
-> +        # the links, so the routes may not be installed yet.
-> +        def configured(dev):
-> +            status = json.loads(client.succeed(f"networkctl status --json=short {dev}"))
-> +            return status["AdministrativeState"] == "configured"
-> +
-> +        for dev in ["vrf1", "vrf2", "eth1", "eth2"]:
-> +            retry(lambda _, dev=dev: configured(dev))
+## `nixpkgs-review` result
 
-I have no idea what that means. But this much simple thing works just as well:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-            retry(lambda _: configured(dev))
-```
+Command: `nixpkgs-review pr 558554`
+Commit: `a83e1ef70fecdde53ddff8062da0ba7bf0cfa3fc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql14Packages.pgactive
+- postgresql15Packages.pgactive
+- postgresql16Packages.pgactive
+- postgresql17Packages.pgactive
+- postgresqlPackages.pgactive (postgresql18Packages.pgactive)
+- postgresql19Packages.pgactive
+
+Doing some minimal testing on local deployment as well
