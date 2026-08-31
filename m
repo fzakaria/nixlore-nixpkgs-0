@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.huaweicloud_huaweicloud: 1.97.1 -> 1.97.2
+Subject: [PATCH 1/1] age: 1.3.1 -> 1.3.2
 Date: Mon, 31 Aug 2026 16:44:26 +0000
-Message-ID: <558468.patch.504b64f437ba@nixpkgs.nixlore.dev>
-In-Reply-To: <558468@nixpkgs.nixlore.dev>
-References: <558468@nixpkgs.nixlore.dev>
+Message-ID: <558469.patch.77074cdc1366@nixpkgs.nixlore.dev>
+In-Reply-To: <558469@nixpkgs.nixlore.dev>
+References: <558469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558468/commits/504b64f437ba12ad4ba4e2bc25b207fc13ff2a29
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558469/commits/77074cdc13660dc1a0b498c6d1e6feabe727bc98
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/FiloSottile/age/releases/tag/v1.3.2
+Diff: https://github.com/FiloSottile/age/compare/v1.3.1...v1.3.2
+(cherry picked from commit 6b578c3dd672a2f4fc81225f8275661fdf3c8336)
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ag/age/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 4d10c7882ec8..6791ae8a067c 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -733,11 +733,11 @@
-     "vendorHash": "sha256-s9tdthUzIdisP0XB9V+HGlWgZCXnOodz9Atu/XyDKf4="
-   },
-   "huaweicloud_huaweicloud": {
--    "hash": "sha256-pnFGM0zUCZ/47zmOblKHtRYuS+QxBSN6vnhAdYAiQaY=",
-+    "hash": "sha256-ncTEM+7zS5P2fhXcB0wa8NatbJg9g2XHm2FGWqp6jx8=",
-     "homepage": "https://registry.terraform.io/providers/huaweicloud/huaweicloud",
-     "owner": "huaweicloud",
-     "repo": "terraform-provider-huaweicloud",
--    "rev": "v1.97.1",
-+    "rev": "v1.97.2",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/by-name/ag/age/package.nix b/pkgs/by-name/ag/age/package.nix
+index ecbb1d9d5309..679e1b12ac9c 100644
+--- a/pkgs/by-name/ag/age/package.nix
++++ b/pkgs/by-name/ag/age/package.nix
+@@ -18,16 +18,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "age";
+-  version = "1.3.1";
++  version = "1.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "FiloSottile";
+     repo = "age";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Qs/q3zQYV0PukABBPf/aU5V1oOhw95NG6K301VYJk8A=";
++    hash = "sha256-A1VUzovKWxwelSc9/xofBwTfbRil9t75fRavb5p2JlA=";
+   };
+ 
+-  vendorHash = "sha256-iVDkYXXR2pXlUVywPgVRNMORxOOEhAmzpSM0xqSQMSQ=";
++  vendorHash = "sha256-cNh9U7OjoxewskX/+Ezln+U7p44g2h+Zx1dVKAaK6Ww=";
+ 
+   ldflags = [
+     "-s"
