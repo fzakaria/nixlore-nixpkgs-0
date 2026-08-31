@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-themes.catppuccin: init at 2.1.3
-Date: Mon, 31 Aug 2026 20:23:43 +0000
-Message-ID: <558312.merged.1788207823@nixpkgs.nixlore.dev>
-In-Reply-To: <558312@nixpkgs.nixlore.dev>
-References: <558312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] treefmt: 2.5.0 -> 2.6.0
+Date: Mon, 31 Aug 2026 20:25:20 +0000
+Message-ID: <558512.merged.1788207920@nixpkgs.nixlore.dev>
+In-Reply-To: <558512@nixpkgs.nixlore.dev>
+References: <558512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558312
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558512
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53c37fcf73b42c19f80392f2e64c6d502851b292.
+Merged into release-26.05 as 7559719cec70145da21bc3195894dbe017103048.
