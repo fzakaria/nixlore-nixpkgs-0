@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-lokiexplore-app: 2.5.1 -> 2.5.2
-Date: Mon, 31 Aug 2026 22:00:56 +0000
-Message-ID: <558079.merged.1788213656@nixpkgs.nixlore.dev>
-In-Reply-To: <558079@nixpkgs.nixlore.dev>
-References: <558079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-workflows: 2.23.2 -> 2.23.3
+Date: Mon, 31 Aug 2026 22:04:10 +0000
+Message-ID: <558457.merged.1788213850@nixpkgs.nixlore.dev>
+In-Reply-To: <558457@nixpkgs.nixlore.dev>
+References: <558457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558079
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558457
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 436b1e4a05b03407fb9187c5a494695651f65c5a.
+Merged into master as e3ead570b69373adeb4b60466aaf2cc527941d39.
