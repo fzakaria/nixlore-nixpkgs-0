@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.queuelib: 1.9.0 -> 1.10.0
-Date: Mon, 31 Aug 2026 19:00:53 +0000
-Message-ID: <557303.r5070129787@nixpkgs.nixlore.dev>
-In-Reply-To: <557303@nixpkgs.nixlore.dev>
-References: <557303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coroot: 1.24.5 -> 1.25.0
+Date: Mon, 31 Aug 2026 19:01:29 +0000
+Message-ID: <557308.r5070134889@nixpkgs.nixlore.dev>
+In-Reply-To: <557308@nixpkgs.nixlore.dev>
+References: <557308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557303#pullrequestreview-5070129787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557308#pullrequestreview-5070134889
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
