@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] scs: 3.2.11 -> 3.3.0
-Date: Mon, 31 Aug 2026 09:53:34 +0000
-Message-ID: <558267.merged.1788170014@nixpkgs.nixlore.dev>
-In-Reply-To: <558267@nixpkgs.nixlore.dev>
-References: <558267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleet: 4.82.2 -> 4.90.1
+Date: Mon, 31 Aug 2026 09:54:32 +0000
+Message-ID: <558165.merged.1788170072@nixpkgs.nixlore.dev>
+In-Reply-To: <558165@nixpkgs.nixlore.dev>
+References: <558165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558267
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558165
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e0e996e7fbd5f8499f5379c850506f87f8e613e7.
+Merged into master as ba6e9b6bec6a503bb71307047428a9e9812e4368.
