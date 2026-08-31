@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-app: init at 1.1.2
-Date: Sun, 30 Aug 2026 22:29:46 +0000
-Message-ID: <547419.closed.1788128986@nixpkgs.nixlore.dev>
-In-Reply-To: <547419@nixpkgs.nixlore.dev>
-References: <547419@nixpkgs.nixlore.dev>
+Subject: Re: `$out/skills` vs `$out/share/$pname/skills`
+Date: Mon, 31 Aug 2026 02:13:36 +0000
+Message-ID: <547426.c5472857504@nixpkgs.nixlore.dev>
+In-Reply-To: <547426@nixpkgs.nixlore.dev>
+References: <547426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547419
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547426#issuecomment-5472857504
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See https://github.com/NixOS/nixpkgs/pull/558216
