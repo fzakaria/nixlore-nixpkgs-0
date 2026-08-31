@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmsquic: 2.6.0 -> 2.6.1
-Date: Mon, 31 Aug 2026 19:42:21 +0000
-Message-ID: <557546.r5070471110@nixpkgs.nixlore.dev>
-In-Reply-To: <557546@nixpkgs.nixlore.dev>
-References: <557546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popcorn-cli: 1.3.30 -> 1.3.31
+Date: Mon, 31 Aug 2026 19:43:53 +0000
+Message-ID: <557485.r5070483726@nixpkgs.nixlore.dev>
+In-Reply-To: <557485@nixpkgs.nixlore.dev>
+References: <557485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557546#pullrequestreview-5070471110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557485#pullrequestreview-5070483726
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
