@@ -1,19 +1,15 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcporter: 0.12.4 -> 0.13.13
-Date: Mon, 31 Aug 2026 11:38:36 +0000
-Message-ID: <553055.r5065982263@nixpkgs.nixlore.dev>
-In-Reply-To: <553055@nixpkgs.nixlore.dev>
-References: <553055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: various fixes around Cabal 3.18
+Date: Mon, 31 Aug 2026 11:41:09 +0000
+Message-ID: <553005.c5477784450@nixpkgs.nixlore.dev>
+In-Reply-To: <553005@nixpkgs.nixlore.dev>
+References: <553005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553055#pullrequestreview-5065982263
-X-GitHub-Login: L-Trump
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553005#issuecomment-5477784450
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Tested on linux-x86_64
-
-Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>
+Why does it cause a rebuild?
