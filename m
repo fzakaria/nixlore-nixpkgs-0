@@ -1,17 +1,24 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stackit-cli: 0.71.0 -> 0.72.0
-Date: Mon, 31 Aug 2026 18:47:11 +0000
-Message-ID: <558255.rc3897353902@nixpkgs.nixlore.dev>
-In-Reply-To: <558255.patch.06dacab5d990@nixpkgs.nixlore.dev>
-References: <558255@nixpkgs.nixlore.dev> <558255.patch.06dacab5d990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] grafana-loki: 3.7.6 -> 3.7.7
+Date: Mon, 31 Aug 2026 18:47:30 +0000
+Message-ID: <558501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558255#discussion_r3897353902
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558501
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stackit-cli/package.nix b/pkgs/by-name/st/stackit-cli/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #557937.
 
-Just curious, any specific reason for this change?
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558501
+base-commit: fec036ce627f4df05d346c19b00a9891ccfe55fd
