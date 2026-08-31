@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2026-08-02 -> 0-unstable-2026-08-27
-Date: Mon, 31 Aug 2026 16:32:45 +0000
-Message-ID: <558360.c5481340123@nixpkgs.nixlore.dev>
-In-Reply-To: <558360@nixpkgs.nixlore.dev>
-References: <558360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libjaylink: 0.4.0 -> 0.5.0
+Date: Mon, 31 Aug 2026 16:32:48 +0000
+Message-ID: <558344.c5481340729@nixpkgs.nixlore.dev>
+In-Reply-To: <558344@nixpkgs.nixlore.dev>
+References: <558344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558360#issuecomment-5481340123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558344#issuecomment-5481340729
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thiagokokada wants to merge this PR.
+@felixsinger wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thiagokokada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: thiagokokada is a maintainer of all touched packages on the master branch.
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the master branch.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
