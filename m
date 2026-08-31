@@ -1,42 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netclient: 1.6.0 -> 1.7.0
+Subject: [PATCH 1/1] netmaker: 1.6.0 -> 1.7.0
 Date: Mon, 31 Aug 2026 21:21:00 +0000
-Message-ID: <558559.patch.a12ddbd3a92f@nixpkgs.nixlore.dev>
-In-Reply-To: <558559@nixpkgs.nixlore.dev>
-References: <558559@nixpkgs.nixlore.dev>
+Message-ID: <558560.patch.457a58c29b2a@nixpkgs.nixlore.dev>
+In-Reply-To: <558560@nixpkgs.nixlore.dev>
+References: <558560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558559/commits/a12ddbd3a92f40ba953fc25a2dd3e63e31e9b34f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558560/commits/457a58c29b2a5267b4c792a70f374bcf3b5fbcd6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/netclient/package.nix | 6 +++---
+ pkgs/applications/networking/netmaker/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netclient/package.nix b/pkgs/by-name/ne/netclient/package.nix
-index 16821a0fd79e..8b3cecc71167 100644
---- a/pkgs/by-name/ne/netclient/package.nix
-+++ b/pkgs/by-name/ne/netclient/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
+index 0b0ef219330f..b8ca2cad758d 100644
+--- a/pkgs/applications/networking/netmaker/default.nix
++++ b/pkgs/applications/networking/netmaker/default.nix
+@@ -17,16 +17,16 @@
  
- buildGoModule (finalAttrs: {
-   pname = "netclient";
+ buildGoModule rec {
+   pname = "netmaker";
 -  version = "1.6.0";
 +  version = "1.7.0";
  
    src = fetchFromGitHub {
      owner = "gravitl";
-     repo = "netclient";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-3vljlrWmetQfAwemRsC76e7DqlFVQKxnV1mpx/NtYvc=";
-+    hash = "sha256-OgCKcfNU0AKAbe+jrmLZ9o7J7xYxIYxcLfdtN6yYEfg=";
+     repo = "netmaker";
+     rev = "v${version}";
+-    hash = "sha256-Zt6bQgmummfaC0cbW2GgSlu2TatHHrd8UEY/CZsJoDU=";
++    hash = "sha256-buPgYC9556KkdWC3pwyN5Mf9wJrYaJYwyuyeg9bvE94=";
    };
  
--  vendorHash = "sha256-fnXekqGK1c6pf8UY1F44RYbU+wc9kZJQg3hmRPcBFCE=";
-+  vendorHash = "sha256-SAJkeuDEVOqNDAUTY8ywSrnbq/lPYIbLtLGGGk882TM=";
+-  vendorHash = "sha256-m+z0bzE/XMb8YHX4Q6UtPfeG0B2OSp9azMhVX51ECgM=";
++  vendorHash = "sha256-9pWcY4PaLLwFD0dg5Rn8c20yc3EucRvjin6zVdELn8A=";
  
-   buildInputs = lib.optional stdenv.hostPlatform.isLinux libx11;
+   inherit subPackages;
  
