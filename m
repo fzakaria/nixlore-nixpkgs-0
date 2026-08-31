@@ -1,91 +1,54 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.stackit-ske: init at 1.13.0
-Date: Mon, 31 Aug 2026 07:48:11 +0000
-Message-ID: <558281.patch.0b84f7d25ee5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] prowler: 5.39.1 -> 5.40.0
+Date: Mon, 31 Aug 2026 07:48:12 +0000
+Message-ID: <558281.patch.5a0767375150@nixpkgs.nixlore.dev>
 In-Reply-To: <558281@nixpkgs.nixlore.dev>
 References: <558281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558281/commits/0b84f7d25ee57311894ca9f05adc934403d87e3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558281/commits/5a07673751503207445e94321ffcc53200c6bf50
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-STACKIT Cluster API client for Python
-
-https://github.com/stackitcloud/stackit-sdk-python
+Changelog: https://github.com/prowler-cloud/prowler/releases/tag/5.40.0
 ---
- .../python-modules/stackit-ske/default.nix    | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/stackit-ske/default.nix
+ pkgs/by-name/pr/prowler/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/stackit-ske/default.nix b/pkgs/development/python-modules/stackit-ske/default.nix
-new file mode 100644
-index 000000000000..559590f0ea86
---- /dev/null
-+++ b/pkgs/development/python-modules/stackit-ske/default.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  hatchling,
-+  nix-update-script,
-+  pydantic,
-+  python-dateutil,
-+  requests,
-+  stackit-core,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "stackit-ske";
-+  version = "1.13.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchPypi {
-+    pname = "stackit_ske";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-Bo/i/BVkEDSJWi3VVZY6hDiQ1sygFgywQ0NQ8gX28Eg=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    pydantic
-+    python-dateutil
-+    requests
-+    stackit-core
-+  ];
-+
-+  pythonImportsCheck = [ "stackit.ske" ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "STACKIT Cluster API client for Python";
-+    homepage = "https://github.com/stackitcloud/stackit-sdk-python";
-+    changelog = "https://github.com/stackitcloud/stackit-sdk-python/blob/services/ske/v${finalAttrs.version}/services/objectstorage/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e43af1135c57..451eb04d30b6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -19808,6 +19808,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/pr/prowler/package.nix b/pkgs/by-name/pr/prowler/package.nix
+index 8e082d535893..c8c7886c4e1c 100644
+--- a/pkgs/by-name/pr/prowler/package.nix
++++ b/pkgs/by-name/pr/prowler/package.nix
+@@ -8,7 +8,7 @@
  
-   stackit-resourcemanager = callPackage ../development/python-modules/stackit-resourcemanager { };
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "prowler";
+-  version = "5.39.1";
++  version = "5.40.0";
+   pyproject = true;
  
-+  stackit-ske = callPackage ../development/python-modules/stackit-ske { };
-+
-   stackprinter = callPackage ../development/python-modules/stackprinter { };
+   __structuredAttrs = true;
+@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "prowler-cloud";
+     repo = "prowler";
+     tag = finalAttrs.version;
+-    hash = "sha256-iWjdcw5IY7xkow0E1AYTi/OgkS14CdVM9AOW86VPMak=";
++    hash = "sha256-FdRBdpboegT+oe6WPVXeRE1VcuA1FAgXbGUaBjfvlmA=";
+   };
  
-   stamina = callPackage ../development/python-modules/stamina { };
+   postPatch = ''
+@@ -122,9 +122,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     stackit-iaas
+     stackit-objectstorage
+     stackit-resourcemanager
++    stackit-ske
+     tabulate
++    truststore
+     tzlocal
+     uuid6
++    zstandard
+   ];
+ 
+   postFixup = ''
