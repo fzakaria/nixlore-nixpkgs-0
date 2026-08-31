@@ -1,47 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenn-cli: 0.5.2 -> 0.5.4
-Date: Mon, 31 Aug 2026 20:07:52 +0000
-Message-ID: <558524.patch.4422045b11dc@nixpkgs.nixlore.dev>
-In-Reply-To: <558524@nixpkgs.nixlore.dev>
-References: <558524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] treefmt: 2.5.0 -> 2.6.0
+Date: Mon, 31 Aug 2026 20:09:35 +0000
+Message-ID: <558512.c5483900303@nixpkgs.nixlore.dev>
+In-Reply-To: <558512@nixpkgs.nixlore.dev>
+References: <558512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558524/commits/4422045b11dc48b1ddff9719cf1cb6d53d47e545
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558512#issuecomment-5483900303
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zenn-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zenn-cli/package.nix b/pkgs/by-name/ze/zenn-cli/package.nix
-index 7775e6238cbd..6eded228a5d7 100644
---- a/pkgs/by-name/ze/zenn-cli/package.nix
-+++ b/pkgs/by-name/ze/zenn-cli/package.nix
-@@ -15,13 +15,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zenn-cli";
--  version = "0.5.2";
-+  version = "0.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "zenn-dev";
-     repo = "zenn-editor";
-     tag = finalAttrs.version;
--    hash = "sha256-zvQ8b7ZaDBYGMGqOcttixjaQpC27vtvZ6ZXpzmg9Sf4=";
-+    hash = "sha256-U5rKmDi1FSWA/QBeKkVOIJYYeySjDwT9yvEWgPD6YsA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-tPA2pgbvcFIL3UXr+G6XLdmdTxzdx6pi6KnzvvkCYAk=";
-+    hash = "sha256-EObQPLRq911rc9zNUpU7za+Vl6Y/3VE3KPcJ4UII0Y4=";
-   };
- 
-   preBuild = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 558512 -a nixfmt-tree.tests -a treefmt.tests`
+Commit: [`63dcb60c61ede1e51c1d24b9ad21b83b5d16519e`](https://github.com/NixOS/nixpkgs/commit/63dcb60c61ede1e51c1d24b9ad21b83b5d16519e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/63dcb60c61ede1e51c1d24b9ad21b83b5d16519e..pull/558512/head))
+Merge: [`a938b0b85f5df623d162239b4b365e3bd374898f`](https://github.com/NixOS/nixpkgs/commit/a938b0b85f5df623d162239b4b365e3bd374898f)
+
+Logs: https://github.com/MattSturgeon/nixpkgs-review-gha/actions/runs/33433552462/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- nixfmt-tree
+- nixfmt-tree.tests.simple
+- treefmt
+- treefmt.tests.buildConfigEmpty
+- treefmt.tests.buildConfigExample
+- treefmt.tests.buildConfigModules
+- treefmt.tests.nixfmtExampleCheckFails
+- treefmt.tests.nixfmtExampleCheckPasses
+- treefmt.tests.runNixfmtExample
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- nixfmt-tree
+- nixfmt-tree.tests.simple
+- treefmt
+- treefmt.tests.buildConfigEmpty
+- treefmt.tests.buildConfigExample
+- treefmt.tests.buildConfigModules
+- treefmt.tests.nixfmtExampleCheckFails
+- treefmt.tests.nixfmtExampleCheckPasses
+- treefmt.tests.runNixfmtExample
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :x: 9 packages failed to build:
+
+- nixfmt-tree
+- nixfmt-tree.tests.simple
+- treefmt
+- treefmt.tests.buildConfigEmpty
+- treefmt.tests.buildConfigExample
+- treefmt.tests.buildConfigModules
+- treefmt.tests.nixfmtExampleCheckFails
+- treefmt.tests.nixfmtExampleCheckPasses
+- treefmt.tests.runNixfmtExample
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- treefmt.tests.buildConfigEmpty
+- treefmt.tests.buildConfigExample
+- treefmt.tests.buildConfigModules
+
+  :white_check_mark: 6 packages built:
+
+- nixfmt-tree
+- nixfmt-tree.tests.simple
+- treefmt
+- treefmt.tests.nixfmtExampleCheckFails
+- treefmt.tests.nixfmtExampleCheckPasses
+- treefmt.tests.runNixfmtExample
