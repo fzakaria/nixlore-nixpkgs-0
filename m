@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] crabz: 0.10.0 -> 0.10.1
-Date: Mon, 31 Aug 2026 19:21:21 +0000
-Message-ID: <558510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crabz: 0.10.0 -> 0.10.1
+Date: Mon, 31 Aug 2026 19:21:22 +0000
+Message-ID: <558510.patch.6d18369ffc03@nixpkgs.nixlore.dev>
+In-Reply-To: <558510@nixpkgs.nixlore.dev>
+References: <558510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558510/commits/6d18369ffc03bdac9ce916f323c71fa21d6e4d52
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #556772.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a21076938a6ed7d1fe03ca40eeb032db8a1cd236)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558510
-base-commit: 9954a02b4dde303369be154ba829554b2b366617
+ pkgs/by-name/cr/crabz/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/crabz/package.nix b/pkgs/by-name/cr/crabz/package.nix
+index 4ac89d31b72b..24b873ac4660 100644
+--- a/pkgs/by-name/cr/crabz/package.nix
++++ b/pkgs/by-name/cr/crabz/package.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "crabz";
+-  version = "0.10.0";
++  version = "0.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "sstadick";
+     repo = "crabz";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-GJHxo4WD/XMudwxOHdNwY1M+b/DFJMpU0uD3sOvO5YU=";
++    sha256 = "sha256-/zck6MwPPlpd3OxKBoAdOE2gs5XLRU4QErLd0c7enDU=";
+   };
+ 
+-  cargoHash = "sha256-JzzDkbDVL6az6b/s640KikSNJCwv8hf0aFcmGnvYQu4=";
++  cargoHash = "sha256-STI0sVFtvKEhkBhtrjk7y2EzzbSQCk/631At2yHEnNM=";
+ 
+   nativeBuildInputs = [ cmake ];
+ 
