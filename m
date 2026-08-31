@@ -1,49 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 1.16.1 -> 1.17.2
-Date: Mon, 31 Aug 2026 04:21:58 +0000
-Message-ID: <558238.patch.09e963b321e5@nixpkgs.nixlore.dev>
-In-Reply-To: <558238@nixpkgs.nixlore.dev>
-References: <558238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.34 -> 0.0.38
+Date: Mon, 31 Aug 2026 04:24:09 +0000
+Message-ID: <558233.c5473694399@nixpkgs.nixlore.dev>
+In-Reply-To: <558233@nixpkgs.nixlore.dev>
+References: <558233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558238/commits/09e963b321e501fde07970c683a0965a29c9641a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558233#issuecomment-5473694399
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index d87234902221..509bd699403d 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -98,7 +98,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "1.16.1";
-+  version = "1.17.2";
- 
-   outputs = [
-     "out"
-@@ -111,7 +111,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ZUb6DhjlaOQbwsx7Tf7WEtflzZhGUXxFxvMrRwxatj0=";
-+    hash = "sha256-7pDtL5IK30UbnX/o6pt1KOmwAhBkdZ+HkydnQ5JXiIo=";
-   };
- 
-   postPatch = ''
-@@ -134,7 +134,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail 'builder.include(&glib_path_config);' 'builder.include("${lib.getLib glib}/lib/glib-2.0/include");'
-   '';
- 
--  cargoHash = "sha256-prcAPH9jA8/drWBPblXHbBYCB0OryZ4JhgPPArPKxoE=";
-+  cargoHash = "sha256-Ck/Zdfa3tbWLOPWwk47/eEa73DWHAmy0KcG/9u/WDEs=";
- 
-   __structuredAttrs = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 558233`
+Commit: [`298127869e5812e798197d80a8a9323635369f8a`](https://github.com/NixOS/nixpkgs/commit/298127869e5812e798197d80a8a9323635369f8a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/298127869e5812e798197d80a8a9323635369f8a..pull/558233/head))
+Merge: [`3c83dbdf91c058679d8f72aec9d1807af23cbc0f`](https://github.com/NixOS/nixpkgs/commit/3c83dbdf91c058679d8f72aec9d1807af23cbc0f)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/33356088930/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- t3code
