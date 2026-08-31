@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuse-overlayfs: 1.17 -> 1.18
-Date: Mon, 31 Aug 2026 06:13:44 +0000
-Message-ID: <558161.c5474483539@nixpkgs.nixlore.dev>
-In-Reply-To: <558161@nixpkgs.nixlore.dev>
-References: <558161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nixosTests.firewall-nftables: fix race condition
+Date: Mon, 31 Aug 2026 06:15:19 +0000
+Message-ID: <558149.c5474496836@nixpkgs.nixlore.dev>
+In-Reply-To: <558149@nixpkgs.nixlore.dev>
+References: <558149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558161#issuecomment-5474483539
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558149#issuecomment-5474496836
+X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@saschagrunert wants to merge this PR.
+  Ran the VM test twice on x86_64-linux with this commit cherry-picked onto
+  current `master` (this PR targets `staging-nixos`, which isn't in the binary
+  cache — building from the PR head starts compiling unrelated packages from
+  source). Both runs green: 139s and 133s.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: saschagrunert is a maintainer of all touched packages on the master branch.
+  One observation that may support the change: in the run log, the
+  `switch-to-configuration test` step takes **30.5 seconds**. With `grep -qF`,
+  grep exits at the first match and closes the pipe, so `switch-to-configuration`
+  can take SIGPIPE partway through that window — and since the shell only reports
+  the last command's status, the step still "succeeds" while its work is
+  truncated. Dropping `-q` makes grep drain the whole stream. If that's the
+  mechanism you found, it would be worth a line in the commit message; it's not
+  obvious from the diff alone.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+  I did not manage to reproduce the original failure, so this confirms the fixed
+  test is stable, not that the unfixed one was flaky.
