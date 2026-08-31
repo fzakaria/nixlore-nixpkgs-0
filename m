@@ -1,42 +1,19 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-calculator: add glib-networking
-Date: Mon, 31 Aug 2026 12:32:27 +0000
-Message-ID: <558373.patch.ff0b37d5cd84@nixpkgs.nixlore.dev>
-In-Reply-To: <558373@nixpkgs.nixlore.dev>
-References: <558373@nixpkgs.nixlore.dev>
+Subject: Re: gnome-calculator: currency exchange rates do not load
+Date: Mon, 31 Aug 2026 12:32:37 +0000
+Message-ID: <558094.c5478414285@nixpkgs.nixlore.dev>
+In-Reply-To: <558094@nixpkgs.nixlore.dev>
+References: <558094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558373/commits/ff0b37d5cd848f50e2dacc795552916eb8f8087c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558094#issuecomment-5478414285
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes loading exchange rates on systems that don't already include
-the glib-networking GIO module search path in `GIO_EXTRA_MODULES`.
+This is not a problem with most GNOME configs because the GNOME module sets `services.gnome.glib-networking.enable = true` by default. Try clearing `~/.cache/gnome-calculator` and then launching gnome-calculator with `GIO_EXTRA_MODULES=`, it should trigger the error.
 
-See https://github.com/NixOS/nixpkgs/issues/558094 for details.
----
- pkgs/by-name/gn/gnome-calculator/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+And it does look like https://github.com/NixOS/nixpkgs/pull/476875 confused the package. Or at least I don't have any other explanation for it.
 
-diff --git a/pkgs/by-name/gn/gnome-calculator/package.nix b/pkgs/by-name/gn/gnome-calculator/package.nix
-index 523d23f66fc2..e896adf76eed 100644
---- a/pkgs/by-name/gn/gnome-calculator/package.nix
-+++ b/pkgs/by-name/gn/gnome-calculator/package.nix
-@@ -14,6 +14,7 @@
-   libxml2,
-   gtk4,
-   glib,
-+  glib-networking,
-   gtksourceview5,
-   wrapGAppsHook4,
-   gnome,
-@@ -58,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gtk4
-     glib
-+    glib-networking
-     libxml2
-     gtksourceview5
-     mpfr
+Anyway, fix is in https://github.com/NixOS/nixpkgs/pull/558373 :)
