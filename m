@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slacky: 0.0.10 -> 1.0.0
-Date: Mon, 31 Aug 2026 19:15:48 +0000
-Message-ID: <558508.patch.e3ac502c81b2@nixpkgs.nixlore.dev>
-In-Reply-To: <558508@nixpkgs.nixlore.dev>
-References: <558508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: 1.7.8 -> 1.8.0
+Date: Mon, 31 Aug 2026 19:16:19 +0000
+Message-ID: <558438.c5483258565@nixpkgs.nixlore.dev>
+In-Reply-To: <558438@nixpkgs.nixlore.dev>
+References: <558438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558508/commits/e3ac502c81b28c84cf1d2f2ee4d1668878763b74
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558438#issuecomment-5483258565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slacky/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@TornaxO7 wants to merge this PR.
 
-diff --git a/pkgs/by-name/sl/slacky/package.nix b/pkgs/by-name/sl/slacky/package.nix
-index f29cce269790..59fab393f8d7 100644
---- a/pkgs/by-name/sl/slacky/package.nix
-+++ b/pkgs/by-name/sl/slacky/package.nix
-@@ -9,16 +9,16 @@
- }:
- buildNpmPackage (finalAttrs: {
-   pname = "slacky";
--  version = "0.0.10";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "andirsun";
-     repo = "Slacky";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-irZC09Nm/yrd7Z5av5HJo64gb1TEFzeJqe004GtmEpY=";
-+    hash = "sha256-Tx4UbvQV05ITFxBB5SyFx+jvxc0jpIvpHJ+hpgUy0t4=";
-   };
- 
--  npmDepsHash = "sha256-OtspJ1/QaUfXyBHt9hvx+d4JEfKe1X9w+IlMVtdoTiY=";
-+  npmDepsHash = "sha256-UAnIaAh8UPciwrOP/06KQPj1sb/ItkByQKgJxGorNSw=";
- 
-   npmPackFlags = [
-     "--ignore-scripts"
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: TornaxO7 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TornaxO7 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
