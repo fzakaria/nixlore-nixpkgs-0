@@ -1,74 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.75 -> 0.0.77
-Date: Mon, 31 Aug 2026 20:41:33 +0000
-Message-ID: <558491.c5484286951@nixpkgs.nixlore.dev>
-In-Reply-To: <558491@nixpkgs.nixlore.dev>
-References: <558491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] keycloak: 26.7.2 -> 26.7.3
+Date: Mon, 31 Aug 2026 20:41:53 +0000
+Message-ID: <558530.merged.1788208913@nixpkgs.nixlore.dev>
+In-Reply-To: <558530@nixpkgs.nixlore.dev>
+References: <558530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558491#issuecomment-5484286951
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558530
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558491`
-Commit: `315d7a93172fc56db5a8bc95a5d56ff9058dccc2`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.simple-container
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.simple-vm
-
-  :white_check_mark: 8 packages built:
-
-- nixos-test-driver
-- python313Packages.ty
-- python314Packages.ty
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-- ty
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- nixosTests.simple-container
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.simple-vm
-
-  :white_check_mark: 8 packages built:
-
-- nixos-test-driver
-- python313Packages.ty
-- python314Packages.ty
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
-- tests.trivial-builders.references
-- ty
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- nixos-test-driver
-- python313Packages.ty
-- python314Packages.ty
-- ty
+Merged into release-26.05 as 5b8189b05ea044c74bfbbbff62477b841b83ef18.
