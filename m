@@ -1,28 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dirsearch: 0.4.3 -> 0.5.0
-Date: Mon, 31 Aug 2026 21:24:30 +0000
-Message-ID: <558553.c5484813229@nixpkgs.nixlore.dev>
-In-Reply-To: <558553@nixpkgs.nixlore.dev>
-References: <558553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysyncobj: 0.3.16 -> 0.3.17
+Date: Mon, 31 Aug 2026 21:26:06 +0000
+Message-ID: <558380.merged.1788211566@nixpkgs.nixlore.dev>
+In-Reply-To: <558380@nixpkgs.nixlore.dev>
+References: <558380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558553#issuecomment-5484813229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558380
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558553`
-Commit: `ee059b09ced627fb5c5d2d1e3107a6261ea79957`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.dirsearch
-- python314Packages.dirsearch
+Merged into master as 40d7673b6235c0d9b4d8ca6b7431ba3a257073c0.
