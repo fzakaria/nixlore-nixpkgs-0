@@ -1,10 +1,12 @@
-From: "JanLikar" <JanLikar@users.noreply.github.com>
+From: "Jan Likar" <jan.likar@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openshell: 0.0.36 -> 0.0.116
-Date: Mon, 31 Aug 2026 11:27:17 +0000
-Message-ID: <558356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openshell: 0.0.36 -> 0.0.116
+Date: Mon, 31 Aug 2026 11:27:18 +0000
+Message-ID: <558356.patch.2603063ac49f@nixpkgs.nixlore.dev>
+In-Reply-To: <558356@nixpkgs.nixlore.dev>
+References: <558356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558356/commits/2603063ac49f566a1d17c6fc2e0f5aed1f163d38
 X-GitHub-Login: JanLikar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,31 @@ Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/NVIDIA/OpenShell/compare/v0.0.36...v0.0.116
 Release notes: https://github.com/NVIDIA/OpenShell/releases/tag/v0.0.116
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558356
-base-commit: e04c02da8abd08f269500db166c861840eb1a377
+ pkgs/by-name/op/openshell/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openshell/package.nix b/pkgs/by-name/op/openshell/package.nix
+index bc0c1885360f..4a2a89ebd283 100644
+--- a/pkgs/by-name/op/openshell/package.nix
++++ b/pkgs/by-name/op/openshell/package.nix
+@@ -12,16 +12,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "openshell";
+-  version = "0.0.36";
++  version = "0.0.116";
+ 
+   src = fetchFromGitHub {
+     owner = "NVIDIA";
+     repo = "OpenShell";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-AnZliQrn5kwaVJw1LEorT+VPtIk2NIbVY0QISxfnORs=";
++    hash = "sha256-9YOAkBPFBOhvc3s/0jl0yphjwblONB6rTZXosIydCIg=";
+   };
+ 
+-  cargoHash = "sha256-kmmzzph39KaAXkEbjOHMoTRltX2ttqxtHppb6apoSSs=";
++  cargoHash = "sha256-WVoB7tf1ZxjCo/4sRvKRy8yA0M+R+EjZVkbxr3LHGwQ=";
+ 
+   nativeBuildInputs = [
+     pkg-config
