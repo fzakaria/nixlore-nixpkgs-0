@@ -2,11 +2,11 @@ From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.hassil: 3.11.0 -> 3.12.0
 Date: Mon, 31 Aug 2026 21:02:01 +0000
-Message-ID: <557912.c5484520775@nixpkgs.nixlore.dev>
+Message-ID: <557912.c5484520778@nixpkgs.nixlore.dev>
 In-Reply-To: <557912@nixpkgs.nixlore.dev>
 References: <557912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557912#issuecomment-5484520775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557912#issuecomment-5484520778
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
