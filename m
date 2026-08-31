@@ -1,27 +1,28 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "layus" <layus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nodebb: init at 4.15.1
-Date: Mon, 31 Aug 2026 22:34:56 +0000
-Message-ID: <556079.rc3899020044@nixpkgs.nixlore.dev>
-In-Reply-To: <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
-References: <556079@nixpkgs.nixlore.dev> <556079.patch.90784f7ab8c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-patchelf,autoPatchelfHook: sort library walks for determinism
+Date: Mon, 31 Aug 2026 22:36:30 +0000
+Message-ID: <556272.rc3899028888@nixpkgs.nixlore.dev>
+In-Reply-To: <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
+References: <556272@nixpkgs.nixlore.dev> <556272.patch.3c25e69ca86c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556079#discussion_r3899020044
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556272#discussion_r3899028888
+X-GitHub-Login: layus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/nodebb.nix b/nixos/modules/services/web-apps/nodebb.nix
-> @@ -0,0 +1,392 @@
+> diff --git a/pkgs/by-name/au/autoPatchelfHook/auto-patchelf.sh b/pkgs/by-name/au/autoPatchelfHook/auto-patchelf.sh
+> @@ -28,13 +28,14 @@ addAutoPatchelfSearchPath() {
 > [...]
-> +
-> +    openFirewall = lib.mkOption {
-> +      type = lib.types.bool;
-> +      default = false;
-> +      description = "Whether to open `settings.port` in the firewall.";
-> +    };
-> +
-> +    databasePasswordFile = lib.mkOption {
+>      local dir=
+>      while IFS= read -r -d '' dir; do
+>          extraAutoPatchelfLibs+=("$dir")
+>      done <  <(find "$@" "${findOpts[@]}" \! -type d \
+>              \( -name '*.so' -o -name '*.so.*' \) -print0 \
+>              | sed -z 's#/[^/]*$##' \
+> -            | uniq -z
+> +            | LC_ALL=C sort -z -u
 
-could be moved into `database.passwordFile` together with `database.createLocally`
+The comment should really be attached to this line, not the whole block.
+See https://superuser.com/a/999190 on ways to do that.
