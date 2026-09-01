@@ -1,53 +1,190 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazarr: separate frontend and backend packaging
-Date: Tue, 01 Sep 2026 07:04:34 +0000
-Message-ID: <558701@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazarr: separate frontend and backend packaging
+Date: Tue, 01 Sep 2026 07:04:35 +0000
+Message-ID: <558701.patch.fe7f97f4c85a@nixpkgs.nixlore.dev>
+In-Reply-To: <558701@nixpkgs.nixlore.dev>
+References: <558701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558701/commits/fe7f97f4c85a717fc673cefe5647575cd4adb3b0
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds the backend with `buildPythonApplication` and the frontend separately with `buildNpmPackage`. Automated updates still work correctly by passing `--subpackage=frontend` to the update script.
-
-This simplifies the code and applies language-specific tooling and validation to each component. It also allows for each component to be reused and overridden independently.
-
-The PR also includes some other minor cleanup such as input sorting, enabling `__structuredAttrs`, and pinning Node.js to major version 22 (to follow upstream).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Builds the backend with buildPythonApplication and the frontend
+separately with buildNpmPackage. This applies language-specific
+tooling to each component and keeps each component independently
+reusable and overridable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558701
-base-commit: 6e2f6d5ca261bbe7c10548f25fe4052646bc7713
+ pkgs/by-name/ba/bazarr/package.nix | 117 +++++++++++++++--------------
+ 1 file changed, 62 insertions(+), 55 deletions(-)
+
+diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
+index 3b531409b618..b984bf389e43 100644
+--- a/pkgs/by-name/ba/bazarr/package.nix
++++ b/pkgs/by-name/ba/bazarr/package.nix
+@@ -1,29 +1,16 @@
+ {
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchNpmDeps,
+-  nodejs,
+-  npmHooks,
++  buildNpmPackage,
+   dart-sass,
+-  makeBinaryWrapper,
+-  python313,
++  fetchFromGitHub,
+   ffmpeg,
+-  unar,
+-  nixosTests,
++  lib,
+   nix-update-script,
++  nixosTests,
++  nodejs_22,
++  python313Packages,
++  unar,
+ }:
+-let
+-  python = python313.withPackages (ps: [
+-    ps.lxml
+-    ps.numpy
+-    ps.pillow
+-    ps.psycopg2
+-    ps.setuptools
+-    ps.webrtcvad
+-  ]);
+-in
+-stdenv.mkDerivation (finalAttrs: {
++python313Packages.buildPythonApplication (finalAttrs: {
+   pname = "bazarr";
+   version = "1.6.0";
+ 
+@@ -34,41 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-r3H0JEcGYzQOTHVR/zONmtOIF+LnJd+qn2pcAj8vdOA=";
+   };
+ 
+-  npmRoot = "frontend";
+-  npmDeps = fetchNpmDeps {
+-    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+-    inherit (finalAttrs) src;
+-    sourceRoot = "${finalAttrs.src.name}/frontend";
+-    hash = "sha256-cb++eqVtKZer9B1rwJ9WR4mZImnASeFU2MojgXAPWf4=";
+-  };
+-
+-  nativeBuildInputs = [
+-    nodejs
+-    npmHooks.npmConfigHook
+-    dart-sass
+-    makeBinaryWrapper
++  dependencies = with python313Packages; [
++    lxml
++    numpy
++    pillow
++    psycopg2
++    setuptools
++    webrtcvad
+   ];
+ 
+-  buildPhase = ''
+-    runHook preBuild
+-    pushd frontend
+-    # sass-embedded's bundled Dart compiler won't run in the sandbox; use nixpkgs' dart-sass.
+-    # https://github.com/sass/embedded-host-node/issues/334
+-    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+-      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
+-    npm run build
+-    popd
+-    runHook postBuild
+-  '';
++  __structuredAttrs = true;
++  dontBuild = true;
++  dontWrapPythonPrograms = true;
++  pyproject = false;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/bazarr/frontend
+-    cp -r bazarr bazarr.py custom_libs libs migrations $out/share/bazarr/
+-    cp -r frontend/build $out/share/bazarr/frontend/build
++    mkdir -p $out/lib/bazarr/frontend
++    cp -r bazarr bazarr.py custom_libs libs migrations $out/lib/bazarr/
++    cp -r ${finalAttrs.passthru.frontend} $out/lib/bazarr/frontend/build
+ 
+-    printf '%s' "${finalAttrs.version}" > $out/share/bazarr/VERSION
++    printf '%s' "${finalAttrs.version}" > $out/lib/bazarr/VERSION
+ 
+     printf '%s' "${
+       lib.generators.toKeyValue { } {
+@@ -77,29 +51,62 @@ stdenv.mkDerivation (finalAttrs: {
+         packageversion = finalAttrs.version;
+         packageauthor = "nixpkgs";
+       }
+-    }" > $out/share/bazarr/package_info
++    }" > $out/lib/bazarr/package_info
+ 
+-    makeWrapper ${lib.getExe python} $out/bin/bazarr \
+-      --add-flags $out/share/bazarr/bazarr.py \
++    makeWrapper ${lib.getExe python313Packages.python} $out/bin/bazarr \
++      --add-flags $out/lib/bazarr/bazarr.py \
+       --prefix PATH : ${
+         lib.makeBinPath [
+           ffmpeg
+           unar
+         ]
+-      }
++      } \
++      --prefix PYTHONPATH : ${python313Packages.makePythonPath finalAttrs.passthru.dependencies} \
++      --set PYTHONNOUSERSITE true
+ 
+     runHook postInstall
+   '';
+ 
+   passthru = {
++    frontend = buildNpmPackage {
++      inherit (finalAttrs) src version;
++      pname = "${finalAttrs.pname}-frontend";
++
++      sourceRoot = "${finalAttrs.src.name}/frontend";
++
++      nodejs = nodejs_22;
++
++      npmDepsHash = "sha256-cb++eqVtKZer9B1rwJ9WR4mZImnASeFU2MojgXAPWf4=";
++
++      nativeBuildInputs = [ dart-sass ];
++
++      # sass-embedded's bundled Dart compiler won't run in the sandbox; use nixpkgs' dart-sass.
++      # https://github.com/sass/embedded-host-node/issues/334
++      preBuild = ''
++        substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
++          --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
++      '';
++
++      installPhase = ''
++        runHook preInstall
++        mv build $out
++        runHook postInstall
++      '';
++
++      dontFixup = true;
++    };
++
+     tests.smoke-test = nixosTests.bazarr;
+-    updateScript = nix-update-script { };
++
++    updateScript = nix-update-script {
++      extraArgs = lib.cli.toCommandLineGNU { } { subpackage = "frontend"; };
++    };
+   };
+ 
+   meta = {
+     description = "Subtitle manager for Sonarr and Radarr";
+     homepage = "https://www.bazarr.media/";
+-    changelog = "https://github.com/morpheus65535/bazarr/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/morpheus65535/bazarr/releases/tag/${finalAttrs.src.tag}";
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
