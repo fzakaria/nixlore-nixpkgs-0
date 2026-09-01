@@ -1,38 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mstflint: 4.36.0-1 -> 4.37.0-1
-Date: Tue, 01 Sep 2026 08:09:13 +0000
-Message-ID: <558713.patch.719949bc0d6b@nixpkgs.nixlore.dev>
-In-Reply-To: <558713@nixpkgs.nixlore.dev>
-References: <558713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vlc4: init at 3.0.24-unstable-2026-10-07
+Date: Tue, 01 Sep 2026 08:14:20 +0000
+Message-ID: <558714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558713/commits/719949bc0d6bd56638c2fcd32ec1cac662c8880c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558714
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ms/mstflint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds `vlc4` https://code.videolan.org/videolan/vlc/, alongside the stable `vlc` package
 
-diff --git a/pkgs/by-name/ms/mstflint/package.nix b/pkgs/by-name/ms/mstflint/package.nix
-index fb48051c92d5..0c29703bfa22 100644
---- a/pkgs/by-name/ms/mstflint/package.nix
-+++ b/pkgs/by-name/ms/mstflint/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mstflint";
--  version = "4.36.0-1";
-+  version = "4.37.0-1";
- 
-   src = fetchFromGitHub {
-     owner = "Mellanox";
-     repo = finalAttrs.pname;
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-H4NMSjSOSmkM9lDcbsEBOB6AM5GBRKUoCDWm5QbaS3g=";
-+    hash = "sha256-E6Z/MkDdWH9jQFB/fFPsEz4kxU6DCGnO/4DU6RPu7dM=";
-   };
- 
-   nativeBuildInputs = [
+Closes #305581. Followup to #362352
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558714
+base-commit: a9501b69c6dd5739b1c24a4317eb5215d09cbc6c
