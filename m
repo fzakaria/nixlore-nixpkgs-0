@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "JanLikar" <JanLikar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] surge-downloader: init at 0.7.5
-Date: Fri, 28 Aug 2026 17:36:41 +0000
-Message-ID: <505892.closed.1787938601@nixpkgs.nixlore.dev>
-In-Reply-To: <505892@nixpkgs.nixlore.dev>
-References: <505892@nixpkgs.nixlore.dev>
+Subject: Re: github-copilot-cli: versionCheckPhase error
+Date: Tue, 01 Sep 2026 11:19:02 +0000
+Message-ID: <505644.c5493121605@nixpkgs.nixlore.dev>
+In-Reply-To: <505644@nixpkgs.nixlore.dev>
+References: <505644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505892
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505644#issuecomment-5493121605
+X-GitHub-Login: JanLikar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Fixed.
