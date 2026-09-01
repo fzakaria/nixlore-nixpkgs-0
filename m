@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Bohreromir" <Bohreromir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.confluent-kafka: fix hung build in darwin sandbox
-Date: Tue, 01 Sep 2026 06:08:22 +0000
-Message-ID: <555909.c5489668227@nixpkgs.nixlore.dev>
-In-Reply-To: <555909@nixpkgs.nixlore.dev>
-References: <555909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artisan: 4.0.2 -> 4.2.0
+Date: Tue, 01 Sep 2026 06:58:31 +0000
+Message-ID: <556033.c5490132216@nixpkgs.nixlore.dev>
+In-Reply-To: <556033@nixpkgs.nixlore.dev>
+References: <556033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555909#issuecomment-5489668227
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556033#issuecomment-5490132216
+X-GitHub-Login: Bohreromir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #558687
+@lukas-sgx this wasnt merged or was it?
