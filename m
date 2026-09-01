@@ -1,36 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ergo: 6.0.4 -> 6.0.5
-Date: Tue, 01 Sep 2026 14:56:55 +0000
-Message-ID: <558828.patch.6773e4b40113@nixpkgs.nixlore.dev>
-In-Reply-To: <558828@nixpkgs.nixlore.dev>
-References: <558828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rawpy: 0.27.0 -> 0.27.1
+Date: Tue, 01 Sep 2026 15:02:02 +0000
+Message-ID: <558819.c5495967946@nixpkgs.nixlore.dev>
+In-Reply-To: <558819@nixpkgs.nixlore.dev>
+References: <558819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558828/commits/6773e4b401138fd0f5c519582953d3f45195f30b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558819#issuecomment-5495967946
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/er/ergo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/er/ergo/package.nix b/pkgs/by-name/er/ergo/package.nix
-index 27c2cf09dcdc..aa29ccc07cc1 100644
---- a/pkgs/by-name/er/ergo/package.nix
-+++ b/pkgs/by-name/er/ergo/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ergo";
--  version = "6.0.4";
-+  version = "6.0.5";
- 
-   src = fetchurl {
-     url = "https://github.com/ergoplatform/ergo/releases/download/v${finalAttrs.version}/ergo-${finalAttrs.version}.jar";
--    sha256 = "sha256-PeFQiRx+oE9cbNSPjVPU5/q7Ib+ZnFoXiattnszXT4c=";
-+    sha256 = "sha256-Kn4peMsJU47WeA2FrjqjnB7M4Q5eWm4Nw82KsIeFFYg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558819`
+Commit: `6eec0c24a2813ece7caebbc56d53d7d973cb651b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- copyparty
+- copyparty-full-buggy
+- copyparty-most
+- python313Packages.rawpy
+- python314Packages.rawpy
+- rclip
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- copyparty
+- copyparty-full-buggy
+- copyparty-most
+- python313Packages.rawpy
+- python314Packages.rawpy
+- rclip
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- copyparty
+- copyparty-full-buggy
+- copyparty-most
+- python313Packages.rawpy
+- python314Packages.rawpy
+- rclip
