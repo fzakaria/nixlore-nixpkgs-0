@@ -1,15 +1,17 @@
-From: "nixith" <nixith@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vellum: allow empty settings
-Date: Tue, 01 Sep 2026 22:22:03 +0000
-Message-ID: <558925.closed.1788301323@nixpkgs.nixlore.dev>
-In-Reply-To: <558925@nixpkgs.nixlore.dev>
-References: <558925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pphack: 0.1.4 -> 0.1.5
+Date: Tue, 01 Sep 2026 22:22:07 +0000
+Message-ID: <558718.r5083648665@nixpkgs.nixlore.dev>
+In-Reply-To: <558718@nixpkgs.nixlore.dev>
+References: <558718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558925
-X-GitHub-Login: nixith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558718#pullrequestreview-5083648665
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
