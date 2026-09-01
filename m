@@ -1,40 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.onvif-python: 0.2.10 -> 0.2.11
-Date: Tue, 01 Sep 2026 00:27:33 +0000
-Message-ID: <558630.patch.a58e96321e98@nixpkgs.nixlore.dev>
-In-Reply-To: <558630@nixpkgs.nixlore.dev>
-References: <558630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gassist-text: 0.0.14 -> 0.1.0
+Date: Tue, 01 Sep 2026 00:27:58 +0000
+Message-ID: <558581.r5072784508@nixpkgs.nixlore.dev>
+In-Reply-To: <558581@nixpkgs.nixlore.dev>
+References: <558581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558630/commits/a58e96321e98ca028bb738f0d617bd9fe23153b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558581#pullrequestreview-5072784508
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/onvif-python/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/onvif-python/default.nix b/pkgs/development/python-modules/onvif-python/default.nix
-index 93b9128ea049..116b2da2662e 100644
---- a/pkgs/development/python-modules/onvif-python/default.nix
-+++ b/pkgs/development/python-modules/onvif-python/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "onvif-python";
--  version = "0.2.10";
-+  version = "0.2.11";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "nirsimetri";
-     repo = "onvif-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0CaL9vyWIMpU5YGxooCNSMVWWIWJLucok61c3L7agQg=";
-+    hash = "sha256-AYaUbzfYH28vOzbR2bwiHz3NySPxiH+JvmA9/ajuZMw=";
-   };
- 
-   build-system = [ setuptools ];
+Based on the logs, I suspect the usual culprit
+```nix
+  __darwinAllowLocalNetworking = true;
+```
