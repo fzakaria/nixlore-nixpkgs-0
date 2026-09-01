@@ -1,15 +1,15 @@
-From: "samestep" <samestep@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedimint: 0.7.1 -> 0.13.0
-Date: Tue, 18 Aug 2026 03:08:06 +0000
-Message-ID: <490008.c5323035059@nixpkgs.nixlore.dev>
-In-Reply-To: <490008@nixpkgs.nixlore.dev>
-References: <490008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] djgpp_i{5,6}86: use gcc14Stdenv
+Date: Tue, 01 Sep 2026 18:54:05 +0000
+Message-ID: <489695.merged.1788288845@nixpkgs.nixlore.dev>
+In-Reply-To: <489695@nixpkgs.nixlore.dev>
+References: <489695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/490008#issuecomment-5323035059
-X-GitHub-Login: samestep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/489695
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sweet! I'll see if I can take a look soon; might be some time though since I'm busier these days due to starting a new job recently. In the meantime, you'll want to amend your Git commit message [according to the Nixpkgs AI policy](https://github.com/NixOS/nixpkgs/blob/7503db6633dfd775464c7a2ee2f753787097b458/CONTRIBUTING.md#transparency).
+Merged into master as 9eeac32ebea2d588a20098864fd09e79df68c587.
