@@ -1,69 +1,68 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.rawpy: 0.27.0 -> 0.27.1
-Date: Tue, 01 Sep 2026 14:18:52 +0000
-Message-ID: <558819.patch.65de28124614@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rclip: cleanup, add "coremltools" to pythonRemoveDeps on darwin
+Date: Tue, 01 Sep 2026 14:18:53 +0000
+Message-ID: <558819.patch.6eec0c24a281@nixpkgs.nixlore.dev>
 In-Reply-To: <558819@nixpkgs.nixlore.dev>
 References: <558819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558819/commits/65de28124614daec80e7c0b54516443d8393a162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558819/commits/6eec0c24a2813ece7caebbc56d53d7d973cb651b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/rawpy/default.nix           | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ pkgs/by-name/rc/rclip/package.nix | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rawpy/default.nix b/pkgs/development/python-modules/rawpy/default.nix
-index 6a9c7a1a2fd1..ea694eb93ccf 100644
---- a/pkgs/development/python-modules/rawpy/default.nix
-+++ b/pkgs/development/python-modules/rawpy/default.nix
-@@ -24,16 +24,23 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "rawpy";
--  version = "0.27.0";
-+  version = "0.27.1";
+diff --git a/pkgs/by-name/rc/rclip/package.nix b/pkgs/by-name/rc/rclip/package.nix
+index 5ece56be8332..80826986a804 100644
+--- a/pkgs/by-name/rc/rclip/package.nix
++++ b/pkgs/by-name/rc/rclip/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   python3Packages,
+   fetchFromGitHub,
+   fetchpatch,
+@@ -9,6 +10,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "rclip";
+   version = "3.3.0";
    pyproject = true;
 +  __structuredAttrs = true;
  
    src = fetchFromGitHub {
-     owner = "letmaik";
-     repo = "rawpy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zM6S1oCOy6AWpaGgdgAqOUGW3rQ0Q9CxKMJoQTJPJIA=";
-+    hash = "sha256-wEs9IUyG4oQP0OhVPi7+YRR6LmcHHALQOKdoF1d9YNM=";
-   };
+     owner = "yurijmikhalevich";
+@@ -36,6 +38,16 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     uv-build
+   ];
  
-+  # cmake is only needed to build libraw when `RAWPY_USE_SYSTEM_LIBRAW` is disabled
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '"cmake",' ""
-+  '';
-+
-   build-system = [
-     cython
-     numpy
-@@ -56,12 +63,6 @@ buildPythonPackage (finalAttrs: {
-     RAWPY_USE_SYSTEM_LIBRAW = 1;
-   };
++  pythonRelaxDeps = [
++    "numpy"
++    "pillow"
++    "rawpy"
++    "regex"
++  ];
++  pythonRemoveDeps = lib.optionals stdenv.hostPlatform.isDarwin [
++    # unpackaged
++    "coremltools"
++  ];
+   dependencies = with python3Packages; [
+     ftfy
+     huggingface-hub
+@@ -49,13 +61,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     rawpy
+   ];
  
--  # cmake is only needed to build libraw when `RAWPY_USE_SYSTEM_LIBRAW` is disabled
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail '"cmake",' ""
--  '';
+-  pythonRelaxDeps = [
+-    "numpy"
+-    "pillow"
+-    "rawpy"
+-    "regex"
+-  ];
 -
-   pythonImportsCheck = [
-     "rawpy"
-     "rawpy._rawpy"
-@@ -88,6 +89,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "RAW image processing for Python, a wrapper for libraw";
-     homepage = "https://github.com/letmaik/rawpy";
-+    changelog = "https://github.com/letmaik/rawpy/releases/tag/${finalAttrs.src.tag}";
-     license = with lib.licenses; [
-       lgpl21Only
-       mit
+   pythonImportsCheck = [ "rclip" ];
+ 
+   nativeCheckInputs = [
