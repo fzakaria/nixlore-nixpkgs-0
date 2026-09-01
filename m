@@ -1,41 +1,42 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] emacs: reduce side effects in withPackages test
-Date: Tue, 01 Sep 2026 18:30:18 +0000
-Message-ID: <558880.patch.965f781b5895@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] emacs: refactor withPackages test
+Date: Tue, 01 Sep 2026 18:30:19 +0000
+Message-ID: <558880.patch.9fb8a299677c@nixpkgs.nixlore.dev>
 In-Reply-To: <558880@nixpkgs.nixlore.dev>
 References: <558880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558880/commits/965f781b5895804f0adf356b6af566315ddae66f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558880/commits/9fb8a299677ceb4da7c19fca6c39b410ab67b0be
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`require' has side effects such as defining new functions.
+This makes the code a bit more "normal".
 ---
- .../emacs/build-support/wrapper-test/with-packages.el     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../emacs/build-support/wrapper-test/with-packages.el        | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el b/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
-index bc25e8ccc1d1..b000c835f147 100644
+index b000c835f147..af49aaa4b11f 100644
 --- a/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
 +++ b/pkgs/applications/editors/emacs/build-support/wrapper-test/with-packages.el
-@@ -11,13 +11,13 @@
- ;;;; Tests that can be run in a batch Emacs
+@@ -5,6 +5,7 @@
+ (require 'ert)
+ (eval-when-compile (require 'cl-lib))
+ (require 'server)
++(require 'info)
  
- (ert-deftest with-packages-requested-packages-are-available ()
--  (should (require 'dash nil t))
--  (should (require 'flx-ido nil t)))
-+  (should (package-installed-p 'dash))
-+  (should (package-installed-p 'flx-ido)))
+ ;; Try to make tests cause no side-effects.
  
- (ert-deftest with-packages-deps-of-requested-packages-are-available ()
-   "Test https://github.com/NixOS/nixpkgs/issues/388829."
--  (should (require 'flx nil t))
--  (should (require 'flx-ido nil t)))
-+  (should (package-installed-p 'flx))
-+  (should (package-installed-p 'flx-ido)))
- 
- (ert-deftest with-packages-info-manual-of-requested-packages-is-available ()
+@@ -23,10 +24,6 @@
    "Test https://debbugs.gnu.org/cgi/bugreport.cgi?bug=81105."
+   (unless package--activated
+     (package-activate-all))
+-  ;; Also `require' info at compile time
+-  ;; to suppress the compile warning about unknown function `Info-find-file'.
+-  (eval-and-compile
+-    (require 'info))
+   (should (Info-find-file "dash" t)))
+ 
+ (defun with-packages--nix-store-dir ()
