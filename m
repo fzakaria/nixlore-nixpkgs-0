@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "skiinganchor" <skiinganchor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: 0.23.0 -> 0.23.0-pre.2
-Date: Mon, 31 Aug 2026 21:08:34 +0000
-Message-ID: <553039.closed.1788210514@nixpkgs.nixlore.dev>
-In-Reply-To: <553039@nixpkgs.nixlore.dev>
-References: <553039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aurral: init at 2.8.0
+Date: Tue, 01 Sep 2026 11:59:14 +0000
+Message-ID: <552984.c5493585569@nixpkgs.nixlore.dev>
+In-Reply-To: <552984@nixpkgs.nixlore.dev>
+References: <552984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553039
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552984#issuecomment-5493585569
+X-GitHub-Login: skiinganchor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@hrenard I am also interested in using this one, do you need help to do the changes proposed in the review?
