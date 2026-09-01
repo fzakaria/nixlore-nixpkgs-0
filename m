@@ -1,79 +1,19 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustup: 1.29.0 -> 1.29.1
-Date: Tue, 01 Sep 2026 15:30:53 +0000
-Message-ID: <558835.patch.6086a21dcb59@nixpkgs.nixlore.dev>
-In-Reply-To: <558835@nixpkgs.nixlore.dev>
-References: <558835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-tools: 1.36.0 -> 1.37.0
+Date: Tue, 01 Sep 2026 15:31:32 +0000
+Message-ID: <558831.r5079977849@nixpkgs.nixlore.dev>
+In-Reply-To: <558831@nixpkgs.nixlore.dev>
+References: <558831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558835/commits/6086a21dcb5913553f04fdf6a56c6eb34f58bfd5
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558831#pullrequestreview-5079977849
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blog: https://blog.rust-lang.org/2026/09/01/Rustup-1.29.1/
-changelog: https://github.com/rust-lang/rustup/blob/1.29.1/CHANGELOG.md
----
- .../rust/rustup/0001-dynamically-patchelf-binaries.patch | 6 +++---
- pkgs/development/tools/rust/rustup/default.nix           | 9 ++++++---
- 2 files changed, 9 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
-index edb83da77139..d4aa4e9087ce 100644
---- a/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
-+++ b/pkgs/development/tools/rust/rustup/0001-dynamically-patchelf-binaries.patch
-@@ -1,8 +1,8 @@
- diff --git a/src/dist/component/package.rs b/src/dist/component/package.rs
--index dc545d4b62..4dd8ade86e 100644
-+index 28e22f8635..568097ccf0 100644
- --- a/src/dist/component/package.rs
- +++ b/src/dist/component/package.rs
--@@ -130,6 +130,7 @@
-+@@ -132,6 +132,7 @@
-                      } else {
-                          builder.move_file(path.clone(), &src_path)?
-                      }
-@@ -10,7 +10,7 @@ index dc545d4b62..4dd8ade86e 100644
-                  }
-                  ComponentPartKind::Dir => {
-                      if self.copy {
--@@ -152,6 +153,176 @@
-+@@ -154,6 +155,176 @@
-      }
-  }
-  
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index 26ef5c04d7d4..837c3aa3d2f6 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -25,16 +25,16 @@ in
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rustup";
--  version = "1.29.0";
-+  version = "1.29.1";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rustup";
-     tag = finalAttrs.version;
--    hash = "sha256-jbB0nmXtc95Ac+YfmyELh6n5OTRMmeDPT4OFIlJNrZc=";
-+    hash = "sha256-zL/N2Bx3HIEzrRQQVdTQ7VnSoNNbqe8FE26GcjwHSjM=";
-   };
- 
--  cargoHash = "sha256-m/KoXNJh00zYKZo7MIJsBvo4zldfKdofrUh8AItJqXI=";
-+  cargoHash = "sha256-soSeDzZzIPxR9cham+0VQfI21LgLX5o/9r00xK7fNHY=";
- 
-   nativeBuildInputs = [
-     makeBinaryWrapper
-@@ -91,6 +91,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # reaches out to the network to test TLS roots, which can't be done in the
-     # build sandbox
-     "--skip=suite::static_roots::store_static_roots"
-+    # tries to hide the cc from rustup by setting PATH to an empty directory,
-+    # but this doesn't work due to how nixpkgs wraps binaries
-+    "--skip=suite::cli_inst_interactive::install_warns_if_default_linker_missing"
-   ];
- 
-   postInstall = ''
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
