@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hyprland-state: 0.4.4 -> 0.4.7
-Date: Tue, 01 Sep 2026 07:01:07 +0000
-Message-ID: <558632.c5490161051@nixpkgs.nixlore.dev>
-In-Reply-To: <558632@nixpkgs.nixlore.dev>
-References: <558632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hyprland-config: 0.9.14 -> 0.9.16
+Date: Tue, 01 Sep 2026 07:01:08 +0000
+Message-ID: <558629.c5490161217@nixpkgs.nixlore.dev>
+In-Reply-To: <558629@nixpkgs.nixlore.dev>
+References: <558629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558632#issuecomment-5490161051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558629#issuecomment-5490161217
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
