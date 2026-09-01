@@ -1,16 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci/github-script: convert to ES modules
-Date: Tue, 01 Sep 2026 00:24:49 +0000
-Message-ID: <558135.c5486678587@nixpkgs.nixlore.dev>
-In-Reply-To: <558135@nixpkgs.nixlore.dev>
-References: <558135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maintainers: add Fijxu
+Date: Tue, 01 Sep 2026 00:25:24 +0000
+Message-ID: <558518.rc3899647738@nixpkgs.nixlore.dev>
+In-Reply-To: <558518.patch.cd05a4fd1f1b@nixpkgs.nixlore.dev>
+References: <558518@nixpkgs.nixlore.dev> <558518.patch.cd05a4fd1f1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558135#issuecomment-5486678587
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558518#discussion_r3899647738
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #558628
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -9358,6 +9346,14 @@
+>      githubId = 40620903;
+>      name = "figsoda";
+>    };
+> +  fijxu = {
+
+```suggestion
+  Fijxu = {
+```
+This should be uppercase or the ones below should be lowercase.
