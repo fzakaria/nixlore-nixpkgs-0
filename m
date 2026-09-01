@@ -1,143 +1,50 @@
-From: "Aaron" <niceboy@duck.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sub2api: init at 0.2.5
-Date: Tue, 01 Sep 2026 07:58:15 +0000
-Message-ID: <558711.patch.24931943dee4@nixpkgs.nixlore.dev>
-In-Reply-To: <558711@nixpkgs.nixlore.dev>
-References: <558711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] powerdns-admin: 0.6.1 -> 2026.08.1
+Date: Tue, 01 Sep 2026 08:05:52 +0000
+Message-ID: <558712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558711/commits/24931943dee4547fc967e12a3e807b1dcff00bb8
-X-GitHub-Login: 27Aaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558712
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/su/sub2api/package.nix | 117 ++++++++++++++++++++++++++++
- 1 file changed, 117 insertions(+)
- create mode 100644 pkgs/by-name/su/sub2api/package.nix
+Diff : https://github.com/PowerDNS-Admin/PowerDNS-Admin/compare/v0.6.1...v2026.08.1
+Changelog : https://github.com/PowerDNS-Admin/PowerDNS-Admin/releases/tag/v2026.08.1
 
-diff --git a/pkgs/by-name/su/sub2api/package.nix b/pkgs/by-name/su/sub2api/package.nix
-new file mode 100644
-index 000000000000..3bc3baa57843
---- /dev/null
-+++ b/pkgs/by-name/su/sub2api/package.nix
-@@ -0,0 +1,117 @@
-+{
-+  lib,
-+  buildGo127Module,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  makeWrapper,
-+  nix-update-script,
-+  nodejs_24,
-+  pnpm_10,
-+  pnpmConfigHook,
-+  stdenvNoCC,
-+}:
-+
-+let
-+  pnpm' = pnpm_10;
-+in
-+buildGo127Module (finalAttrs: {
-+  pname = "sub2api";
-+  version = "0.2.5";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Wei-Shaw";
-+    repo = "sub2api";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kVoUQUHs/KjbkxbJNds9AY13GUbSu+nCX4LJcWFBdYI=";
-+  };
-+
-+  modRoot = "backend";
-+  subPackages = [ "cmd/server" ];
-+  vendorHash = "sha256-V2O7HBFjvq7BzYclTNO6eVZ3IcXl5Kx8PAIKizSPIqk=";
-+
-+  tags = [ "embed" ];
-+  env.CGO_ENABLED = 0;
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Version=${finalAttrs.version}"
-+    "-X main.BuildType=release"
-+  ];
-+
-+  preBuild = ''
-+    cp -r ${finalAttrs.passthru.frontend} internal/web/dist
-+  '';
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    mv $out/bin/server $out/bin/sub2api
-+
-+    mkdir -p $out/share/sub2api
-+    cp -r resources $out/share/sub2api/
-+
-+    wrapProgram $out/bin/sub2api \
-+      --set-default PRICING_FALLBACK_FILE \
-+        "$out/share/sub2api/resources/model-pricing/model_prices_and_context_window.json"
-+  '';
-+
-+  passthru = {
-+    frontend = stdenvNoCC.mkDerivation (frontendAttrs: {
-+      pname = "${finalAttrs.pname}-frontend";
-+      inherit (finalAttrs) version src;
-+
-+      sourceRoot = "${frontendAttrs.src.name}/frontend";
-+
-+      pnpmDeps = fetchPnpmDeps {
-+        inherit (frontendAttrs)
-+          pname
-+          version
-+          src
-+          sourceRoot
-+          ;
-+        pnpm = pnpm';
-+        fetcherVersion = 4;
-+        hash = "sha256-D6lEnYH90wrum1mYHWYJZ2vGOghADxKnNcYxgKz2/10=";
-+      };
-+
-+      nativeBuildInputs = [
-+        nodejs_24
-+        pnpmConfigHook
-+        pnpm'
-+      ];
-+
-+      buildPhase = ''
-+        runHook preBuild
-+        pnpm exec vue-tsc -b
-+        pnpm exec vite build --outDir "$TMPDIR/dist"
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        cp -r "$TMPDIR/dist" $out
-+        runHook postInstall
-+      '';
-+    });
-+
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--subpackage"
-+        "frontend"
-+      ];
-+    };
-+  };
-+
-+  meta = {
-+    description = "AI API gateway platform for distributing and managing AI subscription API quotas";
-+    homepage = "https://github.com/Wei-Shaw/sub2api";
-+    changelog = "https://github.com/Wei-Shaw/sub2api/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.lgpl3Plus;
-+    mainProgram = "sub2api";
-+    maintainers = with lib.maintainers; [ _27Aaron ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558712
+base-commit: af654b6ebbac5f3c5553cc2cac2d55644711a766
