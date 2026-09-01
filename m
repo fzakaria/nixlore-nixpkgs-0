@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.disposable-email-domains: 0.0.242 -> 0.0.272
-Date: Tue, 01 Sep 2026 16:22:47 +0000
-Message-ID: <558840.patch.6d47aded0205@nixpkgs.nixlore.dev>
-In-Reply-To: <558840@nixpkgs.nixlore.dev>
-References: <558840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: 1.4.1 -> 1.5.0
+Date: Tue, 01 Sep 2026 16:23:32 +0000
+Message-ID: <558827.c5497043397@nixpkgs.nixlore.dev>
+In-Reply-To: <558827@nixpkgs.nixlore.dev>
+References: <558827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558840/commits/6d47aded0205146db162533f67abbe45bee42af2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558827#issuecomment-5497043397
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/disposable-email-domains/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lafrenierejm wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
-index 1ae2b137caf7..2944a38fdaa0 100644
---- a/pkgs/development/python-modules/disposable-email-domains/default.nix
-+++ b/pkgs/development/python-modules/disposable-email-domains/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "disposable-email-domains";
--  version = "0.0.242";
-+  version = "0.0.272";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "disposable_email_domains";
-     inherit (finalAttrs) version;
--    hash = "sha256-nQyqKT6x72UgI/1HeWD/9bl16IHPH286ZGk9Mr2LEto=";
-+    hash = "sha256-qB7Cr2PN4tj90mrWp5zazAXQb/sWfz4ySSKkQ4zen2c=";
-   };
- 
-   build-system = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lafrenierejm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: lafrenierejm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
