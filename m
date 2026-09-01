@@ -1,23 +1,30 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Tue, 01 Sep 2026 07:19:46 +0000
-Message-ID: <558237.r5075068978@nixpkgs.nixlore.dev>
-In-Reply-To: <558237@nixpkgs.nixlore.dev>
-References: <558237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.49.0 -> 1.50.0
+Date: Tue, 01 Sep 2026 07:25:38 +0000
+Message-ID: <558427.c5490421863@nixpkgs.nixlore.dev>
+In-Reply-To: <558427@nixpkgs.nixlore.dev>
+References: <558427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558237#pullrequestreview-5075068978
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558427#issuecomment-5490421863
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@chrjabs wants to merge this PR.
 
-- Diff LGTM
-- Verified that all of `gnomeExtensions` and `nixosTests.gnome-extensions` build on `x86_64-linux`
-- Verified basic functionality of `gtk4-ding@smedius.gitlab.com` and `named-workspaces@a31.at` in a VM (`x86_64-linux`)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chrjabs is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chrjabs is a maintainer of all touched packages on the master branch.
 
-Thanks!
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
