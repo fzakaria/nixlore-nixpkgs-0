@@ -1,27 +1,24 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wired: add libxkbcommon to rpath
-Date: Tue, 01 Sep 2026 07:13:17 +0000
-Message-ID: <558578.c5490285501@nixpkgs.nixlore.dev>
-In-Reply-To: <558578@nixpkgs.nixlore.dev>
-References: <558578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.40.02 -> 6.40.04
+Date: Tue, 01 Sep 2026 07:16:01 +0000
+Message-ID: <558633.c5490315680@nixpkgs.nixlore.dev>
+In-Reply-To: <558633@nixpkgs.nixlore.dev>
+References: <558633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558578#issuecomment-5490285501
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558633#issuecomment-5490315680
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Hi! Sorry it's my fault: I updated to 6.40.04 too early, while the binaries on our website were still pointing to http://root.cern.ch/download/root_v6.40.02.source.tar.gz:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558578`
-Commit: `e6699049618a164d488fa26fb28973009a690cab`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wired
+```
+nix hash convert --hash-algo sha256 --to sri "$(sha256sum root_v6.40.02.source.tar.gz | cut -d' ' -f1)"
+```
+Gives:
+```
+sha256-9jHuvuPb6hKPFBX0t4T16DY3orQxGTvOdfEDhfce/FY=
+```
+Which is the old wrong hash. So the wrong hash was not for some previous 6.40.04 artifact, but just the previous release.
