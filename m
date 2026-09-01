@@ -1,22 +1,25 @@
-From: "Munksgaard" <Munksgaard@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
-Date: Tue, 01 Sep 2026 18:30:26 +0000
-Message-ID: <558575.rc3907134768@nixpkgs.nixlore.dev>
-In-Reply-To: <558575.patch.c7f7cc588758@nixpkgs.nixlore.dev>
-References: <558575@nixpkgs.nixlore.dev> <558575.patch.c7f7cc588758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-mono: Use installFonts hook
+Date: Tue, 01 Sep 2026 18:30:43 +0000
+Message-ID: <558855.rc3907137246@nixpkgs.nixlore.dev>
+In-Reply-To: <558855.patch.3bd263d45c39@nixpkgs.nixlore.dev>
+References: <558855@nixpkgs.nixlore.dev> <558855.patch.3bd263d45c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#discussion_r3907134768
-X-GitHub-Login: Munksgaard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558855#discussion_r3907137246
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pi-coding-agent/package.nix b/pkgs/by-name/pi/pi-coding-agent/package.nix
-> @@ -114,6 +139,7 @@ buildNpmPackage (finalAttrs: {
->          fd
->        ]
->      } \
-> +      --set PI_PACKAGE_DIR $out/share/pi \
+> diff --git a/pkgs/by-name/je/jetbrains-mono/package.nix b/pkgs/by-name/je/jetbrains-mono/package.nix
+> @@ -2,25 +2,26 @@
+>    lib,
+>    stdenvNoCC,
+>    fetchFromGitHub,
+> -  python313Packages,
+> +  python314Packages,
 
-Is this an unrelated change or does it have to do with the bun build?
+```suggestion
+  python3Packages,
+```
