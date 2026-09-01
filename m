@@ -1,20 +1,19 @@
-From: "chemonke" <chemonke@users.noreply.github.com>
+From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python313Packages.ydata-profiling
-Date: Tue, 01 Sep 2026 18:34:11 +0000
-Message-ID: <542765.c5498589168@nixpkgs.nixlore.dev>
-In-Reply-To: <542765@nixpkgs.nixlore.dev>
-References: <542765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voxtype: add OSD frontends, fix PATH wrapping, enable upstream features
+Date: Tue, 01 Sep 2026 23:00:42 +0000
+Message-ID: <542882.r5083878803@nixpkgs.nixlore.dev>
+In-Reply-To: <542882@nixpkgs.nixlore.dev>
+References: <542882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542765#issuecomment-5498589168
-X-GitHub-Login: chemonke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#pullrequestreview-5083878803
+X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The ydata-profiling/fg-data-profiling repo has been dormant since late 2025. Apparently [the company was sold](https://kpmg.com/us/en/media/news/kpmg-accelerates-ai-strategy-with-ydata.html). 
-I think this should be removed or marked broken, at least until the upstream repo shows signs of life.
+Approved.
 
-Update: There's a new commit in the repo that implements python 3.14 compatibility. I got it to work with pandas 3.0 with some  changes using the migration guide, but I will need to do some testing for non-nixos environments before I create a PR upstream
+nixpkgs-review: voxtype, voxtype-onnx, voxtype-vulkan all build on x86_64-linux. Confirmed the voxtype-vulkan build compiles with --features=gpu-vulkan,osd-gtk4, ships bin/voxtype-osd-gtk4, and unit tests pass (frontend_default_is_gtk4, build_child_args_no_op_for_gtk4_supervised). The --prefix PATH : "$out/bin" fix ensures the daemon can find its own OSD binaries.
 
-Update: PR https://github.com/Data-Centric-AI-Community/fg-data-profiling/pull/1865 opened as draft. Waiting for their CI to run before I open a PR to nixpkgs.
+Reviewed-by: repparw <repparw@users.noreply.github.com>
