@@ -1,33 +1,388 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.zaaack.markdown-editor: 0.1.19 -> 0.1.20
-Date: Tue, 01 Sep 2026 19:34:42 +0000
-Message-ID: <558899.patch.31c6a5de9fad@nixpkgs.nixlore.dev>
-In-Reply-To: <558899@nixpkgs.nixlore.dev>
-References: <558899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] erlang: 27.3.4.16 -> 27.3.4.17, 28.5.0.5 -> 28.5.0.6, 29.0.5 -> 29.0.6
+Date: Tue, 01 Sep 2026 19:35:50 +0000
+Message-ID: <558867.c5499356873@nixpkgs.nixlore.dev>
+In-Reply-To: <558867@nixpkgs.nixlore.dev>
+References: <558867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558899/commits/31c6a5de9fadffc1bee0a26601198930e5fe7a09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558867#issuecomment-5499356873
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c7fbbe452865..0b1a2d94e0bc 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5552,8 +5552,8 @@ let
-         mktplcRef = {
-           name = "markdown-editor";
-           publisher = "zaaack";
--          version = "0.1.19";
--          hash = "sha256-W0lL0JMNyEszyJa6I7RbXYLu4cU9DQUh0ZEAOd6eshI=";
-+          version = "0.1.20";
-+          hash = "sha256-YewK36OeKWgTU/iFRVZHYjF2+ke6TXb6HIggRZt1/nk=";
-         };
-         meta = {
-           description = "Visual Studio Code extension for WYSIWYG markdown editing";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558867 --skip-package notmuch-bower --skip-package mercury --skip-package mobilizon --skip-package infer --skip-package sonic-pi`
+Commit: `6ae09b584d2f3778d87b07dae157d3895a99d937`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 119 packages built:
+
+- akkoma
+- beam27Packages.elixir (beam27Packages.elixir_1_18)
+- beam27Packages.elixir-ls
+- beam27Packages.elixir_1_17
+- beam27Packages.elixir_1_19
+- beam27Packages.elixir_1_20
+- beam27Packages.elvis-erlang
+- beam27Packages.erlang
+- beam27Packages.erlfmt
+- beam27Packages.ex_doc
+- beam27Packages.expert
+- beam27Packages.hex
+- beam27Packages.lfe
+- beam27Packages.livebook
+- beam27Packages.pc
+- beam27Packages.rebar
+- beam27Packages.rebar3
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- elixir-ls (beam28Packages.elixir-ls)
+- beam28Packages.elixir_1_19
+- beam28Packages.elixir_1_20
+- elvis-erlang (beam28Packages.elvis-erlang)
+- beam28Packages.erlang
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.lfe
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam29Packages.elixir (beam29Packages.elixir_1_18)
+- beam29Packages.elixir-ls
+- beam29Packages.elixir_1_20
+- beam29Packages.elvis-erlang
+- beam29Packages.erlang
+- beam29Packages.erlfmt
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.hex
+- beam29Packages.lfe
+- beam29Packages.livebook
+- beam29Packages.pc
+- beam29Packages.rebar
+- beam29Packages.rebar3
+- beam29Packages.rebar3-nix
+- beam29Packages.rebar3-proper
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_17
+- beamMinimal27Packages.elixir_1_19
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar
+- beamMinimal27Packages.rebar3
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- beamMinimal28Packages.lfe
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
+- beamMinimal29Packages.elixir-ls
+- beamMinimal29Packages.elixir_1_20
+- beamMinimal29Packages.elvis-erlang
+- beamMinimal29Packages.erlang
+- beamMinimal29Packages.erlfmt
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.lfe
+- beamMinimal29Packages.livebook
+- beamMinimal29Packages.pc
+- beamMinimal29Packages.rebar
+- beamMinimal29Packages.rebar3
+- beamMinimal29Packages.rebar3-nix
+- beamMinimal29Packages.rebar3-proper
+- cl
+- couchdb3
+- ejabberd
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- gleam
+- mix2nix
+- pinchflat
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
+- tsung
+- wings
+- yaws
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 119 packages built:
+
+- akkoma
+- beam27Packages.elixir (beam27Packages.elixir_1_18)
+- beam27Packages.elixir-ls
+- beam27Packages.elixir_1_17
+- beam27Packages.elixir_1_19
+- beam27Packages.elixir_1_20
+- beam27Packages.elvis-erlang
+- beam27Packages.erlang
+- beam27Packages.erlfmt
+- beam27Packages.ex_doc
+- beam27Packages.expert
+- beam27Packages.hex
+- beam27Packages.lfe
+- beam27Packages.livebook
+- beam27Packages.pc
+- beam27Packages.rebar
+- beam27Packages.rebar3
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- elixir-ls (beam28Packages.elixir-ls)
+- beam28Packages.elixir_1_19
+- beam28Packages.elixir_1_20
+- elvis-erlang (beam28Packages.elvis-erlang)
+- beam28Packages.erlang
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.lfe
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam29Packages.elixir (beam29Packages.elixir_1_18)
+- beam29Packages.elixir-ls
+- beam29Packages.elixir_1_20
+- beam29Packages.elvis-erlang
+- beam29Packages.erlang
+- beam29Packages.erlfmt
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.hex
+- beam29Packages.lfe
+- beam29Packages.livebook
+- beam29Packages.pc
+- beam29Packages.rebar
+- beam29Packages.rebar3
+- beam29Packages.rebar3-nix
+- beam29Packages.rebar3-proper
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_17
+- beamMinimal27Packages.elixir_1_19
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar
+- beamMinimal27Packages.rebar3
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- beamMinimal28Packages.lfe
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
+- beamMinimal29Packages.elixir-ls
+- beamMinimal29Packages.elixir_1_20
+- beamMinimal29Packages.elvis-erlang
+- beamMinimal29Packages.erlang
+- beamMinimal29Packages.erlfmt
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.lfe
+- beamMinimal29Packages.livebook
+- beamMinimal29Packages.pc
+- beamMinimal29Packages.rebar
+- beamMinimal29Packages.rebar3
+- beamMinimal29Packages.rebar3-nix
+- beamMinimal29Packages.rebar3-proper
+- cl
+- couchdb3
+- ejabberd
+- firezone-server (firezone-server-domain)
+- firezone-server-api
+- firezone-server-web
+- gleam
+- mix2nix
+- pinchflat
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
+- tsung
+- wings
+- yaws
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 112 packages built:
+
+- akkoma
+- beam27Packages.elixir (beam27Packages.elixir_1_18)
+- beam27Packages.elixir-ls
+- beam27Packages.elixir_1_17
+- beam27Packages.elixir_1_19
+- beam27Packages.elixir_1_20
+- beam27Packages.elvis-erlang
+- beam27Packages.erlang
+- beam27Packages.erlfmt
+- beam27Packages.ex_doc
+- beam27Packages.expert
+- beam27Packages.hex
+- beam27Packages.lfe
+- beam27Packages.livebook
+- beam27Packages.pc
+- beam27Packages.rebar
+- beam27Packages.rebar3
+- beam27Packages.rebar3-nix
+- beam27Packages.rebar3-proper
+- beam28Packages.elixir (beam28Packages.elixir_1_18)
+- elixir-ls (beam28Packages.elixir-ls)
+- beam28Packages.elixir_1_19
+- beam28Packages.elixir_1_20
+- elvis-erlang (beam28Packages.elvis-erlang)
+- beam28Packages.erlang
+- erlfmt (beam28Packages.erlfmt)
+- beam28Packages.ex_doc
+- beam28Packages.expert
+- beam28Packages.hex
+- beam28Packages.lfe
+- beam28Packages.livebook
+- beam28Packages.pc
+- rebar (beam28Packages.rebar)
+- rebar3 (beam28Packages.rebar3)
+- beam28Packages.rebar3-nix
+- beam28Packages.rebar3-proper
+- beam29Packages.elixir (beam29Packages.elixir_1_18)
+- beam29Packages.elixir-ls
+- beam29Packages.elixir_1_20
+- beam29Packages.elvis-erlang
+- beam29Packages.erlang
+- beam29Packages.erlfmt
+- beam29Packages.ex_doc
+- beam29Packages.expert
+- beam29Packages.hex
+- beam29Packages.lfe
+- beam29Packages.livebook
+- beam29Packages.pc
+- beam29Packages.rebar
+- beam29Packages.rebar3
+- beam29Packages.rebar3-nix
+- beam29Packages.rebar3-proper
+- beamMinimal27Packages.elixir (beamMinimal27Packages.elixir_1_18)
+- beamMinimal27Packages.elixir-ls
+- beamMinimal27Packages.elixir_1_17
+- beamMinimal27Packages.elixir_1_19
+- beamMinimal27Packages.elixir_1_20
+- beamMinimal27Packages.elvis-erlang
+- beamMinimal27Packages.erlang
+- beamMinimal27Packages.erlfmt
+- beamMinimal27Packages.ex_doc
+- beamMinimal27Packages.expert
+- beamMinimal27Packages.hex
+- beamMinimal27Packages.lfe
+- beamMinimal27Packages.livebook
+- beamMinimal27Packages.pc
+- beamMinimal27Packages.rebar
+- beamMinimal27Packages.rebar3
+- beamMinimal27Packages.rebar3-nix
+- beamMinimal27Packages.rebar3-proper
+- beamMinimal28Packages.elixir (beamMinimal28Packages.elixir_1_18)
+- beamMinimal28Packages.elixir-ls
+- beamMinimal28Packages.elixir_1_19
+- beamMinimal28Packages.elixir_1_20
+- beamMinimal28Packages.elvis-erlang
+- beamMinimal28Packages.erlang
+- beamMinimal28Packages.erlfmt
+- beamMinimal28Packages.ex_doc
+- beamMinimal28Packages.expert
+- beamMinimal28Packages.hex
+- beamMinimal28Packages.lfe
+- livebook (beamMinimal28Packages.livebook)
+- beamMinimal28Packages.pc
+- beamMinimal28Packages.rebar
+- beamMinimal28Packages.rebar3
+- beamMinimal28Packages.rebar3-nix
+- beamMinimal28Packages.rebar3-proper
+- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
+- beamMinimal29Packages.elixir-ls
+- beamMinimal29Packages.elixir_1_20
+- beamMinimal29Packages.elvis-erlang
+- beamMinimal29Packages.erlang
+- beamMinimal29Packages.erlfmt
+- beamMinimal29Packages.ex_doc
+- beamMinimal29Packages.expert
+- beamMinimal29Packages.hex
+- beamMinimal29Packages.lfe
+- beamMinimal29Packages.livebook
+- beamMinimal29Packages.pc
+- beamMinimal29Packages.rebar
+- beamMinimal29Packages.rebar3
+- beamMinimal29Packages.rebar3-nix
+- beamMinimal29Packages.rebar3-proper
+- couchdb3
+- gleam
+- mix2nix
+- pinchflat
+- plausible
+- pleroma
+- protoc-gen-elixir
+- rabbitmq-server
+- tsung
