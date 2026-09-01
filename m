@@ -1,27 +1,15 @@
-From: "thbemme" <thbemme@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 154.0.1-3 -> 155.0-1
-Date: Tue, 01 Sep 2026 15:39:24 +0000
-Message-ID: <558700.c5496471784@nixpkgs.nixlore.dev>
-In-Reply-To: <558700@nixpkgs.nixlore.dev>
-References: <558700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moon: 2.5.2 -> 2.5.3
+Date: Tue, 01 Sep 2026 15:42:48 +0000
+Message-ID: <558829.merged.1788277368@nixpkgs.nixlore.dev>
+In-Reply-To: <558829@nixpkgs.nixlore.dev>
+References: <558829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558700#issuecomment-5496471784
-X-GitHub-Login: thbemme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558829
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558700`
-Commit: `7780a332c4864273a685e02b06972bce0daa373e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- librewolf-unwrapped
+Merged into master as 63b9b285a505d7583a56f30b8fb5c00e84b58da2.
