@@ -1,15 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] worldpainter: 2.27.0 -> 2.27.1
-Date: Tue, 01 Sep 2026 01:42:08 +0000
-Message-ID: <558641.reopened.1788226928@nixpkgs.nixlore.dev>
-In-Reply-To: <558641@nixpkgs.nixlore.dev>
-References: <558641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: discourage upstream developers from submitting their own projects
+Date: Tue, 01 Sep 2026 01:44:27 +0000
+Message-ID: <558617.r5073164086@nixpkgs.nixlore.dev>
+In-Reply-To: <558617@nixpkgs.nixlore.dev>
+References: <558617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558641
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558617#pullrequestreview-5073164086
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+maybe belongs in another place? tbh not sure how many people read pkgs/README.md specifically. maybe CONTRIBUTING.md?
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
