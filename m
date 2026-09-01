@@ -1,17 +1,27 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] oracle-instantclient: 21.10.0.0.0 -> 23.26.3.0.0, add update script
-Date: Mon, 31 Aug 2026 23:53:58 +0000
-Message-ID: <509869.r5072627219@nixpkgs.nixlore.dev>
-In-Reply-To: <509869@nixpkgs.nixlore.dev>
-References: <509869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/autokuma: init module
+Date: Tue, 01 Sep 2026 12:59:00 +0000
+Message-ID: <509610.rc3904311375@nixpkgs.nixlore.dev>
+In-Reply-To: <509610.rc3447582444@nixpkgs.nixlore.dev>
+References: <509610@nixpkgs.nixlore.dev> <509610.rc3447582444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509869#pullrequestreview-5072627219
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509610#discussion_r3904311375
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/autokuma.nix b/nixos/modules/services/monitoring/autokuma.nix
+> @@ -0,0 +1,352 @@
+> [...]
+> +    enable = lib.mkEnableOption "autokuma";
+> +    package = lib.mkPackageOption pkgs "autokuma" { };
+> +
+> +    dockerAddToGroups = lib.mkOption {
+> +      description = "Whether to automaitcally add autokuma user to docker/podman group if docker/podman is enabled.";
+> +      default = true;
+> +      type = lib.types.bool;
+> +    };
 
-Reviewed-by: xddxdd <xddxdd@users.noreply.github.com>
+IA with @bartoostveen comment, Probably be best to wait for https://github.com/NixOS/nixpkgs/issues/545287
