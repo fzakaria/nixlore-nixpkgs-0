@@ -1,49 +1,50 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/commits.js: don't use __dirname
-Date: Tue, 01 Sep 2026 01:32:46 +0000
-Message-ID: <558643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/commits.js: don't use __dirname
+Date: Tue, 01 Sep 2026 01:32:47 +0000
+Message-ID: <558643.patch.85d342b8b9b2@nixpkgs.nixlore.dev>
+In-Reply-To: <558643@nixpkgs.nixlore.dev>
+References: <558643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558643/commits/85d342b8b9b22bc0a8a174454695419ec7c0d1a6
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 That's for CommonJS modules, and this no longer is one.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558643
-base-commit: 9829e6f1c654d9f3bcb974730d7aed60c0404038
+ ci/github-script/commits.js | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/ci/github-script/commits.js b/ci/github-script/commits.js
+index 081496781a0f..fd320eb414af 100644
+--- a/ci/github-script/commits.js
++++ b/ci/github-script/commits.js
+@@ -94,7 +94,7 @@ export default async ({ github, context, core, dry, cherryPicks }) => {
+     function diff({ sha, commit, original_sha }) {
+       const diff = execFileSync('git', [
+         '-C',
+-        __dirname,
++        import.meta.dirname,
+         'range-diff',
+         '--no-color',
+         '--ignore-all-space',
+@@ -121,7 +121,7 @@ export default async ({ github, context, core, dry, cherryPicks }) => {
+ 
+       const colored_diff = execFileSync('git', [
+         '-C',
+-        __dirname,
++        import.meta.dirname,
+         'range-diff',
+         '--color',
+         '--no-notes',
+@@ -160,7 +160,7 @@ export default async ({ github, context, core, dry, cherryPicks }) => {
+       // Fetching all commits we need for diff at once is much faster than any other method.
+       execFileSync('git', [
+         '-C',
+-        __dirname,
++        import.meta.dirname,
+         'fetch',
+         '--depth=2',
+         'origin',
