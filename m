@@ -1,41 +1,24 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.40.02 -> 6.40.04
-Date: Tue, 01 Sep 2026 06:04:30 +0000
-Message-ID: <558633.c5489632994@nixpkgs.nixlore.dev>
-In-Reply-To: <558633@nixpkgs.nixlore.dev>
-References: <558633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.confluent-kafka: fix hung build in darwin sandbox
+Date: Tue, 01 Sep 2026 06:08:20 +0000
+Message-ID: <558687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558633#issuecomment-5489632994
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558687
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #555909.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 558633`
-Commit: `133f4adb7baadeaff754191011a810bef9d57a34`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- apfelgrid
-- applgrid
-- hepmc3 (python313Packages.hepmc3, python314Packages.hepmc3)
-- herwig
-- ns-3
-- python313Packages.hepdata-converter
-- python313Packages.rivet
-- python313Packages.root
-- python314Packages.hepdata-converter
-- rivet (python314Packages.rivet)
-- python314Packages.root
-- root
-- thepeg
-- xfitter
-- yoda-with-root
+GitHub: https://github.com/NixOS/nixpkgs/pull/558687
+base-commit: a4a5570cd9ce64b450ee0785cec3ea57db61fd23
