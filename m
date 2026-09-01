@@ -1,27 +1,43 @@
-From: "trungfinity" <trungfinity@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] borgbackup: 1.4.4 -> 1.4.5
-Date: Tue, 01 Sep 2026 06:23:26 +0000
-Message-ID: <558692@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] borgbackup: 1.4.4 -> 1.4.5
+Date: Tue, 01 Sep 2026 06:23:27 +0000
+Message-ID: <558692.patch.25f0fb2fa58e@nixpkgs.nixlore.dev>
+In-Reply-To: <558692@nixpkgs.nixlore.dev>
+References: <558692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558692
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558692/commits/25f0fb2fa58e189a44f5f31a0d6c536397d1df7e
 X-GitHub-Login: trungfinity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #543360 to `release-26.05`.
+Diff: https://github.com/borgbackup/borg/compare/1.4.4...1.4.5
 
-1.4.5 is a maintenance release in the same 1.4 series as the 1.4.4 currently on this branch. It carries a security fix for CVE-2026-62268 in `borg extract` (low severity — an attacker would need repository write access, and the key and passphrase if the repository is encrypted), which seems worth having on a stable branch on its own.
-
-It also adds `create --quick-stats`, which records archive statistics while omitting the "All archives" and repository chunk statistics that `--stats` computes. For an automated backup that records a recovery point on every run, that repository-wide scan can be the slowest part of the job, so the option can be the difference between a create that stays inside its time budget and one that doesn't.
-
-The follow-up fix on master (998e7b4, switching to `pytest9_0CheckHook`) is intentionally not included: it was needed because master moved to pytest 9.1, whereas `release-26.05` still ships pytest 9.0.3 — which is what this package expects — so `pytestCheckHook` remains correct here.
-
-The package builds and its test suite passes on `x86_64-linux` against this branch.
-
-Flagging for a maintainer's judgement on whether this clears the release-acceptable bar — happy to close it if not.
-
+Changelog: https://borgbackup.readthedocs.io/en/1.4.5/changes.html#version-1-4-5-2026-07-19
+(cherry picked from commit 162282246652bff6a2f80d5fd7ebfeac9cb4885a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558692
-base-commit: a8b0001afdecaf33d7f55f3f6d89c734f0e9422c
+ pkgs/by-name/bo/borgbackup/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
+index 9300650bace2..cc9a60b13967 100644
+--- a/pkgs/by-name/bo/borgbackup/package.nix
++++ b/pkgs/by-name/bo/borgbackup/package.nix
+@@ -22,14 +22,14 @@ let
+ in
+ python.pkgs.buildPythonApplication (finalAttrs: {
+   pname = "borgbackup";
+-  version = "1.4.4";
++  version = "1.4.5";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "borgbackup";
+     repo = "borg";
+     tag = finalAttrs.version;
+-    hash = "sha256-pMZr9cVr84b948b5Iuevpy6AtMeYo/Ma8uFLuagAYy4=";
++    hash = "sha256-jkFF+nNZL8lEXgworFLNoEKTr2LgCat1fOFlTh7AWs4=";
+   };
+ 
+   postPatch = ''
