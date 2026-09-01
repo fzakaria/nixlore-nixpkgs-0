@@ -1,49 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gpgme: 2.1.2 -> 2.2.0
-Date: Tue, 01 Sep 2026 02:48:01 +0000
-Message-ID: <558649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gpgme: 2.1.2 -> 2.2.0
+Date: Tue, 01 Sep 2026 02:48:02 +0000
+Message-ID: <558649.patch.7fa51063dfc9@nixpkgs.nixlore.dev>
+In-Reply-To: <558649@nixpkgs.nixlore.dev>
+References: <558649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558649/commits/7fa51063dfc9d1f34999918d99ee3be4f7373efa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/gpg/gpgme/blob/gpgme-2.2.0/NEWS
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558649
-base-commit: bf663ba7bcb39260b87c7b8aa7955e372125d2be
+ pkgs/by-name/gp/gpgme/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gp/gpgme/package.nix b/pkgs/by-name/gp/gpgme/package.nix
+index eb406544e78e..d87c8e9e73b4 100644
+--- a/pkgs/by-name/gp/gpgme/package.nix
++++ b/pkgs/by-name/gp/gpgme/package.nix
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpgme";
+-  version = "2.1.2";
++  version = "2.2.0";
+ 
+   outputs = [
+     "out"
+@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnupg/gpgme/gpgme-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-BoepWymYccQUH1B8D3QN5rQpyawGfQ+k4GLjJk31+3c=";
++    hash = "sha256-cWDoDoTa/QDZVshIkcUzu3qxampU++FXSy86zwSWl3s=";
+   };
+ 
+   postPatch = ''
