@@ -1,45 +1,24 @@
-From: =?utf-8?q?David_L=C3=B3pez?= <hola@devel0pez.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pysail: 0.7.0 -> 0.7.1
-Date: Tue, 01 Sep 2026 18:12:30 +0000
-Message-ID: <558872.patch.0a63af79486e@nixpkgs.nixlore.dev>
-In-Reply-To: <558872@nixpkgs.nixlore.dev>
-References: <558872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 154.0.1-3 -> 155.0-1
+Date: Tue, 01 Sep 2026 18:12:31 +0000
+Message-ID: <558873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558872/commits/0a63af79486ec36b1cf20325a278d8479c770198
-X-GitHub-Login: davidlghellin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558873
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysail/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #558700.
 
-diff --git a/pkgs/development/python-modules/pysail/default.nix b/pkgs/development/python-modules/pysail/default.nix
-index 0a18a1fbc72c..60e48aaea6c2 100644
---- a/pkgs/development/python-modules/pysail/default.nix
-+++ b/pkgs/development/python-modules/pysail/default.nix
-@@ -13,19 +13,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysail";
--  version = "0.7.0";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lakehq";
-     repo = "sail";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dNR2u3YuSkCtPEvJ4tFNLyPvMOSDKmv35dZxRSl44Eg=";
-+    hash = "sha256-UJP2d56IF0h9s/kZhNWVkCp/YfTf1RpQStM1NjzJKK4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-ArXcrMmcsCvo/gIId3xplmD5Kw43rsDl3AWifzBGmIU=";
-+    hash = "sha256-a0NOVMH5dObFpwUaEsB6w66XVSjnWQRiK5i/KylEgAU=";
-   };
- 
-   # The `generate-import-lib` PyO3 feature only matters when building Windows
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558873
+base-commit: aeac82e554a8835bbaea5fb44db0bcc9e78d4761
