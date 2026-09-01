@@ -1,13 +1,13 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci/github-script: convert to ES modules
-Date: Tue, 01 Sep 2026 01:52:59 +0000
-Message-ID: <558135.rc3900063023@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2026 01:53:40 +0000
+Message-ID: <558135.rc3900066671@nixpkgs.nixlore.dev>
 In-Reply-To: <558135.rc3899951818@nixpkgs.nixlore.dev>
 References: <558135@nixpkgs.nixlore.dev> <558135.rc3899951818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558135#discussion_r3900063023
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558135#discussion_r3900066671
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +            const { checkTargetBranch } = await import('${{ github.workspace }}/nixpkgs/trusted/ci/github-script/check-target-branch.ts')
 > +            await checkTargetBranch({
 
-That's because the workflow file was from master but the script was from release-26.05 (and hadn't been backported)
+In the run I looked at, the yaml workflows were from a55ad95d36664d0b3d89d003ce51cb49ef571986, while `trusted` was checked out from 4fe8d47aa820699cac250de9e9f5b34a6dff7393. Therefore I suspect this was a classic de-sync issue.
