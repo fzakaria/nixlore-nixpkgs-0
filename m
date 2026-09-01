@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "AlecVercruysse" <AlecVercruysse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] letos: rename from sqlitestudio at 4.0.3
-Date: Tue, 01 Sep 2026 09:49:52 +0000
-Message-ID: <556040.merged.1788256192@nixpkgs.nixlore.dev>
-In-Reply-To: <556040@nixpkgs.nixlore.dev>
-References: <556040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncthing: escape properly ignorePatterns
+Date: Tue, 01 Sep 2026 11:05:32 +0000
+Message-ID: <555801.r5077230122@nixpkgs.nixlore.dev>
+In-Reply-To: <555801@nixpkgs.nixlore.dev>
+References: <555801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556040
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555801#pullrequestreview-5077230122
+X-GitHub-Login: AlecVercruysse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ac50026bc8c6b2b25422665355fe104576ba366.
+Approved.
+
+Apologies for the delay--thank you, this works great. Note that I tested it by backporting the patch to 26.05. syncthing-init now exits 0 and the apostrophe'd ignorePatterns show up in syncthing's GUI.
+
+Reviewed-by: AlecVercruysse <AlecVercruysse@users.noreply.github.com>
