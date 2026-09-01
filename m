@@ -1,71 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: open62541 History Backend ua_history_data_backend_memory.c UA_DataValue_backend_copyRange use after free
-Date: Tue, 01 Sep 2026 14:02:09 +0000
-Message-ID: <558815@nixpkgs.nixlore.dev>
+Subject: Tornado: Urlencoded body parsing omits max_num_fields, so one request can stall the event loop
+Date: Tue, 01 Sep 2026 14:02:11 +0000
+Message-ID: <558816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558816
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2465)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2466)
 
-## [CVE-2026-82623](https://nvd.nist.gov/vuln/detail/CVE-2026-82623)
+## [CVE-2026-82397](https://nvd.nist.gov/vuln/detail/CVE-2026-82397)
 
-**5.5 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
-- CVSS version (CVSS): 4.0
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**open62541 History Backend ua_history_data_backend_memory.c UA_DataValue_backend_copyRange use after free**
-A vulnerability was detected in open62541 up to 1.5.5. Affected by this vulnerability is the function UA_DataValue_backend_copyRange of the file plugins/historydata/ua_history_data_backend_memory.c of the component History Backend. The manipulation results in use after free. The attack can be launched remotely. The exploit is now public and may be used. The project closed the issue report, stating that this is not the official way to report a security vulnerability.
+**Tornado: Urlencoded body parsing omits max_num_fields, so one request can stall the event loop**
+Tornado is a Python web framework and asynchronous networking library. Prior to 6.5.8, Tornado parses application/x-www-form-urlencoded request bodies with urllib.parse.parse_qs in tornado/escape.py without passing max_num_fields. RequestHandler._execute in tornado/web.py parses the body before handler dispatch through HTTPServerRequest._parse_body and parse_body_arguments in tornado/httputil.py, so an unauthenticated request body containing millions of separator-delimited fields can synchronously stall the single-threaded event loop and delay every connection. The body is bounded only by max_buffer_size, which defaults to 104857600 bytes. This issue is fixed in version 6.5.8.
 
 ### References
 
-- [VDB-397123 | open62541 History Backend ua_history_data_backend_memory.c UA_DataValue_backend_copyRange use after free](https://vuldb.com/vuln/397123) (`technical-description`, `vdb-entry`)
-- [VDB-397123 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/397123/cti) (`permissions-required`, `signature`)
-- [CVE-2026-82623 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-82623) (`third-party-advisory`)
-- [Submit #893207 | open62541 Project open62541 1.5.5 Use After Free](https://vuldb.com/submit/893207) (`third-party-advisory`, `exploit`)
-- https://github.com/open62541/open62541/issues/8199 (`issue-tracking`, `exploit`)
+- [https://github.com/tornadoweb/tornado/security/advisories/GHSA-mpf4-983q-p7j4](https://github.com/tornadoweb/tornado/security/advisories/GHSA-mpf4-983q-p7j4) (`x_refsource_CONFIRM`)
+- [https://github.com/tornadoweb/tornado/pull/3704](https://github.com/tornadoweb/tornado/pull/3704) (`x_refsource_MISC`)
+- [https://github.com/tornadoweb/tornado/commit/8d6363ed7b69d5f0da806efe34d256627a2191de](https://github.com/tornadoweb/tornado/commit/8d6363ed7b69d5f0da806efe34d256627a2191de) (`x_refsource_MISC`)
+- [https://github.com/tornadoweb/tornado/releases/tag/v6.5.8](https://github.com/tornadoweb/tornado/releases/tag/v6.5.8) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `open62541` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+open62541+in%3Atitle+-%3E+in%3Atitle))
-  - 1.4.17@nixos-26.05
-  - 1.4.16@nixos-unstable
-Affected package maintainers: cc @panicgh
+- `python313Packages.tornado` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.tornado+in%3Atitle+-%3E+in%3Atitle))
+  - 6.5.4@nixos-26.05
+  - 6.5.4@nixos-unstable
+- `python314Packages.tornado` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.tornado+in%3Atitle+-%3E+in%3Atitle))
+  - 6.5.4@nixos-26.05
+  - 6.5.4@nixos-unstable
 
 # Next steps
 
@@ -73,4 +58,4 @@ Affected package maintainers: cc @panicgh
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/558815
+GitHub: https://github.com/NixOS/nixpkgs/issues/558816
