@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.mypy-boto3-pinpoint-sms-voice-v2: 1.43.37 -> 1.43.84
-Date: Tue, 01 Sep 2026 13:58:31 +0000
-Message-ID: <558806.patch.ac403ae1e96d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] python3Packages.mypy-boto3-quicksight: 1.43.70 -> 1.43.84
+Date: Tue, 01 Sep 2026 13:58:32 +0000
+Message-ID: <558806.patch.53a53aff0f10@nixpkgs.nixlore.dev>
 In-Reply-To: <558806@nixpkgs.nixlore.dev>
 References: <558806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558806/commits/ac403ae1e96d37928bbaceabaf9a2bd7e090bf94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558806/commits/53a53aff0f107269daae629cc4a08ae33157e657
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3d9845094763..d31fe8af4a42 100644
+index d31fe8af4a42..f6b32e945a8d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1038,8 +1038,8 @@ in
-       "sha256-A8/WYxFn06rUXtcIHsKfs7HxvOBges0wDGskm31NIyw=";
+@@ -1070,8 +1070,8 @@ in
+       "sha256-YrrEKl3aGz//5Z5JGapHhWtk6hBXQ4cuRQmLqGYztzg=";
  
-   mypy-boto3-pinpoint-sms-voice-v2 =
--    buildMypyBoto3Package "pinpoint-sms-voice-v2" "1.43.37"
--      "sha256-Z9U5ywvzKxkjW1q3IBYSRrGLhOcgjfwYGtdLP2ytqmE=";
-+    buildMypyBoto3Package "pinpoint-sms-voice-v2" "1.43.84"
-+      "sha256-XGCMvA6cyzMNrJ6uMVV2xSRmZnPA+Kyfjdr68B8LTU0=";
+   mypy-boto3-quicksight =
+-    buildMypyBoto3Package "quicksight" "1.43.70"
+-      "sha256-qMXg+rGG5ubCyKEGZhJyCOtjk1/mz3row6qf09MaDzY=";
++    buildMypyBoto3Package "quicksight" "1.43.84"
++      "sha256-8HQGvA7/CTOtOwi3H4zyfM9CugpMPrAsoGq+2LoRgKs=";
  
-   mypy-boto3-pipes =
-     buildMypyBoto3Package "pipes" "1.43.0"
+   mypy-boto3-ram =
+     buildMypyBoto3Package "ram" "1.43.0"
