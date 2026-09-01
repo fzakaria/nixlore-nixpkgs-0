@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rust-bindgen: pass target triple when cross-compiling
-Date: Tue, 01 Sep 2026 21:12:32 +0000
-Message-ID: <558886.closed.1788297152@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2026 21:12:33 +0000
+Message-ID: <558886.reopened.1788297153@nixpkgs.nixlore.dev>
 In-Reply-To: <558886@nixpkgs.nixlore.dev>
 References: <558886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
