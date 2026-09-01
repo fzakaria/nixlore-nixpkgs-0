@@ -1,41 +1,30 @@
-From: "Asai Neko" <sugar@sne.moe>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sing-box-for-desktop: add nixos tests
-Date: Tue, 01 Sep 2026 10:35:07 +0000
-Message-ID: <558752.patch.1d00ffbf3653@nixpkgs.nixlore.dev>
-In-Reply-To: <558752@nixpkgs.nixlore.dev>
-References: <558752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkwarden: shrink runtime dependencies size
+Date: Tue, 01 Sep 2026 10:40:31 +0000
+Message-ID: <558562.c5492701441@nixpkgs.nixlore.dev>
+In-Reply-To: <558562@nixpkgs.nixlore.dev>
+References: <558562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558752/commits/1d00ffbf36536fba93455daf389cf2724d2e1aa7
-X-GitHub-Login: asaineko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558562#issuecomment-5492701441
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: pi with codex 5.6-sol
----
- pkgs/by-name/si/sing-box-for-desktop/package-linux.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@jvanbruegge wants to merge this PR.
 
-diff --git a/pkgs/by-name/si/sing-box-for-desktop/package-linux.nix b/pkgs/by-name/si/sing-box-for-desktop/package-linux.nix
-index 27c5e451133d..2a6cf09e448a 100644
---- a/pkgs/by-name/si/sing-box-for-desktop/package-linux.nix
-+++ b/pkgs/by-name/si/sing-box-for-desktop/package-linux.nix
-@@ -11,6 +11,7 @@
-   makeWrapper,
-   nodejs_26,
-   nodejs-slim_26,
-+  nixosTests,
-   pnpm_11,
-   pnpmConfigHook,
- }:
-@@ -215,6 +216,9 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     inherit daemon dashboardPnpmDeps;
-+    tests = {
-+      inherit (nixosTests) sing-box-for-desktop;
-+    };
-     sourceRevision = finalAttrs.src.rev;
-     dashboardRevision = "564dd76b2382af2fb72aee9fcc95af75db693d1a";
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jvanbruegge is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jvanbruegge is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
