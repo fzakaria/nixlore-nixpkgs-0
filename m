@@ -1,15 +1,15 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: flutter
-Date: Tue, 01 Sep 2026 18:16:55 +0000
-Message-ID: <558555.c5498377100@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2026 18:22:05 +0000
+Message-ID: <558555.c5498437994@nixpkgs.nixlore.dev>
 In-Reply-To: <558555@nixpkgs.nixlore.dev>
 References: <558555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558555#issuecomment-5498377100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558555#issuecomment-5498437994
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like #528976 broke eval.
+Fixed by #558879
