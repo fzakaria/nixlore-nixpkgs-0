@@ -1,35 +1,22 @@
-From: "Steven Conaway" <steven.conaway@icloud.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add SConaway
-Date: Tue, 01 Sep 2026 04:49:22 +0000
-Message-ID: <558669.patch.97503fe913d5@nixpkgs.nixlore.dev>
-In-Reply-To: <558669@nixpkgs.nixlore.dev>
-References: <558669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "python3Packages.dirsearch: 0.4.3 -> 0.5.0"
+Date: Tue, 01 Sep 2026 04:52:39 +0000
+Message-ID: <558670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558669/commits/97503fe913d56cb61bdc92d4bdb9b269f087f96d
-X-GitHub-Login: SConaway
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558670
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Reverts NixOS/nixpkgs#558553
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 9cee35d8bc0f..1174c5870b8e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -25893,6 +25893,12 @@
-     githubId = 11320;
-     name = "Sergiu Ivanov";
-   };
-+  SConaway = {
-+    email = "steven.conaway@icloud.com";
-+    github = "SConaway";
-+    githubId = 20807660;
-+    name = "Steven Conaway";
-+  };
-   scottstephens = {
-     email = "stephens.js@gmail.com";
-     github = "scottstephens";
+- breaks darwin build
+- self merge less than 2 hours after creation by committer @fabaff without reason
+- pr by the maintainer (me) that does the same thing (and more) without breaking the build has been open for 3 weeks https://github.com/NixOS/nixpkgs/pull/552696
+- i don't want to rebase my pr
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558670
+base-commit: c4d53e0cbbcf404101e174c9a71c9857484f5914
