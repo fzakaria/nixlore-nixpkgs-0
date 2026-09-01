@@ -1,195 +1,51 @@
-From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aurynk: init at 1.3.1
-Date: Tue, 01 Sep 2026 15:56:56 +0000
-Message-ID: <558837.patch.1e2a772d44a7@nixpkgs.nixlore.dev>
-In-Reply-To: <558837@nixpkgs.nixlore.dev>
-References: <558837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] secretspec: 0.19.1 -> 0.20.0
+Date: Tue, 01 Sep 2026 15:59:50 +0000
+Message-ID: <558838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558837/commits/1e2a772d44a744a877c39a5ce928d830e6743f04
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558838
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/aurynk/package.nix | 170 +++++++++++++++++++++++++++++
- 1 file changed, 170 insertions(+)
- create mode 100644 pkgs/by-name/au/aurynk/package.nix
+Updates SecretSpec to 0.20.0.
 
-diff --git a/pkgs/by-name/au/aurynk/package.nix b/pkgs/by-name/au/aurynk/package.nix
-new file mode 100644
-index 000000000000..eb321665d1f5
---- /dev/null
-+++ b/pkgs/by-name/au/aurynk/package.nix
-@@ -0,0 +1,170 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  gettext,
-+  libxml2,
-+  desktop-file-utils,
-+  gobject-introspection,
-+  wrapGAppsHook4,
-+  glib,
-+  gtk4,
-+  gtk3,
-+  libadwaita,
-+  libayatana-appindicator,
-+  libnotify,
-+  librsvg,
-+  gnome,
-+  android-tools,
-+  scrcpy,
-+  xdg-utils,
-+  xvfb,
-+  nix-update-script,
-+}:
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "aurynk";
-+  version = "1.3.1";
-+  pyproject = false;
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "IshuSinghSE";
-+    repo = "aurynk";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rQUc7J3DSghKiyaKkIyEm6E5uSgfdYZ5vUuqaYDza7U=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    gettext
-+    libxml2
-+    desktop-file-utils
-+    gobject-introspection
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk4
-+    gtk3
-+    libadwaita
-+    libayatana-appindicator
-+    libnotify
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pygobject3
-+    pillow
-+    pyudev
-+    qrcode
-+    zeroconf
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace aurynk/application.py \
-+      --replace-fail \
-+        "/usr/share/aurynk/io.github.IshuSinghSE.aurynk.gresource" \
-+        "$out/share/aurynk/io.github.IshuSinghSE.aurynk.gresource"
-+
-+    substituteInPlace scripts/aurynk_tray.py \
-+      --replace-fail \
-+        '/usr/share/aurynk/icons/' \
-+        "$out/share/aurynk/icons/"
-+
-+    substituteInPlace aurynk/application.py \
-+      --replace-fail \
-+        'subprocess.Popen(["python3", script_path], env=env)' \
-+        'subprocess.Popen([sys.executable, script_path], env={**env, "PYTHONPATH": os.pathsep.join(sys.path)})'
-+
-+    printf '%s\n' \
-+      '#!/usr/bin/env python3' \
-+      'import runpy' \
-+      'runpy.run_module("aurynk", run_name="__main__", alter_sys=True)' \
-+      > scripts/aurynk
-+
-+    substituteInPlace aurynk/ui/windows/settings_window.py \
-+      --replace-fail 'exec_path = str(script_path)' 'exec_path = "aurynk"'
-+
-+    substituteInPlace tests/test_usb_monitor.py \
-+      --replace-fail \
-+        'self.mock_context = Mock(name="context")' \
-+        $'self.mock_context = Mock(name="context")\n        self.mock_context.list_devices.return_value = []'
-+  '';
-+
-+  postInstall = ''
-+    export GDK_PIXBUF_MODULE_FILE="${
-+      gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
-+        extraLoaders = [ librsvg ];
-+      }
-+    }"
-+  '';
-+
-+  pythonImportsCheck = [ "aurynk" ];
-+
-+  nativeCheckInputs = [
-+    python3Packages.pytestCheckHook
-+    xvfb
-+  ];
-+
-+  preCheck = ''
-+    cd ..
-+    export PYTHONPATH=$out/${python3Packages.python.sitePackages}:$PYTHONPATH
-+    export HOME=$TMPDIR
-+
-+    export DISPLAY=:$((2000 + RANDOM % 1000))
-+    Xvfb $DISPLAY -screen 0 1024x768x24 &
-+    xvfbPid=$!
-+
-+    pytest -q tests/test_usb_monitor.py
-+  '';
-+
-+  postCheck = ''
-+    kill $xvfbPid
-+  '';
-+
-+  enabledTestPaths = [ "tests/" ];
-+
-+  disabledTests = [
-+    # Expects the --window-width command-line argument for scrcpy but the app does not add it
-+    "test_window_geometry_clamping"
-+  ];
-+
-+  disabledTestPaths = [
-+    # These USB tests break the GTK tests if they share a process
-+    # Run this file in preCheck in its own pytest
-+    "tests/test_usb_monitor.py"
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          android-tools
-+          scrcpy
-+          xdg-utils
-+        ]
-+      }
-+    )
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Android Mirroring Tool for Linux";
-+    homepage = "https://github.com/IshuSinghSE/aurynk";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ aaravrav ];
-+    mainProgram = "aurynk";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Release notes: https://github.com/cachix/secretspec/releases/tag/v0.20.0
+
+Adds Git to the check environment for the new Git credential integration tests. Also disables colored test output to avoid a process-global color override race in the upstream test suite.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558838
+base-commit: 653bba0ba5d53af037b0468f2d68ddf7e0f18d7c
