@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ci/commits:_CJS_`=5F=5Fdirname`_=E2=86=92_ESM?=
-Date: Tue, 01 Sep 2026 01:35:53 +0000
-Message-ID: <558642.c5487357218@nixpkgs.nixlore.dev>
-In-Reply-To: <558642@nixpkgs.nixlore.dev>
-References: <558642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] ci/github-script: convert to ES modules
+Date: Tue, 01 Sep 2026 01:40:43 +0000
+Message-ID: <558628.merged.1788226843@nixpkgs.nixlore.dev>
+In-Reply-To: <558628@nixpkgs.nixlore.dev>
+References: <558628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558642#issuecomment-5487357218
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558628
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-558642-to-release-26.05 origin/release-26.05
-cd .worktree/backport-558642-to-release-26.05
-git switch --create backport-558642-to-release-26.05
-git cherry-pick -x 05e7795a4a1850605274eb1f382523e3c4850c12
-```
+Merged into release-26.05 as 217d16e6b631f6a9e376f2efc09b59e72673cabc.
