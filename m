@@ -1,27 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-08-29 -> 2026-09-01
-Date: Tue, 01 Sep 2026 21:27:19 +0000
-Message-ID: <558917.c5500667130@nixpkgs.nixlore.dev>
-In-Reply-To: <558917@nixpkgs.nixlore.dev>
-References: <558917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] xeus-cpp: init at 0.10.0
+Date: Tue, 01 Sep 2026 21:27:37 +0000
+Message-ID: <558639.rc3908593794@nixpkgs.nixlore.dev>
+In-Reply-To: <558639.rc3903540910@nixpkgs.nixlore.dev>
+References: <558639@nixpkgs.nixlore.dev> <558639.rc3903540910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558917#issuecomment-5500667130
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558639#discussion_r3908593794
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cp/cpp-interop/package.nix b/pkgs/by-name/cp/cpp-interop/package.nix
+> @@ -0,0 +1,192 @@
+> +{
+> +  lib,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  ninja,
+> +  python3,
+> +  llvmPackages_21,
+> +  cling,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558917`
-Commit: `da943f89339a03ef341166c9ee36925b03d7043a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+No, Nix should be lazy about this. It won't end up in the final derivation if it isn't used.
