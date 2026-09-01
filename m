@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-atlas-cli: 1.58.1 -> 1.58.2
-Date: Tue, 01 Sep 2026 00:57:45 +0000
-Message-ID: <558622.c5486925613@nixpkgs.nixlore.dev>
-In-Reply-To: <558622@nixpkgs.nixlore.dev>
-References: <558622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redpanda-client: 26.2.1 -> 26.2.2
+Date: Tue, 01 Sep 2026 00:58:44 +0000
+Message-ID: <558596.merged.1788224324@nixpkgs.nixlore.dev>
+In-Reply-To: <558596@nixpkgs.nixlore.dev>
+References: <558596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558622#issuecomment-5486925613
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558596
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as c94c1e05490936d720e710697dcc1966e07ac46c.
