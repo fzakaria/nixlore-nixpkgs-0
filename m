@@ -1,21 +1,27 @@
-From: "martinhamel" <martinhamel@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.7.0
-Date: Mon, 31 Aug 2026 23:33:18 +0000
-Message-ID: <556651.c5486248769@nixpkgs.nixlore.dev>
-In-Reply-To: <556651@nixpkgs.nixlore.dev>
-References: <556651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] termpicker: init
+Date: Tue, 01 Sep 2026 00:44:04 +0000
+Message-ID: <556807.rc3899729267@nixpkgs.nixlore.dev>
+In-Reply-To: <556807.patch.26e78577759b@nixpkgs.nixlore.dev>
+References: <556807@nixpkgs.nixlore.dev> <556807.patch.26e78577759b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556651#issuecomment-5486248769
-X-GitHub-Login: martinhamel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556807#discussion_r3899729267
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested this PR on NixOS 26.11 (`x86_64-linux`) on a Framework Laptop 13 (AMD Ryzen AI 5, 32GB RAM).
+> diff --git a/pkgs/by-name/te/termpicker/package.nix b/pkgs/by-name/te/termpicker/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
+> +    $out/bin/termpicker docs --format man > termpicker.1 || true
+> +    if [ -s termpicker.1 ]; then
+> +      installManPage termpicker.1
+> +    fi
 
-* Built locally using `nixos-rebuild test -I nixpkgs=...`
-* COSMIC 1.7.0 session launches and runs smoothly.
-* The issue with intermittent panel crashes observed in 1.6 seems to be resolved so far.
-
-Thanks for packaging this update!
+🤔 why is this allowed to fail?
