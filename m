@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libigl: 2.6.0 -> 2.6.3
-Date: Tue, 01 Sep 2026 07:31:08 +0000
-Message-ID: <558573.merged.1788247868@nixpkgs.nixlore.dev>
-In-Reply-To: <558573@nixpkgs.nixlore.dev>
-References: <558573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.40.02 -> 6.40.04
+Date: Tue, 01 Sep 2026 07:31:09 +0000
+Message-ID: <558633.r5075189565@nixpkgs.nixlore.dev>
+In-Reply-To: <558633@nixpkgs.nixlore.dev>
+References: <558633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558573
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558633#pullrequestreview-5075189565
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02930866e8ed21b0ee752302aad01234a27fcee2.
+Approved.
+
+Thanks!
+
+Reviewed-by: guitargeek <guitargeek@users.noreply.github.com>
