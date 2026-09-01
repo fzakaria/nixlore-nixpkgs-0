@@ -1,29 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.selfies: init at 2.2.0
-Date: Tue, 01 Sep 2026 13:38:37 +0000
-Message-ID: <558766.rc3904669699@nixpkgs.nixlore.dev>
-In-Reply-To: <558766.patch.3e8bce5d5829@nixpkgs.nixlore.dev>
-References: <558766@nixpkgs.nixlore.dev> <558766.patch.3e8bce5d5829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-kvrocks-exporter: 1.0.9 -> 1.0.11
+Date: Tue, 01 Sep 2026 13:38:42 +0000
+Message-ID: <558788.merged.1788269922@nixpkgs.nixlore.dev>
+In-Reply-To: <558788@nixpkgs.nixlore.dev>
+References: <558788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558766#discussion_r3904669699
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558788
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/selfies/default.nix b/pkgs/development/python-modules/selfies/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  pname = "selfies";
-> +  version = "2.2.0";
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "the-matter-lab";
-> +    repo = "selfies";
-> +    tag = "v${version}";
-
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Merged into master as 57b53b2954500fa8d90253ce9a40fbaec203903e.
