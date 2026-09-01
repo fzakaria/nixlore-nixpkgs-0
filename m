@@ -1,31 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/screego: apply systemd hardening
-Date: Tue, 01 Sep 2026 05:10:38 +0000
-Message-ID: <550508.rc3900955280@nixpkgs.nixlore.dev>
-In-Reply-To: <550508.patch.1b241d753be0@nixpkgs.nixlore.dev>
-References: <550508@nixpkgs.nixlore.dev> <550508.patch.1b241d753be0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Change networking.firewall.checkReversePath to "loose"
+Date: Tue, 01 Sep 2026 12:01:17 +0000
+Message-ID: <550306.c5493608136@nixpkgs.nixlore.dev>
+In-Reply-To: <550306@nixpkgs.nixlore.dev>
+References: <550306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550508#discussion_r3900955280
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550306#issuecomment-5493608136
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/screego.nix b/nixos/modules/services/web-apps/screego.nix
-> @@ -90,6 +90,47 @@ in
-> [...]
-> +          CapabilityBoundingSet = [ "" ];
-> +          DevicePolicy = "closed";
-> +          LockPersonality = true;
-> +          NoNewPrivileges = true;
-> +          PrivateDevices = true;
-> +          PrivateTmp = true;
-> +          PrivateUsers = true;
-> +          ProtectSystem = "full";
-
-Would this break anything?
-
-```suggestion
-          ProtectSystem = "strict";
-```
+I have created a PR https://github.com/NixOS/nixpkgs/pull/558149 which fixes the nftables test race condition. As I have thought, the test failure that you observed is unrelated to this PR and also happens in hydra from time to time.
