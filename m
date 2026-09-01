@@ -1,185 +1,76 @@
-From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folia: init at 26.1.2-8
-Date: Tue, 01 Sep 2026 14:01:58 +0000
-Message-ID: <558813.patch.6ddd668c56e3@nixpkgs.nixlore.dev>
-In-Reply-To: <558813@nixpkgs.nixlore.dev>
-References: <558813@nixpkgs.nixlore.dev>
+Subject: Smarty: SSRF via redirect bypass of trusted_uri using {fetch}
+Date: Tue, 01 Sep 2026 14:02:06 +0000
+Message-ID: <558814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558813/commits/6ddd668c56e30b31bb70f6c171c141ed9abc1e85
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558814
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folia/package.nix | 56 ++++++++++++++++++
- pkgs/by-name/fo/folia/update.py   | 96 +++++++++++++++++++++++++++++++
- 2 files changed, 152 insertions(+)
- create mode 100644 pkgs/by-name/fo/folia/package.nix
- create mode 100755 pkgs/by-name/fo/folia/update.py
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2464)
 
-diff --git a/pkgs/by-name/fo/folia/package.nix b/pkgs/by-name/fo/folia/package.nix
-new file mode 100644
-index 000000000000..825a40caf360
---- /dev/null
-+++ b/pkgs/by-name/fo/folia/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  makeBinaryWrapper,
-+  jdk25_headless,
-+  udev,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "folia";
-+  version = "26.1.2-8";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchurl {
-+    url = "https://fill-data.papermc.io/v1/objects/607afd1c3320008e1ffd2eaee6780ace4419d5f8c527b75e79f259be79ebf57b/folia-26.1.2-8.jar";
-+    hash = "sha256-YHr9HDMgAI4f/S6u5ngKzkQZ1fjFJ7deefJZvnnr9Xs=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [
-+    makeBinaryWrapper
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D $src $out/share/folia/folia.jar
-+
-+    makeWrapper ${lib.getExe jdk25_headless} "$out/bin/minecraft-server" \
-+      --append-flags "-jar $out/share/folia/folia.jar nogui" \
-+      ${lib.optionalString stdenvNoCC.hostPlatform.isLinux "--prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ udev ]}"}
-+
-+    runHook postInstall
-+  '';
-+
-+  preferLocalBuild = true;
-+  allowSubstitutes = false;
-+
-+  passthru = {
-+    updateScript = ./update.py;
-+  };
-+
-+  meta = {
-+    description = "Fork of Paper which adds regionised multithreading to the dedicated server";
-+    homepage = "https://papermc.io/software/folia";
-+    sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ aaravrav ];
-+    mainProgram = "minecraft-server";
-+  };
-+})
-diff --git a/pkgs/by-name/fo/folia/update.py b/pkgs/by-name/fo/folia/update.py
-new file mode 100755
-index 000000000000..6dc3a247693a
---- /dev/null
-+++ b/pkgs/by-name/fo/folia/update.py
-@@ -0,0 +1,96 @@
-+#!/usr/bin/env nix-shell
-+#! nix-shell -i python3 -p "python3.withPackages (ps: [ ps.requests ])"
-+
-+import base64
-+import os
-+import re
-+import sys
-+
-+import requests
-+
-+API = "https://fill.papermc.io/v3/projects/folia"
-+TIMEOUT = 30
-+
-+PINNED_JAVA = 25
-+
-+
-+def get_json(url: str):
-+    resp = requests.get(url, timeout=TIMEOUT)
-+    resp.raise_for_status()
-+    return resp.json()
-+
-+
-+def minecraft_version_key(version: str) -> list[int]:
-+    return [int(part) for part in version.split(".")]
-+
-+
-+def minecraft_versions() -> list[str]:
-+    groups = get_json(API)["versions"]
-+    versions = [
-+        v
-+        for ids in groups.values()
-+        for v in ids
-+        if re.fullmatch(r"\d+(\.\d+)*", v)
-+    ]
-+    return sorted(versions, key=minecraft_version_key, reverse=True)
-+
-+
-+def latest_stable_build():
-+    for mc_version in minecraft_versions():
-+        resp = get_json(f"{API}/versions/{mc_version}")
-+        java_min = (
-+            resp.get("version", {})
-+            .get("java", {})
-+            .get("version", {})
-+            .get("minimum")
-+        )
-+        for build in sorted(resp["builds"], reverse=True):
-+            detail = get_json(f"{API}/versions/{mc_version}/builds/{build}")
-+            if detail["channel"] == "STABLE":
-+                download = detail["downloads"]["server:default"]
-+                return (
-+                    mc_version,
-+                    build,
-+                    download["url"],
-+                    download["checksums"]["sha256"],
-+                    java_min,
-+                )
-+    raise RuntimeError("no stable Folia build found")
-+
-+
-+def to_sri(sha256_hex: str) -> str:
-+    return "sha256-" + base64.b64encode(bytes.fromhex(sha256_hex)).decode()
-+
-+
-+def main() -> None:
-+    mc_version, build, url, sha256_hex, java_min = latest_stable_build()
-+    version = f"{mc_version}-{build}"
-+    sri = to_sri(sha256_hex)
-+
-+    if java_min is not None and java_min != PINNED_JAVA:
-+        print(
-+            f"ERROR: Folia {version} requires Java {java_min}, but package.nix "
-+            f"pins jdk{PINNED_JAVA}_headless. Update the jdk input in package.nix "
-+            f"and PINNED_JAVA in this script to match, then re-run.",
-+            file=sys.stderr,
-+        )
-+        sys.exit(1)
-+
-+    package_nix = os.path.join(
-+        os.path.dirname(os.path.realpath(__file__)), "package.nix"
-+    )
-+    with open(package_nix) as f:
-+        content = f.read()
-+
-+    content = re.sub(r'version = "[^"]*";', f'version = "{version}";', content, count=1)
-+    content = re.sub(r'url = "[^"]*";', f'url = "{url}";', content, count=1)
-+    content = re.sub(r'hash = "[^"]*";', f'hash = "{sri}";', content, count=1)
-+
-+    with open(package_nix, "w") as f:
-+        f.write(content)
-+
-+    print(f"folia: updated to {version}")
-+
-+
-+if __name__ == "__main__":
-+    main()
+## [CVE-2026-62993](https://nvd.nist.gov/vuln/detail/CVE-2026-62993)
+
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:N/VA:N/SC:H/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): Present (P)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): Present (P)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Smarty: SSRF via redirect bypass of trusted_uri using {fetch}**
+Smarty is a template engine for PHP, facilitating the separation of presentation (HTML/CSS) from application logic. Prior to 4.5.7 and 5.8.2, depending on the release line, Smarty's {fetch} handling in libs/plugins/function.fetch.php and src/FunctionHandler/Fetch.php used Security::isTrustedUri() to validate only the initial remote URL against trusted_uri when a security policy was active. For resources handled by file_get_contents(), including HTTPS URLs, PHP followed HTTP redirects by default. An attacker who could supply or influence a fetch target and had an open redirect on a trusted host could redirect the request to an attacker-chosen internal endpoint, bypass the trusted_uri allowlist, and perform server-side request forgery. This issue is fixed in versions 4.5.7 and 5.8.2.
+
+### References
+
+- [https://github.com/smarty-php/smarty/security/advisories/GHSA-cq55-c7wv-pxmq](https://github.com/smarty-php/smarty/security/advisories/GHSA-cq55-c7wv-pxmq) (`x_refsource_CONFIRM`)
+- [https://github.com/smarty-php/smarty/pull/1194](https://github.com/smarty-php/smarty/pull/1194) (`x_refsource_MISC`)
+- [https://github.com/smarty-php/smarty/commit/31e06fc087a8b5a9b236c1e5dacc1c2850a2c115](https://github.com/smarty-php/smarty/commit/31e06fc087a8b5a9b236c1e5dacc1c2850a2c115) (`x_refsource_MISC`)
+- [https://github.com/smarty-php/smarty/commit/a1ccdb0518021a559b4066c37b76a42c86bbce90](https://github.com/smarty-php/smarty/commit/a1ccdb0518021a559b4066c37b76a42c86bbce90) (`x_refsource_MISC`)
+- [https://github.com/smarty-php/smarty/releases/tag/v4.5.7](https://github.com/smarty-php/smarty/releases/tag/v4.5.7) (`x_refsource_MISC`)
+- [https://github.com/smarty-php/smarty/releases/tag/v5.8.2](https://github.com/smarty-php/smarty/releases/tag/v5.8.2) (`x_refsource_MISC`)
+
+### Affected packages
+
+- `smarty3` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+smarty3+in%3Atitle+-%3E+in%3Atitle))
+  - 3.1.48@nixos-26.05
+  - 3.1.48@nixos-unstable
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/558814
