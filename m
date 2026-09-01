@@ -1,29 +1,74 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtest: Fix for or-conf
-Date: Tue, 01 Sep 2026 07:31:05 +0000
-Message-ID: <558488.c5490482766@nixpkgs.nixlore.dev>
-In-Reply-To: <558488@nixpkgs.nixlore.dev>
-References: <558488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.75 -> 0.0.77
+Date: Tue, 01 Sep 2026 07:50:28 +0000
+Message-ID: <558491.c5490714923@nixpkgs.nixlore.dev>
+In-Reply-To: <558491@nixpkgs.nixlore.dev>
+References: <558491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558488#issuecomment-5490482766
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558491#issuecomment-5490714923
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->     * The comment in the code (so that it's not a giant wall of text)
+## `nixpkgs-review` result
 
-I deleted the comment turd manually.
- 
->     * The PR description
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Shortened.
- 
->     * GitHub comments
+Command: `nixpkgs-review pr 558491`
+Commit: `52687a57845d319be7ac0c43b079d37510870e11`
 
-I hope the crude language above makes it clear that this comment is not LLM-generated. :)
+---
+### `x86_64-linux`
 
-This fix is needed for my or-conf PR to succeed. The or-conf PR is needed for my openroad upgrade to succeed. After that my personal flake can be moved nearer to Nix master again.
+  :x: 1 package failed to build:
 
-Thanks for bearing with me, @GaetanLepage!
+- nixosTests.simple-container
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple-vm
+
+  :white_check_mark: 8 packages built:
+
+- nixos-test-driver
+- python313Packages.ty
+- python314Packages.ty
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- nixosTests.simple-container
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.simple-vm
+
+  :white_check_mark: 8 packages built:
+
+- nixos-test-driver
+- python313Packages.ty
+- python314Packages.ty
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- ty
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixos-test-driver
+- python313Packages.ty
+- python314Packages.ty
+- ty
