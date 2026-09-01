@@ -1,49 +1,33 @@
-From: "nixith" <nixith@users.noreply.github.com>
+From: "nixith" <rwstauffer72@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/vellum: allow empty settings
-Date: Tue, 01 Sep 2026 22:02:45 +0000
-Message-ID: <558925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/vellum: allow empty settings fixes the restartTriggers to not crash when settings is not defined via the nixos module
+Date: Tue, 01 Sep 2026 22:02:46 +0000
+Message-ID: <558925.patch.e55d739c97d9@nixpkgs.nixlore.dev>
+In-Reply-To: <558925@nixpkgs.nixlore.dev>
+References: <558925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558925/commits/e55d739c97d99ff68a1dda1fc0489dce59f10484
 X-GitHub-Login: nixith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently the module crashes when you don't define settings through nixpkgs. This should fix that and work for users with a mutable config there.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558925
-base-commit: 3f07f7dc5367176f78057453601b36dcd73f45e7
+ nixos/modules/programs/vellum.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/programs/vellum.nix b/nixos/modules/programs/vellum.nix
+index 9c8e045213b0..c41df6297497 100644
+--- a/nixos/modules/programs/vellum.nix
++++ b/nixos/modules/programs/vellum.nix
+@@ -67,7 +67,9 @@ in
+       after = [ "graphical-session.target" ];
+       partOf = [ "graphical-session.target" ];
+       wantedBy = [ "graphical-session.target" ];
+-      restartTriggers = [ config.environment.etc."xdg/vellum/config.toml".source ];
++      restartTriggers = [
++        "/etc/xdg/vellum/config.toml"
++      ];
+       serviceConfig = {
+         ExecStart = "${getExe cfg.package} ${cfg.extraOptions}";
+         Restart = "on-failure";
