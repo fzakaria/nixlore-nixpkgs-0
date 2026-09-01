@@ -1,15 +1,19 @@
-From: "username-generic" <username-generic@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: flutter
-Date: Tue, 01 Sep 2026 19:07:37 +0000
-Message-ID: <558555.c5499008455@nixpkgs.nixlore.dev>
-In-Reply-To: <558555@nixpkgs.nixlore.dev>
-References: <558555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre2: 10.47 -> 10.48
+Date: Tue, 01 Sep 2026 19:11:21 +0000
+Message-ID: <558509.c5499053095@nixpkgs.nixlore.dev>
+In-Reply-To: <558509@nixpkgs.nixlore.dev>
+References: <558509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558555#issuecomment-5499008455
-X-GitHub-Login: username-generic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558509#issuecomment-5499053095
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It completely escaped me to compare platform support of both `aapt` and `flutter`. Sorry about that.
+changelog: https://github.com/PCRE2Project/pcre2/blob/pcre2-10.48/ChangeLog
+diff: https://github.com/PCRE2Project/pcre2/compare/pcre2-10.47...pcre2-10.48
+release: https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48
+
+Seems to contain some security fixes.
