@@ -1,37 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] worldpainter: 2.27.0 -> 2.27.1
-Date: Tue, 01 Sep 2026 01:24:07 +0000
-Message-ID: <558641.patch.072d31633bd4@nixpkgs.nixlore.dev>
-In-Reply-To: <558641@nixpkgs.nixlore.dev>
-References: <558641@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ci/commits:_CJS_`=5F=5Fdirname`_=E2=86=92_ESM?=
+Date: Tue, 01 Sep 2026 01:24:37 +0000
+Message-ID: <558642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558641/commits/072d31633bd4efbe00fc59604fde3436968f3ed4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558642
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4bcdb64f1961b16e919c0273e344f45b93ff0d0c)
----
- pkgs/by-name/wo/worldpainter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ESM modules no longer support CJS-style `__dirname` or `__filename`, instead we should use `import.meta.dirname` and `import.meta.filename` respectively.
 
-diff --git a/pkgs/by-name/wo/worldpainter/package.nix b/pkgs/by-name/wo/worldpainter/package.nix
-index eb800c8405bd..63294c4d8ea0 100644
---- a/pkgs/by-name/wo/worldpainter/package.nix
-+++ b/pkgs/by-name/wo/worldpainter/package.nix
-@@ -10,11 +10,11 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "worldpainter";
--  version = "2.27.0";
-+  version = "2.27.1";
- 
-   src = fetchurl {
-     url = "https://www.worldpainter.net/files/worldpainter_${version}.tar.gz";
--    hash = "sha256-UY2KB6IUlv35wEG9PNU5gWvV5L6KsEiUvJEpqWXSBSA=";
-+    hash = "sha256-w+sT1C4eeidVTNyS5q8tnHQgQ+frJSL0+A//XbbYNcY=";
-   };
- 
-   nativeBuildInputs = [
+See: https://nodejs.org/api/esm.html#no-__filename-or-__dirname
+
+Followup to https://github.com/NixOS/nixpkgs/pull/558135#event-30313456451
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] `npm test` in `ci/github-script`
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558642
+base-commit: 9829e6f1c654d9f3bcb974730d7aed60c0404038
