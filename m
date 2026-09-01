@@ -1,12 +1,12 @@
 From: "repparw" <repparw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] voxtype: 0.7.5 -> 1.0.1
-Date: Tue, 01 Sep 2026 22:13:58 +0000
-Message-ID: <557786.r5083599010@nixpkgs.nixlore.dev>
-In-Reply-To: <557786@nixpkgs.nixlore.dev>
-References: <557786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voxtype-onnx: 0.7.5 -> 1.0.1
+Date: Tue, 01 Sep 2026 22:14:00 +0000
+Message-ID: <557788.r5083599153@nixpkgs.nixlore.dev>
+In-Reply-To: <557788@nixpkgs.nixlore.dev>
+References: <557788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557786#pullrequestreview-5083599010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557788#pullrequestreview-5083599153
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
