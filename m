@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libopenshot-audio: 0.6.0 -> 1.0.0
-Date: Tue, 01 Sep 2026 20:18:17 +0000
-Message-ID: <558208.merged.1788293897@nixpkgs.nixlore.dev>
-In-Reply-To: <558208@nixpkgs.nixlore.dev>
-References: <558208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rucio: 41.2.0 -> 41.2.1
+Date: Tue, 01 Sep 2026 20:19:20 +0000
+Message-ID: <558392.r5082678368@nixpkgs.nixlore.dev>
+In-Reply-To: <558392@nixpkgs.nixlore.dev>
+References: <558392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558392#pullrequestreview-5082678368
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9e2f3163a0d3e4145256d42f8227e8b1e1bff207.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
