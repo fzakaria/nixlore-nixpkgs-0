@@ -1,20 +1,19 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telemt: 3.5.0 -> 3.5.5
-Date: Tue, 01 Sep 2026 12:02:58 +0000
-Message-ID: <558474.r5077752264@nixpkgs.nixlore.dev>
-In-Reply-To: <558474@nixpkgs.nixlore.dev>
-References: <558474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 2025.1.5526-1 -> 2026.0.5677-1
+Date: Tue, 01 Sep 2026 12:10:11 +0000
+Message-ID: <558407.c5493718204@nixpkgs.nixlore.dev>
+In-Reply-To: <558407@nixpkgs.nixlore.dev>
+References: <558407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558474#pullrequestreview-5077752264
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558407#issuecomment-5493718204
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I rebased this branch against the fix @RohanHart provided. However, the new version is still getting blocked at "Generating streaming requirements...".
 
-Usually the bot picks up a new version from a repo releases. We can wait for it occurs, so then I can merge it myself. 
-This one I can't merge, although approved.
+It looks like a dependency is missing... investigation ongoing.
 
-Reviewed-by: r4v3n6101 <r4v3n6101@users.noreply.github.com>
+If you feel like helping, it is more than welcome
