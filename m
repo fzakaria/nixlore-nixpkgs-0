@@ -1,43 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zsh-patina: 1.9.0 -> 1.10.0
-Date: Tue, 01 Sep 2026 12:16:38 +0000
-Message-ID: <558773.patch.e26fa6d8a136@nixpkgs.nixlore.dev>
-In-Reply-To: <558773@nixpkgs.nixlore.dev>
-References: <558773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
+Date: Tue, 01 Sep 2026 12:16:49 +0000
+Message-ID: <558575.c5493799965@nixpkgs.nixlore.dev>
+In-Reply-To: <558575@nixpkgs.nixlore.dev>
+References: <558575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558773/commits/e26fa6d8a1360251111e13eb45b4233598b7175a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#issuecomment-5493799965
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zs/zsh-patina/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zs/zsh-patina/package.nix b/pkgs/by-name/zs/zsh-patina/package.nix
-index adf853372dda..eaca4f3e270a 100644
---- a/pkgs/by-name/zs/zsh-patina/package.nix
-+++ b/pkgs/by-name/zs/zsh-patina/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zsh-patina";
--  version = "1.9.0";
-+  version = "1.10.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "michel-kraemer";
-     repo = "zsh-patina";
-     tag = finalAttrs.version;
--    hash = "sha256-WVlv+bYFTQ3RG3m2NnG13kMoslXzcPr8CpFWwAOcNBA=";
-+    hash = "sha256-uJlJCVe3jt4xIZAb5TMgkcva2WVKBQ2zVavHmpvG26s=";
-   };
- 
--  cargoHash = "sha256-A946sab9GDBdoNAWH7AN10lEhHNnHnCnNzQgnEcQ8QI=";
-+  cargoHash = "sha256-ISp1im8yJ+V8nV3H33Yzn+2X2tZgX0UArFLVmvKJuoA=";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 558575`
+Commit: [`3d537d0cfd7304cf4200295c785ae1f53bc7af4c`](https://github.com/NixOS/nixpkgs/commit/3d537d0cfd7304cf4200295c785ae1f53bc7af4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d537d0cfd7304cf4200295c785ae1f53bc7af4c..pull/558575/head))
+Merge: [`57f3222e9bb4700607252019009fb73a4e66e461`](https://github.com/NixOS/nixpkgs/commit/57f3222e9bb4700607252019009fb73a4e66e461)
+
+Triggered by @ReStranger (69393944)
+Logs: https://github.com/ReStranger/nixpkgs-review-gha/actions/runs/33505422236/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
