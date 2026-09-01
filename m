@@ -1,41 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deeptools: cleanup, fix
-Date: Tue, 01 Sep 2026 12:54:10 +0000
-Message-ID: <558762.c5494249531@nixpkgs.nixlore.dev>
-In-Reply-To: <558762@nixpkgs.nixlore.dev>
-References: <558762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.16 -> 2026.16.1
+Date: Tue, 01 Sep 2026 12:58:10 +0000
+Message-ID: <558758.r5078288866@nixpkgs.nixlore.dev>
+In-Reply-To: <558758@nixpkgs.nixlore.dev>
+References: <558758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558762#issuecomment-5494249531
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558758#pullrequestreview-5078288866
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 558762`
-Commit: `20d548c86c0efe6165c95fd03ca19982c5b48a45`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deeptools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- deeptools
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- deeptools
+Reviewed-by: samestep <samestep@users.noreply.github.com>
