@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] simdutf: enable strictDeps, enable structuredAttrs, modernize
-Date: Tue, 01 Sep 2026 05:14:00 +0000
-Message-ID: <558319.r5074227043@nixpkgs.nixlore.dev>
-In-Reply-To: <558319@nixpkgs.nixlore.dev>
-References: <558319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphviz: enable structuredAttrs
+Date: Tue, 01 Sep 2026 05:17:24 +0000
+Message-ID: <558330.merged.1788239844@nixpkgs.nixlore.dev>
+In-Reply-To: <558330@nixpkgs.nixlore.dev>
+References: <558330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558319#pullrequestreview-5074227043
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558330
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Merged into staging as a66e270e28f8aff0a3aefa5bc2e6d42f489638ee.
