@@ -1,31 +1,32 @@
 From: =?utf-8?q?David_L=C3=B3pez?= <hola@devel0pez.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sail: 0.7.0 -> 0.7.1
-Date: Tue, 01 Sep 2026 18:12:29 +0000
-Message-ID: <558872.patch.6f78f1f37d28@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pysail: 0.7.0 -> 0.7.1
+Date: Tue, 01 Sep 2026 18:12:30 +0000
+Message-ID: <558872.patch.0a63af79486e@nixpkgs.nixlore.dev>
 In-Reply-To: <558872@nixpkgs.nixlore.dev>
 References: <558872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558872/commits/6f78f1f37d280135d40446238fcccb63af737abb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558872/commits/0a63af79486ec36b1cf20325a278d8479c770198
 X-GitHub-Login: davidlghellin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sa/sail/package.nix | 6 +++---
+ pkgs/development/python-modules/pysail/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sa/sail/package.nix b/pkgs/by-name/sa/sail/package.nix
-index 0ceab91e3501..80ed47e8eef8 100644
---- a/pkgs/by-name/sa/sail/package.nix
-+++ b/pkgs/by-name/sa/sail/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/pysail/default.nix b/pkgs/development/python-modules/pysail/default.nix
+index 0a18a1fbc72c..60e48aaea6c2 100644
+--- a/pkgs/development/python-modules/pysail/default.nix
++++ b/pkgs/development/python-modules/pysail/default.nix
+@@ -13,19 +13,19 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sail";
+ buildPythonPackage (finalAttrs: {
+   pname = "pysail";
 -  version = "0.7.0";
 +  version = "0.7.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "lakehq";
@@ -35,8 +36,10 @@ index 0ceab91e3501..80ed47e8eef8 100644
 +    hash = "sha256-UJP2d56IF0h9s/kZhNWVkCp/YfTf1RpQStM1NjzJKK4=";
    };
  
--  cargoHash = "sha256-ArXcrMmcsCvo/gIId3xplmD5Kw43rsDl3AWifzBGmIU=";
-+  cargoHash = "sha256-a0NOVMH5dObFpwUaEsB6w66XVSjnWQRiK5i/KylEgAU=";
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname src version;
+-    hash = "sha256-ArXcrMmcsCvo/gIId3xplmD5Kw43rsDl3AWifzBGmIU=";
++    hash = "sha256-a0NOVMH5dObFpwUaEsB6w66XVSjnWQRiK5i/KylEgAU=";
+   };
  
-   cargoBuildFlags = [
-     "-p"
+   # The `generate-import-lib` PyO3 feature only matters when building Windows
