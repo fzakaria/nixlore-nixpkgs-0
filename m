@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyais: 3.2.1 -> 3.2.2
-Date: Tue, 01 Sep 2026 10:28:11 +0000
-Message-ID: <558580.merged.1788258491@nixpkgs.nixlore.dev>
-In-Reply-To: <558580@nixpkgs.nixlore.dev>
-References: <558580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsperf: 2.14.0 -> 2.16.0
+Date: Tue, 01 Sep 2026 10:33:21 +0000
+Message-ID: <558706.r5076929838@nixpkgs.nixlore.dev>
+In-Reply-To: <558706@nixpkgs.nixlore.dev>
+References: <558706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558580
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558706#pullrequestreview-5076929838
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16eb6303c954e9450cebe12da1fc57d0924e3dab.
+Approved.
+
+LGTM :) 
+Thanks
+
+Reviewed-by: mfrw <mfrw@users.noreply.github.com>
