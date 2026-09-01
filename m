@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] libasn1c: 0.9.38 -> 0.9.39
-Date: Tue, 01 Sep 2026 00:53:46 +0000
-Message-ID: <558494.merged.1788224026@nixpkgs.nixlore.dev>
-In-Reply-To: <558494@nixpkgs.nixlore.dev>
-References: <558494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/open-interpreter: reinit at 0.0.40
+Date: Tue, 01 Sep 2026 00:57:31 +0000
+Message-ID: <558470.c5486923921@nixpkgs.nixlore.dev>
+In-Reply-To: <558470@nixpkgs.nixlore.dev>
+References: <558470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558494
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558470#issuecomment-5486923921
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 4fe8d47aa820699cac250de9e9f5b34a6dff7393.
+Dropping the old one is good.
+
+Did you try to build the new one from source with build rust package ? Were there some difficulties ?
