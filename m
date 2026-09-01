@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libigl: 2.6.0 -> 2.6.3
-Date: Tue, 01 Sep 2026 07:25:37 +0000
-Message-ID: <558573.c5490421675@nixpkgs.nixlore.dev>
-In-Reply-To: <558573@nixpkgs.nixlore.dev>
-References: <558573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.40.02 -> 6.40.04
+Date: Tue, 01 Sep 2026 07:26:31 +0000
+Message-ID: <558633.rc3901737889@nixpkgs.nixlore.dev>
+In-Reply-To: <558633.rc3901664928@nixpkgs.nixlore.dev>
+References: <558633@nixpkgs.nixlore.dev> <558633.rc3901664928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558573#issuecomment-5490421675
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558633#discussion_r3901737889
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nim65s wants to merge this PR.
+> diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
+> @@ -64,7 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    src = fetchurl {
+>      url = "https://root.cern.ch/download/root_v${finalAttrs.version}.source.tar.gz";
+> -    hash = "sha256-9jHuvuPb6hKPFBX0t4T16DY3orQxGTvOdfEDhfce/FY=";
+> +    # upstream replaced the 6.40.04 tarball in place
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Removed
