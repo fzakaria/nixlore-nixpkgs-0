@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yazi{-unwrapped}: 26.8.15 -> 26.9.1
-Date: Tue, 01 Sep 2026 17:32:46 +0000
-Message-ID: <558863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yazi{-unwrapped}: 26.8.15 -> 26.9.1
+Date: Tue, 01 Sep 2026 17:32:47 +0000
+Message-ID: <558863.patch.ffc7769e166a@nixpkgs.nixlore.dev>
+In-Reply-To: <558863@nixpkgs.nixlore.dev>
+References: <558863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558863/commits/ffc7769e166a4f48258c53f5eb43f682f40c4315
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,41 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/sxyazi/yazi/blob/main/CHANGELOG.md#v2691
 Diff: https://github.com/sxyazi/yazi/compare/v26.8.15...v26.9.1
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558863
-base-commit: 2261ce53183f9af46310971577aedcc9f11fcec2
+ pkgs/by-name/ya/yazi-unwrapped/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+index 088c127ef787..0f2f74418061 100644
+--- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
++++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
+@@ -8,17 +8,17 @@
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "yazi";
+-  version = "26.8.15";
++  version = "26.9.1";
+ 
+   srcs = builtins.attrValues finalAttrs.passthru.srcs;
+ 
+   sourceRoot = finalAttrs.passthru.srcs.code_src.name;
+ 
+-  cargoHash = "sha256-YV986OaXk7+0jw0DnD/ydKJTmO0pOGjkVyq6OR3nTOE=";
++  cargoHash = "sha256-V69VxhMiTY1Tgo4aW06AjwBIoXjK0Ov6oIahxk0NzGg=";
+ 
+   env.YAZI_GEN_COMPLETIONS = true;
+   env.VERGEN_GIT_SHA = "Nixpkgs";
+-  env.VERGEN_BUILD_DATE = "2026-08-15";
++  env.VERGEN_BUILD_DATE = "2026-09-1";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
+@@ -48,7 +48,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       owner = "sxyazi";
+       repo = "yazi";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-/BD8rpnje3sIQjQe6fSYJY8u9ypJmUPrX9rNnDS86Ns=";
++      hash = "sha256-/8j4bEbT8DR/xlWtt62FXVyeHyWtBlvV8Rq0VbtY6ms=";
+     };
+ 
+     man_src = fetchFromGitHub {
