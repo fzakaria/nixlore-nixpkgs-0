@@ -1,15 +1,15 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Draupnir: include missed file, fix tests flow
-Date: Tue, 01 Sep 2026 11:22:29 +0000
-Message-ID: <558283.c5493158865@nixpkgs.nixlore.dev>
-In-Reply-To: <558283@nixpkgs.nixlore.dev>
-References: <558283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] minizinc-ide: 2.10.0 -> 2.10.1
+Date: Tue, 01 Sep 2026 11:31:09 +0000
+Message-ID: <558458.merged.1788262269@nixpkgs.nixlore.dev>
+In-Reply-To: <558458@nixpkgs.nixlore.dev>
+References: <558458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558283#issuecomment-5493158865
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558458
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update: this has now been running in production on 5 of my instances, and has seemingly been rock solid now that it's on node26, i was able to reproduce the node24 issue myself in prod.
+Merged into release-26.05 as 1632d78a80b1947b057c4fd2174a377e4b100be9.
