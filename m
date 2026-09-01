@@ -1,13 +1,13 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyprecice: fix versioning
-Date: Tue, 01 Sep 2026 05:07:49 +0000
-Message-ID: <558673.c5489190903@nixpkgs.nixlore.dev>
-In-Reply-To: <558673@nixpkgs.nixlore.dev>
-References: <558673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-smi: 6.2.1 -> 6.3.0
+Date: Tue, 01 Sep 2026 05:12:27 +0000
+Message-ID: <558666.c5489225487@nixpkgs.nixlore.dev>
+In-Reply-To: <558666@nixpkgs.nixlore.dev>
+References: <558666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558673#issuecomment-5489190903
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558666#issuecomment-5489225487
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558673`
-Commit: `8ff4d69dc3e6f41e050619c705791d3567a43307`
+Command: `nixpkgs-review pr 558666`
+Commit: `fbcf540538c1573768be39e28a12010650206782`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.pyprecice
-- python314Packages.pyprecice
+- tt-smi
+- tt-system-tools
