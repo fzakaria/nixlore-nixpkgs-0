@@ -1,32 +1,40 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "CRTified" <CRTified@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] beam29Packages.erlang: 29.0.5 -> 29.0.6
-Date: Tue, 01 Sep 2026 17:48:22 +0000
-Message-ID: <558867.patch.6ae09b584d2f@nixpkgs.nixlore.dev>
-In-Reply-To: <558867@nixpkgs.nixlore.dev>
-References: <558867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rlottie: 0.2-unstable-2026-08-11 -> 0.2-unstable-2026-09-01
+Date: Tue, 01 Sep 2026 17:50:52 +0000
+Message-ID: <558851.c5498073174@nixpkgs.nixlore.dev>
+In-Reply-To: <558851@nixpkgs.nixlore.dev>
+References: <558851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558867/commits/6ae09b584d2f3778d87b07dae157d3895a99d937
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558851#issuecomment-5498073174
+X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-29.0.6
----
- pkgs/development/interpreters/erlang/29.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/interpreters/erlang/29.nix b/pkgs/development/interpreters/erlang/29.nix
-index 9fda7f7ae580..ef7fc237d9a0 100644
---- a/pkgs/development/interpreters/erlang/29.nix
-+++ b/pkgs/development/interpreters/erlang/29.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "29.0.5";
--  hash = "sha256-7fA+raUlkNcjAmbV6NkZolty3SPxMTt/M9drjtVn5Ig=";
-+  version = "29.0.6";
-+  hash = "sha256-k5AsIz5c86XP2lA/MF9NwEJ5hD5Ln/uHqZvjhhsHBwI=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558851`
+Commit: `f4e81c0f359ab63b9bf2b56b284f110c3eba8666`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libsForQt5.rlottie-qml
+- lomiri.teleports
+- lottieconverter
+- rlottie
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- libsForQt5.rlottie-qml
+- lomiri.teleports
+- lottieconverter
+- rlottie
