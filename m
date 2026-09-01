@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eloquent: 1.4 -> 1.5
-Date: Tue, 01 Sep 2026 11:46:56 +0000
-Message-ID: <558768.patch.f75afc376b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <558768@nixpkgs.nixlore.dev>
-References: <558768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapper: 5.7.0 -> 5.7.2
+Date: Tue, 01 Sep 2026 11:50:27 +0000
+Message-ID: <558742.c5493487093@nixpkgs.nixlore.dev>
+In-Reply-To: <558742@nixpkgs.nixlore.dev>
+References: <558742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558768/commits/f75afc376b2b5900e0da069e0663d5180067aff4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558742#issuecomment-5493487093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/eloquent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Anntoin wants to merge this PR.
 
-diff --git a/pkgs/by-name/el/eloquent/package.nix b/pkgs/by-name/el/eloquent/package.nix
-index 2979daf0c3aa..da6d4762473d 100644
---- a/pkgs/by-name/el/eloquent/package.nix
-+++ b/pkgs/by-name/el/eloquent/package.nix
-@@ -28,14 +28,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eloquent";
--  version = "1.4";
-+  version = "1.5";
- 
-   src = fetchFromGitHub {
-     owner = "sonnyp";
-     repo = "Eloquent";
-     tag = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-wY/blD399GhEOdnQf/uVLHSmYUZTO1ZnL6+oOAhVqFA=";
-+    hash = "sha256-lfZjbp6w6BDpQ2yB6/p7a78Dqtys/ZTljqYbJSozgto=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Anntoin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Anntoin is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
