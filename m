@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terser: 5.50.0 -> 5.51.2
-Date: Tue, 01 Sep 2026 22:43:24 +0000
-Message-ID: <558598.merged.1788302604@nixpkgs.nixlore.dev>
-In-Reply-To: <558598@nixpkgs.nixlore.dev>
-References: <558598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach, firefox: apply RFC169 terminology
+Date: Tue, 01 Sep 2026 22:45:23 +0000
+Message-ID: <558621.rc3909076441@nixpkgs.nixlore.dev>
+In-Reply-To: <558621.rc3908988305@nixpkgs.nixlore.dev>
+References: <558621@nixpkgs.nixlore.dev> <558621.rc3908988305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558598
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558621#discussion_r3909076441
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9ad2b49e4aad529f8e209518f051939975f2d68.
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+
+Eventually. The inner and outer function arguments can't be called the same, so I postponed this.
