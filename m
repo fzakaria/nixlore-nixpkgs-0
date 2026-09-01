@@ -1,201 +1,90 @@
-From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
+From: "IanHollow" <IanHollow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.advanced-alchemy: init at 1.11.0
-Date: Tue, 01 Sep 2026 16:48:04 +0000
-Message-ID: <558849.patch.a9b51bcc96bf@nixpkgs.nixlore.dev>
-In-Reply-To: <558849@nixpkgs.nixlore.dev>
-References: <558849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-boot: retain the current counted entry
+Date: Tue, 01 Sep 2026 16:49:22 +0000
+Message-ID: <558850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558849/commits/a9b51bcc96bf0471093f0fcec63d0d7037fe48cb
-X-GitHub-Login: aaravrav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558850
+X-GitHub-Login: IanHollow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../advanced-alchemy/default.nix              | 162 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 164 insertions(+)
- create mode 100644 pkgs/development/python-modules/advanced-alchemy/default.nix
+`systemd-boot` records the decremented boot-counted entry in the volatile
+`LoaderBootCountPath` EFI variable. That variable remains authoritative for the
+current firmware boot even after `systemd-bless-boot` renames the entry to its
+counterless, successful form.
 
-diff --git a/pkgs/development/python-modules/advanced-alchemy/default.nix b/pkgs/development/python-modules/advanced-alchemy/default.nix
-new file mode 100644
-index 000000000000..9ab97c3ce5f5
---- /dev/null
-+++ b/pkgs/development/python-modules/advanced-alchemy/default.nix
-@@ -0,0 +1,162 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  hatchling,
-+  alembic,
-+  eval-type-backport,
-+  exceptiongroup,
-+  greenlet,
-+  rich-click,
-+  sqlalchemy,
-+  typing-extensions,
-+  argon2-cffi,
-+  cryptography,
-+  dogpile-cache,
-+  fastnanoid,
-+  fsspec,
-+  obstore,
-+  passlib,
-+  pwdlib,
-+  pyotp,
-+  uuid-utils,
-+  aiosqlite,
-+  asgi-lifespan,
-+  attrs,
-+  cattrs,
-+  dishka,
-+  fastapi,
-+  flask,
-+  flask-sqlalchemy,
-+  litestar,
-+  msgspec,
-+  numpy,
-+  pgvector,
-+  pydantic,
-+  pydantic-extra-types,
-+  pytest-asyncio,
-+  pytest-lazy-fixtures,
-+  pytest-mock,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  sanic,
-+  sanic-ext,
-+  sanic-testing,
-+  sqlmodel,
-+  starlette,
-+  sybil,
-+  typer,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "advanced-alchemy";
-+  version = "1.11.0";
-+  pyproject = true;
-+
-+  __structuredAttrs = true;
-+
-+  disabled = pythonOlder "3.9";
-+
-+  src = fetchFromGitHub {
-+    owner = "litestar-org";
-+    repo = "advanced-alchemy";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-mAwtgqtmCewTWK8XbGMzMqaC1s8tnTi7fSc2BTTGfdU=";
-+  };
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    alembic
-+    greenlet
-+    sqlalchemy
-+    typing-extensions
-+    rich-click
-+  ]
-+  ++ lib.optionals (pythonOlder "3.10") [ eval-type-backport ]
-+  ++ lib.optionals (pythonOlder "3.11") [ exceptiongroup ];
-+
-+  optional-dependencies = {
-+    argon2 = [ argon2-cffi ];
-+    cryptography = [ cryptography ];
-+    dogpile = [ dogpile-cache ];
-+    fsspec = [ fsspec ];
-+    nanoid = [ fastnanoid ];
-+    obstore = [ obstore ];
-+    passlib = [ passlib ] ++ passlib.optional-dependencies.argon2;
-+    pwdlib = [
-+      pwdlib
-+      argon2-cffi
-+    ];
-+    pyotp = [ pyotp ];
-+    uuid = [ uuid-utils ];
-+  };
-+
-+  nativeCheckInputs = [
-+    aiosqlite
-+    argon2-cffi
-+    asgi-lifespan
-+    attrs
-+    cattrs
-+    cryptography
-+    dishka
-+    dogpile-cache
-+    fastapi
-+    flask
-+    flask-sqlalchemy
-+    fsspec
-+    litestar
-+    msgspec
-+    numpy
-+    passlib
-+    pgvector
-+    pwdlib
-+    pydantic
-+    pydantic-extra-types
-+    pyotp
-+    pytest-asyncio
-+    pytest-lazy-fixtures
-+    pytest-mock
-+    pytest-xdist
-+    pytestCheckHook
-+    sanic
-+    sanic-ext
-+    sanic-testing
-+    sqlmodel
-+    starlette
-+    sybil
-+    typer
-+    uuid-utils
-+  ];
-+
-+  postPatch = ''
-+    # fsspec expects memory without a URI scheme
-+    substituteInPlace tests/fixtures/uuid/models.py tests/fixtures/bigint/models.py \
-+      --replace-fail 'register_backend("memory://", "memory")' 'register_backend("memory", "memory")'
-+  '';
-+
-+  pythonImportsCheck = [ "advanced_alchemy" ];
-+
-+  enabledTestPaths = [ "tests/unit" ];
-+
-+  # Stop pytest from loading tests/conftest.py which needs Docker databases we do not have
-+  pytestFlags = [ "--confcutdir=tests/unit" ];
-+
-+  disabledTests = [
-+    # Has a 1-2 second time limit that is often exceeded
-+    "test_model_from_dict_performance"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "Ready-to-go SQLAlchemy concoctions";
-+    homepage = "https://advanced-alchemy.litestar.dev/latest/";
-+    changelog = "https://github.com/litestar-org/advanced-alchemy/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    mainProgram = "alchemy";
-+    maintainers = with lib.maintainers; [ aaravrav ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2f1e98da4130..2f4d2120d37e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -118,6 +118,8 @@ self: super: with self; {
- 
-   adsbcot = callPackage ../development/python-modules/adsbcot { };
- 
-+  advanced-alchemy = callPackage ../development/python-modules/advanced-alchemy { };
-+
-   advantage-air = callPackage ../development/python-modules/advantage-air { };
- 
-   aeidon = callPackage ../development/python-modules/aeidon { };
+The NixOS systemd-boot builder previously garbage-collected entries solely from
+the retained NixOS generations. An online bootloader update could therefore
+delete the current boot's entry and kernel/initrd after that generation left the
+profile. A delayed or manually restarted `systemd-bless-boot` then failed because
+none of the entry names it recognizes remained.
+
+This change retains the current entry's counted, successful, and failed filename
+forms, together with the boot files referenced by the entry, while
+`LoaderBootCountPath` identifies it. The EFI path must match the exact
+content-addressed NixOS entry format, the entry's content hash is verified, and
+referenced files are restricted to the configured NixOS boot directory. A real
+firmware boot replaces the volatile pointer, allowing the previous entry to be
+collected normally.
+
+The regression test delays automatic blessing and runs garbage collection while
+the booted entry is still counted. It verifies that the current counted, failed,
+and later successful forms retain generation-specific boot files; stale counted
+and hash-mismatched forms are removed; blessing still succeeds; and the old entry
+and payload become collectible after the next firmware boot changes the EFI
+pointer.
+
+This is related to the stale `LoaderBootCountPath` failure discussed in
+systemd/systemd#40386 and the soft-reboot fix in systemd/systemd#40399, but fixes
+the NixOS-specific online garbage-collection path.
+
+Tested with:
+```console
+nix build .#nixosTests.systemd-boot.garbageCollectEntryWithBootCounting --no-link -L
+nix build .#nixosTests.systemd-boot.garbage-collect-entry --no-link -L
+mypy --no-implicit-optional --disallow-untyped-calls --disallow-untyped-defs nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+nixfmt --check nixos/tests/systemd-boot.nix
+```
+AI disclosure: I used OpenAI Codex (GPT-5) for upstream research,
+implementation, tests, and review. I manually reviewed the final diff and test
+coverage and take responsibility for this contribution.
+
+cc @julienmalka @edolstra
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558850
+base-commit: 9a8c273afb3b8f2dc2fb81943a221a4e27e9a708
