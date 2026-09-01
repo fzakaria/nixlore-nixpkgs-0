@@ -1,27 +1,27 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gophernotes: 0.7.5 -> 0.7.5-unstable-2023-11-03, fixes current breakage
-Date: Tue, 01 Sep 2026 03:54:34 +0000
-Message-ID: <558609.rc3900635861@nixpkgs.nixlore.dev>
-In-Reply-To: <558609.patch.ed6f54a017b2@nixpkgs.nixlore.dev>
-References: <558609@nixpkgs.nixlore.dev> <558609.patch.ed6f54a017b2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.4.21.2 -> 0.4.23.1
+Date: Tue, 01 Sep 2026 03:57:02 +0000
+Message-ID: <558656.c5488667744@nixpkgs.nixlore.dev>
+In-Reply-To: <558656@nixpkgs.nixlore.dev>
+References: <558656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558609#discussion_r3900635861
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558656#issuecomment-5488667744
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gophernotes/package.nix b/pkgs/by-name/go/gophernotes/package.nix
-> @@ -2,20 +2,34 @@
-> [...]
->    };
->  
-> -  vendorHash = "sha256-iIBqx52fD12R+7MSjQNihMYYtZ9vPAdJndOG4YJVhy4=";
-> +  patches = [
-> +    # The pinned gomacro predates generics, so the kernel panics with
-> +    # "Converter.Type(): unsupported types.Type: *types.TypeParam" as soon as it starts.
-> +    # https://github.com/gopherdata/gophernotes/pull/268
-> +    (fetchpatch {
+## `nixpkgs-review` result
 
-Patch should probably be vendored until PR is merged and more unlikely to disappear.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558656`
+Commit: `be6cb1692e29fa3ae20bbaadee4083fc198aed9b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lmstudio
