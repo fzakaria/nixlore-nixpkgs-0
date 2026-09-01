@@ -1,47 +1,15 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zigbee2mqtt: 2.13.0 -> 2.14.0
-Date: Tue, 01 Sep 2026 18:42:52 +0000
-Message-ID: <558883.patch.9b59094014d4@nixpkgs.nixlore.dev>
-In-Reply-To: <558883@nixpkgs.nixlore.dev>
-References: <558883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 26.8.7 -> 26.9.0
+Date: Tue, 01 Sep 2026 18:43:26 +0000
+Message-ID: <558746.merged.1788288206@nixpkgs.nixlore.dev>
+In-Reply-To: <558746@nixpkgs.nixlore.dev>
+References: <558746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558883/commits/9b59094014d451b199f0af4047d6b3f8c5867cb9
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558746
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.0
----
- pkgs/by-name/zi/zigbee2mqtt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
-index c73b8df14224..bf85f7aea93b 100644
---- a/pkgs/by-name/zi/zigbee2mqtt/package.nix
-+++ b/pkgs/by-name/zi/zigbee2mqtt/package.nix
-@@ -14,20 +14,20 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zigbee2mqtt";
--  version = "2.13.0";
-+  version = "2.14.0";
- 
-   src = fetchFromGitHub {
-     owner = "Koenkk";
-     repo = "zigbee2mqtt";
-     tag = finalAttrs.version;
--    hash = "sha256-JSmJXjEF0dQ1sWyXvtLmN9gfAg3PjXWPOlb7xCxz8RI=";
-+    hash = "sha256-xV53JrflZsbprHeEgeCtTTPLVPt1neJgzsY9BTT000U=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_10;
-     fetcherVersion = 4;
--    hash = "sha256-5S3VnPxR7P4dwXcFQSjNbTJ5KOWteb4ZBpTy7gtoY4I=";
-+    hash = "sha256-NnrwIJbWmegTfZl5UGSQs/U4ov6sdV2EaX6aVE5XUJ4=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 0ae1bc8b5acbc1a164c945b37b854e9d090adeec.
