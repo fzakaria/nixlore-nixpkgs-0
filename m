@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.dissononce: migrate to pyproject
-Date: Tue, 01 Sep 2026 20:18:17 +0000
-Message-ID: <558009.merged.1788293897@nixpkgs.nixlore.dev>
-In-Reply-To: <558009@nixpkgs.nixlore.dev>
-References: <558009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.ha_mcp_tools: Add ha-mcp Python module as explicit dependency
+Date: Tue, 01 Sep 2026 21:10:26 +0000
+Message-ID: <557702.merged.1788297026@nixpkgs.nixlore.dev>
+In-Reply-To: <557702@nixpkgs.nixlore.dev>
+References: <557702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558009
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557702
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2ade0672ca238f54b77d143b4beb0138a3ac7e2.
+Merged into master as 725b39d0dc8385eb7a99a41874694c553d8e0d75.
