@@ -1,266 +1,376 @@
-From: "Gregory Presser" <gpress2222@gmail.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/19] typescript_7: rename from typescript-go
-Date: Tue, 01 Sep 2026 19:10:29 +0000
-Message-ID: <558890.patch.fb0d03977c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] treewide: pin typescript to typescript_5
+Date: Tue, 01 Sep 2026 19:10:30 +0000
+Message-ID: <558890.patch.896209a15671@nixpkgs.nixlore.dev>
 In-Reply-To: <558890@nixpkgs.nixlore.dev>
 References: <558890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890/commits/fb0d03977c62a27dd4259ff55e7ab66045094c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890/commits/896209a156718dddecee937fafcdccc21c8771aa
 X-GitHub-Login: GIP2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ty/typescript-go/package.nix | 110 ----------------------
- pkgs/by-name/ty/typescript_7/package.nix  | 110 ++++++++++++++++++++++
- pkgs/top-level/aliases.nix                |   1 +
- 3 files changed, 111 insertions(+), 110 deletions(-)
- delete mode 100644 pkgs/by-name/ty/typescript-go/package.nix
- create mode 100644 pkgs/by-name/ty/typescript_7/package.nix
+ pkgs/applications/editors/vim/plugins/overrides.nix    | 4 ++--
+ pkgs/by-name/ad/adw-bluetooth/package.nix              | 4 ++--
+ pkgs/by-name/an/angular-language-server/package.nix    | 4 ++--
+ pkgs/by-name/au/authentik/package.nix                  | 4 ++--
+ pkgs/by-name/au/autobrr/package.nix                    | 4 ++--
+ pkgs/by-name/el/element-desktop/package.nix            | 4 ++--
+ pkgs/by-name/ig/ignition/package.nix                   | 4 ++--
+ pkgs/by-name/ir/ironcalc/frontend.nix                  | 4 ++--
+ pkgs/by-name/qu/qui/package.nix                        | 4 ++--
+ pkgs/by-name/sp/spectral-language-server/package.nix   | 4 ++--
+ pkgs/by-name/su/surrealist/package.nix                 | 4 ++--
+ pkgs/by-name/ty/typescript-language-server/package.nix | 4 ++--
+ pkgs/by-name/vs/vscode-html-languageserver/package.nix | 8 ++++----
+ pkgs/by-name/yc/ycmd/package.nix                       | 4 ++--
+ pkgs/desktops/gnome/extensions/pop-shell/default.nix   | 4 ++--
+ 15 files changed, 32 insertions(+), 32 deletions(-)
 
-diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-deleted file mode 100644
-index 0e2b83625a77..000000000000
---- a/pkgs/by-name/ty/typescript-go/package.nix
-+++ /dev/null
-@@ -1,110 +0,0 @@
--{
--  lib,
--  buildGo126Module,
--  fetchFromGitHub,
--  _experimental-update-script-combinators,
--  versionCheckHook,
--  nix-update-script,
--  writeShellApplication,
--  nix,
--  gnugrep,
--  gnused,
--}:
--
--let
--  buildGoModule = buildGo126Module;
--in
--buildGoModule (finalAttrs: {
--  pname = "typescript-go";
--  version = "7.0.2";
--
--  __structuredAttrs = true;
--
--  src = fetchFromGitHub {
--    owner = "microsoft";
--    repo = "typescript";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-j1AY4sf/Jb6uwOah35lrYooc7BnSeaZ2NO6Fx1zMj60=";
--  };
--
--  modRoot = "tsc";
--
--  vendorHash = "sha256-q6dMb2ab4uZ3GTrcA7v2JzfmOM+ZzBcJN6gKOpLfM/k=";
--
--  tags = [
--    # Prevent LSP issues. In embed mode, "Go to Definition" fails for built-in types:
--    #   - https://github.com/microsoft/typescript-go/pull/4197
--    #   - https://github.com/microsoft/typescript-go/pull/3840
--    "noembed"
--  ];
--
--  ldflags = [
--    "-s"
--    "-w"
--  ];
--
--  env.CGO_ENABLED = 0;
--
--  subPackages = [
--    "cmd/tsgo"
--  ];
--
--  # When built with the "noembed" tag, the executable must be under "lib/${pname}/" to resolve its paths.
--  postInstall = ''
--    lib_dir="$out/lib/${finalAttrs.pname}"
--    mkdir -p "$lib_dir"
--    cp -r internal/bundled/libs/. "$lib_dir"
--
--    mv "$out/bin/tsgo" "$lib_dir/tsc"
--
--    ln -s "$lib_dir/tsc" "$out/bin/tsc"
--    ln -s "$lib_dir/tsc" "$out/bin/tsgo"
--  '';
--
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
--  doInstallCheck = true;
--
--  passthru = {
--    updateScript = _experimental-update-script-combinators.sequence [
--      (nix-update-script {
--        extraArgs = [
--          "--use-github-releases"
--          "--version-regex=^v([\\d.]+)$"
--          "--src-only"
--        ];
--      })
--
--      (lib.getExe (writeShellApplication {
--        name = "typescript-go-go-version-updater";
--        runtimeInputs = [
--          nix
--          gnugrep
--          gnused
--        ];
--        text = ''
--          new_src="$(nix-build --attr 'pkgs.typescript-go.src' --no-out-link)"
--          new_go_major_minor="$(grep --only-matching --perl-regexp '^go \K([0-9]+\.[0-9]+)' "$new_src/tsc/go.mod")"
--          sed -i -E "s/buildGo[0-9]+Module/buildGo''${new_go_major_minor//./}Module/g" '${toString ./package.nix}'
--        '';
--      }))
--
--      # Update vendorHash
--      (nix-update-script {
--        extraArgs = [ "--version=skip" ];
--      })
--    ];
--  };
--
--  meta = {
--    description = "Go implementation of TypeScript";
--    homepage = "https://github.com/microsoft/typescript";
--    changelog = "https://github.com/microsoft/typescript/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [
--      kachick
--    ];
--    mainProgram = "tsc";
--  };
--})
-diff --git a/pkgs/by-name/ty/typescript_7/package.nix b/pkgs/by-name/ty/typescript_7/package.nix
-new file mode 100644
-index 000000000000..40e88778c44d
---- /dev/null
-+++ b/pkgs/by-name/ty/typescript_7/package.nix
-@@ -0,0 +1,110 @@
-+{
-+  lib,
-+  buildGo126Module,
-+  fetchFromGitHub,
-+  _experimental-update-script-combinators,
-+  versionCheckHook,
-+  nix-update-script,
-+  writeShellApplication,
-+  nix,
-+  gnugrep,
-+  gnused,
-+}:
-+
-+let
-+  buildGoModule = buildGo126Module;
-+in
-+buildGoModule (finalAttrs: {
-+  pname = "typescript";
-+  version = "7.0.2";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "microsoft";
-+    repo = "typescript";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-j1AY4sf/Jb6uwOah35lrYooc7BnSeaZ2NO6Fx1zMj60=";
-+  };
-+
-+  modRoot = "tsc";
-+
-+  vendorHash = "sha256-q6dMb2ab4uZ3GTrcA7v2JzfmOM+ZzBcJN6gKOpLfM/k=";
-+
-+  tags = [
-+    # Prevent LSP issues. In embed mode, "Go to Definition" fails for built-in types:
-+    #   - https://github.com/microsoft/typescript-go/pull/4197
-+    #   - https://github.com/microsoft/typescript-go/pull/3840
-+    "noembed"
-+  ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+  ];
-+
-+  env.CGO_ENABLED = 0;
-+
-+  subPackages = [
-+    "cmd/tsgo"
-+  ];
-+
-+  # When built with the "noembed" tag, the executable must be under "lib/${pname}/" to resolve its paths.
-+  postInstall = ''
-+    lib_dir="$out/lib/${finalAttrs.pname}"
-+    mkdir -p "$lib_dir"
-+    cp -r internal/bundled/libs/. "$lib_dir"
-+
-+    mv "$out/bin/tsgo" "$lib_dir/tsc"
-+
-+    ln -s "$lib_dir/tsc" "$out/bin/tsc"
-+    ln -s "$lib_dir/tsc" "$out/bin/tsgo"
-+  '';
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = _experimental-update-script-combinators.sequence [
-+      (nix-update-script {
-+        extraArgs = [
-+          "--use-github-releases"
-+          "--version-regex=^v(7\\.[\\d.]+)$"
-+          "--src-only"
-+        ];
-+      })
-+
-+      (lib.getExe (writeShellApplication {
-+        name = "typescript-go-version-updater";
-+        runtimeInputs = [
-+          nix
-+          gnugrep
-+          gnused
-+        ];
-+        text = ''
-+          new_src="$(nix-build --attr 'pkgs.typescript_7.src' --no-out-link)"
-+          new_go_major_minor="$(grep --only-matching --perl-regexp '^go \K([0-9]+\.[0-9]+)' "$new_src/tsc/go.mod")"
-+          sed -i -E "s/buildGo[0-9]+Module/buildGo''${new_go_major_minor//./}Module/g" '${toString ./package.nix}'
-+        '';
-+      }))
-+
-+      # Update vendorHash
-+      (nix-update-script {
-+        extraArgs = [ "--version=skip" ];
-+      })
-+    ];
-+  };
-+
-+  meta = {
-+    description = "Superset of JavaScript that compiles to clean JavaScript output";
-+    homepage = "https://www.typescriptlang.org/";
-+    changelog = "https://github.com/microsoft/TypeScript/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      kachick
-+    ];
-+    mainProgram = "tsc";
-+  };
-+})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 90369d595043..d19783d1c385 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2548,6 +2548,7 @@ mapAliases {
-   trust-dns = throw "'trust-dns' has been renamed to/replaced by 'hickory-dns'"; # Converted to throw 2025-10-27
-   tvbrowser-bin = throw "'tvbrowser-bin' has been renamed to/replaced by 'tvbrowser'"; # Converted to throw 2025-10-27
-   twitterBootstrap = warnAlias "'twitterBootstrap' has been renamed to 'twitter-bootstrap'"; # Added 2026-02-12
-+  typescript-go = lib.warnOnInstantiate "'typescript-go' has been renamed to 'typescript'" typescript; # Added 2026-09-02
-   typodermic-free-fonts = throw "'typodermic-free-fonts' has been removed as it is unmaintained in nixpkgs, and the src is prone to breakage."; # Added 2026-05-07
-   typodermic-public-domain = throw "'typodermic-public-domain' has been removed as it is unmaintained in nixpkgs, and the src is prone to breakage."; # Added 2026-05-07
-   typst-fmt = throw "'typst-fmt' has been renamed to/replaced by 'typstfmt'"; # Converted to throw 2025-10-27
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 6c8bcba7963d..560b520bcc49 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -46,7 +46,7 @@
+   stylish-haskell,
+   tabnine,
+   tmux,
+-  typescript,
++  typescript_5,
+   typescript-language-server,
+   vim,
+   which,
+@@ -4691,7 +4691,7 @@ assertNoAdditions {
+     postPatch = ''
+       substituteInPlace lua/tsc/utils.lua --replace-fail \
+       'bin_name = bin_name or "tsc"' \
+-      'bin_name = bin_name or "${typescript}/bin/tsc"'
++      'bin_name = bin_name or "${typescript_5}/bin/tsc"'
+     '';
+ 
+     # Unit test
+diff --git a/pkgs/by-name/ad/adw-bluetooth/package.nix b/pkgs/by-name/ad/adw-bluetooth/package.nix
+index 2052e675c892..a9806c1918b4 100644
+--- a/pkgs/by-name/ad/adw-bluetooth/package.nix
++++ b/pkgs/by-name/ad/adw-bluetooth/package.nix
+@@ -7,7 +7,7 @@
+   ninja,
+   pkg-config,
+   blueprint-compiler,
+-  typescript,
++  typescript_5,
+   desktop-file-utils,
+   wrapGAppsHook4,
+   gjs,
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ninja
+     pkg-config
+     blueprint-compiler
+-    typescript
++    typescript_5
+     desktop-file-utils
+     wrapGAppsHook4
+   ];
+diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
+index 48fad603a5d3..cb2848b6f2f6 100644
+--- a/pkgs/by-name/an/angular-language-server/package.nix
++++ b/pkgs/by-name/an/angular-language-server/package.nix
+@@ -11,7 +11,7 @@
+   common-updater-scripts,
+   jq,
+   unzip,
+-  typescript,
++  typescript_5,
+ }:
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "angular-language-server";
+@@ -44,7 +44,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     patchShebangs $out/lib/bin/ngserver $out/lib/index.js $out/lib/node_modules
+     makeWrapper $out/lib/bin/ngserver $out/bin/ngserver \
+       --prefix PATH : ${lib.makeBinPath [ nodejs ]} \
+-      --add-flags "--tsProbeLocations ${typescript}/lib/node_modules/typescript --ngProbeLocations $out/lib/node_modules"
++      --add-flags "--tsProbeLocations ${typescript_5}/lib/node_modules/typescript --ngProbeLocations $out/lib/node_modules"
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+index 0b2a898d7dac..6435ea996655 100644
+--- a/pkgs/by-name/au/authentik/package.nix
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -17,7 +17,7 @@
+   perl,
+   rustPlatform,
+   go,
+-  typescript,
++  typescript_5,
+   makeSetupHook,
+   writeShellScript,
+ }:
+@@ -102,7 +102,7 @@ let
+     nativeBuildInputs = [
+       nodejs
+       openapi-generator-cli
+-      typescript
++      typescript_5
+     ];
+ 
+     buildPhase = ''
+diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
+index 9e39006c08dd..a03653c87d65 100644
+--- a/pkgs/by-name/au/autobrr/package.nix
++++ b/pkgs/by-name/au/autobrr/package.nix
+@@ -10,7 +10,7 @@
+   pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  typescript,
++  typescript_5,
+   versionCheckHook,
+ }:
+ 
+@@ -32,7 +32,7 @@ let
+       nodejs
+       pnpmConfigHook
+       pnpm_11
+-      typescript
++      typescript_5
+     ];
+ 
+     sourceRoot = "${src.name}/web";
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index eb3e91e1491d..975a57b61319 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -8,7 +8,7 @@
+   electron_42,
+   element-web,
+   callPackage,
+-  typescript,
++  typescript_5,
+   tsx,
+   sqlcipher,
+   # command line arguments which are always set
+@@ -57,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+     copyDesktopItems
+     nodejs
+     makeWrapper
+-    typescript
++    typescript_5
+     pnpm
+     pnpmConfigHook
+     tsx
+diff --git a/pkgs/by-name/ig/ignition/package.nix b/pkgs/by-name/ig/ignition/package.nix
+index 9013edbcd68d..249bf1acdada 100644
+--- a/pkgs/by-name/ig/ignition/package.nix
++++ b/pkgs/by-name/ig/ignition/package.nix
+@@ -10,7 +10,7 @@
+   meson,
+   ninja,
+   pkg-config,
+-  typescript,
++  typescript_5,
+   wrapGAppsHook4,
+ 
+   gjs,
+@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
+     meson
+     ninja
+     pkg-config
+-    typescript
++    typescript_5
+     wrapGAppsHook4
+   ];
+ 
+diff --git a/pkgs/by-name/ir/ironcalc/frontend.nix b/pkgs/by-name/ir/ironcalc/frontend.nix
+index d729b5943b8b..2713e44f742f 100644
+--- a/pkgs/by-name/ir/ironcalc/frontend.nix
++++ b/pkgs/by-name/ir/ironcalc/frontend.nix
+@@ -10,7 +10,7 @@
+   wasm-bindgen-cli_0_2_108,
+   wasm-pack,
+   nodejs,
+-  typescript,
++  typescript_5,
+   lld,
+   writableTmpDirAsHomeHook,
+ 
+@@ -38,7 +38,7 @@ let
+       wasm-bindgen-cli_0_2_108
+       wasm-pack
+       nodejs
+-      typescript
++      typescript_5
+       lld
+       writableTmpDirAsHomeHook
+     ];
+diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
+index 9f8dba8bd577..ab22503247e8 100644
+--- a/pkgs/by-name/qu/qui/package.nix
++++ b/pkgs/by-name/qu/qui/package.nix
+@@ -9,7 +9,7 @@
+   pnpm_11,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  typescript,
++  typescript_5,
+   versionCheckHook,
+ }:
+ buildGo126Module (finalAttrs: {
+@@ -30,7 +30,7 @@ buildGo126Module (finalAttrs: {
+       nodejs
+       pnpmConfigHook
+       pnpm_11
+-      typescript
++      typescript_5
+     ];
+ 
+     sourceRoot = "${finalAttrs.src.name}/web";
+diff --git a/pkgs/by-name/sp/spectral-language-server/package.nix b/pkgs/by-name/sp/spectral-language-server/package.nix
+index 059177ba9e35..b9e4d0f3fb49 100644
+--- a/pkgs/by-name/sp/spectral-language-server/package.nix
++++ b/pkgs/by-name/sp/spectral-language-server/package.nix
+@@ -5,7 +5,7 @@
+   fetchYarnDeps,
+   yarnConfigHook,
+   fetchFromGitHub,
+-  typescript,
++  typescript_5,
+   jq,
+   fetchpatch,
+ }:
+@@ -29,7 +29,7 @@ let
+     };
+ 
+     nativeBuildInputs = [
+-      typescript
++      typescript_5
+       jq
+       yarnConfigHook
+     ];
+diff --git a/pkgs/by-name/su/surrealist/package.nix b/pkgs/by-name/su/surrealist/package.nix
+index fb28a4b024d6..b47d8105e6ce 100644
+--- a/pkgs/by-name/su/surrealist/package.nix
++++ b/pkgs/by-name/su/surrealist/package.nix
+@@ -21,7 +21,7 @@
+   rustc,
+   rustPlatform,
+   stdenv,
+-  typescript,
++  typescript_5,
+   webkitgtk_4_1,
+   writableTmpDirAsHomeHook,
+ }:
+@@ -115,7 +115,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     rustc
+     rustPlatform.cargoSetupHook
+-    typescript
++    typescript_5
+   ];
+ 
+   buildInputs = [
+diff --git a/pkgs/by-name/ty/typescript-language-server/package.nix b/pkgs/by-name/ty/typescript-language-server/package.nix
+index 48451755bf57..8a6429ffa84e 100644
+--- a/pkgs/by-name/ty/typescript-language-server/package.nix
++++ b/pkgs/by-name/ty/typescript-language-server/package.nix
+@@ -10,7 +10,7 @@
+   replaceVars,
+   yarn,
+   testers,
+-  typescript,
++  typescript_5,
+   nix-update-script,
+ }:
+ 
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   patches = [
+     (replaceVars ./default-fallbackTsserverPath.diff {
+-      typescript = "${typescript}/lib/node_modules/typescript/lib/tsserver.js";
++      typescript = "${typescript_5}/lib/node_modules/typescript/lib/tsserver.js";
+     })
+   ];
+ 
+diff --git a/pkgs/by-name/vs/vscode-html-languageserver/package.nix b/pkgs/by-name/vs/vscode-html-languageserver/package.nix
+index 7a7cebe208aa..4bc31f06e332 100644
+--- a/pkgs/by-name/vs/vscode-html-languageserver/package.nix
++++ b/pkgs/by-name/vs/vscode-html-languageserver/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   makeBinaryWrapper,
+   nodejs,
+-  typescript,
++  typescript_5,
+ }:
+ 
+ buildNpmPackage (finalAttrs: {
+@@ -26,11 +26,11 @@ buildNpmPackage (finalAttrs: {
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
+-    typescript
++    typescript_5
+   ];
+ 
+   preBuild = ''
+-    ln -s ${typescript}/lib/node_modules/typescript node_modules/typescript
++    ln -s ${typescript_5}/lib/node_modules/typescript node_modules/typescript
+   '';
+ 
+   buildPhase = ''
+@@ -46,7 +46,7 @@ buildNpmPackage (finalAttrs: {
+   dontNpmBuild = true;
+ 
+   postInstall = ''
+-    ln -s ${typescript}/lib/node_modules/typescript \
++    ln -s ${typescript_5}/lib/node_modules/typescript \
+       $out/lib/node_modules/vscode-html-languageserver/node_modules/typescript
+ 
+     makeBinaryWrapper ${lib.getExe nodejs} $out/bin/vscode-html-languageserver \
+diff --git a/pkgs/by-name/yc/ycmd/package.nix b/pkgs/by-name/yc/ycmd/package.nix
+index fd52e1e3703e..9fb893fc0af4 100644
+--- a/pkgs/by-name/yc/ycmd/package.nix
++++ b/pkgs/by-name/yc/ycmd/package.nix
+@@ -12,7 +12,7 @@
+   withRustAnalyzer ? true,
+   rust-analyzer,
+   withTypescript ? true,
+-  typescript,
++  typescript_5,
+   abseil-cpp,
+   boost,
+   llvmPackages,
+@@ -110,7 +110,7 @@ stdenv.mkDerivation {
+   ''
+   + lib.optionalString withTypescript ''
+     TARGET=$out/lib/ycmd/third_party/tsserver
+-    ln -sf ${typescript} $TARGET
++    ln -sf ${typescript_5} $TARGET
+   '';
+ 
+   # fixup the argv[0] and replace __file__ with the corresponding path so
+diff --git a/pkgs/desktops/gnome/extensions/pop-shell/default.nix b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+index 3e2ccf9b692e..d23566606675 100644
+--- a/pkgs/desktops/gnome/extensions/pop-shell/default.nix
++++ b/pkgs/desktops/gnome/extensions/pop-shell/default.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+   glib,
+   gjs,
+-  typescript,
++  typescript_5,
+   unstableGitUpdater,
+ }:
+ 
+@@ -22,7 +22,7 @@ stdenv.mkDerivation {
+   nativeBuildInputs = [
+     glib
+     gjs
+-    typescript
++    typescript_5
+   ];
+ 
+   buildInputs = [ gjs ];
