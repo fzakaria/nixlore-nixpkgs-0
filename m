@@ -1,35 +1,81 @@
 From: "chemonke" <chemonke@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add chemonke
-Date: Tue, 01 Sep 2026 11:36:17 +0000
-Message-ID: <558766.patch.f7210faefae2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.selfies: init at 2.2.0
+Date: Tue, 01 Sep 2026 11:36:18 +0000
+Message-ID: <558766.patch.3e8bce5d5829@nixpkgs.nixlore.dev>
 In-Reply-To: <558766@nixpkgs.nixlore.dev>
 References: <558766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558766/commits/f7210faefae25a40944ff1eb9ca94607d06d9082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558766/commits/3e8bce5d582973554c6865b6c524cd6bcfdf9847
 X-GitHub-Login: chemonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Ross George <mrrosspgeorge@gmail.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../python-modules/selfies/default.nix        | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/selfies/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 2c191a991256..e0501e9b9a5f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5012,6 +5012,12 @@
-     githubId = 1689801;
-     name = "Mikhail Chekan";
-   };
-+  chemonke = {
-+    email = "nixpkgs@chemonke.ch";
-+    github = "chemonke";
-+    githubId = 183837749;
-+    name = "Curdin Bosshart";
+diff --git a/pkgs/development/python-modules/selfies/default.nix b/pkgs/development/python-modules/selfies/default.nix
+new file mode 100644
+index 000000000000..5787ebc79080
+--- /dev/null
++++ b/pkgs/development/python-modules/selfies/default.nix
+@@ -0,0 +1,41 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++  rdkit,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "selfies";
++  version = "2.2.0";
++  pyproject = true;
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "the-matter-lab";
++    repo = "selfies";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XYMzMhu/lzgmk2ek2Wd8T6hCPK/cfTTim+Al+nxMuaE=";
 +  };
-   chen = {
-     email = "i@cuichen.cc";
-     github = "cu1ch3n";
++
++  build-system = [ setuptools ];
++
++  dependencies = [ ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    rdkit
++  ];
++
++  pythonImportsCheck = [ "selfies" ];
++
++  meta = {
++    description = "Robust representation of semantically constrained graphs, in particular for molecules in chemistry";
++    homepage = "https://github.com/the-matter-lab/selfies";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ chemonke ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9849ea8c5224..3dccf0515e8b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -18681,6 +18681,8 @@ self: super: with self; {
+ 
+   selenium-wire-roadtx = callPackage ../development/python-modules/selenium-wire-roadtx { };
+ 
++  selfies = callPackage ../development/python-modules/selfies { };
++
+   semantic-version = callPackage ../development/python-modules/semantic-version { };
+ 
+   semaphore-bot = callPackage ../development/python-modules/semaphore-bot { };
