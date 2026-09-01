@@ -1,69 +1,21 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mayavi: drop libsForQt5.callPackage
-Date: Tue, 01 Sep 2026 23:15:41 +0000
-Message-ID: <558936.patch.52bc7126e5c0@nixpkgs.nixlore.dev>
-In-Reply-To: <558936@nixpkgs.nixlore.dev>
-References: <558936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomad_1_{9,10,11}: use buildGo126Module
+Date: Tue, 01 Sep 2026 23:18:53 +0000
+Message-ID: <558842.r5084023266@nixpkgs.nixlore.dev>
+In-Reply-To: <558842@nixpkgs.nixlore.dev>
+References: <558842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558936/commits/52bc7126e5c0296c0e847dc17204aea132b0218a
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558842#pullrequestreview-5084023266
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/mayavi/default.nix |  4 ++--
- pkgs/top-level/python-packages.nix                | 15 +--------------
- 2 files changed, 3 insertions(+), 16 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/mayavi/default.nix b/pkgs/development/python-modules/mayavi/default.nix
-index ce20398a4e0b..6e03656cb3dc 100644
---- a/pkgs/development/python-modules/mayavi/default.nix
-+++ b/pkgs/development/python-modules/mayavi/default.nix
-@@ -9,9 +9,9 @@
-   pyface,
-   pygments,
-   pyqt5,
-+  qt5,
-   traitsui,
-   vtk,
--  wrapQtAppsHook,
- }:
- 
- buildPythonPackage rec {
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     hash = "sha256-72nMvfWPIPGzlJMNXjoW3aSxo5rcvHb3mr0mSD0prPU=";
-   };
- 
--  nativeBuildInputs = [ wrapQtAppsHook ];
-+  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
- 
-   propagatedBuildInputs = [
-     apptools
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b518d3c17f86..7ffeb7ea4072 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10530,20 +10530,7 @@ self: super: with self; {
- 
-   maya = callPackage ../development/python-modules/maya { };
- 
--  mayavi = pkgs.libsForQt5.callPackage ../development/python-modules/mayavi {
--    inherit buildPythonPackage;
--    inherit (self)
--      pyface
--      pygments
--      numpy
--      packaging
--      vtk
--      traitsui
--      envisage
--      apptools
--      pyqt5
--      ;
--  };
-+  mayavi = callPackage ../development/python-modules/mayavi { };
- 
-   mayim = callPackage ../development/python-modules/mayim { };
- 
+seems reasonable. we are not familiar with nomad, so we can only test by building and running the nixos tests for each version, and that seems fine. (tangential: it looks like nothing actually plumbs the individual versions into the nixos test, you have to do that yourself. probably something that should be fixed. see the kanidm test for an example.)
+
+it seems like upstream upgraded to go 1.26 for their enterprise releases in [1.11.4](https://github.com/hashicorp/nomad/releases/tag/ent-changelog-1.11.4) and [1.10.10](https://github.com/hashicorp/nomad/releases/tag/ent-changelog-1.10.10), and i can see nothing to indicate that they had any issues with their upstream pr at https://github.com/hashicorp/nomad/pull/27685 outside of a test update (which we seem to be fine here since the packages build). either way, i don't think we really have another option here; despite the comment about pinning which go version nomad uses in the file because it has caused problems in the past, we kinda have to update since go 1.25 will be removed soon.
+
+Reviewed-by: whispersofthedawn <whispersofthedawn@users.noreply.github.com>
