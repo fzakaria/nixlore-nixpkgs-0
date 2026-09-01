@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pphack: 0.1.4 -> 0.1.5
+Subject: Re: [PATCH 0/1] nix-fast-build: 2.0.1 -> 2.0.2
 Date: Tue, 01 Sep 2026 22:27:26 +0000
-Message-ID: <558718.merged.1788301646@nixpkgs.nixlore.dev>
-In-Reply-To: <558718@nixpkgs.nixlore.dev>
-References: <558718@nixpkgs.nixlore.dev>
+Message-ID: <558929.merged.1788301646@nixpkgs.nixlore.dev>
+In-Reply-To: <558929@nixpkgs.nixlore.dev>
+References: <558929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558718
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558929
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5334eac01056c0ad24a8812ed8590e5604c35b2.
+Merged into master as 232ebd2f1037df520c4f8d0dd5e7b98053d39a26.
