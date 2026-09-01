@@ -1,113 +1,94 @@
 From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.asynch: init at 0.4.0
-Date: Tue, 01 Sep 2026 10:22:08 +0000
-Message-ID: <558749.patch.4e9afd8fa7f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests: add asynch test
+Date: Tue, 01 Sep 2026 10:22:09 +0000
+Message-ID: <558749.patch.64f1825814e7@nixpkgs.nixlore.dev>
 In-Reply-To: <558749@nixpkgs.nixlore.dev>
 References: <558749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558749/commits/4e9afd8fa7f8b9bc7128630d76623bd4e103d48c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558749/commits/64f1825814e7370239b9e470774ec526ed5c352d
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: José Luis Lafuente <jl@lafuente.dev>
-Co-authored-by: João Santos Reis <joao.reis@tweag.io>
 ---
- .../python-modules/asynch/default.nix         | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/asynch/default.nix
+ nixos/tests/all-tests.nix                     |  1 +
+ nixos/tests/asynch.nix                        | 37 +++++++++++++++++++
+ .../python-modules/asynch/default.nix         |  7 ++++
+ 3 files changed, 45 insertions(+)
+ create mode 100644 nixos/tests/asynch.nix
 
-diff --git a/pkgs/development/python-modules/asynch/default.nix b/pkgs/development/python-modules/asynch/default.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 1b57744633bd..5c2406290251 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -233,6 +233,7 @@ in
+   aria2 = runTest ./aria2.nix;
+   armagetronad = runTest ./armagetronad.nix;
+   artalk = runTest ./artalk.nix;
++  asynch = runTest ./asynch.nix;
+   atd = runTest ./atd.nix;
+   atop = import ./atop.nix { inherit pkgs runTest; };
+   atticd = runTest ./atticd.nix;
+diff --git a/nixos/tests/asynch.nix b/nixos/tests/asynch.nix
 new file mode 100644
-index 000000000000..47da889e7410
+index 000000000000..10a6a6fa690e
 --- /dev/null
-+++ b/pkgs/development/python-modules/asynch/default.nix
-@@ -0,0 +1,72 @@
++++ b/nixos/tests/asynch.nix
+@@ -0,0 +1,37 @@
++{ lib, pkgs, ... }:
++let
++  pythonEnv = pkgs.python3.withPackages (p: [
++    p.asynch
++    p.pytest
++    p.pytest-asyncio
++    p.pytest-random-order
++    p.pytest-mock
++    p.pytest-xdist
++  ]);
++in
 +{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pythonOlder,
-+  poetry-core,
-+  setuptools,
-+  cython,
-+  ciso8601,
-+  tzdata,
-+  lz4,
-+  tzlocal,
-+  zstd,
-+  clickhouse-cityhash,
-+  stdenv,
-+  nix-update-script,
-+  nixosTests,
-+}:
++  name = "asynch";
++  meta.maintainers = [ lib.maintainers.joaosreis ];
 +
-+buildPythonPackage (finalAttrs: {
-+  pname = "asynch";
-+  version = "0.4.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
++  nodes.machine =
++    { ... }:
++    {
++      environment.systemPackages = [ pythonEnv ];
 +
-+  src = fetchFromGitHub {
-+    owner = "long2ice";
-+    repo = "asynch";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-iLhhk7EiNHMVzxlw7HWjS00GwZ8cRXPz3jih1edWde4=";
++      services.clickhouse.enable = true;
++    };
++
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("multi-user.target")
++
++    machine.succeed("mkdir -p /build/source")
++
++    machine.succeed("cp ${pkgs.python3Packages.asynch.src}/pyproject.toml /build/source && cp -r ${pkgs.python3Packages.asynch.src}/tests /build/source/tests")
++
++    machine.wait_for_unit("clickhouse.service")
++
++    machine.succeed("cd /build/source && systemd-cat -t asynch-test ${pythonEnv.interpreter} -m pytest");
++  '';
++}
+diff --git a/pkgs/development/python-modules/asynch/default.nix b/pkgs/development/python-modules/asynch/default.nix
+index 47da889e7410..bcf7eda66130 100644
+--- a/pkgs/development/python-modules/asynch/default.nix
++++ b/pkgs/development/python-modules/asynch/default.nix
+@@ -60,6 +60,13 @@ buildPythonPackage (finalAttrs: {
+     "asynch"
+   ];
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      inherit (nixosTests) asynch;
++    };
 +  };
 +
-+  disabled = pythonOlder "3.11";
-+
-+  build-system = [
-+    poetry-core
-+    setuptools
-+    cython
-+  ];
-+
-+  dependencies = [
-+    ciso8601
-+    tzlocal
-+  ]
-+  ++ lib.optionals (stdenv.hostPlatform.isWindows) [
-+    tzdata
-+  ];
-+
-+  optional-dependencies = {
-+    compression = [
-+      clickhouse-cityhash
-+      lz4
-+    ]
-+    ++ lib.optionals (pythonOlder "3.14") [
-+      zstd
-+    ];
-+  };
-+
-+  pythonImportsCheck = [
-+    "asynch"
-+  ];
-+
-+  meta = {
-+    description = "Asyncio driver for ClickHouse with native TCP support";
-+    homepage = "https://github.com/long2ice/asynch";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      jlesquembre
-+      joaosreis
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 81b1bd4dac5a..931702ec6e5e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1224,6 +1224,8 @@ self: super: with self; {
- 
-   asyncer = callPackage ../development/python-modules/asyncer { };
- 
-+  asynch = callPackage ../development/python-modules/asynch { };
-+
-   asyncinotify = callPackage ../development/python-modules/asyncinotify { };
- 
-   asyncio-dgram = callPackage ../development/python-modules/asyncio-dgram { };
+   meta = {
+     description = "Asyncio driver for ClickHouse with native TCP support";
+     homepage = "https://github.com/long2ice/asynch";
