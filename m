@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vopono: 0.10.21 -> 1.0.1
-Date: Tue, 01 Sep 2026 15:07:48 +0000
-Message-ID: <558830.patch.237b45400e47@nixpkgs.nixlore.dev>
-In-Reply-To: <558830@nixpkgs.nixlore.dev>
-References: <558830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc4: init at 3.0.24-unstable-2026-10-07
+Date: Tue, 01 Sep 2026 15:11:08 +0000
+Message-ID: <558714.c5496093104@nixpkgs.nixlore.dev>
+In-Reply-To: <558714@nixpkgs.nixlore.dev>
+References: <558714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558830/commits/237b45400e47365f25bef2b569ee6c831c564fab
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558714#issuecomment-5496093104
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/vopono/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vo/vopono/package.nix b/pkgs/by-name/vo/vopono/package.nix
-index badd6837506c..02bb0b288a4f 100644
---- a/pkgs/by-name/vo/vopono/package.nix
-+++ b/pkgs/by-name/vo/vopono/package.nix
-@@ -6,14 +6,14 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vopono";
--  version = "0.10.21";
-+  version = "1.0.1";
- 
-   src = fetchCrate {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-JGzTebfh1cFPSy4+pkQRFop7wIxsogHVUAG7M7sHvOs=";
-+    hash = "sha256-hYrA6A0pB8WW+/Q3gaBKBQ4pJp7kNvt+nRh66l14SRg=";
-   };
- 
--  cargoHash = "sha256-I9pQ6hktej+zc4cKFfkxBQewUljG/g1/B8RkMuCTsjM=";
-+  cargoHash = "sha256-vCHYYUXLhVZq09GPEBEtyumgJEMPqDTKuv7HIY65ToM=";
- 
-   meta = {
-     description = "Run applications through VPN connections in network namespaces";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558714`
+Commit: `84a9e4575434d4abfab18f854c5e8515b5bc7842`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vlc4
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vlc4
