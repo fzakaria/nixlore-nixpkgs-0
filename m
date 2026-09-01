@@ -1,31 +1,44 @@
-From: "adamcik" <adamcik@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: use production channel
-Date: Tue, 01 Sep 2026 08:12:40 +0000
-Message-ID: <558549.c5490970140@nixpkgs.nixlore.dev>
-In-Reply-To: <558549@nixpkgs.nixlore.dev>
-References: <558549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtest: Fix for or-conf
+Date: Tue, 01 Sep 2026 08:13:59 +0000
+Message-ID: <558488.c5490985120@nixpkgs.nixlore.dev>
+In-Reply-To: <558488@nixpkgs.nixlore.dev>
+References: <558488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558549#issuecomment-5490970140
-X-GitHub-Login: adamcik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558488#issuecomment-5490985120
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was just about to suggest something like the following, I just need to see if it actually works first
+## `nixpkgs-review` result
 
-```
-postInstall = ''
-  wrapProgram $out/bin/opencode \
-    --run '
-      data_home="''${XDG_DATA_HOME:-$HOME/.local/share}"
-      legacy="$data_home/opencode/opencode-stable.db"
-      canonical="$data_home/opencode/opencode.db"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-      if [ -e "$legacy" ] && [ ! -e "$canonical" ]; then
-        echo "Detected legacy nixpkgs OpenCode database at $legacy; continuing to use it for compatibility. See https://github.com/NixOS/nixpkgs/pull/558549 for migration instructions." >&2
-        export OPENCODE_DB="opencode-stable.db"
-      fi
-    '
-'';
-```
+Command: `nixpkgs-review pr 558488`
+Commit: `253d675ceaad791b804d51884db44f050fc3ba4e`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.ortools
+- python313Packages.slothy
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.ortools
+- python313Packages.slothy
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.ortools
+- python313Packages.slothy
