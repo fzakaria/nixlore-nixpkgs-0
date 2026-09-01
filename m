@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GIP2000" <GIP2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 10.2.7 -> 10.3.0
-Date: Tue, 01 Sep 2026 19:09:19 +0000
-Message-ID: <558846.c5499028882@nixpkgs.nixlore.dev>
-In-Reply-To: <558846@nixpkgs.nixlore.dev>
-References: <558846@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/19] typescript: 5.9.3 -> 7.0.2
+Date: Tue, 01 Sep 2026 19:10:12 +0000
+Message-ID: <558890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558846#issuecomment-5499028882
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890
+X-GitHub-Login: GIP2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 558846`
-Commit: [`767d29d2204cdb28114caed482efe1b902380716`](https://github.com/NixOS/nixpkgs/commit/767d29d2204cdb28114caed482efe1b902380716) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/767d29d2204cdb28114caed482efe1b902380716..pull/558846/head))
-Merge: [`00596fdafefd939290e975d1e92f991d5a7ad43b`](https://github.com/NixOS/nixpkgs/commit/00596fdafefd939290e975d1e92f991d5a7ad43b)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/33546358745/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+Typescript moved their main repository over to typescript go and closed the typescript-go repository (https://github.com/microsoft/typescript-go). Figured I'd make the changes.
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- rqlite
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rqlite
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- rqlite
+GitHub: https://github.com/NixOS/nixpkgs/pull/558890
+base-commit: 63791f86eb1e814f538c059f7e9163dd41f4705c
