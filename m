@@ -1,17 +1,29 @@
-From: "sophronesis" <sophronesis@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailcat: 0.3.0 -> 0.6.0
-Date: Tue, 01 Sep 2026 06:59:38 +0000
-Message-ID: <558650.r5074903325@nixpkgs.nixlore.dev>
-In-Reply-To: <558650@nixpkgs.nixlore.dev>
-References: <558650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hyprland-state: 0.4.4 -> 0.4.7
+Date: Tue, 01 Sep 2026 07:01:07 +0000
+Message-ID: <558632.c5490161051@nixpkgs.nixlore.dev>
+In-Reply-To: <558632@nixpkgs.nixlore.dev>
+References: <558632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558650#pullrequestreview-5074903325
-X-GitHub-Login: sophronesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558632#issuecomment-5490161051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@sophronesis wants to merge this PR.
 
-Reviewed-by: sophronesis <sophronesis@users.noreply.github.com>
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sophronesis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
