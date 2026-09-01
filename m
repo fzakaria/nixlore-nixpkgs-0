@@ -1,23 +1,15 @@
 From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] root: 6.40.02 -> 6.40.04
-Date: Tue, 01 Sep 2026 07:26:31 +0000
-Message-ID: <558633.rc3901737889@nixpkgs.nixlore.dev>
-In-Reply-To: <558633.rc3901664928@nixpkgs.nixlore.dev>
-References: <558633@nixpkgs.nixlore.dev> <558633.rc3901664928@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2026 07:27:28 +0000
+Message-ID: <558633.c5490441547@nixpkgs.nixlore.dev>
+In-Reply-To: <558633@nixpkgs.nixlore.dev>
+References: <558633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558633#discussion_r3901737889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558633#issuecomment-5490441547
 X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
-> @@ -64,7 +64,8 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    src = fetchurl {
->      url = "https://root.cern.ch/download/root_v${finalAttrs.version}.source.tar.gz";
-> -    hash = "sha256-9jHuvuPb6hKPFBX0t4T16DY3orQxGTvOdfEDhfce/FY=";
-> +    # upstream replaced the 6.40.04 tarball in place
-
-Removed
+I've updated the PR message to indicate the real cause of the change, but not sure how useful that is given the previous state.
