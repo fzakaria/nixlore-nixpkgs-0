@@ -1,15 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] brave: 1.93.138 -> 1.94.117
-Date: Tue, 01 Sep 2026 12:20:00 +0000
-Message-ID: <558645.merged.1788265200@nixpkgs.nixlore.dev>
-In-Reply-To: <558645@nixpkgs.nixlore.dev>
-References: <558645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kmscon: 10.0.2 -> 10.0.3
+Date: Tue, 01 Sep 2026 12:20:26 +0000
+Message-ID: <558765.c5493844910@nixpkgs.nixlore.dev>
+In-Reply-To: <558765@nixpkgs.nixlore.dev>
+References: <558765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558645
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558765#issuecomment-5493844910
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as cddfb85ede0a7663b81a1431a37cb848bcf1bcb7.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 558765`
+Commit: [`55a576fc45f69dcc25a05951ae72cec1c11b8adc`](https://github.com/NixOS/nixpkgs/commit/55a576fc45f69dcc25a05951ae72cec1c11b8adc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/55a576fc45f69dcc25a05951ae72cec1c11b8adc..pull/558765/head))
+Merge: [`84bd9668927d45c12d2ad008432560554353467b`](https://github.com/NixOS/nixpkgs/commit/84bd9668927d45c12d2ad008432560554353467b)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/33506923119/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kmscon
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kmscon
