@@ -1,152 +1,30 @@
-From: "Aaron" <niceboy@duck.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bilihud: init at 0.7.1
-Date: Tue, 01 Sep 2026 07:20:19 +0000
-Message-ID: <558704.patch.23845e8e4ce6@nixpkgs.nixlore.dev>
-In-Reply-To: <558704@nixpkgs.nixlore.dev>
-References: <558704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libigl: 2.6.0 -> 2.6.3
+Date: Tue, 01 Sep 2026 07:25:37 +0000
+Message-ID: <558573.c5490421675@nixpkgs.nixlore.dev>
+In-Reply-To: <558573@nixpkgs.nixlore.dev>
+References: <558573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558704/commits/23845e8e4ce624844bb64116f00a0943669854ff
-X-GitHub-Login: 27Aaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558573#issuecomment-5490421675
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: OpenAI Codex (GPT-6)
----
- pkgs/by-name/bi/bilihud/package.nix | 126 ++++++++++++++++++++++++++++
- 1 file changed, 126 insertions(+)
- create mode 100644 pkgs/by-name/bi/bilihud/package.nix
+@nim65s wants to merge this PR.
 
-diff --git a/pkgs/by-name/bi/bilihud/package.nix b/pkgs/by-name/bi/bilihud/package.nix
-new file mode 100644
-index 000000000000..947d874158b7
---- /dev/null
-+++ b/pkgs/by-name/bi/bilihud/package.nix
-@@ -0,0 +1,126 @@
-+{
-+  autoPatchelfHook,
-+  cmake,
-+  desktop-file-utils,
-+  fetchFromGitHub,
-+  kdePackages,
-+  lib,
-+  ninja,
-+  nix-update-script,
-+  pipewire,
-+  pkg-config,
-+  python3Packages,
-+  qt6,
-+  wayland,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "bilihud";
-+  version = "0.7.1";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "locez";
-+    repo = "bilihud";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-unC0kFGj5HsznChShFoZoi4bFRQAtBb26kw3Cl+Rmzg=";
-+    fetchSubmodules = true;
-+  };
-+
-+  build-system = [ python3Packages.scikit-build-core ];
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    cmake
-+    ninja
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    kdePackages.layer-shell-qt
-+    qt6.qtbase
-+    qt6.qtmultimedia
-+    qt6.qtsvg
-+    qt6.qtwayland
-+    wayland
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    aiohttp
-+    brotli
-+    keyring
-+    pillow
-+    pure-protobuf
-+    pyqt6
-+    qasync
-+    qrcode
-+  ];
-+
-+  dontUseCmakeConfigure = true;
-+  # Qt's setup hook supplies cmake.args on the CLI, overriding pyproject.toml.
-+  pypaBuildFlags = [
-+    "--config-setting=cmake.define.BILIHUD_INSTALL_DIR=bilihud"
-+    "--config-setting=cmake.define.BILIHUD_LAYER_SHELL=ON"
-+  ];
-+
-+  # Let the Python application wrapper carry Qt's plugin and platform paths.
-+  dontWrapQtApps = true;
-+  makeWrapperArgs = [
-+    "--prefix"
-+    "LD_LIBRARY_PATH"
-+    ":"
-+    (lib.makeLibraryPath [ pipewire ])
-+  ];
-+
-+  # wrapQtAppsHook normally skips Python programs, so forward its wrapper
-+  # arguments to the Python wrapper.
-+  preFixup = ''
-+    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
-+  '';
-+
-+  postInstall = ''
-+    install -Dm644 bilihud.desktop "$out/share/applications/bilihud.desktop"
-+    install -Dm644 src/bilihud/assets/icon.png \
-+      "$out/share/icons/hicolor/256x256/apps/bilihud.png"
-+  '';
-+
-+  pythonImportsCheck = [
-+    "bilihud"
-+    "blivedm"
-+    "bilihud.platform.layer_shell"
-+  ];
-+
-+  nativeInstallCheckInputs = [ desktop-file-utils ];
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    test -x "$out/bin/bilihud"
-+    test -f "$out/${python3Packages.python.sitePackages}/bilihud/libbili-layer.so"
-+    desktop-file-validate "$out/share/applications/bilihud.desktop"
-+    env -u LD_LIBRARY_PATH "$out/bin/bilihud" --help > /dev/null
-+    export LD_LIBRARY_PATH="${lib.makeLibraryPath [ pipewire ]}:''${LD_LIBRARY_PATH-}"
-+    PYTHONPATH="$out/${python3Packages.python.sitePackages}:''${PYTHONPATH-}" \
-+      ${python3Packages.python.interpreter} -c \
-+        "from pathlib import Path; import bilihud; \
-+        from bilihud.platform.layer_shell import load_layer_shell_bridge; \
-+        bridge, error = load_layer_shell_bridge(Path(bilihud.__file__).parent); \
-+        assert bridge is not None, error"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Bilibili live-stream danmaku overlay for fullscreen games";
-+    homepage = "https://github.com/locez/bilihud";
-+    changelog = "https://github.com/locez/bilihud/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ _27Aaron ];
-+    mainProgram = "bilihud";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
