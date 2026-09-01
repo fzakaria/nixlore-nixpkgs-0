@@ -1,17 +1,44 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: support --specialisation for build-vm{,with-bootloader}
-Date: Tue, 01 Sep 2026 20:41:00 +0000
-Message-ID: <558909.r5082892118@nixpkgs.nixlore.dev>
-In-Reply-To: <558909@nixpkgs.nixlore.dev>
-References: <558909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] degit: 2.8.4 -> 3.10.0
+Date: Tue, 01 Sep 2026 20:41:02 +0000
+Message-ID: <558892.c5500145509@nixpkgs.nixlore.dev>
+In-Reply-To: <558892@nixpkgs.nixlore.dev>
+References: <558892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558909#pullrequestreview-5082892118
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558892#issuecomment-5500145509
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+## `nixpkgs-review` result for [#558892](https://github.com/NixOS/nixpkgs/pull/558892)
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 558892`
+Commit: [`1f7b4d82654f9ef583c22fbae925f299efb3e5ce`](https://github.com/NixOS/nixpkgs/commit/1f7b4d82654f9ef583c22fbae925f299efb3e5ce) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f7b4d82654f9ef583c22fbae925f299efb3e5ce..pull/558892/head))
+Merge: [`7f09a2371e20eba7a6bb46b129fe0f637dc563bf`](https://github.com/NixOS/nixpkgs/commit/7f09a2371e20eba7a6bb46b129fe0f637dc563bf)
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/33552618667
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- degit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- degit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- degit
