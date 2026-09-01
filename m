@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unrestricted Java Deserialization in OpenSearch SQL Plugin Cursor Pagination
-Date: Tue, 01 Sep 2026 14:01:44 +0000
-Message-ID: <558811@nixpkgs.nixlore.dev>
+Subject: Typora Mermaid Rendering cross site scripting
+Date: Tue, 01 Sep 2026 14:01:47 +0000
+Message-ID: <558812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558812
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2462)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2463)
 
-## [CVE-2026-83497](https://nvd.nist.gov/vuln/detail/CVE-2026-83497)
+## [CVE-2026-82805](https://nvd.nist.gov/vuln/detail/CVE-2026-82805)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:P
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,27 +48,35 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**Unrestricted Java Deserialization in OpenSearch SQL Plugin Cursor Pagination**
-Unrestricted deserialization of untrusted data in the cursor pagination component in the OpenSearch SQL plugin allows a remote authenticated user with basic read/search permissions to execute arbitrary code on the server by sending a crafted cursor parameter to the plugins/sql endpoint.
+**Typora Mermaid Rendering cross site scripting**
+A vulnerability was found in Typora up to 1.13.8/1.14.6. This vulnerability affects unknown code of the component Mermaid Rendering Engine. The manipulation of the argument classDef/style results in cross site scripting. The attack may be launched remotely. The exploit has been made public and could be used. Upgrading to version 1.14.8 is able to resolve this issue. You should upgrade the affected component. The vendor was contacted early, responded in a very professional manner and quickly released a fixed version of the affected product.
 
 ### References
 
-- https://opensearch.org/artifacts/by-version/#release-3-7-0 (`patch`, `release-notes`)
-- https://opensearch.org/artifacts/by-version/#release-2-19-6 (`patch`, `release-notes`)
-- https://aws.amazon.com/security/security-bulletins/2026-092-aws/ (`vendor-advisory`)
+- [VDB-397225 | Typora Mermaid Rendering cross site scripting](https://vuldb.com/vuln/397225) (`technical-description`, `vdb-entry`)
+- [VDB-397225 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/397225/cti) (`permissions-required`, `signature`)
+- [CVE-2026-82805 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-82805) (`third-party-advisory`)
+- [Submit #863528 | Typora <=1.13.7 Code Injection](https://vuldb.com/submit/863528) (`third-party-advisory`)
+- https://github.com/zzk6th/cve/issues/5 (`issue-tracking`, `exploit`)
+- https://typora.io/releases/all (`patch`)
+- https://typora.io/#download (`patch`)
 
 ### Affected packages
 
-- `opensearch` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+opensearch+in%3Atitle+-%3E+in%3Atitle))
-  - 3.5.0@nixos-26.05
-  - 3.5.0@nixos-unstable
+- `typora` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+typora+in%3Atitle+-%3E+in%3Atitle))
+  - 1.13.6@nixos-26.05
+  - 1.13.6@nixos-unstable
+Affected package maintainers: cc @npulidomateo, @chillcicada
 
+### Additional comment
+```
+Needs a backport.
+```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/558811
+GitHub: https://github.com/NixOS/nixpkgs/issues/558812
