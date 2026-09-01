@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pandoc_3.7.0.2_=E2=86=92_3.11?=
-Date: Sun, 30 Aug 2026 16:09:13 +0000
-Message-ID: <461018.c5469785807@nixpkgs.nixlore.dev>
-In-Reply-To: <461018@nixpkgs.nixlore.dev>
-References: <461018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux-fzf: unstable-2023-10-24 -> unstable-2025-09-24
+Date: Tue, 01 Sep 2026 22:53:56 +0000
+Message-ID: <460794.c5501508452@nixpkgs.nixlore.dev>
+In-Reply-To: <460794@nixpkgs.nixlore.dev>
+References: <460794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/461018#issuecomment-5469785807
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/460794#issuecomment-5501508452
+X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now Pandoc's pre-built static executables are packaged in a Nix flake:
-
-- https://github.com/doronbehar/nix-pandoc-bin
+Could you add a `0-` prefix to the version as per https://github.com/NixOS/nixpkgs/issues/541820?
