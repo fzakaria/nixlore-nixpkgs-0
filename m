@@ -1,15 +1,50 @@
-From: "Jonas-Sander" <Jonas-Sander@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: fix paperless-manage wrapper
-Date: Tue, 01 Sep 2026 06:30:55 +0000
-Message-ID: <558154.c5489867270@nixpkgs.nixlore.dev>
-In-Reply-To: <558154@nixpkgs.nixlore.dev>
-References: <558154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harlequin: 2.12.1 -> 2.12.2
+Date: Tue, 01 Sep 2026 06:32:40 +0000
+Message-ID: <558550.c5489883557@nixpkgs.nixlore.dev>
+In-Reply-To: <558550@nixpkgs.nixlore.dev>
+References: <558550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558154#issuecomment-5489867270
-X-GitHub-Login: Jonas-Sander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558550#issuecomment-5489883557
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed this fix works on my server - needed it to get my backups back up and running.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558550`
+Commit: `103a0d72cd1f4fe7fe8ee11d765b7dbefcbaab4c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- harlequin
+- python313Packages.textual-fastdatatable
+- python314Packages.textual-fastdatatable
+- sqlit-tui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- harlequin
+- python313Packages.textual-fastdatatable
+- python314Packages.textual-fastdatatable
+- sqlit-tui
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- harlequin
+- python313Packages.textual-fastdatatable
+- python314Packages.textual-fastdatatable
+- sqlit-tui
