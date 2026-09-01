@@ -1,43 +1,51 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Trung" <trungfinity@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] borgbackup: 1.4.4 -> 1.4.5
-Date: Tue, 01 Sep 2026 06:23:27 +0000
-Message-ID: <558692.patch.25f0fb2fa58e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] emborg: disable tests broken by borgbackup 1.4.5
+Date: Tue, 01 Sep 2026 06:23:28 +0000
+Message-ID: <558692.patch.34d4c1634514@nixpkgs.nixlore.dev>
 In-Reply-To: <558692@nixpkgs.nixlore.dev>
 References: <558692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558692/commits/25f0fb2fa58e189a44f5f31a0d6c536397d1df7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558692/commits/34d4c163451425bdc5490edb41ebafb7b61e3516
 X-GitHub-Login: trungfinity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/borgbackup/borg/compare/1.4.4...1.4.5
+borgbackup >=1.4.5 no longer lists an empty directory
+(tests/configs/subdir) among an archive's paths in `borg list`
+output. This breaks test_emborg_api and four
+test_emborg_with_configs cases, matching the same failures the
+master borgbackup bump (#543360) already produced there.
 
-Changelog: https://borgbackup.readthedocs.io/en/1.4.5/changes.html#version-1-4-5-2026-07-19
-(cherry picked from commit 162282246652bff6a2f80d5fd7ebfeac9cb4885a)
+Reproduced against upstream emborg v1.42's test suite with borg
+1.4.4 (all pass) and 1.4.5 (these 5 fail) outside of Nix to confirm
+this is a borgbackup behavior change rather than a build issue.
+
+Not-cherry-picked-because: emborg is still failing on master after #543360; this only keeps release-26.05 green
 ---
- pkgs/by-name/bo/borgbackup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/emborg/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/by-name/bo/borgbackup/package.nix b/pkgs/by-name/bo/borgbackup/package.nix
-index 9300650bace2..cc9a60b13967 100644
---- a/pkgs/by-name/bo/borgbackup/package.nix
-+++ b/pkgs/by-name/bo/borgbackup/package.nix
-@@ -22,14 +22,14 @@ let
- in
- python.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "borgbackup";
--  version = "1.4.4";
-+  version = "1.4.5";
-   pyproject = true;
+diff --git a/pkgs/development/python-modules/emborg/default.nix b/pkgs/development/python-modules/emborg/default.nix
+index 223613f55988..f1060107eff3 100644
+--- a/pkgs/development/python-modules/emborg/default.nix
++++ b/pkgs/development/python-modules/emborg/default.nix
+@@ -56,6 +56,17 @@ buildPythonPackage rec {
+     patchShebangs .
+   '';
  
-   src = fetchFromGitHub {
-     owner = "borgbackup";
-     repo = "borg";
-     tag = finalAttrs.version;
--    hash = "sha256-pMZr9cVr84b948b5Iuevpy6AtMeYo/Ma8uFLuagAYy4=";
-+    hash = "sha256-jkFF+nNZL8lEXgworFLNoEKTr2LgCat1fOFlTh7AWs4=";
-   };
++  # borgbackup >=1.4.5 no longer lists an empty directory (tests/configs/subdir)
++  # among an archive's paths, which these tests assert on; same failures occur
++  # on master since borgbackup was bumped there in #543360.
++  disabledTests = [
++    "test_emborg_api"
++    "test_emborg_with_configs[93]"
++    "test_emborg_with_configs[94]"
++    "test_emborg_with_configs[95]"
++    "test_emborg_with_configs[96]"
++  ];
++
+   pythonImportsCheck = [ "emborg" ];
  
-   postPatch = ''
+   meta = {
