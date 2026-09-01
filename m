@@ -1,15 +1,15 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vellum: allow empty settings
-Date: Tue, 01 Sep 2026 22:11:05 +0000
-Message-ID: <558925.c5501117965@nixpkgs.nixlore.dev>
-In-Reply-To: <558925@nixpkgs.nixlore.dev>
-References: <558925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0.4.0-unstable-2026-08-19 -> 0.4.0-unstable-2026-08-28
+Date: Tue, 01 Sep 2026 22:13:31 +0000
+Message-ID: <558702.merged.1788300811@nixpkgs.nixlore.dev>
+In-Reply-To: <558702@nixpkgs.nixlore.dev>
+References: <558702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558925#issuecomment-5501117965
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558702
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, I see what yours does differently to mine, I'll add that there if you don't mind
+Merged into master as d91fd0b16e7075b896f5fcce6e2fed664d3e499c.
