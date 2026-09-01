@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.5.25 -> 0.5.27
-Date: Tue, 01 Sep 2026 14:13:58 +0000
-Message-ID: <558794.c5495311814@nixpkgs.nixlore.dev>
-In-Reply-To: <558794@nixpkgs.nixlore.dev>
-References: <558794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerfile-pin: 1.3.0 -> 1.5.0
+Date: Tue, 01 Sep 2026 14:13:59 +0000
+Message-ID: <558800.c5495312003@nixpkgs.nixlore.dev>
+In-Reply-To: <558800@nixpkgs.nixlore.dev>
+References: <558800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558794#issuecomment-5495311814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558800#issuecomment-5495312003
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio wants to merge this PR.
+@airRnot1106 wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: otavio is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: otavio is a maintainer of all touched packages on the master branch.
+- :white_check_mark: airRnot1106 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: airRnot1106 is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
