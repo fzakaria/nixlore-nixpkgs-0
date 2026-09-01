@@ -1,10 +1,12 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kew: 4.2.7 -> 4.3.2; add ddogfoodd to maintainers
-Date: Tue, 01 Sep 2026 04:30:01 +0000
-Message-ID: <558665@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kew: 4.2.7 -> 4.3.2
+Date: Tue, 01 Sep 2026 04:30:02 +0000
+Message-ID: <558665.patch.cfd2a64a9411@nixpkgs.nixlore.dev>
+In-Reply-To: <558665@nixpkgs.nixlore.dev>
+References: <558665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558665/commits/cfd2a64a9411363fea544eb3e6e615d7e44e42c6
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Changelog: https://codeberg.org/ravachol/kew/releases/tag/v4.3.2
 Diff: https://codeberg.org/ravachol/kew/compare/v4.2.7...v4.3.2
-
-## Things done
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558665
-base-commit: 7668464862b4d20f297e0981305aff65751b4351
+ pkgs/by-name/ke/kew/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ke/kew/package.nix b/pkgs/by-name/ke/kew/package.nix
+index bb87b9ef7280..7b0daeae304e 100644
+--- a/pkgs/by-name/ke/kew/package.nix
++++ b/pkgs/by-name/ke/kew/package.nix
+@@ -34,13 +34,13 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "kew";
+-  version = "4.2.7";
++  version = "4.3.2";
+ 
+   src = fetchFromGitHub {
+     owner = "ravachol";
+     repo = "kew";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-3EeMkQMg0oIqu45MGFXL32dhqJ4GWSB8BxMZsyn465c=";
++    hash = "sha256-5VSt4gwkbfl8t+4SqlpvkeJc0pKyffl5ij7Qu4xm3MI=";
+   };
+ 
+   postPatch = ''
