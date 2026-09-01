@@ -1,39 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1: specify CPE identifier where applicable
-Date: Tue, 01 Sep 2026 11:05:57 +0000
-Message-ID: <558401.rc3903469279@nixpkgs.nixlore.dev>
-In-Reply-To: <558401@nixpkgs.nixlore.dev>
-References: <558401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Draupnir: include missed file, fix tests flow
+Date: Tue, 01 Sep 2026 11:22:29 +0000
+Message-ID: <558283.c5493158865@nixpkgs.nixlore.dev>
+In-Reply-To: <558283@nixpkgs.nixlore.dev>
+References: <558283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558401#discussion_r3903469279
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558283#issuecomment-5493158865
+X-GitHub-Login: TheArcaneBrony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-> @@ -7,6 +7,24 @@
-> [...]
-> +    edition = "*";
-> +    sw_edition = "*";
-> +    target_sw = "*";
-> +    target_hw = "*";
-> +    language = "*";
-> +    other = "*";
-> +    update = "*";
-> +  };
-
-How exactly is this different from e.g.:
-```suggestion
-  gstreamerCpeParts = version: (lib.meta.cpeFullVersionWithVendor "gstreamer" version) // {
-    product = "gstreamer";
-  };
-```
-?
-
-Again, i am not exactly familiar with our CPE tooling, but i understand blank fields will be extended as `*`. This may even be short enough to copy the CPE generation method around. I understand scoped packages are a little frowned upon, more monstrosities in `callPackage` may not be a good idea.
-
-Alternatively, it may make sense to add the `gstreamerCpeParts` function as a `gst_all_1.gstreamer.passthru.gstreamerCpeParts` which others call from `gstreamer` instead of relying on that being passed in as top-level arg.
-
-That is to say, this all *works*, but these inherit monstrosities don't sit quite right with me.
+Update: this has now been running in production on 5 of my instances, and has seemingly been rock solid now that it's on node26, i was able to reproduce the node24 issue myself in prod.
