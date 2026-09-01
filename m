@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Carl Richard Theodor Schneider" <dev.github@crtified.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] rlottie: 0.2-unstable-2026-08-11 -> 0.2-unstable-2026-09-01
-Date: Tue, 01 Sep 2026 21:06:33 +0000
-Message-ID: <558914@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rlottie: add unstableGitUpdater
+Date: Tue, 01 Sep 2026 21:06:34 +0000
+Message-ID: <558914.patch.7670b6f597b1@nixpkgs.nixlore.dev>
+In-Reply-To: <558914@nixpkgs.nixlore.dev>
+References: <558914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558914/commits/7670b6f597b1867f659bd5385a4e6b8815aabc85
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558851.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 19bd61b69265b228297c4ed22406aa016643dd43)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558914
-base-commit: aeac82e554a8835bbaea5fb44db0bcc9e78d4761
+ pkgs/by-name/rl/rlottie/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/rl/rlottie/package.nix b/pkgs/by-name/rl/rlottie/package.nix
+index e62fc40d8929..8ad8e46f7e83 100644
+--- a/pkgs/by-name/rl/rlottie/package.nix
++++ b/pkgs/by-name/rl/rlottie/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch,
++  unstableGitUpdater,
+   meson,
+   ninja,
+   pkg-config,
+@@ -34,6 +35,10 @@ stdenv.mkDerivation {
+     stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64
+   ) "-U__ARM_NEON__";
+ 
++  passthru.updateScript = unstableGitUpdater {
++    tagPrefix = "v";
++  };
++
+   meta = {
+     homepage = "https://github.com/Samsung/rlottie";
+     description = "Platform independent standalone c++ library for rendering vector based animations and art in realtime";
