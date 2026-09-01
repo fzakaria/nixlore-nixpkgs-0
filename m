@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carapace-bridge: 1.6.3 -> 1.6.4
-Date: Tue, 01 Sep 2026 22:32:55 +0000
-Message-ID: <558685.merged.1788301975@nixpkgs.nixlore.dev>
-In-Reply-To: <558685@nixpkgs.nixlore.dev>
-References: <558685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach, firefox: apply RFC169 terminology
+Date: Tue, 01 Sep 2026 22:32:59 +0000
+Message-ID: <558621.rc3909004250@nixpkgs.nixlore.dev>
+In-Reply-To: <558621.patch.cf6a014d171b@nixpkgs.nixlore.dev>
+References: <558621@nixpkgs.nixlore.dev> <558621.patch.cf6a014d171b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558685
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558621#discussion_r3909004250
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c5163c95664a8c5d055de0cca64b3df6142030e.
+> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
+
+This refers to old name.
