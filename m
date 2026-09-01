@@ -1,12 +1,12 @@
 From: "Aaron" <niceboy@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add _27Aaron
-Date: Tue, 01 Sep 2026 05:56:27 +0000
-Message-ID: <558686.patch.35ee8715fdc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kotonoha: init at 0.2.1
+Date: Tue, 01 Sep 2026 05:56:28 +0000
+Message-ID: <558686.patch.d1820f51698d@nixpkgs.nixlore.dev>
 In-Reply-To: <558686@nixpkgs.nixlore.dev>
 References: <558686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558686/commits/35ee8715fdc1b0ddeae25b27057622ada5aa3acc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558686/commits/d1820f51698d68ad0badcceec5977fb36a3f563e
 X-GitHub-Login: 27Aaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,123 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: OpenAI Codex (GPT-5)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ko/kotonoha/package.nix | 110 +++++++++++++++++++++++++++
+ 1 file changed, 110 insertions(+)
+ create mode 100644 pkgs/by-name/ko/kotonoha/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 464a3039b543..647d4ff6151e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -215,6 +215,12 @@
-     github = "21eleven";
-     githubId = 8813855;
-   };
-+  _27Aaron = {
-+    name = "Aaron";
-+    email = "niceboy@duck.com";
-+    github = "27Aaron";
-+    githubId = 85681241;
+diff --git a/pkgs/by-name/ko/kotonoha/package.nix b/pkgs/by-name/ko/kotonoha/package.nix
+new file mode 100644
+index 000000000000..f4e14cf0d880
+--- /dev/null
++++ b/pkgs/by-name/ko/kotonoha/package.nix
+@@ -0,0 +1,110 @@
++{
++  lib,
++  cmake,
++  desktop-file-utils,
++  fetchFromGitHub,
++  kdePackages,
++  ninja,
++  pkg-config,
++  python3Packages,
++  qt6,
++  wayland,
++  wayland-scanner,
++}:
++
++python3Packages.buildPythonApplication (finalAttrs: {
++  pname = "kotonoha";
++  version = "0.2.1";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "locez";
++    repo = "kotonoha";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-vym24/K7K4vVFzGnNTCasLkZirsqLRuMNe+vtlDglPQ=";
 +  };
-   _2gn = {
-     name = "Hiram Tanner";
-     github = "2gn";
++
++  build-system = [ python3Packages.scikit-build-core ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    qt6.wrapQtAppsHook
++    wayland-scanner
++  ];
++
++  buildInputs = [
++    kdePackages.layer-shell-qt
++    qt6.qtbase
++    qt6.qtsvg
++    qt6.qtwayland
++    wayland
++  ];
++
++  dependencies = with python3Packages; [
++    aiohttp
++    dbus-fast
++    mutagen
++    pyqt6
++    qasync
++  ];
++
++  # scikit-build-core owns the CMake configure/build lifecycle for the wheel.
++  dontUseCmakeConfigure = true;
++  cmakeFlags = [
++    (lib.cmakeFeature "KOTONOHA_INSTALL_DIR" "kotonoha")
++    (lib.cmakeBool "KOTONOHA_INSTALL_LICENSE" false)
++  ];
++
++  postInstall = ''
++    install -Dm644 packaging/kotonoha.desktop \
++      "$out/share/applications/kotonoha.desktop"
++    install -Dm644 src/kotonoha/assets/icon.png \
++      "$out/share/icons/hicolor/1024x1024/apps/kotonoha.png"
++    install -Dm644 packaging/dev.locez.kotonoha.metainfo.xml \
++      "$out/share/metainfo/dev.locez.kotonoha.metainfo.xml"
++    install -Dm644 packaging/kotonoha.1 \
++      "$out/share/man/man1/kotonoha.1"
++  '';
++
++  # Python's wrapper is a shell script, so wrapQtAppsHook does not detect it.
++  dontWrapQtApps = true;
++  postFixup = ''
++    wrapQtApp "$out/bin/kotonoha"
++  '';
++
++  pythonImportsCheck = [
++    "kotonoha"
++    "kotonoha.platform.native"
++    "PyQt6.QtCore"
++    "PyQt6.QtSvg"
++  ];
++
++  nativeCheckInputs = [ desktop-file-utils ];
++  doCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    test -x "$out/bin/kotonoha"
++    test -f "$out/${python3Packages.python.sitePackages}/kotonoha/libkoto-layer.so"
++    desktop-file-validate "$out/share/applications/kotonoha.desktop"
++    "$out/bin/kotonoha" --help > /dev/null
++
++    runHook postInstallCheck
++  '';
++
++  meta = {
++    description = "Linux desktop lyrics overlay for MPRIS players";
++    homepage = "https://github.com/locez/kotonoha";
++    changelog = "https://github.com/locez/kotonoha/releases/tag/v${finalAttrs.version}";
++    license = with lib.licenses; [
++      lgpl21Plus
++      mit
++    ];
++    maintainers = with lib.maintainers; [ _27Aaron ];
++    mainProgram = "kotonoha";
++    platforms = lib.platforms.linux;
++  };
++})
