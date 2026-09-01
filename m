@@ -1,15 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firecrawl-cli: 1.21.1 -> 1.23.3
-Date: Tue, 01 Sep 2026 16:50:44 +0000
-Message-ID: <557982.merged.1788281444@nixpkgs.nixlore.dev>
-In-Reply-To: <557982@nixpkgs.nixlore.dev>
-References: <557982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/open-webui: set HOME to allow eg: chromadb to download embedding models
+Date: Tue, 01 Sep 2026 17:46:00 +0000
+Message-ID: <557729.rc3906798180@nixpkgs.nixlore.dev>
+In-Reply-To: <557729.rc3889270726@nixpkgs.nixlore.dev>
+References: <557729@nixpkgs.nixlore.dev> <557729.rc3889270726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557982
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557729#discussion_r3906798180
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a93b3de50776be0f6517bdaa7b2f53e45492309d.
+> diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
+> @@ -97,7 +97,7 @@ in
+>        }
+
+No 😂
