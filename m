@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pelikanade" <pelikanade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] letos: rename from sqlitestudio at 4.0.3
-Date: Tue, 01 Sep 2026 08:41:20 +0000
-Message-ID: <556040.rc3902339066@nixpkgs.nixlore.dev>
-In-Reply-To: <556040.patch.a38f0fad2171@nixpkgs.nixlore.dev>
-References: <556040@nixpkgs.nixlore.dev> <556040.patch.a38f0fad2171@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2026 09:05:29 +0000
+Message-ID: <556040.rc3902545685@nixpkgs.nixlore.dev>
+In-Reply-To: <556040.rc3902339066@nixpkgs.nixlore.dev>
+References: <556040@nixpkgs.nixlore.dev> <556040.rc3902339066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556040#discussion_r3902339066
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556040#discussion_r3902545685
+X-GitHub-Login: pelikanade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `sqlitestudio` has been renamed to `letos` to reflect upstream changes. See [Letos: Name rebranding](https://github.com/pawelsalawa/letos/issues/5441) for more information.
 
-Could you add aliases for `sqlitestudio{,-plugins}` in `pkgs/top-level/aliases.nix`? Thanks a lot!
+Done. Thank you!
