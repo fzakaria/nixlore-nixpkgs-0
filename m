@@ -1,15 +1,17 @@
-From: "lukas-sgx" <lukas-sgx@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artisan: 4.0.2 -> 4.2.0
-Date: Tue, 01 Sep 2026 07:06:14 +0000
-Message-ID: <556033.c5490215323@nixpkgs.nixlore.dev>
-In-Reply-To: <556033@nixpkgs.nixlore.dev>
-References: <556033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.evdi: 1.14.15 -> 1.15.0
+Date: Tue, 01 Sep 2026 07:17:50 +0000
+Message-ID: <555981.c5490334647@nixpkgs.nixlore.dev>
+In-Reply-To: <555981@nixpkgs.nixlore.dev>
+References: <555981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556033#issuecomment-5490215323
-X-GitHub-Login: lukas-sgx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555981#issuecomment-5490334647
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bohreromir this wasn't
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3292
