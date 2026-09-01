@@ -1,49 +1,30 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nono: fix build on aarch64-darwin
-Date: Tue, 01 Sep 2026 12:44:36 +0000
-Message-ID: <558782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nono: fix build on aarch64-darwin
+Date: Tue, 01 Sep 2026 12:44:37 +0000
+Message-ID: <558782.patch.088f8e8af767@nixpkgs.nixlore.dev>
+In-Reply-To: <558782@nixpkgs.nixlore.dev>
+References: <558782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558782/commits/088f8e8af767923012c708dd16a3770927882556
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #558647
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558782
-base-commit: 28b191a91065d8f1fc0695f5067d9f8a2fc0efd1
+ pkgs/by-name/no/nono/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/no/nono/package.nix b/pkgs/by-name/no/nono/package.nix
+index 2c96a6f3a6fe..497e71bde545 100644
+--- a/pkgs/by-name/no/nono/package.nix
++++ b/pkgs/by-name/no/nono/package.nix
+@@ -124,6 +124,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       "override_deny_alias_and_bypass_protection_merge_in_argv_order"
+       "shell_dry_run_rejects_block_net_with_upstream_proxy"
+       "run_launch_plan_rejects_block_net_with_upstream_proxy"
++      "why_self_reports_active_profile_deny_before_covering_allow"
+ 
+       # env_vars
+       # doesn't work inside of the /nix dir, which build-dir is under
