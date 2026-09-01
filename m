@@ -1,46 +1,47 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linecast: 2.1.0 -> 2.2.0
-Date: Tue, 01 Sep 2026 00:22:56 +0000
-Message-ID: <558608.c5486663684@nixpkgs.nixlore.dev>
-In-Reply-To: <558608@nixpkgs.nixlore.dev>
-References: <558608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.gassist-text: 0.0.14 -> 0.1.0
+Date: Tue, 01 Sep 2026 00:24:05 +0000
+Message-ID: <558581.c5486672721@nixpkgs.nixlore.dev>
+In-Reply-To: <558581@nixpkgs.nixlore.dev>
+References: <558581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558608#issuecomment-5486663684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558581#issuecomment-5486672721
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Command: `nixpkgs-review pr 558608`
-Commit: [`d299ae042965b29d81ffb48ac8d4f4904b9e6f61`](https://github.com/NixOS/nixpkgs/commit/d299ae042965b29d81ffb48ac8d4f4904b9e6f61) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d299ae042965b29d81ffb48ac8d4f4904b9e6f61..pull/558608/head))
-Merge: [`1448526a3ba390b60365a87b11be8cb0b7e26119`](https://github.com/NixOS/nixpkgs/commit/1448526a3ba390b60365a87b11be8cb0b7e26119)
+Command: `nixpkgs-review pr 558581`
+Commit: [`65bbd6ffb3350e633557dcc3668ff28339881715`](https://github.com/NixOS/nixpkgs/commit/65bbd6ffb3350e633557dcc3668ff28339881715) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/65bbd6ffb3350e633557dcc3668ff28339881715..pull/558581/head))
+Merge: [`9ffd70fcdabe7f6041411413ce6d3d3ffae355fd`](https://github.com/NixOS/nixpkgs/commit/9ffd70fcdabe7f6041411413ce6d3d3ffae355fd)
 
 Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33454239967/attempts/1
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33454292086/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:white_check_mark: 3 packages built:
 
-- linecast
+- python313Packages.gassist-text
+- python314Packages.gassist-text
+- tests.home-assistant-components.google_assistant_sdk
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:white_check_mark: 3 packages built:
 
-- linecast
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- python313Packages.gassist-text
+- python314Packages.gassist-text
+- tests.home-assistant-components.google_assistant_sdk
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:x: 2 packages failed to build:
 
-- linecast
+- python313Packages.gassist-text
+- python314Packages.gassist-text
