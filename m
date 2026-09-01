@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks-web: 26.07 -> 26.08
-Date: Tue, 01 Sep 2026 17:36:39 +0000
-Message-ID: <558844.merged.1788284199@nixpkgs.nixlore.dev>
-In-Reply-To: <558844@nixpkgs.nixlore.dev>
-References: <558844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 154.0.1-3 -> 155.0-1
+Date: Tue, 01 Sep 2026 17:37:32 +0000
+Message-ID: <558700.r5081156807@nixpkgs.nixlore.dev>
+In-Reply-To: <558700@nixpkgs.nixlore.dev>
+References: <558700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558844
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558700#pullrequestreview-5081156807
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a8c273afb3b8f2dc2fb81943a221a4e27e9a708.
+Approved.
+
+LGTM.
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
