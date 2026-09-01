@@ -1,49 +1,78 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ci/eval/compare/maintainers: ignore files in pkgs/top-level
-Date: Tue, 01 Sep 2026 11:29:28 +0000
-Message-ID: <558763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ci/eval/compare/maintainers: ignore files in pkgs/top-level
+Date: Tue, 01 Sep 2026 11:29:29 +0000
+Message-ID: <558763.patch.2841b106808f@nixpkgs.nixlore.dev>
+In-Reply-To: <558763@nixpkgs.nixlore.dev>
+References: <558763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558763/commits/2841b106808f3baaf97d2b9bf11444cd6b0d18d8
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes the most common cases of #516896.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558763
-base-commit: 725b39d0dc8385eb7a99a41874694c553d8e0d75
+ ci/eval/compare/maintainers.nix | 46 ++++++++++++++++++---------------
+ 1 file changed, 25 insertions(+), 21 deletions(-)
+
+diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
+index a471aa769ff2..da30afe69fe0 100644
+--- a/ci/eval/compare/maintainers.nix
++++ b/ci/eval/compare/maintainers.nix
+@@ -50,29 +50,33 @@ let
+ 
+   anyMatchingFiles = files: lib.any anyMatchingFile files;
+ 
++  isIgnoredFile = file: lib.hasPrefix "pkgs/top-level/" file;
++
+   relevantFilenames =
+     drv:
+-    (lib.unique (
+-      map (pos: lib.removePrefix nixpkgsRoot pos.file) (
+-        lib.filter (x: x != null) [
+-          (drv.meta.maintainersPosition or null)
+-          (drv.meta.teamsPosition or null)
+-          (lib.unsafeGetAttrPos "src" drv)
+-          (lib.unsafeGetAttrPos "pname" drv)
+-          (lib.unsafeGetAttrPos "version" drv)
+-        ]
+-        ++ lib.optionals (drv ? meta.position) [
+-          # Use ".meta.position" for cases when most of the package is
+-          # defined in a "common" section and the only place where
+-          # reference to the file with a derivation the "pos"
+-          # attribute.
+-          #
+-          # ".meta.position" has the following form:
+-          #   "pkgs/tools/package-management/nix/default.nix:155"
+-          # We transform it to the following:
+-          #   { file = "pkgs/tools/package-management/nix/default.nix"; }
+-          { file = lib.head (lib.splitString ":" drv.meta.position); }
+-        ]
++    (lib.filter (file: !(isIgnoredFile file)) (
++      lib.unique (
++        map (pos: lib.removePrefix nixpkgsRoot pos.file) (
++          lib.filter (x: x != null) [
++            (drv.meta.maintainersPosition or null)
++            (drv.meta.teamsPosition or null)
++            (lib.unsafeGetAttrPos "src" drv)
++            (lib.unsafeGetAttrPos "pname" drv)
++            (lib.unsafeGetAttrPos "version" drv)
++          ]
++          ++ lib.optionals (drv ? meta.position) [
++            # Use ".meta.position" for cases when most of the package is
++            # defined in a "common" section and the only place where
++            # reference to the file with a derivation the "pos"
++            # attribute.
++            #
++            # ".meta.position" has the following form:
++            #   "pkgs/tools/package-management/nix/default.nix:155"
++            # We transform it to the following:
++            #   { file = "pkgs/tools/package-management/nix/default.nix"; }
++            { file = lib.head (lib.splitString ":" drv.meta.position); }
++          ]
++        )
+       )
+     ));
+ 
