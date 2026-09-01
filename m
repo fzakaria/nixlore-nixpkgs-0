@@ -1,31 +1,30 @@
-From: "vBlackOut" <26262208+vBlackOut@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update package description for proxyauth
-Date: Tue, 01 Sep 2026 18:35:59 +0000
-Message-ID: <558881.patch.0d22cb253fa0@nixpkgs.nixlore.dev>
-In-Reply-To: <558881@nixpkgs.nixlore.dev>
-References: <558881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wowup-cf: 2.23.0 -> 2.23.1
+Date: Tue, 01 Sep 2026 18:37:06 +0000
+Message-ID: <558731.c5498624327@nixpkgs.nixlore.dev>
+In-Reply-To: <558731@nixpkgs.nixlore.dev>
+References: <558731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558881/commits/0d22cb253fa081dc387065fab789502e14f2af1a
-X-GitHub-Login: vBlackOut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558731#issuecomment-5498624327
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proxyauth/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@pbek wants to merge this PR.
 
-diff --git a/pkgs/by-name/pr/proxyauth/package.nix b/pkgs/by-name/pr/proxyauth/package.nix
-index d1706a6b94b3..dc7c05c29e01 100644
---- a/pkgs/by-name/pr/proxyauth/package.nix
-+++ b/pkgs/by-name/pr/proxyauth/package.nix
-@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Proxy Authentication Token - Fast authentication gateway for backend APIs";
-+    description = "Edge reverse proxy for OIDC/API authentication and dashboards";
-     homepage = "https://git.proxyauth.app/ProxyAuth/ProxyAuth";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ liberodark ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
