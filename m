@@ -1,38 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] firefox-esr-140-unwrapped: 140.14.0esr -> 140.15.0esr
-Date: Tue, 01 Sep 2026 23:58:22 +0000
-Message-ID: <558947.patch.1be8c20a1a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <558947@nixpkgs.nixlore.dev>
-References: <558947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squawk: 2.63.0 -> 2.64.0
+Date: Tue, 01 Sep 2026 23:59:16 +0000
+Message-ID: <558724.c5502252302@nixpkgs.nixlore.dev>
+In-Reply-To: <558724@nixpkgs.nixlore.dev>
+References: <558724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558947/commits/1be8c20a1a5ea19be26a368c227077790d5aa886
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558724#issuecomment-5502252302
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.firefox.com/en-US/firefox/140.15.0/releasenotes/
-https://www.mozilla.org/security/advisories/mfsa2026-84/
----
- .../networking/browsers/firefox/packages/firefox-esr-140.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-index 4fe1cccadb7b..f32269b032ba 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-esr-140.nix
-@@ -8,11 +8,11 @@
- 
- buildMozillaMach rec {
-   pname = "firefox";
--  version = "140.14.0esr";
-+  version = "140.15.0esr";
-   applicationName = "Firefox ESR";
-   src = fetchurl {
-     url = "mirror://mozilla/firefox/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "0609cca9bfaecbff56cdf13458534bd8cfa43f139056867d3b6394a767281599ee600f83165ad25565ced59b552592aa84431357458ccecfbe5bf104dca501c7";
-+    sha512 = "c3a9c92776fc0fe4ec84e83d608822a84ab424bef3e9200de8e17f161369d13bb4a5caf5de326dded23edaf1c6b424d831218029786d4cfd1d857ee2634efeff";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 558724`
+Commit: [`f7ebc7394141983681c758da6b0a76a5a4f81729`](https://github.com/NixOS/nixpkgs/commit/f7ebc7394141983681c758da6b0a76a5a4f81729) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f7ebc7394141983681c758da6b0a76a5a4f81729..pull/558724/head))
+Merge: [`2eaebfa6672837d17c88a26df60f91954e84ab93`](https://github.com/NixOS/nixpkgs/commit/2eaebfa6672837d17c88a26df60f91954e84ab93)
+
+Triggered by @dibenzepin (87488715)
+Logs: https://github.com/dibenzepin/nixpkgs-review-gha/actions/runs/33572762423/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- squawk
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- squawk
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- squawk
