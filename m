@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-powerline: 1.30.1 -> 1.30.3
-Date: Tue, 01 Sep 2026 00:31:40 +0000
-Message-ID: <558634.patch.917e5b1be895@nixpkgs.nixlore.dev>
-In-Reply-To: <558634@nixpkgs.nixlore.dev>
-References: <558634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dalfox: 3.2.1 -> 3.2.2
+Date: Tue, 01 Sep 2026 00:32:12 +0000
+Message-ID: <558572.c5486735055@nixpkgs.nixlore.dev>
+In-Reply-To: <558572@nixpkgs.nixlore.dev>
+References: <558572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558634/commits/917e5b1be8952ebb6e50b56bebaba176270a2006
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558572#issuecomment-5486735055
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-powerline/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/claude-powerline/package.nix b/pkgs/by-name/cl/claude-powerline/package.nix
-index d25cff4a34ea..f77c2d5b780b 100644
---- a/pkgs/by-name/cl/claude-powerline/package.nix
-+++ b/pkgs/by-name/cl/claude-powerline/package.nix
-@@ -7,13 +7,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "claude-powerline";
--  version = "1.30.1";
-+  version = "1.30.3";
- 
-   src = fetchFromGitHub {
-     owner = "Owloops";
-     repo = "claude-powerline";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Kevx+gZULenAPKe0LYov+v4byCJHoauf58Xkxd53Xyw=";
-+    hash = "sha256-MBCISwf1xfiBD172IIl51t3Pun5gkjRnwhpWF0Y9Riw=";
-   };
- 
-   npmDepsHash = "sha256-D3Z5tb4phZUMPQaXvfYiIWuwaX5YGI8ubgyV7sSJqQk=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 558572`
+Commit: [`76a29cd9401ed2698f4779a25fc52a8d4152298e`](https://github.com/NixOS/nixpkgs/commit/76a29cd9401ed2698f4779a25fc52a8d4152298e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/76a29cd9401ed2698f4779a25fc52a8d4152298e..pull/558572/head))
+Merge: [`e75f5b7f80356cb3288489643f2e19c783c002ad`](https://github.com/NixOS/nixpkgs/commit/e75f5b7f80356cb3288489643f2e19c783c002ad)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33454471178/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- dalfox
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- dalfox
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- dalfox
