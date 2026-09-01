@@ -1,17 +1,15 @@
-From: "hexadecimalDinosaur" <hexadecimalDinosaur@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yara-x: 1.19.0 -> 1.20.0
-Date: Tue, 01 Sep 2026 18:15:42 +0000
-Message-ID: <558205.r5081483713@nixpkgs.nixlore.dev>
-In-Reply-To: <558205@nixpkgs.nixlore.dev>
-References: <558205@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: flutter
+Date: Tue, 01 Sep 2026 18:16:55 +0000
+Message-ID: <558555.c5498377100@nixpkgs.nixlore.dev>
+In-Reply-To: <558555@nixpkgs.nixlore.dev>
+References: <558555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558205#pullrequestreview-5081483713
-X-GitHub-Login: hexadecimalDinosaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558555#issuecomment-5498377100
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hexadecimalDinosaur <hexadecimalDinosaur@users.noreply.github.com>
+Looks like #528976 broke eval.
