@@ -1,30 +1,27 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: add riscv64-linux support
-Date: Mon, 31 Aug 2026 09:40:30 +0000
-Message-ID: <550010.rc3893313718@nixpkgs.nixlore.dev>
-In-Reply-To: <550010.rc3891397771@nixpkgs.nixlore.dev>
-References: <550010@nixpkgs.nixlore.dev> <550010.rc3891397771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] greenlight: init at 3.8.2.4; nixos/greenlight: init
+Date: Tue, 01 Sep 2026 13:39:54 +0000
+Message-ID: <550046.rc3904681507@nixpkgs.nixlore.dev>
+In-Reply-To: <550046.patch.24673210d004@nixpkgs.nixlore.dev>
+References: <550046@nixpkgs.nixlore.dev> <550046.patch.24673210d004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550010#discussion_r3893313718
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550046#discussion_r3904681507
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/default.nix b/pkgs/development/tools/build-managers/gradle/default.nix
-> @@ -117,7 +121,8 @@ let
->          "x86_64-cygwin"
->          "x86_64-linux"
->          "x86_64-windows"
-> -      ],
-> +      ]
-> +      ++ (if extraNativePlatformJars != null then [ "riscv64-linux" ] else [ ]),
+> diff --git a/nixos/modules/services/web-apps/greenlight.nix b/nixos/modules/services/web-apps/greenlight.nix
+> @@ -0,0 +1,574 @@
+> [...]
+> +      }
+> +      redisEnv
+> +    ];
+> +
+> +    systemd.services.greenlight-init-credentials = lib.mkIf needsGenCredentialsUnit {
+> +      script = ''
+> +        umask 077
+> +      ''
 
-Hi,
-
-That would be technically feasible.
-However, I would prefer it to be handled in a dedicated PR and merged as-is to avoid excessive, unnecessary rebuilds.
-In any case, it is mandatory for riscv64, though we could certainly generalize it.
-
-Best Regards
+This can be replaced with `serviceConfig.UMask = "0077";`, and then this entire service can be made conditional on whether `cfg.secretKeyBaseFile == null;`, or add it as a dependency only when this is the case.
