@@ -1,19 +1,15 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aw-qt: use top-level callPackage
-Date: Tue, 01 Sep 2026 22:47:33 +0000
-Message-ID: <558932.r5083800115@nixpkgs.nixlore.dev>
-In-Reply-To: <558932@nixpkgs.nixlore.dev>
-References: <558932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach, firefox: apply RFC169 terminology
+Date: Tue, 01 Sep 2026 22:47:44 +0000
+Message-ID: <558621.c5501455188@nixpkgs.nixlore.dev>
+In-Reply-To: <558621@nixpkgs.nixlore.dev>
+References: <558621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558932#pullrequestreview-5083800115
-X-GitHub-Login: huantianad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558621#issuecomment-5501455188
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good and makes sense. Thx
-
-Reviewed-by: huantianad <huantianad@users.noreply.github.com>
+Thanks for the thorough review.
