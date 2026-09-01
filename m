@@ -1,17 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.7.0
-Date: Tue, 01 Sep 2026 17:44:55 +0000
-Message-ID: <556651.r5081199721@nixpkgs.nixlore.dev>
-In-Reply-To: <556651@nixpkgs.nixlore.dev>
-References: <556651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freedv: 2.3.1 -> 2.4.0
+Date: Tue, 01 Sep 2026 21:51:21 +0000
+Message-ID: <556862.merged.1788299481@nixpkgs.nixlore.dev>
+In-Reply-To: <556862@nixpkgs.nixlore.dev>
+References: <556862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556651#pullrequestreview-5081199721
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556862
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think it should be `BuildBuild`? But I think at least `Build*`.
+Merged into master as f38b86ec7ad76eaf7af3fd078a134ab650a9ed78.
