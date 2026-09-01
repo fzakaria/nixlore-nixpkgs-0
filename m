@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/paperless: fix paperless-manage wrapper
-Date: Tue, 01 Sep 2026 22:10:32 +0000
-Message-ID: <558154.merged.1788300632@nixpkgs.nixlore.dev>
-In-Reply-To: <558154@nixpkgs.nixlore.dev>
-References: <558154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] shadow: enable strictDeps, enable structuredAttrs
+Date: Tue, 01 Sep 2026 22:17:47 +0000
+Message-ID: <558320.r5083622791@nixpkgs.nixlore.dev>
+In-Reply-To: <558320@nixpkgs.nixlore.dev>
+References: <558320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558154
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558320#pullrequestreview-5083622791
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4278fa31a21e6b95e02bc4bdc9b16c208b74eb2e.
+Approved.
+
+built `shadow` and `nixosTests.shadow` when rebasing this onto `master` on aarch64-linux for good measure
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
