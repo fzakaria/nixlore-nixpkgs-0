@@ -1,8 +1,8 @@
 From: "dunv" <dunv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vscode-extensions.ms-python.vscode-python-envs: switch to platform specific binaries
-Date: Tue, 01 Sep 2026 07:49:33 +0000
-Message-ID: <527062.closed.1788248973@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2026 07:49:36 +0000
+Message-ID: <527062.reopened.1788248976@nixpkgs.nixlore.dev>
 In-Reply-To: <527062@nixpkgs.nixlore.dev>
 References: <527062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
