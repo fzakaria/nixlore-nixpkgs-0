@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] valkey: 9.1.1 -> 9.1.2
-Date: Tue, 01 Sep 2026 15:46:31 +0000
-Message-ID: <558836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] valkey: 9.1.1 -> 9.1.2
+Date: Tue, 01 Sep 2026 15:46:32 +0000
+Message-ID: <558836.patch.a26001a65177@nixpkgs.nixlore.dev>
+In-Reply-To: <558836@nixpkgs.nixlore.dev>
+References: <558836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558836/commits/a26001a651774772d8d29f24d20090a71c75da10
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #558786.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d80f6a35e97a3ba6da2972e7cd7ca545ec2683a6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558836
-base-commit: 365f33d7aa99c3c3c1579cd694050a4a20204c2f
+ pkgs/by-name/va/valkey/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index 2ed938d8e9c2..d87e63f4131a 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
+@@ -24,13 +24,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "valkey";
+-  version = "9.1.1";
++  version = "9.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "valkey-io";
+     repo = "valkey";
+     rev = finalAttrs.version;
+-    hash = "sha256-wGHlPQ2JPxGTaJRJ9Siz3Q3eKdlo5z1tQpSFs9xZMbI=";
++    hash = "sha256-Lq5AqrLKILnsaOdAgWeeukPNF7KerB17R1mUOZjOsUg=";
+   };
+ 
+   patches = lib.optional useSystemJemalloc ./use_system_jemalloc.patch;
