@@ -1,27 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mvapich: add rocm and cuda support
-Date: Tue, 01 Sep 2026 16:57:09 +0000
-Message-ID: <558805.c5497450594@nixpkgs.nixlore.dev>
-In-Reply-To: <558805@nixpkgs.nixlore.dev>
-References: <558805@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] buildbox: 1.4.18 -> 1.4.21
+Date: Tue, 01 Sep 2026 17:03:04 +0000
+Message-ID: <558852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558805#issuecomment-5497450594
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558852
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #558772.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 558805 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `e76b46c2a91144e51f183916e3d545862534f299`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mvapich
+GitHub: https://github.com/NixOS/nixpkgs/pull/558852
+base-commit: 9588fa8f1fc7327e5272016f7f1bcec03c263033
