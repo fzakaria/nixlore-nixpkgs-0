@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "kidanger" <kidanger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: flutter
-Date: Tue, 01 Sep 2026 18:22:05 +0000
-Message-ID: <558555.c5498437994@nixpkgs.nixlore.dev>
-In-Reply-To: <558555@nixpkgs.nixlore.dev>
-References: <558555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpv: 0.9.0 -> 0.9.1
+Date: Tue, 01 Sep 2026 18:31:49 +0000
+Message-ID: <558489.c5498557447@nixpkgs.nixlore.dev>
+In-Reply-To: <558489@nixpkgs.nixlore.dev>
+References: <558489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558555#issuecomment-5498437994
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558489#issuecomment-5498557447
+X-GitHub-Login: kidanger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by #558879
+Thanks, similar PR #556029 but the CI is stuck, I'm not sure why.
