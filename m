@@ -1,27 +1,49 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach, firefox: apply RFC169 terminology
-Date: Tue, 01 Sep 2026 23:43:45 +0000
-Message-ID: <558621.rc3909445897@nixpkgs.nixlore.dev>
-In-Reply-To: <558621.patch.cf6a014d171b@nixpkgs.nixlore.dev>
-References: <558621@nixpkgs.nixlore.dev> <558621.patch.cf6a014d171b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] supercollider: use top-level callPackage
+Date: Tue, 01 Sep 2026 23:44:25 +0000
+Message-ID: <558944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558621#discussion_r3909445897
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558944
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -148,6 +146,16 @@
-> [...]
-> +- `buildMozillaMach` is now using `enable<feature>` and `with<dependency>`
-> +  terminology from RFC 169 and the `wrapFirefox` and `wrapThunderbird` functions
-> +  check for these new attribute names on the passed package.
-> +  The `privacySupport` function argument has been replaced by multiple
-> +  granular options corresponding to individual features: `enableDataReporting`,
-> +  `enableLocation`, `enableWebRTC`.
-> +  The `requireSigning` and `allowAddonSideload` functin arguments moved from
-> +  the outter to the inner function and were renamed to `enableAddonSigning` and
+`libsForQt5.callPackage` apparently has no effect here, since `supercollider` uses Qt 6.
 
-outer
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558944
+base-commit: 6b9ce505e512688311fe820fc6493f39fe78dbc3
