@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-design: init at 0.21.1
-Date: Tue, 01 Sep 2026 14:35:55 +0000
-Message-ID: <558551.c5495609228@nixpkgs.nixlore.dev>
-In-Reply-To: <558551@nixpkgs.nixlore.dev>
-References: <558551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-pup: 1.12.1 -> 1.15.2
+Date: Tue, 01 Sep 2026 14:43:56 +0000
+Message-ID: <558262.c5495719237@nixpkgs.nixlore.dev>
+In-Reply-To: <558262@nixpkgs.nixlore.dev>
+References: <558262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558551#issuecomment-5495609228
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558262#issuecomment-5495719237
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7492
+1.16.1 is the latest now. @r-ryantm usually updates this this though. Not quite as quickly as upstream makes new releases, but usually quicker than raising a PR and getting attention from a committer...
