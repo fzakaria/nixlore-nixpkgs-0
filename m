@@ -1,24 +1,24 @@
-From: "ilkecan" <ilkecan@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.packages.ghc914.enummapset: fix tests with containers 0.8, adopt
-Date: Tue, 01 Sep 2026 10:15:13 +0000
-Message-ID: <557565.rc3903086553@nixpkgs.nixlore.dev>
-In-Reply-To: <557565.rc3902488350@nixpkgs.nixlore.dev>
-References: <557565@nixpkgs.nixlore.dev> <557565.rc3902488350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
+Date: Tue, 01 Sep 2026 11:06:11 +0000
+Message-ID: <557896.c5492984794@nixpkgs.nixlore.dev>
+In-Reply-To: <557896@nixpkgs.nixlore.dev>
+References: <557896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557565#discussion_r3903086553
-X-GitHub-Login: ilkecan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#issuecomment-5492984794
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.14.x.nix
-> @@ -164,6 +164,16 @@ with haskellLib;
->    # Test suite issues
->    #
->  
-> +  # Tests import containers internals which changed in containers-0.8
-> +  # https://github.com/Mikolaj/enummapset/issues/28
-> +  enummapset = appendPatches [
+I’ll look at  the others later when I have time tonight or tomorrow. During my work on adding 6.3.3, I found a bug in the definition of `mkBootstrapSwiftPackages`: `swift_version` should be `swift_release`. It doesn’t matter for 6.2.4 (because it’s not used), but I want to fix it here. I plan to push that when I address the other issues.
 
-The reason I added the override to ghc-9.14.x rather than common was, the problem is only with containers-0.8 (or rather >0.8). `ghc914` ships with `containers-0.8` while `ghc912` has `containers-0.7`. Consequently the build was only failing on 9.14. So I thought this was only necessary in here; but let me know if you still think this should be in common and I can create a new PR to move it there.
+> Also, since you put so much effort into making each commit independently consistent and non-breaking, maybe you'd want to squash those two:
+> 
+>     19bb29ce9cc1 swiftPackages_ng: rename to swiftPackages
+>     d2d356b7caac swiftPackages: delete Swift 5.10.1 package set
+> 
+> Since `d2d356b7caac` breaks the tree; which is then restored to normal by `19bb29ce9cc1`.
+
+I had removed all references to `swiftPackages` before doing the deletion, so it shouldn’t have broken the tree. However, https://github.com/NixOS/nixpkgs/pull/552881 was merged last week, which added another reference to it. I’ll add a fix for that package as well.
