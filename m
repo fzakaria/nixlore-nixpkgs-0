@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marksman: fix build in darwin sandbox
-Date: Tue, 01 Sep 2026 06:08:23 +0000
-Message-ID: <554900.c5489668413@nixpkgs.nixlore.dev>
-In-Reply-To: <554900@nixpkgs.nixlore.dev>
-References: <554900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasm-bindgen-cli_0_2_127: init at 0.2.127
+Date: Tue, 01 Sep 2026 09:45:22 +0000
+Message-ID: <554710.r5076528827@nixpkgs.nixlore.dev>
+In-Reply-To: <554710@nixpkgs.nixlore.dev>
+References: <554710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554900#issuecomment-5489668413
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554710#pullrequestreview-5076528827
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #558688
+Approved.
+
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
