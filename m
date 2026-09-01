@@ -1,33 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aaravrav" <aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.uloco.theme-bluloco-light: 3.7.5 -> 3.10.0
-Date: Tue, 01 Sep 2026 17:25:27 +0000
-Message-ID: <558858.patch.e0dfb2e9dad0@nixpkgs.nixlore.dev>
-In-Reply-To: <558858@nixpkgs.nixlore.dev>
-References: <558858@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] folia-rust: init at 0.0.6
+Date: Tue, 01 Sep 2026 17:26:19 +0000
+Message-ID: <558859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558858/commits/e0dfb2e9dad0ba54507869d9aa62fcac5fe94cd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558859
+X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds [folia-rust](https://github.com/proycon/folia-rust), a high-performance library for handling the FoLiA XML format
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c7fbbe452865..9d30118bfe17 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4978,8 +4978,8 @@ let
-         mktplcRef = {
-           name = "theme-bluloco-light";
-           publisher = "uloco";
--          version = "3.7.5";
--          sha256 = "sha256-MDrw0JWioLyg+H0XOCpULsmtM/y7RfV9ruDtskRiT3A=";
-+          version = "3.10.0";
-+          sha256 = "sha256-dweX1i8nn8qSleeGyhnrzSUXkhA13IXcGwwdkV7WsCI=";
-         };
-         postInstall = ''
-           rm -r $out/share/vscode/extensions/uloco.theme-bluloco-light/screenshots
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558859
+base-commit: d7448b008efec959ff08cd6e7008e0744e87041d
