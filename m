@@ -1,12 +1,12 @@
 From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] suitesparse: 5.13.0 -> 7.10.0
-Date: Sat, 29 Aug 2026 12:51:56 +0000
-Message-ID: <503891.c5462518356@nixpkgs.nixlore.dev>
+Date: Tue, 01 Sep 2026 11:08:16 +0000
+Message-ID: <503891.c5493006860@nixpkgs.nixlore.dev>
 In-Reply-To: <503891@nixpkgs.nixlore.dev>
 References: <503891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503891#issuecomment-5462518356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503891#issuecomment-5493006860
 X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,34 +17,32 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 503891`
-Commit: `d7c545ffa80b96af770c4f958c1ef71f2cdcdb1d`
+Commit: `00cd56ffffd0b93439342d14bc823cd7d9bf7495`
 
 ---
 ### `x86_64-linux`
 
-  :x: 19 packages failed to build:
+  :x: 17 packages failed to build:
 
 - cloudcompare
+- otb
 - python313Packages.control
+- python313Packages.pyotb
 - python313Packages.pyprecice
 - python313Packages.pyradiomics
-- python313Packages.qutip
 - python313Packages.scikit-survival
 - python313Packages.scikits-odes
 - python314Packages.control
+- python314Packages.pyotb
 - python314Packages.pyprecice
 - python314Packages.pyradiomics
-- python314Packages.qutip
 - python314Packages.scikit-survival
 - python314Packages.scikits-odes
-- sage
-- sageWithDoc
-- therion
 - vpv
 - vtk_9_6
 - xfitter
 
-  :white_check_mark: 268 packages built:
+  :white_check_mark: 270 packages built:
 
 - aligator
 - ants
@@ -170,7 +168,6 @@ Commit: `d7c545ffa80b96af770c4f958c1ef71f2cdcdb1d`
 - opensplatWithRocm
 - openturns
 - optiland
-- otb
 - paraview
 - parmmg
 - pcl
@@ -225,10 +222,10 @@ Commit: `d7c545ffa80b96af770c4f958c1ef71f2cdcdb1d`
 - python313Packages.pinocchio
 - python313Packages.proxsuite
 - python313Packages.pykrige
-- python313Packages.pyotb
 - python313Packages.python-csxcad
 - python313Packages.pyvista
 - python313Packages.qpsolvers
+- python313Packages.qutip
 - python313Packages.scikits-odes-sundials
 - python313Packages.simpleitk
 - python313Packages.slepc4py
@@ -281,10 +278,10 @@ Commit: `d7c545ffa80b96af770c4f958c1ef71f2cdcdb1d`
 - python314Packages.pinocchio
 - python314Packages.proxsuite
 - python314Packages.pykrige
-- python314Packages.pyotb
 - python314Packages.python-csxcad
 - python314Packages.pyvista
 - python314Packages.qpsolvers
+- python314Packages.qutip
 - python314Packages.scikits-odes-sundials
 - python314Packages.simpleitk
 - python314Packages.slepc4py
@@ -297,11 +294,14 @@ Commit: `d7c545ffa80b96af770c4f958c1ef71f2cdcdb1d`
 - qgv
 - rocmPackages.hipsolver
 - rtabmap
+- sage
+- sageWithDoc
 - simpleitk
 - slepc
 - sleqp
 - suitesparse
 - sundials
+- therion
 - toppra
 - trilinos
 - trilinos-mpi
@@ -341,6 +341,27 @@ cloudcompare
 make[1]: *** [CMakeFiles/Makefile2:7762: qCC/CMakeFiles/CloudCompare.dir/all] Error 2
 make: *** [Makefile:136: all] Error 2</pre>
 
+otb
+<pre>-- Performing Test COMPILE_GDAL_HAS_OGR - Success
+-- Performing Test GDAL_FORMATS_LIST
+-- Performing Test GDAL_FORMATS_LIST - Success
+-- Performing Test GDAL_HAS_JPEG
+-- Performing Test GDAL_HAS_JPEG - Success
+-- Performing Test GDAL_HAS_GTiff
+-- Performing Test GDAL_HAS_GTiff - Success
+-- Performing Test GDAL_CAN_CREATE_GTiff
+Setting GDAL_CONFIG_CHECKING to ON. (all GDAL tests will run again)
+CMake Error at Modules/ThirdParty/GDAL/otb-module-init.cmake:51 (message):
+  Compiling Test GDAL_CAN_CREATE_GTiff - Failed
+
+Call Stack (most recent call first):
+  Modules/ThirdParty/GDAL/otb-module-init.cmake:66 (error_message)
+  Modules/ThirdParty/GDAL/otb-module-init.cmake:125 (gdal_try_run)
+  CMake/OTBModuleEnablement.cmake:290 (include)
+  CMakeLists.txt:288 (include)
+
+-- Configuring incomplete, errors occurred!</pre>
+
 python313Packages.control
 <pre>SKIPPED [1] control/tests/timeresp_test.py:1239: pandas not installed
 SKIPPED [1] control/tests/xferfcn_test.py:88: outdated test
@@ -361,7 +382,7 @@ XFAIL control/tests/statesp_test.py::test_tf2ss_unstable[slycot] - slycot not in
 XPASS control/tests/nyquist_test.py::test_nyquist_legacy - updated code avoids warning
 FAILED control/tests/ctrlplot_test.py::test_pole_zero_subplots - Failed: DID NOT WARN. No warnings of type (&lt;class &#x27;UserWarning&#x27;&gt;,) were emi...
 FAILED control/tests/nyquist_test.py::test_nyquist_basic - assert 11 == 2
-= 2 failed, 3913 passed, 384 skipped, 12 xfailed, 1 xpassed, 5038 warnings in 81.21s (0:01:21) =</pre>
+= 2 failed, 3913 passed, 384 skipped, 12 xfailed, 1 xpassed, 5038 warnings in 123.88s (0:02:03) =</pre>
 
 python313Packages.pyprecice
 <pre>patching script interpreter paths in /nix/store/rrv13xmhmzwav50nqzadss3czfj27pji-python3.13-pyprecice-3.4.0-dist
@@ -377,7 +398,7 @@ Executing pythonImportsCheckPhase
 Check whether the following modules can be imported: precice
 hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
 hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
-[1787975930.028715] [localhost:270  :0]       tcp_iface.c:991  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
+[1788241937.816024] [localhost:270  :0]       tcp_iface.c:991  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
 Running phase: pythonMetadataCheckPhase
 @nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonMetadataCheckPhase&quot;}
 Executing pythonMetadataCheckPhase
@@ -407,49 +428,27 @@ The &#x27;pyradiomics&#x27; derivation has version &#x27;3.1.0&#x27; but .dist-i
 This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
 Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
 
-python313Packages.qutip
-<pre>FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[list_str] - ValueError: array must not contain infs or NaNs
-FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[list_array] - ValueError: array must not contain infs or NaNs
-FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[QobjEvo] - ValueError: array must not contain infs or NaNs
-FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[func] - ValueError: array must not contain infs or NaNs
-= 29 failed, 18352 passed, 93 skipped, 21 deselected, 6 xfailed, 175 warnings in 269.18s (0:04:29) =
-installCheckPhase completed in 4 minutes 32 seconds
-Running phase: pythonCatchConflictsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonCatchConflictsPhase&quot;}
-Running phase: pythonRemoveBinBytecodePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonRemoveBinBytecodePhase&quot;}
-Running phase: pythonImportsCheckPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonImportsCheckPhase&quot;}
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: qutip
-Running phase: pythonMetadataCheckPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonMetadataCheckPhase&quot;}
-Executing pythonMetadataCheckPhase
-The &#x27;qutip&#x27; derivation has version &#x27;5.2.3.post1&#x27; but .dist-info/METADATA specifies version &#x27;5.2.3&#x27;.
-This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
-Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
-
 python313Packages.scikit-survival
-<pre>/nix/store/cr3cbwzyg46v2ccpj7jw1q33b9gramz3-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_hooks.py:573: in call_extra
-    return self._hookexec(self.name, hookimpls, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/cr3cbwzyg46v2ccpj7jw1q33b9gramz3-python3.13-pluggy-1.6.0/lib/python3.13/site-packages/pluggy/_manager.py:120: in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/rlf4zjx3rfa5ychms8f1sl2b11cdvkqi-python3.13-pytest-9.1.1/lib/python3.13/site-packages/_pytest/python.py:124: in pytest_generate_tests
-    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
-/nix/store/rlf4zjx3rfa5ychms8f1sl2b11cdvkqi-python3.13-pytest-9.1.1/lib/python3.13/site-packages/_pytest/python.py:1316: in parametrize
-    argnames, parametersets = ParameterSet._for_parametrize(
-/nix/store/rlf4zjx3rfa5ychms8f1sl2b11cdvkqi-python3.13-pytest-9.1.1/lib/python3.13/site-packages/_pytest/mark/structures.py:202: in _for_parametrize
-    warnings.warn(
-E   pytest.PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
-E   Test: tests/test_tree.py::test_fit_dtype, argvalues type: product
-E   Please convert to a list or tuple.
-E   See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
-=========================== short test summary info ============================
-ERROR tests/test_tree.py - pytest.PytestRemovedIn10Warning: Passing a non-Collection iterable to param...
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-======================= 217 deselected, 1 error in 0.66s =======================</pre>
+<pre>    return self._get_build_requires(config_settings, requirements=[])
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/8rm1jprly70ngf1ymjfsd0fm4lkppqn5-python3.13-setuptools-83.0.0/lib/python3.13/site-packages/setuptools/build_meta.py&quot;, line 301, in _get_build_requires
+    self.run_setup()
+    ~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/8rm1jprly70ngf1ymjfsd0fm4lkppqn5-python3.13-setuptools-83.0.0/lib/python3.13/site-packages/setuptools/build_meta.py&quot;, line 317, in run_setup
+    exec(code, locals())
+    ~~~~^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 173, in &lt;module&gt;
+  File &quot;&lt;string&gt;&quot;, line 166, in get_extensions
+  File &quot;&lt;string&gt;&quot;, line 130, in cythonize_extensions
+  File &quot;/nix/store/fr451jfn1xzbiry3azmjz0ddayax671n-python3.13-cython-3.2.5/lib/python3.13/site-packages/Cython/Build/Dependencies.py&quot;, line 1153, in cythonize
+    cythonize_one(*args)
+    ~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/fr451jfn1xzbiry3azmjz0ddayax671n-python3.13-cython-3.2.5/lib/python3.13/site-packages/Cython/Build/Dependencies.py&quot;, line 1297, in cythonize_one
+    raise CompileError(None, pyx_file)
+Cython.Compiler.Errors.CompileError: sksurv/tree/_criterion.pyx
+
+TIP pass --env-dir and --sdist-extract-dir to keep the build environment and sources, then see https://build.pypa.io/en/stable/how-to/troubleshooting.html#debug-a-failed-build for help debugging a failed build
+ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
 
 python314Packages.control
 <pre>SKIPPED [1] control/tests/timeresp_test.py:1239: pandas not installed
@@ -471,7 +470,7 @@ XFAIL control/tests/statesp_test.py::test_tf2ss_unstable[slycot] - slycot not in
 XPASS control/tests/nyquist_test.py::test_nyquist_legacy - updated code avoids warning
 FAILED control/tests/ctrlplot_test.py::test_pole_zero_subplots - Failed: DID NOT WARN. No warnings of type (&lt;class &#x27;UserWarning&#x27;&gt;,) were emi...
 FAILED control/tests/nyquist_test.py::test_nyquist_basic - assert 11 == 2
-= 2 failed, 3913 passed, 384 skipped, 12 xfailed, 1 xpassed, 5038 warnings in 128.35s (0:02:08) =</pre>
+= 2 failed, 3913 passed, 384 skipped, 12 xfailed, 1 xpassed, 5038 warnings in 80.62s (0:01:20) =</pre>
 
 python314Packages.pyprecice
 <pre>patching script interpreter paths in /nix/store/zmlq3zhln9hgy7frjdxkdaxpijl7xkz3-python3.14-pyprecice-3.4.0-dist
@@ -487,7 +486,7 @@ Executing pythonImportsCheckPhase
 Check whether the following modules can be imported: precice
 hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
 hwloc/linux: failed to find sysfs cpu topology directory, aborting linux discovery.
-[1787975861.751323] [localhost:272  :0]       tcp_iface.c:991  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
+[1788242785.726303] [localhost:272  :0]       tcp_iface.c:991  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory
 Running phase: pythonMetadataCheckPhase
 @nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonMetadataCheckPhase&quot;}
 Executing pythonMetadataCheckPhase
@@ -495,79 +494,35 @@ The &#x27;pyprecice&#x27; derivation has version &#x27;3.4.0&#x27; but .dist-inf
 This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
 Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
 
-python314Packages.qutip
-<pre>FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[list_str] - ValueError: array must not contain infs or NaNs
-FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[list_array] - ValueError: array must not contain infs or NaNs
-FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[QobjEvo] - ValueError: array must not contain infs or NaNs
-FAILED ../tests/solver/test_mesolve.py::TestMESolveDecay::testME_TDDecayliouvillian[func] - ValueError: array must not contain infs or NaNs
-= 29 failed, 18352 passed, 93 skipped, 21 deselected, 6 xfailed, 175 warnings, 1 rerun in 350.48s (0:05:50) =
-installCheckPhase completed in 5 minutes 54 seconds
-Running phase: pythonCatchConflictsPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonCatchConflictsPhase&quot;}
-Running phase: pythonRemoveBinBytecodePhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonRemoveBinBytecodePhase&quot;}
-Running phase: pythonImportsCheckPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonImportsCheckPhase&quot;}
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: qutip
-Running phase: pythonMetadataCheckPhase
-@nix {&quot;action&quot;:&quot;setPhase&quot;,&quot;phase&quot;:&quot;pythonMetadataCheckPhase&quot;}
-Executing pythonMetadataCheckPhase
-The &#x27;qutip&#x27; derivation has version &#x27;5.2.3.post1&#x27; but .dist-info/METADATA specifies version &#x27;5.2.3&#x27;.
-This usually means that the wrong version is hardcoded in pyproject.toml or setup.{py,cfg}.
-Use the pyprojectVersionPatchHook or patch the version manually so that the project metadata matches the derivation&#x27;s version.</pre>
-
 python314Packages.scikit-survival
-<pre>/nix/store/kbhbia91jrab9l3zz3y0xml1ml04py90-python3.14-pluggy-1.6.0/lib/python3.14/site-packages/pluggy/_hooks.py:573: in call_extra
-    return self._hookexec(self.name, hookimpls, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/kbhbia91jrab9l3zz3y0xml1ml04py90-python3.14-pluggy-1.6.0/lib/python3.14/site-packages/pluggy/_manager.py:120: in _hookexec
-    return self._inner_hookexec(hook_name, methods, kwargs, firstresult)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-/nix/store/6aamjai1shjzq2bmg67pfkimd3l9cj76-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/python.py:124: in pytest_generate_tests
-    metafunc.parametrize(*marker.args, **marker.kwargs, _param_mark=marker)
-/nix/store/6aamjai1shjzq2bmg67pfkimd3l9cj76-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/python.py:1316: in parametrize
-    argnames, parametersets = ParameterSet._for_parametrize(
-/nix/store/6aamjai1shjzq2bmg67pfkimd3l9cj76-python3.14-pytest-9.1.1/lib/python3.14/site-packages/_pytest/mark/structures.py:202: in _for_parametrize
-    warnings.warn(
-E   pytest.PytestRemovedIn10Warning: Passing a non-Collection iterable to parametrize is deprecated.
-E   Test: tests/test_tree.py::test_fit_dtype, argvalues type: product
-E   Please convert to a list or tuple.
-E   See https://docs.pytest.org/en/stable/deprecations.html#parametrize-iterators
-=========================== short test summary info ============================
-ERROR tests/test_tree.py - pytest.PytestRemovedIn10Warning: Passing a non-Collection iterable to param...
-!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-======================= 217 deselected, 1 error in 0.61s =======================</pre>
+<pre>    return self._get_build_requires(config_settings, requirements=[])
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File &quot;/nix/store/3zlx10nf4db20nvmiyylvkk9wrsbb3as-python3.14-setuptools-83.0.0/lib/python3.14/site-packages/setuptools/build_meta.py&quot;, line 301, in _get_build_requires
+    self.run_setup()
+    ~~~~~~~~~~~~~~^^
+  File &quot;/nix/store/3zlx10nf4db20nvmiyylvkk9wrsbb3as-python3.14-setuptools-83.0.0/lib/python3.14/site-packages/setuptools/build_meta.py&quot;, line 317, in run_setup
+    exec(code, locals())
+    ~~~~^^^^^^^^^^^^^^^^
+  File &quot;&lt;string&gt;&quot;, line 173, in &lt;module&gt;
+  File &quot;&lt;string&gt;&quot;, line 166, in get_extensions
+  File &quot;&lt;string&gt;&quot;, line 130, in cythonize_extensions
+  File &quot;/nix/store/q662xq122kdhggz1ihp54crlgyjxykl2-python3.14-cython-3.2.5/lib/python3.14/site-packages/Cython/Build/Dependencies.py&quot;, line 1153, in cythonize
+    cythonize_one(*args)
+    ~~~~~~~~~~~~~^^^^^^^
+  File &quot;/nix/store/q662xq122kdhggz1ihp54crlgyjxykl2-python3.14-cython-3.2.5/lib/python3.14/site-packages/Cython/Build/Dependencies.py&quot;, line 1297, in cythonize_one
+    raise CompileError(None, pyx_file)
+Cython.Compiler.Errors.CompileError: sksurv/tree/_criterion.pyx
 
-therion
-<pre>/build/source/src/therion-core/thdataobject.cxx:450:38: error: &#x27;format&#x27; is not a member of &#x27;fmt&#x27;
-  450 |               throw thexception(fmt::format(&quot;longitude out of range -- {}&quot;, thcs_get_data(this-&gt;cs)-&gt;swap ? src_y : src_x));
-      |                                      ^~~~~~
-/build/source/src/therion-core/thdataobject.cxx:453:38: error: &#x27;format&#x27; is not a member of &#x27;fmt&#x27;
-  453 |               throw thexception(fmt::format(&quot;latitude out of range -- {}&quot;, thcs_get_data(this-&gt;cs)-&gt;swap ? src_x : src_y));
-      |                                      ^~~~~~
-/build/source/src/therion-core/thdataobject.cxx: In member function &#x27;void thdataobject::convert_cs(int, double, double, double&amp;, double&amp;)&#x27;:
-/build/source/src/therion-core/thdataobject.cxx:512:30: error: &#x27;format&#x27; is not a member of &#x27;fmt&#x27;
-  512 |       throw thexception(fmt::format(&quot;mixing local and global coordinate systems not allowed -- {} [{}] conflict with cs specification at {} [{}]&quot;, this-&gt;source.name, this-&gt;source.line, thcfg.outcs_def.name, thcfg.outcs_def.line));
-      |                              ^~~~~~
-/build/source/src/therion-core/thdataobject.cxx: In member function &#x27;void thdataobject::parse_attribute(const char*, const char*)&#x27;:
-/build/source/src/therion-core/thdataobject.cxx:541:28: error: &#x27;format&#x27; is not a member of &#x27;fmt&#x27;
-  541 |     throw thexception(fmt::format(&quot;invalid characters in attribute name -- {}&quot;, name));
-      |                            ^~~~~~
-make[2]: *** [src/therion-core/CMakeFiles/therion-core.dir/build.make:254: src/therion-core/CMakeFiles/therion-core.dir/thdataobject.cxx.o] Error 1
-make[1]: *** [CMakeFiles/Makefile2:5327: src/therion-core/CMakeFiles/therion-core.dir/all] Error 2
-make[1]: *** Waiting for unfinished jobs....
-[ 48%] Linking CXX executable loch
-[ 48%] Built target loch
-make: *** [Makefile:136: all] Error 2</pre>
+TIP pass --env-dir and --sdist-extract-dir to keep the build environment and sources, then see https://build.pypa.io/en/stable/how-to/troubleshooting.html#debug-a-failed-build for help debugging a failed build
+ERROR Backend subprocess exited when trying to invoke get_requires_for_build_wheel</pre>
 
 vpv
-<pre>[ 89%] Building CXX object CMakeFiles/libvpv.dir/src/OpenGLDebug.cpp.o
-[ 89%] Building CXX object CMakeFiles/libvpv.dir/src/icons.cpp.o
+<pre>[ 88%] Building CXX object CMakeFiles/libvpv.dir/src/EditGUI.cpp.o
+[ 89%] Building CXX object CMakeFiles/libvpv.dir/src/OpenGLDebug.cpp.o
 [ 89%] Building CXX object CMakeFiles/libvpv.dir/src/collection_expression.cpp.o
-[ 90%] Building CXX object CMakeFiles/libvpv.dir/src/strutils.cpp.o
-[ 91%] Building CXX object CMakeFiles/libvpv.dir/src/dragndrop.cpp.o
-[ 92%] Building CXX object CMakeFiles/libvpv.dir/src/globals.cpp.o
+[ 90%] Building CXX object CMakeFiles/libvpv.dir/src/globals.cpp.o
+[ 91%] Building CXX object CMakeFiles/libvpv.dir/src/strutils.cpp.o
+[ 92%] Building CXX object CMakeFiles/libvpv.dir/src/dragndrop.cpp.o
 [ 92%] Building C object CMakeFiles/libvpv.dir/external/imgui/examples/libs/gl3w/GL/gl3w.c.o
 [ 93%] Building CXX object CMakeFiles/libvpv.dir/luafiles.cpp.o
 [ 94%] Building CXX object CMakeFiles/libvpv.dir/src/FuzzyFinder.cpp.o
@@ -598,7 +553,7 @@ vtk_9_6
   sdrGlslfx
 
 Call Stack (most recent call first):
-  /nix/store/7dwfxpbxs7kjvq5yp21rjjs88ffyqck3-python3.14-openusd-26.05/pxrConfig.cmake:122 (include)
+  /nix/store/zyr9dwknxprn0q5ziyyj8dvbivz98bjr-python3.14-openusd-26.05/pxrConfig.cmake:122 (include)
   CMake/vtkModule.cmake:5394 (find_package)
   IO/USD/CMakeLists.txt:4 (vtk_module_find_package)
 
