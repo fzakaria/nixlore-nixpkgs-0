@@ -1,17 +1,20 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] xeus-cpp: init at 0.10.0
-Date: Tue, 01 Sep 2026 01:03:23 +0000
-Message-ID: <558639.c5486966982@nixpkgs.nixlore.dev>
-In-Reply-To: <558639@nixpkgs.nixlore.dev>
-References: <558639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linecast: 2.1.0 -> 2.2.0
+Date: Tue, 01 Sep 2026 01:05:50 +0000
+Message-ID: <558608.r5072955378@nixpkgs.nixlore.dev>
+In-Reply-To: <558608@nixpkgs.nixlore.dev>
+References: <558608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558639#issuecomment-5486966982
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558608#pullrequestreview-5072955378
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @pbsds and @mcbarton -- do you think we could backport these new packages from #537184 so they're available in release 26.05?
+Approved.
 
-I removed the commit which deprecated `xeus-cling`, since that didn't seem appropriate to do in a backport. So this is only new packages.
+LGTM! 🚀 
+Thank you again for the awesome app!
+
+Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
