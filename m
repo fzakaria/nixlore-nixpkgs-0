@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stackit-cli: 0.71.0 -> 0.72.0
-Date: Tue, 01 Sep 2026 21:15:11 +0000
-Message-ID: <558255.merged.1788297311@nixpkgs.nixlore.dev>
-In-Reply-To: <558255@nixpkgs.nixlore.dev>
-References: <558255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nfswolf: init at 1.2.0
+Date: Tue, 01 Sep 2026 21:27:23 +0000
+Message-ID: <558298.c5500667805@nixpkgs.nixlore.dev>
+In-Reply-To: <558298@nixpkgs.nixlore.dev>
+References: <558298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558255
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558298#issuecomment-5500667805
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a3d070a5aeb993ca32da3283281bbcdbc602d7d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558298`
+Commit: `4804919be4783d668f0f8b84b1449a40e88e8635`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nfswolf
