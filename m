@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "8E1P2E8" <8E1P2E8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] firefox-unwrapped: 154.0.1 -> 155.0
-Date: Tue, 01 Sep 2026 13:31:32 +0000
-Message-ID: <558655.merged.1788269492@nixpkgs.nixlore.dev>
-In-Reply-To: <558655@nixpkgs.nixlore.dev>
-References: <558655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] lumen-browser: init at 0.9.9
+Date: Tue, 01 Sep 2026 13:32:27 +0000
+Message-ID: <558790.closed.1788269547@nixpkgs.nixlore.dev>
+In-Reply-To: <558790@nixpkgs.nixlore.dev>
+References: <558790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558655
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558790
+X-GitHub-Login: 8E1P2E8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8310397fb1c6f43ff0bed6b02b90755beb1c25a1.
+Closed without merging.
