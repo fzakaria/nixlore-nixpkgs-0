@@ -1,51 +1,57 @@
-From: "Trung" <trungfinity@gmail.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emborg: disable tests broken by borgbackup 1.4.5
-Date: Tue, 01 Sep 2026 06:23:28 +0000
-Message-ID: <558692.patch.34d4c1634514@nixpkgs.nixlore.dev>
-In-Reply-To: <558692@nixpkgs.nixlore.dev>
-References: <558692@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] conftest: 0.63.0 -> 0.69.0
+Date: Tue, 01 Sep 2026 06:23:38 +0000
+Message-ID: <558693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558692/commits/34d4c163451425bdc5490edb41ebafb7b61e3516
-X-GitHub-Login: trungfinity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558693
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-borgbackup >=1.4.5 no longer lists an empty directory
-(tests/configs/subdir) among an archive's paths in `borg list`
-output. This breaks test_emborg_api and four
-test_emborg_with_configs cases, matching the same failures the
-master borgbackup bump (#543360) already produced there.
+Bump `conftest` from 0.63.0 to 0.69.0
 
-Reproduced against upstream emborg v1.42's test suite with borg
-1.4.4 (all pass) and 1.4.5 (these 5 fail) outside of Nix to confirm
-this is a borgbackup behavior change rather than a build issue.
+Updated `ldflags` -X to point where `Version` variable is at Added env `XDG_DATA_HOME` for `versionCheckHook` as upstream's dependency `tzrikka/xdg` uses it
 
-Not-cherry-picked-because: emborg is still failing on master after #543360; this only keeps release-26.05 green
+Without the `XDG_DATA_HOME` env variable the `versionCheckPhase` will panic with the following message:
+```
+Executing versionCheckPhase                                    
+Did not find version 0.69.0 in the output of the command /nix/store/v2v5awzsbn4dywv3kan76iiz1964d2jr-conftest-0.69.0/bin/conftest --version                                                  
+panic: path in XDG_DATA_HOME is relative: ".local/share"
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/emborg/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/pkgs/development/python-modules/emborg/default.nix b/pkgs/development/python-modules/emborg/default.nix
-index 223613f55988..f1060107eff3 100644
---- a/pkgs/development/python-modules/emborg/default.nix
-+++ b/pkgs/development/python-modules/emborg/default.nix
-@@ -56,6 +56,17 @@ buildPythonPackage rec {
-     patchShebangs .
-   '';
- 
-+  # borgbackup >=1.4.5 no longer lists an empty directory (tests/configs/subdir)
-+  # among an archive's paths, which these tests assert on; same failures occur
-+  # on master since borgbackup was bumped there in #543360.
-+  disabledTests = [
-+    "test_emborg_api"
-+    "test_emborg_with_configs[93]"
-+    "test_emborg_with_configs[94]"
-+    "test_emborg_with_configs[95]"
-+    "test_emborg_with_configs[96]"
-+  ];
-+
-   pythonImportsCheck = [ "emborg" ];
- 
-   meta = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/558693
+base-commit: e6606c39f07b658b3509036bc6103a9413d8cc29
