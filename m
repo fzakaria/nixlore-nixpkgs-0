@@ -1,57 +1,51 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batman-adv: 2026.2 -> 2026.3
+Subject: [PATCH 0/1] freedrp: 3.30.0 -> 3.31.0
 Date: Tue, 01 Sep 2026 06:24:22 +0000
-Message-ID: <558694.patch.bc047e7d53e9@nixpkgs.nixlore.dev>
-In-Reply-To: <558694@nixpkgs.nixlore.dev>
-References: <558694@nixpkgs.nixlore.dev>
+Message-ID: <558695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558694/commits/bc047e7d53e90f9de7a67e5137d23ded602c66dc
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558695
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.open-mesh.org/news/129
----
- pkgs/os-specific/linux/batman-adv/default.nix |  1 +
- pkgs/os-specific/linux/batman-adv/version.nix | 12 +++++++-----
- 2 files changed, 8 insertions(+), 5 deletions(-)
+- Update to [latest version](https://github.com/FreeRDP/FreeRDP/releases/tag/3.31.0)
+- [Changes](https://github.com/FreeRDP/FreeRDP/compare/3.30.0...3.31.0)
+- This version patches https://github.com/FreeRDP/FreeRDP/security/advisories/GHSA-x7v6-xfx3-52j6
 
-diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
-index 89c7a4dc30f6..97bd265fb667 100644
---- a/pkgs/os-specific/linux/batman-adv/default.nix
-+++ b/pkgs/os-specific/linux/batman-adv/default.nix
-@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
-       philiptaron
-     ];
-     platforms = with lib.platforms; linux;
-+    broken = lib.versionOlder kernel.version cfg.minKernelVersion;
-   };
- }
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index 8f05cf345198..e37fc221b31c 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,14 +1,16 @@
- {
--  version = "2026.2";
-+  version = "2026.3";
-+
-+  minKernelVersion = "5.15";
- 
-   # To get these, run:
-   #
-   # ```
--  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.2/$tool-2026.2.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-+  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.3/$tool-2026.3.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-   # ```
-   sha256 = {
--    alfred = "sha256-2ZV0i+X2KkIJFSXMwQLfWsZCGG6bkBRpipVaRGm2m5Y=";
--    batctl = "sha256-wdWAr7Bm0xZcI5tnQwuUxpkyYZwGqQsSlegoy1CBsSI=";
--    batman-adv = "sha256-Thf87SyAlF4iYJvodTRIFzP/G10XBQ3k5PMjwXFBgTU=";
-+    alfred = "sha256-H4FQVIGqSIjpcRazdPKVOqQsJdoQYphGciadxZG7BDE=";
-+    batctl = "sha256-LIRD+uezRxpQCDf4z7vCt7urYC5DzoxhsQBWDewdnuA=";
-+    batman-adv = "sha256-w1JOfY8Uh4agUmVKexCQ45R0bTpx7l1lf5ht168WF2I=";
-   };
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558695
+base-commit: e6606c39f07b658b3509036bc6103a9413d8cc29
