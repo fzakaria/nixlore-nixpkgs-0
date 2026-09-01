@@ -1,49 +1,69 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uefitoolPackages: use top-level callPackage
-Date: Tue, 01 Sep 2026 23:40:48 +0000
-Message-ID: <558943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uefitoolPackages: use top-level callPackage
+Date: Tue, 01 Sep 2026 23:40:49 +0000
+Message-ID: <558943.patch.ddf4b6e470c4@nixpkgs.nixlore.dev>
+In-Reply-To: <558943@nixpkgs.nixlore.dev>
+References: <558943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558943/commits/ddf4b6e470c40292817c7336288826fd517c389b
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See #180841 for the intuition of removing Qt `derivation`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558943
-base-commit: 6b9ce505e512688311fe820fc6493f39fe78dbc3
+ pkgs/tools/system/uefitool/old-engine.nix | 12 ++++++------
+ pkgs/tools/system/uefitool/variants.nix   |  6 +++---
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/tools/system/uefitool/old-engine.nix b/pkgs/tools/system/uefitool/old-engine.nix
+index ba22a2348cc1..351f2d295d48 100644
+--- a/pkgs/tools/system/uefitool/old-engine.nix
++++ b/pkgs/tools/system/uefitool/old-engine.nix
+@@ -1,14 +1,13 @@
+ {
+   lib,
+-  mkDerivation,
++  stdenv,
+   fetchFromGitHub,
+-  qtbase,
+-  qmake,
++  qt5,
+   cmake,
+   zip,
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "uefitool";
+   version = "0.28.0";
+ 
+@@ -19,11 +18,12 @@ mkDerivation rec {
+     tag = version;
+   };
+ 
+-  buildInputs = [ qtbase ];
++  buildInputs = [ qt5.qtbase ];
+   nativeBuildInputs = [
+-    qmake
++    qt5.qmake
+     cmake
+     zip
++    qt5.wrapQtAppsHook
+   ];
+ 
+   dontConfigure = true;
+diff --git a/pkgs/tools/system/uefitool/variants.nix b/pkgs/tools/system/uefitool/variants.nix
+index 173113e1ca66..9ee6607b7841 100644
+--- a/pkgs/tools/system/uefitool/variants.nix
++++ b/pkgs/tools/system/uefitool/variants.nix
+@@ -1,5 +1,5 @@
+-{ libsForQt5, qt6Packages }:
++{ callPackage }:
+ {
+-  new-engine = qt6Packages.callPackage ./new-engine.nix { };
+-  old-engine = libsForQt5.callPackage ./old-engine.nix { };
++  new-engine = callPackage ./new-engine.nix { };
++  old-engine = callPackage ./old-engine.nix { };
+ }
