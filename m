@@ -1,144 +1,74 @@
-From: "JeffResc" <JeffResc@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: atmos: fails to build on aarch64-darwin with 1Password SDK dependency
-Date: Tue, 01 Sep 2026 14:31:16 +0000
-Message-ID: <558825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigsum: unpin buildGo125Module
+Date: Tue, 01 Sep 2026 14:36:25 +0000
+Message-ID: <558796.c5495615741@nixpkgs.nixlore.dev>
+In-Reply-To: <558796@nixpkgs.nixlore.dev>
+References: <558796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558825
-X-GitHub-Login: JeffResc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558796#issuecomment-5495615741
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`a1e5b62`](https://github.com/Defelo/nixpkgs-review-gha/commit/a1e5b62a95c39b1ba833852cb3cc9aa25542e7d3))
 
-## Describe the bug
+Command: `nixpkgs-review pr 558796`
+Commit: [`12c0b0728043437242d05bcb7b8cf4485bfb881d`](https://github.com/NixOS/nixpkgs/commit/12c0b0728043437242d05bcb7b8cf4485bfb881d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12c0b0728043437242d05bcb7b8cf4485bfb881d..pull/558796/head))
+Merge: [`b4f25525c629bab8cd4c67691a35e7cb2bbb946c`](https://github.com/NixOS/nixpkgs/commit/b4f25525c629bab8cd4c67691a35e7cb2bbb946c)
 
-`atmos` fails to build on `aarch64-darwin` from nixpkgs revision `e8be7818e19ada32105a8af937a6a473b38167ca`.
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/33519975889/attempts/1
 
-The build fails during `buildPhase` because Go cannot resolve `github.com/1password/onepassword-sdk-go` while `-mod=vendor` is active.
+Download packages from cache:
 
-The same nixpkgs revision succeeds on `x86_64-linux`.
-
-## Steps to reproduce
-
-1. On an `aarch64-darwin` system, run:
-
-```console
-$ nix build --no-link github:NixOS/nixpkgs/e8be7818e19ada32105a8af937a6a473b38167ca#atmos
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/pmgrmd4xh6w2s671arji0xn0kcx21xi7-sigsum-0.14.1
 ```
-
-2. Observe that the build fails during `buildPhase`.
-
-## Expected behaviour
-
-`atmos` should build successfully on `aarch64-darwin`.
-
-## Screenshots
-
-Not applicable.
-
-## Relevant log output
-
-```console
-$ nix build --no-link github:NixOS/nixpkgs/e8be7818e19ada32105a8af937a6a473b38167ca#atmos
-this derivation will be built:
-  /nix/store/w4bcw1wcwwymiygc1s8xrjblxwn2gcmb-atmos-1.226.0.drv
-this path will be fetched (1.4 KiB download, 3.7 KiB unpacked):
-  /nix/store/6g32sm8nq3b0vk2bq2sbw6b2qgha9s95-version-check-hook
-copying path '/nix/store/6g32sm8nq3b0vk2bq2sbw6b2qgha9s95-version-check-hook' from 'https://cache.nixos.org'...
-building '/nix/store/w4bcw1wcwwymiygc1s8xrjblxwn2gcmb-atmos-1.226.0.drv'...
-error: Cannot build '/nix/store/w4bcw1wcwwymiygc1s8xrjblxwn2gcmb-atmos-1.226.0.drv'.
-       Reason: builder failed with exit code 1.
-       Output paths:
-         /nix/store/acy52if86irklh695gf5q3vsbcki2bks-atmos-1.226.0
-       Last 10 log lines:
-       > Using versionCheckHook
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/0iwsqgj2ys4n883qij85jydy12prcnd5-source
-       > source root is source
-       > Running phase: patchPhase
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > Running phase: buildPhase
-       > Building subPackage ./.
-       > pkg/store/providers/onepassword_client.go:11:2: cannot find module providing package github.com/1password/onepassword-sdk-go: import lookup disabled by -mod=vendor
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/qmwbr19scwb7q307cvj88w7mvkl358j8-sigsum-0.14.1
 ```
-
-## Additional context
-
-The dependency is present in the generated Go vendor tree, but it is stored under Nix's case-collision path:
-
-```text
-github.com/1password~nix~case~hack~1/onepassword-sdk-go
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/s72af6mqfwv0l9xpnf0m8swcz9qymn71-sigsum-0.14.1
 ```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-The Atmos source imports:
-
-```go
-github.com/1password/onepassword-sdk-go
-```
-
-This appears to be caused by the package vendoring both of these module paths:
-
-```text
-github.com/1Password/connect-sdk-go
-github.com/1password/onepassword-sdk-go
-```
-
-A local package override with `proxyVendor = true` fixes the build on `aarch64-darwin`:
-
-```nix
-proxyVendor = true;
-vendorHash = "sha256-LuWGOiLPLwPuRNmg6rXRnk0O37i8glgq+xf28wKSoVo=";
-```
-
-I verified that this override builds successfully on `aarch64-darwin`.
-
-The same nixpkgs revision succeeds on `x86_64-linux`:
-
-```console
-$ uname -m
-x86_64
-
-$ nix --version
-nix (Nix) 2.34.8
-
-$ nix build --no-link github:NixOS/nixpkgs/e8be7818e19ada32105a8af937a6a473b38167ca#atmos
-copying path '/nix/store/2i147h3bapls3zphym9rx940lz43phqx-atmos-1.226.0' from 'https://cache.nixos.org'...
-```
-
-Hydra's latest `nixpkgs:unstable:atmos.aarch64-darwin` build is successful, but it is still `atmos-1.220.0`, not the affected `atmos-1.226.0`.
-
-Hydra build: https://hydra.nixos.org/build/340211795
-
-## System metadata
-
-```text
- - system: `"aarch64-darwin"`
- - host os: `Darwin 25.6.0, macOS 26.6.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Determinate Nix 3.21.8) 2.34.8`
- - nixpkgs: `/nix/store/rd49sb5is1wap50ifnlm5amjpabwbdk1-source`
-```
-
-## Notify maintainers
-
-@nevivurn
+- sigsum
 
 ---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-## I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a duplicate of an existing issue.
-- [x] I assert that I have read the NixOS Code of Conduct and agree to abide by it.
-- [x] I assert that I have read the automation/AI policy and that this issue report complies with it.
+- sigsum
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/558825
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- sigsum
