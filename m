@@ -1,49 +1,61 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sigsum: unpin buildGo125Module
-Date: Tue, 01 Sep 2026 13:30:12 +0000
-Message-ID: <558796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sigsum: unpin buildGo125Module
+Date: Tue, 01 Sep 2026 13:30:13 +0000
+Message-ID: <558796.patch.12c0b0728043@nixpkgs.nixlore.dev>
+In-Reply-To: <558796@nixpkgs.nixlore.dev>
+References: <558796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558796/commits/12c0b0728043437242d05bcb7b8cf4485bfb881d
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few upstream patches are need for sigsum to build with Go 1.26. Since git.glasklar.is is currently unavailable, these patches are fetched from the GitHub mirror.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558796
-base-commit: 6acbcaae030c524a9cfbfd4bf853efcbf4b67d02
+ pkgs/by-name/si/sigsum/package.nix | 21 +++++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/si/sigsum/package.nix b/pkgs/by-name/si/sigsum/package.nix
+index dcf2145b1718..3e5a9e20ff92 100644
+--- a/pkgs/by-name/si/sigsum/package.nix
++++ b/pkgs/by-name/si/sigsum/package.nix
+@@ -1,12 +1,13 @@
+ {
+   lib,
+-  buildGo125Module,
++  buildGoModule,
+   fetchFromGitLab,
++  fetchpatch2,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ 
+-buildGo125Module (finalAttrs: {
++buildGoModule (finalAttrs: {
+   pname = "sigsum";
+   version = "0.14.1";
+ 
+@@ -19,6 +20,22 @@ buildGo125Module (finalAttrs: {
+     hash = "sha256-ZiU5eEI2pKknpjc3HU9EqQu6u1ZD/N7sOD0DyTma0/g=";
+   };
+ 
++  # FIXME: remove in next release
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/sigsum/sigsum-go/commit/f96375480607612154814e0442b3428696cf35f5.patch?full_index=1";
++      hash = "sha256-MR151ZVfrYniyDGzVonLNKcBAHEflAgjULBfp+vhFvg=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/sigsum/sigsum-go/commit/bbf212c19dfc9af66f102f3932381e9476428966.patch?full_index=1";
++      hash = "sha256-fPMIdcH22hVMKiARPQSJ3W/1q74LuALbaf9B5TtzD/o=";
++    })
++    (fetchpatch2 {
++      url = "https://github.com/sigsum/sigsum-go/commit/5e7b309d82a34d60872441573eb843c343bc43ba.patch?full_index=1";
++      hash = "sha256-yvKkeJxaGi353X+zlrbpLiYj/q34cuGcuVWn1ghab1s=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace internal/version/version.go \
+       --replace-fail "info.Main.Version" '"${finalAttrs.version}"'
