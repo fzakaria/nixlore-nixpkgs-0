@@ -1,40 +1,40 @@
 From: "Gregory Presser" <gpress2222@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] decibels: pin typescript to typescript_5
-Date: Tue, 01 Sep 2026 19:10:15 +0000
-Message-ID: <558890.patch.c084674aaa6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] github-desktop: pin typescript to typescript_5
+Date: Tue, 01 Sep 2026 19:10:16 +0000
+Message-ID: <558890.patch.9dfa70893ff1@nixpkgs.nixlore.dev>
 In-Reply-To: <558890@nixpkgs.nixlore.dev>
 References: <558890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890/commits/c084674aaa6b6eeac462839fe844088ff46588a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890/commits/9dfa70893ff1084605b6eca63f8738bd7b2772ba
 X-GitHub-Login: GIP2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/de/decibels/package.nix | 4 ++--
+ pkgs/by-name/gi/github-desktop/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/de/decibels/package.nix b/pkgs/by-name/de/decibels/package.nix
-index a0d7d71818a5..3aa36bb076fe 100644
---- a/pkgs/by-name/de/decibels/package.nix
-+++ b/pkgs/by-name/de/decibels/package.nix
-@@ -11,7 +11,7 @@
-   meson,
-   ninja,
+diff --git a/pkgs/by-name/gi/github-desktop/package.nix b/pkgs/by-name/gi/github-desktop/package.nix
+index 12ca444aa79a..192b9cfbf29c 100644
+--- a/pkgs/by-name/gi/github-desktop/package.nix
++++ b/pkgs/by-name/gi/github-desktop/package.nix
+@@ -17,7 +17,7 @@
+   nodejs,
    pkg-config,
+   python3,
 -  typescript,
 +  typescript_5,
-   wrapGAppsHook4,
-   gnome,
- }:
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
+   zip,
+ 
+   gnome-keyring,
+@@ -66,7 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
      pkg-config
+     python3
+     # desktop-notifications build doesn't pick up tsc from node_modules for some reason
 -    typescript
 +    typescript_5
-     wrapGAppsHook4
-   ];
- 
+     zip
+   ]
+   ++ lib.optional stdenv.hostPlatform.isDarwin desktopToDarwinBundle;
