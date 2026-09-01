@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-smi: 6.2.1 -> 6.3.0
-Date: Tue, 01 Sep 2026 04:36:38 +0000
-Message-ID: <558666.patch.fbcf540538c1@nixpkgs.nixlore.dev>
-In-Reply-To: <558666@nixpkgs.nixlore.dev>
-References: <558666@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_electron_43.4.1_=E2=86=92_43.5.1?=
+Date: Tue, 01 Sep 2026 04:38:26 +0000
+Message-ID: <558667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558666/commits/fbcf540538c1573768be39e28a12010650206782
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558667
+X-GitHub-Login: ccicnce113424
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tt/tt-smi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/tt/tt-smi/package.nix b/pkgs/by-name/tt/tt-smi/package.nix
-index 1bc7712c1490..83655bc79b92 100644
---- a/pkgs/by-name/tt/tt-smi/package.nix
-+++ b/pkgs/by-name/tt/tt-smi/package.nix
-@@ -8,7 +8,7 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "tt-smi";
--  version = "6.2.1";
-+  version = "6.3.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "tenstorrent";
-     repo = "tt-smi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4zEoIEv8JYp8oBxk4Jd/ZNeQBOMGV/g3ZwyHj6sj6Bg=";
-+    hash = "sha256-WOg8dHY1LfGGk4iZYHcwVTlHgHZPwL3TYw/spxbeTPY=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
+- Unstable (26.11)
+
+### Package name
+
+electron_43
+
+### Upstream version
+
+43.5.1
+
+### Nixpkgs version
+
+43.4.1
+
+### Changelog
+
+https://releases.electronjs.org/release/v43.5.1
+
+### Additional context
+
+This version may fixes #556106
+
+### Notify maintainers
+
+@TomaSajt @yayayayaka @teutat3s
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/558667
