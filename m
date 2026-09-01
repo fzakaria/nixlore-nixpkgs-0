@@ -1,31 +1,31 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.pyqt3d: drop libsForQt5.callPackage
-Date: Tue, 01 Sep 2026 23:26:05 +0000
-Message-ID: <558937.patch.3a6eeaee14a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.pyqtchart: drop libsForQt5.callPackage
+Date: Tue, 01 Sep 2026 23:26:06 +0000
+Message-ID: <558937.patch.f74cb6e7ac44@nixpkgs.nixlore.dev>
 In-Reply-To: <558937@nixpkgs.nixlore.dev>
 References: <558937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558937/commits/3a6eeaee14a64e63f3eddc6d1e94376b84eab073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558937/commits/f74cb6e7ac44a43b4126f8969415500662d30e52
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyqt3d/default.nix |  6 +++---
- pkgs/top-level/python-packages.nix                 | 11 +----------
+ pkgs/development/python-modules/pyqtchart/default.nix |  6 +++---
+ pkgs/top-level/python-packages.nix                    | 11 +----------
  2 files changed, 4 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyqt3d/default.nix b/pkgs/development/python-modules/pyqt3d/default.nix
-index acc1e74c4af0..0d49d1e6d6b6 100644
---- a/pkgs/development/python-modules/pyqt3d/default.nix
-+++ b/pkgs/development/python-modules/pyqt3d/default.nix
+diff --git a/pkgs/development/python-modules/pyqtchart/default.nix b/pkgs/development/python-modules/pyqtchart/default.nix
+index f8285036647c..496dfc14bcaf 100644
+--- a/pkgs/development/python-modules/pyqtchart/default.nix
++++ b/pkgs/development/python-modules/pyqtchart/default.nix
 @@ -5,7 +5,7 @@
    pyqt5,
    pyqt-builder,
    python,
--  qt3d,
+-  qtcharts,
 +  qt5,
    setuptools,
    sip,
@@ -34,26 +34,26 @@ index acc1e74c4af0..0d49d1e6d6b6 100644
  
    nativeBuildInputs = [
      sip
--    qt3d
-+    qt5.qt3d
+-    qtcharts
++    qt5.qtcharts
      setuptools
      pyqt-builder
    ];
  
--  buildInputs = [ qt3d ];
-+  buildInputs = [ qt5.qt3d ];
+-  buildInputs = [ qtcharts ];
++  buildInputs = [ qt5.qtcharts ];
  
    propagatedBuildInputs = [ pyqt5 ];
  
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 39e4bb0086f3..5c9d621eeb05 100644
+index 5c9d621eeb05..fa38fc9d3a6d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15813,16 +15813,7 @@ self: super: with self; {
+@@ -15841,16 +15841,7 @@ self: super: with self; {
+     inherit (pkgs) mesa;
+   };
  
-   pyqt-builder = callPackage ../development/python-modules/pyqt-builder { };
- 
--  pyqt3d = pkgs.libsForQt5.callPackage ../development/python-modules/pyqt3d {
+-  pyqtchart = pkgs.libsForQt5.callPackage ../development/python-modules/pyqtchart {
 -    inherit (self)
 -      buildPythonPackage
 -      pyqt5
@@ -63,7 +63,7 @@ index 39e4bb0086f3..5c9d621eeb05 100644
 -      sip
 -      ;
 -  };
-+  pyqt3d = callPackage ../development/python-modules/pyqt3d { };
++  pyqtchart = callPackage ../development/python-modules/pyqtchart { };
  
-   pyqt5 = callPackage ../development/python-modules/pyqt/5.x.nix { inherit (pkgs) mesa; };
+   pyqtdarktheme = callPackage ../development/python-modules/pyqtdarktheme { };
  
