@@ -1,12 +1,12 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] xeus-cpp: init at 0.10.0
-Date: Tue, 01 Sep 2026 01:42:06 +0000
-Message-ID: <558639.reopened.1788226926@nixpkgs.nixlore.dev>
-In-Reply-To: <558639@nixpkgs.nixlore.dev>
-References: <558639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] worldpainter: 2.27.0 -> 2.27.1
+Date: Tue, 01 Sep 2026 01:42:08 +0000
+Message-ID: <558641.reopened.1788226928@nixpkgs.nixlore.dev>
+In-Reply-To: <558641@nixpkgs.nixlore.dev>
+References: <558641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558641
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
