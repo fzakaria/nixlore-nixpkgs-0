@@ -1,24 +1,53 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] marksman: fix build in darwin sandbox
-Date: Tue, 01 Sep 2026 06:08:22 +0000
-Message-ID: <558688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] marksman: fix build in darwin sandbox
+Date: Tue, 01 Sep 2026 06:08:23 +0000
+Message-ID: <558688.patch.eac5c1a39f7b@nixpkgs.nixlore.dev>
+In-Reply-To: <558688@nixpkgs.nixlore.dev>
+References: <558688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558688/commits/eac5c1a39f7b6ffd6f85cfc50c1f224054b657dc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #554900.
+IPv4 mapped IPv6 addresses are not recognized by localhost sandbox rule:
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+https://github.com/NixOS/nix/pull/11270#issuecomment-3936740134
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+This patch forces dotnet test env to use IPv4, avoiding the problematic
+situation. This is inspired by a similar workaround for java sandbox
+from:
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/anthropic-experimental/sandbox-runtime/blob/bcad38810efcc2b7342bbc6ec26d15b7bbbabcfb/src/sandbox/macos-sandbox-utils.ts#L1098
+(cherry picked from commit e1c6a14f9b09e7ce5276b24dd644eadfd3da05a9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558688
-base-commit: a4a5570cd9ce64b450ee0785cec3ea57db61fd23
+ pkgs/by-name/ma/marksman/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/ma/marksman/package.nix b/pkgs/by-name/ma/marksman/package.nix
+index 5523d8eeacc1..a43773f7135a 100644
+--- a/pkgs/by-name/ma/marksman/package.nix
++++ b/pkgs/by-name/ma/marksman/package.nix
+@@ -4,6 +4,7 @@
+   buildDotnetModule,
+   dotnetCorePackages,
+   nix-update-script,
++  stdenv,
+   versionCheckHook,
+ }:
+ 
+@@ -29,6 +30,12 @@ buildDotnetModule (finalAttrs: {
+ 
+   doCheck = true;
+   testProjectFile = "Tests/Tests.fsproj";
++  # __darwinAllowLocalNetworking is not working with IPv4-mapped IPv6.
++  # See: https://github.com/NixOS/nix/pull/11270#issuecomment-3936740134
++  dotnetTestFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    "--environment"
++    "DOTNET_SYSTEM_NET_DISABLEIPV6=1"
++  ];
+ 
+   nugetDeps = ./deps.json;
+ 
