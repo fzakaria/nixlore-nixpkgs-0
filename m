@@ -1,15 +1,19 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] marksman: fix build in darwin sandbox
-Date: Tue, 01 Sep 2026 22:47:25 +0000
-Message-ID: <558688.merged.1788302845@nixpkgs.nixlore.dev>
-In-Reply-To: <558688@nixpkgs.nixlore.dev>
-References: <558688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-qt: use top-level callPackage
+Date: Tue, 01 Sep 2026 22:47:33 +0000
+Message-ID: <558932.r5083800115@nixpkgs.nixlore.dev>
+In-Reply-To: <558932@nixpkgs.nixlore.dev>
+References: <558932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558688
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558932#pullrequestreview-5083800115
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b6bd4496c04403ee310dee5ff91b375a68835f55.
+Approved.
+
+Diff looks good and makes sense. Thx
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>
