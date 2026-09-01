@@ -1,22 +1,19 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtest: Fix for or-conf
-Date: Tue, 01 Sep 2026 08:24:42 +0000
-Message-ID: <558488.c5491118626@nixpkgs.nixlore.dev>
-In-Reply-To: <558488@nixpkgs.nixlore.dev>
-References: <558488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/open-interpreter: reinit at 0.0.40
+Date: Tue, 01 Sep 2026 08:29:32 +0000
+Message-ID: <558470.c5491182970@nixpkgs.nixlore.dev>
+In-Reply-To: <558470@nixpkgs.nixlore.dev>
+References: <558470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558488#issuecomment-5491118626
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558470#issuecomment-5491182970
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `or-tools` fails with:
+> Dropping the old one is good.
+> 
+> Did you try to build the new one from source with build rust package ? Were there some difficulties ?
 
-Both failures are pre-existing and unrelated to this PR's gtest/abseil fix:
-
-- ortools: pkg_resources import in check_dependencies.py — the setuptools dropped-pkg_resources bug, already fixed in #551898.
-- slothy: just a transitive failure since it depends on ortools directly (dependencies = [ ortools ... ]) — not an independent issue.
-
-So it's kind of a chicken-and-egg problem. How do you want to handle this?
+None so far, I'm currently testing Open Interpreter Desktop (#558126) and Terminal Agent on a daily basis so far they're working without issues :)
