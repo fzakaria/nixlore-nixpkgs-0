@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.49.0 -> 1.50.0
-Date: Tue, 01 Sep 2026 07:30:51 +0000
-Message-ID: <558427.merged.1788247851@nixpkgs.nixlore.dev>
-In-Reply-To: <558427@nixpkgs.nixlore.dev>
-References: <558427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtest: Fix for or-conf
+Date: Tue, 01 Sep 2026 07:31:05 +0000
+Message-ID: <558488.c5490482766@nixpkgs.nixlore.dev>
+In-Reply-To: <558488@nixpkgs.nixlore.dev>
+References: <558488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558427
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558488#issuecomment-5490482766
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27818180b19746614a80d5f24fea42109f846ca2.
+>     * The comment in the code (so that it's not a giant wall of text)
+
+I deleted the comment turd manually.
+ 
+>     * The PR description
+
+Shortened.
+ 
+>     * GitHub comments
+
+I hope the crude language above makes it clear that this comment is not LLM-generated. :)
+
+This fix is needed for my or-conf PR to succeed. The or-conf PR is needed for my openroad upgrade to succeed. After that my personal flake can be moved nearer to Nix master again.
+
+Thanks for bearing with me, @GaetanLepage!
