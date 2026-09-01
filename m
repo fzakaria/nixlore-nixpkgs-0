@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zmx: 0.7.0 -> 0.7.1
-Date: Tue, 01 Sep 2026 10:53:00 +0000
-Message-ID: <558755.patch.13345af1315b@nixpkgs.nixlore.dev>
-In-Reply-To: <558755@nixpkgs.nixlore.dev>
-References: <558755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rerun: 0.36.3 -> 0.37.0
+Date: Tue, 01 Sep 2026 10:53:01 +0000
+Message-ID: <558756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558755/commits/13345af1315b03af12a0efb5ee8ba18ab2c76ff5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558756
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zm/zmx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/zm/zmx/package.nix b/pkgs/by-name/zm/zmx/package.nix
-index e88f85917288..8ee2d72b6182 100644
---- a/pkgs/by-name/zm/zmx/package.nix
-+++ b/pkgs/by-name/zm/zmx/package.nix
-@@ -24,7 +24,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zmx";
--  version = "0.7.0";
-+  version = "0.7.1";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "neurosnap";
-     repo = "zmx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cWTeFRycSZFEbjCYIzKplNhV9SDM1kDl8CeQPOR3uyk=";
-+    hash = "sha256-n4gdijFcHfXu5Z4BthLVQFE+g3tioiZF7d8xrzMecog=";
-   };
- 
-   zigDeps = zig.fetchDeps {
+## Things done
+
+Diff: https://github.com/rerun-io/rerun/compare/0.36.3...0.37.0
+Changelog: https://github.com/rerun-io/rerun/blob/0.37.0/CHANGELOG.md
+
+cc @SomeoneSerge
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558756
+base-commit: 28b191a91065d8f1fc0695f5067d9f8a2fc0efd1
