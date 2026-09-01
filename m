@@ -1,52 +1,41 @@
-From: "CRTified" <CRTified@users.noreply.github.com>
+From: "Carl Richard Theodor Schneider" <dev.github@crtified.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rlottie: 0.2-unstable-2026-08-11 -> 0.2-unstable-2026-09-01
-Date: Tue, 01 Sep 2026 16:49:31 +0000
-Message-ID: <558851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rlottie: add unstableGitUpdater
+Date: Tue, 01 Sep 2026 16:49:32 +0000
+Message-ID: <558851.patch.19bd61b69265@nixpkgs.nixlore.dev>
+In-Reply-To: <558851@nixpkgs.nixlore.dev>
+References: <558851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558851/commits/19bd61b69265b228297c4ed22406aa016643dd43
 X-GitHub-Login: CRTified
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR bumps rlottie to the latest commit, closes #558817.
-It also adds an updateScript to allow for automated version bumps.
-
-Only security fixes were made in the code, so no breaking change is expected.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558851
-base-commit: 2261ce53183f9af46310971577aedcc9f11fcec2
+ pkgs/by-name/rl/rlottie/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/rl/rlottie/package.nix b/pkgs/by-name/rl/rlottie/package.nix
+index e62fc40d8929..8ad8e46f7e83 100644
+--- a/pkgs/by-name/rl/rlottie/package.nix
++++ b/pkgs/by-name/rl/rlottie/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchpatch,
++  unstableGitUpdater,
+   meson,
+   ninja,
+   pkg-config,
+@@ -34,6 +35,10 @@ stdenv.mkDerivation {
+     stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64
+   ) "-U__ARM_NEON__";
+ 
++  passthru.updateScript = unstableGitUpdater {
++    tagPrefix = "v";
++  };
++
+   meta = {
+     homepage = "https://github.com/Samsung/rlottie";
+     description = "Platform independent standalone c++ library for rendering vector based animations and art in realtime";
