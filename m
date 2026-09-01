@@ -1,17 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildMozillaMach, firefox: apply RFC169 terminology
-Date: Tue, 01 Sep 2026 22:30:08 +0000
-Message-ID: <558621.rc3908988305@nixpkgs.nixlore.dev>
-In-Reply-To: <558621.patch.cf6a014d171b@nixpkgs.nixlore.dev>
-References: <558621@nixpkgs.nixlore.dev> <558621.patch.cf6a014d171b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sirit: 1.0.5 -> 1.0.7
+Date: Tue, 01 Sep 2026 22:30:34 +0000
+Message-ID: <558722.merged.1788301834@nixpkgs.nixlore.dev>
+In-Reply-To: <558722@nixpkgs.nixlore.dev>
+References: <558722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558621#discussion_r3908988305
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558722
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/build-mozilla-mach/default.nix b/pkgs/build-support/build-mozilla-mach/default.nix
-
-Are these supposed to be updated too?
+Merged into master as 28977b5d1baea1ec2cba2e96597d4c65340c8024.
