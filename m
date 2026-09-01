@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperless-ngx: 3.1.0 -> 3.1.1
-Date: Tue, 01 Sep 2026 13:30:54 +0000
-Message-ID: <558482.merged.1788269454@nixpkgs.nixlore.dev>
-In-Reply-To: <558482@nixpkgs.nixlore.dev>
-References: <558482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: shrink output closure size
+Date: Tue, 01 Sep 2026 13:35:10 +0000
+Message-ID: <558528.merged.1788269710@nixpkgs.nixlore.dev>
+In-Reply-To: <558528@nixpkgs.nixlore.dev>
+References: <558528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558482
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558528
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48fd7d75523cf2223e527e0c8c8642134682697f.
+Merged into master as 12bb9e770e9691d9fb17c381cd8cc214d550c608.
