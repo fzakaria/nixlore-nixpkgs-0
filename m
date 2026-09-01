@@ -1,19 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secretspec: 0.19.1 -> 0.20.0
-Date: Tue, 01 Sep 2026 17:04:50 +0000
-Message-ID: <558838.r5080877771@nixpkgs.nixlore.dev>
-In-Reply-To: <558838@nixpkgs.nixlore.dev>
-References: <558838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_10_29_2,pnpm_10_34_0: add CVEs to meta.knownVulnerabilities
+Date: Tue, 01 Sep 2026 17:06:51 +0000
+Message-ID: <558847.r5080894995@nixpkgs.nixlore.dev>
+In-Reply-To: <558847@nixpkgs.nixlore.dev>
+References: <558847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558838#pullrequestreview-5080877771
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558847#pullrequestreview-5080894995
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Changes LGTM
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Not sure what the LLM was used for in this case though
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
