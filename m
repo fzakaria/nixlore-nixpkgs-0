@@ -1,38 +1,105 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gleydar" <Gleydar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-embeddings-openai-like: 0.3.1 -> 0.4.0
-Date: Tue, 01 Sep 2026 12:45:30 +0000
-Message-ID: <558783.patch.2e29dde4401d@nixpkgs.nixlore.dev>
-In-Reply-To: <558783@nixpkgs.nixlore.dev>
-References: <558783@nixpkgs.nixlore.dev>
+Subject: Build failure: emacs.pkgs.org
+Date: Tue, 01 Sep 2026 12:48:29 +0000
+Message-ID: <558784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558783/commits/2e29dde4401d868917681a2737dbd2038adc25ea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558784
+X-GitHub-Login: Gleydar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-embeddings-openai-like/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/llama-index-embeddings-openai-like/default.nix b/pkgs/development/python-modules/llama-index-embeddings-openai-like/default.nix
-index e6198daeeeae..f0b662f88bf6 100644
---- a/pkgs/development/python-modules/llama-index-embeddings-openai-like/default.nix
-+++ b/pkgs/development/python-modules/llama-index-embeddings-openai-like/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llama-index-embeddings-openai-like";
--  version = "0.3.1";
-+  version = "0.4.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_embeddings_openai_like";
-     inherit (finalAttrs) version;
--    hash = "sha256-zvevS84oTo5nMFMtvQqjJedzmKXVUk7bLS46yxIvtbY=";
-+    hash = "sha256-7BUfc+rPF0du2pZIHrlYFd4Ox8VZ63/nRdNYnPo4RvI=";
-   };
- 
-   build-system = [ hatchling ];
+- Stable (26.05)
+
+### Steps to reproduce
+
+`nix build github:NixOS/nixpkgs/26.05#emacs.pkgs.org -L`
+
+### Can Hydra reproduce this build failure?
+
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+❯ nix build github:NixOS/nixpkgs/26.05#emacs.pkgs.org -L
+
+org> structuredAttrs is enabled
+org>
+org> trying https://elpa.gnu.org/packages/org-9.8.3.tar
+org>   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+org>                                  Dload  Upload  Total   Spent   Left   Speed
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org> Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org> Warning: Problem (retrying all errors). Retrying in 2 seconds. 2 retries left.
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org> Warning: Problem (retrying all errors). Retrying in 4 seconds. 1 retry left.
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org>
+org> trying https://elpa.gnu.org/packages/org-9.8.3.tar.lz
+org>   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+org>                                  Dload  Upload  Total   Spent   Left   Speed
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org> Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org> Warning: Problem (retrying all errors). Retrying in 2 seconds. 2 retries left.
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org> Warning: Problem (retrying all errors). Retrying in 4 seconds. 1 retry left.
+org>   0      0   0      0   0      0      0      0                              0
+org> curl: (22) The requested URL returned error: 404
+org> error: cannot download org-9.8.3.tar from any mirror
+```
+
+### Additional context
+
+Apparently, org version 9.8.3 was pulled from elpa, subsequent versions are available again.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.33.2-microsoft-standard-WSL2, NixOS, 26.05 (Yarara), 26.05.20260820.5880666`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/yksqyaznir5maq7m4npq20ajrkf76jkb-source`
+
+### Notify maintainers
+
+No maintainers found
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/558784
