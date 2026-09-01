@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "lafrenierejm" <lafrenierejm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 26.8.1 -> 26.9.0
-Date: Tue, 01 Sep 2026 15:51:54 +0000
-Message-ID: <558747.c5496631863@nixpkgs.nixlore.dev>
-In-Reply-To: <558747@nixpkgs.nixlore.dev>
-References: <558747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paq: 1.4.1 -> 1.5.0
+Date: Tue, 01 Sep 2026 15:52:54 +0000
+Message-ID: <558827.c5496644474@nixpkgs.nixlore.dev>
+In-Reply-To: <558827@nixpkgs.nixlore.dev>
+References: <558827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558747#issuecomment-5496631863
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558827#issuecomment-5496644474
+X-GitHub-Login: lafrenierejm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,52 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558747`
-Commit: `cb5e84a95950d68fc95707bed56c5455bd9755c0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- actual-client
-- actual-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- actual-client
-- actual-server
+Command: `nixpkgs-review pr 558827`
+Commit: `e58f973f67670c74c0be239c7c53d7c1a1e0b3a8`
 
 ---
 ### `aarch64-darwin`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- actual-server
-
----
-
-actual-server
-<pre>    at file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/chunks/node.js:33190:71
-    at onwarn (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/@vitejs/plugin-react/dist/index.js:40:7)
-    at file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/chunks/node.js:33190:28
-    at onRollupLog (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/chunks/node.js:33185:63)
-    at onLog (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/chunks/node.js:32953:4)
-    at file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:50:26
-    at logger (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:41:3)
-    at aggregateBindingErrorsIntoJsError (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
-    at unwrapBindingResult (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
-    at #build (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:3276:34)
-    at async buildEnvironment (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/chunks/node.js:33061:66)
-    at async Object.build (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/chunks/node.js:33483:19)
-    at async Object.buildApp (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/chunks/node.js:33480:153)
-    at async CAC.&lt;anonymous&gt; (file:///nix/var/nix/builds/nix-2127-2207630969/actualbudget-actual-source/node_modules/vite/dist/node/cli.js:776:3) {
-  errors: [Getter/Setter]
-}
-
-┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈┈
-Took a total of 18.45s to complete.
-</pre>
+- paq
