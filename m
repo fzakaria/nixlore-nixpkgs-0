@@ -1,49 +1,144 @@
-From: "aaravrav" <aaravrav@users.noreply.github.com>
+From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] posy-cursors-scalable: init at 1.3
-Date: Tue, 01 Sep 2026 13:43:28 +0000
-Message-ID: <558801@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] posy-cursors-scalable: init at 1.3
+Date: Tue, 01 Sep 2026 13:43:29 +0000
+Message-ID: <558801.patch.e59438d7e2c8@nixpkgs.nixlore.dev>
+In-Reply-To: <558801@nixpkgs.nixlore.dev>
+References: <558801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558801/commits/e59438d7e2c8c7ab92a2342982fcf5a1b4428ccf
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [Posy's Cursor (Scalable)](https://github.com/Morxemplum/posys-cursor-scalable), SVG rebuilds of Michiel de Boer’s Posy cursors.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558801
-base-commit: 57b53b2954500fa8d90253ce9a40fbaec203903e
+ .../po/posy-cursors-scalable/package.nix      | 119 ++++++++++++++++++
+ 1 file changed, 119 insertions(+)
+ create mode 100644 pkgs/by-name/po/posy-cursors-scalable/package.nix
+
+diff --git a/pkgs/by-name/po/posy-cursors-scalable/package.nix b/pkgs/by-name/po/posy-cursors-scalable/package.nix
+new file mode 100644
+index 000000000000..cd43550ce72d
+--- /dev/null
++++ b/pkgs/by-name/po/posy-cursors-scalable/package.nix
+@@ -0,0 +1,119 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  hyprcursor,
++  inkscape,
++  xcursorgen,
++  python3,
++  makeFontsConf,
++  nix-update-script,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "posy-cursors-scalable";
++  version = "1.3";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Morxemplum";
++    repo = "posys-cursor-scalable";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-tbNMFTam2msn3z+COLr/CWXEVIuLR/6o/uaNF3kzs38=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    hyprcursor
++    inkscape
++    xcursorgen
++    python3
++  ];
++
++  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ ]; };
++
++  postPatch = ''
++    patchShebangs plasma_themes/src/build_tools
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME="$(mktemp -d)"
++
++    pushd plasma_themes/src/build_tools > /dev/null
++    for theme in 1 2 3 4; do
++      echo "$theme" | ./build.sh
++    done
++    popd > /dev/null
++
++    for variant in white black mono mono_black; do
++      hyprcursor-util --create "hyprcursor_themes/$variant" --output hyprcursor_themes
++    done
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p "$out/share/icons"
++    cp -r plasma_themes/posys_* "$out/share/icons"
++
++    for theme in hyprcursor_themes/theme_*; do
++      name=$(basename "$theme")
++      cp -r "$theme" "$out/share/icons/''${name#theme_}"
++    done
++
++    runHook postInstall
++  '';
++
++  # Check the installed themes as upstream build.sh ignores inkscape failures
++  # A successful build can still ship missing or corrupt cursors
++  doInstallCheck = true;
++
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    fail() {
++      echo "installCheck FAILED: $1" >&2
++      exit 1
++    }
++
++    for theme in posys_cursor_scalable{,_black,_mono,_mono_black}; do
++      dir="$out/share/icons/$theme"
++      [[ -f "$dir/index.theme" ]] || fail "$theme: missing index.theme"
++      [[ -f "$dir/cursors_scalable/default/default.svg" ]] || fail "$theme: missing scalable default cursor"
++      [[ -n "$(ls -A "$dir/cursors")" ]] || fail "$theme: cursors directory is empty"
++      [[ -e "$dir/cursors/default" ]] || fail "$theme: missing cursors/default"
++      while IFS= read -r -d "" cursor; do
++        [[ "$(head -c4 "$cursor")" == "Xcur" ]] || fail "$theme: ''${cursor##*/} lacks the Xcur magic"
++      done < <(find "$dir/cursors" -type f -print0)
++      echo "installCheck: xcursor theme $theme OK"
++    done
++
++    for theme in Posys-Cursor-Scalable{,-Black,-Mono,-Mono-Black}; do
++      dir="$out/share/icons/$theme"
++      [[ -f "$dir/manifest.hl" ]] || fail "$theme: missing manifest.hl"
++      [[ -n "$(ls -A "$dir/hyprcursors")" ]] || fail "$theme: hyprcursors directory is empty"
++      echo "installCheck: hyprcursor theme $theme OK"
++    done
++
++    broken=$(find "$out" -xtype l)
++    [[ -z "$broken" ]] || fail "broken symlinks found:$broken"
++
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Michiel De Boer (Posy)'s infamous cursor theme, made scalable with SVGs";
++    homepage = "https://github.com/Morxemplum/posys-cursor-scalable";
++    license = lib.licenses.cc-by-nc-40;
++    maintainers = with lib.maintainers; [ aaravrav ];
++    platforms = lib.platforms.linux;
++  };
++})
