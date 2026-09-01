@@ -1,37 +1,27 @@
-From: "adamcik" <adamcik@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: use production channel
-Date: Tue, 01 Sep 2026 12:43:48 +0000
-Message-ID: <558549.c5494125115@nixpkgs.nixlore.dev>
-In-Reply-To: <558549@nixpkgs.nixlore.dev>
-References: <558549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: fix mflua and luajittex on platforms without LuaJIT
+Date: Tue, 01 Sep 2026 12:46:47 +0000
+Message-ID: <558337.c5494160710@nixpkgs.nixlore.dev>
+In-Reply-To: <558337@nixpkgs.nixlore.dev>
+References: <558337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558549#issuecomment-5494125115
-X-GitHub-Login: adamcik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558337#issuecomment-5494160710
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update this to use a `--run` with `makeWrapper` and tested the following:
+## `nixpkgs-review` result
 
-```
-# Legacy DB selected automatically when canonical DB is absent
-$ opencode db path
-Detected legacy nixpkgs OpenCode database at ~/.local/share/opencode/opencode-stable.db.
-Continuing to use it for compatibility.
-See https://github.com/NixOS/nixpkgs/pull/558549 for migration instructions.
-Set NIXPKGS_OPENCODE_DISABLE_LEGACY_DB_WORKAROUND=1 to disable this workaround.
-~/.local/share/opencode/opencode-stable.db
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-# Explicit upstream override takes precedence
-$ OPENCODE_DB=opencode-stable.db opencode db path
-~/.local/share/opencode/opencode-stable.db
+Command: `nixpkgs-review pr 558337 --package texliveSmall`
+Commit: `7eca3ceb87869711566e6fc25732a67c5dac5af8`
 
-# nixpkgs workaround can be disabled
-$ NIXPKGS_OPENCODE_DISABLE_LEGACY_DB_WORKAROUND=1 opencode db path
-~/.local/share/opencode/opencode.db
+---
+### `riscv64-linux`
 
-# Migration notice is only shown when stderr is a TTY
-$ opencode db path 2>&1 | cat
-~/.local/share/opencode/opencode-stable.db
-```
+  :white_check_mark: 1 package built:
+
+- texliveSmall
