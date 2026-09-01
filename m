@@ -1,36 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wilsonsk0" <wilsonsk0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.qca: 2.3.10 -> 2.3.12
-Date: Tue, 01 Sep 2026 03:36:55 +0000
-Message-ID: <558653.patch.b750943c8e01@nixpkgs.nixlore.dev>
-In-Reply-To: <558653@nixpkgs.nixlore.dev>
-References: <558653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cy: init at 1.12.0
+Date: Tue, 01 Sep 2026 03:37:11 +0000
+Message-ID: <558654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558653/commits/b750943c8e016057e82c6f5826e698a48f7d5b71
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558654
+X-GitHub-Login: wilsonsk0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qca/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From the [cy](https://cfoust.github.io/cy/index.html) README.
+> cy is an experimental terminal multiplexer that aims to be a simple, modern, and ergonomic alternative to tmux.
 
-diff --git a/pkgs/development/libraries/qca/default.nix b/pkgs/development/libraries/qca/default.nix
-index c6fa19a0033f..938b3866bbc5 100644
---- a/pkgs/development/libraries/qca/default.nix
-+++ b/pkgs/development/libraries/qca/default.nix
-@@ -14,11 +14,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "qca";
--  version = "2.3.10";
-+  version = "2.3.12";
- 
-   src = fetchurl {
-     url = "mirror://kde/stable/qca/${version}/qca-${version}.tar.xz";
--    sha256 = "sha256-HFtyLak9VZNlcZImuxIccm7DwNxMZ96jTx5Q5ODRSgI=";
-+    sha256 = "sha256-1KKzqgJy1z6gxM0hQJYBd/o03cIDDlmkjs+4DHV1csM=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558654
+base-commit: 8c8c451f7d1ba02f73c497700e03c04d569d1d3e
