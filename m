@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] shaarli: 0.16.3 -> 0.16.5
-Date: Wed, 02 Sep 2026 23:14:39 +0000
-Message-ID: <559318.patch.9126165fddcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] keycloakPlugins.keycloak-orgs: 0.172 -> 0.173
+Date: Wed, 02 Sep 2026 23:14:40 +0000
+Message-ID: <559318.patch.70d9304d73b8@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/9126165fddccbf6a6cb5851106b37854733fce3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/70d9304d73b89a5637eb49bde5c93152c4f38117
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sh/shaarli/package.nix | 4 ++--
+ pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sh/shaarli/package.nix b/pkgs/by-name/sh/shaarli/package.nix
-index bf4b91ac53bc..f7231b6eb0c9 100644
---- a/pkgs/by-name/sh/shaarli/package.nix
-+++ b/pkgs/by-name/sh/shaarli/package.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
+index ce78e87392e5..3dffbf70533a 100644
+--- a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
++++ b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
+@@ -6,13 +6,13 @@
+ }:
+ maven.buildMavenPackage (finalAttrs: {
+   pname = "keycloak-orgs";
+-  version = "0.172";
++  version = "0.173";
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shaarli";
--  version = "0.16.3";
-+  version = "0.16.5";
- 
-   src = fetchurl {
-     url = "https://github.com/shaarli/Shaarli/releases/download/v${finalAttrs.version}/shaarli-v${finalAttrs.version}-full.zip";
--    sha256 = "sha256-qGZ/11NiQLp1Kj2ybDpmnM9YuwMsJbA8r2Juhys2JLQ=";
-+    sha256 = "sha256-eU4xt3y/d5VzlIbOWKHsftlhjn33qrWOj43p2xgg7Cc=";
+   src = fetchFromGitHub {
+     owner = "p2-inc";
+     repo = "keycloak-orgs";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5GAoZYOA6IiXeWcfuiz3u4JahttEfsbhG0c0SB88APk=";
++    hash = "sha256-Q6nsupwDbAs/CFpFSPomB1AgXw8iZJevYL0+1oAqLtQ=";
    };
  
-   outputs = [
+   mvnHash = "sha256-kU9nmiu/hWJaEfQzdVKC/IIWqZarRPpOqDP/bJQIIEY=";
