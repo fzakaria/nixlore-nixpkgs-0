@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ManUtopiK" <ManUtopiK@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fwupd: add enableGrubHook option
-Date: Mon, 17 Aug 2026 04:36:21 +0000
-Message-ID: <521378.closed.1786941381@nixpkgs.nixlore.dev>
-In-Reply-To: <521378@nixpkgs.nixlore.dev>
-References: <521378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bifrost: init at 2.3.2; nixos/bifrost: init
+Date: Wed, 02 Sep 2026 15:55:45 +0000
+Message-ID: <521236.c5512411659@nixpkgs.nixlore.dev>
+In-Reply-To: <521236@nixpkgs.nixlore.dev>
+References: <521236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521378
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521236#issuecomment-5512411659
+X-GitHub-Login: ManUtopiK
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ofborg build bifrost
