@@ -1,31 +1,31 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] hakuneko: mark as insecure
-Date: Wed, 02 Sep 2026 19:59:03 +0000
-Message-ID: <559268.patch.71fcd8659334@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] cypress: mark as insecure
+Date: Wed, 02 Sep 2026 19:59:04 +0000
+Message-ID: <559268.patch.aac96db68db9@nixpkgs.nixlore.dev>
 In-Reply-To: <559268@nixpkgs.nixlore.dev>
 References: <559268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559268/commits/71fcd865933414f3c150901a49ce551334b80d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559268/commits/aac96db68db96bfff4a3d95651659f0a551aa11c
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ha/hakuneko/package.nix | 3 +++
+ pkgs/by-name/cy/cypress/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ha/hakuneko/package.nix b/pkgs/by-name/ha/hakuneko/package.nix
-index 93a534d2d5b2..bab7e86d7799 100644
---- a/pkgs/by-name/ha/hakuneko/package.nix
-+++ b/pkgs/by-name/ha/hakuneko/package.nix
-@@ -101,5 +101,8 @@ stdenv.mkDerivation (finalAttrs: {
-       "i686-linux"
+diff --git a/pkgs/by-name/cy/cypress/package.nix b/pkgs/by-name/cy/cypress/package.nix
+index 9d614b677e0b..48de7545df25 100644
+--- a/pkgs/by-name/cy/cypress/package.nix
++++ b/pkgs/by-name/cy/cypress/package.nix
+@@ -127,5 +127,8 @@ stdenv.mkDerivation rec {
+       Crafter
+       jonhermansen
      ];
-     mainProgram = "hakuneko";
 +    knownVulnerabilities = [
-+      "Uses Electron 6.1.7, which was EOL on February 25, 2020, with many known CVEs"
++      "Uses Electron 37.6.0, EOL on October 4, 2025, Several CVEs known."
 +    ];
    };
- })
+ }
