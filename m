@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deb: 3.7.0 -> 3.8.0
-Date: Wed, 02 Sep 2026 00:55:22 +0000
-Message-ID: <558961.patch.b43ff9df2754@nixpkgs.nixlore.dev>
-In-Reply-To: <558961@nixpkgs.nixlore.dev>
-References: <558961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] squawk: 2.63.0 -> 2.64.0
+Date: Wed, 02 Sep 2026 00:56:43 +0000
+Message-ID: <558724.c5502712250@nixpkgs.nixlore.dev>
+In-Reply-To: <558724@nixpkgs.nixlore.dev>
+References: <558724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558961/commits/b43ff9df2754a1012af1f48347abf415b43086cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558724#issuecomment-5502712250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-deb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@dibenzepin wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-deb/package.nix b/pkgs/by-name/ca/cargo-deb/package.nix
-index 1a5a8aba5bdd..1c6f3ec8d6d3 100644
---- a/pkgs/by-name/ca/cargo-deb/package.nix
-+++ b/pkgs/by-name/ca/cargo-deb/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-deb";
--  version = "3.7.0";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "kornelski";
-     repo = "cargo-deb";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-x/SUGHMW+MUpK+pFp3MfWc+2hgn5HDE0s12kp9Up1fY=";
-+    hash = "sha256-KiWQq2WEAoSTuMWRi2dSWiH7yq4R80zSK6pTh0jiE/M=";
-   };
- 
--  cargoHash = "sha256-Wd6Uj6fi4OtZJGz6QIzBNIdB5HnJzJWFMV53ucvr6Fw=";
-+  cargoHash = "sha256-lw8jV+FUTPmRBcuVzugRxKbq6CbauFgbEFfeu1+Qqfg=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: dibenzepin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: dibenzepin is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
