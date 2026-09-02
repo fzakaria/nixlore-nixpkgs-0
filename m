@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkwarden: 2.14.0 -> 2.16.1
-Date: Wed, 02 Sep 2026 08:33:27 +0000
-Message-ID: <557383.c5506790403@nixpkgs.nixlore.dev>
-In-Reply-To: <557383@nixpkgs.nixlore.dev>
-References: <557383@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_chuffed:_0.13.2_=E2=86=92_0.14.0?=
+Date: Wed, 02 Sep 2026 09:40:32 +0000
+Message-ID: <557161.merged.1788342032@nixpkgs.nixlore.dev>
+In-Reply-To: <557161@nixpkgs.nixlore.dev>
+References: <557161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557383#issuecomment-5506790403
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557161
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa you merged the previous linkwarden PRs, could you have a look at this update as well?
+Merged into master as 0e7b0ccc10ca9ac4498d5161da49c9664e9f6bff.
