@@ -1,30 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wtf: 0.5.7 -> 0.5.8
-Date: Wed, 02 Sep 2026 09:53:33 +0000
-Message-ID: <557320.c5507731099@nixpkgs.nixlore.dev>
-In-Reply-To: <557320@nixpkgs.nixlore.dev>
-References: <557320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/82] glibc: 2.42-84 -> 2.44-25
+Date: Wed, 02 Sep 2026 10:33:56 +0000
+Message-ID: <557451.c5508204342@nixpkgs.nixlore.dev>
+In-Reply-To: <557451@nixpkgs.nixlore.dev>
+References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557320#issuecomment-5507731099
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451#issuecomment-5508204342
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MikeHorn-git wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: MikeHorn-git is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MikeHorn-git is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+I wonder if `/etc/tunables.conf` will cause trouble with the Nix model where many different versions share the same filesystem.
+> Specific tunable settings and the /etc/tunables.conf file format and path are not part of the stable library interfaces and may change between releases.
