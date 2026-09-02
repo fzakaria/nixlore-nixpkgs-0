@@ -1,89 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/93] home-assistant.python3Packages.gazetteer-matcher: init at 1.1.0
-Date: Wed, 02 Sep 2026 20:39:28 +0000
-Message-ID: <559280.patch.722e2e01d2b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/93] python3Packages.bleak-retry-connector: 4.6.3 -> 4.7.0
+Date: Wed, 02 Sep 2026 20:39:29 +0000
+Message-ID: <559280.patch.d0c714afb452@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/722e2e01d2b1849aa1b1a542432f4d23d44fce76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/d0c714afb452c14774a1e8f28c0942e8a5ebc172
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix       |  1 +
- .../gazetteer-matcher/default.nix             | 51 +++++++++++++++++++
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix
+Diff: https://github.com/Bluetooth-Devices/bleak-retry-connector/compare/v4.6.3...v4.7.0
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 71771f6758a9..2c23006c486e 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -240,6 +240,7 @@ let
-       });
+Changelog: https://github.com/Bluetooth-Devices/bleak-retry-connector/releases/tag/v4.7.0
+---
+ .../python-modules/bleak-retry-connector/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/bleak-retry-connector/default.nix b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+index fbb15031b424..5bb97948c6d6 100644
+--- a/pkgs/development/python-modules/bleak-retry-connector/default.nix
++++ b/pkgs/development/python-modules/bleak-retry-connector/default.nix
+@@ -15,14 +15,14 @@
  
-       # internal python packages only consumed by home-assistant itself
-+      gazetteer-matcher = self.callPackage ./python-modules/gazetteer-matcher { };
-       hass-web-proxy-lib = self.callPackage ./python-modules/hass-web-proxy-lib { };
-       home-assistant-frontend = self.callPackage ./frontend.nix { };
-       home-assistant-intents = self.callPackage ./intents.nix { };
-diff --git a/pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix b/pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix
-new file mode 100644
-index 000000000000..f11e9322b62f
---- /dev/null
-+++ b/pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  home-assistant-intents,
-+  pytestCheckHook,
-+  pyyaml,
-+  setuptools,
-+  unicode-rbnf,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "gazetteer-matcher";
-+  version = "1.1.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "OHF-Voice";
-+    repo = "gazetteer-matcher";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-iy5xybM8ZWlVElC2ubjxdGNj2kgKo1ZTk7Pup8e6WyY=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    home-assistant-intents
-+    pyyaml
-+    unicode-rbnf
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "gazetteer_matcher"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/OHF-Voice/gazetteer-matcher/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Constraint-driven intent recognizer for Home Assistant voice commands";
-+    homepage = "https://github.com/OHF-Voice/gazetteer-matcher";
-+    license = lib.licenses.asl20;
-+    mainProgram = "gazetteer-match";
-+    teams = [ lib.teams.home-assistant ];
-+  };
-+})
+ buildPythonPackage (finalAttrs: {
+   pname = "bleak-retry-connector";
+-  version = "4.6.3";
++  version = "4.7.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Bluetooth-Devices";
+     repo = "bleak-retry-connector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZSnqlly0LeHSQF45XA8NPjVtZkKgHXm7f29F+KBi/lk=";
++    hash = "sha256-r3aBADooshin8Gkkf2EVFEHz82ENB07F+XMPzaGO/9I=";
+   };
+ 
+   build-system = [ poetry-core ];
