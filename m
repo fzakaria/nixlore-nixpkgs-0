@@ -1,17 +1,23 @@
-From: "loucass003" <loucass003@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 20.1.0 -> 21.0.0
-Date: Wed, 02 Sep 2026 05:50:47 +0000
-Message-ID: <541889.r5086066530@nixpkgs.nixlore.dev>
-In-Reply-To: <541889@nixpkgs.nixlore.dev>
-References: <541889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
+Date: Wed, 02 Sep 2026 20:29:06 +0000
+Message-ID: <541813.rc3918353445@nixpkgs.nixlore.dev>
+In-Reply-To: <541813.rc3889732497@nixpkgs.nixlore.dev>
+References: <541813@nixpkgs.nixlore.dev> <541813.rc3889732497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541889#pullrequestreview-5086066530
-X-GitHub-Login: loucass003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#discussion_r3918353445
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/navidrome.nix b/nixos/tests/navidrome.nix
+> @@ -7,9 +7,18 @@
+>      {
+>        services.navidrome = {
+>          enable = true;
+> -        plugins = with pkgs.navidromePlugins; [
+> +        plugins = with pkgs.pkgsCross.wasi32.navidromePlugins; [
 
-Reviewed-by: loucass003 <loucass003@users.noreply.github.com>
+@mweinelt would appreciate some guidance sorry if I'm missing something obvious!
