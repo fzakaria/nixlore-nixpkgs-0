@@ -1,36 +1,27 @@
-From: "duncannah" <38371914+duncannah@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jpexs: 24.1.0 -> 26.2.1
-Date: Wed, 02 Sep 2026 14:45:47 +0000
-Message-ID: <559176.patch.79954e66ce00@nixpkgs.nixlore.dev>
-In-Reply-To: <559176@nixpkgs.nixlore.dev>
-References: <559176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.6 -> 4.6.7
+Date: Wed, 02 Sep 2026 14:46:43 +0000
+Message-ID: <559170.c5511429175@nixpkgs.nixlore.dev>
+In-Reply-To: <559170@nixpkgs.nixlore.dev>
+References: <559170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559176/commits/79954e66ce00e58b529f01b74c6e58a2a482be83
-X-GitHub-Login: duncannah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559170#issuecomment-5511429175
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jp/jpexs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/jp/jpexs/package.nix b/pkgs/by-name/jp/jpexs/package.nix
-index 110aad4b2086..3a497d601d8e 100644
---- a/pkgs/by-name/jp/jpexs/package.nix
-+++ b/pkgs/by-name/jp/jpexs/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jpexs";
--  version = "24.1.0";
-+  version = "26.2.1";
- 
-   src = fetchzip {
-     url = "https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version${finalAttrs.version}/ffdec_${finalAttrs.version}.zip";
--    hash = "sha256-k6cnyiRyU4B5UdsVnY9LpzTO/o7Q9/aRS0Il2jV4PQ0=";
-+    hash = "sha256-ReHYd+50dkDO/KcTDpFglm4FtJtt3EPfF4mDjaFZjb8=";
-     stripRoot = false;
-   };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559170`
+Commit: `4a82eca44cc1eb6be20bf2e73b36287c940f7b73`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mastodon
