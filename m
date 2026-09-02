@@ -1,40 +1,44 @@
-From: "Adib Hanna" <adibhanna@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] zennotes-desktop: 2.28.2 -> 2.29.0
-Date: Wed, 02 Sep 2026 23:15:20 +0000
-Message-ID: <559318.patch.bced4e1ebb61@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] meilisearch: 1.52.0 -> 1.53.1
+Date: Wed, 02 Sep 2026 23:15:21 +0000
+Message-ID: <559318.patch.110947f1376b@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/bced4e1ebb6139f8d8bae383cf4160ada0d1552f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/110947f1376bddf58450f21fad3d029cf81088c0
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
+ pkgs/by-name/me/meilisearch/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
-index 79a8898abce6..045bb3cf4626 100644
---- a/pkgs/by-name/ze/zennotes-desktop/package.nix
-+++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
+index 05d86f51b7c2..2c18ad1f837a 100644
+--- a/pkgs/by-name/me/meilisearch/package.nix
++++ b/pkgs/by-name/me/meilisearch/package.nix
+@@ -8,18 +8,18 @@
  
- buildNpmPackage (finalAttrs: {
-   pname = "zennotes-desktop";
--  version = "2.28.2";
--  npmDepsHash = "sha256-t0+Z6kDPRa5wCxkmQfzzXS0Y22s9w8vNXYaxrYlf3+Y=";
-+  version = "2.29.0";
-+  npmDepsHash = "sha256-Hml6oEZxNY6jK+dEDeA6KxfWa7k3/iqkUtlGRwHkO7U=";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "meilisearch";
+-  version = "1.52.0";
++  version = "1.53.1";
  
    src = fetchFromGitHub {
-     owner = "ZenNotes";
-     repo = "zennotes";
+     owner = "meilisearch";
+     repo = "meilisearch";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-kSjCuKYbUaKtCqSTelJ02yO7FMgeTnChItNK1oaAIxc=";
-+    hash = "sha256-naLrqLe5ED5c9OWBAlyP+1ar8wrcAxCEVaAsRDnQpgs=";
+-    hash = "sha256-KEDIfExREDrAVHkJe7DjTOy0KP0d89UGmcTqh5yQAC4=";
++    hash = "sha256-MQ3W8Y4ewJZA+ciBGKjGuV90ae4RaMJS+PIjCGGOV7A=";
    };
  
-   npmWorkspace = "apps/desktop";
+   cargoBuildFlags = [ "--package=meilisearch" ];
+ 
+-  cargoHash = "sha256-S5nS99wvL2iVPSlHO1ThIDVIW1yDka3g2mm2ZAw4LZs=";
++  cargoHash = "sha256-Rovn1xw3Bg7J+FeIMHQP2BW5IpDyCORud8VXIU8UpqI=";
+ 
+   # Default features include mini dashboard which downloads something from the internet.
+   buildNoDefaultFeatures = true;
