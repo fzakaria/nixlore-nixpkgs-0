@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.mypy-boto3-lightsail: 1.43.27 -> 1.43.86
-Date: Wed, 02 Sep 2026 07:42:23 +0000
-Message-ID: <559031.patch.4144f7e3338e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.mypy-boto3-mediaconvert: 1.43.63 -> 1.43.86
+Date: Wed, 02 Sep 2026 07:42:24 +0000
+Message-ID: <559031.patch.f6ca468c0066@nixpkgs.nixlore.dev>
 In-Reply-To: <559031@nixpkgs.nixlore.dev>
 References: <559031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559031/commits/4144f7e3338e28e1274197b71de64d24186883e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559031/commits/f6ca468c0066473ea2af3db8428775dcb758bae4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index bd52e68851c7..002ab636ad94 100644
+index 002ab636ad94..ea856b30b9e8 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -798,8 +798,8 @@ in
-       "sha256-LKXGGLE2ONJ1vthSqCnz8TGiFcQNm7SaGel51JOXkTk=";
+@@ -858,8 +858,8 @@ in
+       "sha256-NKaLJpv0Fx1Af3AWW2nWtAyCmoSBDMZ+JwZ2XeYHzJY=";
  
-   mypy-boto3-lightsail =
--    buildMypyBoto3Package "lightsail" "1.43.27"
--      "sha256-avIJYgrtKA+qukx3aobMXieA564oCaAlqdSt58PFk+g=";
-+    buildMypyBoto3Package "lightsail" "1.43.86"
-+      "sha256-VelBFE3vkDl2ILcwnI/zzaJVxDbyuY+TX+LkkQYV0lk=";
+   mypy-boto3-mediaconvert =
+-    buildMypyBoto3Package "mediaconvert" "1.43.63"
+-      "sha256-qvQo6w4QfSTVfmJhu7tZFGV6///8pJwEijs3oLT/nTg=";
++    buildMypyBoto3Package "mediaconvert" "1.43.86"
++      "sha256-y1tuFi8DkMioVdO+YVoE4Bp23d8p8Ta9XkauKMF1dEU=";
  
-   mypy-boto3-location =
-     buildMypyBoto3Package "location" "1.43.0"
+   mypy-boto3-medialive =
+     buildMypyBoto3Package "medialive" "1.43.75"
