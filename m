@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libblake3: 1.8.6 -> 1.8.7
-Date: Wed, 02 Sep 2026 19:43:29 +0000
-Message-ID: <559261.patch.2c99b85d13eb@nixpkgs.nixlore.dev>
-In-Reply-To: <559261@nixpkgs.nixlore.dev>
-References: <559261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rwx: init at 1.0.6
+Date: Wed, 02 Sep 2026 19:43:33 +0000
+Message-ID: <559241.r5094299767@nixpkgs.nixlore.dev>
+In-Reply-To: <559241@nixpkgs.nixlore.dev>
+References: <559241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559261/commits/2c99b85d13eb4ed8cfcc920e0797bcf071ec55e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559241#pullrequestreview-5094299767
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libblake3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-index 74cc4afc1445..3c0550a91723 100644
---- a/pkgs/by-name/li/libblake3/package.nix
-+++ b/pkgs/by-name/li/libblake3/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libblake3";
--  version = "1.8.6";
-+  version = "1.8.7";
- 
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "BLAKE3-team";
-     repo = "BLAKE3";
-     tag = finalAttrs.version;
--    hash = "sha256-dCRtXHTJnDSJQ2T5bux+ND4e+5uRIoUFn5gYXvMfZi8=";
-+    hash = "sha256-QWNdJh9wSKoc171t+rNei6OF3ANb2K4Oi+3VHEy1BiQ=";
-   };
- 
-   sourceRoot = finalAttrs.src.name + "/c";
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
