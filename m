@@ -1,42 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/93] python3Packages.reolink-aio: 0.21.9 -> 0.21.14
-Date: Wed, 02 Sep 2026 20:40:09 +0000
-Message-ID: <559280.patch.1e30673ba60e@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/93] python3Packages.serialx: 1.8.2 -> 1.9.0
+Date: Wed, 02 Sep 2026 20:40:10 +0000
+Message-ID: <559280.patch.acda1d339404@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/1e30673ba60ed09275904f2498dca899eb7f5dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/acda1d3394047646dabe4dbaa404b9afed027fdf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/starkillerOG/reolink_aio/compare/0.21.9...0.21.14
+Diff: https://github.com/puddly/serialx/compare/v1.8.2...v1.9.0
 
-Changelog: https://github.com/starkillerOG/reolink_aio/releases/tag/0.21.14
+Changelog: https://github.com/puddly/serialx/releases/tag/v1.9.0
 ---
- pkgs/development/python-modules/reolink-aio/default.nix | 4 ++--
+ pkgs/development/python-modules/serialx/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/reolink-aio/default.nix b/pkgs/development/python-modules/reolink-aio/default.nix
-index 1d893e2cfa66..5f89c7b794a0 100644
---- a/pkgs/development/python-modules/reolink-aio/default.nix
-+++ b/pkgs/development/python-modules/reolink-aio/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/serialx/default.nix b/pkgs/development/python-modules/serialx/default.nix
+index 6979a8587c49..31562a21761a 100644
+--- a/pkgs/development/python-modules/serialx/default.nix
++++ b/pkgs/development/python-modules/serialx/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "reolink-aio";
--  version = "0.21.9";
-+  version = "0.21.14";
+   pname = "serialx";
+-  version = "1.8.2";
++  version = "1.9.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "starkillerOG";
-     repo = "reolink_aio";
-     tag = finalAttrs.version;
--    hash = "sha256-t1mmmHhh5J9i28ISVbZp8PbRQTXv8YUcAVl6ZtSCF1o=";
-+    hash = "sha256-n9zCSzCrkhsAocYJgRU8JCRb+e9twd9zta22bvAaW3g=";
+     owner = "puddly";
+     repo = "serialx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/Bx8TnO3h+Pk/Tg5YSYO96cK5PfJVwqRG0qdLJntNpQ=";
++    hash = "sha256-C1cE8CWDruGEgGR6FxMnxJRVZ9j0kWy9DekBOJ1ygU0=";
    };
  
-   build-system = [ setuptools ];
+   cargoDeps = rustPlatform.fetchCargoVendor {
