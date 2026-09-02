@@ -1,41 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/93] home-assistant-custom-components.xiaomi_gateway3: 4.2.1 -> 4.2.3
-Date: Wed, 02 Sep 2026 20:40:41 +0000
-Message-ID: <559280.patch.de42d92c430c@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/93] home-assistant-custom-lovelace-modules.auto-entities: 2.6.1 -> 2.7.0
+Date: Wed, 02 Sep 2026 20:40:42 +0000
+Message-ID: <559280.patch.c31b18477d07@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/de42d92c430c8081a405a8d064f6d16e574ddf00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/c31b18477d07a41ea381b3369a81a092afc4f1fa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/AlexxIT/XiaomiGateway3/compare/v4.2.1...v4.2.3
+Diff: https://github.com/Lint-Free-Technology/lovelace-auto-entities/compare/v2.6.1...v2.7.0
 
-Changelog: https://github.com/AlexxIT/XiaomiGateway3/releases/tag/v4.2.3
+Changelog: https://github.com/Lint-Free-Technology/lovelace-auto-entities/releases/tag/v2.7.0
 ---
- .../custom-components/xiaomi_gateway3/package.nix             | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../custom-lovelace-modules/auto-entities/package.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix b/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix
-index bc2dfc2fa8d4..073ccc1dec37 100644
---- a/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/xiaomi_gateway3/package.nix
-@@ -9,13 +9,13 @@
- buildHomeAssistantComponent rec {
-   owner = "AlexxIT";
-   domain = "xiaomi_gateway3";
--  version = "4.2.1";
-+  version = "4.2.3";
+diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
+index 60cb201898bb..a5dfd553cedf 100644
+--- a/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
++++ b/pkgs/servers/home-assistant/custom-lovelace-modules/auto-entities/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildNpmPackage rec {
+   pname = "auto-entities";
+-  version = "2.6.1";
++  version = "2.7.0";
  
    src = fetchFromGitHub {
-     owner = "AlexxIT";
-     repo = "XiaomiGateway3";
-     rev = "v${version}";
--    hash = "sha256-OpV5fZDNpTbwBUEmafdmegcRr9ftkUjg8LQjl+HkUC4=";
-+    hash = "sha256-ww+iz0iEHvs0tunTHjmosOnnIaUEti1I/ObFHZNvQAA=";
+     owner = "Lint-Free-Technology";
+     repo = "lovelace-auto-entities";
+     tag = "v${version}";
+-    hash = "sha256-hwNQwy93IE7cQnk8xyM8RiSeiqjP5Cju7UG7rPzy8As=";
++    hash = "sha256-VFpr02OwxPv2kE1QNYv5FDHAyofq8vyesOnG80ALobk=";
    };
  
-   dependencies = [ zigpy ];
+-  npmDepsHash = "sha256-24205WinaiwkoyZQC0e00l77rZVJeJ9PuZ0CZJ7u41M=";
++  npmDepsHash = "sha256-8trmC1mgT7c7nxIBMSaGMgJbiEt5riLTJhZCpActulI=";
+ 
+   installPhase = ''
+     runHook preInstall
