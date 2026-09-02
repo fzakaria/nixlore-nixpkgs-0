@@ -1,47 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/63] staging-nixos merge for 2026-09-02
-Date: Wed, 02 Sep 2026 13:15:53 +0000
-Message-ID: <559141@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/63] rapidcheck: 0-unstable-2023-12-14 -> 0-unstable-2026-08-06
+Date: Wed, 02 Sep 2026 13:15:54 +0000
+Message-ID: <559141.patch.de11c51abef3@nixpkgs.nixlore.dev>
+In-Reply-To: <559141@nixpkgs.nixlore.dev>
+References: <559141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559141/commits/de11c51abef3bc644abadbe4db6679fbab965366
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559141
-base-commit: 9387b3fcc0c23c86661636da63faabad4235a0a6
+ pkgs/by-name/ra/rapidcheck/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ra/rapidcheck/package.nix b/pkgs/by-name/ra/rapidcheck/package.nix
+index 880630fa6bd6..9a7830a18f4e 100644
+--- a/pkgs/by-name/ra/rapidcheck/package.nix
++++ b/pkgs/by-name/ra/rapidcheck/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rapidcheck";
+-  version = "0-unstable-2023-12-14";
++  version = "0-unstable-2026-08-06";
+ 
+   src = fetchFromGitHub {
+     owner = "emil-e";
+     repo = "rapidcheck";
+-    rev = "ff6af6fc683159deb51c543b065eba14dfcf329b";
+-    hash = "sha256-Ixz5RpY0n8Un/Pv4XoTfbs40+70iyMbkQUjDqoLaWOg=";
++    rev = "6e8dadfdafa3a74eabb52ead87f8787f72eccd0b";
++    hash = "sha256-AOHG06EVsOOdvyOohP5hsFuEe7yfXuvkEgFHQUVUs0w=";
+   };
+ 
+   outputs = [
