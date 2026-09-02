@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/93] python3Packages.python-roborock: 5.31.1 -> 7.1.1
-Date: Wed, 02 Sep 2026 20:39:49 +0000
-Message-ID: <559280.patch.12394d6e0631@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/93] python3Packages.python-technove: 2.1.2 -> 2.1.3
+Date: Wed, 02 Sep 2026 20:39:50 +0000
+Message-ID: <559280.patch.890ff3bdb1d0@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/12394d6e06316ee1ea1076475c86bbb9f79b4991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/890ff3bdb1d0e64874b179d1390797fab0e5b378
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
+ pkgs/development/python-modules/python-technove/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 1d3954653b81..be93466bcaa9 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -27,14 +27,14 @@
+diff --git a/pkgs/development/python-modules/python-technove/default.nix b/pkgs/development/python-modules/python-technove/default.nix
+index 14d6c1fbe62d..0f68ab83a6b7 100644
+--- a/pkgs/development/python-modules/python-technove/default.nix
++++ b/pkgs/development/python-modules/python-technove/default.nix
+@@ -17,14 +17,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "python-roborock";
--  version = "5.31.1";
-+  version = "7.1.1";
+   pname = "python-technove";
+-  version = "2.1.2";
++  version = "2.1.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Python-roborock";
-     repo = "python-roborock";
+     owner = "Moustachauve";
+     repo = "pytechnove";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-HjiOZd+fkCTlxMEiuHWxaFeHwf7vHAYESMLkJ9Cye1U=";
-+    hash = "sha256-6sLF/QmleofdsKnJi2IfOmtWAyBRS3GQgIwZz/tWODs=";
+-    hash = "sha256-Hbwrfib+ugjpYnVCuZZfbr+9eBeLN4q7WE5G2xGD0nk=";
++    hash = "sha256-8POreYBoGBKBsN+4EA7wenj90hKgqgFi1sfMp3S4/7Q=";
    };
  
-   pythonRelaxDeps = [
+   build-system = [ poetry-core ];
