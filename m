@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/treewide: migrate inline includes to nav.json
-Date: Wed, 02 Sep 2026 16:07:33 +0000
-Message-ID: <554651.c5512573792@nixpkgs.nixlore.dev>
-In-Reply-To: <554651@nixpkgs.nixlore.dev>
-References: <554651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] os-prober: 1.84 -> 1.85
+Date: Wed, 02 Sep 2026 18:51:41 +0000
+Message-ID: <554779.merged.1788375101@nixpkgs.nixlore.dev>
+In-Reply-To: <554779@nixpkgs.nixlore.dev>
+References: <554779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554651#issuecomment-5512573792
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554779
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased and added a small fixup to the docs-renderer.
+Merged into master as d6c1449bf05eeae0c455c3c6e3e9f0ab4285d8b1.
