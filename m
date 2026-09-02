@@ -1,49 +1,212 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers/scripts: add script for detecting vendored Chromium versions
-Date: Wed, 02 Sep 2026 18:16:31 +0000
-Message-ID: <559232@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers/scripts: add script for detecting vendored chromium versions
+Date: Wed, 02 Sep 2026 18:16:32 +0000
+Message-ID: <559232.patch.7210b77fe255@nixpkgs.nixlore.dev>
+In-Reply-To: <559232@nixpkgs.nixlore.dev>
+References: <559232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559232/commits/7210b77fe2558c3f4e3b49cd77b102a3bfa5f1b3
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-See #559231
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559232
-base-commit: 50d07e8a0c0598f6a5c43825d2fec39bd42c9672
+ maintainers/scripts/get-vendored-chromium.py | 187 +++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+ create mode 100755 maintainers/scripts/get-vendored-chromium.py
+
+diff --git a/maintainers/scripts/get-vendored-chromium.py b/maintainers/scripts/get-vendored-chromium.py
+new file mode 100755
+index 000000000000..1345f9075fee
+--- /dev/null
++++ b/maintainers/scripts/get-vendored-chromium.py
+@@ -0,0 +1,187 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p "python3.withPackages(ps: with ps; [ python-magic pytablewriter ])"
++import json
++import pathlib
++import re
++import subprocess
++import sys
++import os
++from dataclasses import dataclass
++from collections.abc import Callable
++from typing import List, Optional
++
++import magic
++import pytablewriter
++
++# Use this file to anchor when Chromium is vendored.
++DETECTION_FILE = "v8_context_snapshot.bin"
++
++# User-agent line. Most reliable method of getting the Electron version
++ELECTRON_VERSION_DETECT = re.compile(rb"Electron/[0-9]*\.[0-9]*\.[0-9]*")
++
++# Chrome user-agent version regex
++CEF_VERSION_DETECT = re.compile(rb"Chrome/[0-9]*\.[0-9]*\.[0-9]*(\.[0-9]*)?")
++
++nix_env = os.environ.copy()
++nix_env["NIXPKGS_ALLOW_UNFREE"] = "1"
++
++@dataclass(frozen=True, slots=True)
++class FileVisitor:
++    """Visitor that takes in file contents, and optionally outputs some relevant data"""
++
++    # Name of the visit to print to stdout
++    name: str
++    # The actual visitor
++    visit: Callable[[bytes], Optional[str]]
++
++
++@dataclass(frozen=True, slots=True)
++class FileData:
++    """Data that is output"""
++
++    # The type of file identified
++    name: str
++    # The data extracted
++    data: str
++
++
++def run(*args) -> Optional[str]:
++    """Wrapper around check_output that return None if the process fails"""
++    try:
++        return subprocess.check_output(args, env=nix_env).decode()
++    except subprocess.CalledProcessError:
++        return None
++
++
++def get_electron_packages() -> List[str]:
++    """List of packages with the detection anchor file within it"""
++    output = run("nix-locate", "--minimal", DETECTION_FILE)
++    return output.splitlines() if output else []
++
++
++def build_derivation(attr: str) -> Optional[str]:
++    """Builds an attribute, and returns the outpath"""
++    output = run("nix", "build", "-f.", "--quiet", "--json", attr)
++    try:
++        return json.loads(output)[0]["outputs"]["out"] if output else None
++    except:
++        print(output)
++        return None
++
++
++def get_version(attr: str) -> Optional[str]:
++    """Get the version of a package via its attribute"""
++    output = run("nix", "eval", "-f.", "--quiet", "--json", attr + ".version")
++    return json.loads(output) if output else None
++
++
++def find_data(
++    dir: pathlib.Path,
++    filter: Callable[[pathlib.Path], bool],
++    visitors: List[FileVisitor],
++) -> Optional[FileData]:
++    """Find some data in a directory by visiting all the files and returning the first match
++
++    Make sure the visitors are in the correct order of priority that you care about.
++    """
++
++    print("Searching for", ", ".join(visitor.name for visitor in visitors))
++
++    for dir, _, filenames in dir.walk():
++        for file in filenames:
++            real_file = dir / file
++
++            if not filter(real_file):
++                continue
++
++            with open(real_file, "rb") as f:
++                content = f.read()
++
++            for visitor in visitors:
++                output = visitor.visit(content)
++                if output:
++                    print(f"Found {visitor.name}: {output}")
++                    return FileData(visitor.name, output)
++
++
++def regex_searcher(regex: re.Pattern[bytes]) -> Callable[[bytes], Optional[str]]:
++    """Takes in a compiled regex, return a callable for extracting data from bytes"""
++
++    def search(input: bytes) -> Optional[str]:
++        needle = regex.search(input)
++
++        if needle:
++            return needle.group(0).decode().replace("/", " ")
++        else:
++            return None
++
++    return search
++
++
++ELECTRON_VISITOR = FileVisitor("Electron", regex_searcher(ELECTRON_VERSION_DETECT))
++
++CEF_VISITOR = FileVisitor("CEF", regex_searcher(CEF_VERSION_DETECT))
++
++
++def main(attrs: List[str]):
++
++    # Gather the package metadata we discover
++    packages = {}
++
++    if len(attrs) > 0:
++        items = attrs
++    else:
++        items = get_electron_packages()
++
++    print(f"Will be processing: {items}\n")
++
++    # Use libmagic/find to get mime
++    find = magic.Magic(mime=True, uncompress=True)
++
++    # Defined within to share the libmagic instance across calls
++    def find_elf(path: pathlib.Path) -> bool:
++        # Ignore symlinks as they may point to a proper version
++        if path.is_symlink():
++            return False
++
++        mime = find.from_file(path)
++
++        # Some are detected as sharedlibs. That's fine.
++        return "-sharedlib" in mime or "-executable" in mime
++
++    for package in items:
++        print(f"Building package: {package}")
++        outpath = build_derivation(package)
++        if outpath is None:
++            # Failed to build, not much we can do.
++            continue
++        print(f"Built package: {package}, {outpath}")
++
++        data = find_data(
++            pathlib.Path(outpath),
++            find_elf,
++            [
++                ELECTRON_VISITOR,
++                CEF_VISITOR,
++            ],
++        )
++        print()
++
++        packages[package] = [
++            package,
++            get_version(package),
++            data.name if data else "Unknown",
++            data.data if data else "Unknown",
++        ]
++
++    table = pytablewriter.MarkdownTableWriter(
++        table_name="Vendored Electron/Chromium Packages",
++        headers=["attribute", "Version", "Electron/CEF", "CEF/Electron Version"],
++        value_matrix=list(packages.values()),
++    )
++
++    print(table.write_table())
++
++
++if __name__ == "__main__":
++    main(sys.argv[1:])
