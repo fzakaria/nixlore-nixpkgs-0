@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apio-udev-rules: 0.9.5 -> 1.5.0
-Date: Sun, 30 Aug 2026 07:05:22 +0000
-Message-ID: <534545.merged.1788073522@nixpkgs.nixlore.dev>
-In-Reply-To: <534545@nixpkgs.nixlore.dev>
-References: <534545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] auto-patchelf & patchelf: add options to generate relative RPATHs ($ORIGIN)
+Date: Wed, 02 Sep 2026 13:40:54 +0000
+Message-ID: <534339.c5510470683@nixpkgs.nixlore.dev>
+In-Reply-To: <534339@nixpkgs.nixlore.dev>
+References: <534339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534545
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#issuecomment-5510470683
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e129df2bdb07e129c42444f2b8acb74aa6ec8ff8.
+Question: `/run/opengl-driver/lib` -> could we not also encode this with `$ORIGIN/..../run/opengl-driver/lib` etc?
+Where each Nix store would/can have  a symlink `/nix/store/run --> /run` (root owned etc) which can point somewhere else. So even these libraries can be relocatable?
