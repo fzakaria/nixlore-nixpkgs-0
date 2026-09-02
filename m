@@ -1,15 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts: add script for detecting vendored Chromium versions
-Date: Wed, 02 Sep 2026 18:46:55 +0000
-Message-ID: <559232.reopened.1788374815@nixpkgs.nixlore.dev>
-In-Reply-To: <559232@nixpkgs.nixlore.dev>
-References: <559232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] react-native-debugger: drop
+Date: Wed, 02 Sep 2026 18:47:07 +0000
+Message-ID: <559235.r5093734375@nixpkgs.nixlore.dev>
+In-Reply-To: <559235@nixpkgs.nixlore.dev>
+References: <559235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559235#pullrequestreview-5093734375
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
