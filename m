@@ -1,15 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alerta-server: mark as insecure
-Date: Wed, 02 Sep 2026 19:30:20 +0000
-Message-ID: <558920.c5515180715@nixpkgs.nixlore.dev>
-In-Reply-To: <558920@nixpkgs.nixlore.dev>
-References: <558920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] typescript: 5.9.3 -> 7.0.2
+Date: Wed, 02 Sep 2026 19:31:50 +0000
+Message-ID: <558890.c5515200448@nixpkgs.nixlore.dev>
+In-Reply-To: <558890@nixpkgs.nixlore.dev>
+References: <558890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558920#issuecomment-5515180715
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890#issuecomment-5515200448
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just drop it if there are no maintainers.
+I think you only changed the packages that failed in nixpkgs-review to `typescript_5`. But it might be safer to change all packages using typescript to `typescript_5` for now. Then, each maintainer can update their package to `typescript_7` as needed.
+The build passes, but for example, `typescript-language-server` depends on file paths that `typescript-go` does not have right now.
+
+https://github.com/NixOS/nixpkgs/blob/f28d0e3ba212e30b96fd84bef8c1cc8b9ec0e2c9/pkgs/by-name/ty/typescript-language-server/package.nix#L28-L32
+
+Also, `element-desktop` builds even if I remove the `typescript` package from inputs.
+
+https://github.com/NixOS/nixpkgs/blob/542d015a3a53d34b3a27d8aa821b608984784b0e/pkgs/by-name/el/element-desktop/package.nix#L60
+
+Could this cause problems when actually running it?
