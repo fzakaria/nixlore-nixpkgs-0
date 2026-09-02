@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/selfoss: Port to RFC42-style settings
-Date: Wed, 02 Sep 2026 18:52:24 +0000
-Message-ID: <556683.r5093773261@nixpkgs.nixlore.dev>
-In-Reply-To: <556683@nixpkgs.nixlore.dev>
-References: <556683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glfw: 3.4 -> 3.5.1
+Date: Wed, 02 Sep 2026 18:57:41 +0000
+Message-ID: <557033.c5514764976@nixpkgs.nixlore.dev>
+In-Reply-To: <557033@nixpkgs.nixlore.dev>
+References: <557033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556683#pullrequestreview-5093773261
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557033#issuecomment-5514764976
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good, tested by rebasing and modifying #559239 on top.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Maybe we should take a look at #509002 for this? I haven't had time to test the new upstream from that PR but if we merge that first, this PR would be unblocked.
