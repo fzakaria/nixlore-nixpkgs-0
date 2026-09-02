@@ -1,70 +1,44 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] reticulum-go: 0.9.6 -> 1.0.1
-Date: Wed, 02 Sep 2026 23:15:36 +0000
-Message-ID: <559318.patch.01d124428bbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] leviculum: 0.8.0 -> 0.8.1
+Date: Wed, 02 Sep 2026 23:15:37 +0000
+Message-ID: <559318.patch.7fdb081757bb@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/01d124428bbfb52c019328fc7dd68a6b052b4246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/7fdb081757bbb4300b2c7519499a17d191d894c7
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Injected the version via ldflags and added `versionCheckHook`
 ---
- pkgs/by-name/re/reticulum-go/package.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/by-name/le/leviculum/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/re/reticulum-go/package.nix b/pkgs/by-name/re/reticulum-go/package.nix
-index 3a70dd00225f..3219af90631d 100644
---- a/pkgs/by-name/re/reticulum-go/package.nix
-+++ b/pkgs/by-name/re/reticulum-go/package.nix
-@@ -3,11 +3,12 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nix-update-script,
-+  versionCheckHook,
- }:
+diff --git a/pkgs/by-name/le/leviculum/package.nix b/pkgs/by-name/le/leviculum/package.nix
+index 024fe26d7ff5..d885c6d73284 100644
+--- a/pkgs/by-name/le/leviculum/package.nix
++++ b/pkgs/by-name/le/leviculum/package.nix
+@@ -10,7 +10,7 @@
  
- buildGoModule (finalAttrs: {
-   pname = "reticulum-go";
--  version = "0.9.6";
-+  version = "1.0.1";
-   strictDeps = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "leviculum";
+-  version = "0.8.0";
++  version = "0.8.1";
    __structuredAttrs = true;
  
-@@ -15,15 +16,9 @@ buildGoModule (finalAttrs: {
-     owner = "Quad4-Software";
-     repo = "Reticulum-Go";
+   src = fetchFromGitea {
+@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "leviculum";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-Rji6MJQAN48zKsLHQS8ukbi9pWjHPEbezXJu/700HZs=";
-+    hash = "sha256-QPf8MymZUW8DbYYgE1hGqKNQJNunyigJMgh/tYJaW1k=";
+     fetchSubmodules = false;
+-    hash = "sha256-Gfx1XxkIEfPxag0JHBU7+rNV63HnOcxBxqNiKtjM9h4=";
++    hash = "sha256-ehAKFOZKgGwQh7V8XC4bphDA1vAQjEZ3Hav1DtW0DfY=";
    };
  
--  # TODO: Remove this when https://github.com/NixOS/nixpkgs/pull/527289 has landed in `master`
--  postPatch = ''
--    substituteInPlace go.mod \
--      --replace-fail "1.26.4" "1.26.3"
--  '';
--
-   vendorHash = null;
+-  cargoHash = "sha256-CfdlcujftaPTGewjO+H7p9sQoXV5MmVF3wlZoRdW9BM=";
++  cargoHash = "sha256-se+2aqR9S+470MZ1Ghny1dmIqY3MGmVHsOTFiYdFEoA=";
  
-   subPackages = [ "cmd/reticulum-go" ];
-@@ -31,11 +26,15 @@ buildGoModule (finalAttrs: {
-   ldflags = [
-     "-s"
-     "-w"
-+    "-X main.defaultVersion=${finalAttrs.version}"
-   ];
- 
-   # Required for some tests on darwin.
-   __darwinAllowLocalNetworking = true;
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+   nativeBuildInputs = [
+     pkg-config
