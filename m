@@ -1,60 +1,49 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/63] grub2: fix grubTarget and restrict platforms for coreboot builds
-Date: Wed, 02 Sep 2026 13:15:58 +0000
-Message-ID: <559141.patch.eac3b505ee1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/63] dpkg: enable strictDeps
+Date: Wed, 02 Sep 2026 13:15:59 +0000
+Message-ID: <559141.patch.05be4476d9e4@nixpkgs.nixlore.dev>
 In-Reply-To: <559141@nixpkgs.nixlore.dev>
 References: <559141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559141/commits/eac3b505ee1fe1eb3301bb2bab5a0be62a49488c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559141/commits/05be4476d9e4120d55df27cc7f90e6507dcd4b8b
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gr/grub2/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/dp/dpkg/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/by-name/gr/grub2/package.nix b/pkgs/by-name/gr/grub2/package.nix
-index 9ff99c2e6385..d3b898d77e03 100644
---- a/pkgs/by-name/gr/grub2/package.nix
-+++ b/pkgs/by-name/gr/grub2/package.nix
-@@ -45,6 +45,11 @@ let
-     x86_64-linux.target = "i386";
-   };
+diff --git a/pkgs/by-name/dp/dpkg/package.nix b/pkgs/by-name/dp/dpkg/package.nix
+index e6aecac386cd..c838c4294c20 100644
+--- a/pkgs/by-name/dp/dpkg/package.nix
++++ b/pkgs/by-name/dp/dpkg/package.nix
+@@ -16,6 +16,7 @@
+   diffutils,
+   versionCheckHook,
+   glibc,
++  bashNonInteractive,
+ }:
  
-+  corebootSystemsBuild = {
-+    i686-linux.target = "i386";
-+    x86_64-linux.target = "i386";
-+  };
+ stdenv.mkDerivation (finalAttrs: {
+@@ -113,7 +114,9 @@ stdenv.mkDerivation (finalAttrs: {
+     xz
+     zstd
+     libmd
++    bashNonInteractive
+   ];
 +
-   efiSystemsBuild = {
-     i686-linux.target = "i386";
-     x86_64-linux.target = "x86_64";
-@@ -295,6 +300,7 @@ stdenv.mkDerivation rec {
-   ]
-   ++ lib.optionals corebootSupport [
-     "--with-platform=coreboot"
-+    "--target=${corebootSystemsBuild.${stdenv.hostPlatform.system}.target}"
-     "--enable-boot-time" # Log boot times. Might be useful for debugging loading issues.
+   nativeBuildInputs = [
+     makeWrapper
+     perl
+@@ -121,6 +124,8 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
    ];
  
-@@ -305,7 +311,7 @@ stdenv.mkDerivation rec {
-     else if ieee1275Support then
-       "${ieee1275SystemsBuild.${stdenv.hostPlatform.system}.target}-ieee1275"
-     else if corebootSupport then
--      "i386"
-+      "${corebootSystemsBuild.${stdenv.hostPlatform.system}.target}-coreboot"
-     else
-       lib.optionalString inPCSystems "${pcSystems.${stdenv.hostPlatform.system}.target}-pc";
- 
-@@ -354,6 +360,8 @@ stdenv.mkDerivation rec {
-         lib.attrNames xenSystemsBuild
-       else if xenPvhSupport then
-         lib.attrNames xenPvhSystemsBuild
-+      else if corebootSupport then
-+        lib.attrNames corebootSystemsBuild
-       else
-         lib.platforms.gnu ++ lib.platforms.linux;
- 
++  strictDeps = true;
++
+   postInstall = ''
+     for i in $out/bin/*; do
+       if head -n 1 $i | grep -q perl; then
