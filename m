@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] prettier{,-unwrapped}: split into unwrapped package and wrapper
-Date: Wed, 02 Sep 2026 13:04:56 +0000
-Message-ID: <556296.c5509987500@nixpkgs.nixlore.dev>
-In-Reply-To: <556296@nixpkgs.nixlore.dev>
-References: <556296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fstrim: disable by default in containers
+Date: Wed, 02 Sep 2026 17:51:38 +0000
+Message-ID: <556531.rc3917046443@nixpkgs.nixlore.dev>
+In-Reply-To: <556531.patch.6efa0723244d@nixpkgs.nixlore.dev>
+References: <556531@nixpkgs.nixlore.dev> <556531.patch.6efa0723244d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556296#issuecomment-5509987500
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556531#discussion_r3917046443
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/services/misc/fstrim.nix b/nixos/modules/services/misc/fstrim.nix
+> @@ -17,7 +17,8 @@ in
+>        enable = (
+>          lib.mkEnableOption "periodic SSD TRIM of mounted partitions in background"
+>          // {
+> -          default = true;
+> +          default = !config.boot.isContainer;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7496
+Maybe this would warrant a release note, just in case someone is depending on this with passthroughed SSDs?
