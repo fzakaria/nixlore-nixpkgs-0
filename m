@@ -1,59 +1,94 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] GHC NG: Init at 9.14 and HEAD
-Date: Wed, 02 Sep 2026 15:50:18 +0000
-Message-ID: <559193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] splice: let a caller decide whether to actually splice
+Date: Wed, 02 Sep 2026 15:50:19 +0000
+Message-ID: <559193.patch.8c8d752a7107@nixpkgs.nixlore.dev>
+In-Reply-To: <559193@nixpkgs.nixlore.dev>
+References: <559193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559193/commits/8c8d752a7107588047d2c6d37ead99491d6ecea4
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is building GHC without Hadrian (or any other ad-hoc build system) and instead just building the underlying Cabal packages in the usual Nixpkgs way.
+`splicePackages` short-circuits to the identity when `pkgs == buildPackages`.
+That is a performance measure, and it is sound for `pkgs` itself: when the
+platforms coincide, every cross index of a package is the same package, so
+there is nothing for a splice to choose between.
 
-This dramatically simplifies things, and aligns with upstream efforts like a "reinstallable base".
+It does not follow for everything built on top of `pkgs`. A package set can
+have a build set distinct from itself while the platforms coincide -- a set
+that bootstraps is built by an earlier stage of itself, natively as much as
+cross -- and there the splice is not an optimisation to skip but the mechanism
+that picks the right copy.
 
-Most of the code here is `generated-*.nix` files which are vendored `cabal2nix` output. (as ran in by the included script to regenerate them).
+So `actuallySplice` becomes an argument of `splicePackages`, defaulting to the
+`pkgs`-level answer that the parameter now spells `defaultActuallySplice`.
+Every existing caller gets exactly what it got before; one that knows better
+about its own set can say so.
 
-It is thus good to review with
-```bash
-git diff $(git merge-base master ghc-ng) --stat ':(exclude)**/generated-package*.nix'
-```
-Draft because the LLM took a first crack and it, and I am still reading things and adjusting things until they are the way I like them. But last I checked a number of things do build already. If they don't ATM, it is because I just broke them doing the cleanups, and the fixes should be easy.
+Nothing overrides it yet.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Claude-Session: https://claude.ai/code/session_01BwQR9EYka93ezNSwykVXN3
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559193
-base-commit: 709ea0877005e15bf408649212889e0c4545ea10
+ pkgs/top-level/splice.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/top-level/splice.nix b/pkgs/top-level/splice.nix
+index e68815df0a51..49e6c6bff030 100644
+--- a/pkgs/top-level/splice.nix
++++ b/pkgs/top-level/splice.nix
+@@ -12,9 +12,15 @@
+ # `__spliced.hostTarget` field for the run-time version.
+ #
+ # For performance reasons, rather than uniformally splice in all cases, we only
+-# do so when `pkgs` and `buildPackages` are distinct. The `actuallySplice`
+-# parameter there the boolean value of that equality check.
+-lib: pkgs: actuallySplice:
++# do so when `pkgs` and `buildPackages` are distinct. The
++# `defaultActuallySplice` parameter there the boolean value of that equality
++# check.
++#
++# A caller of `splicePackages` may override it. That equality is a fact about
++# `pkgs`, and does not settle the question for everything built on top: a
++# package set that bootstraps has a build set distinct from itself whatever the
++# platforms are doing, and needs the splice regardless.
++lib: pkgs: defaultActuallySplice:
+ 
+ let
+   inherit (lib.customisation) mapCrossIndex renameCrossIndexFrom;
+@@ -78,6 +84,7 @@ let
+       pkgsHostHost,
+       pkgsHostTarget,
+       pkgsTargetTarget,
++      actuallySplice ? defaultActuallySplice,
+     }@args:
+     if actuallySplice then spliceReal (renameCrossIndexFrom "pkgs" args) else pkgsHostTarget;
+ 
+@@ -107,7 +114,7 @@ let
+         ;
+     };
+ 
+-  pkgsForCall = if actuallySplice then splicedPackages else pkgs;
++  pkgsForCall = if defaultActuallySplice then splicedPackages else pkgs;
+ 
+ in
+ 
+@@ -123,7 +130,8 @@ in
+ 
+   newScope = extra: lib.callPackageWith (pkgsForCall // extra);
+ 
+-  pkgs = if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
++  pkgs =
++    if defaultActuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
+ 
+   # prefill 2 fields of the function for convenience
+   makeScopeWithSplicing = lib.makeScopeWithSplicing splicePackages pkgs.newScope;
+@@ -161,5 +169,5 @@ in
+   # Haskell package sets need this because they reimplement their own
+   # `newScope`.
+   __splicedPackages =
+-    if actuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
++    if defaultActuallySplice then splicedPackages // { recurseForDerivations = false; } else pkgs;
+ }
