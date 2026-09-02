@@ -1,37 +1,50 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmeters: 1.13.0 -> 1.14.0
-Date: Wed, 02 Sep 2026 06:11:25 +0000
-Message-ID: <558982.c5505299414@nixpkgs.nixlore.dev>
-In-Reply-To: <558982@nixpkgs.nixlore.dev>
-References: <558982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.257 -> 2.1.258
+Date: Wed, 02 Sep 2026 06:12:47 +0000
+Message-ID: <559012.c5505311080@nixpkgs.nixlore.dev>
+In-Reply-To: <559012@nixpkgs.nixlore.dev>
+References: <559012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558982#issuecomment-5505299414
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559012#issuecomment-5505311080
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
-Command: `nixpkgs-review pr 558982`
-Commit: [`38860cedf6d688852225d9b8b72df86c81f1f2c9`](https://github.com/NixOS/nixpkgs/commit/38860cedf6d688852225d9b8b72df86c81f1f2c9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38860cedf6d688852225d9b8b72df86c81f1f2c9..pull/558982/head))
-Merge: [`c848f8c89f79e6a4c05ee99da081889f7804a8ec`](https://github.com/NixOS/nixpkgs/commit/c848f8c89f79e6a4c05ee99da081889f7804a8ec)
+Command: `nixpkgs-review pr 559012`
+Commit: [`0cdbdb95ee6fbd6eb44bb2cd7379ead03f6de85c`](https://github.com/NixOS/nixpkgs/commit/0cdbdb95ee6fbd6eb44bb2cd7379ead03f6de85c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0cdbdb95ee6fbd6eb44bb2cd7379ead03f6de85c..pull/559012/head))
+Merge: [`9ae891f09aaa70ed7750a1c16d82e30aba0999cb`](https://github.com/NixOS/nixpkgs/commit/9ae891f09aaa70ed7750a1c16d82e30aba0999cb)
 
-Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/33596708123/attempts/1
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/33597441709/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- openmeters
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
 
 ---
 ### `aarch64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 3 packages built:
 
-- openmeters
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
