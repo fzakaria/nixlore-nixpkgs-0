@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] kubeone: 1.13.5 -> 1.14.2
-Date: Wed, 02 Sep 2026 23:14:25 +0000
-Message-ID: <559318.patch.6956241854b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] noti: 3.8.0 -> 3.9.0
+Date: Wed, 02 Sep 2026 23:14:26 +0000
+Message-ID: <559318.patch.67e8bb5c2ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/6956241854b122c205c0640b914b8c4f147e9265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/67e8bb5c2ab347469b3ddbb415d09efaa55135f0
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kubeone/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/no/noti/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ku/kubeone/package.nix b/pkgs/by-name/ku/kubeone/package.nix
-index c031a7dea534..7b1a532207fd 100644
---- a/pkgs/by-name/ku/kubeone/package.nix
-+++ b/pkgs/by-name/ku/kubeone/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/by-name/no/noti/package.nix b/pkgs/by-name/no/noti/package.nix
+index 264e5e34fbfe..58cb0be80f9c 100644
+--- a/pkgs/by-name/no/noti/package.nix
++++ b/pkgs/by-name/no/noti/package.nix
+@@ -7,13 +7,13 @@
  
  buildGoModule (finalAttrs: {
-   pname = "kubeone";
--  version = "1.13.5";
-+  version = "1.14.2";
+   pname = "noti";
+-  version = "3.8.0";
++  version = "3.9.0";
  
-   src = fetchFromGitHub {
-     owner = "kubermatic";
-     repo = "kubeone";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-uh724TvrxAGt6NpArot5PL49yyJF+EUeh2JVoMfR+uw=";
-+    hash = "sha256-hEZT5h+4qhNV/6MFOg6vvtJwzrN1FgDUhgqp9Bn/8rU=";
+   src = fetchFromCodeberg {
+     owner = "roble";
+     repo = "noti";
+     tag = finalAttrs.version;
+-    hash = "sha256-FwOS4ifMiODIzKVQufLhkDYOcmXz9dAfWw+hM3rXT/Y=";
++    hash = "sha256-gC4vahFfphw2rogd98b5HdCSbB/QdCvC9JcEqhOVFUs=";
    };
  
--  vendorHash = "sha256-kJ4ypt0jNWA/BFiuur/pa/qd87csSdRMcV/IplQRA3I=";
-+  vendorHash = "sha256-wjYwVm5hX58xQvb173Ma6iE9VzMy1hwu7R2TRTHoJXo=";
- 
-   ldflags = [
-     "-s"
+   vendorHash = null;
