@@ -1,60 +1,50 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/93] python3Packages.fumis: 0.4.0 -> 0.4.1
-Date: Wed, 02 Sep 2026 20:39:32 +0000
-Message-ID: <559280.patch.c475ad2107fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/93] python3Packages.google-genai: 1.67.0 -> 2.16.0
+Date: Wed, 02 Sep 2026 20:39:33 +0000
+Message-ID: <559280.patch.5c99ba61f8b2@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/c475ad2107fb6e843f489f684d10ba48224d3b74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/5c99ba61f8b2a6f39a7a0c4586fe6631c801edc7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-fumis/compare/v0.4.0...v0.4.1
+Diff: https://github.com/googleapis/python-genai/compare/v1.67.0...v2.16.0
 
-Changelog: https://github.com/frenck/python-fumis/releases/tag/v0.4.1
+Changelog: https://github.com/googleapis/python-genai/blob/v2.16.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/fumis/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/google-genai/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fumis/default.nix b/pkgs/development/python-modules/fumis/default.nix
-index 0e1d9c605786..df2b4cee5919 100644
---- a/pkgs/development/python-modules/fumis/default.nix
-+++ b/pkgs/development/python-modules/fumis/default.nix
-@@ -12,7 +12,7 @@
-   pytest-cov-stub,
-   pytestCheckHook,
-   rich,
--  syrupy,
-+  syrupy_6,
-   textual,
-   textual-plotext,
-   typer,
-@@ -21,14 +21,14 @@
+diff --git a/pkgs/development/python-modules/google-genai/default.nix b/pkgs/development/python-modules/google-genai/default.nix
+index 4935f15b8777..722132f57ef2 100644
+--- a/pkgs/development/python-modules/google-genai/default.nix
++++ b/pkgs/development/python-modules/google-genai/default.nix
+@@ -22,14 +22,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "fumis";
--  version = "0.4.0";
-+  version = "0.4.1";
+ buildPythonPackage rec {
+   pname = "google-genai";
+-  version = "1.67.0";
++  version = "2.16.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "frenck";
-     repo = "python-fumis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yh1gxQ8iqHIE/pavzjYUXdaHnnHD0Ae6Yd/Elc/ZNmY=";
-+    hash = "sha256-xW7X6SLVFH8nCRUmABp0Rk+UWM15ODknGsCkCtMYOGs=";
+     owner = "googleapis";
+     repo = "python-genai";
+     tag = "v${version}";
+-    hash = "sha256-1ewVg271kooPkCEtmDm1HHnJY3MkomrXKp1dK9J0RXI=";
++    hash = "sha256-l/vIjWkEFEaPxgVI//3PQ0kSy1waXydbSrOHf6FqFIc=";
    };
  
-   postPatch = ''
-@@ -60,7 +60,7 @@ buildPythonPackage (finalAttrs: {
-     pytest-asyncio
-     pytest-cov-stub
-     pytestCheckHook
--    syrupy
-+    syrupy_6
-   ]
-   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
+   build-system = [
+@@ -40,6 +40,7 @@ buildPythonPackage rec {
+   ];
  
+   pythonRelaxDeps = [
++    "google-auth"
+     "tenacity"
+     "websockets"
+   ];
