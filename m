@@ -1,30 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-patina: 1.9.0 -> 1.10.0
-Date: Wed, 02 Sep 2026 10:57:23 +0000
-Message-ID: <558773.c5508468390@nixpkgs.nixlore.dev>
-In-Reply-To: <558773@nixpkgs.nixlore.dev>
-References: <558773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildMozillaMach, firefox: apply RFC169 terminology
+Date: Wed, 02 Sep 2026 11:06:42 +0000
+Message-ID: <558621.c5508573849@nixpkgs.nixlore.dev>
+In-Reply-To: <558621@nixpkgs.nixlore.dev>
+References: <558621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558773#issuecomment-5508468390
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558621#issuecomment-5508573849
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lubsch wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Lubsch is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Lubsch is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:x: Merge failed with: Error: Pull request Pull request is already merged (#371492)
+Command: `nixpkgs-review pr 558621`
+Commit: `9ea5c54e7d1d2a07ad43231ae1b11e4fd6086a51`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 17 packages built:
+
+- adoptopenjdk-icedtea-web
+- eyewitness
+- firefox-beta-unwrapped
+- firefox-devedition-unwrapped
+- firefox-esr-140-unwrapped
+- firefox-esr-unwrapped (firefox-esr-153-unwrapped)
+- firefox-unwrapped
+- firefoxpwa-unwrapped
+- librewolf-unwrapped
+- nixpkgs-manual
+- python313Packages.helium
+- python314Packages.helium
+- sitespeed-io
+- thunderbird-140-unwrapped (thunderbirdPackages.thunderbird-140)
+- thunderbird-153-unwrapped (thunderbird-esr-unwrapped, thunderbirdPackages.thunderbird-153, thunderbirdPackages.thunderbird-esr)
+- thunderbird-unwrapped (thunderbird-latest-unwrapped, thunderbirdPackages.thunderbird, thunderbirdPackages.thunderbird-latest)
+- zotero
