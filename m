@@ -1,49 +1,72 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] apm-cli: 0.21.0 -> 0.29.0
-Date: Wed, 02 Sep 2026 23:36:23 +0000
-Message-ID: <559322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apm-cli: 0.21.0 -> 0.29.0
+Date: Wed, 02 Sep 2026 23:36:24 +0000
+Message-ID: <559322.patch.bfb94bc0255d@nixpkgs.nixlore.dev>
+In-Reply-To: <559322@nixpkgs.nixlore.dev>
+References: <559322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559322/commits/bfb94bc0255d2997ad7bcdaf431cc7d7c673f080
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/microsoft/apm/blob/refs/tags/v0.29.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559322
-base-commit: 42c32c95bf7aba84e28626448999fabe0dd18b44
+ pkgs/by-name/ap/apm-cli/package.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/ap/apm-cli/package.nix b/pkgs/by-name/ap/apm-cli/package.nix
+index 4730ddb4720a..9c973b4f1349 100644
+--- a/pkgs/by-name/ap/apm-cli/package.nix
++++ b/pkgs/by-name/ap/apm-cli/package.nix
+@@ -6,7 +6,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "apm-cli";
+-  version = "0.21.0";
++  version = "0.29.0";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -15,13 +15,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "microsoft";
+     repo = "apm";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Wotyqsg/1nbjttMk+4wpGK76+kaL7j6oMH61NwsTuNc=";
++    hash = "sha256-0aVqPRRaVjV3qoE+Fh3L98HUmBlAtu3pMiTSxVDj4Ak=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail '"llm-github-models>=0.1.0",' ""
+-  '';
++  pythonRemoveDeps = [
++    # Not in nixpkgs and the game is not worth the candle for this package.
++    "llm-github-models"
++  ];
+ 
+   build-system = with python3Packages; [
+     setuptools
+@@ -33,8 +33,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     filelock
+     gitpython
+     llm
+-    # Not in nixpkgs and the game is not worth the candle for this package.
+-    # llm-github-models
+     python-frontmatter
+     pyyaml
+     requests
+@@ -42,8 +40,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     rich-click
+     ruamel-yaml
+     toml
+-    tomli
++    tomlkit
++    truststore
+     watchdog
++    websockets
+   ];
+ 
+   optional-dependencies = with python3Packages; {
