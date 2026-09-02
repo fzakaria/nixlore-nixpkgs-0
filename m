@@ -1,58 +1,24 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] batman-adv: 2026.2 -> 2026.3
-Date: Wed, 02 Sep 2026 07:58:59 +0000
-Message-ID: <559034.patch.8c5cf58d272c@nixpkgs.nixlore.dev>
-In-Reply-To: <559034@nixpkgs.nixlore.dev>
-References: <559034@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] calamares-nixos-extensions: remove redundant wireplumber default
+Date: Wed, 02 Sep 2026 07:59:24 +0000
+Message-ID: <559035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559034/commits/8c5cf58d272c202d736f7afbfef1f7d1983fc25a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559035
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.open-mesh.org/news/129
-(cherry picked from commit bc047e7d53e90f9de7a67e5137d23ded602c66dc)
----
- pkgs/os-specific/linux/batman-adv/default.nix |  1 +
- pkgs/os-specific/linux/batman-adv/version.nix | 12 +++++++-----
- 2 files changed, 8 insertions(+), 5 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #552797.
 
-diff --git a/pkgs/os-specific/linux/batman-adv/default.nix b/pkgs/os-specific/linux/batman-adv/default.nix
-index 89c7a4dc30f6..97bd265fb667 100644
---- a/pkgs/os-specific/linux/batman-adv/default.nix
-+++ b/pkgs/os-specific/linux/batman-adv/default.nix
-@@ -45,5 +45,6 @@ stdenv.mkDerivation rec {
-       philiptaron
-     ];
-     platforms = with lib.platforms; linux;
-+    broken = lib.versionOlder kernel.version cfg.minKernelVersion;
-   };
- }
-diff --git a/pkgs/os-specific/linux/batman-adv/version.nix b/pkgs/os-specific/linux/batman-adv/version.nix
-index 8f05cf345198..e37fc221b31c 100644
---- a/pkgs/os-specific/linux/batman-adv/version.nix
-+++ b/pkgs/os-specific/linux/batman-adv/version.nix
-@@ -1,14 +1,16 @@
- {
--  version = "2026.2";
-+  version = "2026.3";
-+
-+  minKernelVersion = "5.15";
- 
-   # To get these, run:
-   #
-   # ```
--  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.2/$tool-2026.2.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-+  # for tool in alfred batctl batman-adv; do nix-prefetch-url https://downloads.open-mesh.org/batman/releases/batman-adv-2026.3/$tool-2026.3.tar.gz --type sha256 | xargs nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri; done
-   # ```
-   sha256 = {
--    alfred = "sha256-2ZV0i+X2KkIJFSXMwQLfWsZCGG6bkBRpipVaRGm2m5Y=";
--    batctl = "sha256-wdWAr7Bm0xZcI5tnQwuUxpkyYZwGqQsSlegoy1CBsSI=";
--    batman-adv = "sha256-Thf87SyAlF4iYJvodTRIFzP/G10XBQ3k5PMjwXFBgTU=";
-+    alfred = "sha256-H4FQVIGqSIjpcRazdPKVOqQsJdoQYphGciadxZG7BDE=";
-+    batctl = "sha256-LIRD+uezRxpQCDf4z7vCt7urYC5DzoxhsQBWDewdnuA=";
-+    batman-adv = "sha256-w1JOfY8Uh4agUmVKexCQ45R0bTpx7l1lf5ht168WF2I=";
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559035
+base-commit: c19db427a1fdfc7591c0b0baeb4665dcef2c61da
