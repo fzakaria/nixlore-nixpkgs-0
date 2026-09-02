@@ -1,45 +1,31 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] ocamlPackages.dune-release: remove unused input odoc
-Date: Wed, 02 Sep 2026 05:18:24 +0000
-Message-ID: <559002.patch.c2061ec99fbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] wyrd: only depend on the odoc binary
+Date: Wed, 02 Sep 2026 05:18:25 +0000
+Message-ID: <559002.patch.0d3824d86590@nixpkgs.nixlore.dev>
 In-Reply-To: <559002@nixpkgs.nixlore.dev>
 References: <559002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/c2061ec99fbc9a8230298e51c20ba6b6b3925271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/0d3824d86590dc177919c2e328b504ce0fa0567a
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/dune-release/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/tools/misc/wyrd/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
-index adc9c7a60bb8..7b91e0517790 100644
---- a/pkgs/development/tools/ocaml/dune-release/default.nix
-+++ b/pkgs/development/tools/ocaml/dune-release/default.nix
-@@ -11,7 +11,6 @@
-   rresult,
-   logs,
-   fpath,
--  odoc,
-   opam-format,
-   opam-core,
-   opam-state,
-@@ -60,14 +59,12 @@ buildDunePackage (finalAttrs: {
-     opam-core
-     rresult
-     logs
--    odoc
-     bos
-     yojson
-     astring
-     fpath
+diff --git a/pkgs/tools/misc/wyrd/default.nix b/pkgs/tools/misc/wyrd/default.nix
+index 3590f482aab9..47b47c339eb6 100644
+--- a/pkgs/tools/misc/wyrd/default.nix
++++ b/pkgs/tools/misc/wyrd/default.nix
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper
+     ocamlPackages.findlib
+     ocamlPackages.ocaml
+-    ocamlPackages.odoc
++    (lib.getBin ocamlPackages.odoc)
    ];
-   nativeCheckInputs = [
--    odoc
-     gitMinimal
-   ];
-   checkInputs = [ alcotest ] ++ runtimeInputs;
+ 
+   buildInputs = [
