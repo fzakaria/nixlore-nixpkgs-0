@@ -1,78 +1,61 @@
-From: "Callie Cameron" <callie@calliecameron.com>
+From: "mmanciop" <mmanciop@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] catdoc: switch 'sha256' to 'hash'
-Date: Wed, 02 Sep 2026 09:05:30 +0000
-Message-ID: <559054.patch.6aee981752a8@nixpkgs.nixlore.dev>
-In-Reply-To: <559054@nixpkgs.nixlore.dev>
-References: <559054@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/opentelemetry-collector: validate configs built from settings
+Date: Wed, 02 Sep 2026 09:06:40 +0000
+Message-ID: <559055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559054/commits/6aee981752a8c37fa9132542dd38875d3f1e228c
-X-GitHub-Login: calliecameron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559055
+X-GitHub-Login: mmanciop
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/catdoc/package.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+In the `opentelemetry-collector` package, `validateConfigFile` defaulted to `isStorePath cfg.configFile`, which is false whenever the configuration comes from `settings`, because `configFile` is then null. So the validation added in #392701 never applied to the idiomatic way of configuring the service.
 
-diff --git a/pkgs/by-name/ca/catdoc/package.nix b/pkgs/by-name/ca/catdoc/package.nix
-index 9f3f9022073b..9e9f7bace598 100644
---- a/pkgs/by-name/ca/catdoc/package.nix
-+++ b/pkgs/by-name/ca/catdoc/package.nix
-@@ -11,45 +11,45 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "http://ftp.wagner.pp.ru/pub/catdoc/catdoc-${finalAttrs.version}.tar.gz";
--    sha256 = "514a84180352b6bf367c1d2499819dfa82b60d8c45777432fa643a5ed7d80796";
-+    hash = "sha256-UUqEGANStr82fB0kmYGd+oK2DYxFd3Qy+mQ6XtfYB5Y=";
-   };
- 
-   patches = [
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/01-amd64_fixes.patch";
--      sha256 = "sha256-aIbtmYm291mo4Sfm1KaucnvmUi9RgbXGexInfOQxxug=";
-+      hash = "sha256-aIbtmYm291mo4Sfm1KaucnvmUi9RgbXGexInfOQxxug=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/02-Makefile_fixes.patch";
--      sha256 = "sha256-cOeuAdjD707FEdwep+slzmDcjjF1MDm59E3drv+mWd0=";
-+      hash = "sha256-cOeuAdjD707FEdwep+slzmDcjjF1MDm59E3drv+mWd0=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/03-Type_fixes.patch";
--      sha256 = "sha256-tu34+p0d21w7vjH7WBusfffish3edObqPplKs90Ms9U=";
-+      hash = "sha256-tu34+p0d21w7vjH7WBusfffish3edObqPplKs90Ms9U=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/04-XLS_parsing_improvements.patch";
--      sha256 = "sha256-ePkvLxUE/rA1/iMhX7k2zh91N5zgCgbHo2xlPCVVmCI=";
-+      hash = "sha256-ePkvLxUE/rA1/iMhX7k2zh91N5zgCgbHo2xlPCVVmCI=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/05-CVE-2017-11110.patch";
--      sha256 = "1ljnwvssvzig94hwx8843b88p252ww2lbxh8zybcwr3kwwlcymx7";
-+      hash = "sha256-p1fPKOdzZM6W/wj2RQXnooiL0BoEoc4hSS/+rfXmVtI=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/06-Fix_OLENAMELENGTH.patch";
--      sha256 = "sha256-p64iQlXlhwRjJ4XGyvju+gTSmSOOxOcv4sgzQXGDYsE=";
-+      hash = "sha256-p64iQlXlhwRjJ4XGyvju+gTSmSOOxOcv4sgzQXGDYsE=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/0007-Added-guards-against-a-signed-text-length-when-parsi.patch";
--      sha256 = "sha256-7N5frjh2ggxBhNqumeLW56D/rxINqoO9PRIfqSVIhNw=";
-+      hash = "sha256-7N5frjh2ggxBhNqumeLW56D/rxINqoO9PRIfqSVIhNw=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/0008-Added-a-guard-against-a-product-overflow-when-proces.patch";
--      sha256 = "sha256-Cfo7muRZfyCvZiJ4s9u7+tZKQtCLj/wSQUPz3MWUg4Y=";
-+      hash = "sha256-Cfo7muRZfyCvZiJ4s9u7+tZKQtCLj/wSQUPz3MWUg4Y=";
-     })
-     (fetchpatch {
-       url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/0009-Added-guards-against-invalid-sector-sizes-when-tryin.patch";
--      sha256 = "sha256-TCU+aixaXQolZ6h0QKO0p/mWj6yTFZqfcwVDsaVGl8Q=";
-+      hash = "sha256-TCU+aixaXQolZ6h0QKO0p/mWj6yTFZqfcwVDsaVGl8Q=";
-     })
-   ];
- 
+A configuration generated from `settings` is always a store path and is therefore always available at build time. Only a `configFile` pointing outside the store is not, which is what the original guard was protecting against.
+
+Flipping the default, by itself, would break configurations that inject secrets through confmap providers: `otelcol validate` would resolve `${file:...}` and `${env:...}` references, and those are not readable in a build sandbox, failing with an error like:
+
+```
+  Error: failed to get config: cannot resolve the configuration: unable to
+  read the file file:/var/lib/secrets/dash0-token: open
+  /var/lib/secrets/dash0-token: no such file or directory
+```
+
+This commit introduces the `validateConfigOverrides` option, that passes `--set` arguments to `validate` only. `--set` takes precedence before resolution, so the affected property can be replaced with a literal for validation while the deployed configuration keeps the provider reference.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [X] aarch64-linux
+  - [X] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [X] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559055
+base-commit: ab2c1b9ed105fea891a6b914c445071fd9df822d
