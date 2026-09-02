@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "CouldBeMathijs" <CouldBeMathijs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] trivial-builders: inherit lib functions into global scope
-Date: Mon, 31 Aug 2026 18:06:44 +0000
-Message-ID: <519141.c5482442760@nixpkgs.nixlore.dev>
-In-Reply-To: <519141@nixpkgs.nixlore.dev>
-References: <519141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uemacs: 4.0-unstable-2018-07-19 -> 4.0-unstable-2021-30-03
+Date: Wed, 02 Sep 2026 17:48:50 +0000
+Message-ID: <519291.closed.1788371330@nixpkgs.nixlore.dev>
+In-Reply-To: <519291@nixpkgs.nixlore.dev>
+References: <519291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519141#issuecomment-5482442760
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519291
+X-GitHub-Login: CouldBeMathijs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed merge conflict!
+Closed without merging.
