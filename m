@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 2.1.4 -> 2.1.5
-Date: Wed, 02 Sep 2026 14:41:02 +0000
-Message-ID: <558760.c5511345999@nixpkgs.nixlore.dev>
-In-Reply-To: <558760@nixpkgs.nixlore.dev>
-References: <558760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: add rocm support
+Date: Wed, 02 Sep 2026 15:59:51 +0000
+Message-ID: <558804.c5512466806@nixpkgs.nixlore.dev>
+In-Reply-To: <558804@nixpkgs.nixlore.dev>
+References: <558804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558760#issuecomment-5511345999
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558804#issuecomment-5512466806
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559175
+> You think we should define a local scope?
+
+Definitely not if you ask me. A user reading the code should figure that out by reading the default `config.rocmSupport` value.
