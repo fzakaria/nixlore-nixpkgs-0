@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scaleway-cli: 2.61.0 -> 2.62.0
+Subject: Re: [PATCH 0/1] files-cli: 2.15.448 -> 2.15.455
 Date: Wed, 02 Sep 2026 00:00:15 +0000
-Message-ID: <558792.c5502260170@nixpkgs.nixlore.dev>
-In-Reply-To: <558792@nixpkgs.nixlore.dev>
-References: <558792@nixpkgs.nixlore.dev>
+Message-ID: <558924.c5502260082@nixpkgs.nixlore.dev>
+In-Reply-To: <558924@nixpkgs.nixlore.dev>
+References: <558924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558792#issuecomment-5502260170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558924#issuecomment-5502260082
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
