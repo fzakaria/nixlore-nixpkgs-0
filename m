@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.75 -> 2.0.83
-Date: Wed, 02 Sep 2026 14:23:31 +0000
-Message-ID: <555831.merged.1788359011@nixpkgs.nixlore.dev>
-In-Reply-To: <555831@nixpkgs.nixlore.dev>
-References: <555831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] libmodsecurity: migrate to pcre2
+Date: Wed, 02 Sep 2026 18:01:02 +0000
+Message-ID: <555744.c5514059934@nixpkgs.nixlore.dev>
+In-Reply-To: <555744@nixpkgs.nixlore.dev>
+References: <555744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555831
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555744#issuecomment-5514059934
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1e8af9f47b62415cca5a62a35f63047c9d58885.
+Without this commit, it is impossible to correctly backport update package to latest version.
