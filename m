@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "takeaship" <takeaship@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] expat: 2.8.3 -> 2.8.4
-Date: Wed, 02 Sep 2026 13:47:14 +0000
-Message-ID: <558484.c5510557539@nixpkgs.nixlore.dev>
-In-Reply-To: <558484@nixpkgs.nixlore.dev>
-References: <558484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apm-cli: 0.21.0 -> 0.29.0
+Date: Wed, 02 Sep 2026 14:09:27 +0000
+Message-ID: <558404.rc3914992015@nixpkgs.nixlore.dev>
+In-Reply-To: <558404.rc3914307547@nixpkgs.nixlore.dev>
+References: <558404@nixpkgs.nixlore.dev> <558404.rc3914307547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558484#issuecomment-5510557539
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558404#discussion_r3914992015
+X-GitHub-Login: takeaship
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ap/apm-cli/package.nix b/pkgs/by-name/ap/apm-cli/package.nix
+> @@ -66,12 +79,41 @@ python3Packages.buildPythonApplication (finalAttrs: {
+>      "apm_cli"
+>    ];
+>  
+> +  postInstall = ''
+> +    install -d "$out/share/apm-cli/scripts"
+> +    cp -r scripts/runtime "$out/share/apm-cli/scripts/"
+> +    install -Dm755 scripts/github-token-helper.sh "$out/share/apm-cli/scripts/github-token-helper.sh"
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-558484-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-558484-to-staging-26.05
-git switch --create backport-558484-to-staging-26.05
-git cherry-pick -x 28b73bb5f539323cef267d3d69c02ac59a73ce31
-```
+Thanks! I updated both install commands to use `-t`, avoiding the repeated destination filename.
