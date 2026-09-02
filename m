@@ -1,69 +1,41 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/93] home-assistant-custom-components.powercalc: 1.24.1 -> 1.25.3
-Date: Wed, 02 Sep 2026 20:40:25 +0000
-Message-ID: <559280.patch.481792160cc1@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/93] home-assistant-custom-components.battery_notes: 3.6.0 -> 3.6.3
+Date: Wed, 02 Sep 2026 20:40:26 +0000
+Message-ID: <559280.patch.2a50e126696e@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/481792160cc1053009d391ecb0410b121ae4907c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/2a50e126696eba841090aa8c1f815c7502e6187c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bramstroker/homeassistant-powercalc/compare/v1.24.1...v1.25.3
+Diff: https://github.com/andrew-codechimp/HA-Battery-Notes/compare/3.6.0...3.6.3
 
-Changelog: https://github.com/bramstroker/homeassistant-powercalc/releases/tag/v1.25.3
+Changelog: https://github.com/andrew-codechimp/HA-Battery-Notes/releases/tag/3.6.3
 ---
- .../custom-components/powercalc/package.nix    | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../custom-components/battery_notes/package.nix               | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-index a70060e32936..ac06e3a70bed 100644
---- a/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/powercalc/package.nix
-@@ -7,32 +7,36 @@
-   numpy,
- 
-   # tests
-+  aioresponses,
-+  gitpython,
-   home-assistant,
--  pytestCheckHook,
--  pytest-homeassistant-custom-component,
-+  jsonschema,
-   pytest-freezegun,
--  aioresponses,
-+  pytest-homeassistant-custom-component,
-+  pytestCheckHook,
- }:
- 
+diff --git a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+index 7ae7f8befffb..b368f1af798c 100644
+--- a/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/battery_notes/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "bramstroker";
-   domain = "powercalc";
--  version = "1.24.1";
-+  version = "1.25.3";
+   owner = "andrew-codechimp";
+   domain = "battery_notes";
+-  version = "3.6.0";
++  version = "3.6.3";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = "homeassistant-powercalc";
-     tag = "v${version}";
--    hash = "sha256-sxwaly6JH3oJumcBzvbNPWJZVEuoOejvkaxiGa5fcnk=";
-+    hash = "sha256-Cwg0E0ppk7auAiOb++F56UqEc6cBbGi7fAdFJVn1wbI=";
+     repo = "HA-Battery-Notes";
+     tag = version;
+-    hash = "sha256-YRX7xkKesxURohOcvv4vgjEK3nk5f0jDFuzUEAuEggY=";
++    hash = "sha256-TlrFWmgnvFHAvTiGNXkY2TZOo77yU6eVY0o3WDWNRpI=";
    };
  
-   dependencies = [ numpy ];
- 
-   nativeCheckInputs = [
--    pytest-homeassistant-custom-component
--    pytestCheckHook
-     aioresponses
-+    gitpython
-+    jsonschema
-     pytest-freezegun
-+    pytest-homeassistant-custom-component
-+    pytestCheckHook
-   ]
-   ++ home-assistant.getPackages "camera" home-assistant.python3Packages;
- 
+   # has no tests
