@@ -1,17 +1,16 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "deftdawg" <deftdawg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantor: fix dependencies
-Date: Tue, 01 Sep 2026 09:15:25 +0000
-Message-ID: <544033.c5491721724@nixpkgs.nixlore.dev>
-In-Reply-To: <544033@nixpkgs.nixlore.dev>
-References: <544033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: init at 1.1.1-5
+Date: Wed, 02 Sep 2026 15:37:21 +0000
+Message-ID: <543744.c5512157140@nixpkgs.nixlore.dev>
+In-Reply-To: <543744@nixpkgs.nixlore.dev>
+References: <543744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#issuecomment-5491721724
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543744#issuecomment-5512157140
+X-GitHub-Login: deftdawg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ouch. Should probably add a comment for that then.
-
-Sorry :') But it's fixed now. No need to mention it in the code anymore.
+@cretel let there be Bionic on Linux!  (can do web search tool call after sign-in, no credits required)
+https://github.com/user-attachments/assets/5c09f7c5-e859-43af-893a-2d786c8bb779
