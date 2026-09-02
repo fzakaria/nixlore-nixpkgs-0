@@ -1,36 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texturepacker: 8.2.0 -> 9.0.0
-Date: Wed, 02 Sep 2026 01:24:01 +0000
-Message-ID: <558966.patch.1bfd0b9b9c79@nixpkgs.nixlore.dev>
-In-Reply-To: <558966@nixpkgs.nixlore.dev>
-References: <558966@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] google-chrome: 152.0.7977.64 -> 152.0.7977.75
+Date: Wed, 02 Sep 2026 01:25:55 +0000
+Message-ID: <558967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558966/commits/1bfd0b9b9c79c5e1b6bb7477af0b13ac9bcc3315
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558967
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/texturepacker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #558964.
 
-diff --git a/pkgs/by-name/te/texturepacker/package.nix b/pkgs/by-name/te/texturepacker/package.nix
-index f2759bf502ba..882f7a7ccc75 100644
---- a/pkgs/by-name/te/texturepacker/package.nix
-+++ b/pkgs/by-name/te/texturepacker/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "texturepacker";
--  version = "8.2.0";
-+  version = "9.0.0";
- 
-   src = fetchurl {
-     url = "https://www.codeandweb.com/download/texturepacker/${finalAttrs.version}/TexturePacker-${finalAttrs.version}.deb";
--    hash = "sha256-Nj07U2FK12mx6YK/zAO+GPVxNKNNOFkHMeFI+E9dtdY=";
-+    hash = "sha256-PMzRYfRflI9E1fDtLuTNNm2lgeDmi9VzFTYIK7WxjKU=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558967
+base-commit: 21dbd1cbcd7f9f3327bdfc3773f92912ee7cb9c9
