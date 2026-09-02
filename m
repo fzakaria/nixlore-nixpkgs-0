@@ -1,39 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl2-compat: 2.32.70 -> 2.32.72
-Date: Wed, 02 Sep 2026 20:57:46 +0000
-Message-ID: <559288.patch.ee80cfc3c978@nixpkgs.nixlore.dev>
-In-Reply-To: <559288@nixpkgs.nixlore.dev>
-References: <559288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdigidocpp: 4.5.0 -> 4.5.1
+Date: Wed, 02 Sep 2026 20:59:32 +0000
+Message-ID: <559274.merged.1788382772@nixpkgs.nixlore.dev>
+In-Reply-To: <559274@nixpkgs.nixlore.dev>
+References: <559274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559288/commits/ee80cfc3c9782e079bf9a7014a82f4b47c3dd762
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559274
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/libsdl-org/sdl2-compat/releases/tag/release-2.32.72
----
- pkgs/by-name/sd/sdl2-compat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
-index 5317a4dc030a..4f0220714067 100644
---- a/pkgs/by-name/sd/sdl2-compat/package.nix
-+++ b/pkgs/by-name/sd/sdl2-compat/package.nix
-@@ -30,13 +30,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl2-compat";
--  version = "2.32.70";
-+  version = "2.32.72";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "sdl2-compat";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-IKfcF03I+kCewjdEcw7ANd6sCZvjNksIhBfJan9SSUY=";
-+    hash = "sha256-JuIJbOs+hvkPev/WQobnrsXOvD6eF5V8qpb/vh/LDPk=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 2caba783664040ad026b66382be39b67380b09c3.
