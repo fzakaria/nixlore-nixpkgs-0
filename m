@@ -1,126 +1,30 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] phpPackages.composer: 2.10.2 -> 2.10.3
-Date: Wed, 02 Sep 2026 14:37:43 +0000
-Message-ID: <559143.r5091097592@nixpkgs.nixlore.dev>
-In-Reply-To: <559143@nixpkgs.nixlore.dev>
-References: <559143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] croaring: 5.1.0 -> 5.1.1
+Date: Wed, 02 Sep 2026 14:38:10 +0000
+Message-ID: <559089.c5511299235@nixpkgs.nixlore.dev>
+In-Reply-To: <559089@nixpkgs.nixlore.dev>
+References: <559089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559143#pullrequestreview-5091097592
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559089#issuecomment-5511299235
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Hythera wants to merge this PR.
 
-Looks good.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 559143`
-Commit: `6ae6e7e73893cbdcb5a2751d449b7b9d8ad6eb4b`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 94 packages built:
-
-- adminer
-- agorakit
-- baikal
-- bookstack
-- composer-require-checker
-- davis
-- deployer
-- drupal
-- engelsystem
-- firefly-iii
-- firefly-iii-data-importer
-- flarum
-- grocy
-- invoiceplane
-- kimai
-- laravel
-- librenms
-- movim
-- n98-magerun2
-- paratest
-- part-db
-- pdepend
-- pest
-- phel
-- phpPackages.box (php82Packages.box)
-- php82Packages.castor
-- php82Packages.composer
-- php82Packages.composer-local-repo-plugin
-- php82Packages.cyclonedx-php-composer
-- php82Packages.grumphp
-- php82Packages.phan
-- php82Packages.phing
-- php82Packages.phive
-- php82Packages.php-codesniffer
-- php82Packages.php-cs-fixer
-- php82Packages.php-parallel-lint
-- php82Packages.phpinsights
-- php82Packages.phpmd
-- php82Packages.psalm
-- php83Packages.castor
-- php83Packages.composer
-- php83Packages.composer-local-repo-plugin
-- php83Packages.cyclonedx-php-composer
-- php83Packages.grumphp
-- php83Packages.phan
-- php83Packages.phing
-- php83Packages.phive
-- php83Packages.php-codesniffer
-- php83Packages.php-cs-fixer
-- php83Packages.php-parallel-lint
-- php83Packages.phpinsights
-- php83Packages.phpmd
-- php83Packages.psalm
-- phpPackages.castor (php84Packages.castor)
-- phpPackages.composer (php84Packages.composer)
-- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
-- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
-- phpPackages.grumphp (php84Packages.grumphp)
-- phpPackages.phan (php84Packages.phan)
-- phpPackages.phing (php84Packages.phing)
-- phpPackages.phive (php84Packages.phive)
-- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
-- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
-- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
-- phpPackages.phpinsights (php84Packages.phpinsights)
-- phpPackages.phpmd (php84Packages.phpmd)
-- phpPackages.psalm (php84Packages.psalm)
-- php85Packages.castor
-- php85Packages.composer
-- php85Packages.composer-local-repo-plugin
-- php85Packages.cyclonedx-php-composer
-- php85Packages.grumphp
-- php85Packages.phan
-- php85Packages.phing
-- php85Packages.phive
-- php85Packages.php-codesniffer
-- php85Packages.php-cs-fixer
-- php85Packages.php-parallel-lint
-- php85Packages.phpinsights
-- php85Packages.phpmd
-- php85Packages.psalm
-- phpactor
-- phpdocumentor
-- phpunit
-- pixelfed
-- postfixadmin
-- pretty-php
-- psysh
-- roave-backward-compatibility-check
-- robo
-- snipe-it
-- speedtest-tracker
-- strichliste
-- vimPlugins.phpactor
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
