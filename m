@@ -1,93 +1,36 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/check-target-branch-policy: add exemption for kernels
-Date: Wed, 02 Sep 2026 23:00:02 +0000
-Message-ID: <559316.patch.5a4d138f793e@nixpkgs.nixlore.dev>
-In-Reply-To: <559316@nixpkgs.nixlore.dev>
-References: <559316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xeus-cpp: fix on darwin
+Date: Wed, 02 Sep 2026 23:01:11 +0000
+Message-ID: <559313.c5517612270@nixpkgs.nixlore.dev>
+In-Reply-To: <559313@nixpkgs.nixlore.dev>
+References: <559313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559316/commits/5a4d138f793e25c6a108a4ccdf9bc442d58003c5
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559313#issuecomment-5517612270
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kernel updates go to staging-nixos, they shouldn't be flagged
----
- .../check-target-branch-policy.test.ts        | 30 +++++++++++++++++--
- .../check-target-branch-policy.ts             |  5 +++-
- 2 files changed, 31 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/ci/github-script/check-target-branch-policy.test.ts b/ci/github-script/check-target-branch-policy.test.ts
-index 008b88c97524..1dd5d28e768f 100644
---- a/ci/github-script/check-target-branch-policy.test.ts
-+++ b/ci/github-script/check-target-branch-policy.test.ts
-@@ -161,7 +161,31 @@ const cases: Array<{
-     expected: 'mass-rebuild',
-   },
-   {
--    name: 'kernel exemption suppresses a possible mass rebuild',
-+    name: 'kernels-org exemption suppresses a possible mass rebuild',
-+    facts: {
-+      maxRebuildCount: 999,
-+      onlyChangedFile: 'pkgs/os-specific/linux/kernel/kernels-org.json',
-+    },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'kernels-org exemption suppresses a definite mass rebuild',
-+    facts: {
-+      maxRebuildCount: 1000,
-+      onlyChangedFile: 'pkgs/os-specific/linux/kernel/kernels-org.json',
-+    },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'kernels-org exemption suppresses a NixOS test rebuild',
-+    facts: {
-+      rebuildsAllTests: true,
-+      onlyChangedFile: 'pkgs/os-specific/linux/kernel/kernels-org.json',
-+    },
-+    expected: 'dismiss',
-+  },
-+  {
-+    name: 'xanmod kernel exemption suppresses a possible mass rebuild',
-     facts: {
-       maxRebuildCount: 999,
-       onlyChangedFile: 'pkgs/os-specific/linux/kernel/xanmod-kernels.nix',
-@@ -169,7 +193,7 @@ const cases: Array<{
-     expected: 'dismiss',
-   },
-   {
--    name: 'kernel exemption suppresses a definite mass rebuild',
-+    name: 'xanmod kernel exemption suppresses a definite mass rebuild',
-     facts: {
-       maxRebuildCount: 1000,
-       onlyChangedFile: 'pkgs/os-specific/linux/kernel/xanmod-kernels.nix',
-@@ -177,7 +201,7 @@ const cases: Array<{
-     expected: 'dismiss',
-   },
-   {
--    name: 'kernel exemption suppresses a NixOS test rebuild',
-+    name: 'xanmod kernel exemption suppresses a NixOS test rebuild',
-     facts: {
-       rebuildsAllTests: true,
-       onlyChangedFile: 'pkgs/os-specific/linux/kernel/xanmod-kernels.nix',
-diff --git a/ci/github-script/check-target-branch-policy.ts b/ci/github-script/check-target-branch-policy.ts
-index 288fdeecdf4d..a5367ded6925 100644
---- a/ci/github-script/check-target-branch-policy.ts
-+++ b/ci/github-script/check-target-branch-policy.ts
-@@ -62,9 +62,12 @@ export function evaluateTargetBranchPolicy({
-     shouldCheckNixosRebuild,
-   } = getTargetBranchPolicy({ base, head })
- 
-+  // https://github.com/NixOS/nixpkgs/pull/553786#issuecomment-5510286851
-+  // kernels-org should go to staging-nixos (or master) and staging-nixos-xx.xx (or release-xx.xx) when backported
-   // https://github.com/NixOS/nixpkgs/pull/521157
--  // These should go to master and release-xx.xx when backported
-+  // xanmod should go to master and release-xx.xx when backported
-   const isExemptKernelUpdate =
-+    onlyChangedFile === 'pkgs/os-specific/linux/kernel/kernels-org.json' ||
-     onlyChangedFile === 'pkgs/os-specific/linux/kernel/xanmod-kernels.nix'
- 
-   // https://github.com/NixOS/nixpkgs/pull/483194#issuecomment-3793393218
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559313`
+Commit: `5b51531cbb23040f02b86a5ee083726016e1a4df`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cpp-interop
+- xeus-cpp
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cpp-interop
+- xeus-cpp
