@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elogind: 255.5 -> 255.27
-Date: Wed, 02 Sep 2026 01:16:48 +0000
-Message-ID: <549993.merged.1788311808@nixpkgs.nixlore.dev>
-In-Reply-To: <549993@nixpkgs.nixlore.dev>
-References: <549993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librenms: 26.6.1 -> 26.7.0
+Date: Wed, 02 Sep 2026 10:24:58 +0000
+Message-ID: <549962.c5508104680@nixpkgs.nixlore.dev>
+In-Reply-To: <549962@nixpkgs.nixlore.dev>
+References: <549962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549993
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549962#issuecomment-5508104680
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cae8e344f72fdb8fcf5bc67fad136af9b2f387ed.
+Backport for https://github.com/NixOS/nixpkgs/issues/559069
