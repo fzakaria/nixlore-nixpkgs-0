@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openexr: init at 3.4.13
-Date: Mon, 31 Aug 2026 20:05:26 +0000
-Message-ID: <546021.merged.1788206726@nixpkgs.nixlore.dev>
-In-Reply-To: <546021@nixpkgs.nixlore.dev>
-References: <546021@nixpkgs.nixlore.dev>
+Subject: Re: libssh2: security issues <= 1.11.1 (end of July 2026)
+Date: Wed, 02 Sep 2026 14:33:26 +0000
+Message-ID: <545668.closed.1788359606@nixpkgs.nixlore.dev>
+In-Reply-To: <545668@nixpkgs.nixlore.dev>
+References: <545668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546021
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/545668
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01352ea51516c6ec2d0dfcea200e885bb9d74449.
+Closed.
