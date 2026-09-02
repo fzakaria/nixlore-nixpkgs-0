@@ -1,29 +1,30 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.notmuch-nvim: init at 0.4.0
-Date: Wed, 02 Sep 2026 20:22:15 +0000
-Message-ID: <559197.rc3918296402@nixpkgs.nixlore.dev>
-In-Reply-To: <559197.rc3918194093@nixpkgs.nixlore.dev>
-References: <559197@nixpkgs.nixlore.dev> <559197.rc3918194093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regclient: 0.11.5 -> 0.11.6
+Date: Wed, 02 Sep 2026 20:22:24 +0000
+Message-ID: <559253.c5515867229@nixpkgs.nixlore.dev>
+In-Reply-To: <559253@nixpkgs.nixlore.dev>
+References: <559253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559197#discussion_r3918296402
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559253#issuecomment-5515867229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-> @@ -3161,6 +3167,26 @@ assertNoAdditions {
-> [...]
-> +      pandoc
-> +      zip
-> +    ];
-> +
-> +    postPatch = ''
-> +      substituteInPlace lua/notmuch/cnotmuch.lua \
-> +        --replace 'local nm = ffi.load("notmuch")' 'local nm = ffi.load("${notmuch}/lib/libnotmuch.so")'
-> +    '';
+@maxbrunet wants to merge this PR.
 
-> .so breaks on Darwin, so you should use stdenv.hostPlatform.extensions.sharedLibrary (Darwin uses .dylib)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: maxbrunet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: maxbrunet is a maintainer of all touched packages on the master branch.
 
-Neovim loads `.so` on darwin, though. This has come up before. (I didn't test this particular library, though... just know from work on other plugins)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
