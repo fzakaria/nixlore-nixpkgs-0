@@ -1,62 +1,65 @@
 From: "Mish Ushakov" <10400064+mishushakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.protobuf-py: init at 0.1.1
-Date: Wed, 02 Sep 2026 23:15:44 +0000
-Message-ID: <559318.patch.72683396a487@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.connectrpc: init at 0.11.1
+Date: Wed, 02 Sep 2026 23:15:45 +0000
+Message-ID: <559318.patch.be1591fcd6cc@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/72683396a4873477fc7109852d5a0127a6899a18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/be1591fcd6ccab22e0d3d0d9aeeb200410211c1a
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Buf's idiomatic Protocol Buffers runtime for Python, required by connectrpc
-and the E2B Python SDK.
-
-Fetched from PyPI because upstream has no tag for this release; its only tag
-is v0.2.0, which neither connectrpc nor e2b accepts yet.
+Connect RPC runtime for Python, required by the E2B Python SDK.
 
 Assisted-by: Claude Code (Claude Opus 5)
 ---
- .../python-modules/protobuf-py/default.nix    | 51 +++++++++++++++++++
+ .../python-modules/connectrpc/default.nix     | 78 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/protobuf-py/default.nix
+ 2 files changed, 80 insertions(+)
+ create mode 100644 pkgs/development/python-modules/connectrpc/default.nix
 
-diff --git a/pkgs/development/python-modules/protobuf-py/default.nix b/pkgs/development/python-modules/protobuf-py/default.nix
+diff --git a/pkgs/development/python-modules/connectrpc/default.nix b/pkgs/development/python-modules/connectrpc/default.nix
 new file mode 100644
-index 000000000000..8a01100ac9c5
+index 000000000000..48b39ddc61c9
 --- /dev/null
-+++ b/pkgs/development/python-modules/protobuf-py/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/connectrpc/default.nix
+@@ -0,0 +1,78 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +
 +  # build-system
 +  uv-build,
 +
 +  # dependencies
-+  protobuf-py-ext,
++  protobuf-py,
++  pyqwest,
++
++  # tests
++  asgiref,
++  brotli,
++  protobuf,
++  pytest-asyncio,
++  pytest-timeout,
++  pytestCheckHook,
++  zstandard,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "protobuf-py";
-+  # connectrpc requires this exact version and e2b requires <0.2; bump all three
-+  # together.
-+  version = "0.1.1";
++  pname = "connectrpc";
++  version = "0.11.1";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
-+  # No tag on GitHub for this release: bufbuild/protobuf-py's only tag is v0.2.0,
-+  # which connectrpc (`protobuf-py==0.1.1`) and e2b (`<0.2`) do not accept yet.
-+  src = fetchPypi {
-+    pname = "protobuf_py";
-+    inherit (finalAttrs) version;
-+    hash = "sha256-a9CKxNjxZhllu+JoVCnXkENwTN0e5yCnqJYXMxdCJAs=";
++  src = fetchFromGitHub {
++    owner = "connectrpc";
++    repo = "connect-py";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Z0ltm1HZH2hFhKiAMaaoz9EVqzbxASLZ6wRpQx9XU0Q=";
 +  };
 +
 +  build-system = [
@@ -64,34 +67,54 @@ index 000000000000..8a01100ac9c5
 +  ];
 +
 +  dependencies = [
-+    protobuf-py-ext
++    # Upstream pins protobuf-py to this exact version; bump the two together.
++    protobuf-py
++    pyqwest
 +  ];
 +
-+  pythonImportsCheck = [ "protobuf" ];
++  # The top-level module only re-exports __version__, so import the submodules
++  # that actually pull in pyqwest and protobuf.
++  pythonImportsCheck = [
++    "connectrpc.client"
++    "connectrpc.server"
++  ];
 +
-+  # The test suite is not part of the PyPI sdist and there is no git tag for this
-+  # release. Note that protobuf swallows an ImportError from protobuf_ext and
-+  # falls back to pure Python, so a broken accelerator would not surface here —
-+  # protobuf-py-ext's own pythonImportsCheck is what guards that.
-+  doCheck = false;
++  nativeCheckInputs = [
++    asgiref
++    brotli
++    # connectrpc.compat bridges to google's protobuf runtime.
++    protobuf
++    pytest-asyncio
++    pytest-timeout
++    pytestCheckHook
++    zstandard
++  ];
++
++  disabledTestPaths = [
++    # Drives the example Flask app from the unpublished `example` workspace member.
++    "test/test_example.py"
++    # Needs `pyvoy`, which is not packaged in nixpkgs.
++    "test/test_grpc.py"
++  ];
 +
 +  meta = {
-+    description = "Idiomatic Protocol Buffers for Python";
-+    homepage = "https://github.com/bufbuild/protobuf-py";
++    description = "Server and client runtime library for Connect RPC";
++    homepage = "https://github.com/connectrpc/connect-py";
++    changelog = "https://github.com/connectrpc/connect-py/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ mishushakov ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 97fd505567bd..ae7a1e50efe0 100644
+index ae7a1e50efe0..1f64756574ea 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13972,6 +13972,8 @@ self: super: with self; {
-   # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
-   protobuf = protobuf7;
+@@ -3593,6 +3593,8 @@ self: super: with self; {
  
-+  protobuf-py = callPackage ../development/python-modules/protobuf-py { };
+   connection-pool = callPackage ../development/python-modules/connection-pool { };
+ 
++  connectrpc = callPackage ../development/python-modules/connectrpc { };
 +
-   protobuf-py-ext = callPackage ../development/python-modules/protobuf-py-ext { };
+   connexion = callPackage ../development/python-modules/connexion { };
  
-   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
+   connio = callPackage ../development/python-modules/connio { };
