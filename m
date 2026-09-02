@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-mcbopomofo: 3.0 -> 3.1
-Date: Wed, 02 Sep 2026 08:05:04 +0000
-Message-ID: <558949.c5506471857@nixpkgs.nixlore.dev>
-In-Reply-To: <558949@nixpkgs.nixlore.dev>
-References: <558949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.6.6 -> 4.6.7
+Date: Wed, 02 Sep 2026 08:05:40 +0000
+Message-ID: <558824.rc3912021886@nixpkgs.nixlore.dev>
+In-Reply-To: <558824.patch.dac363921aca@nixpkgs.nixlore.dev>
+References: <558824@nixpkgs.nixlore.dev> <558824.patch.dac363921aca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558949#issuecomment-5506471857
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558824#discussion_r3912021886
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shiphan wants to merge this PR.
+> diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
+> @@ -6,14 +6,14 @@
+> [...]
+>      owner = "mastodon";
+>      repo = "mastodon";
+>      rev = "v${version}";
+> -    hash = "sha256-V/mhT11IJ60kT7Q1dP17XOEUIVGNuJoitseDBX1sbjI=";
+> +    hash = "sha256-gSJXe4/uRYYKQTmjMirD2uFA7ymRl2LQP6VHt8nBD9k=";
+>      passthru = {
+>        inherit version;
+>        yarnHash = "sha256-VlOG91ZuO+1UXTbtwIrYUbqHjmSfPSfLhrf4TxCJqJ0=";
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Shiphan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Shiphan is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+oh yeah, the patch must be removed. I only tested this on stable and thought that was due to our backporting there.
