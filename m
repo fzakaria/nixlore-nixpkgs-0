@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jsonschema-cli: 0.50.1 -> 0.52.1
-Date: Wed, 02 Sep 2026 06:41:22 +0000
-Message-ID: <558942.c5505573085@nixpkgs.nixlore.dev>
-In-Reply-To: <558942@nixpkgs.nixlore.dev>
-References: <558942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest: 154.0 -> 155.0
+Date: Wed, 02 Sep 2026 06:43:53 +0000
+Message-ID: <558953.merged.1788331433@nixpkgs.nixlore.dev>
+In-Reply-To: <558953@nixpkgs.nixlore.dev>
+References: <558953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558942#issuecomment-5505573085
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558953
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 904a9995b220607c4df10cf1d64e435a122ae70e.
