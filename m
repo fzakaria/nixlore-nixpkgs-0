@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mkannwischer" <mkannwischer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-pooldose: 0.9.9 -> 0.9.11
-Date: Wed, 02 Sep 2026 03:32:11 +0000
-Message-ID: <558983.merged.1788319931@nixpkgs.nixlore.dev>
-In-Reply-To: <558983@nixpkgs.nixlore.dev>
-References: <558983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hol_light: 0-unstable-2026-05-19 -> 0-unstable-2026-09-02
+Date: Wed, 02 Sep 2026 03:37:16 +0000
+Message-ID: <558980.c5503945985@nixpkgs.nixlore.dev>
+In-Reply-To: <558980@nixpkgs.nixlore.dev>
+References: <558980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558983
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558980#issuecomment-5503945985
+X-GitHub-Login: mkannwischer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d782a6f1c51703648b93ecd8dd17a50dbb5fd1b.
+Sorry, that was the wrong force push, so Github closed this PR.
+Re-opened it here: https://github.com/NixOS/nixpkgs/pull/558986
