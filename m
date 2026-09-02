@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zigbee2mqtt: 2.13.0 -> 2.14.0
-Date: Wed, 02 Sep 2026 18:01:55 +0000
-Message-ID: <558883.c5514071046@nixpkgs.nixlore.dev>
-In-Reply-To: <558883@nixpkgs.nixlore.dev>
-References: <558883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnftnl: 1.3.1 -> 1.3.2, nftables: 1.1.6 -> 1.1.7
+Date: Wed, 02 Sep 2026 18:03:42 +0000
+Message-ID: <558910.r5093326639@nixpkgs.nixlore.dev>
+In-Reply-To: <558910@nixpkgs.nixlore.dev>
+References: <558910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558883#issuecomment-5514071046
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558910#pullrequestreview-5093326639
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559222
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
