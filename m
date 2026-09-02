@@ -1,40 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.alibabacloud-vpc20160428: 7.1.6 -> 7.2.0
-Date: Wed, 02 Sep 2026 18:09:41 +0000
-Message-ID: <559224.patch.e0fce8034884@nixpkgs.nixlore.dev>
-In-Reply-To: <559224@nixpkgs.nixlore.dev>
-References: <559224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinygo: 0.41.1 -> 0.42.0
+Date: Wed, 02 Sep 2026 18:10:01 +0000
+Message-ID: <559061.rc3917202841@nixpkgs.nixlore.dev>
+In-Reply-To: <559061.patch.7e9986f1e056@nixpkgs.nixlore.dev>
+References: <559061@nixpkgs.nixlore.dev> <559061.patch.7e9986f1e056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559224/commits/e0fce8034884c23395748d2d185ba11f9efc0fb9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559061#discussion_r3917202841
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/alibabacloud-vpc20160428/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ti/tinygo/package.nix b/pkgs/by-name/ti/tinygo/package.nix
+> @@ -1,11 +1,11 @@
+>  {
+>    stdenv,
+>    lib,
+> -  buildGo126Module,
+> +  buildGo127Module,
+>    fetchFromGitHub,
+>    makeWrapper,
+>    llvmPackages_20,
 
-diff --git a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-index d8b6dce29b62..6dc483cd634a 100644
---- a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-vpc20160428";
--  version = "7.1.6";
-+  version = "7.2.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "alibabacloud_vpc20160428";
-     inherit (finalAttrs) version;
--    hash = "sha256-EJE/0D1EJdDK6A7FpJo72m/QmkzFwRDUHE90vb6AmYA=";
-+    hash = "sha256-7z9ISKULT4/Cjssv7S6jt/qeXXbNNuYCqgwciMethvo=";
-   };
- 
-   build-system = [ setuptools ];
+```suggestion
+  llvmPackages_22,
+```
+changelog says that llvm 22 is now supported. in the spirit of keeping up-to-date, maybe we want to update here as well?
