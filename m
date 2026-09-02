@@ -1,81 +1,63 @@
-From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/63] nixos-rebuild-ng: refactor Profile model
+Subject: [PATCH 1/1] phpPackages.composer: 2.10.2 -> 2.10.3
 Date: Wed, 02 Sep 2026 13:16:19 +0000
-Message-ID: <559141.patch.2420dbadd28a@nixpkgs.nixlore.dev>
-In-Reply-To: <559141@nixpkgs.nixlore.dev>
-References: <559141@nixpkgs.nixlore.dev>
+Message-ID: <559143.patch.6ae6e7e73893@nixpkgs.nixlore.dev>
+In-Reply-To: <559143@nixpkgs.nixlore.dev>
+References: <559143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559141/commits/2420dbadd28a10346c35f5894c8a757a6abe7e84
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559143/commits/6ae6e7e73893cbdcb5a2751d449b7b9d8ad6eb4b
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../src/nixos_rebuild/models.py                | 18 ++++++++++++------
- .../nixos-rebuild-ng/src/nixos_rebuild/nix.py  |  6 +++---
- .../nixos-rebuild-ng/src/tests/test_models.py  |  5 +++++
- 3 files changed, 20 insertions(+), 9 deletions(-)
+https://redirect.github.com/composer/composer/releases/tag/2.10.3
 
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-index ad0aa384d02c..56aecb868bb6 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/models.py
-@@ -205,11 +205,17 @@ class Profile:
-     name: str
-     path: Path
+Fixes CVE-2026-59944 and GHSA-rvx4-ffvw-m9q3.
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+(cherry picked from commit 48560ea7771148b7bcecafb247eeab16b8e2d870)
+---
+ pkgs/development/php-packages/composer/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 1cb71c9ee229..4084934a6698 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -13,14 +13,14 @@
+ }:
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "composer";
+-  version = "2.10.2";
++  version = "2.10.3";
+   __structuredAttrs = true;
  
-+    @classmethod
-+    def _is_custom_name(cls, name: str) -> bool:
-+        return name != "system"
-+
-     @classmethod
-     def from_arg(cls, name: str) -> Self:
--        match name:
--            case "system":
--                return cls(name, Path("/nix/var/nix/profiles/system"))
--            case _:
--                path = Path("/nix/var/nix/profiles/system-profiles") / name
--                return cls(name, path)
-+        if cls._is_custom_name(name):
-+            path = Path("/nix/var/nix/profiles/system-profiles") / name
-+            return cls(name, path)
-+        else:
-+            return cls(name, Path("/nix/var/nix/profiles/system"))
-+
-+    def is_custom(self) -> bool:
-+        return self._is_custom_name(self.name)
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-index bf3bb9046d28..40cd1ad9e345 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/nixos_rebuild/nix.py
-@@ -690,9 +690,9 @@ def set_profile(
-             ).strip()
-             raise NixOSRebuildError(msg)
+   src = fetchFromGitHub {
+     owner = "composer";
+     repo = "composer";
+     tag = finalAttrs.version;
+-    hash = "sha256-LKC4ogBHArE1wceY5hClVC2H9J8Hx98hlaV8GZEdt8c=";
++    hash = "sha256-f2IaOS8hONZpQjUhlygdHzNKPBQ7T1iMzLsFuQQKlcw=";
+   };
  
--    # Using custom profile, the target profile directory may not exist so we
--    # need to create it first
--    if profile.name != "system":
-+    if profile.is_custom():
-+        # Using custom profile, the target profile directory may not exist yet,
-+        # so we need to create it first
-         run_wrapper(
-             ["mkdir", "-p", profile.path.parent],
-             remote=target_host,
-diff --git a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
-index 2be7e0af7c6d..b2bd2702cd6a 100644
---- a/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
-+++ b/pkgs/by-name/ni/nixos-rebuild-ng/src/tests/test_models.py
-@@ -217,6 +217,11 @@ def test_profile_from_arg() -> None:
-     )
+   nativeBuildInputs = [
+@@ -34,7 +34,7 @@ php.buildComposerProject2 (finalAttrs: {
+     inherit (finalAttrs.passthru) pharHash;
+   };
  
+-  vendorHash = "sha256-0reKbGJEFJTQ2XnfsGij7nWICURLEHWJxjsYzanHpgs=";
++  vendorHash = "sha256-zyHcFkBTCy68hP9yt3clTE5WcOae9VTIPbdgeCArtag=";
  
-+def test_profile_is_custom() -> None:
-+    assert not m.Profile("system", Path()).is_custom()
-+    assert m.Profile("something", Path()).is_custom()
-+
-+
- def test_grouped_nix_args_flake_build_flags() -> None:
-     """Test that flake_build_flags excludes evaluation-only flags."""
-     from argparse import Namespace
+   postInstall = ''
+     wrapProgram $out/bin/composer \
+@@ -56,7 +56,7 @@ php.buildComposerProject2 (finalAttrs: {
+   # use together with the version from this package to keep the
+   # bootstrap phar file up-to-date together with the end user composer
+   # package.
+-  passthru.pharHash = "sha256-XucSX4owo00kbO/cC8hbing7KPKuyWiZQRhRI1DSgCc=";
++  passthru.pharHash = "sha256-ei03nVuP/aoChYDvJklMNtL+70sXjT3RRzpNvF4XyNY=";
+ 
+   meta = {
+     changelog = "https://github.com/composer/composer/releases/tag/${finalAttrs.version}";
