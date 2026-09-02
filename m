@@ -1,45 +1,45 @@
 From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/17] fishPlugins.fifc: modernize
-Date: Wed, 02 Sep 2026 15:52:25 +0000
-Message-ID: <559194.patch.dea30c69592e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/17] fishPlugins.fish-bd: modernize
+Date: Wed, 02 Sep 2026 15:52:26 +0000
+Message-ID: <559194.patch.b1ffb9f0edd1@nixpkgs.nixlore.dev>
 In-Reply-To: <559194@nixpkgs.nixlore.dev>
 References: <559194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559194/commits/dea30c69592edcd3d38dd91e1ea8489fec8e1a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559194/commits/b1ffb9f0edd1dee39c0c0b9095956a7a4a772bf8
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/fish/plugins/fifc.nix | 6 +++---
+ pkgs/shells/fish/plugins/fish-bd.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/shells/fish/plugins/fifc.nix b/pkgs/shells/fish/plugins/fifc.nix
-index b216453d52d3..d3735905ed2a 100644
---- a/pkgs/shells/fish/plugins/fifc.nix
-+++ b/pkgs/shells/fish/plugins/fifc.nix
-@@ -3,14 +3,14 @@
-   buildFishPlugin,
+diff --git a/pkgs/shells/fish/plugins/fish-bd.nix b/pkgs/shells/fish/plugins/fish-bd.nix
+index 154fc6213389..8f2ff58a5cfe 100644
+--- a/pkgs/shells/fish/plugins/fish-bd.nix
++++ b/pkgs/shells/fish/plugins/fish-bd.nix
+@@ -4,14 +4,14 @@
    fetchFromGitHub,
+   gitUpdater,
  }:
 -buildFishPlugin rec {
 +buildFishPlugin (finalAttrs: {
-   pname = "fifc";
-   version = "0.3.4";
+   pname = "fish-bd";
+   version = "1.3.3";
  
    src = fetchFromGitHub {
-     owner = "gazorby";
-     repo = "fifc";
+     owner = "0rax";
+     repo = "fish-bd";
 -    rev = "v${version}";
 +    rev = "v${finalAttrs.version}";
-     hash = "sha256-huBcOdjiRztGyqcMX4vnrr8lLjtWBcCYvBLXr1JNNQs=";
+     hash = "sha256-GeWjoakXa0t2TsMC/wpLEmsSVGhHFhBVK3v9eyQdzv0=";
    };
  
-@@ -20,4 +20,4 @@ buildFishPlugin rec {
+@@ -23,4 +23,4 @@ buildFishPlugin rec {
      license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ hmajid2301 ];
+     maintainers = with lib.maintainers; [ anomalocaris ];
    };
 -}
 +})
