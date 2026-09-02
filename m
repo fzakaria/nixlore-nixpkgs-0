@@ -1,60 +1,30 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] harlequin: 2.12.2 -> 2.13.0
-Date: Wed, 02 Sep 2026 21:18:36 +0000
-Message-ID: <559291.patch.610a93b2d55a@nixpkgs.nixlore.dev>
-In-Reply-To: <559291@nixpkgs.nixlore.dev>
-References: <559291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] espanso: 1.4.0 -> 1.4.1
+Date: Wed, 02 Sep 2026 21:22:46 +0000
+Message-ID: <559275.rc3918802524@nixpkgs.nixlore.dev>
+In-Reply-To: <559275.rc3918491436@nixpkgs.nixlore.dev>
+References: <559275@nixpkgs.nixlore.dev> <559275.rc3918491436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559291/commits/610a93b2d55a19f1e7c4997afdbe4f8b80bf7bac
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559275#discussion_r3918802524
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tconbeer/harlequin/compare/v2.12.2...v2.13.0
+> diff --git a/pkgs/by-name/es/espanso/package.nix b/pkgs/by-name/es/espanso/package.nix
+> @@ -95,6 +96,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>        substituteInPlace scripts/create_bundle.sh \
+>          --replace-fail target/mac/ $out/Applications/ \
+>          --replace-fail /bin/echo ${coreutils}/bin/echo
+> +      patchShebangs scripts/create_bundle.sh
 
-Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.13.0
----
- pkgs/by-name/ha/harlequin/package.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+great q! I did this because it's what is in the espanso/espanso repo's [nix package builder](https://github.com/espanso/espanso/blob/v2.4.1/nix/espanso.nix). I did not know it had been removed from this package (didn't think to look this was my first experience with espanso).
 
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index 59dc55a28a99..2f8e3ef95d11 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -13,7 +13,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "harlequin";
--  version = "2.12.2";
-+  version = "2.13.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -21,9 +21,15 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "tconbeer";
-     repo = "harlequin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-IJeJMIB1+8/1p+ZhUf/EHm+zwsB8n5YRIHfd+a/WjQk=";
-+    hash = "sha256-l8iLRLHf5m5ULClRtR+x0IJ3s/8NY5hVWFCODYhCcEo=";
-   };
- 
-+  postPatch =
-+    # The fake `ssh` client used by the ssh tests has a `/usr/bin/env` shebang
-+    ''
-+      patchShebangs tests/data/unit_tests/ssh/ssh
-+    '';
-+
-   build-system = with python3Packages; [ hatchling ];
- 
-   nativeBuildInputs = [ glibcLocales ];
-@@ -106,6 +112,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "tests/unit_tests/test_publish_artifacts.py"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "SQL IDE for Your Terminal";
-     homepage = "https://harlequin.sh";
+I see in https://github.com/NixOS/nixpkgs/pull/443247#pullrequestreview-3332037151 you recommended removing them. I'll do so, was going to test on aarch64-darwin next but I'll test on it without these lines as it was previously removed.
+
+Update incoming.
+
+--edit--
+
+Updated.
