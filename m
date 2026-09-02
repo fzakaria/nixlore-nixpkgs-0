@@ -1,19 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "alexeyabel" <alexeyabel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/polkit: allow devices: yubico and fprintd
-Date: Wed, 02 Sep 2026 11:25:07 +0000
-Message-ID: <558856.r5088944176@nixpkgs.nixlore.dev>
-In-Reply-To: <558856@nixpkgs.nixlore.dev>
-References: <558856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add open-knowledge
+Date: Wed, 02 Sep 2026 11:46:18 +0000
+Message-ID: <558891.c5509011211@nixpkgs.nixlore.dev>
+In-Reply-To: <558891@nixpkgs.nixlore.dev>
+References: <558891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558856#pullrequestreview-5088944176
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558891#issuecomment-5509011211
+X-GitHub-Login: alexeyabel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff looks good, could you check the AI Policy?
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+I will try to add the desktop app instead.
