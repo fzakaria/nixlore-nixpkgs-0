@@ -1,52 +1,40 @@
-From: "Konrad Malik" <konrad.malik@gmail.com>
+From: "Adib Hanna" <adibhanna@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] mise: 2026.8.3 -> 2026.8.6
-Date: Wed, 02 Sep 2026 23:15:19 +0000
-Message-ID: <559318.patch.9a9505982ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] zennotes-desktop: 2.28.2 -> 2.29.0
+Date: Wed, 02 Sep 2026 23:15:20 +0000
+Message-ID: <559318.patch.bced4e1ebb61@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/9a9505982ad71f898bb918c974521225ff0c5f8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/bced4e1ebb6139f8d8bae383cf4160ada0d1552f
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mise/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/ze/zennotes-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index f2fd4bb04d82..39253c125873 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -22,16 +22,16 @@
+diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
+index 79a8898abce6..045bb3cf4626 100644
+--- a/pkgs/by-name/ze/zennotes-desktop/package.nix
++++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
+@@ -13,14 +13,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mise";
--  version = "2026.8.3";
-+  version = "2026.8.6";
+ buildNpmPackage (finalAttrs: {
+   pname = "zennotes-desktop";
+-  version = "2.28.2";
+-  npmDepsHash = "sha256-t0+Z6kDPRa5wCxkmQfzzXS0Y22s9w8vNXYaxrYlf3+Y=";
++  version = "2.29.0";
++  npmDepsHash = "sha256-Hml6oEZxNY6jK+dEDeA6KxfWa7k3/iqkUtlGRwHkO7U=";
  
    src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
+     owner = "ZenNotes";
+     repo = "zennotes";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-tYn54Loo3sSEgRhgu1g5m/t5qL+EKQnvrnfHCuDDbyY=";
-+    hash = "sha256-dm+cIb6i+npYSIUfxaEi3ohumeT9lXXlQwYREndwZFE=";
+-    hash = "sha256-kSjCuKYbUaKtCqSTelJ02yO7FMgeTnChItNK1oaAIxc=";
++    hash = "sha256-naLrqLe5ED5c9OWBAlyP+1ar8wrcAxCEVaAsRDnQpgs=";
    };
  
--  cargoHash = "sha256-fzZswzDMIKMx7R53Jxc9m/7I8Bcd2fdPJKmHsjWFqhw=";
-+  cargoHash = "sha256-VzRNo2fa4n4oOw27itjFebKpIhSdm8UmI/xdBBJIh9g=";
- 
-   nativeBuildInputs = [
-     installShellFiles
-@@ -83,7 +83,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-     # shell out to macOS system binaries that the darwin sandbox refuses to exec
-     "--skip=system::defaults::tests::test_status_missing_keys_are_unset"
--    "--skip=system::packages::brew::cask::tests::upgrades_app_with_protected_existing_contents"
-+    # we don't care about brew tests and a lot of them fails here
-+    "--skip=system::packages::brew::cask::tests::"
-   ];
- 
-   cargoTestFlags = [ "--all-features" ];
+   npmWorkspace = "apps/desktop";
