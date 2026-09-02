@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pitchfork: 2.23.0 -> 2.24.0
-Date: Wed, 02 Sep 2026 15:44:56 +0000
-Message-ID: <559151.merged.1788363896@nixpkgs.nixlore.dev>
-In-Reply-To: <559151@nixpkgs.nixlore.dev>
-References: <559151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] y509: init at 1.15.0
+Date: Wed, 02 Sep 2026 15:45:19 +0000
+Message-ID: <559182.rc3915932651@nixpkgs.nixlore.dev>
+In-Reply-To: <559182.patch.7683b148cf2e@nixpkgs.nixlore.dev>
+References: <559182@nixpkgs.nixlore.dev> <559182.patch.7683b148cf2e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559151
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559182#discussion_r3915932651
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1983fdc2f30e3ed2a57ee8c61e6315485a31bce6.
+> diff --git a/pkgs/by-name/y5/y509/package.nix b/pkgs/by-name/y5/y509/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  subPackages = [ "cmd/y509" ];
+> +
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+
+```suggestion
+```
+https://go.dev/doc/go1.22 `-s` implies `-w` now
