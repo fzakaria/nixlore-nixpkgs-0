@@ -1,57 +1,54 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/93] python3Packages.victron-mqtt: 2026.8.0 -> 2026.8.9
-Date: Wed, 02 Sep 2026 20:40:15 +0000
-Message-ID: <559280.patch.04bc8f68fc9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/93] python3Packages.watergate-local-api: 2025.1.0 -> 2026.2.2
+Date: Wed, 02 Sep 2026 20:40:16 +0000
+Message-ID: <559280.patch.bfbe474f70fa@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/04bc8f68fc9c8140527fbac13615f6b68b50e84e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/bfbe474f70fa8ce11f117186db80d4b5e2b258e5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tomer-w/victron_mqtt/compare/v2026.8.0...v2026.8.9
+Diff: https://github.com/watergate-ai/watergate-local-api-python/compare/2025.1.0...2026.2.2
 
-Changelog: https://github.com/tomer-w/victron_mqtt/releases/tag/v2026.8.9
+Changelog: https://github.com/watergate-ai/watergate-local-api-python/releases/tag/2026.2.2
 ---
- pkgs/development/python-modules/victron-mqtt/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/watergate-local-api/default.nix     | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/victron-mqtt/default.nix b/pkgs/development/python-modules/victron-mqtt/default.nix
-index 4c6c99492b92..ab3b48934a6f 100644
---- a/pkgs/development/python-modules/victron-mqtt/default.nix
-+++ b/pkgs/development/python-modules/victron-mqtt/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  aiohttp,
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatchling,
-@@ -13,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/watergate-local-api/default.nix b/pkgs/development/python-modules/watergate-local-api/default.nix
+index ac7435549ac3..7b84369b611d 100644
+--- a/pkgs/development/python-modules/watergate-local-api/default.nix
++++ b/pkgs/development/python-modules/watergate-local-api/default.nix
+@@ -7,21 +7,25 @@
+   pytest-asyncio,
+   pytestCheckHook,
+   setuptools,
++  setuptools-scm,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "victron-mqtt";
--  version = "2026.8.0";
-+  version = "2026.8.9";
+ buildPythonPackage rec {
+   pname = "watergate-local-api";
+-  version = "2025.1.0";
++  version = "2026.2.2";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tomer-w";
-     repo = "victron_mqtt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5bY5IG+WgCwgAv4i/RidiRmEzO0iuhTBKRl63nMdnAo=";
-+    hash = "sha256-dO8uGjC5RRANNbAL0i3yPLP04rrTK/7rz0UX3/5ClbQ=";
+     owner = "watergate-ai";
+     repo = "watergate-local-api-python";
+     tag = version;
+-    hash = "sha256-px1vtWGW9JlU9ZXvmTq9YXZDmWIU0xYy3KOyamGyY74=";
++    hash = "sha256-0iAxK2l9zNiVTn1FlYSq7EY9Ak2AImeYqtslrfu8qOc=";
    };
  
-   build-system = [
-@@ -32,6 +33,7 @@ buildPythonPackage (finalAttrs: {
-   ];
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
  
    dependencies = [
-+    aiohttp
-     paho-mqtt
-   ];
- 
+     aiohttp
