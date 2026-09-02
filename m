@@ -1,63 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 79/93] home-assistant-custom-components.spook: 5.0.0 -> 5.4.0
-Date: Wed, 02 Sep 2026 20:40:38 +0000
-Message-ID: <559280.patch.4c39e6f3dc38@nixpkgs.nixlore.dev>
+Subject: [PATCH 80/93] home-assistant-custom-components.tibber_local: 2026.8.1 -> 2026.9.0
+Date: Wed, 02 Sep 2026 20:40:39 +0000
+Message-ID: <559280.patch.75b0da9be9a6@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/4c39e6f3dc38368b0960bc2a6db31737bae8e90b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/75b0da9be9a606884f316eae75913b0089773a9f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/spook/compare/v5.0.0...v5.4.0
+Diff: https://github.com/marq24/ha-tibber-pulse-local/compare/2026.8.1...2026.9.0
 
-Changelog: https://github.com/frenck/spook/releases/tag/v5.4.0
+Changelog: https://github.com/marq24/ha-tibber-pulse-local/releases/tag/2026.9.0
 ---
- .../custom-components/spook/package.nix            | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ .../home-assistant/custom-components/tibber_local/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/spook/package.nix b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-index c081c4ab4459..a155d2af00b1 100644
---- a/pkgs/servers/home-assistant/custom-components/spook/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/spook/package.nix
-@@ -1,22 +1,19 @@
- {
-   lib,
-   buildHomeAssistantComponent,
-+  cronsim,
-   fetchFromGitHub,
--  pillow,
--  fnv-hash-fast,
--  psutil-home-assistant,
--  sqlalchemy,
- }:
+diff --git a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
+index 369268496016..0aef2b804f7a 100644
+--- a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
+@@ -8,13 +8,13 @@
  buildHomeAssistantComponent rec {
-   owner = "frenck";
-   domain = "spook";
--  version = "5.0.0";
-+  version = "5.4.0";
+   owner = "marq24";
+   domain = "tibber_local";
+-  version = "2026.8.1";
++  version = "2026.9.0";
  
    src = fetchFromGitHub {
      inherit owner;
-     repo = domain;
-     tag = "v${version}";
--    hash = "sha256-tIVEI5oZcvI0uyCQfajb1WVldkx7aQF8gV0UBWYPUnI=";
-+    hash = "sha256-dv9rOpgVu/zT6U7w/anzAwkAa3/LuxAP0Pd1cLiPwxM=";
+     repo = "ha-tibber-pulse-local";
+     tag = version;
+-    hash = "sha256-IUhOVMMX2uM3cR2ZD88lCxNEn4YW4/NhgWe+Y8MTzK8=";
++    hash = "sha256-FE5UjmOP5OzyDEHDcT2I5PTCiWRw4VDLJ5ZiMU11WZc=";
    };
  
-   patches = [ ./remove-sub-integration-symlink-hack.patch ];
-@@ -27,10 +24,7 @@ buildHomeAssistantComponent rec {
-   '';
- 
    dependencies = [
--    pillow
--    fnv-hash-fast
--    psutil-home-assistant
--    sqlalchemy
-+    cronsim
-   ];
- 
-   meta = {
