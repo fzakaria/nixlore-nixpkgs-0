@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 70/93] home-assistant-custom-components.elegoo_printer: 2.12.0 -> 2.12.2
-Date: Wed, 02 Sep 2026 20:40:29 +0000
-Message-ID: <559280.patch.9321752f4628@nixpkgs.nixlore.dev>
+Subject: [PATCH 71/93] home-assistant-custom-components.fellow: 1.3.3 -> 2.0.0
+Date: Wed, 02 Sep 2026 20:40:30 +0000
+Message-ID: <559280.patch.9978a0d7641a@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/9321752f4628775773bf1d3ac96dc03b9c650a37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/9978a0d7641a4259c1368365a3b2ae60ef6ede99
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/danielcherubini/elegoo-homeassistant/compare/v2.12.0...v2.12.2
+Diff: https://github.com/kristofferR/FellowAiden-HomeAssistant/compare/v1.3.3...v2.0.0
 
-Changelog: https://github.com/danielcherubini/elegoo-homeassistant/releases/tag/v2.12.2
+Changelog: https://github.com/kristofferR/FellowAiden-HomeAssistant/releases/tag/v2.0.0
 ---
- .../custom-components/elegoo_printer/package.nix              | 4 ++--
+ .../home-assistant/custom-components/fellow/package.nix       | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-index 3fc648b431ba..c5b9a4ee0da8 100644
---- a/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/elegoo_printer/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/fellow/package.nix b/pkgs/servers/home-assistant/custom-components/fellow/package.nix
+index 79b4879f6058..fdac05ce86b2 100644
+--- a/pkgs/servers/home-assistant/custom-components/fellow/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/fellow/package.nix
+@@ -10,13 +10,13 @@
  buildHomeAssistantComponent rec {
-   owner = "danielcherubini";
-   domain = "elegoo_printer";
--  version = "2.12.0";
-+  version = "2.12.2";
+   owner = "kristofferR";
+   domain = "fellow";
+-  version = "1.3.3";
++  version = "2.0.0";
  
    src = fetchFromGitHub {
-     owner = "danielcherubini";
-     repo = "elegoo-homeassistant";
+     owner = "kristofferR";
+     repo = "FellowAiden-HomeAssistant";
      tag = "v${version}";
--    hash = "sha256-aeptx8CFKD+22H8Bw19rDUuHkET3vINN3NpGuherc8Y=";
-+    hash = "sha256-iso1y8fjX88esIJPtgKQIOLlNYnj6zf9W/WlftQzewU=";
+-    hash = "sha256-n1D/kP1vxc+/kgZGwl+5nLD6IzERmMXeiQjSKZGiqvc=";
++    hash = "sha256-M3wSjIBlCGj5p7dz3O2l76TxNcNFFpsB7t30MZvJSvE=";
    };
  
-   dependencies = [
+   passthru.updateScript = unstableGitUpdater { };
