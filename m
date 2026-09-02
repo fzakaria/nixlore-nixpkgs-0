@@ -1,34 +1,56 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] optee-os: enable __structuredAttrs
-Date: Wed, 02 Sep 2026 23:15:30 +0000
-Message-ID: <559318.patch.b7a837268b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] hevi: switch from github to codeberg source
+Date: Wed, 02 Sep 2026 23:15:31 +0000
+Message-ID: <559318.patch.6b776eea8142@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/b7a837268b351aabe86960ad7185d3f6a10c933d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/6b776eea81429d33c8c6dd230f04c59ce0e7b587
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required by nixpkgs-vet NPV-166 for new packages. This applies to all
-instances built via buildOptee, including the existing QEMU ones.
+as per the readme of the github repo:
 
-Assisted-by: Claude Code with DeepSeek v4 Pro
+> This repo was migrated to codeberg. The github repo is not a mirror.
+> It won't receive any new commits. Please use the new repo.
+
+the github repo is also now archived.
 ---
- pkgs/misc/optee-os/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/he/hevi/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/misc/optee-os/default.nix b/pkgs/misc/optee-os/default.nix
-index e3ae0d25a8d8..416e87b3dd46 100644
---- a/pkgs/misc/optee-os/default.nix
-+++ b/pkgs/misc/optee-os/default.nix
-@@ -55,6 +55,7 @@ let
-         ];
+diff --git a/pkgs/by-name/he/hevi/package.nix b/pkgs/by-name/he/hevi/package.nix
+index b1a6bae5167b..e5c031b16d0e 100644
+--- a/pkgs/by-name/he/hevi/package.nix
++++ b/pkgs/by-name/he/hevi/package.nix
+@@ -1,6 +1,6 @@
+ {
+   callPackage,
+-  fetchFromGitHub,
++  fetchFromCodeberg,
+   lib,
+   stdenv,
+   zig_0_13,
+@@ -13,8 +13,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "hevi";
+   version = "1.1.0";
  
-         strictDeps = true;
-+        __structuredAttrs = true;
+-  src = fetchFromGitHub {
+-    owner = "Arnau478";
++  src = fetchFromCodeberg {
++    owner = "arnauc";
+     repo = "hevi";
+     tag = "v${finalAttrs.version}";
+     hash = "sha256-wnpuM2qlbeDIupDPQPKdWmjAKepCG0+u3uxcLDFB09w=";
+@@ -30,7 +30,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-         enableParallelBuilding = true;
- 
+   meta = {
+     description = "Hex viewer";
+-    homepage = "https://github.com/Arnau478/hevi";
++    homepage = "https://codeberg.org/arnauc/hevi";
+     license = lib.licenses.gpl3Only;
+     maintainers = [ lib.maintainers.jmbaur ];
+     mainProgram = "hevi";
