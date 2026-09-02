@@ -1,16 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gophernotes: 0.7.5 -> 0.7.5-unstable-2023-11-03, fixes current breakage
-Date: Wed, 02 Sep 2026 08:26:56 +0000
-Message-ID: <558609.c5506717970@nixpkgs.nixlore.dev>
-In-Reply-To: <558609@nixpkgs.nixlore.dev>
-References: <558609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja: 2.5.0 -> 2.6.0
+Date: Wed, 02 Sep 2026 08:36:18 +0000
+Message-ID: <558648.rc3912250795@nixpkgs.nixlore.dev>
+In-Reply-To: <558648.patch.af7a99386b78@nixpkgs.nixlore.dev>
+References: <558648@nixpkgs.nixlore.dev> <558648.patch.af7a99386b78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558609#issuecomment-5506717970
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558648#discussion_r3912250795
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559042
+> diff --git a/pkgs/by-name/vi/vikunja/package.nix b/pkgs/by-name/vi/vikunja/package.nix
+> @@ -144,8 +97,11 @@ buildGoModule (finalAttrs: {
+>    '';
+>  
+>    passthru = {
+> +    # used by vikuna-desktop
+
+```suggestion
+    # used by vikunja-desktop
+```
