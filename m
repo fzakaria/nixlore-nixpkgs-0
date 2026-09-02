@@ -1,19 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] fishPlugins.*: modernize
-Date: Wed, 02 Sep 2026 16:45:45 +0000
-Message-ID: <559194.r5092473189@nixpkgs.nixlore.dev>
-In-Reply-To: <559194@nixpkgs.nixlore.dev>
-References: <559194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] {tor,mullvad}-browser: 15.0.20 -> 15.0.21
+Date: Wed, 02 Sep 2026 16:46:04 +0000
+Message-ID: <559201.merged.1788367564@nixpkgs.nixlore.dev>
+In-Reply-To: <559201@nixpkgs.nixlore.dev>
+References: <559201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559194#pullrequestreview-5092473189
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559201
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Nowadays we must also add `__structuredAttrs = true;` to any package we modify. The CI will fail if it doesn't find it.
-
-I noticed you changed some packages to use git tag but others still use git rev.
+Merged into release-26.05 as 34cfc0e78a7c7261178a24b6f12e23e0f4324228.
