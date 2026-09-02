@@ -1,42 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/93] python3Packages.pythonkuma: 0.5.1 -> 0.5.2
-Date: Wed, 02 Sep 2026 20:40:03 +0000
-Message-ID: <559280.patch.20b2d616c1e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/93] python3Packages.voip-utils: 0.4.0 -> 0.4.3
+Date: Wed, 02 Sep 2026 20:40:04 +0000
+Message-ID: <559280.patch.8961792070bf@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/20b2d616c1e7bc48ebc7e40f35d36630b990f3b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/8961792070bf4ae504e3b98fd3ad72e35d600d7a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tr4nt0r/pythonkuma/compare/v0.5.1...v0.5.2
-
-Changelog: https://github.com/tr4nt0r/pythonkuma/releases/tag/vv0.5.2
 ---
- pkgs/development/python-modules/pythonkuma/default.nix | 4 ++--
+ pkgs/development/python-modules/voip-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pythonkuma/default.nix b/pkgs/development/python-modules/pythonkuma/default.nix
-index 9b86ae19f3d7..8019ecddc01b 100644
---- a/pkgs/development/python-modules/pythonkuma/default.nix
-+++ b/pkgs/development/python-modules/pythonkuma/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/voip-utils/default.nix b/pkgs/development/python-modules/voip-utils/default.nix
+index ead77fa7f2a7..4086ad21f485 100644
+--- a/pkgs/development/python-modules/voip-utils/default.nix
++++ b/pkgs/development/python-modules/voip-utils/default.nix
+@@ -9,14 +9,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "pythonkuma";
--  version = "0.5.1";
-+  version = "0.5.2";
+ buildPythonPackage rec {
+   pname = "voip-utils";
+-  version = "0.4.0";
++  version = "0.4.3";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "tr4nt0r";
-     repo = "pythonkuma";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-jQapfwdDuHb5Ha25cUQycfRb/A07pRtm92Iy8bbYfqI=";
-+    hash = "sha256-EEglMS8KwzlPrtcnJ3QpBYWfeur0QdEtJQuC+6WBHWg=";
+     owner = "home-assistant-libs";
+     repo = "voip-utils";
+     tag = "v${version}";
+-    hash = "sha256-kvuNqiBjcDQ53X6LbnOp2WNh8QOu+ExjhfgKWBoSsH0=";
++    hash = "sha256-dbWkUYi48MGbFN1uW++aJbY8+yiyD+dX2dsow+ZVegY=";
    };
  
-   build-system = [
+   postPatch = ''
