@@ -1,46 +1,48 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pedantix: 1.1.0 -> 1.2.1
-Date: Wed, 02 Sep 2026 16:21:24 +0000
-Message-ID: <559199.patch.44900b88906b@nixpkgs.nixlore.dev>
-In-Reply-To: <559199@nixpkgs.nixlore.dev>
-References: <559199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdschema: init at 0.15.2
+Date: Wed, 02 Sep 2026 16:22:08 +0000
+Message-ID: <559124.c5512770414@nixpkgs.nixlore.dev>
+In-Reply-To: <559124@nixpkgs.nixlore.dev>
+References: <559124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559199/commits/44900b88906b01dc6a8874c4c091c3f724c241dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559124#issuecomment-5512770414
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Swarsel/pedantix/compare/v1.1.0...v1.2.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Swarsel/pedantix/releases/tag/v1.2.1
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559124`
+Commit: [`05ab987c3d780edccfc0f315e07616e85c24133c`](https://github.com/NixOS/nixpkgs/commit/05ab987c3d780edccfc0f315e07616e85c24133c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05ab987c3d780edccfc0f315e07616e85c24133c..pull/559124/head))
+Merge: [`356860eeb0b7cfa5152ef0fede5ffbbdb07d73f5`](https://github.com/NixOS/nixpkgs/commit/356860eeb0b7cfa5152ef0fede5ffbbdb07d73f5)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/33635183895/attempts/2
+
 ---
- pkgs/by-name/pe/pedantix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/pe/pedantix/package.nix b/pkgs/by-name/pe/pedantix/package.nix
-index bc2d6ff37d30..1d17344d7674 100644
---- a/pkgs/by-name/pe/pedantix/package.nix
-+++ b/pkgs/by-name/pe/pedantix/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pedantix";
--  version = "1.1.0";
-+  version = "1.2.1";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Swarsel";
-     repo = "pedantix";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6NwpoqHkMMnqDkoJGbjZ47PUx+M4yYDcN5HiTKscw7E=";
-+    hash = "sha256-WqCiIOFaVZ6+pVBF+fIZlOEb4N+cHCJZBPQ8Rj2OEh0=";
-   };
- 
--  cargoHash = "sha256-6U9rnWTVsO1DPp1cEBkRLHjJKcbgNEqXSvzWUC8tWZQ=";
-+  cargoHash = "sha256-ay4rANqOby+/VM+JWbXcd0JQCcZuv8TjZv3d9vcFgfI=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+  :white_check_mark: 1 package built:
+
+- mdschema
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdschema
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mdschema
