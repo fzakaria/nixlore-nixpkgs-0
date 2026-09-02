@@ -1,21 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: 15.0.20 -> 15.0.21
-Date: Wed, 02 Sep 2026 16:23:30 +0000
-Message-ID: <558915.r5092247287@nixpkgs.nixlore.dev>
-In-Reply-To: <558915@nixpkgs.nixlore.dev>
-References: <558915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdl-dump: fix version, modernize
+Date: Wed, 02 Sep 2026 16:28:36 +0000
+Message-ID: <558574.merged.1788366516@nixpkgs.nixlore.dev>
+In-Reply-To: <558574@nixpkgs.nixlore.dev>
+References: <558574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558915#pullrequestreview-5092247287
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558574
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and ran both on x86_64-linux. No issues.
-
-As always, thank you for your diligent updates.
-
-Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
+Merged into master as 8438f7bc2aefda8dd44f45985a0d430a81310d70.
