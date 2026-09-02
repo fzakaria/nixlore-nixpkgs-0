@@ -1,17 +1,19 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongoc_2: init at 2.5.0
-Date: Sun, 30 Aug 2026 15:34:39 +0000
-Message-ID: <411219.c5469608161@nixpkgs.nixlore.dev>
-In-Reply-To: <411219@nixpkgs.nixlore.dev>
-References: <411219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] headplane: allow freeformType in settings
+Date: Wed, 02 Sep 2026 17:49:26 +0000
+Message-ID: <555876.rc3917027157@nixpkgs.nixlore.dev>
+In-Reply-To: <555876.patch.a9075a7b6eff@nixpkgs.nixlore.dev>
+References: <555876@nixpkgs.nixlore.dev> <555876.patch.a9075a7b6eff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/411219#issuecomment-5469608161
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555876#discussion_r3917027157
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 @qweered So, I’m a little unsure which direction to take here. Sharing a generic.nix between the two separate by-name directories triggers NPV-123. [The documented multi-version approach](https://github.com/NixOS/nixpkgs/tree/master/pkgs/by-name#recommendation-for-new-packages-with-multiple-versions) is to colocate both versions and expose them through all-packages.nix, but that seems to conflict with the preference to move away from all-packages.nix.
+> diff --git a/nixos/modules/services/networking/headplane.nix b/nixos/modules/services/networking/headplane.nix
 
-What should we prefer then? The documented multi-version approach, or should I keep both packages in by-name and implement mongoc_2 overriding mongoc attrs?
+I see there's some more stuff down here that maybe could use the same treatment.
+
+Instead of specifying `freeformType` everywhere, would it make more sense to remove all these submodule wrappings and just make nested `mkOption`s in a single submodule?
