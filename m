@@ -1,90 +1,48 @@
-From: "Max Allfrey" <max.allfrey@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] psst-auth: init at 0.2.0
-Date: Wed, 02 Sep 2026 02:29:11 +0000
-Message-ID: <558975.patch.40f4dc0194a4@nixpkgs.nixlore.dev>
-In-Reply-To: <558975@nixpkgs.nixlore.dev>
-References: <558975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netassert: modernize
+Date: Wed, 02 Sep 2026 02:34:33 +0000
+Message-ID: <558976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558975/commits/40f4dc0194a4287e2a6a87e4f466540a47f67c13
-X-GitHub-Login: araucaria223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558976
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/psst-auth/package.nix | 65 +++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/ps/psst-auth/package.nix
 
-diff --git a/pkgs/by-name/ps/psst-auth/package.nix b/pkgs/by-name/ps/psst-auth/package.nix
-new file mode 100644
-index 000000000000..1264b8d8b43f
---- /dev/null
-+++ b/pkgs/by-name/ps/psst-auth/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  patchelf,
-+  fontconfig,
-+  freetype,
-+  libxkbcommon,
-+  vulkan-loader,
-+  systemdLibs,
-+  stdenv,
-+  wayland,
-+  nix-update-script,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "psst-auth";
-+  version = "0.2.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "phisch";
-+    repo = "psst";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-yZ0oHKQ4VEZRXxNCVFIumKMT/wIfGt+o/gwubk8u4sU=";
-+  };
-+
-+  cargoHash = "sha256-H1mmA9x8iXib18+7JJt+AB1SEogbkmGA7HzX0AytXOE=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.bindgenHook
-+    patchelf
-+  ];
-+
-+  buildInputs = [
-+    fontconfig
-+    freetype
-+    libxkbcommon
-+    vulkan-loader
-+    systemdLibs
-+    wayland
-+  ];
-+
-+  postFixup = ''
-+    libPath="${lib.makeLibraryPath finalAttrs.buildInputs}"
-+    for bin in $out/bin/*; do
-+      patchelf --set-rpath "$libPath" "$bin"
-+    done
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Beautiful (and themeable), unified UI for your pinentry, GNOME keyring-prompter and polkit-agent";
-+    homepage = "https://github.com/phisch/psst";
-+    changelog = "https://github.com/phisch/psst/releases/tag/${finalAttrs.src.tag}";
-+    license = with lib.licenses; [
-+      gpl3Only
-+      mpl20
-+    ];
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ araucaria223 ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558976
+base-commit: c13c64e9666385674e577f6c51ba7343f31b9347
