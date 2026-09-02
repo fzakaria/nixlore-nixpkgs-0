@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.18.2 -> 0.19.1
-Date: Wed, 02 Sep 2026 14:34:52 +0000
-Message-ID: <558285.c5511245104@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2026 14:35:07 +0000
+Message-ID: <558285.c5511248630@nixpkgs.nixlore.dev>
 In-Reply-To: <558285@nixpkgs.nixlore.dev>
 References: <558285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558285#issuecomment-5511245104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558285#issuecomment-5511248630
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
