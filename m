@@ -1,20 +1,17 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] commafeed: add nix-update-script
-Date: Wed, 02 Sep 2026 18:03:34 +0000
-Message-ID: <556814.r5093325504@nixpkgs.nixlore.dev>
-In-Reply-To: <556814@nixpkgs.nixlore.dev>
-References: <556814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_collabora-desktop_25.04.9.2-2_=E2=86=92_26.?= =?utf-8?q?04?=
+Date: Wed, 02 Sep 2026 18:45:01 +0000
+Message-ID: <557041.c5514607314@nixpkgs.nixlore.dev>
+In-Reply-To: <557041@nixpkgs.nixlore.dev>
+References: <557041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556814#pullrequestreview-5093325504
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557041#issuecomment-5514607314
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm still working on this but it is a bit time consuming due to the long time taken to build libreoffice, on hardware that I have access to.
 
-The diff and the new `updateScript` behavior look good to me.
-Running it locally bumps the version to 7.3.2 and updates the `frontend` hash. 👍
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+Will open a pr soon.
