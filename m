@@ -1,15 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] screendrop: init at 0.31.3
-Date: Wed, 02 Sep 2026 06:30:47 +0000
-Message-ID: <557444.merged.1788330647@nixpkgs.nixlore.dev>
-In-Reply-To: <557444@nixpkgs.nixlore.dev>
-References: <557444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] gccNGPackages_16: Init
+Date: Wed, 02 Sep 2026 06:40:06 +0000
+Message-ID: <557254.c5505561306@nixpkgs.nixlore.dev>
+In-Reply-To: <557254@nixpkgs.nixlore.dev>
+References: <557254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557444
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557254#issuecomment-5505561306
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1de8e22370f633a9e071959bbc19fe9d0614387.
+gfortran links with `-lquadmath`
+
+```diff
+--- a/pkgs/development/compilers/gcc/ng/common/default.nix
++++ b/pkgs/development/compilers/gcc/ng/common/default.nix
+@@
+             "-B${targetGccPackages.libatomic}/lib"
++            "-B${targetGccPackages.libquadmath}/lib"
+```
