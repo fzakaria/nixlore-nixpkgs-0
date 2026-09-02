@@ -1,15 +1,17 @@
-From: "Lubsch" <Lubsch@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-patina: 1.9.0 -> 1.10.0
-Date: Wed, 02 Sep 2026 10:22:24 +0000
-Message-ID: <558773.c5508076107@nixpkgs.nixlore.dev>
-In-Reply-To: <558773@nixpkgs.nixlore.dev>
-References: <558773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polar-bookshelf{,1}: drop
+Date: Wed, 02 Sep 2026 10:32:05 +0000
+Message-ID: <558916.r5088497250@nixpkgs.nixlore.dev>
+In-Reply-To: <558916@nixpkgs.nixlore.dev>
+References: <558916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558773#issuecomment-5508076107
-X-GitHub-Login: Lubsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558916#pullrequestreview-5088497250
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
