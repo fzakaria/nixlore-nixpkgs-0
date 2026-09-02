@@ -1,124 +1,51 @@
-From: "Tom McLaughlin" <tom@codedown.io>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xeus-cpp: fix on darwin
-Date: Wed, 02 Sep 2026 22:54:51 +0000
-Message-ID: <559313.patch.5b51531cbb23@nixpkgs.nixlore.dev>
-In-Reply-To: <559313@nixpkgs.nixlore.dev>
-References: <559313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/udev: include all rules from systemd in /etc
+Date: Wed, 02 Sep 2026 22:55:57 +0000
+Message-ID: <559314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559313/commits/5b51531cbb23040f02b86a5ee083726016e1a4df
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559314
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../jupyter-kernels/xeus-cpp/xeus-cpp.nix     | 10 ++++
- pkgs/by-name/cp/cpp-interop/package.nix       | 56 ++++++++++++++-----
- 2 files changed, 53 insertions(+), 13 deletions(-)
+This is primarily done in preparation to remove `0003-add-rootprefix-to-lookup-dir-paths.patch` from systemd. It will become unnecessary with this change.
 
-diff --git a/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix b/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix
-index c0e415a4dcfd..38015790c2b9 100644
---- a/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix
-+++ b/pkgs/applications/editors/jupyter-kernels/xeus-cpp/xeus-cpp.nix
-@@ -106,6 +106,16 @@ stdenv.mkDerivation (finalAttrs: {
-     curl
-   ];
- 
-+  # xeus-cpp probes the host `c++` for its include search path and prepends the
-+  # result, which shadows the hermetic paths we hand it (Xcode's libc++ and SDK
-+  # win on any machine with Xcode). Skip the probe when those paths are supplied.
-+  postPatch = ''
-+    substituteInPlace src/xinterpreter.cpp --replace-fail \
-+      "Cpp::DetectSystemCompilerIncludePaths(CxxSystemIncludes);" \
-+      "if (const char* e = std::getenv(\"CPPINTEROP_EXTRA_INTERPRETER_ARGS\"); !e || !*e)
-+    Cpp::DetectSystemCompilerIncludePaths(CxxSystemIncludes);"
-+  '';
-+
-   cmakeFlags = [
-     (lib.cmakeBool "XEUS_CPP_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
-     "-DXEUS_CPP_RESOURCE_DIR=${resourceDir}"
-diff --git a/pkgs/by-name/cp/cpp-interop/package.nix b/pkgs/by-name/cp/cpp-interop/package.nix
-index 1360b19794f9..42d4989cc90e 100644
---- a/pkgs/by-name/cp/cpp-interop/package.nix
-+++ b/pkgs/by-name/cp/cpp-interop/package.nix
-@@ -1,15 +1,16 @@
- {
--  lib,
--  fetchFromGitHub,
--  cmake,
--  ninja,
--  python3,
--  llvmPackages_21,
-+  apple-sdk,
-   cling,
-+  cmake,
-+  fetchFromGitHub,
-   gcc-unwrapped,
-+  lib,
-   libffi,
-   libxml2,
-+  llvmPackages_21,
-   ncurses,
-+  ninja,
-+  python3,
-   zlib,
-   zstd,
- 
-@@ -46,20 +47,49 @@ let
-       "${clingRoot}/lib/clang/20"
-     else
-       "${lib.getLib clang}/lib/clang/${lib.versions.major llvm.version}";
-+
-+  # These must precede the resource dir, because libc++ ships its own <stddef.h>
-+  # that include_next's Clang's and errors out if reached second.
-+  cxxIncludeArgs =
-+    if stdenv.hostPlatform.isDarwin then
-+      [
-+        "-isystem"
-+        "${lib.getDev llvmPackages.libcxx}/include/c++/v1"
-+      ]
-+    else
-+      [
-+        "-isystem"
-+        "${gcc-unwrapped}/include/c++/${gcc-unwrapped.version}"
-+        "-isystem"
-+        "${gcc-unwrapped}/include/c++/${gcc-unwrapped.version}/${stdenv.hostPlatform.config}"
-+      ];
-+
-+  libcIncludeArgs =
-+    if stdenv.hostPlatform.isDarwin then
-+      [
-+        "-isystem"
-+        "${apple-sdk.sdkroot}/usr/include"
-+        "-iframework"
-+        "${apple-sdk.sdkroot}/System/Library/Frameworks"
-+      ]
-+    else
-+      [
-+        "-isystem"
-+        "${lib.getDev stdenv.cc.libc}/include"
-+      ];
-+
-   interpreterArgs = [
-     "-nostdinc"
-     "-nostdinc++"
-     "-resource-dir"
-     resourceDir
-+  ]
-+  ++ cxxIncludeArgs
-+  ++ [
-     "-isystem"
-     "${resourceDir}/include"
--    "-isystem"
--    "${gcc-unwrapped}/include/c++/${gcc-unwrapped.version}"
--    "-isystem"
--    "${gcc-unwrapped}/include/c++/${gcc-unwrapped.version}/${stdenv.hostPlatform.config}"
--    "-isystem"
--    "${lib.getDev stdenv.cc.libc}/include"
--  ];
-+  ]
-+  ++ libcIncludeArgs;
- in
- 
- assert lib.assertOneOf "backend" backend [
+Successfuly ran all systemd tests from our systemd update procedure.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559314
+base-commit: 6d318f95192ab9ecbaceaa3a58f6111b0e558eb0
