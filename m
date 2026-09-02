@@ -1,27 +1,29 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Wed, 02 Sep 2026 03:15:42 +0000
-Message-ID: <557896.rc3910384235@nixpkgs.nixlore.dev>
-In-Reply-To: <557896.rc3899966960@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev> <557896.rc3899966960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] verifyDesktopItemsHook: init
+Date: Wed, 02 Sep 2026 03:28:32 +0000
+Message-ID: <557684.rc3910445002@nixpkgs.nixlore.dev>
+In-Reply-To: <557684.rc3894814548@nixpkgs.nixlore.dev>
+References: <557684@nixpkgs.nixlore.dev> <557684.rc3894814548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r3910384235
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557684#discussion_r3910445002
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-> @@ -203,13 +203,20 @@
+> diff --git a/pkgs/by-name/ve/verifyDesktopItemsHook/hook.sh b/pkgs/by-name/ve/verifyDesktopItemsHook/hook.sh
+> @@ -0,0 +1,131 @@
 > [...]
-> +  The Swift packaging has been rewritten.
 > +
->  ## Nixpkgs Library {#sec-nixpkgs-release-26.11-lib}
-> 
->  ### Breaking changes {#sec-nixpkgs-release-26.11-lib-breaking}
-> 
->  - `fittrackee` 1.0.0 now requires postgres with postgis. The [upgrade guide](https://docs.fittrackee.org/en/upgrading-to-1.0.0.html) has steps to prepare for this upgrade.
-> +- `swift` is no longer wrapped.
+> +verifyDesktopItemsHook() {
+> +    runHook preVerifyDesktopItems
+> +    echo "Executing verifyDesktopItemsPhase"
+> +
+> +    local failed=0 desktopFile key value cmd icon
+> +
+> +    for desktopFile in "${!outputBin}"/share/applications/*.desktop; do
 
-No. I was looking for breaking changes, but I assume it belongs in the backward incompatibilities section.
+[stdenv sets nullglob globally](https://github.com/NixOS/nixpkgs/blob/ccc900dce785fdc8f0eae661bdb52f91ba5267a0/pkgs/stdenv/generic/setup.sh#L594-L597), so the entire for-loop is skipped when there are no desktop items to be found. I guess we could warn users if the loop never ran to relay that the hook useless?
+
+For now I added another test to pin the functionality.
