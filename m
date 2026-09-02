@@ -1,109 +1,84 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "J0schu" <J0schu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thedesk: drop
-Date: Wed, 02 Sep 2026 12:49:02 +0000
-Message-ID: <559127.patch.d92f4250fe41@nixpkgs.nixlore.dev>
-In-Reply-To: <559127@nixpkgs.nixlore.dev>
-References: <559127@nixpkgs.nixlore.dev>
+Subject: python3Package.qtile: fails during pytestCheckPhase
+Date: Wed, 02 Sep 2026 12:49:38 +0000
+Message-ID: <559128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559127/commits/d92f4250fe4129e686894c8edb9a33935b853b56
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559128
+X-GitHub-Login: J0schu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thedesk/package.nix | 71 -----------------------------
- pkgs/top-level/aliases.nix          |  1 +
- 2 files changed, 1 insertion(+), 71 deletions(-)
- delete mode 100644 pkgs/by-name/th/thedesk/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/th/thedesk/package.nix b/pkgs/by-name/th/thedesk/package.nix
-deleted file mode 100644
-index 8fce33592f55..000000000000
---- a/pkgs/by-name/th/thedesk/package.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  dpkg,
--  autoPatchelfHook,
--  makeWrapper,
--  alsa-lib,
--  gtk3,
--  libxshmfence,
--  libgbm,
--  libGL,
--  musl,
--  nss,
--  systemd,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "thedesk";
--  version = "25.4.0";
--
--  src = fetchurl {
--    url = "https://github.com/cutls/thedesk-next/releases/download/v${finalAttrs.version}/thedesk-next_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-O+rsTZpm70KuGcCxAt7G75vIZseF03repNOxzoczr24=";
--  };
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    dpkg
--    makeWrapper
--  ];
--
--  buildInputs = [
--    alsa-lib
--    gtk3
--    libgbm
--    libGL
--    libxshmfence
--    musl
--    nss
--  ];
--
--  runtimeDependencies = [ systemd ];
--
--  installPhase = ''
--    runHook preInstall
--
--    substituteInPlace usr/share/applications/thedesk-next.desktop \
--      --replace-fail "/opt/TheDesk/thedesk-next" "thedesk"
--    cp --recursive usr $out
--    mkdir $out/libexec $out/bin
--    cp --recursive opt/TheDesk $out/libexec/thedesk
--    ln --symbolic $out/libexec/thedesk/thedesk-next $out/bin/thedesk
--
--    runHook postInstall
--  '';
--
--  preFixup = ''
--    patchelf --add-needed libGL.so.1 $out/libexec/thedesk/thedesk-next
--  '';
--
--  meta = {
--    description = "Mastodon/Misskey Client for PC";
--    homepage = "https://thedesk.top";
--    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = lib.licenses.gpl3Only;
--    maintainers = [ ];
--    platforms = [ "x86_64-linux" ];
--    mainProgram = "thedesk";
--  };
--})
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index bdeaa6d5d848..93259ca12a60 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2464,6 +2464,7 @@ mapAliases {
-   tezos-rust-libs = throw "ligo has been removed from nixpkgs for lack of maintenance"; # Added 2025-06-03
-   tf2pulumi = throw "'tf2pulumi' has been removed because upstream removed the repo. Consider using https://github.com/pulumi/pulumi-converter-terraform instead"; # Added 2025-12-21
-   tfplugindocs = throw "'tfplugindocs' has been renamed to/replaced by 'terraform-plugin-docs'"; # Converted to throw 2025-10-27
-+  thedesk = throw "'thedesk' has been removed due to lack of maintence and vendoring an EOL Electron version."; # Added 2025-09-02
-   thefuck = throw "'thefuck' has been removed due to lack of maintenance upstream and incompatible with python 3.12+. Consider using 'pay-respects' instead"; # Added 2025-05-30
-   theLoungePlugins = throw "'theLoungePlugins' has been removed due to only containing throws"; # Added 2025-09-25
-   theme-jade1 = throw "'theme-jade1' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
+- Stable (26.05)
+
+### Describe the bug
+
+When enabling `services.xserver.windowManager.qtile` the build fails during `pytestCheckPhase` due to a test failure in `test/shell_scripts/test_repl_server.py`.
+
+### Steps to reproduce
+
+1. Enable: `services.xserver.windowManager.qtile`
+2. Rebuild or run: `nix build .#nixosConfigurations.$(hostname).config.services.xserver.windowManager.qtile.package`
+
+### Expected behaviour
+
+The build should run without failures.
+
+### Screenshots
+
+https://github.com/user-attachments/assets/7bf9e863-8ca4-4caa-bb6c-88fc581ab9af
+
+### Relevant log output
+```console
+
+```
+### Additional context
+
+config snippet:
+```nix
+services.xserver.windowManager.qtile = {
+    enable = true;
+    extraPackages =
+      python3Packages: with python3Packages; [
+        qtile-extras
+      ];
+};
+```
+Running `nix-build '<nixpkgs>' -A python3Packages.qtile` works as expected without  failure.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.43, NixOS, 26.05 (Yarara), 26.05.20260809.fcb8fcd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/3q3nxq654mkwc8gdis90hm8y3ns17rdh-source`
+
+### Notify maintainers
+
+@arjan-s @Sigmanificient
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/559128
