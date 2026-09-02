@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubescape: 4.0.12 -> 4.0.13
-Date: Wed, 02 Sep 2026 14:26:08 +0000
-Message-ID: <559168.patch.b1cdb0d4a344@nixpkgs.nixlore.dev>
-In-Reply-To: <559168@nixpkgs.nixlore.dev>
-References: <559168@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypdf: 6.15.0 -> 6.16.2
+Date: Wed, 02 Sep 2026 14:26:15 +0000
+Message-ID: <559169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559168/commits/b1cdb0d4a344683e67624ec204fa47473e27ba91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559169
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubescape/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/py-pdf/pypdf/compare/6.15.0...6.16.2
 
-diff --git a/pkgs/by-name/ku/kubescape/package.nix b/pkgs/by-name/ku/kubescape/package.nix
-index 5b5c02faa3f9..ca8830bafdc3 100644
---- a/pkgs/by-name/ku/kubescape/package.nix
-+++ b/pkgs/by-name/ku/kubescape/package.nix
-@@ -9,18 +9,18 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "kubescape";
--  version = "4.0.12";
-+  version = "4.0.13";
- 
-   src = fetchFromGitHub {
-     owner = "kubescape";
-     repo = "kubescape";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HsWCr+6BldF8l5nA/yWJG15nR+rliW7E+1HtX5Pa9Iw=";
-+    hash = "sha256-OsMCmh2KxpPKjXd0XkaoHtmaocw/kYDlZDPSPFgu5oU=";
-     fetchSubmodules = true;
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-gZD5fvD8EDD30K5C/3ZXul4ZWpfILljyMXD9bVP0Ad8=";
-+  vendorHash = "sha256-dF6JC6Ransv8iCHz3LfmIs4HZAmbATlNsnII379rNyo=";
- 
-   subPackages = [ "." ];
- 
+Changelog: https://github.com/py-pdf/pypdf/blob/6.16.2/CHANGELOG.md
+
+Addresses https://github.com/NixOS/nixpkgs/issues/559063 for `master`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559169
+base-commit: b1e8af9f47b62415cca5a62a35f63047c9d58885
