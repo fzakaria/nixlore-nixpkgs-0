@@ -1,17 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quake3e: add desktop icon
-Date: Wed, 02 Sep 2026 09:17:25 +0000
-Message-ID: <558930.c5507300957@nixpkgs.nixlore.dev>
-In-Reply-To: <558930@nixpkgs.nixlore.dev>
-References: <558930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: support --specialisation for build-vm{,with-bootloader}
+Date: Wed, 02 Sep 2026 09:29:12 +0000
+Message-ID: <558909.c5507441859@nixpkgs.nixlore.dev>
+In-Reply-To: <558909@nixpkgs.nixlore.dev>
+References: <558909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558930#issuecomment-5507300957
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558909#issuecomment-5507441859
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you reinstate the original PR template, read the AI policy and fix the commit trailer?
+> I won't have time to work on this myself anytime soon
 
-Diff seem reasonable otherwise
+IMO, we shouldn't block this fix until we have `build-image` so we should review this and merge anyway, and someone else can work on adding support for `--specialisation` to `build-image` in the future.
