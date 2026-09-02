@@ -1,28 +1,27 @@
 From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] typescript: 5.9.3 -> 7.0.2
-Date: Wed, 02 Sep 2026 06:53:52 +0000
-Message-ID: <558890.rc3911509770@nixpkgs.nixlore.dev>
-In-Reply-To: <558890.patch.fb0d03977c62@nixpkgs.nixlore.dev>
-References: <558890@nixpkgs.nixlore.dev> <558890.patch.fb0d03977c62@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2026 06:56:19 +0000
+Message-ID: <558890.rc3911527107@nixpkgs.nixlore.dev>
+In-Reply-To: <558890.r5086497605@nixpkgs.nixlore.dev>
+References: <558890@nixpkgs.nixlore.dev> <558890.r5086497605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890#discussion_r3911509770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890#discussion_r3911527107
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ty/typescript-go/package.nix b/pkgs/by-name/ty/typescript-go/package.nix
-> @@ -1,92 +0,0 @@
+> diff --git a/pkgs/by-name/ty/typescript/package.nix b/pkgs/by-name/ty/typescript/package.nix
+> @@ -1,40 +1,81 @@
 > [...]
-> -  meta = {
-> -    description = "Go implementation of TypeScript";
-> -    homepage = "https://github.com/microsoft/typescript-go";
-> -    changelog = "https://github.com/microsoft/typescript-go/releases/tag/typescript/v${finalAttrs.version}";
-> -    license = lib.licenses.asl20;
-> -    maintainers = with lib.maintainers; [
-> -      kachick
-> -    ];
+> -        "--version-regex=^v([\\d.]+)$"
+> -      ];
+> -    };
+> +    updateScript = _experimental-update-script-combinators.sequence [
+> +      (nix-update-script {
+> +        extraArgs = [
+> +          "--use-github-releases"
+> +          "--version-regex=^typescript/v([\\d.]+)$"
 
-Did you intentionally remove the maintainers from the typescript-go package?
-With this PR, both typescript and the migrated typescript-go package will have no maintainers.
+This should also be updated same as the `src`.
