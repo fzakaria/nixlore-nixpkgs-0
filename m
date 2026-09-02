@@ -1,27 +1,30 @@
-From: "JuneStepp" <JuneStepp@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ankiAddons.jisho-kanji-stroke-order: init at 1.1.3
-Date: Tue, 01 Sep 2026 17:47:58 +0000
-Message-ID: <544612.rc3906812942@nixpkgs.nixlore.dev>
-In-Reply-To: <544612.patch.8dcfb82e75cc@nixpkgs.nixlore.dev>
-References: <544612@nixpkgs.nixlore.dev> <544612.patch.8dcfb82e75cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.hindsight-api: init at 0.8.4
+Date: Wed, 02 Sep 2026 01:30:55 +0000
+Message-ID: <544604.rc3909936795@nixpkgs.nixlore.dev>
+In-Reply-To: <544604.patch.5b5da0808462@nixpkgs.nixlore.dev>
+References: <544604@nixpkgs.nixlore.dev> <544604.patch.5b5da0808462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544612#discussion_r3906812942
-X-GitHub-Login: JuneStepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544604#discussion_r3909936795
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/anki/addons/jisho-kanji-stroke-order/default.nix b/pkgs/by-name/an/anki/addons/jisho-kanji-stroke-order/default.nix
-> @@ -0,0 +1,80 @@
+> diff --git a/pkgs/development/python-modules/hindsight-api/default.nix b/pkgs/development/python-modules/hindsight-api/default.nix
+> @@ -0,0 +1,73 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "soleuniverse101";
-> +    repo = "anki-jisho-strokes";
-> +    rev = "23b09d2e9b79e533f33915c8a7c37b492be9bbb8";
-> +    hash = "sha256-LTQpVKzWEfZi4npD4Nj9by/SV5aiARBnXgONamTPriE=";
-> +  };
+> +  fetchFromGitHub,
+> +  runCommand,
+> +  setuptools,
+> +  hindsight-api-slim,
+> +}:
 > +
-> +  kanjivg = fetchFromGitHub {
+> +let
+> +  self = buildPythonPackage (finalAttrs: {
 
-Thinking about it more, I think this should be it's own package using stdenvNoCC. You can also use the `r20260714` tag instead of a specific revision.
+```suggestion
+buildPythonPackage (finalAttrs: {
+```
+Drop the self pattern here. There's no need for it.
