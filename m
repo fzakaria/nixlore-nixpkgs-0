@@ -1,54 +1,48 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tor-browser: 15.0.20 -> 15.0.21
-Date: Wed, 02 Sep 2026 16:29:40 +0000
-Message-ID: <559201.patch.7a1fc1793dce@nixpkgs.nixlore.dev>
-In-Reply-To: <559201@nixpkgs.nixlore.dev>
-References: <559201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pedantix: 1.1.0 -> 1.2.1
+Date: Wed, 02 Sep 2026 16:29:42 +0000
+Message-ID: <559199.c5512869079@nixpkgs.nixlore.dev>
+In-Reply-To: <559199@nixpkgs.nixlore.dev>
+References: <559199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559201/commits/7a1fc1793dce5115e4aac6f4c50dd84954fc1dc4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559199#issuecomment-5512869079
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/tbb-15.0.21-build1/projects/browser/Bundle-Data/Docs-TBB/ChangeLog.txt
-firefox esr: https://www.firefox.com/en-US/firefox/140.15.0/releasenotes/
-firefox security advisories: https://www.mozilla.org/en-US/security/advisories/mfsa2026-84/
+## :x: `nixpkgs-review` result
 
-(cherry picked from commit 9e32421666662294f2851848cb0caed370ed03b0)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559199`
+Commit: [`3f9bd92693baa713813eecfa150bba53bf236dff`](https://github.com/NixOS/nixpkgs/commit/3f9bd92693baa713813eecfa150bba53bf236dff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f9bd92693baa713813eecfa150bba53bf236dff..pull/559199/head))
+Merge: [`3d84c62acbb94dbf6b6a2a5de2be47c1544479d5`](https://github.com/NixOS/nixpkgs/commit/3d84c62acbb94dbf6b6a2a5de2be47c1544479d5)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/33654420872/attempts/1
+
 ---
- pkgs/by-name/to/tor-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
-index 8ed72299f59b..1f81331fc523 100644
---- a/pkgs/by-name/to/tor-browser/package.nix
-+++ b/pkgs/by-name/to/tor-browser/package.nix
-@@ -102,7 +102,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
- 
--  version = "15.0.20";
-+  version = "15.0.21";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -112,7 +112,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-1DAmM9YFnS2tlOLIg7MRQdx7Paor+lqrsP0p3aGNIuk=";
-+      hash = "sha256-kd1QoBi3Y5bDvrbc3yY/dFnaqsL7JelZ6AdFsVv8NZ8=";
-     };
- 
-     i686-linux = fetchurl {
-@@ -122,7 +122,7 @@ let
-         "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
-       ];
--      hash = "sha256-iqvfcBsVFN25JtAKDyL94hoL/K3rM0M7pbK7gbir5ZA=";
-+      hash = "sha256-LWoAry/tJFvIlE0sDsUesHY+ziYnjqz4K8YEHIjrE0Y=";
-     };
-   };
- 
+  :x: 1 package failed to build:
+
+- pedantix
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pedantix
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- pedantix
