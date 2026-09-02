@@ -1,15 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] pnpm_10_latest: init at 10.34.5, migrate consumers
-Date: Wed, 02 Sep 2026 18:52:05 +0000
-Message-ID: <558969.c5514695674@nixpkgs.nixlore.dev>
-In-Reply-To: <558969@nixpkgs.nixlore.dev>
-References: <558969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okms-cli: 0.4.4 -> 0.5.0
+Date: Wed, 02 Sep 2026 19:01:14 +0000
+Message-ID: <559004.r5093866574@nixpkgs.nixlore.dev>
+In-Reply-To: <559004@nixpkgs.nixlore.dev>
+References: <559004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558969#issuecomment-5514695674
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559004#pullrequestreview-5093866574
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are unable to bump the `pnpm_10` attribute as it may break out-of-tree packages. A way forward might be to introduce a new attribute for the newer pnpm version though :/
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
