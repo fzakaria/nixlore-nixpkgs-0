@@ -1,52 +1,75 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/93] python3Packages.zeroconf: 0.150.0 -> 0.151.3
-Date: Wed, 02 Sep 2026 20:40:17 +0000
-Message-ID: <559280.patch.19001e07e58d@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/93] python3Packages.pyatv: fix tests with newest zeroconf
+Date: Wed, 02 Sep 2026 20:40:18 +0000
+Message-ID: <559280.patch.f1678e88428b@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/19001e07e58d8b3f3484dc309feea9474f178505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/f1678e88428b100da07bb77b573203b483ba3fe7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jstasiak/python-zeroconf/compare/0.150.0...0.151.3
-
-Changelog: https://github.com/python-zeroconf/python-zeroconf/blob/0.151.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/zeroconf/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/pyatv/default.nix           | 18 +++++++++---------
+ ...t-fixtures-for-newer-zeroconf-versions.diff | 13 +++++++++++++
+ 2 files changed, 22 insertions(+), 9 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pyatv/fix-test-fixtures-for-newer-zeroconf-versions.diff
 
-diff --git a/pkgs/development/python-modules/zeroconf/default.nix b/pkgs/development/python-modules/zeroconf/default.nix
-index bbb6d4164aa2..8af2203c9aa7 100644
---- a/pkgs/development/python-modules/zeroconf/default.nix
-+++ b/pkgs/development/python-modules/zeroconf/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "zeroconf";
--  version = "0.150.0";
-+  version = "0.151.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jstasiak";
-     repo = "python-zeroconf";
-     tag = finalAttrs.version;
--    hash = "sha256-Etk8sQZotwmsM6HkArAl2sDZop77wTAcE4aUSIoM1ds=";
-+    hash = "sha256-iMWlTX+GnJ7A2roh5aryoEf+9+963W2i4HVjtb5I00Q=";
+diff --git a/pkgs/development/python-modules/pyatv/default.nix b/pkgs/development/python-modules/pyatv/default.nix
+index 9f2bb6c338d7..498e3a6bc087 100644
+--- a/pkgs/development/python-modules/pyatv/default.nix
++++ b/pkgs/development/python-modules/pyatv/default.nix
+@@ -39,6 +39,11 @@ buildPythonPackage (finalAttrs: {
+     hash = "sha256-UNBpVB2H+xr0ijdlfK/Hrh6k3lhRSqHkthjWp/WZsaQ=";
    };
  
-   build-system = [
-@@ -44,6 +44,9 @@ buildPythonPackage (finalAttrs: {
-   disabledTests = [
-     # OSError: [Errno 19] No such device
-     "test_close_multiple_times"
-+    "test_context_manager_marks_done"
-+    "test_default_interface_warns_when_ipv6_requested"
-+    "test_open_and_close_cleanly"
-     "test_integration_with_listener_ipv6"
-     "test_launch_and_close"
-     "test_launch_and_close_context_manager"
++  patches = [
++    # https://github.com/postlund/pyatv/pull/2909
++    ./fix-test-fixtures-for-newer-zeroconf-versions.diff
++  ];
++
+   pythonRelaxDeps = [
+     "aiohttp"
+     "async_timeout"
+@@ -81,15 +86,10 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
+-  disabledTests =
+-    lib.optionals (pythonAtLeast "3.12") [
+-      # https://github.com/postlund/pyatv/issues/2365
+-      "test_simple_dispatch"
+-    ]
+-    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+-      # tests/protocols/raop/test_raop_functional.py::test_stream_retransmission[raop_properties2-2-True] - assert False
+-      "test_stream_retransmission"
+-    ];
++  disabledTests = lib.optionals (stdenv.hostPlatform.isDarwin) [
++    # tests/protocols/raop/test_raop_functional.py::test_stream_retransmission[raop_properties2-2-True] - assert False
++    "test_stream_retransmission"
++  ];
+ 
+   disabledTestPaths = [
+     # Test doesn't work in the sandbox
+diff --git a/pkgs/development/python-modules/pyatv/fix-test-fixtures-for-newer-zeroconf-versions.diff b/pkgs/development/python-modules/pyatv/fix-test-fixtures-for-newer-zeroconf-versions.diff
+new file mode 100644
+index 000000000000..99666ad2febd
+--- /dev/null
++++ b/pkgs/development/python-modules/pyatv/fix-test-fixtures-for-newer-zeroconf-versions.diff
+@@ -0,0 +1,13 @@
++diff --git a/tests/core/test_scan.py b/tests/core/test_scan.py
++index 1523e84c4..eedb7ed85 100644
++--- a/tests/core/test_scan.py
+++++ b/tests/core/test_scan.py
++@@ -111,7 +111,7 @@
++     "Ohana.local.",
++ )
++ RAOP_TXT_RECORD = DNSText(
++-    "Ohana._airplay._tcp.local.",
+++    "54E61BF2ED74@Ohana._raop._tcp.local.",
++     const._TYPE_TXT,
++     const._CLASS_IN,
++     const._DNS_OTHER_TTL,
