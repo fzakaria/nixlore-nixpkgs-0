@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2-proxy: 7.15.3 -> 7.15.4
-Date: Wed, 02 Sep 2026 08:30:18 +0000
-Message-ID: <554627.c5506755671@nixpkgs.nixlore.dev>
-In-Reply-To: <554627@nixpkgs.nixlore.dev>
-References: <554627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: 0.3.0 -> 0.3.1
+Date: Wed, 02 Sep 2026 08:43:23 +0000
+Message-ID: <554917.r5087473439@nixpkgs.nixlore.dev>
+In-Reply-To: <554917@nixpkgs.nixlore.dev>
+References: <554917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554627#issuecomment-5506755671
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554917#pullrequestreview-5087473439
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559044
+Approved.
+
+Using quickshell 0.3.1 with dms-shell without issues. Crashes during monitor sleep also seem to have stopped b/c of [fix](https://github.com/quickshell-mirror/quickshell/pull/829) included in 0.3.1.
+
+Reviewed-by: thbemme <thbemme@users.noreply.github.com>
