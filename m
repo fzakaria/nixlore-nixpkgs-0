@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-fido2prf: 0.3.0 -> 0.3.1
-Date: Wed, 02 Sep 2026 19:31:35 +0000
-Message-ID: <557437.merged.1788377495@nixpkgs.nixlore.dev>
-In-Reply-To: <557437@nixpkgs.nixlore.dev>
-References: <557437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] libopenmpt: 0.8.6 -> 0.8.9
+Date: Wed, 02 Sep 2026 21:29:21 +0000
+Message-ID: <557532.merged.1788384561@nixpkgs.nixlore.dev>
+In-Reply-To: <557532@nixpkgs.nixlore.dev>
+References: <557532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557437
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557532
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4014feca5db2c1d7a8644f92aa5d6b3c38380d3.
+Merged into staging-26.05 as b911e2659c2cc3e78f1c622a346f9cbf2070e8b6.
