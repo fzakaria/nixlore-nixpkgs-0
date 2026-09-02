@@ -1,114 +1,126 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mastodon: 4.6.6 -> 4.6.7
-Date: Wed, 02 Sep 2026 14:32:10 +0000
-Message-ID: <559170.patch.4a82eca44cc1@nixpkgs.nixlore.dev>
-In-Reply-To: <559170@nixpkgs.nixlore.dev>
-References: <559170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] phpPackages.composer: 2.10.2 -> 2.10.3
+Date: Wed, 02 Sep 2026 14:37:43 +0000
+Message-ID: <559143.r5091097592@nixpkgs.nixlore.dev>
+In-Reply-To: <559143@nixpkgs.nixlore.dev>
+References: <559143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559170/commits/4a82eca44cc1eb6be20bf2e73b36287c940f7b73
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559143#pullrequestreview-5091097592
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mastodon/mastodon/releases/tag/v4.6.7
-(cherry picked from commit dac363921aca6bf280a8401c297e257f097ae5a7)
----
- pkgs/by-name/ma/mastodon/gemset.nix | 16 ++++++++--------
- pkgs/by-name/ma/mastodon/source.nix | 13 +++----------
- 2 files changed, 11 insertions(+), 18 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ma/mastodon/gemset.nix b/pkgs/by-name/ma/mastodon/gemset.nix
-index 438efc88a146..bacfb0a59c03 100644
---- a/pkgs/by-name/ma/mastodon/gemset.nix
-+++ b/pkgs/by-name/ma/mastodon/gemset.nix
-@@ -741,10 +741,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1qfi2ns3zwkgq616fc127xiqhan7g7m7gqpwriwcr34nds1vxwdj";
-+      sha256 = "1c2i64xsd35vijnb50rxb70g508s0x674xi0qpyyb8jy7bncl4j4";
-       type = "gem";
-     };
--    version = "1.3.8";
-+    version = "1.3.7";
-   };
-   connection_pool = {
-     groups = [
-@@ -1112,10 +1112,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1raacipbb5m0176w05m3n21ip91w7i0cb5zjqhkz2nqgf234kcm9";
-+      sha256 = "1ncmbdjf2bwmk0jf5cxywns9zbxyfiy4h4p3pzi7yddyjhv81qrq";
-       type = "gem";
-     };
--    version = "6.0.6";
-+    version = "6.0.4";
-   };
-   erubi = {
-     groups = [
-@@ -2137,10 +2137,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "0ha9sgkfqna62c1basc17dkx91yk7ppgjq32k4nhrikirlz6g9kg";
-+      sha256 = "1s30l5z7jkazgi4m6l6mh80rgsyhh2pp1pa5h70xclsj8z54wmq6";
-       type = "gem";
-     };
--    version = "2.9.0";
-+    version = "2.9.1";
-   };
-   marcel = {
-     groups = [ "default" ];
-@@ -2322,10 +2322,10 @@
-     platforms = [ ];
-     source = {
-       remotes = [ "https://rubygems.org" ];
--      sha256 = "1px886qvws5zvqphy5cysj8vg01lym0w7vs9wq1h41pk1pjlxaln";
-+      sha256 = "03ga2h4i5hsk8pdlicyfvqfsbh55vrbikb0nkx9x7vx7fl6kdw19";
-       type = "gem";
-     };
--    version = "0.6.6";
-+    version = "0.6.4.1";
-   };
-   net-ldap = {
-     dependencies = [
-diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
-index 0dbbda460bde..98237d1aee57 100644
---- a/pkgs/by-name/ma/mastodon/source.nix
-+++ b/pkgs/by-name/ma/mastodon/source.nix
-@@ -2,29 +2,22 @@
- {
-   fetchFromGitHub,
-   applyPatches,
--  fetchpatch,
-   patches ? [ ],
- }:
- let
--  version = "4.6.6";
-+  version = "4.6.7";
- in
- applyPatches {
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "v${version}";
--    hash = "sha256-V/mhT11IJ60kT7Q1dP17XOEUIVGNuJoitseDBX1sbjI=";
-+    hash = "sha256-gSJXe4/uRYYKQTmjMirD2uFA7ymRl2LQP6VHt8nBD9k=";
-     passthru = {
-       inherit version;
-       yarnHash = "sha256-VlOG91ZuO+1UXTbtwIrYUbqHjmSfPSfLhrf4TxCJqJ0=";
-       yarnMissingHashes = ./missing-hashes.json;
-     };
-   };
--  patches = patches ++ [
--    (fetchpatch {
--      name = "CVE-2026-66066.patch";
--      url = "https://github.com/mastodon/mastodon/commit/0aede8f7d799aff721a2b3e454163dfae25538b7.patch";
--      hash = "sha256-NSplnP+c8ZnTmmarZ/cplk5TZvxooKXfLnMDHcBSYY4=";
--    })
--  ];
-+  patches = [ ];
- }
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559143`
+Commit: `6ae6e7e73893cbdcb5a2751d449b7b9d8ad6eb4b`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 94 packages built:
+
+- adminer
+- agorakit
+- baikal
+- bookstack
+- composer-require-checker
+- davis
+- deployer
+- drupal
+- engelsystem
+- firefly-iii
+- firefly-iii-data-importer
+- flarum
+- grocy
+- invoiceplane
+- kimai
+- laravel
+- librenms
+- movim
+- n98-magerun2
+- paratest
+- part-db
+- pdepend
+- pest
+- phel
+- phpPackages.box (php82Packages.box)
+- php82Packages.castor
+- php82Packages.composer
+- php82Packages.composer-local-repo-plugin
+- php82Packages.cyclonedx-php-composer
+- php82Packages.grumphp
+- php82Packages.phan
+- php82Packages.phing
+- php82Packages.phive
+- php82Packages.php-codesniffer
+- php82Packages.php-cs-fixer
+- php82Packages.php-parallel-lint
+- php82Packages.phpinsights
+- php82Packages.phpmd
+- php82Packages.psalm
+- php83Packages.castor
+- php83Packages.composer
+- php83Packages.composer-local-repo-plugin
+- php83Packages.cyclonedx-php-composer
+- php83Packages.grumphp
+- php83Packages.phan
+- php83Packages.phing
+- php83Packages.phive
+- php83Packages.php-codesniffer
+- php83Packages.php-cs-fixer
+- php83Packages.php-parallel-lint
+- php83Packages.phpinsights
+- php83Packages.phpmd
+- php83Packages.psalm
+- phpPackages.castor (php84Packages.castor)
+- phpPackages.composer (php84Packages.composer)
+- phpPackages.composer-local-repo-plugin (php84Packages.composer-local-repo-plugin)
+- phpPackages.cyclonedx-php-composer (php84Packages.cyclonedx-php-composer)
+- phpPackages.grumphp (php84Packages.grumphp)
+- phpPackages.phan (php84Packages.phan)
+- phpPackages.phing (php84Packages.phing)
+- phpPackages.phive (php84Packages.phive)
+- phpPackages.php-codesniffer (php84Packages.php-codesniffer)
+- phpPackages.php-cs-fixer (php84Packages.php-cs-fixer)
+- phpPackages.php-parallel-lint (php84Packages.php-parallel-lint)
+- phpPackages.phpinsights (php84Packages.phpinsights)
+- phpPackages.phpmd (php84Packages.phpmd)
+- phpPackages.psalm (php84Packages.psalm)
+- php85Packages.castor
+- php85Packages.composer
+- php85Packages.composer-local-repo-plugin
+- php85Packages.cyclonedx-php-composer
+- php85Packages.grumphp
+- php85Packages.phan
+- php85Packages.phing
+- php85Packages.phive
+- php85Packages.php-codesniffer
+- php85Packages.php-cs-fixer
+- php85Packages.php-parallel-lint
+- php85Packages.phpinsights
+- php85Packages.phpmd
+- php85Packages.psalm
+- phpactor
+- phpdocumentor
+- phpunit
+- pixelfed
+- postfixadmin
+- pretty-php
+- psysh
+- roave-backward-compatibility-check
+- robo
+- snipe-it
+- speedtest-tracker
+- strichliste
+- vimPlugins.phpactor
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
