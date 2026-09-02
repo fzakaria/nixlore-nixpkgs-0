@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "snue" <snue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.alibabacloud-*: updates
-Date: Wed, 02 Sep 2026 18:49:21 +0000
-Message-ID: <559224.merged.1788374961@nixpkgs.nixlore.dev>
-In-Reply-To: <559224@nixpkgs.nixlore.dev>
-References: <559224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netdata: fix SNMP build using public GOPROXY
+Date: Wed, 02 Sep 2026 18:49:49 +0000
+Message-ID: <559221.c5514666641@nixpkgs.nixlore.dev>
+In-Reply-To: <559221@nixpkgs.nixlore.dev>
+References: <559221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559224
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559221#issuecomment-5514666641
+X-GitHub-Login: snue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08f39fb1ab5310772a501a678bdf2d793b40d8b8.
+Running `nixpkgs-review` locally, the `netdata` build logs have the previously failing step. The `netdataCloud` build (unfree allowed) does not have the step in the logs. :thinking:
