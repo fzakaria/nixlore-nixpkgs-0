@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] [Backport release-26.05] treewide: Mark packages with EOL Electrons as insecure
-Date: Wed, 02 Sep 2026 20:26:38 +0000
-Message-ID: <559276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] popcorntime: Mark insecure
+Date: Wed, 02 Sep 2026 20:26:39 +0000
+Message-ID: <559276.patch.3060d87ff320@nixpkgs.nixlore.dev>
+In-Reply-To: <559276@nixpkgs.nixlore.dev>
+References: <559276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559276/commits/3060d87ff3209bc5e84874e135eea6a1aa714ec9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #559268.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 6961a8499068095ea56933326f95299a28306ba4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559276
-base-commit: c22202ed5c65fa5c52e1ad25192444abcfe259f9
+ pkgs/by-name/po/popcorntime/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/po/popcorntime/package.nix b/pkgs/by-name/po/popcorntime/package.nix
+index 3c108c50e007..b32d14d030ad 100644
+--- a/pkgs/by-name/po/popcorntime/package.nix
++++ b/pkgs/by-name/po/popcorntime/package.nix
+@@ -102,5 +102,8 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3;
+     maintainers = with lib.maintainers; [ onny ];
+     mainProgram = "popcorntime";
++    knownVulnerabilities = [
++      "Uses vendored Electron 6, EOL on May 18, 2020 with many CVEs"
++    ];
+   };
+ }
