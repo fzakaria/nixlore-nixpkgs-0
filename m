@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "whananaki" <whananaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] proton-cli: 2.2.3 -> 3.4.0
-Date: Tue, 01 Sep 2026 21:16:25 +0000
-Message-ID: <553470.r5083186360@nixpkgs.nixlore.dev>
-In-Reply-To: <553470@nixpkgs.nixlore.dev>
-References: <553470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widevine-cdm: 4.10.3050.0 -> 4.10.3112.0 and update build process
+Date: Wed, 02 Sep 2026 10:42:00 +0000
+Message-ID: <553148.c5508300415@nixpkgs.nixlore.dev>
+In-Reply-To: <553148@nixpkgs.nixlore.dev>
+References: <553148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553470#pullrequestreview-5083186360
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553148#issuecomment-5508300415
+X-GitHub-Login: whananaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Great stuff, I will try test building and using this on my aarch64-linux NixOS machine in the next few days and then report back :-)
