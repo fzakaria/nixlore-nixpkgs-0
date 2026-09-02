@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: generate hwdb.bin with a stable --root
-Date: Wed, 02 Sep 2026 22:29:21 +0000
-Message-ID: <559306.r5095824293@nixpkgs.nixlore.dev>
-In-Reply-To: <559306@nixpkgs.nixlore.dev>
-References: <559306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-09-02
+Date: Wed, 02 Sep 2026 22:30:09 +0000
+Message-ID: <559305.merged.1788388209@nixpkgs.nixlore.dev>
+In-Reply-To: <559305@nixpkgs.nixlore.dev>
+References: <559305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559306#pullrequestreview-5095824293
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559305
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into release-26.05 as 13d1475cf1273e74dd58d2031e2544d73a299b3f.
