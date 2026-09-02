@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] circleci-cli: 0.1.38646 -> 1.0.48571
-Date: Wed, 02 Sep 2026 14:51:26 +0000
-Message-ID: <551184.merged.1788360686@nixpkgs.nixlore.dev>
-In-Reply-To: <551184@nixpkgs.nixlore.dev>
-References: <551184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/quake3-server: add default baseq3
+Date: Wed, 02 Sep 2026 18:30:23 +0000
+Message-ID: <551446.c5514427223@nixpkgs.nixlore.dev>
+In-Reply-To: <551446@nixpkgs.nixlore.dev>
+References: <551446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551184
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446#issuecomment-5514427223
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1cf5c8fe0f601e3040f0ff8bca59cbb56720f5b.
+I may be missing something, but doesn't this change mean I have to `.override()` that quake to combine it with an official quake file?
+
+Taking a second look, this seems to be different from the client where nix fails and tells you to add the one file to the nix store instead of all of them.
+
+Do you happen to know if a server like this can also run games for users of the full game? My memory says no, but that was a long time ago…
