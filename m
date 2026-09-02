@@ -1,15 +1,17 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: Mark packages with EOL Electrons as insecure
-Date: Wed, 02 Sep 2026 20:25:04 +0000
-Message-ID: <559268.merged.1788380704@nixpkgs.nixlore.dev>
-In-Reply-To: <559268@nixpkgs.nixlore.dev>
-References: <559268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-keyvault-certificates: 4.11.1 -> 4.11.2
+Date: Wed, 02 Sep 2026 20:25:46 +0000
+Message-ID: <559119.r5094719963@nixpkgs.nixlore.dev>
+In-Reply-To: <559119@nixpkgs.nixlore.dev>
+References: <559119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559268
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559119#pullrequestreview-5094719963
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9fbf5fe958e6cc0b716254ff8b762ee4a8bc599.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
