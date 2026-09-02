@@ -1,68 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/93] python3Packages.music-assistant-models: 1.1.152 -> 1.1.189
-Date: Wed, 02 Sep 2026 20:39:42 +0000
-Message-ID: <559280.patch.52a6be38bbfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/93] python3Packages.hassil: 3.11.0 -> 3.12.0
+Date: Wed, 02 Sep 2026 20:39:43 +0000
+Message-ID: <559280.patch.f5cab0129d52@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/52a6be38bbfd2a5632c58996961588ae9486891c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/f5cab0129d52f0eaa3d0c030bcc14c74cf54b4cf
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/music-assistant/models/compare/1.1.152...1.1.189
+Diff: https://github.com/OHF-Voice/hassil/compare/v3.11.0...v3.12.0
 
-Changelog: https://github.com/music-assistant/models/releases/tag/1.1.189
+Changelog: https://github.com/OHF-Voice/hassil/blob/v3.12.0/CHANGELOG.md
 ---
- .../music-assistant-models/default.nix               | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/hassil/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
-index 4881c2389d72..aa3a297a2265 100644
---- a/pkgs/development/python-modules/music-assistant-models/default.nix
-+++ b/pkgs/development/python-modules/music-assistant-models/default.nix
-@@ -2,11 +2,13 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  pyprojectVersionPatchHook,
+diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
+index 58c87e3a17df..06bf5dfcdb4d 100644
+--- a/pkgs/development/python-modules/hassil/default.nix
++++ b/pkgs/development/python-modules/hassil/default.nix
+@@ -16,7 +16,7 @@
  
-   # build-system
-   setuptools,
- 
-   # dependencies
-+  anyascii,
-   mashumaro,
-   orjson,
- 
-@@ -23,24 +25,22 @@ buildPythonPackage (finalAttrs: {
-   pname = "music-assistant-models";
-   # Must be compatible with music-assistant-client package
-   # nixpkgs-update: no auto update
--  version = "1.1.152";
-+  version = "1.1.189";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "music-assistant";
-     repo = "models";
-     tag = finalAttrs.version;
--    hash = "sha256-tdjqg6N/g8fRtcpj7RLQ2QeX0f3zQlMndIfNTgtlCf4=";
-+    hash = "sha256-oB2ifUUysaJU/nUyTip0C06QujoFSjgowctadIHxDiQ=";
+ let
+   pname = "hassil";
+-  version = "3.11.0";
++  version = "3.12.0";
+ in
+ buildPythonPackage rec {
+   inherit pname version;
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "OHF-Voice";
+     repo = "hassil";
+     tag = "v${version}";
+-    hash = "sha256-+9ZY2K2LBf1nlZgwcV6d6dpYhm5FGJrAZ/8142sYFDg=";
++    hash = "sha256-v43znTyEx+QGTdn/9lDfBWqGzWMSzSj+Af5bRw84MZQ=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "0.0.0" "${finalAttrs.version}"
--  '';
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
- 
    build-system = [ setuptools ];
- 
-   dependencies = [
-+    anyascii
-     mashumaro
-     orjson
-   ];
