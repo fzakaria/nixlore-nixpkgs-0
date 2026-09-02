@@ -1,17 +1,15 @@
 From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.dash-table: migrate to pyproject
-Date: Wed, 02 Sep 2026 06:46:20 +0000
-Message-ID: <558000.r5086457878@nixpkgs.nixlore.dev>
-In-Reply-To: <558000@nixpkgs.nixlore.dev>
-References: <558000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.srvlookup: migrate to pyproject
+Date: Wed, 02 Sep 2026 06:47:38 +0000
+Message-ID: <557989.merged.1788331658@nixpkgs.nixlore.dev>
+In-Reply-To: <557989@nixpkgs.nixlore.dev>
+References: <557989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558000#pullrequestreview-5086457878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557989
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Merged into master as 5adcfab0d5d1c6ca65f7b8ca7359abfc93da689a.
