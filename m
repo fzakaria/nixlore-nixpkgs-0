@@ -1,46 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mish Ushakov" <10400064+mishushakov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] folia-major: 0.6.15 -> 0.6.19
-Date: Wed, 02 Sep 2026 23:15:40 +0000
-Message-ID: <559318.patch.5b357f237cf9@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] maintainers: add mishushakov
+Date: Wed, 02 Sep 2026 23:15:41 +0000
+Message-ID: <559318.patch.ef9e0b9ea729@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/5b357f237cf9df247de1a7e9bbd731ccc2060bd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/ef9e0b9ea729ccba43302cebba24072356a3ce2e
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/fo/folia-major/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/fo/folia-major/package.nix b/pkgs/by-name/fo/folia-major/package.nix
-index 716d5e418648..298f83129e88 100644
---- a/pkgs/by-name/fo/folia-major/package.nix
-+++ b/pkgs/by-name/fo/folia-major/package.nix
-@@ -14,7 +14,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "folia-major";
--  version = "0.6.15";
-+  version = "0.6.19";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -23,12 +23,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     owner = "chthollyphile";
-     repo = "folia-major";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UGISQdUPQAEn80VeBf+l+HYNJtFW5bDhAw2lA5jQjfk=";
-+    hash = "sha256-H515DVSwMEz/2DyST3D55KaoBWJX1UX4on7im849J3k=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index af3b202f2e55..febc4c120388 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -18949,6 +18949,12 @@
+     githubId = 54669781;
+     keys = [ { fingerprint = "293B 93D8 A471 059F 85D7  16A6 5BA9 2099 D9BE 2DAA"; } ];
    };
- 
-   npmDeps = fetchNpmDeps {
-     inherit (finalAttrs) src;
--    hash = "sha256-iLem10jROG1SEHCdDO8LeV0qaJHUC5JQeXf2HAk6EgU=";
-+    hash = "sha256-7MIjM/US39wW+Xk6soMZuKdmL7KOONXcA6zIGGJ45CA=";
-   };
- 
-   nativeBuildInputs = [
++  mishushakov = {
++    email = "mish@e2b.dev";
++    github = "mishushakov";
++    githubId = 10400064;
++    name = "Mish Ushakov";
++  };
+   misilelab = {
+     name = "misilelab";
+     email = "misileminecord@gmail.com";
