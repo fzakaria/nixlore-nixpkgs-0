@@ -1,40 +1,42 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] victoriametrics: 1.149.0 -> 1.150.0
-Date: Wed, 02 Sep 2026 23:15:51 +0000
-Message-ID: <559318.patch.92e45c9c3558@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] claude-agent-acp: 0.66.0 -> 0.69.0
+Date: Wed, 02 Sep 2026 23:15:52 +0000
+Message-ID: <559318.patch.992443c6be30@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/92e45c9c3558ec973f36e1b2d33825b7394f3c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/992443c6be304b7071d414cf94da547a67f6fa1a
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.150.0
-Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.149.0...v1.150.0
 ---
- pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/cl/claude-agent-acp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-index bf8a5880b4f1..f0361b1f915c 100644
---- a/pkgs/by-name/vi/victoriametrics/package.nix
-+++ b/pkgs/by-name/vi/victoriametrics/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
+index 4a00c635c81c..d6598d89d1b9 100644
+--- a/pkgs/by-name/cl/claude-agent-acp/package.nix
++++ b/pkgs/by-name/cl/claude-agent-acp/package.nix
+@@ -8,16 +8,16 @@
  
- buildGoModule (finalAttrs: {
-   pname = "VictoriaMetrics";
--  version = "1.149.0";
-+  version = "1.150.0";
+ buildNpmPackage (finalAttrs: {
+   pname = "claude-agent-acp";
+-  version = "0.66.0";
++  version = "0.69.0";
  
    src = fetchFromGitHub {
-     owner = "VictoriaMetrics";
-     repo = "VictoriaMetrics";
+     owner = "agentclientprotocol";
+     repo = "claude-agent-acp";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-RRXrs6OfndYBcVLxfUfZZUuNoBuyC+1lpf1e3qISdQA=";
-+    hash = "sha256-fY8rfWuMk46sNiS+IhQYINxoasmHhUJzBKI2ocROZR8=";
+-    hash = "sha256-B6oB0xrDHFm46YfgTc/VlxPjHhCdSNlriq1zGe6XyU4=";
++    hash = "sha256-x0k+5EhGx3y6Xd2rswTWMfYb0ZAYf5D+DaACr14uNMM=";
    };
  
-   vendorHash = null;
+-  npmDepsHash = "sha256-7c9+Q+HkoUeL38EzEbu+KePA/aN+If9tGr7C/lWluhU=";
++  npmDepsHash = "sha256-Zr9aKUoIVheaFBMBmpZovsP0hWt0tqnxk/PMEjgP9HY=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 
