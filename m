@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-treenode: 0.24.0 -> 0.25.0
-Date: Wed, 02 Sep 2026 19:25:23 +0000
-Message-ID: <558839.merged.1788377123@nixpkgs.nixlore.dev>
-In-Reply-To: <558839@nixpkgs.nixlore.dev>
-References: <558839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alerta-server: mark as insecure
+Date: Wed, 02 Sep 2026 19:30:20 +0000
+Message-ID: <558920.c5515180715@nixpkgs.nixlore.dev>
+In-Reply-To: <558920@nixpkgs.nixlore.dev>
+References: <558920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558839
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558920#issuecomment-5515180715
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c78a8b1ddb82c99eedd4dc725cc9269dd731c1ed.
+Just drop it if there are no maintainers.
