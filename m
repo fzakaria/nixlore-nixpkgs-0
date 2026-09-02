@@ -1,36 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] yabasic: 2.91.4 -> 2.92.1
-Date: Wed, 02 Sep 2026 23:14:21 +0000
-Message-ID: <559318.patch.2e3bf09b9dd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] ocenaudio: 3.20.0 -> 3.20.1
+Date: Wed, 02 Sep 2026 23:14:22 +0000
+Message-ID: <559318.patch.395fcdcce58e@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/2e3bf09b9dd633a602f654ef5cec5f61a9326512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/395fcdcce58ee6a0df5caf65a1b7a3b0760e7add
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yabasic/package.nix | 4 ++--
+ pkgs/by-name/oc/ocenaudio/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yabasic/package.nix b/pkgs/by-name/ya/yabasic/package.nix
-index ab6e75feae06..16c56cc82da4 100644
---- a/pkgs/by-name/ya/yabasic/package.nix
-+++ b/pkgs/by-name/ya/yabasic/package.nix
-@@ -11,11 +11,11 @@
+diff --git a/pkgs/by-name/oc/ocenaudio/package.nix b/pkgs/by-name/oc/ocenaudio/package.nix
+index 5a90cdf8df11..b508ed7da001 100644
+--- a/pkgs/by-name/oc/ocenaudio/package.nix
++++ b/pkgs/by-name/oc/ocenaudio/package.nix
+@@ -14,12 +14,12 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "yabasic";
--  version = "2.91.4";
-+  version = "2.92.1";
+   pname = "ocenaudio";
+-  version = "3.20.0";
++  version = "3.20.1";
  
    src = fetchurl {
-     url = "https://www.yabasic.de/download/yabasic-${finalAttrs.version}.tar.gz";
--    hash = "sha256-3JUTNOFmZpSlAx40BHAT6YQgYLxdVPPXLwyfzDoYdlc=";
-+    hash = "sha256-VeQcDGGxQ3Xpfz6pYbwLcnUfRZjkDgsCCsVtqXm2Rqk=";
+     name = "ocenaudio.deb";
+     url = "https://www.ocenaudio.com/downloads/index.php/ocenaudio_debian12.deb?version=v${finalAttrs.version}";
+-    hash = "sha256-iykGoFPyxJGyF4S1YjNS1XKkGrxxgK+xxA4gyVsgw8E=";
++    hash = "sha256-flO5jlWZllUPl31okwmNjHI/9ctR0pziUx4/i+YRWQY=";
    };
  
-   buildInputs = [
+   autoPatchelfIgnoreMissingDeps = [
