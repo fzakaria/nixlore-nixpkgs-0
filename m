@@ -1,27 +1,33 @@
-From: "GIP2000" <GIP2000@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] typescript: 5.9.3 -> 7.0.2
-Date: Wed, 02 Sep 2026 19:45:05 +0000
-Message-ID: <558890.c5515366799@nixpkgs.nixlore.dev>
-In-Reply-To: <558890@nixpkgs.nixlore.dev>
-References: <558890@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2026 19:48:06 +0000
+Message-ID: <558890.rc3918016085@nixpkgs.nixlore.dev>
+In-Reply-To: <558890.rc3917379038@nixpkgs.nixlore.dev>
+References: <558890@nixpkgs.nixlore.dev> <558890.rc3917379038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890#issuecomment-5515366799
-X-GitHub-Login: GIP2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890#discussion_r3918016085
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think you only changed the packages that failed in nixpkgs-review to `typescript_5`. But it might be safer to change all packages using typescript to `typescript_5` for now. Then, each maintainer can update their package to `typescript_7` as needed. The build passes, but for example, `typescript-language-server` depends on file paths that `typescript-go` does not have right now.
-> 
-> https://github.com/NixOS/nixpkgs/blob/f28d0e3ba212e30b96fd84bef8c1cc8b9ec0e2c9/pkgs/by-name/ty/typescript-language-server/package.nix#L28-L32
-> 
-> Also, `element-desktop` builds even if I remove the `typescript` package from inputs.
-> 
-> https://github.com/NixOS/nixpkgs/blob/542d015a3a53d34b3a27d8aa821b608984784b0e/pkgs/by-name/el/element-desktop/package.nix#L60
-> 
-> Could this cause problems when actually running it?
+> diff --git a/pkgs/by-name/ty/typescript_5/package.nix b/pkgs/by-name/ty/typescript_5/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ];
+> +  doInstallCheck = true;
+> +  versionCheckProgram = "${placeholder "out"}/bin/tsc";
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script {
+> +      extraArgs = [
+> +        "--version-regex=^v([\\d.]+)$"
 
-That makes sense, I'll fix those issues, and deal with your other comments.
+Because TypeScript 7 came out not long ago, I am not sure if there will really be no patch updates in old major versions.
+I do not use TypeScript 5 now and I am not the maintainer, so I am fine with stopping its updates.
+But in that case, we should add `# nixpkgs-update: no auto update` rather than just deleting the update script.
 
-Thank you for being so helpful, I appreciate the oppurtunity to contribute and appreciate you are spending time helping me do something that you can likely do on your own faster.
+https://github.com/nix-community/nixpkgs-update/blob/57f2db992e763f64e87e6f7173fd91f120be6380/doc/nixpkgs-maintainer-faq.md?plain=1#L27-L33
+
+If we only delete the script, bot might create a PR to get updates from Repology. (I do not know the exact behavior here either.)
