@@ -1,30 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swiftformat: 0.62.1 -> 0.63.0
-Date: Wed, 02 Sep 2026 08:05:03 +0000
-Message-ID: <558989.c5506471657@nixpkgs.nixlore.dev>
-In-Reply-To: <558989@nixpkgs.nixlore.dev>
-References: <558989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.77.0 -> 0.78.0
+Date: Wed, 02 Sep 2026 08:10:09 +0000
+Message-ID: <559023.merged.1788336609@nixpkgs.nixlore.dev>
+In-Reply-To: <559023@nixpkgs.nixlore.dev>
+References: <559023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558989#issuecomment-5506471657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559023
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DimitarNestorov wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: DimitarNestorov is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: DimitarNestorov is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Merged into master as e20eca23468d5ee5b4125d9ff07b6b2ed5f1faf2.
