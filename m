@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.langchain-mongodb: 0.11.0 -> 0.12.0
-Date: Wed, 02 Sep 2026 07:13:18 +0000
-Message-ID: <558993.merged.1788333198@nixpkgs.nixlore.dev>
-In-Reply-To: <558993@nixpkgs.nixlore.dev>
-References: <558993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-llvm-cov: llvmPackages_19 -> llvmPackages_22
+Date: Wed, 02 Sep 2026 07:14:43 +0000
+Message-ID: <558999.merged.1788333283@nixpkgs.nixlore.dev>
+In-Reply-To: <558999@nixpkgs.nixlore.dev>
+References: <558999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558993
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558999
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0dc21a8c386c80174bbc6b58d4ce8127a20fa182.
+Merged into master as b97eb46afff99335dd935d67c81579a18905e3ef.
