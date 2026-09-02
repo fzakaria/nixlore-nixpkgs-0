@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cwal: 0.9.0 -> 0.10.1
-Date: Wed, 02 Sep 2026 21:44:35 +0000
-Message-ID: <558351.merged.1788385475@nixpkgs.nixlore.dev>
-In-Reply-To: <558351@nixpkgs.nixlore.dev>
-References: <558351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] victoriametrics: 1.150.0 -> 1.151.0
+Date: Wed, 02 Sep 2026 22:05:43 +0000
+Message-ID: <558420.merged.1788386743@nixpkgs.nixlore.dev>
+In-Reply-To: <558420@nixpkgs.nixlore.dev>
+References: <558420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558351
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558420
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 603bec172a6e3ed074069a43dd951c148d272a06.
+Merged into master as 18336200ae40e1397a5e24ad2ecd24991ec60d67.
