@@ -1,41 +1,59 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/93] python3Packages.tmodbus: 0.5.1 -> 0.6.1
-Date: Wed, 02 Sep 2026 20:39:59 +0000
-Message-ID: <559280.patch.bc3e14ae92e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/93] python3Packages.modbus-connection: 3.9.0 -> 4.10.0
+Date: Wed, 02 Sep 2026 20:40:00 +0000
+Message-ID: <559280.patch.789298711f73@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/bc3e14ae92e4ab79e3a218471240b8e7917f9d3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/789298711f73ec7b4dd3b98f31e9723d5c1828b5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wlcrs/tmodbus/compare/v0.5.1...v0.6.1
+Diff: https://github.com/home-assistant-libs/modbus-connection/compare/3.9.0...4.10.0
 
-Changelog: https://github.com/wlcrs/tmodbus/releases/tag/v0.6.1
+Changelog: https://github.com/home-assistant-libs/modbus-connection/releases/tag/4.10.0
 ---
- pkgs/development/python-modules/tmodbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/modbus-connection/default.nix            | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tmodbus/default.nix b/pkgs/development/python-modules/tmodbus/default.nix
-index c9ec718ee8c5..d9a9a90b5712 100644
---- a/pkgs/development/python-modules/tmodbus/default.nix
-+++ b/pkgs/development/python-modules/tmodbus/default.nix
-@@ -15,13 +15,13 @@
- }:
+diff --git a/pkgs/development/python-modules/modbus-connection/default.nix b/pkgs/development/python-modules/modbus-connection/default.nix
+index 7ba1641e9cd2..b9573d1490c5 100644
+--- a/pkgs/development/python-modules/modbus-connection/default.nix
++++ b/pkgs/development/python-modules/modbus-connection/default.nix
+@@ -1,6 +1,7 @@
+ {
+   buildPythonPackage,
+   fetchFromGitHub,
++  gitMinimal,
+   hatchling,
+   lib,
+   pymodbus,
+@@ -12,7 +13,7 @@
  
- let
--  version = "0.5.1";
-+  version = "0.6.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "modbus-connection";
+-  version = "3.9.0";
++  version = "4.10.0";
+   pyproject = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "wlcrs";
-     repo = "tmodbus";
-     tag = "v${version}";
--    hash = "sha256-wBFIEgwzIC7eCzZpMXxwQY384XImTKL16qJ89OgEobc=";
-+    hash = "sha256-j1Nv2YI4q7HL3SHCCPfDPF+CC3NFZ0RCSI9p3bwJoN0=";
+@@ -20,7 +21,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "home-assistant-libs";
+     repo = "modbus-connection";
+     tag = finalAttrs.version;
+-    hash = "sha256-WmPjIAxC9e6tYxPJSQpvdhUNj2tbYim5e1RP5MIiL9M=";
++    hash = "sha256-7k1JRIbxgN8EGbs6j0BxQiiqiBBq3s3OLUjJ7smd5hc=";
    };
  
-   rmodbus-server = rustPlatform.buildRustPackage (finalAttrs: {
+   nativeBuildInputs = [
+@@ -43,6 +44,7 @@ buildPythonPackage (finalAttrs: {
+   };
+ 
+   nativeCheckInputs = [
++    gitMinimal
+     pytest-asyncio
+     pytestCheckHook
+   ]
