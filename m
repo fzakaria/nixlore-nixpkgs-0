@@ -1,8 +1,8 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [Backport release-26.05] xeus-cpp: init at 0.10.0
-Date: Wed, 02 Sep 2026 00:51:39 +0000
-Message-ID: <558639.closed.1788310299@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2026 00:51:46 +0000
+Message-ID: <558639.reopened.1788310306@nixpkgs.nixlore.dev>
 In-Reply-To: <558639@nixpkgs.nixlore.dev>
 References: <558639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
