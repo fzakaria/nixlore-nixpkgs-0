@@ -1,16 +1,87 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modrinth-app-unwrapped: 0.18.2 -> 0.19.1
-Date: Wed, 02 Sep 2026 14:39:54 +0000
-Message-ID: <558285.c5511329455@nixpkgs.nixlore.dev>
-In-Reply-To: <558285@nixpkgs.nixlore.dev>
-References: <558285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3.buildEnv: enable strictDeps, enable structuredAttrs
+Date: Wed, 02 Sep 2026 15:24:09 +0000
+Message-ID: <558534.c5511966191@nixpkgs.nixlore.dev>
+In-Reply-To: <558534@nixpkgs.nixlore.dev>
+References: <558534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558285#issuecomment-5511329455
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558534#issuecomment-5511966191
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559172
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558534 --package python3.tests`
+Commit: `081319e9870f7dc1e85a42ff88a13f10958c213a`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python3.tests.nixenv
+- python3.tests.plain-venv
+
+  :white_check_mark: 9 packages built:
+
+- python3.tests.condaExamplePackage
+- python3.tests.editable-script
+- python3.tests.nixenv-venv
+- python3.tests.nixenv-virtualenv
+- python3.tests.pkg-config
+- python3.tests.plain
+- python3.tests.test-packageOverrides
+- python3.tests.test-pythonPackagesExtensions
+- python3.tests.tkinter
+
+---
+
+python3.tests.nixenv
+<pre>test_base_prefix (test_python.TestCasePython.test_base_prefix) ... FAIL
+test_interpreter (test_python.TestCasePython.test_interpreter) ... ok
+test_prefix (test_python.TestCasePython.test_prefix) ... ok
+test_python_version (test_python.TestCasePython.test_python_version) ... ok
+test_real_prefix (test_python.TestCasePython.test_real_prefix) ... skipped &#x27;sys.real_prefix is only set by virtualenv in case of Python 2.&#x27;
+test_site_prefix (test_python.TestCasePython.test_site_prefix) ... ok
+
+======================================================================
+FAIL: test_base_prefix (test_python.TestCasePython.test_base_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;/build/tests/test_python.py&quot;, line 47, in test_base_prefix
+    self.assertNotEqual(sys.base_prefix, sysconfig.get_config_var(&#x27;prefix&#x27;))
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: &#x27;/nix/store/vix85an7g3hsyraxlr6srn65kcn3cc5r-python3-3.14.7-env&#x27; == &#x27;/nix/store/vix85an7g3hsyraxlr6srn65kcn3cc5r-python3-3.14.7-env&#x27;
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+FAILED (failures=1, skipped=1)</pre>
+
+python3.tests.plain-venv
+<pre>test_python_version (test_python.TestCasePython.test_python_version) ... ok
+test_real_prefix (test_python.TestCasePython.test_real_prefix) ... skipped &#x27;sys.real_prefix is only set by virtualenv in case of Python 2.&#x27;
+test_site_prefix (test_python.TestCasePython.test_site_prefix) ... ok
+
+======================================================================
+FAIL: test_base_prefix (test_python.TestCasePython.test_base_prefix)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File &quot;/build/tests/test_python.py&quot;, line 49, in test_base_prefix
+    self.assertEqual(sys.base_prefix, sysconfig.get_config_var(&#x27;prefix&#x27;))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: &#x27;/nix/store/i3wgy73nm57a391yardrbssr389i8zky-python3-3.14.7&#x27; != &#x27;/nix/store/inb7vdv224l0274l8d0jq4qmpqfyvq2p-python3-3.14.7-venv&#x27;
+- /nix/store/i3wgy73nm57a391yardrbssr389i8zky-python3-3.14.7
++ /nix/store/inb7vdv224l0274l8d0jq4qmpqfyvq2p-python3-3.14.7-venv
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+FAILED (failures=1, skipped=1)</pre>
+
+`python3.tests.nixenv` and `python3.tests.plain-venv` [have been broken for a long time](https://github.com/NixOS/nixpkgs/issues/558576)
