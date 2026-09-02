@@ -1,15 +1,31 @@
-From: "bobvanderlinden" <bobvanderlinden@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datadog-pup: 1.12.1 -> 1.15.2
-Date: Wed, 02 Sep 2026 11:54:49 +0000
-Message-ID: <558262.c5509116079@nixpkgs.nixlore.dev>
-In-Reply-To: <558262@nixpkgs.nixlore.dev>
-References: <558262@nixpkgs.nixlore.dev>
+Subject: Re: emacs: built-in `xref` package shadowed by elpa package dependencies
+Date: Wed, 02 Sep 2026 12:07:30 +0000
+Message-ID: <558430.c5509265690@nixpkgs.nixlore.dev>
+In-Reply-To: <558430@nixpkgs.nixlore.dev>
+References: <558430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558262#issuecomment-5509116079
-X-GitHub-Login: bobvanderlinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558430#issuecomment-5509265690
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+For packages that are both available in Emacs proper and in GNU ELPA, it is tricky to choose where you want to get it from.  #483425 is another issue caused by this.
+
+---
+
+For this specific issue, you can fix this locally with override:
+
+```nix
+  myEmacs = (pkgs.emacs.pkgs.overrideScope (final: prev: {
+    xref = null; # Use builtin xref
+
+    # xref = prev.elpaDevelPackages.xref; # Use GNU-devel ELPA xref
+  })).withPackages (epkgs: [ epkgs.project ]);
+```
+
+---
+
+(BTW, feel free to ping @NixOS/emacs for Emacs-related issue.)
