@@ -1,43 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.beta: 2026.1.4.5 -> 2026.1.4.6
-Date: Wed, 02 Sep 2026 07:59:53 +0000
-Message-ID: <559036.patch.9e6b7b42f7de@nixpkgs.nixlore.dev>
-In-Reply-To: <559036@nixpkgs.nixlore.dev>
-References: <559036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swiftformat: 0.62.1 -> 0.63.0
+Date: Wed, 02 Sep 2026 08:00:07 +0000
+Message-ID: <558989.r5087092086@nixpkgs.nixlore.dev>
+In-Reply-To: <558989@nixpkgs.nixlore.dev>
+References: <558989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559036/commits/9e6b7b42f7dedb8517e81cfd95c9a7fac8cd8f34
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558989#pullrequestreview-5087092086
+X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 1ae49c17484c..3e31a868c7fd 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -88,15 +88,15 @@ let
-     };
-   };
-   betaVersion = {
--    version = "2026.1.4.5"; # "Android Studio Quail 4 | 2026.1.4 RC 1"
-+    version = "2026.1.4.6"; # "Android Studio Quail 4 | 2026.1.4 RC 2"
-     sources = {
-       x86_64-linux = {
--        sha256Hash = "sha256-of6o6bn3hpc5OyHJbm005GFeW2K1q3STQU4vzPRhB0w=";
--        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.1.4.5/android-studio-quail4-rc1-linux.tar.gz";
-+        sha256Hash = "sha256-e4lzCfGJq7PBx9qimChUi/NZWu3gWAOiONgUWrTXtgk=";
-+        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.1.4.6/android-studio-quail4-rc2-linux.tar.gz";
-       };
-       aarch64-darwin = {
--        sha256Hash = "sha256-FvtsU6FHFz/khKSWzBudNzgt4qVkdlS2kXIqGCcAncg=";
--        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.1.4.5/android-studio-quail4-rc1-mac_arm.dmg";
-+        sha256Hash = "sha256-KqD0LNcmMytDXmaTNIEsvrJRZzBCJ3V0mITlhBnFbf4=";
-+        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.1.4.6/android-studio-quail4-rc2-mac_arm.dmg";
-       };
-     };
-   };
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: DimitarNestorov <DimitarNestorov@users.noreply.github.com>
