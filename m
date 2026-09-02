@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.accelerate: replace `cudatookit`, enable structuredAttrs
-Date: Sun, 30 Aug 2026 09:43:17 +0000
-Message-ID: <540127.merged.1788082997@nixpkgs.nixlore.dev>
-In-Reply-To: <540127@nixpkgs.nixlore.dev>
-References: <540127@nixpkgs.nixlore.dev>
+Subject: Re: discourse: security issues < 2026.1.5
+Date: Wed, 02 Sep 2026 20:25:02 +0000
+Message-ID: <540283.c5515900119@nixpkgs.nixlore.dev>
+In-Reply-To: <540283@nixpkgs.nixlore.dev>
+References: <540283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540127
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/540283#issuecomment-5515900119
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fc3a2f133074dcba6121622fe0859116264c520.
+#548675 and #554572
