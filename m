@@ -1,46 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] butler: 15.30.0 -> 15.31.0
-Date: Wed, 02 Sep 2026 01:28:08 +0000
-Message-ID: <558968.patch.fb7dff81d956@nixpkgs.nixlore.dev>
-In-Reply-To: <558968@nixpkgs.nixlore.dev>
-References: <558968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 152.0.7977.64 -> 152.0.7977.75
+Date: Wed, 02 Sep 2026 01:33:50 +0000
+Message-ID: <558967.c5503003063@nixpkgs.nixlore.dev>
+In-Reply-To: <558967@nixpkgs.nixlore.dev>
+References: <558967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558968/commits/fb7dff81d956c7f83fd39d42cfebcf9e5f2ae174
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558967#issuecomment-5503003063
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/butler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.0.0) · 21dbd1cbcd7f9f3327bdfc3773f92912ee7cb9c9 → 4fbb5e2f9fdae9d57ea8f17f286c7c96329f3d38
 
-diff --git a/pkgs/by-name/bu/butler/package.nix b/pkgs/by-name/bu/butler/package.nix
-index 3d99441df643..91639876035d 100644
---- a/pkgs/by-name/bu/butler/package.nix
-+++ b/pkgs/by-name/bu/butler/package.nix
-@@ -7,20 +7,20 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "butler";
--  version = "15.30.0";
-+  version = "15.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "itchio";
-     repo = "butler";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zq6ZmPNhRrp2MiDr6VElPMJGXEEkdK9ZjI0XUM0nED8=";
-+    hash = "sha256-gH0aSS5VvKdBr9zD7CGHo3Qhs/MFkJWVMaG9m9yDPXw=";
-   };
- 
-   buildInputs = [ brotli ];
- 
-   doCheck = false; # disabled because the tests don't work in a non-FHS compliant environment.
- 
--  vendorHash = "sha256-kNc3twHNWgxJEVDte4GO6da8KrUmClaFZuip1bb1fMM=";
-+  vendorHash = "sha256-4Uleff7XO9hs72/G+s8Ak1yaDLNpdHZa2GKx1aCtLZI=";
- 
-   meta = {
-     description = "Command-line itch.io helper";
+Expand this for a reproducible command.
+```sh
+npb --base 21dbd1cbcd7f9f3327bdfc3773f92912ee7cb9c9 --head 21dbd1cbcd7f9f3327bdfc3773f92912ee7cb9c9 --patch 21dbd1cbcd7f9f3327bdfc3773f92912ee7cb9c9...4fbb5e2f9fdae9d57ea8f17f286c7c96329f3d38 -s x86_64-linux -s aarch64-linux -s aarch64-darwin -s x86_64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `aarch64-linux`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `x86_64-darwin`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
