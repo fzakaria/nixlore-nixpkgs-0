@@ -1,19 +1,22 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "theverygaming" <theverygaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.hatchling: 1.31.0 -> 1.32.0
-Date: Wed, 02 Sep 2026 20:21:50 +0000
-Message-ID: <554653.c5515860608@nixpkgs.nixlore.dev>
-In-Reply-To: <554653@nixpkgs.nixlore.dev>
-References: <554653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satdump: 1.2.2 -> 2.0.0-unstable-2026-08-17
+Date: Wed, 02 Sep 2026 23:44:44 +0000
+Message-ID: <554751.rc3919721725@nixpkgs.nixlore.dev>
+In-Reply-To: <554751.patch.412cec5da2ed@nixpkgs.nixlore.dev>
+References: <554751@nixpkgs.nixlore.dev> <554751.patch.412cec5da2ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554653#issuecomment-5515860608
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554751#discussion_r3919721725
+X-GitHub-Login: theverygaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The prevailing pattern for this seems to be to use `overridePythonAttrs` instead of `override`, in combination with either a `self` let binding or passing itself as a function argument. Since the latter already has two patterns in use I don't care so much about it, but maybe this should use `overridePythonAttrs` for consistency with many other Python packages?
+> diff --git a/pkgs/by-name/sa/satdump/package.nix b/pkgs/by-name/sa/satdump/package.nix
+> @@ -79,11 +68,15 @@ stdenv.mkDerivation (finalAttrs: {
+>      jemalloc
+>      volk
+>      nng
+> +    dbus
 
-That's the prevailing pattern, but I understand we're not supposed to be introducing new uses of `overridePythonAttrs`: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#overrideattrs-and-overridepythonattrs.
-
-Indeed that text is much stronger than I'd remembered, and, quoting https://github.com/NixOS/nixpkgs-vet/issues/205#issuecomment-4509655350, it "absolutely was intended to be a rule". That comment also has some more context about why it's a blanket rule rather than providing exceptions in circumstances such as this one.
+As far as I can see, `dbus` is a GUI-only dependency: https://github.com/SatDump/SatDump/blob/96b71ca366c47c34b7855593d219f08364feca63/README.md?plain=1#L144 - please move it to the GUI dependencies
