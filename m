@@ -1,17 +1,48 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] kernel updates for 2026-09-02
-Date: Wed, 02 Sep 2026 13:23:30 +0000
-Message-ID: <559140.r5090163723@nixpkgs.nixlore.dev>
-In-Reply-To: <559140@nixpkgs.nixlore.dev>
-References: <559140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdschema: init at 0.15.2
+Date: Wed, 02 Sep 2026 13:26:03 +0000
+Message-ID: <559124.c5510269480@nixpkgs.nixlore.dev>
+In-Reply-To: <559124@nixpkgs.nixlore.dev>
+References: <559124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559140#pullrequestreview-5090163723
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559124#issuecomment-5510269480
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but this PR causes 1259 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559124`
+Commit: [`05ab987c3d780edccfc0f315e07616e85c24133c`](https://github.com/NixOS/nixpkgs/commit/05ab987c3d780edccfc0f315e07616e85c24133c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/05ab987c3d780edccfc0f315e07616e85c24133c..pull/559124/head))
+Merge: [`356860eeb0b7cfa5152ef0fede5ffbbdb07d73f5`](https://github.com/NixOS/nixpkgs/commit/356860eeb0b7cfa5152ef0fede5ffbbdb07d73f5)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/33635183895/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdschema
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mdschema
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mdschema
