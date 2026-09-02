@@ -1,29 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/opengist: init; opengist: add git to path
-Date: Wed, 02 Sep 2026 18:51:14 +0000
-Message-ID: <555141.rc3917546272@nixpkgs.nixlore.dev>
-In-Reply-To: <555141.rc3897307065@nixpkgs.nixlore.dev>
-References: <555141@nixpkgs.nixlore.dev> <555141.rc3897307065@nixpkgs.nixlore.dev>
+Subject: Re: Electron 41 EOL
+Date: Wed, 02 Sep 2026 19:27:40 +0000
+Message-ID: <555100.c5515144867@nixpkgs.nixlore.dev>
+In-Reply-To: <555100@nixpkgs.nixlore.dev>
+References: <555100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555141#discussion_r3917546272
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555100#issuecomment-5515144867
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/opengist.nix b/nixos/modules/services/web-apps/opengist.nix
-> @@ -0,0 +1,400 @@
-> [...]
-> +    oneOf
-> +    path
-> +    str
-> +    submodule
-> +    ;
-> +in
-> +{
-> +  options.services.opengist = {
+We can now monitor the vendored Electrons as well #559231
 
-Also https://github.com/NixOS/nixpkgs/blob/a338deb8a1d11ead60c3d20b03f466b745514c38/nixos/modules/system/service/README.md
+The packages that are still on 41:
+- `waveterm` (will be dropped as there are no maintainers)
+- `publii` (will be dropped as there are no maintainers)
 
-I didn't realise docs for this were this scattered.
+There are older Electrons in-tree but I am Dealing With Them
