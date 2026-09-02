@@ -1,61 +1,49 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] trilium-desktop: declare as unfree because of CKEditor premium features
-Date: Wed, 02 Sep 2026 18:50:54 +0000
-Message-ID: <559240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] trilium-desktop: declare as unfree because of CKEditor premium features
+Date: Wed, 02 Sep 2026 18:50:55 +0000
+Message-ID: <559240.patch.5af74c065a72@nixpkgs.nixlore.dev>
+In-Reply-To: <559240@nixpkgs.nixlore.dev>
+References: <559240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559240/commits/5af74c065a72860336795a28e875e034d4669b90
 X-GitHub-Login: Zocker1999NET
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [!NOTE]
-> This PR deliberately diverges from the requirement that a backport requires a former accepted PR on the master. The PR on master was made obselete by #554847. See [the master PR](https://github.com/NixOS/nixpkgs/pull/553729#issuecomment-5387270366) & [this issue](https://github.com/NixOS/nixpkgs/issues/553730#issuecomment-5407147036) for more details.
+Since commit
+https://github.com/TriliumNext/Trilium/commit/3b579a3b7be68dc5e965dfa651f81497ac345731,
+the prebuilt binary release of Trilium includes the proprietary
+dependency `ckeditor5-premium-features`.
+This makes the release as downloaded from GitHub proprietary
+& possibly even illegal to distribute because of the combination of
+built AGPL source code with a non-AGPL-compatible dependency.
 
-Fixes #553730
-Would be made obsolete by a backport of the newest Trilium version onto 26.05.
+Therefore this commit declares the trilium-desktop package as (also)
+unfree to avoid future versions of the trilium-desktop derivation to
+be cached by Hydra & to inform users about this change.
 
-ping maintainers @FliegendeWurst @eliandoran
-
-## Original PR description
-
-Since commit TriliumNext/Trilium@3b579a3, the prebuilt binary release of Trilium includes the proprietary dependency `ckeditor5-premium-features`. This makes the release as downloaded from GitHub proprietary & possibly even illegal to distribute because of the combination of built AGPL source code with a non-AGPL-compatible dependency.
-
-Therefore this PR declares the trilium-* packages as (also) unfree to avoid future versions of the trilium-* derivation to be cached by Hydra & to inform users about this change.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs. (**see NOTE at top**)
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: already obsolete on master due to Trilium
+update to free version, see original PR
+https://github.com/NixOS/nixpkgs/pull/553729.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559240
-base-commit: c2416fef79b48de674bec9b8564b41393ac9018b
+ pkgs/by-name/tr/trilium-desktop/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
+index f2dc554703e3..2a9a2ad717b2 100644
+--- a/pkgs/by-name/tr/trilium-desktop/package.nix
++++ b/pkgs/by-name/tr/trilium-desktop/package.nix
+@@ -43,7 +43,10 @@ let
+   meta = {
+     description = "Hierarchical note taking application with focus on building large personal knowledge bases";
+     homepage = "https://triliumnotes.org/";
+-    license = lib.licenses.agpl3Plus;
++    license = with lib.licenses; [
++      agpl3Plus # trilium code
++      unfree # ckeditor5-premium-features dependency, which is part of the prebuilt binary
++    ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+       eliandoran
