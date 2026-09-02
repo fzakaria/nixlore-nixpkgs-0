@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Renna42" <Renna42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.exoscale_exoscale: 0.70.0 -> 0.71.0
-Date: Wed, 02 Sep 2026 10:23:50 +0000
-Message-ID: <559084.patch.21c8fee958af@nixpkgs.nixlore.dev>
-In-Reply-To: <559084@nixpkgs.nixlore.dev>
-References: <559084@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tirith_0.3.3_=E2=86=92_0.4.1?=
+Date: Wed, 02 Sep 2026 10:24:29 +0000
+Message-ID: <559085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559084/commits/21c8fee958af8ffdfb369749279b18e037ecbe46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559085
+X-GitHub-Login: Renna42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index baaa50e8bc0d..c9e0c2375f57 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -400,11 +400,11 @@
-     "vendorHash": "sha256-JnbQPQi/dy3pEwurlzIcfBdbAfvYJVsoLYnvJPX3sjc="
-   },
-   "exoscale_exoscale": {
--    "hash": "sha256-QIYIqJI/xznbkqR8E8R2LwF15M6ZdEntQ8JtdIwZypM=",
-+    "hash": "sha256-VFKkCBuBRW6oAL1q9buZcv7EHIDAqFKW5neVH78jRZc=",
-     "homepage": "https://registry.terraform.io/providers/exoscale/exoscale",
-     "owner": "exoscale",
-     "repo": "terraform-provider-exoscale",
--    "rev": "v0.70.0",
-+    "rev": "v0.71.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+- Unstable (26.11)
+
+### Package name
+
+tirith
+
+### Upstream version
+
+0.4.1
+
+### Nixpkgs version
+
+0.3.3
+
+### Changelog
+
+https://github.com/sheeki03/tirith/releases/tag/v0.4.1
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@ToasterUwU 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/559085
