@@ -1,43 +1,46 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] lxmf-rs: 0.9.7 -> 0.9.8
-Date: Wed, 02 Sep 2026 23:15:39 +0000
-Message-ID: <559318.patch.b461eb212c17@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] folia-major: 0.6.15 -> 0.6.19
+Date: Wed, 02 Sep 2026 23:15:40 +0000
+Message-ID: <559318.patch.5b357f237cf9@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/b461eb212c1732890bdea0635ddccf39f15e0058
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/5b357f237cf9df247de1a7e9bbd731ccc2060bd4
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lx/lxmf-rs/package.nix | 6 +++---
+ pkgs/by-name/fo/folia-major/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lx/lxmf-rs/package.nix b/pkgs/by-name/lx/lxmf-rs/package.nix
-index e6d637ba38b9..5f4166d144d4 100644
---- a/pkgs/by-name/lx/lxmf-rs/package.nix
-+++ b/pkgs/by-name/lx/lxmf-rs/package.nix
-@@ -13,17 +13,17 @@
+diff --git a/pkgs/by-name/fo/folia-major/package.nix b/pkgs/by-name/fo/folia-major/package.nix
+index 716d5e418648..298f83129e88 100644
+--- a/pkgs/by-name/fo/folia-major/package.nix
++++ b/pkgs/by-name/fo/folia-major/package.nix
+@@ -14,7 +14,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "lxmf-rs";
--  version = "0.9.7";
-+  version = "0.9.8";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "folia-major";
+-  version = "0.6.15";
++  version = "0.6.19";
+ 
+   strictDeps = true;
    __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "FreeTAKTeam";
-     repo = "LXMF-rs";
+@@ -23,12 +23,12 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     owner = "chthollyphile";
+     repo = "folia-major";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-ZK48G8oDms8GepF+g2SxWalBbSP3yD1IHDVyev/Sc7w=";
-+    hash = "sha256-yV/SAtpiL5hu5CVcI2dqtIt/gGTCQzaYtG9tV9tM7A0=";
+-    hash = "sha256-UGISQdUPQAEn80VeBf+l+HYNJtFW5bDhAw2lA5jQjfk=";
++    hash = "sha256-H515DVSwMEz/2DyST3D55KaoBWJX1UX4on7im849J3k=";
    };
  
--  cargoHash = "sha256-ZqeTA5hbcYO12llZZ9/U1L9vOCxeY3GdT9s2TF7lU0I=";
-+  cargoHash = "sha256-RKVHLKjfukNwIXsAz4CnJDy1oOM4McQeE31Ch+WHc5w=";
+   npmDeps = fetchNpmDeps {
+     inherit (finalAttrs) src;
+-    hash = "sha256-iLem10jROG1SEHCdDO8LeV0qaJHUC5JQeXf2HAk6EgU=";
++    hash = "sha256-7MIjM/US39wW+Xk6soMZuKdmL7KOONXcA6zIGGJ45CA=";
+   };
  
    nativeBuildInputs = [
-     pkg-config
