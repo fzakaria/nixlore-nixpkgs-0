@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.grafana_grafana: 4.45.1 -> 4.45.2
-Date: Wed, 02 Sep 2026 12:52:36 +0000
-Message-ID: <559093.merged.1788353556@nixpkgs.nixlore.dev>
-In-Reply-To: <559093@nixpkgs.nixlore.dev>
-References: <559093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librenms: 26.7.0 -> 26.8.1
+Date: Wed, 02 Sep 2026 12:53:38 +0000
+Message-ID: <559130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559093
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559130
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 428aeb6824d1a1155da83a7797bddabd6be77d3b.
+Bot-based backport to `release-26.05`, triggered by a label in #556377.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559130
+base-commit: 5baf3e6074184308288ac44cd0de47f7432e881f
