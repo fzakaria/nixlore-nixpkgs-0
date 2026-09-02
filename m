@@ -1,31 +1,27 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mojo-bin: init at 1.0.0
+Subject: [PATCH 0/2] vastai: init at 1.5.6
 Date: Wed, 02 Sep 2026 19:18:15 +0000
-Message-ID: <559250@nixpkgs.nixlore.dev>
+Message-ID: <559251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559250
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559251
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package Modular's official stable Mojo 1.0.0 release as `mojo-bin` (the executable remains `mojo`) from fixed-output PyPI wheels for `x86_64-linux` and `aarch64-linux`.
+Package Vast.ai CLI and Python SDK 1.5.6 for managing Vast.ai GPU cloud resources.
 
-Note that unlike https://github.com/NixOS/nixpkgs/pull/557600, this derivation is conservatively unfree and contains upstream binary/bytecode artifacts, but provides the released toolchain, both published Linux architectures, and CUDA/MAX functionality. The source-built proposal is free, x86_64-only, tracks a post-release snapshot, but does not have GPU/MAX support. I wasn't aware of #557600 when starting this. ~~Would be worth having some discussion as to which direction we want to go. Assuming GPU/MAX support could be added to the source build I think that would be the clear winner.~~ Done, decided to keep separate mojo and mojo-bin packages. See https://github.com/NixOS/nixpkgs/pull/557600#issuecomment-5595877787.
+Homepage: https://vast.ai/
+Release: https://github.com/vast-ai/vast-cli/releases/tag/v1.5.6
 
-The package combines Mojo's compiler, standard library, LLDB/LSP tooling, formatter, and the minimal MAX runtime required for accelerator compilation. Optional distributed MAX SHMEM and NIXL transport plugins are not included for now.
+The package uses the tagged Poetry release and its complete runtime dependency set. Vast.ai still requires borb 2.x for PDF support, while nixpkgs' primary borb package has moved to 3.x, so this adds a parallel `python3Packages.borb_2` package rather than downgrading the existing attribute.
 
-Homepage: https://www.modular.com/mojo
+OpenSSH and rsync are included in the wrappers for remote-copy workflows. The pip-oriented passive update check is disabled by default because updates are managed by nixpkgs, while retaining an explicit environment override.
 
-Validation included:
+A downstream patch hardens API keys, 2FA session keys, legacy-key migration, and backup-code exports. Secrets are published atomically from owner-only temporary files; legacy migration is also no-clobber so a delayed migration cannot overwrite a concurrently updated key. The hardening is proposed upstream at https://github.com/vast-ai/vast-cli/pull/505.
 
-- Building the package and all seven passthru tests on `x86_64-linux`.
-- Interpreted and compiled CPU programs, real CUDA PTX generation, LLDB/LSP/DAP initialization, formatting, driver RUNPATH inspection, and no-GPU behavior.
-- A complete AArch64 cross-build and inspection of its ELF files and driver RUNPATHs. Did not run on AArch64.
-- Before the package-name-only rename to `mojo-bin`, GPU/MAX support was tested on an RTX 4090 with NVIDIA driver 595.71.05: the exact package output detected `nvidia:sm_89` and executed a Mojo GPU kernel with output `0` while `LD_LIBRARY_PATH` was unset.
-
-The package is marked unfree and records both native-code and bytecode source provenance.
+Validation included an exact rebuild, runtime dependency and import checks, credential-mode regression tests, isolated offline CLI/entrypoint smokes, wrapper/closure inspection, and the configured upstream test selection: 1,506 passed and 43 live/integration or stale tar tests were deselected. No real credentials or cloud resources were used by package tests.
 
 ## Things done
 
@@ -35,7 +31,7 @@ The package is marked unfree and records both native-code and bytecode source pr
   - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
+  - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
 - [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
@@ -59,5 +55,5 @@ The package is marked unfree and records both native-code and bytecode source pr
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559250
-base-commit: 2efeee1c3bb5289dded0d14cc7156467bed8e3fe
+GitHub: https://github.com/NixOS/nixpkgs/pull/559251
+base-commit: 6285de71f95376a62cdf991b8eaea34ef93eaf78
