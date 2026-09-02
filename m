@@ -1,15 +1,19 @@
-From: "link00000000" <link00000000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rcon-cli: 1.7.6 -> 1.7.7
-Date: Wed, 02 Sep 2026 01:08:21 +0000
-Message-ID: <558877.c5502803620@nixpkgs.nixlore.dev>
-In-Reply-To: <558877@nixpkgs.nixlore.dev>
-References: <558877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polar-bookshelf{,1}: drop
+Date: Wed, 02 Sep 2026 01:14:01 +0000
+Message-ID: <558916.r5084652294@nixpkgs.nixlore.dev>
+In-Reply-To: <558916@nixpkgs.nixlore.dev>
+References: <558916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558877#issuecomment-5502803620
-X-GitHub-Login: link00000000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558916#pullrequestreview-5084652294
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Nice, working ahead of me
+
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
