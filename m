@@ -1,15 +1,15 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: use previous (25.11) UIDs for gdm-greeter-N users
-Date: Sun, 30 Aug 2026 16:37:24 +0000
-Message-ID: <525968.c5469928210@nixpkgs.nixlore.dev>
-In-Reply-To: <525968@nixpkgs.nixlore.dev>
-References: <525968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boost: boost189 -> boost191
+Date: Wed, 02 Sep 2026 10:33:58 +0000
+Message-ID: <525607.c5508204757@nixpkgs.nixlore.dev>
+In-Reply-To: <525607@nixpkgs.nixlore.dev>
+References: <525607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525968#issuecomment-5469928210
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525607#issuecomment-5508204757
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you think it'd be proper to at least merge this (with the comment @MattSturgeon requested) before the 26.11 feature freeze?
+I think this should be ready to cook in `staging`...
