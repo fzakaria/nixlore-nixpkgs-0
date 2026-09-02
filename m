@@ -1,58 +1,60 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/93] python3Packages.brother: 6.1.1 -> 6.1.2
-Date: Wed, 02 Sep 2026 20:39:31 +0000
-Message-ID: <559280.patch.8d7aeca77db8@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/93] python3Packages.fumis: 0.4.0 -> 0.4.1
+Date: Wed, 02 Sep 2026 20:39:32 +0000
+Message-ID: <559280.patch.c475ad2107fb@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/8d7aeca77db8303c52948fad5491cd213bfbddef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/c475ad2107fb6e843f489f684d10ba48224d3b74
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/brother/compare/6.1.1...6.1.2
+Diff: https://github.com/frenck/python-fumis/compare/v0.4.0...v0.4.1
 
-Changelog: https://github.com/bieniu/brother/releases/tag/6.1.2
+Changelog: https://github.com/frenck/python-fumis/releases/tag/v0.4.1
 ---
- pkgs/development/python-modules/brother/default.nix | 8 ++++----
+ pkgs/development/python-modules/fumis/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/brother/default.nix b/pkgs/development/python-modules/brother/default.nix
-index 1c25f62293ab..3fe356f9f148 100644
---- a/pkgs/development/python-modules/brother/default.nix
-+++ b/pkgs/development/python-modules/brother/default.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/development/python-modules/fumis/default.nix b/pkgs/development/python-modules/fumis/default.nix
+index 0e1d9c605786..df2b4cee5919 100644
+--- a/pkgs/development/python-modules/fumis/default.nix
++++ b/pkgs/development/python-modules/fumis/default.nix
+@@ -12,7 +12,7 @@
+   pytest-cov-stub,
    pytestCheckHook,
-   pythonOlder,
-   setuptools,
+   rich,
 -  syrupy,
 +  syrupy_6,
- }:
+   textual,
+   textual-plotext,
+   typer,
+@@ -21,14 +21,14 @@
  
- buildPythonPackage rec {
-   pname = "brother";
--  version = "6.1.1";
-+  version = "6.1.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "fumis";
+-  version = "0.4.0";
++  version = "0.4.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "bieniu";
-     repo = "brother";
-     tag = version;
--    hash = "sha256-7m0fakQCckIpG8Tc09P81xzHlIgeal9L2BwerUvBuX8=";
-+    hash = "sha256-e7yBi7oGghPvdYiKYxodSeR+MQQHu5lCb3eERvXTXpQ=";
+   src = fetchFromGitHub {
+     owner = "frenck";
+     repo = "python-fumis";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-yh1gxQ8iqHIE/pavzjYUXdaHnnHD0Ae6Yd/Elc/ZNmY=";
++    hash = "sha256-xW7X6SLVFH8nCRUmABp0Rk+UWM15ODknGsCkCtMYOGs=";
    };
  
-   nativeBuildInputs = [
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
+   postPatch = ''
+@@ -60,7 +60,7 @@ buildPythonPackage (finalAttrs: {
      pytest-asyncio
-     pytest-error-for-skips
+     pytest-cov-stub
      pytestCheckHook
 -    syrupy
 +    syrupy_6
-   ];
+   ]
+   ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
  
-   pythonImportsCheck = [ "brother" ];
