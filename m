@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.h1: 1.1.0 -> 1.1.1
+Subject: Re: [PATCH 0/1] nasctui: 1.0.5 -> 1.0.6
 Date: Wed, 02 Sep 2026 14:49:34 +0000
-Message-ID: <559153.merged.1788360574@nixpkgs.nixlore.dev>
-In-Reply-To: <559153@nixpkgs.nixlore.dev>
-References: <559153@nixpkgs.nixlore.dev>
+Message-ID: <559155.merged.1788360574@nixpkgs.nixlore.dev>
+In-Reply-To: <559155@nixpkgs.nixlore.dev>
+References: <559155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559153
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559155
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3685afd07fb25c954e6a5fddb417fcaf6454c52.
+Merged into master as b50593e62f84e21735ea95985b17c21cf7289567.
