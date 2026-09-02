@@ -1,46 +1,75 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Hugging Face Transformers library writes remote code to disk prior to consent check
-Date: Wed, 02 Sep 2026 10:05:22 +0000
-Message-ID: <559077@nixpkgs.nixlore.dev>
+Subject: Memos 0.26.0 through 0.30.0 Insufficient Session Expiration on Password Change
+Date: Wed, 02 Sep 2026 10:05:24 +0000
+Message-ID: <559078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559078
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2478)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2479)
 
-## [CVE-2026-80047](https://nvd.nist.gov/vuln/detail/CVE-2026-80047)
+## [CVE-2026-84203](https://nvd.nist.gov/vuln/detail/CVE-2026-84203)
 
-**Hugging Face Transformers library writes remote code to disk prior to consent check**
-A vulnerability in Hugging Face Transformers (versions >= 4.49.0 and <= 5.8.1) allows remote Python files to be written to local disk without user consent when using GenerativePreTrainedModel.load_custom_generate(). The function fetches and caches a remote module file before performing the required trust_remote_code consent check, inverting the security model enforced by other code-loading paths (such as AutoConfig, AutoModel, and AutoTokenizer). As a result, attacker‑controlled Python code from custom_generate/generate.py is copied into the user’s ~/.cache/huggingface/modules directory even if the user declines the trust prompt. Although execution is correctly gated, the file write is not reversible and can persist across sessions. This can lead to persistent, unauthorized files on disk and stale cache collisions where cached attacker code may later be executed during trusted model loads. The issue stems from an unconditional file write in dynamic_module_utils.py prior to any trust verification.
+**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
+
+**Memos 0.26.0 through 0.30.0 Insufficient Session Expiration on Password Change**
+Memos versions 0.26.0 through 0.30.0 fail to revoke refresh tokens when a user changes their password, allowing attackers to maintain account access. An attacker with a stolen refresh token can call the RefreshToken RPC to obtain new access tokens and rotate the refresh token indefinitely, bypassing the password change security measure.
 
 ### References
 
-- https://github.com/huggingface/transformers
-- https://kb.cert.org/vuls/id/456290
-- https://www.kb.cert.org/vuls/id/456290
+- https://github.com/usememos/memos (`product`)
+- https://github.com/usememos/memos/blob/v0.30.0/server/router/api/v1/user_service.go (`technical-description`)
+- https://github.com/usememos/memos/blob/v0.30.0/server/auth/authenticator.go (`technical-description`)
+- [VulnCheck Advisory: Memos 0.26.0 through 0.30.0 Insufficient Session Expiration on Password Change](https://www.vulncheck.com/advisories/memos-0.26.0-through-0.30.0-insufficient-session-expiration-on-password-change) (`third-party-advisory`)
 
 ### Affected packages
 
-- `python313Packages.transformers` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.transformers+in%3Atitle+-%3E+in%3Atitle))
-  - 5.5.4@nixos-26.05
-  - 5.5.4@nixos-unstable
-- `python314Packages.transformers` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.transformers+in%3Atitle+-%3E+in%3Atitle))
-  - 5.5.4@nixos-26.05
-  - 5.5.4@nixos-unstable
-Affected package maintainers: cc @happysalada, @pashashocky, @GaetanLepage
+- `memos` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+memos+in%3Atitle+-%3E+in%3Atitle))
+  - 0.25.3@nixos-26.05
+  - 0.29.1@nixos-unstable
+Affected package maintainers: cc @5aaee9, @kuflierl
 
-### Additional comment
-```
-Needs a backport/bump on stable
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/559077
+GitHub: https://github.com/NixOS/nixpkgs/issues/559078
