@@ -1,19 +1,17 @@
-From: "chemonke" <chemonke@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nidaqmx: fix build by adding missing runtime deps (init nitypes)
-Date: Wed, 02 Sep 2026 14:12:44 +0000
-Message-ID: <558789.r5090807697@nixpkgs.nixlore.dev>
-In-Reply-To: <558789@nixpkgs.nixlore.dev>
-References: <558789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: discourage upstream developers from submitting their own projects
+Date: Wed, 02 Sep 2026 14:15:36 +0000
+Message-ID: <558617.c5510963347@nixpkgs.nixlore.dev>
+In-Reply-To: <558617@nixpkgs.nixlore.dev>
+References: <558617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558789#pullrequestreview-5090807697
-X-GitHub-Login: chemonke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558617#issuecomment-5510963347
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> maybe belongs in another place? tbh not sure how many people read pkgs/README.md specifically. maybe CONTRIBUTING.md?
 
-Looks good to me. nixpkgs-review succeeds on aarch64_linux as well.
-
-Reviewed-by: chemonke <chemonke@users.noreply.github.com>
+I put it here so that it's right next to the requirements it mentions. I agree that it would be nice for it to be a bit more visible, but CONTRIBUTING.md doesn't even mention adding new packages, and I'm not sure where else would be relevant.
