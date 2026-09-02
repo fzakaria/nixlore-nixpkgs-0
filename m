@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] gh-ost: 1.1.10 -> 1.1.11
-Date: Wed, 02 Sep 2026 23:15:33 +0000
-Message-ID: <559318.patch.81d40da77bb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] radicle-explorer: 0-unstable-2026-07-29 -> 0-unstable-2026-08-12
+Date: Wed, 02 Sep 2026 23:15:34 +0000
+Message-ID: <559318.patch.955cd9e71b78@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/81d40da77bb3659aaa31dcd7ee299bb13ec10337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/955cd9e71b78d4abc971e2a10412f37a4c557387
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/gh-ost/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ra/radicle-explorer/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gh/gh-ost/package.nix b/pkgs/by-name/gh/gh-ost/package.nix
-index d5b8ca952bbc..c43877935a40 100644
---- a/pkgs/by-name/gh/gh-ost/package.nix
-+++ b/pkgs/by-name/gh/gh-ost/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
+index a76c36db997e..623f5935fc2b 100644
+--- a/pkgs/by-name/ra/radicle-explorer/package.nix
++++ b/pkgs/by-name/ra/radicle-explorer/package.nix
+@@ -23,13 +23,13 @@ in
  
- buildGoModule (finalAttrs: {
-   pname = "gh-ost";
--  version = "1.1.10";
-+  version = "1.1.11";
+ buildNpmPackage (finalAttrs: {
+   pname = "radicle-explorer";
+-  version = "0-unstable-2026-07-29";
++  version = "0-unstable-2026-08-12";
  
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "gh-ost";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1QdGPAvQgh533oAFwVxtGKPGJ7rfq7tG/zy8VUqJLq0=";
-+    hash = "sha256-zmq2KqNjFb4htk5Wl0eA4Ef0bR16jto9YVFbVESehFI=";
+   src = fetchFromRadicle {
+     seed = "seed.radicle.dev";
+     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
+-    rev = "427cece9850944d30f0d49ccd016f98dacd77d75";
+-    hash = "sha256-FC78GCaC8IcBtXDRotYcaw040cggGWnrI2lgnWLwU68=";
++    rev = "ab514fe0d477c7cf7e0d5f24b63e302e755f98cf";
++    hash = "sha256-PGnOVKj1R5fWGeDJJJW0U0qdTBV5SHoY/VLtzFPg/Tw=";
    };
  
-   vendorHash = null;
+   npmDepsHash = "sha256-L/JOhI7KVXNDGHzk8RVNNcd8hHL+I7YKVg8sZyRSBtA=";
