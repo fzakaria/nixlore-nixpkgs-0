@@ -1,49 +1,79 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_7_1: remove
-Date: Wed, 02 Sep 2026 14:02:33 +0000
-Message-ID: <559158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_7_1: remove
+Date: Wed, 02 Sep 2026 14:02:34 +0000
+Message-ID: <559158.patch.2eb773533dc6@nixpkgs.nixlore.dev>
+In-Reply-To: <559158@nixpkgs.nixlore.dev>
+References: <559158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559158/commits/2eb773533dc6fc8e1b2840a215973473a0f04135
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll leave this open as a draft that can be merged with the next round of kernels updates.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+EOL
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559158
-base-commit: a7594ffe27a676b9674c55900e2e84c1607d5fdb
+ pkgs/os-specific/linux/kernel/kernels-org.json |  5 -----
+ pkgs/top-level/linux-kernels.nix               | 11 ++---------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 84c349595f0a..07e3b085e4c2 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -34,11 +34,6 @@
+         "hash": "sha256:14c1l9hbqcjlzfl7bssa43yqsg26sycp5plx4wfnzshz24rnz0mf",
+         "lts": true
+     },
+-    "7.1": {
+-        "version": "7.1.13",
+-        "hash": "sha256:1mqshj3ldn0md1c0am35skznnq5vmz3fvrr0cqmwwp6bzpx9akb1",
+-        "lts": false
+-    },
+     "7.2": {
+         "version": "7.2.3",
+         "hash": "sha256:00yd1rar9dxgdfx1003c9m5bs90bv6da7j2117pwcgmiwzl5k8lb",
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 4d01ae53eb59..ffe4a88dcc8a 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -92,14 +92,6 @@ in
+           ];
+         };
+ 
+-        linux_7_1 = callPackage ../os-specific/linux/kernel/mainline.nix {
+-          branch = "7.1";
+-          kernelPatches = [
+-            kernelPatches.bridge_stp_helper
+-            kernelPatches.request_key_helper
+-          ];
+-        };
+-
+         linux_7_2 = callPackage ../os-specific/linux/kernel/mainline.nix {
+           branch = "7.2";
+           kernelPatches = [
+@@ -176,6 +168,7 @@ in
+         linux_6_17 = throw "linux 6.17 was removed because it has reached its end of life upstream";
+         linux_6_19 = throw "linux 6.19 was removed because it has reached its end of life upstream";
+         linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream";
++        linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream";
+ 
+         linux_5_10_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+         linux_5_15_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+@@ -663,7 +656,6 @@ in
+     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
+     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
+     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
+-    linux_7_1 = recurseIntoAttrs (packagesFor kernels.linux_7_1);
+     linux_7_2 = recurseIntoAttrs (packagesFor kernels.linux_7_2);
+   }
+   // lib.optionalAttrs config.allowAliases {
+@@ -679,6 +671,7 @@ in
+     linux_6_17 = throw "linux 6.17 was removed because it reached its end of life upstream"; # Added 2025-12-22
+     linux_6_19 = throw "linux 6.19 was removed because it reached its end of life upstream"; # Added 2026-04-23
+     linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream"; # Added 2026-06-27
++    linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream"; # Added 2026-09-02
+   };
+ 
+   rpiPackages = {
