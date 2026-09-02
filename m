@@ -1,19 +1,29 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
-Date: Wed, 02 Sep 2026 20:29:00 +0000
-Message-ID: <553326.c5515948084@nixpkgs.nixlore.dev>
-In-Reply-To: <553326@nixpkgs.nixlore.dev>
-References: <553326@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2026 20:33:43 +0000
+Message-ID: <553326.rc3918392497@nixpkgs.nixlore.dev>
+In-Reply-To: <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
+References: <553326@nixpkgs.nixlore.dev> <553326.patch.d31d4cc946cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#issuecomment-5515948084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3918392497
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> any advice about the failing vet check? I could copy the patch, but that seems silly.
+> diff --git a/pkgs/by-name/je/jetbrains-libdbm/libdbusmenu.nix b/pkgs/by-name/je/jetbrains-libdbm/libdbusmenu.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  pkg-config,
+> +  stdenv,
+> +  vala,
+> +}:
+> +# This is directly based on ../../li/libdbusmenu .
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "libdbusmenu-glib";
+> +  version = "jetbrains-fork";
 
-We either copy the patch, or expose it for reuse via a `pkgs.libdbusmenu.requireGlib2Patch` passthru-attr with a comment stating `jetbrains-libdbm` needs the same patch.
+This is not a regression, but strictly speaking all package versions should start with a number. Typically, this means `0-unstable-DATE`; I suppose here `0-jetbrains-fork-DATE` could make sense? (Assuming 0 is appropriate; it'd be better to start the version with the actual version jetbrains forked from).
 
-Honestly, for such a trivial patch we can just copy it.
+Not a regression, so not blocking. But would be nice to fix.
