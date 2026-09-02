@@ -1,15 +1,41 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gophernotes: 0.7.5 -> 0.7.5-unstable-2023-11-03, fixes current breakage
-Date: Wed, 02 Sep 2026 09:42:33 +0000
-Message-ID: <559042.merged.1788342153@nixpkgs.nixlore.dev>
-In-Reply-To: <559042@nixpkgs.nixlore.dev>
-References: <559042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-required-mounts: Gracefully exit when derivation is absent
+Date: Wed, 02 Sep 2026 09:42:42 +0000
+Message-ID: <559053.c5507603455@nixpkgs.nixlore.dev>
+In-Reply-To: <559053@nixpkgs.nixlore.dev>
+References: <559053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559042
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559053#issuecomment-5507603455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e7215ec9581d62b85a3b1b870cd40cc353a06816.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559053`
+Commit: `1e19ae474202ba16f3252664fb4f681e7e29de5e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-required-mounts
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nix-required-mounts
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nix-required-mounts
