@@ -1,36 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeus-cpp: fix on darwin
-Date: Wed, 02 Sep 2026 23:01:11 +0000
-Message-ID: <559313.c5517612270@nixpkgs.nixlore.dev>
-In-Reply-To: <559313@nixpkgs.nixlore.dev>
-References: <559313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/93] home-assistant: 2026.8.3 -> 2026.9.0
+Date: Wed, 02 Sep 2026 23:04:05 +0000
+Message-ID: <559280.rc3919473080@nixpkgs.nixlore.dev>
+In-Reply-To: <559280.patch.722e2e01d2b1@nixpkgs.nixlore.dev>
+References: <559280@nixpkgs.nixlore.dev> <559280.patch.722e2e01d2b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559313#issuecomment-5517612270
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280#discussion_r3919473080
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix b/pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 559313`
-Commit: `5b51531cbb23040f02b86a5ee083726016e1a4df`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cpp-interop
-- xeus-cpp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- cpp-interop
-- xeus-cpp
+@SuperSandro2000 Why not in `python3Packages`?
