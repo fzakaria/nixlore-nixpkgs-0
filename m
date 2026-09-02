@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "koyfm" <koyfm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream: 2.7.0 -> 2.8.0
-Date: Wed, 02 Sep 2026 18:53:10 +0000
-Message-ID: <559106.c5514708803@nixpkgs.nixlore.dev>
-In-Reply-To: <559106@nixpkgs.nixlore.dev>
-References: <559106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyper-headset: init at 1.10.1
+Date: Wed, 02 Sep 2026 18:53:19 +0000
+Message-ID: <559213.rc3917564107@nixpkgs.nixlore.dev>
+In-Reply-To: <559213.rc3917177688@nixpkgs.nixlore.dev>
+References: <559213@nixpkgs.nixlore.dev> <559213.rc3917177688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559106#issuecomment-5514708803
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559213#discussion_r3917564107
+X-GitHub-Login: koyfm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@shymega wants to merge this PR.
+> diff --git a/pkgs/by-name/hy/hyper-headset/package.nix b/pkgs/by-name/hy/hyper-headset/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  udevCheckHook,
+> +  versionCheckHook,
+> +}:
+> +
+> +rustPlatform.buildRustPackage (finalAttrs: {
+> +  pname = "hyper-headset";
+> +  version = "1.10.1";
+> +
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: shymega is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Fixed, thanks.
