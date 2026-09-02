@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zigbee2mqtt: 2.13.0 -> 2.14.0
-Date: Wed, 02 Sep 2026 18:01:53 +0000
-Message-ID: <559222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zigbee2mqtt: 2.13.0 -> 2.14.0
+Date: Wed, 02 Sep 2026 18:01:54 +0000
+Message-ID: <559222.patch.08ed27f00dbc@nixpkgs.nixlore.dev>
+In-Reply-To: <559222@nixpkgs.nixlore.dev>
+References: <559222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559222/commits/08ed27f00dbcfae834ae970cac3ea05c3a0ca1e2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558883.
+Release notes: https://github.com/Koenkk/zigbee2mqtt/releases/tag/2.14.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9b59094014d451b199f0af4047d6b3f8c5867cb9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559222
-base-commit: 34cfc0e78a7c7261178a24b6f12e23e0f4324228
+ pkgs/by-name/zi/zigbee2mqtt/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/zi/zigbee2mqtt/package.nix b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+index c73b8df14224..bf85f7aea93b 100644
+--- a/pkgs/by-name/zi/zigbee2mqtt/package.nix
++++ b/pkgs/by-name/zi/zigbee2mqtt/package.nix
+@@ -14,20 +14,20 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zigbee2mqtt";
+-  version = "2.13.0";
++  version = "2.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "Koenkk";
+     repo = "zigbee2mqtt";
+     tag = finalAttrs.version;
+-    hash = "sha256-JSmJXjEF0dQ1sWyXvtLmN9gfAg3PjXWPOlb7xCxz8RI=";
++    hash = "sha256-xV53JrflZsbprHeEgeCtTTPLVPt1neJgzsY9BTT000U=";
+   };
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
+     pnpm = pnpm_10;
+     fetcherVersion = 4;
+-    hash = "sha256-5S3VnPxR7P4dwXcFQSjNbTJ5KOWteb4ZBpTy7gtoY4I=";
++    hash = "sha256-NnrwIJbWmegTfZl5UGSQs/U4ov6sdV2EaX6aVE5XUJ4=";
+   };
+ 
+   nativeBuildInputs = [
