@@ -1,15 +1,17 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nsd: 4.15.0 -> 4.15.1
-Date: Wed, 02 Sep 2026 16:37:14 +0000
-Message-ID: <557026.closed.1788367034@nixpkgs.nixlore.dev>
-In-Reply-To: <557026@nixpkgs.nixlore.dev>
-References: <557026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] angie: remove stale knownVulnerabilities warning
+Date: Wed, 02 Sep 2026 18:02:51 +0000
+Message-ID: <556784.r5093319098@nixpkgs.nixlore.dev>
+In-Reply-To: <556784@nixpkgs.nixlore.dev>
+References: <556784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557026
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556784#pullrequestreview-5093319098
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
