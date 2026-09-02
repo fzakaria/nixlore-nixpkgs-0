@@ -1,52 +1,72 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Popt-devel: popt-static: short realloc in poptconfigfiletostring
-Date: Wed, 02 Sep 2026 10:05:14 +0000
-Message-ID: <559074@nixpkgs.nixlore.dev>
+Subject: Snipe-IT before 8.7.0 Authorization Bypass via Bulk Restore
+Date: Wed, 02 Sep 2026 10:05:17 +0000
+Message-ID: <559075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559075
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2475)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2476)
 
-## [CVE-2026-18743](https://nvd.nist.gov/vuln/detail/CVE-2026-18743)
+## [CVE-2026-84206](https://nvd.nist.gov/vuln/detail/CVE-2026-84206)
 
-**2.5 LOW** | CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Local (L)
-- Attack Complexity (AC): High (H)
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): Low (L)
-- Modified Attack Vector (MAV): Local (L)
-- Modified Attack Complexity (MAC): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): Low (L)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-**Popt-devel: popt-static: short realloc in poptconfigfiletostring**
-A flaw was found in popt. This vulnerability allows an attacker to provide specially crafted configuration content to a host, which, when loaded, can lead to a small memory corruption issue. This occurs because of an error in how the `poptConfigFileToString` function reallocates memory for buffers. Successful exploitation could result in heap metadata corruption, potentially causing the affected process to become unavailable (denial of service).
+**Snipe-IT before 8.7.0 Authorization Bypass via Bulk Restore**
+Snipe-IT before 8.7.0 gates the bulk asset restore endpoint on the assets.edit permission instead of assets.delete, allowing users without delete rights to restore soft-deleted assets. Attackers with edit permissions can post asset identifiers to the bulk restore endpoint to undo administrator deletions and bypass intended permission separation.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-18743 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2510809](https://bugzilla.redhat.com/show_bug.cgi?id=2510809) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://github.com/grokability/snipe-it (`product`)
+- [GitHub Security Advisory (GHSA-m863-2j99-jxwm)](https://github.com/grokability/snipe-it/security/advisories/GHSA-m863-2j99-jxwm) (`vendor-advisory`)
+- [Patch Commit](https://github.com/grokability/snipe-it/commit/686329001aa457f716b269600659839a58895fee) (`patch`)
+- [Snipe-IT v8.7.0 Release Notes](https://github.com/grokability/snipe-it/releases/tag/v8.7.0) (`release-notes`)
+- https://github.com/grokability/snipe-it/blob/v8.6.3/app/Http/Controllers/Assets/BulkAssetsController.php (`technical-description`)
+- [VulnCheck Advisory: Snipe-IT before 8.7.0 Authorization Bypass via Bulk Restore](https://www.vulncheck.com/advisories/snipe-it-before-8.7.0-authorization-bypass-via-bulk-restore) (`third-party-advisory`)
 
 ### Affected packages
 
-- `popt` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+popt+in%3Atitle+-%3E+in%3Atitle))
-  - 1.19@nixos-26.05
-  - 1.19@nixos-unstable
-Affected package maintainers: cc @alyssais
+- `snipe-it` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+snipe-it+in%3Atitle+-%3E+in%3Atitle))
+  - 8.4.1@nixos-26.05
+  - 8.4.1@nixos-unstable
+Affected package maintainers: cc @yayayayaka
 
 # Next steps
 
@@ -54,4 +74,4 @@ Affected package maintainers: cc @alyssais
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/559074
+GitHub: https://github.com/NixOS/nixpkgs/issues/559075
