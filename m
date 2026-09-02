@@ -1,49 +1,58 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-chrome: 152.0.7977.64 -> 152.0.7977.75
-Date: Wed, 02 Sep 2026 01:07:18 +0000
-Message-ID: <558964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-chrome: 152.0.7977.64 -> 152.0.7977.75
+Date: Wed, 02 Sep 2026 01:07:19 +0000
+Message-ID: <558964.patch.e018e537c6b8@nixpkgs.nixlore.dev>
+In-Reply-To: <558964@nixpkgs.nixlore.dev>
+References: <558964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558964/commits/e018e537c6b8e33d4d380e23a71a42beba645a3b
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release note: https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558964
-base-commit: b09f39bc4a112f8c1b5e3691670da12d66119ee3
+ pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+index 3fca0d309618..da6cefb03b13 100644
+--- a/pkgs/by-name/go/google-chrome/package.nix
++++ b/pkgs/by-name/go/google-chrome/package.nix
+@@ -180,7 +180,7 @@ let
+ 
+   linux = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta;
+-    version = "152.0.7977.64";
++    version = "152.0.7977.75";
+ 
+     src =
+       let
+@@ -195,8 +195,8 @@ let
+         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
+         hash =
+           {
+-            amd64 = "sha256-Tq4HNqgS2byFHNKTf3rwDkfbr4MFhF7tRScD/wCYc8c=";
+-            arm64 = "sha256-bMq3mnr+HRdMieKM8NWiZebohV/ztFxqIVGmXX3a6eg=";
++            amd64 = "sha256-oLemT3aP/A/1zMkmCtnrtT/Rb3oTHi42mU2li4LZE98=";
++            arm64 = "sha256-OFS2UlA3+NKXBIEqJoGEnE7N9peXdQ2jdCOBQD834dI=";
+           }
+           .${debArch};
+       };
+@@ -306,11 +306,11 @@ let
+ 
+   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+     inherit pname meta;
+-    version = "152.0.7977.65";
++    version = "152.0.7977.76";
+ 
+     src = fetchurl {
+-      url = "http://dl.google.com/release2/chrome/hojsgpdatugdlbpbk6whstg6m4_152.0.7977.65/GoogleChrome-152.0.7977.65.dmg";
+-      hash = "sha256-a3r/7DSXVfQJKNujF2xu5KPTLjJk3JLE+oFrAwktPAc=";
++      url = "http://dl.google.com/release2/chrome/fwccdneh3i55zgoy366y75r2ya_152.0.7977.76/GoogleChrome-152.0.7977.76.dmg";
++      hash = "sha256-VuYzRvaOH0YB/I1m1Agk+l4y4al1b4o4dZZnhm7J2PQ=";
+     };
+ 
+     dontPatch = true;
