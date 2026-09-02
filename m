@@ -1,38 +1,45 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] ocamlPackages.odig: remove unused input odoc
-Date: Wed, 02 Sep 2026 05:18:23 +0000
-Message-ID: <559002.patch.1c00120c45b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] ocamlPackages.dune-release: remove unused input odoc
+Date: Wed, 02 Sep 2026 05:18:24 +0000
+Message-ID: <559002.patch.c2061ec99fbc@nixpkgs.nixlore.dev>
 In-Reply-To: <559002@nixpkgs.nixlore.dev>
 References: <559002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/1c00120c45b6543289b80aa6af65b92d896dcdcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/c2061ec99fbc9a8230298e51c20ba6b6b3925271
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/odig/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/tools/ocaml/dune-release/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/odig/default.nix b/pkgs/development/ocaml-modules/odig/default.nix
-index 5c5ca7a5ba3c..b4daae121e73 100644
---- a/pkgs/development/ocaml-modules/odig/default.nix
-+++ b/pkgs/development/ocaml-modules/odig/default.nix
-@@ -3,7 +3,6 @@
-   fetchurl,
-   buildTopkgPackage,
-   cmdliner,
+diff --git a/pkgs/development/tools/ocaml/dune-release/default.nix b/pkgs/development/tools/ocaml/dune-release/default.nix
+index adc9c7a60bb8..7b91e0517790 100644
+--- a/pkgs/development/tools/ocaml/dune-release/default.nix
++++ b/pkgs/development/tools/ocaml/dune-release/default.nix
+@@ -11,7 +11,6 @@
+   rresult,
+   logs,
+   fpath,
 -  odoc,
-   b0,
- }:
- 
-@@ -18,7 +17,6 @@ buildTopkgPackage rec {
- 
-   buildInputs = [
-     cmdliner
+   opam-format,
+   opam-core,
+   opam-state,
+@@ -60,14 +59,12 @@ buildDunePackage (finalAttrs: {
+     opam-core
+     rresult
+     logs
 -    odoc
-     b0
+     bos
+     yojson
+     astring
+     fpath
    ];
- 
+   nativeCheckInputs = [
+-    odoc
+     gitMinimal
+   ];
+   checkInputs = [ alcotest ] ++ runtimeInputs;
