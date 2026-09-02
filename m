@@ -1,27 +1,15 @@
-From: "cswimr" <cswimr@users.noreply.github.com>
+From: "choeffer" <choeffer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] framr: init at 0.17.0
-Date: Tue, 01 Sep 2026 17:39:28 +0000
-Message-ID: <554784.c5497940983@nixpkgs.nixlore.dev>
-In-Reply-To: <554784@nixpkgs.nixlore.dev>
-References: <554784@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_go-task_3.52.0_=E2=86=92_3.53.1?=
+Date: Wed, 02 Sep 2026 07:46:32 +0000
+Message-ID: <554605.c5506253292@nixpkgs.nixlore.dev>
+In-Reply-To: <554605@nixpkgs.nixlore.dev>
+References: <554605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554784#issuecomment-5497940983
-X-GitHub-Login: cswimr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554605#issuecomment-5506253292
+X-GitHub-Login: choeffer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 554784`
-Commit: `de1b487ef52f84207fca1dece0f816893c80ead1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- framr
+See https://github.com/NixOS/nixpkgs/commit/6e7ff6899cc23b466a73e3f898bd4b624732fd99 . Seems that there was already a commit @tomasriveral which fixed it. It was not linked here.
