@@ -1,15 +1,18 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "gonsolo" <gonsolo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ninjabrain-bot: fix icon lookup
-Date: Wed, 02 Sep 2026 08:43:22 +0000
-Message-ID: <558386.merged.1788338602@nixpkgs.nixlore.dev>
-In-Reply-To: <558386@nixpkgs.nixlore.dev>
-References: <558386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtest: Fix for or-conf
+Date: Wed, 02 Sep 2026 09:16:15 +0000
+Message-ID: <558488.c5507286974@nixpkgs.nixlore.dev>
+In-Reply-To: <558488@nixpkgs.nixlore.dev>
+References: <558488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558386
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558488#issuecomment-5507286974
+X-GitHub-Login: gonsolo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ead127113b9f6e825918b8deeb2144399792ee4.
+> Please actually read and follow the PR guidelines! Don't just delete them!
+
+I just did a "git diff" again, and the only comment deleted was about Python 3.14 which is obsolete after this PR.
+Or are you talking about something else?
