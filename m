@@ -1,67 +1,30 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opsdroid: 0.30.0 -> 0.31.0
-Date: Wed, 02 Sep 2026 18:52:05 +0000
-Message-ID: <559242.patch.5d1dc7dd76db@nixpkgs.nixlore.dev>
-In-Reply-To: <559242@nixpkgs.nixlore.dev>
-References: <559242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream: 2.7.0 -> 2.8.0
+Date: Wed, 02 Sep 2026 18:53:10 +0000
+Message-ID: <559106.c5514708803@nixpkgs.nixlore.dev>
+In-Reply-To: <559106@nixpkgs.nixlore.dev>
+References: <559106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559242/commits/5d1dc7dd76dbd86d198bf444288602b7eb944080
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559106#issuecomment-5514708803
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/opsdroid/opsdroid/releases/tag/v0.31.0
+@shymega wants to merge this PR.
 
-diff: https://github.com/opsdroid/opsdroid/compare/v0.30.0...v0.31.0
----
- pkgs/by-name/op/opsdroid/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: shymega is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: shymega is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/op/opsdroid/package.nix b/pkgs/by-name/op/opsdroid/package.nix
-index 57bbfe9e8a8e..6be70b54901a 100644
---- a/pkgs/by-name/op/opsdroid/package.nix
-+++ b/pkgs/by-name/op/opsdroid/package.nix
-@@ -6,14 +6,14 @@
- 
- python3Packages.buildPythonPackage rec {
-   pname = "opsdroid";
--  version = "0.30.0";
-+  version = "0.31.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "opsdroid";
-     repo = "opsdroid";
-     tag = "v${version}";
--    hash = "sha256-7H44wdhJD4Z6OP1sUmSGlepuvx+LlwKLq7iR8cwqR24=";
-+    hash = "sha256-47KTxq2V+2JhV8I9BgKp+S2sAmZsy+hddewjNeWGwiw=";
-   };
- 
-   build-system = with python3Packages; [ setuptools ];
-@@ -21,7 +21,6 @@ python3Packages.buildPythonPackage rec {
-   dependencies = with python3Packages; [
-     aiohttp
-     aiohttp-middlewares
--    aioredis
-     aiosqlite
-     appdirs
-     arrow
-@@ -36,14 +35,15 @@ python3Packages.buildPythonPackage rec {
-     emoji
-     get-video-properties
-     ibm-watson
-+    imagesize
-     (matrix-nio.override { withVodozemac = true; })
-     mattermostdriver
-     motor
-     multidict
-     nbconvert
-     nbformat
--    opsdroid-get-image-size
-     parse
-+    pkg-resources-backport # for pkg_resources
-     puremagic
-     pycron
-     python-olm
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
