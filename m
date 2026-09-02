@@ -1,61 +1,70 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/93] python3Packages.pyatmo: 9.6.0 -> 9.9.1
-Date: Wed, 02 Sep 2026 20:39:55 +0000
-Message-ID: <559280.patch.add4c0e766be@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/93] python3Packages.pydaikin: 2.18.4 -> 2.19.0
+Date: Wed, 02 Sep 2026 20:39:56 +0000
+Message-ID: <559280.patch.19add5d081cf@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/add4c0e766be6bf6c1077e00a7cc068c062467a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/19add5d081cfa61cd7e04acee18ea8caa7565df1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/jabesq/pyatmo/compare/v9.6.0...v9.9.1
+Diff: https://github.com/fredrike/pydaikin/compare/v2.18.4...v2.19.0
 
-Changelog: https://github.com/jabesq/pyatmo/blob/v9.9.1/CHANGELOG.md
+Changelog: https://github.com/fredrike/pydaikin/releases/tag/v2.19.0
 ---
- pkgs/development/python-modules/pyatmo/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pydaikin/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index f4f643eadeac..f22bcef9361e 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -4,6 +4,7 @@
-   anyio,
+diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
+index 0ec0c3384aa6..c36b3ae10f01 100644
+--- a/pkgs/development/python-modules/pydaikin/default.nix
++++ b/pkgs/development/python-modules/pydaikin/default.nix
+@@ -5,7 +5,7 @@
    buildPythonPackage,
    fetchFromGitHub,
-+  gitMinimal,
-   oauthlib,
+   freezegun,
+-  netifaces,
++  psutil,
    pytest-asyncio,
-   pytest-mock,
-@@ -18,14 +19,14 @@
+   pytestCheckHook,
+   urllib3,
+@@ -15,14 +15,14 @@
  
- buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "9.6.0";
-+  version = "9.9.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "pydaikin";
+-  version = "2.18.4";
++  version = "2.19.0";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "jabesq";
-     repo = "pyatmo";
-     tag = "v${version}";
--    hash = "sha256-H5lj0IkUMOcAngiPrOxcR58DcSUsyf6Jsxilce7P9nU=";
-+    hash = "sha256-TJHCBGO9Pi3elewj4C9kIf4J9pyhSO5bYGONA3onvRE=";
+     owner = "fredrike";
+     repo = "pydaikin";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FzkIL0ycI6SfDfAuXMZ/kkhkG5zuxl1FfGLOq+wqmiM=";
++    hash = "sha256-UY/pn8kCItUItehlfdbb5vA8wF8om90BgRYkYYYF2HE=";
    };
  
-   pythonRelaxDeps = [
-@@ -53,6 +54,10 @@ buildPythonPackage rec {
-     time-machine
+   __darwinAllowLocalNetworking = true;
+@@ -31,7 +31,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   dependencies = [
+     aiohttp
+-    netifaces
++    psutil
+     urllib3
+     tenacity
+   ];
+@@ -45,8 +45,7 @@ buildPythonPackage (finalAttrs: {
+ 
+   disabledTests = [
+     # Failed: async def functions are not natively supported.
+-    "test_power_sensors"
+-    "test_device_factory"
++    "test_update_status_dry_comfort_offset"
    ];
  
-+  disabledTestPaths = [
-+    "tests/test_release_script.py"
-+  ];
-+
-   pythonImportsCheck = [ "pyatmo" ];
- 
-   meta = {
+   pythonImportsCheck = [ "pydaikin" ];
