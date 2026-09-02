@@ -1,31 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] loops-server: init at 1.0.0-beta.14; nixos/loops-server: init
-Date: Tue, 01 Sep 2026 20:41:47 +0000
-Message-ID: <548899.rc3908253763@nixpkgs.nixlore.dev>
-In-Reply-To: <548899.patch.186c4d8d847a@nixpkgs.nixlore.dev>
-References: <548899@nixpkgs.nixlore.dev> <548899.patch.186c4d8d847a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] nodejs_24: 24.18.1 -> 24.19.0
+Date: Wed, 02 Sep 2026 12:05:58 +0000
+Message-ID: <548839.c5509247080@nixpkgs.nixlore.dev>
+In-Reply-To: <548839@nixpkgs.nixlore.dev>
+References: <548839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548899#discussion_r3908253763
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548839#issuecomment-5509247080
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/loops-server.nix b/nixos/tests/loops-server.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +  testScript = ''
-> +    import json
-> +    import shlex
-> +
-> +    ADMIN_EMAIL = "admin@example.org"
-> +    ADMIN_PASSWORD = "admin123"
-> +
-> +    server.start
-
-```suggestion
-    server.start()
-```
-
-missed this! ;)
+Cross-ref: https://github.com/NixOS/nixpkgs/pull/558283  (updating to `nodejs_26`)
