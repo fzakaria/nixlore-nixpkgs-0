@@ -1,23 +1,48 @@
-From: "rokuroo171" <rokuroo171@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glean: fix package metadata and maintainer entry
-Date: Wed, 02 Sep 2026 10:09:07 +0000
-Message-ID: <558751.c5507924102@nixpkgs.nixlore.dev>
-In-Reply-To: <558751@nixpkgs.nixlore.dev>
-References: <558751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.2.9 -> 2.2.12
+Date: Wed, 02 Sep 2026 10:10:14 +0000
+Message-ID: <558697.c5507936884@nixpkgs.nixlore.dev>
+In-Reply-To: <558697@nixpkgs.nixlore.dev>
+References: <558697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558751#issuecomment-5507924102
-X-GitHub-Login: rokuroo171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558697#issuecomment-5507936884
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why did you modify the PR template? Please do not to that.
-> 
-> Please both read all the listed guidelines in the template, (they are there for a reason!) and reapply the template. Re-open the PR when you have done so, and a reviewer will get to your PR when they are able to. Thank you.
+## `nixpkgs-review` result
 
-So sorry about that...  I'm new to contributing to nixpkgs and didn't realize I shouldn't modify the PR template. I've read through the contributing guidelines now and understand the template structure.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Should I open a fresh PR with the template filled out as-is? Happy to follow whatever process works best for the team.
+Command: `nixpkgs-review pr 558697`
+Commit: [`d303f5492ea6ee1d0ac0160e399ebfdc5feda7b4`](https://github.com/NixOS/nixpkgs/commit/d303f5492ea6ee1d0ac0160e399ebfdc5feda7b4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d303f5492ea6ee1d0ac0160e399ebfdc5feda7b4..pull/558697/head))
+Merge: [`626ff815e7a350db9edc6a30b5b5e5612fc294cc`](https://github.com/NixOS/nixpkgs/commit/626ff815e7a350db9edc6a30b5b5e5612fc294cc)
 
-Thanks in advance!
+Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/33616411862
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- phpstan
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- phpstan
