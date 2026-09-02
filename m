@@ -1,61 +1,39 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.lxmf: 1.1.0 -> 1.1.1
-Date: Wed, 02 Sep 2026 17:00:19 +0000
-Message-ID: <559211.patch.7fc354c812f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.nomadnet: 1.2.8 -> 1.2.9
+Date: Wed, 02 Sep 2026 17:00:20 +0000
+Message-ID: <559211.patch.350650cd7191@nixpkgs.nixlore.dev>
 In-Reply-To: <559211@nixpkgs.nixlore.dev>
 References: <559211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559211/commits/7fc354c812f3aeb1a207ae0400ec60e928a0d7bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559211/commits/350650cd7191041a5d2d6531819f7a7a18a65aa2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/lxmf/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/development/python-modules/nomadnet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
-index 4dd76bdccc70..cd15b5ec0e08 100644
---- a/pkgs/development/python-modules/lxmf/default.nix
-+++ b/pkgs/development/python-modules/lxmf/default.nix
-@@ -1,7 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
-+  fetchPypi,
-   # rns optionally depends on lxmf but we can't have two versions of rns in a closure
-   propagateRns ? false,
-   qrcode,
-@@ -12,15 +12,14 @@
+diff --git a/pkgs/development/python-modules/nomadnet/default.nix b/pkgs/development/python-modules/nomadnet/default.nix
+index 43aebc2a797f..6c3077d7240c 100644
+--- a/pkgs/development/python-modules/nomadnet/default.nix
++++ b/pkgs/development/python-modules/nomadnet/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "lxmf";
--  version = "1.1.0";
-+  version = "1.1.1";
+   pname = "nomadnet";
+-  version = "1.2.8";
++  version = "1.2.9";
    pyproject = true;
+ 
    __structuredAttrs = true;
  
--  src = fetchFromGitHub {
--    owner = "markqvist";
--    repo = "lxmf";
--    tag = finalAttrs.version;
--    hash = "sha256-XiBBf9eqW7BWCcRJzgQ0SrItoF9hr33u9nK6VBkSM9Y=";
-+  src = fetchPypi {
-+    inherit (finalAttrs) version;
-+    pname = "lxmf";
-+    hash = "sha256-8vfqF9eT/MMsq4JugejpgkQE0CXR/HGxQ74yQtReal4=";
+   src = fetchPypi {
+     inherit (finalAttrs) version pname;
+-    hash = "sha256-6RQsbUIruRc2r+br62GArjRQTst7xrR5R1YFVvjroeE=";
++    hash = "sha256-3ySYwQuBf/A/WI3nlywZTEZ7yAszbMLVPVOwkXBY5ls=";
    };
  
    build-system = [ setuptools ];
-@@ -45,7 +44,7 @@ buildPythonPackage (finalAttrs: {
-   meta = {
-     description = "Lightweight Extensible Message Format for Reticulum";
-     homepage = "https://github.com/markqvist/lxmf";
--    changelog = "https://github.com/markqvist/LXMF/releases/tag/${finalAttrs.src.tag}";
-+    changelog = "https://github.com/markqvist/LXMF/releases/tag/${finalAttrs.version}";
-     license = lib.licenses.reticulum;
-     maintainers = with lib.maintainers; [
-       drupol
