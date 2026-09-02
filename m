@@ -1,31 +1,41 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] wyrd: only depend on the odoc binary
-Date: Wed, 02 Sep 2026 05:18:25 +0000
-Message-ID: <559002.patch.0d3824d86590@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] ocamlPackages.odoc: split into multiple outputs
+Date: Wed, 02 Sep 2026 05:18:26 +0000
+Message-ID: <559002.patch.dc0a9a19637d@nixpkgs.nixlore.dev>
 In-Reply-To: <559002@nixpkgs.nixlore.dev>
 References: <559002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/0d3824d86590dc177919c2e328b504ce0fa0567a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/dc0a9a19637dce7ed024595be3337fe899337b8f
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/wyrd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/odoc/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/tools/misc/wyrd/default.nix b/pkgs/tools/misc/wyrd/default.nix
-index 3590f482aab9..47b47c339eb6 100644
---- a/pkgs/tools/misc/wyrd/default.nix
-+++ b/pkgs/tools/misc/wyrd/default.nix
-@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-     ocamlPackages.findlib
-     ocamlPackages.ocaml
--    ocamlPackages.odoc
-+    (lib.getBin ocamlPackages.odoc)
-   ];
+diff --git a/pkgs/development/ocaml-modules/odoc/default.nix b/pkgs/development/ocaml-modules/odoc/default.nix
+index 3c5cbc624a0b..cd377738a9c7 100644
+--- a/pkgs/development/ocaml-modules/odoc/default.nix
++++ b/pkgs/development/ocaml-modules/odoc/default.nix
+@@ -55,6 +55,18 @@ buildDunePackage (self: {
+     patchShebangs test
+   '';
  
-   buildInputs = [
++  outputs = [
++    "bin"
++    "lib"
++    "out"
++  ];
++
++  installPhase = ''
++    runHook preInstall
++    dune install --prefix=$bin --libdir=$lib/lib/ocaml/${ocaml.version}/site-lib odoc
++    runHook postInstall
++  '';
++
+   meta = {
+     description = "Documentation generator for OCaml";
+     mainProgram = "odoc";
