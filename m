@@ -1,22 +1,15 @@
-From: "YorikSar" <YorikSar@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-required-mounts: Gracefully exit when derivation is absent
-Date: Wed, 02 Sep 2026 12:44:17 +0000
-Message-ID: <559053.rc3914190737@nixpkgs.nixlore.dev>
-In-Reply-To: <559053.rc3913808965@nixpkgs.nixlore.dev>
-References: <559053@nixpkgs.nixlore.dev> <559053.rc3913808965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.257 -> 2.1.258
+Date: Wed, 02 Sep 2026 13:00:07 +0000
+Message-ID: <559012.c5509922656@nixpkgs.nixlore.dev>
+In-Reply-To: <559012@nixpkgs.nixlore.dev>
+References: <559012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559053#discussion_r3914190737
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559012#issuecomment-5509922656
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-required-mounts/eval-test.nix b/pkgs/by-name/ni/nix-required-mounts/eval-test.nix
-> @@ -11,6 +11,7 @@ let
->        presets.nvidia-gpu.enable = true;
->      };
->      fileSystems."/".device = "/dev/null";
-> +    fileSystems."/".fsType = "none";
-
-See the commit message, without this the eval fails now.
+It’s helpful if you add closes directives instead of just linking. Then they’ll close on merge https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/using-keywords-in-issues-and-pull-requests#linking-a-pull-request-to-an-issue
