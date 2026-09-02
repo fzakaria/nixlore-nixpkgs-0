@@ -1,43 +1,51 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] curlMinimal: 8.21.0 -> 8.22.0
-Date: Wed, 02 Sep 2026 18:34:26 +0000
-Message-ID: <559234.patch.815ab909a9eb@nixpkgs.nixlore.dev>
-In-Reply-To: <559234@nixpkgs.nixlore.dev>
-References: <559234@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] react-native-debugger: drop
+Date: Wed, 02 Sep 2026 18:36:13 +0000
+Message-ID: <559235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559234/commits/815ab909a9ebe484371eb68db414e03c762b168a
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559235
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/ch/8.22.0.html
+This package has seen no upstream changes [since July 2023](https://github.com/jhen0409/react-native-debugger) and vendors Electron version 25, which has been [EOL since December 2023](https://endoflife.date/electron) and [ships with the EOL Chromium version 114](https://www.electronjs.org/blog/electron-25-0#stack-changes).
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+Tracking: https://github.com/NixOS/nixpkgs/issues/559231
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 1593781a0481..298eafbf0c04 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -89,7 +89,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.21.0";
-+  version = "8.22.0";
- 
-   src = fetchurl {
-     urls = [
-@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-qhtmpw6s6D3GJFCHRWRsCK5WHeUSq0A63/uTrIf8cuY=";
-+    hash = "sha256-9+866KIuUh8omAP+k1Q+tkwym1iqc6niJN/ZFaKl9Pc=";
-   };
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+GitHub: https://github.com/NixOS/nixpkgs/pull/559235
+base-commit: 9e18928f339ac7b526653e5da6a504f63426cb83
