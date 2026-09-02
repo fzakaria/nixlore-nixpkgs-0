@@ -1,30 +1,24 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "remyvv" <remyvv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.4 -> 2.1.5
-Date: Wed, 02 Sep 2026 19:41:53 +0000
-Message-ID: <559175.c5515324089@nixpkgs.nixlore.dev>
-In-Reply-To: <559175@nixpkgs.nixlore.dev>
-References: <559175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddev: 1.25.3 -> 1.25.4
+Date: Wed, 02 Sep 2026 19:42:04 +0000
+Message-ID: <559205.c5515326419@nixpkgs.nixlore.dev>
+In-Reply-To: <559205@nixpkgs.nixlore.dev>
+References: <559205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559175#issuecomment-5515324089
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559205#issuecomment-5515326419
+X-GitHub-Login: remyvv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+Hi @mcnesium,
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+Thanks for the PR.
+As the current sole maintainer of this package, I have been pushing these updates through even though my personal usage of DDEV has shrunk to maybe twice a year.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+This one is a bit different, since the package build is now failing.
+Currently I do not have the free time to look into this.
+I might come back to take a look in a little bit.
+
+If you want/have time feel free to take over as a maintainer on this package.
