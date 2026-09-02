@@ -1,181 +1,115 @@
 From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskell-modules: tell the compiler apart from the `ghc` library
-Date: Wed, 02 Sep 2026 15:50:20 +0000
-Message-ID: <559193.patch.d58b3152b9bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskell-modules: let a bootstrapping package set force the splice
+Date: Wed, 02 Sep 2026 15:50:21 +0000
+Message-ID: <559193.patch.ce3c99facece@nixpkgs.nixlore.dev>
 In-Reply-To: <559193@nixpkgs.nixlore.dev>
 References: <559193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559193/commits/d58b3152b9bd6e1d73dbb2529f1c7bd46e124fb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559193/commits/ce3c99facecef3b0adca9231ae857c4a3312e67d
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ghc` is a Hackage package name: it is GHC's own API library, built from
-`compiler/ghc.cabal`. A package set that builds GHC from its constituent
-packages therefore has a real `ghc` *library* under that name, and every
-package in the set would try to compile with it.
+A Haskell set that bootstraps has a build set distinct from itself whatever
+the platforms are doing: a staged GHC's stage2 is built by stage1 and compiles
+its `Setup.hs` files with an earlier rung still, natively as much as cross.
 
-The two consumers of `ghc` want opposite values, and both are right:
+`make-package-set` already splices `pkgsBuildHost = scope.buildHaskellPackages`,
+and that is exactly the substitution such a set needs --
+`setupHaskellDepends` and `libraryToolDepends` become `nativeBuildInputs`,
+which resolve through `__spliced.buildHost`. But `splicePackages` skips the
+work when `pkgs == buildPackages`, so on a native build the machinery is
+switched off and the set gets its own copies: libraries the build compiler
+cannot read, and tools it would have to build with the compiler under
+construction.
 
-  o `generic-builder`'s `ghc` argument -- "compile this package with" --
-    wants the **compiler**. It now comes from `mkDerivationImpl`, which
-    takes the new `compiler` binding rather than `self.ghc`.
-  o a package's `ghc` *dependency* -- `ghc-bin`, `ghc-lib-parser` -- wants
-    the **library**. `mkScope` keeps passing `scope.ghc` unchanged.
+So `alwaysSplice`, passed through to the `actuallySplice` argument added in
+the previous commit. Off by default -- forcing the splice where the indices
+really do coincide buys nothing and costs an attribute-set merge per package,
+which is what the short-circuit exists to avoid.
 
-`compiler` is the function argument plus `withPackages`/`withHoogle`, which
-is exactly what `self.ghc` used to be, and it is also exposed as
-`_wrappers.ghc`. The `_` marks an attrset whose members are deliberately
-off by one in platform: the set is indexed by the platform its libraries
-are built for, while the compiler that builds them is build-hosted. That
-off-by-one already exists in nixpkgs today, unnamed.
+No set in tree opts in as of this commit, so nothing changes:
+`haskellPackages.aeson`, `pandoc` and `haskell.packages.ghc984.lens` are
+untouched, as are their cross builds.
 
-No existing overlay overrides `ghc`, so `self.ghc == compiler` everywhere
-and this is a no-op for every current set. Confirmed by instantiating
-against a worktree at the parent commit -- `haskellPackages.aeson`,
-`haskellPackages.pandoc` and `haskell.packages.ghc984.lens` all produce
-byte-identical derivations.
-
-The `microhs` sites are deliberately untouched: there `ghc` really is the
-mhs compiler.
+Claude-Session: https://claude.ai/code/session_01BwQR9EYka93ezNSwykVXN3
 ---
- .../haskell-modules/configuration-nix.nix     |  2 +-
- .../haskell-modules/generic-builder.nix       |  6 +-
- .../haskell-modules/make-package-set.nix      | 55 +++++++++++++++----
- 3 files changed, 50 insertions(+), 13 deletions(-)
+ pkgs/development/haskell-modules/default.nix  |  3 ++
+ .../haskell-modules/make-package-set.nix      | 34 ++++++++++++++-----
+ 2 files changed, 29 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 4e2f8da62ee2..4d35053a0f42 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1301,7 +1301,7 @@ builtins.intersectAttrs super {
-             # Prevent Makefile from calling cabal/Setup again
-             "BUILDER=:"
-             # Make Haskell build dependencies available
--            "GHC=${self.buildHaskellPackages.ghc.targetPrefix}ghc -global-package-db -package-db $setupPackageConfDir"
-+            "GHC=${self.buildHaskellPackages._wrappers.ghc.targetPrefix}ghc -global-package-db -package-db $setupPackageConfDir"
-           )
-         '';
-         installPhase = null;
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 0170af29fd30..cfb954b97ae4 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -290,7 +290,11 @@ let
-   #
-   # Same as our GHC, unless we're cross, in which case it is native GHC with the
-   # same version.
--  nativeGhc = buildHaskellPackages.ghc;
-+  # `_wrappers.ghc`, not `buildHaskellPackages.ghc`: in a set that builds GHC
-+  # from its own packages, the `ghc` attribute is the GHC *library*
-+  # (`compiler/ghc.cabal`), not a compiler. For every other set the two are the
-+  # same value.
-+  nativeGhc = buildHaskellPackages._wrappers.ghc;
- 
-   # the target dir for haddock documentation
-   docdir = docoutput: docoutput + "/share/doc/" + pname + "-" + version;
-diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
-index a958a937dd0b..0256e7d853be 100644
---- a/pkgs/development/haskell-modules/make-package-set.nix
-+++ b/pkgs/development/haskell-modules/make-package-set.nix
-@@ -53,10 +53,12 @@ let
-   mkDerivationImpl = pkgs.callPackage builder (
-     {
-       inherit stdenv;
--      inherit (self)
--        buildHaskellPackages
--        ghc
--        ;
-+      inherit (self) buildHaskellPackages;
-+      # `compiler`, not `self.ghc`. In a set that builds GHC from its own
-+      # packages, `self.ghc` is the `ghc` *library* -- `compiler/ghc.cabal`, a
-+      # Hackage package name like any other -- and every package in the set
-+      # would otherwise try to compile with it. See the note on `compiler`.
-+      ghc = compiler;
-       inherit (self.buildHaskellPackages) jailbreak-cabal;
-     }
-     // lib.optionalAttrs (!(ghc.isMhs or false)) {
-@@ -157,6 +159,22 @@ let
-     in
-     lib.makeOverridable drvScope (auto // manualArgs);
- 
-+  # The compiler this set compiles with, as opposed to `self.ghc`, which is
-+  # merely the attribute currently sitting at that name.
-+  #
-+  # `ghc` is a Hackage package name -- it is GHC's own API library, built from
-+  # `compiler/ghc.cabal`. A set that builds GHC from its constituent packages
-+  # therefore has a real `ghc` *library* under that name, and every package in
-+  # the set would otherwise try to compile with it. Taking the compiler from
-+  # the function argument instead of from `self` keeps the two apart.
-+  #
-+  # For every existing set this is exactly the value `self.ghc` already had, so
-+  # behaviour is unchanged.
-+  compiler = ghc // {
-+    withPackages = self.ghcWithPackages;
-+    withHoogle = self.ghcWithHoogle;
-+  };
-+
-   mkScope =
-     scope:
-     let
-@@ -172,6 +190,12 @@ let
-         }
-         // {
-           # Don't splice these
-+          #
-+          # NB: `scope.ghc` here, deliberately. This is what a *package's* `ghc`
-+          # argument resolves to, and a package that depends on `ghc` means the
-+          # GHC API library -- `ghc-bin` is exactly that. The compiler goes to
-+          # `generic-builder` through `mkDerivationImpl` instead; see the note
-+          # on `compiler`.
-           inherit (scope) ghc buildHaskellPackages;
-         };
-     in
-@@ -205,7 +229,7 @@ let
-       ''
-         export HOME="$TMP"
-         mkdir -p "$out"
--        cabal2nix --compiler=${self.ghc.haskellCompilerName} --system=${hostPlatform.config} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
-+        cabal2nix --compiler=${compiler.haskellCompilerName} --system=${hostPlatform.config} ${sha256Arg} "${src}" ${extraCabal2nixOptions} > "$out/default.nix"
-       '';
- 
-   # Given a package name and version, e.g. name = "async", version = "2.2.4",
-@@ -672,9 +696,18 @@ package-set { inherit pkgs lib callPackage; } self
-       }
-     );
- 
--  ghc = ghc // {
--    withPackages = self.ghcWithPackages;
--    withHoogle = self.ghcWithHoogle;
-+  # The compiler, as an attribute of the set. Kept as `ghc` for compatibility,
-+  # and also exposed as `_wrappers.ghc`.
-+  #
-+  # These are not interchangeable once a set defines the GHC *library* -- see
-+  # the note on `compiler` above `mkScope`. Anything that means "the compiler
-+  # that builds this set" should say `_wrappers.ghc`; `ghc` may have been
-+  # overlaid with the `ghc` package from Hackage.
-+  ghc = compiler;
-+
-+  _wrappers = {
-+    inherit compiler;
-+    ghc = compiler;
+diff --git a/pkgs/development/haskell-modules/default.nix b/pkgs/development/haskell-modules/default.nix
+index 08ee6219edff..d7f0684cf454 100644
+--- a/pkgs/development/haskell-modules/default.nix
++++ b/pkgs/development/haskell-modules/default.nix
+@@ -6,6 +6,8 @@
+   ghc,
+   all-cabal-hashes,
+   buildHaskellPackages,
++  # See `alwaysSplice` in ./make-package-set.nix.
++  alwaysSplice ? false,
+   compilerConfig ? (self: super: { }),
+   packageSetConfig ? (self: super: { }),
+   overrides ? (self: super: { }),
+@@ -33,6 +35,7 @@ let
+       extensible-self
+       all-cabal-hashes
+       buildHaskellPackages
++      alwaysSplice
+       ;
    };
  
-   wrapMhs = pkgs.callPackage ../compilers/microhs/wrapper.nix { };
-@@ -773,11 +806,11 @@ package-set { inherit pkgs lib callPackage; } self
-     configureFlags = drv.configureFlags or [ ] ++ [ "--ghc-option=-fllvm" ];
-     buildTools =
-       drv.buildTools or [ ]
--      ++ [ self.ghc.llvmPackages.llvm ]
-+      ++ [ compiler.llvmPackages.llvm ]
-       # GHC >= 9.10 needs LLVM specific assembler, i.e. clang
-       # On Darwin clang is always required
--      ++ lib.optionals (lib.versionAtLeast self.ghc.version "9.10" || stdenv.hostPlatform.isDarwin) [
--        self.ghc.llvmPackages.clang
-+      ++ lib.optionals (lib.versionAtLeast compiler.version "9.10" || stdenv.hostPlatform.isDarwin) [
-+        compiler.llvmPackages.clang
-       ];
-   });
- }
+diff --git a/pkgs/development/haskell-modules/make-package-set.nix b/pkgs/development/haskell-modules/make-package-set.nix
+index 0256e7d853be..6c20e1c7fb46 100644
+--- a/pkgs/development/haskell-modules/make-package-set.nix
++++ b/pkgs/development/haskell-modules/make-package-set.nix
+@@ -9,6 +9,21 @@
+   # build-time uses.
+   buildHaskellPackages,
+ 
++  # Splice the scope even when `pkgs == buildPackages`, where `splicePackages`
++  # would otherwise short-circuit to the identity.
++  #
++  # That short-circuit assumes the build set and this set coincide whenever the
++  # platforms do. For a set that bootstraps they do not: `ghc/ng`'s stage2 is
++  # built by stage1 and compiles its `Setup.hs` files with the tools rung,
++  # natively as much as cross. Without this, `setupHaskellDepends` and
++  # `libraryToolDepends` resolve to this set's own copies -- libraries the
++  # build compiler cannot read, and tools it would have to build with the
++  # compiler under construction.
++  #
++  # Off by default: forcing it where the indices genuinely coincide buys
++  # nothing and costs an attribute-set merge per package.
++  alwaysSplice ? false,
++
+   # package-set used for non-haskell dependencies (all of nixpkgs)
+   pkgs,
+ 
+@@ -180,14 +195,17 @@ let
+     let
+       ps = pkgs.__splicedPackages;
+       scopeSpliced =
+-        pkgs.splicePackages {
+-          pkgsBuildBuild = scope.buildHaskellPackages.buildHaskellPackages;
+-          pkgsBuildHost = scope.buildHaskellPackages;
+-          pkgsBuildTarget = { };
+-          pkgsHostHost = { };
+-          pkgsHostTarget = scope;
+-          pkgsTargetTarget = { };
+-        }
++        pkgs.splicePackages (
++          {
++            pkgsBuildBuild = scope.buildHaskellPackages.buildHaskellPackages;
++            pkgsBuildHost = scope.buildHaskellPackages;
++            pkgsBuildTarget = { };
++            pkgsHostHost = { };
++            pkgsHostTarget = scope;
++            pkgsTargetTarget = { };
++          }
++          // lib.optionalAttrs alwaysSplice { actuallySplice = true; }
++        )
+         // {
+           # Don't splice these
+           #
