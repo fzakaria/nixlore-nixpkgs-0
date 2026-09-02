@@ -1,15 +1,24 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] erlang: 27.3.4.16 -> 27.3.4.17, 28.5.0.5 -> 28.5.0.6, 29.0.5 -> 29.0.6
-Date: Wed, 02 Sep 2026 00:46:34 +0000
-Message-ID: <558867.merged.1788309994@nixpkgs.nixlore.dev>
-In-Reply-To: <558867@nixpkgs.nixlore.dev>
-References: <558867@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] erlang: 27.3.4.16 -> 27.3.4.17, 28.5.0.5 -> 28.5.0.6, 29.0.5 -> 29.0.6
+Date: Wed, 02 Sep 2026 00:46:56 +0000
+Message-ID: <558957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558867
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558957
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 820d011531b137b9e51e1ff117fa62f3789a0123.
+Bot-based backport to `release-26.05`, triggered by a label in #558867.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/558957
+base-commit: aee28338461151a8cbb62f178e364cc62db4b63d
