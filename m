@@ -1,52 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.censys: migrate to finalAttrs
-Date: Wed, 02 Sep 2026 22:06:03 +0000
-Message-ID: <559302.patch.0cbb100863f4@nixpkgs.nixlore.dev>
-In-Reply-To: <559302@nixpkgs.nixlore.dev>
-References: <559302@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.150.0 -> 1.151.0
+Date: Wed, 02 Sep 2026 22:06:05 +0000
+Message-ID: <559303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559302/commits/0cbb100863f41c15b8b6548f431c1a480ca573e6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559303
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/censys/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #558420.
 
-diff --git a/pkgs/development/python-modules/censys/default.nix b/pkgs/development/python-modules/censys/default.nix
-index 7583c0fc92bc..2a3672bd77e7 100644
---- a/pkgs/development/python-modules/censys/default.nix
-+++ b/pkgs/development/python-modules/censys/default.nix
-@@ -17,7 +17,7 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "censys";
-   version = "2.3.0";
-   pyproject = true;
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "censys";
-     repo = "censys-python";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-GBFsAVecUN49vousqnB6enqRsAg1aBrjaA/Q7XXnOUE=";
-   };
- 
-@@ -59,9 +59,9 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python API wrapper for the Censys Search Engine (censys.io)";
-     homepage = "https://github.com/censys/censys-python";
--    changelog = "https://github.com/censys/censys-python/releases/tag/${src.tag}";
-+    changelog = "https://github.com/censys/censys-python/releases/tag/v${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "censys";
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559303
+base-commit: ebc145cdd8e86aa7eced715ccfd4c36fc11cf9ce
