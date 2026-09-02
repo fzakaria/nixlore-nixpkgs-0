@@ -1,27 +1,44 @@
-From: "prauscher" <prauscher@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wmbusmeters: init at 3.0.0
-Date: Mon, 31 Aug 2026 20:11:17 +0000
-Message-ID: <470414.rc3897979262@nixpkgs.nixlore.dev>
-In-Reply-To: <470414.rc3897392605@nixpkgs.nixlore.dev>
-References: <470414@nixpkgs.nixlore.dev> <470414.rc3897392605@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2026 14:43:47 +0000
+Message-ID: <470414.c5511386101@nixpkgs.nixlore.dev>
+In-Reply-To: <470414@nixpkgs.nixlore.dev>
+References: <470414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470414#discussion_r3897979262
-X-GitHub-Login: prauscher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/470414#issuecomment-5511386101
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wm/wmbusmeters/package.nix b/pkgs/by-name/wm/wmbusmeters/package.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +    tag = "${finalAttrs.version}";
-> +    hash = "sha256-kguAEWFRzdjsqgiXC7wrAkkR8qvE2ksOOhT7VrDzqc4=";
-> +
-> +    # need to fetch revision from git
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      # avoid having the whole .git-folder
-> +      substituteInPlace $out/Makefile --replace-fail "COMMIT_HASH?=\$(shell \$(SUPRE) git log --pretty=format:'%H' -n 1 \$(SUPOST))" "COMMIT_HASH:=$(git -C $out log --pretty=format:'%H' -n 1)"
+## :x: `nixpkgs-review` result
 
-Ah, you mean to build the patch (or just the commit hash?) during postFetch, remove .git and apply the patch later? That would be possible, I'm just not sure if this is worth the hassle: In theory we could get patch conflicts, but we only patch `Makefile` twice with quite different replacements which should never overlap. So from my point, I do not see the benefit of storing the commit hash for later use, when we only need to patch it once in `Makefile`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 470414`
+Commit: [`b03fa22b120a0d908e5c75d1a358bd759482dc46`](https://github.com/NixOS/nixpkgs/commit/b03fa22b120a0d908e5c75d1a358bd759482dc46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b03fa22b120a0d908e5c75d1a358bd759482dc46..pull/470414/head))
+Merge: [`06955e182e966ad6befd3364bbd00fbd091caf61`](https://github.com/NixOS/nixpkgs/commit/06955e182e966ad6befd3364bbd00fbd091caf61)
+
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/33642989328/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wmbusmeters
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wmbusmeters
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- wmbusmeters
