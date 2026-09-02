@@ -1,15 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.18.2 -> 0.19.1
-Date: Wed, 02 Sep 2026 19:31:46 +0000
-Message-ID: <559172.c5515199662@nixpkgs.nixlore.dev>
-In-Reply-To: <559172@nixpkgs.nixlore.dev>
-References: <559172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenith: 0.15.0 -> 0.15.1
+Date: Wed, 02 Sep 2026 19:33:08 +0000
+Message-ID: <559237.r5094178477@nixpkgs.nixlore.dev>
+In-Reply-To: <559237@nixpkgs.nixlore.dev>
+References: <559237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559172#issuecomment-5515199662
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559237#pullrequestreview-5094178477
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
