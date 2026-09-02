@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "gitRaiku" <gitRaiku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nextpnr: Update to 0.11.1 and add support for nexus and gatemate
-Date: Wed, 02 Sep 2026 12:15:13 +0000
-Message-ID: <557828.rc3913949917@nixpkgs.nixlore.dev>
-In-Reply-To: <557828.patch.5414d6db3541@nixpkgs.nixlore.dev>
-References: <557828@nixpkgs.nixlore.dev> <557828.patch.5414d6db3541@nixpkgs.nixlore.dev>
+Date: Wed, 02 Sep 2026 12:38:02 +0000
+Message-ID: <557828.rc3914137733@nixpkgs.nixlore.dev>
+In-Reply-To: <557828.rc3913949917@nixpkgs.nixlore.dev>
+References: <557828@nixpkgs.nixlore.dev> <557828.rc3913949917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557828#discussion_r3913949917
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557828#discussion_r3914137733
+X-GitHub-Login: gitRaiku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "0.10";
 > +  version = "0.11.1";
 
-Please also update the commit message. Thanks a lot!
+Whoops :)). Thank you for catching that, and thank you for the reviews!
