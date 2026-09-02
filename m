@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: 1.47.4 -> 1.47.5
-Date: Wed, 02 Sep 2026 20:22:58 +0000
-Message-ID: <559262.merged.1788380578@nixpkgs.nixlore.dev>
-In-Reply-To: <559262@nixpkgs.nixlore.dev>
-References: <559262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.netutils: 1.18.0 -> 1.19.1
+Date: Wed, 02 Sep 2026 20:24:47 +0000
+Message-ID: <559118.merged.1788380687@nixpkgs.nixlore.dev>
+In-Reply-To: <559118@nixpkgs.nixlore.dev>
+References: <559118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559262
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559118
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf0a14ca88cd46355ea648c6225b60f66f334b95.
+Merged into master as 53ce6892b52f71235350932e974e641b1a18e636.
