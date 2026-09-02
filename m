@@ -1,31 +1,19 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/opentelemetry-collector: use path type for generated config
-Date: Wed, 02 Sep 2026 09:06:42 +0000
-Message-ID: <559055.patch.5024509228f6@nixpkgs.nixlore.dev>
-In-Reply-To: <559055@nixpkgs.nixlore.dev>
-References: <559055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] oauth2-proxy: 7.15.3 -> 7.15.4
+Date: Wed, 02 Sep 2026 09:07:28 +0000
+Message-ID: <559044.r5087704061@nixpkgs.nixlore.dev>
+In-Reply-To: <559044@nixpkgs.nixlore.dev>
+References: <559044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559055/commits/5024509228f6aabdf5c36c6988aa2b35bde0fb84
-X-GitHub-Login: mmanciop
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559044#pullrequestreview-5087704061
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/opentelemetry-collector.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-index 5adb16314923..b5449c34008e 100644
---- a/nixos/modules/services/monitoring/opentelemetry-collector.nix
-+++ b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-@@ -83,7 +83,7 @@ in
-   };
- 
-   options.system.build.opentelemetryCollectorConfig = mkOption {
--    type = types.package;
-+    type = types.path;
-     readOnly = true;
-     internal = true;
-     description = ''
+LGTM, (interestingly my nixpkgs-review build for this got substituted from cache.nixos.org)
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
