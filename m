@@ -1,17 +1,15 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/commits.js: unbreak
-Date: Wed, 02 Sep 2026 12:34:43 +0000
-Message-ID: <558938.r5089652375@nixpkgs.nixlore.dev>
-In-Reply-To: <558938@nixpkgs.nixlore.dev>
-References: <558938@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacs.pkgs.org
+Date: Wed, 02 Sep 2026 12:49:56 +0000
+Message-ID: <558784.c5509791328@nixpkgs.nixlore.dev>
+In-Reply-To: <558784@nixpkgs.nixlore.dev>
+References: <558784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558938#pullrequestreview-5089652375
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558784#issuecomment-5509791328
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Thanks, fixed by #559105.  Closing.
