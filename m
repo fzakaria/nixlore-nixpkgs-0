@@ -1,43 +1,47 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/93] python314Packages.zha-quirks: 2.2.0 -> 2.2.1
-Date: Wed, 02 Sep 2026 20:39:40 +0000
-Message-ID: <559280.patch.e4dfcd0f0a55@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/93] python3Packages.music-assistant-client: 1.4.3 -> 1.5.1
+Date: Wed, 02 Sep 2026 20:39:41 +0000
+Message-ID: <559280.patch.221193056954@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/e4dfcd0f0a55e9564752d3794fc9050e19a70401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/2211930569540b3b310b45e30b1ad0b935069428
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha-device-handlers/compare/2.2.0...2.2.1
+Diff: https://github.com/music-assistant/client/compare/v1.4.3...v1.5.1
 
-Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/2.2.1
+Changelog: https://github.com/music-assistant/client/releases/tag/v1.5.1
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/music-assistant-client/default.nix        | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 4dc7f9254d93..1956482e0af6 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/music-assistant-client/default.nix b/pkgs/development/python-modules/music-assistant-client/default.nix
+index 175b0b5292f0..7c0e082acbb9 100644
+--- a/pkgs/development/python-modules/music-assistant-client/default.nix
++++ b/pkgs/development/python-modules/music-assistant-client/default.nix
+@@ -11,19 +11,18 @@
+   aiohttp,
+   music-assistant-models,
+   orjson,
+-
+ }:
  
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "2.2.0";
-+  version = "2.2.1";
+ buildPythonPackage (finalAttrs: {
+   pname = "music-assistant-client";
+-  version = "1.4.3";
++  version = "1.5.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha-device-handlers";
-     tag = version;
--    hash = "sha256-CHyp+uU6keMHoNL+mj5NhrwF/oQH2fEvWv1alHBLMg8=";
-+    hash = "sha256-Goh7xfOkUZVYfpjgXSHk1oTrdX2WUi+sF136D0BkiDc=";
+   src = fetchFromGitHub {
+     owner = "music-assistant";
+     repo = "client";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-M14H28TABXwJrr3OjcWyvNufEItXeJLfEL78anGLj7o=";
++    hash = "sha256-8EsLeRtPH/YZyl8uKyzA1L5n+6lkGAFqYipVbaW4sSg=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [ pyprojectVersionPatchHook ];
