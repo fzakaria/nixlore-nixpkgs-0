@@ -1,15 +1,24 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librenms: 26.6.1 -> 26.7.0
-Date: Wed, 02 Sep 2026 10:34:50 +0000
-Message-ID: <559086.c5508214576@nixpkgs.nixlore.dev>
-In-Reply-To: <559086@nixpkgs.nixlore.dev>
-References: <559086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] firefox-esr-153-unwrapped: 153.1.0esr -> 153.2.0esr; firefox-esr-140-unwrapped: 140.14.0esr -> 140.15.0esr
+Date: Wed, 02 Sep 2026 10:36:54 +0000
+Message-ID: <559088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559086#issuecomment-5508214576
-X-GitHub-Login: NetaliDev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559088
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped commit with `command-runner` version bump
+Bot-based backport to `release-26.05`, triggered by a label in #558947.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559088
+base-commit: e7215ec9581d62b85a3b1b870cd40cc353a06816
