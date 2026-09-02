@@ -1,53 +1,64 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "sh0uv1" <mirantuten@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] zennotes-desktop: 2.39.0 -> 2.45.0
-Date: Wed, 02 Sep 2026 19:04:44 +0000
-Message-ID: <559246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] zennotes-desktop: 2.39.0 -> 2.43.0
+Date: Wed, 02 Sep 2026 19:04:45 +0000
+Message-ID: <559246.patch.6103565a54c7@nixpkgs.nixlore.dev>
+In-Reply-To: <559246@nixpkgs.nixlore.dev>
+References: <559246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559246/commits/6103565a54c72b4ef53b8524a5e2a13e23c68461
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix build with electron-vite.
-Substitute file to allow the app detect the latest version
-Updating to v2.45.0. Basic test passed in x86_64. Add a preBuild stage to fix electron-vite
-Fix build in #558431
-Diff: https://github.com/ZenNotes/zennotes/compare/v2.39.0...v2.45.0
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fix build with electron-vite, allow users to get information about
+latest version
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559246
-base-commit: cfcd1628672a7e89d65cd6bc9b33bd2bfc223981
+ pkgs/by-name/ze/zennotes-desktop/package.nix | 21 +++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zennotes-desktop/package.nix b/pkgs/by-name/ze/zennotes-desktop/package.nix
+index fb92121b1ce9..4766d5841ef2 100644
+--- a/pkgs/by-name/ze/zennotes-desktop/package.nix
++++ b/pkgs/by-name/ze/zennotes-desktop/package.nix
+@@ -13,14 +13,14 @@
+ 
+ buildNpmPackage (finalAttrs: {
+   pname = "zennotes-desktop";
+-  version = "2.39.0";
+-  npmDepsHash = "sha256-AawgTAl0goPI3mkIyHEuV7E4AYR33HNL6bFwqN+yASo=";
++  version = "2.43.0";
++  npmDepsHash = "sha256-SsxRUc8DBRaa0reoVso329hFCidXS/5wPjX3GwBXgQs=";
+ 
+   src = fetchFromGitHub {
+     owner = "ZenNotes";
+     repo = "zennotes";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-H+cD9Qhgg8BGTXBHI28WZPP40Gk+dMzCnbm2sK8kxqM=";
++    hash = "sha256-PPJ94IvHIKBjmEsqHWqhBkMxeuG9FmeSjcUSA/Dw3nQ=";
+   };
+ 
+   npmWorkspace = "apps/desktop";
+@@ -35,6 +35,21 @@ buildNpmPackage (finalAttrs: {
+     copyDesktopItems
+   ];
+ 
++  preBuild = ''
++    # fixes error node_modules/.bin/electron-vite: /usr/bin/env: bad interpreter: No such file or directory
++    patchShebangs apps/desktop/node_modules/electron-vite
++  '';
++
++  configurePhase = ''
++    runHook preConfigure
++
++    # Allow getting information about latest releases
++    substituteInPlace apps/desktop/src/main/updater.ts \
++    --replace-fail "let managedInstall = false" "let managedInstall = true"
++
++    runHook postConfigure
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
