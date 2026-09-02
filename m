@@ -1,19 +1,19 @@
-From: "gonsolo" <gonsolo@users.noreply.github.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yosys: fix `yosys-config` shebang
-Date: Wed, 02 Sep 2026 11:14:14 +0000
-Message-ID: <559059.r5088854389@nixpkgs.nixlore.dev>
-In-Reply-To: <559059@nixpkgs.nixlore.dev>
-References: <559059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] datadog-pup: 1.12.1 -> 1.17.0
+Date: Wed, 02 Sep 2026 11:15:56 +0000
+Message-ID: <559091.r5088867733@nixpkgs.nixlore.dev>
+In-Reply-To: <559091@nixpkgs.nixlore.dev>
+References: <559091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559059#pullrequestreview-5088854389
-X-GitHub-Login: gonsolo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559091#pullrequestreview-5088867733
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM — root cause confirmed: configure_file copies the shebang from misc/yosys-config.in verbatim, so patching it in postPatch is the right fix. Built it locally; yosys-config gets a correct shebang and runs fine. Approving.
+@NixOS/nixpkgs-merge-bot merge
 
-Reviewed-by: gonsolo <gonsolo@users.noreply.github.com>
+Reviewed-by: deejayem <deejayem@users.noreply.github.com>
