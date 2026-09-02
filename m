@@ -1,57 +1,74 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/gitea-actions-runner: various fixes
-Date: Wed, 02 Sep 2026 05:57:34 +0000
-Message-ID: <559010@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/gitea-actions-runner: wait for container manager socket
+Date: Wed, 02 Sep 2026 05:57:35 +0000
+Message-ID: <559010.patch.65d1e654d9cf@nixpkgs.nixlore.dev>
+In-Reply-To: <559010@nixpkgs.nixlore.dev>
+References: <559010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559010/commits/65d1e654d9cf745d79e77c117556458ab0a71df2
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-This PR fixes the following:
-
-- Instead of waiting for the docker/podman service, only wait for its socket so the services can start in parallel.
-- Use `--token-file` for all token passing to avoid exposure in `/proc/*/cmdline`. (`token` will ofc still leak into the nix store)
-- Pass the token-file via `LoadCredentials` (succeeds #483135)
-- Pass the external cache creds via `LoadCredentials`.
-
-These changes were tested against #559009
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This would earlier wait for the entire container manager service to be
+running before starting up, but both docker and podman are socket
+activated these days. As long as the socket is present, it should be
+possible to start these services in parallel.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559010
-base-commit: a5dd4c9738b611d9f8e369c41645d0989ee5db03
+ .../continuous-integration/gitea-actions-runner.nix       | 4 ++--
+ nixos/tests/gitea-actions-runner.nix                      | 8 +++++++-
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+index 28c500f63608..3e2c61af9e41 100644
+--- a/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
++++ b/nixos/modules/services/continuous-integration/gitea-actions-runner.nix
+@@ -200,10 +200,10 @@ in
+               "network-online.target"
+             ]
+             ++ optionals wantsDocker [
+-              "docker.service"
++              "docker.socket"
+             ]
+             ++ optionals wantsPodman [
+-              "podman.service"
++              "podman.socket"
+             ];
+             wantedBy = [
+               "multi-user.target"
+diff --git a/nixos/tests/gitea-actions-runner.nix b/nixos/tests/gitea-actions-runner.nix
+index f83c63e6f5c2..db21b521b541 100644
+--- a/nixos/tests/gitea-actions-runner.nix
++++ b/nixos/tests/gitea-actions-runner.nix
+@@ -1,4 +1,4 @@
+-{ pkgs, ... }:
++{ pkgs, lib, ... }:
+ {
+   name = "gitea-actions-runner";
+   meta = {
+@@ -43,6 +43,10 @@
+         };
+       };
+ 
++      # started manually once the runner token is available
++      systemd.services.gitea-runner-host.wantedBy = lib.mkForce [ ];
++      systemd.services.gitea-runner-podman.wantedBy = lib.mkForce [ ];
++
+       virtualisation.podman.enable = true;
+ 
+       environment.systemPackages = [
+@@ -112,10 +116,12 @@
+           token = gitea_admin("actions generate-runner-token").strip()
+           machine.succeed(f"echo TOKEN={token} > /var/lib/gitea/runner_token")
+ 
++          machine.systemctl("start gitea-runner-host.service")
+           machine.wait_for_unit("gitea-runner-host.service")
+           machine.wait_until_succeeds("curl --fail http://localhost:9101/readyz")
+           machine.wait_until_succeeds("journalctl -u gitea-runner-host.service --grep 'Runner registered successfully'")
+ 
++          machine.systemctl("start gitea-runner-podman.service")
+           machine.wait_for_unit("gitea-runner-podman.service")
+           machine.wait_until_succeeds("curl --fail http://localhost:9102/readyz")
+           machine.wait_until_succeeds("journalctl -u gitea-runner-podman.service --grep 'Runner registered successfully'")
