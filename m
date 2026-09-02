@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fasttransport: 0.0.1 -> 0.0.2
-Date: Wed, 02 Sep 2026 08:36:44 +0000
-Message-ID: <559047.patch.f6ada57f07ff@nixpkgs.nixlore.dev>
-In-Reply-To: <559047@nixpkgs.nixlore.dev>
-References: <559047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] batman-adv: 2026.2 -> 2026.3
+Date: Wed, 02 Sep 2026 08:37:02 +0000
+Message-ID: <559034.r5087413976@nixpkgs.nixlore.dev>
+In-Reply-To: <559034@nixpkgs.nixlore.dev>
+References: <559034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559047/commits/f6ada57f07ffbc2e9e60da12509391e7ef7f4f6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559034#pullrequestreview-5087413976
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fasttransport/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/fasttransport/default.nix b/pkgs/development/python-modules/fasttransport/default.nix
-index a809f4988133..c80efebd028c 100644
---- a/pkgs/development/python-modules/fasttransport/default.nix
-+++ b/pkgs/development/python-modules/fasttransport/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fasttransport";
--  version = "0.0.1";
-+  version = "0.0.2";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -20,7 +20,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "AnswerDotAI";
-     repo = "fasttransport";
-     tag = finalAttrs.version;
--    hash = "sha256-A/24Q/xf92eQan/cKWbgCAMyO3J5WXKpNYdTJhESK5Q=";
-+    hash = "sha256-Vc3RFhIDd/P5lR3+UmyQjzNxsxoHXv3PvapInBfpszk=";
-   };
- 
-   build-system = [
+I did ran an successful nixpkgs-review on this (report see below).
+
+I'm somewhat reluctant with the backport but there seem to be at least security related fixes and it doesn't seem realistically feasible to do targeted backports. With the 5.10 kernel not being the default i'm leaning towards it being an acceptable amount of breakage.
+
+```
+--------- Report for 'x86_64-linux' ---------
+1 package marked as broken and skipped:
+linuxKernel.packages.linux_5_10.batman_adv
+
+1 test built:
+nixosTests.systemd-networkd-batadv
+
+12 packages built:
+alfred batctl linuxKernel.packages.linux_5_15.batman_adv linuxKernel.packages.linux_6_1.batman_adv linuxKernel.packages.linux_6_12.batman_adv linuxKernel.packages.linux_6_18.batman_adv linuxKernel.packages.linux_6_6.batman_adv linuxKernel.packages.linux_7_1.batman_adv linuxKernel.packages.linux_7_2.batman_adv linuxKernel.packages.linux_xanmod.batman_adv linuxKernel.packages.linux_xanmod_latest.batman_adv linuxKernel.packages.linux_zen.batman_adv
+
+--------- Report for 'aarch64-linux' ---------
+5 packages marked as broken and skipped:
+linuxKernel.packages.linux_5_10.batman_adv linuxKernel.packages.linux_xanmod.batman_adv linuxKernel.packages.linux_xanmod_latest.batman_adv linuxKernel.packages.linux_xanmod_stable.batman_adv linuxKernel.packages.linux_zen.batman_adv
+
+1 test built:
+nixosTests.systemd-networkd-batadv
+
+9 packages built:
+alfred batctl linuxKernel.packages.linux_5_15.batman_adv linuxKernel.packages.linux_6_1.batman_adv linuxKernel.packages.linux_6_12.batman_adv linuxKernel.packages.linux_6_18.batman_adv linuxKernel.packages.linux_6_6.batman_adv linuxKernel.packages.linux_7_1.batman_adv linuxKernel.packages.linux_7_2.batman_adv
+```
+
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>
