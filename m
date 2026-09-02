@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "znaniye" <znaniye@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-09-01 -> 2026-09-02
-Date: Wed, 02 Sep 2026 16:30:26 +0000
-Message-ID: <559165.c5512878849@nixpkgs.nixlore.dev>
-In-Reply-To: <559165@nixpkgs.nixlore.dev>
-References: <559165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.starlette: 1.3.1 -> 1.6.0
+Date: Wed, 02 Sep 2026 16:31:32 +0000
+Message-ID: <559145.c5512893370@nixpkgs.nixlore.dev>
+In-Reply-To: <559145@nixpkgs.nixlore.dev>
+References: <559145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559165#issuecomment-5512878849
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559145#issuecomment-5512893370
+X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@applePrincess wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: applePrincess is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: applePrincess is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Both failures are nodejs-slim, unrelated to this PR: test-crypto-authenticated expects ERR_OSSL_TAG_NOT_SET, which OpenSSL 3.6.4 (#557397) no longer raises. nodejs-slim's .drv is bit-identical with and without this change; starlette passes 1059 tests on a master base.
