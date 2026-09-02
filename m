@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: update darwin 16 patches
-Date: Wed, 02 Sep 2026 15:13:06 +0000
-Message-ID: <557567.c5511811490@nixpkgs.nixlore.dev>
-In-Reply-To: <557567@nixpkgs.nixlore.dev>
-References: <557567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/nixos-render-docs: add id-prefix to nav.json
+Date: Wed, 02 Sep 2026 15:29:36 +0000
+Message-ID: <557698.merged.1788362976@nixpkgs.nixlore.dev>
+In-Reply-To: <557698@nixpkgs.nixlore.dev>
+References: <557698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557567#issuecomment-5511811490
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557698
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually backported on top of #557566
+Merged into master as 8ef22e67e0dfb3fc819703f5d06058571d98fcf6.
