@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] noti: 3.8.0 -> 3.9.0
-Date: Wed, 02 Sep 2026 23:14:26 +0000
-Message-ID: <559318.patch.67e8bb5c2ab3@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] python3Packages.qbittorrent-api: 2026.8.0 -> 2026.8.1
+Date: Wed, 02 Sep 2026 23:14:27 +0000
+Message-ID: <559318.patch.667b9fc8f024@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/67e8bb5c2ab347469b3ddbb415d09efaa55135f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/667b9fc8f0243d56281dcdbb15162c960187c4d4
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/noti/package.nix | 4 ++--
+ pkgs/development/python-modules/qbittorrent-api/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/no/noti/package.nix b/pkgs/by-name/no/noti/package.nix
-index 264e5e34fbfe..58cb0be80f9c 100644
---- a/pkgs/by-name/no/noti/package.nix
-+++ b/pkgs/by-name/no/noti/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/development/python-modules/qbittorrent-api/default.nix b/pkgs/development/python-modules/qbittorrent-api/default.nix
+index f3d8335e6890..8f44bde1e4a0 100644
+--- a/pkgs/development/python-modules/qbittorrent-api/default.nix
++++ b/pkgs/development/python-modules/qbittorrent-api/default.nix
+@@ -15,13 +15,13 @@
  
- buildGoModule (finalAttrs: {
-   pname = "noti";
--  version = "3.8.0";
-+  version = "3.9.0";
+ buildPythonPackage rec {
+   pname = "qbittorrent-api";
+-  version = "2026.8.0";
++  version = "2026.8.1";
+   pyproject = true;
  
-   src = fetchFromCodeberg {
-     owner = "roble";
-     repo = "noti";
-     tag = finalAttrs.version;
--    hash = "sha256-FwOS4ifMiODIzKVQufLhkDYOcmXz9dAfWw+hM3rXT/Y=";
-+    hash = "sha256-gC4vahFfphw2rogd98b5HdCSbB/QdCvC9JcEqhOVFUs=";
+   src = fetchPypi {
+     pname = "qbittorrent_api";
+     inherit version;
+-    hash = "sha256-QSepwdXHrZzU6N4W+D2u6i6LLtli+Z8oTSOPknR5ORo=";
++    hash = "sha256-lkLEUouu5nIW6rhwIs4pcEislt8vjJ8c+SDeB461C2I=";
    };
  
-   vendorHash = null;
+   build-system = [
