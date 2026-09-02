@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nix-search-tv: 2.2.8 -> 2.2.9
-Date: Wed, 02 Sep 2026 23:15:50 +0000
-Message-ID: <559318.patch.c3f36bf3c89d@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] victoriametrics: 1.149.0 -> 1.150.0
+Date: Wed, 02 Sep 2026 23:15:51 +0000
+Message-ID: <559318.patch.92e45c9c3558@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/c3f36bf3c89dcadff501b02447d4df990d403a3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/92e45c9c3558ec973f36e1b2d33825b7394f3c3a
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes: https://github.com/VictoriaMetrics/VictoriaMetrics/releases/tag/v1.150.0
+Full changelog: https://github.com/VictoriaMetrics/VictoriaMetrics/compare/v1.149.0...v1.150.0
 ---
- pkgs/by-name/ni/nix-search-tv/package.nix | 4 ++--
+ pkgs/by-name/vi/victoriametrics/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ni/nix-search-tv/package.nix b/pkgs/by-name/ni/nix-search-tv/package.nix
-index e6e647eed359..4748af370128 100644
---- a/pkgs/by-name/ni/nix-search-tv/package.nix
-+++ b/pkgs/by-name/ni/nix-search-tv/package.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
+index bf8a5880b4f1..f0361b1f915c 100644
+--- a/pkgs/by-name/vi/victoriametrics/package.nix
++++ b/pkgs/by-name/vi/victoriametrics/package.nix
+@@ -14,13 +14,13 @@
  
  buildGoModule (finalAttrs: {
-   pname = "nix-search-tv";
--  version = "2.2.8";
-+  version = "2.2.9";
-   __structuredAttrs = true;
+   pname = "VictoriaMetrics";
+-  version = "1.149.0";
++  version = "1.150.0";
  
    src = fetchFromGitHub {
-     owner = "3timeslazy";
-     repo = "nix-search-tv";
+     owner = "VictoriaMetrics";
+     repo = "VictoriaMetrics";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-TbNpfJOL0IM+ElXYXherSeUT+qswxH8eY/tvCZyKAZg=";
-+    hash = "sha256-FLiUAztKoFScjg4gfnPfo1jSfIn8xQuJNKrgYhUDo0k=";
+-    hash = "sha256-RRXrs6OfndYBcVLxfUfZZUuNoBuyC+1lpf1e3qISdQA=";
++    hash = "sha256-fY8rfWuMk46sNiS+IhQYINxoasmHhUJzBKI2ocROZR8=";
    };
  
-   vendorHash = "sha256-SSKDo4A8Nhvylghrw6d7CdHpZ7jObEr5V3r0Y9cH80Y=";
+   vendorHash = null;
