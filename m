@@ -1,39 +1,44 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/systemd/tpm2: Fix systemd-pcrlogin@.service
-Date: Wed, 02 Sep 2026 19:04:00 +0000
-Message-ID: <559244.patch.4322ca3c635c@nixpkgs.nixlore.dev>
-In-Reply-To: <559244@nixpkgs.nixlore.dev>
-References: <559244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] blueprint-compiler: 0.20.4 -> 0.22.2
+Date: Wed, 02 Sep 2026 19:04:41 +0000
+Message-ID: <559245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559244/commits/4322ca3c635cb3bce664063ab6c3ddf8888ec4bf
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559245
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/systemd/tpm2.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Updates `blueprint-compiler` 0.20.4 → 0.22.2.
 
-diff --git a/nixos/modules/system/boot/systemd/tpm2.nix b/nixos/modules/system/boot/systemd/tpm2.nix
-index 3537dab80f13..85418dad0681 100644
---- a/nixos/modules/system/boot/systemd/tpm2.nix
-+++ b/nixos/modules/system/boot/systemd/tpm2.nix
-@@ -47,6 +47,16 @@
-           "systemd-pcrextend@.service"
-           "systemd-pcrlogin@.service"
-         ];
-+        # systemd-pcrlogin@.service will fail if the NvPCR hasn't been
-+        # initialized, which is supposed to be done by
-+        # systemd-tpm2-setup. But that initialization doesn't happen
-+        # without /run/systemd/tpm2-pcr-public-key.pem and
-+        # /run/systemd/tpm2-pcr-signature.json. This condition is
-+        # added to skip the service when that initialization didn't
-+        # happen. TODO: This should really solved somewhere other than
-+        # NixOS.
-+        systemd.services."systemd-pcrlogin@".unitConfig.ConditionPathExists =
-+          "/run/systemd/nvpcr/login.auth";
-       }
-     )
-     (
+Changelog: https://gitlab.gnome.org/GNOME/blueprint-compiler/-/blob/v0.22.2/NEWS.md
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+---
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559245
+base-commit: 5ce78bff208658bbcc910b3b02b507ff032920c3
