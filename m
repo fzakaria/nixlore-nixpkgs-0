@@ -1,92 +1,48 @@
-From: "kanywst" <45947799+kanywst@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] y509: init at 1.15.0
-Date: Wed, 02 Sep 2026 15:09:11 +0000
-Message-ID: <559182.patch.7683b148cf2e@nixpkgs.nixlore.dev>
-In-Reply-To: <559182@nixpkgs.nixlore.dev>
-References: <559182@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agenix-cli: modernize
+Date: Wed, 02 Sep 2026 15:10:01 +0000
+Message-ID: <559183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559182/commits/7683b148cf2eb8e65a38797242fcdda628ef88cd
-X-GitHub-Login: kanywst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559183
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/y5/y509/package.nix | 67 ++++++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/y5/y509/package.nix
 
-diff --git a/pkgs/by-name/y5/y509/package.nix b/pkgs/by-name/y5/y509/package.nix
-new file mode 100644
-index 000000000000..6e9cc4dc2cc4
---- /dev/null
-+++ b/pkgs/by-name/y5/y509/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  lib,
-+  buildGo127Module,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  stdenv,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGo127Module (finalAttrs: {
-+  pname = "y509";
-+  version = "1.15.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "kanywst";
-+    repo = "y509";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7fpFf3zzTScVbypAYAaVeIwuTRtnlNLyYRVzBAoQhu8=";
-+  };
-+
-+  vendorHash = "sha256-3zjHwlh5ZiyU0UCEYZ42TBQ9MTvBoYd2LJhGANmPXbo=";
-+
-+  subPackages = [ "cmd/y509" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ldflags = [
-+    "-s"
-+    "-X=github.com/kanywst/y509/internal/version.Version=${finalAttrs.version}"
-+  ];
-+
-+  postInstall = ''
-+    installManPage man/man1/y509.1
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+    installShellCompletion --cmd y509 \
-+      --bash <($out/bin/y509 completion bash) \
-+      --fish <($out/bin/y509 completion fish) \
-+      --zsh <($out/bin/y509 completion zsh)
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "TUI for inspecting and validating X.509 certificate chains";
-+    longDescription = ''
-+      y509 verifies a certificate chain against the system trust store and
-+      separately reports how the chain was served: a missing intermediate, a
-+      redundant root, or certificates sent out of order. Chains can be read
-+      from PEM/DER files, from stdin, or from a live server, including behind
-+      STARTTLS. The validate subcommand exits non-zero on anything a TLS client
-+      would reject, with optional JSON output for CI.
-+    '';
-+    homepage = "https://github.com/kanywst/y509";
-+    changelog = "https://github.com/kanywst/y509/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kanywst ];
-+    mainProgram = "y509";
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559183
+base-commit: 538071f45279e10a22643ac531ab158c842bba77
