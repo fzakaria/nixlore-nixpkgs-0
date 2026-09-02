@@ -1,17 +1,20 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] pnpm_10_latest: init at 10.34.5, migrate consumers
-Date: Wed, 02 Sep 2026 20:29:53 +0000
-Message-ID: <558969.c5515958284@nixpkgs.nixlore.dev>
-In-Reply-To: <558969@nixpkgs.nixlore.dev>
-References: <558969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unqlite: rec -> finalAttrs, move to by-name
+Date: Wed, 02 Sep 2026 21:40:50 +0000
+Message-ID: <558991.rc3918936227@nixpkgs.nixlore.dev>
+In-Reply-To: <558991.patch.3d0d76207d79@nixpkgs.nixlore.dev>
+References: <558991@nixpkgs.nixlore.dev> <558991.patch.3d0d76207d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558969#issuecomment-5515958284
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558991#discussion_r3918936227
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think pnpm_10_34_5 wouldn't scale well (future patch releases would make this awkward)
+> diff --git a/pkgs/by-name/un/unqlite/package.nix b/pkgs/by-name/un/unqlite/package.nix
+> @@ -39,4 +39,4 @@ stdenv.mkDerivation rec {
+>      maintainers = [ ];
+>      license = lib.licenses.bsd2;
 
-Maybe an ugly but functional name would be `pnpm_10_latest`? And yes, I would like to migrate all pacakges to this new attribute where possible :D
+Maybe set `meta.priority` to `10`?
