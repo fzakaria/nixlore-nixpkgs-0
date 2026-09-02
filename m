@@ -1,46 +1,51 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] sqlite: use blessing license
-Date: Wed, 02 Sep 2026 23:15:56 +0000
-Message-ID: <559318.patch.20412366e93f@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] badkeys: fix tests
+Date: Wed, 02 Sep 2026 23:15:57 +0000
+Message-ID: <559318.patch.057a674efbb3@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/20412366e93f7cc7d44ac5c1c668283c7cb61f87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/057a674efbb3b556be6b8b1fee593232684696ae
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-source: https://sqlite.org/src/artifact/df5091916dbb40e6
 ---
- pkgs/development/libraries/sqlite/default.nix | 2 +-
- pkgs/development/libraries/sqlite/tools.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/badkeys/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 07ebaf36371c..bfa23d2bd05b 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -161,7 +161,7 @@ stdenv.mkDerivation rec {
-     description = "Self-contained, serverless, zero-configuration, transactional SQL database engine";
-     downloadPage = "https://sqlite.org/download.html";
-     homepage = "https://www.sqlite.org/";
--    license = lib.licenses.publicDomain;
-+    license = lib.licenses.blessing;
-     mainProgram = "sqlite3";
-     maintainers = with lib.maintainers; [ np ];
-     teams = [ lib.teams.security-review ];
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index dfbcad20cad9..8ff4f5555116 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -39,7 +39,7 @@ let
-       meta = {
-         inherit description homepage mainProgram;
-         downloadPage = "http://sqlite.org/download.html";
--        license = lib.licenses.publicDomain;
-+        license = lib.licenses.blessing;
-         maintainers = with lib.maintainers; [ johnazoidberg ];
-         platforms = lib.platforms.unix;
-       };
+diff --git a/pkgs/by-name/ba/badkeys/package.nix b/pkgs/by-name/ba/badkeys/package.nix
+index ac44529c7c20..1f8daee3b6e5 100644
+--- a/pkgs/by-name/ba/badkeys/package.nix
++++ b/pkgs/by-name/ba/badkeys/package.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   python3Packages,
+   testers,
++  fetchpatch2,
+ }:
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+@@ -18,6 +19,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-i6wKe3djZL2tHjq3UrC+edU6Gz8EYSXSUry61BaI0v4=";
+   };
+ 
++  patches = [
++    # TODO: remove on version > 0.0.19
++    (fetchpatch2 {
++      name = "Adapt-tests-for-rsainvalid-check-for-latest-Python-c.patch";
++      url = "https://github.com/badkeys/badkeys/commit/0bdcc68378bf389aebcc714b8c24de1c8a88a4e9.patch?full_index=1";
++      hash = "sha256-K0AsRNxfDQ/qC7abt0rr8tKNP9cfvWJ75DscdyoxF08=";
++    })
++    (fetchpatch2 {
++      name = "Add-test-for-Diffie-Hellman-DH-key.patch";
++      url = "https://github.com/badkeys/badkeys/commit/4e16c47dc79dd98865f4e3ec4b981306630a57a3.patch?full_index=1";
++      hash = "sha256-6F4lfUOmSkCF4XuiPwnJGD2RrxT5/jsillAyW9vzXMw=";
++    })
++  ];
++
+   build-system = with python3Packages; [
+     setuptools
+     setuptools-scm
