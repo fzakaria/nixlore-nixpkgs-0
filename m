@@ -1,42 +1,84 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 52/93] python3Packages.solaredge-web: 0.3.1 -> 0.4.0
-Date: Wed, 02 Sep 2026 20:40:11 +0000
-Message-ID: <559280.patch.0b27c94d3f41@nixpkgs.nixlore.dev>
+Subject: [PATCH 53/93] python3Packages.tesla-protocol: init at 2.0.0
+Date: Wed, 02 Sep 2026 20:40:12 +0000
+Message-ID: <559280.patch.7a68a60ade10@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/0b27c94d3f413e61843afb5fde725ee86ef45522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/7a68a60ade10dbcc473beaa36c7b0efa9fb85701
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Solarlibs/solaredge-web/compare/v0.3.1...v0.4.0
-
-Changelog: https://github.com/Solarlibs/solaredge-web/releases/tag/v0.4.0
 ---
- pkgs/development/python-modules/solaredge-web/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/tesla-protocol/default.nix | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tesla-protocol/default.nix
 
-diff --git a/pkgs/development/python-modules/solaredge-web/default.nix b/pkgs/development/python-modules/solaredge-web/default.nix
-index 397521b6a0cc..d9dcc55e0d81 100644
---- a/pkgs/development/python-modules/solaredge-web/default.nix
-+++ b/pkgs/development/python-modules/solaredge-web/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/tesla-protocol/default.nix b/pkgs/development/python-modules/tesla-protocol/default.nix
+new file mode 100644
+index 000000000000..f9d5a4e88afb
+--- /dev/null
++++ b/pkgs/development/python-modules/tesla-protocol/default.nix
+@@ -0,0 +1,45 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  googleapis-common-protos,
++  lib,
++  protobuf,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "tesla-protocol";
++  version = "2.0.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Teslemetry";
++    repo = "tesla-protocol";
++    tag = "@teslemetry/tesla-protocol@${finalAttrs.version}";
++    hash = "sha256-Zii0Hq4ow7tyMD2Vsjj8wMF4xAHIAYUHeum3htWcRx4=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/packages/python";
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    googleapis-common-protos
++    protobuf
++  ];
++
++  pythonImportsCheck = [ "tesla_protocol" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/Teslemetry/tesla-protocol/releases/tag/${finalAttrs.src.tag}";
++    description = "Tesla vehicle-command, fleet-telemetry and energy protobuf bindings for Python";
++    homepage = "https://github.com/Teslemetry/tesla-protocol";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.dotlambda ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index ca1d118c5b6c..085921e791cd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -20494,6 +20494,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "solaredge-web";
--  version = "0.3.1";
-+  version = "0.4.0";
-   pyproject = true;
+   tesla-powerwall = callPackage ../development/python-modules/tesla-powerwall { };
  
-   src = fetchFromGitHub {
-     owner = "Solarlibs";
-     repo = "solaredge-web";
-     tag = "v${version}";
--    hash = "sha256-nhsY1/9ohT4CNLbDymNxSHex9AgeyZg+/Qka+L7vF3U=";
-+    hash = "sha256-h+EQ7VMLi9dInuOH5ZWLBUVVTwhEAxbcoFQslhRRSKo=";
-   };
++  tesla-protocol = callPackage ../development/python-modules/tesla-protocol { };
++
+   tesla-wall-connector = callPackage ../development/python-modules/tesla-wall-connector { };
  
-   build-system = [ setuptools ];
+   teslajsonpy = callPackage ../development/python-modules/teslajsonpy { };
