@@ -1,38 +1,38 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] ocamlPackages.ocamlmerlin-mlx: remove unused input odoc
-Date: Wed, 02 Sep 2026 05:18:22 +0000
-Message-ID: <559002.patch.19d059982da3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] ocamlPackages.odig: remove unused input odoc
+Date: Wed, 02 Sep 2026 05:18:23 +0000
+Message-ID: <559002.patch.1c00120c45b6@nixpkgs.nixlore.dev>
 In-Reply-To: <559002@nixpkgs.nixlore.dev>
 References: <559002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/19d059982da361b99eb16aed11883a7cddc46780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559002/commits/1c00120c45b6543289b80aa6af65b92d896dcdcf
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/mlx/ocamlmerlin-mlx.nix | 2 --
+ pkgs/development/ocaml-modules/odig/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mlx/ocamlmerlin-mlx.nix b/pkgs/development/ocaml-modules/mlx/ocamlmerlin-mlx.nix
-index 18e1d5adee7e..bf901b3fdcd2 100644
---- a/pkgs/development/ocaml-modules/mlx/ocamlmerlin-mlx.nix
-+++ b/pkgs/development/ocaml-modules/mlx/ocamlmerlin-mlx.nix
-@@ -7,7 +7,6 @@
-   cppo,
-   csexp,
-   menhir,
+diff --git a/pkgs/development/ocaml-modules/odig/default.nix b/pkgs/development/ocaml-modules/odig/default.nix
+index 5c5ca7a5ba3c..b4daae121e73 100644
+--- a/pkgs/development/ocaml-modules/odig/default.nix
++++ b/pkgs/development/ocaml-modules/odig/default.nix
+@@ -3,7 +3,6 @@
+   fetchurl,
+   buildTopkgPackage,
+   cmdliner,
 -  odoc,
+   b0,
  }:
- buildDunePackage {
-   pname = "ocamlmerlin-mlx";
-@@ -21,7 +20,6 @@ buildDunePackage {
-     merlin-lib
-     csexp
-     menhir
+ 
+@@ -18,7 +17,6 @@ buildTopkgPackage rec {
+ 
+   buildInputs = [
+     cmdliner
 -    odoc
+     b0
    ];
  
-   nativeBuildInputs = [
