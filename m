@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-26.05] erlang: 27.3.4.16 -> 27.3.4.17, 28.5.0.5 -> 28.5.0.6, 29.0.5 -> 29.0.6
-Date: Wed, 02 Sep 2026 00:46:56 +0000
-Message-ID: <558957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] beam27Packages.erlang: 27.3.4.16 -> 27.3.4.17
+Date: Wed, 02 Sep 2026 00:46:57 +0000
+Message-ID: <558957.patch.7fae6559fb9b@nixpkgs.nixlore.dev>
+In-Reply-To: <558957@nixpkgs.nixlore.dev>
+References: <558957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558957/commits/7fae6559fb9b4b91a6d2847986015c253de731f1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558867.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/erlang/otp/releases/tag/OTP-27.3.4.17
+(cherry picked from commit a3ca8fe84ec6feaee2528b36d70175f58c754888)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/558957
-base-commit: aee28338461151a8cbb62f178e364cc62db4b63d
+ pkgs/development/interpreters/erlang/27.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
+index 676f4328f10b..ca19a264f12b 100644
+--- a/pkgs/development/interpreters/erlang/27.nix
++++ b/pkgs/development/interpreters/erlang/27.nix
+@@ -1,6 +1,6 @@
+ genericBuilder:
+ 
+ genericBuilder {
+-  version = "27.3.4.16";
+-  hash = "sha256-OEz/X3HzcgmX9gyg8RrcMKEVsu7X8PW60G3SfLl0O3Y=";
++  version = "27.3.4.17";
++  hash = "sha256-os1xGN+3boKGehVKtuM0Buetb56IGhn8SRuoHlJg5bA=";
+ }
