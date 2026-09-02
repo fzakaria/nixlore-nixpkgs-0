@@ -1,59 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/93] python3Packages.modbus-connection: 3.9.0 -> 4.10.0
-Date: Wed, 02 Sep 2026 20:40:00 +0000
-Message-ID: <559280.patch.789298711f73@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/93] python3Packages.pystiebeleltron: 0.6.2 -> 0.7.0
+Date: Wed, 02 Sep 2026 20:40:01 +0000
+Message-ID: <559280.patch.2c2021491fbf@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/789298711f73ec7b4dd3b98f31e9723d5c1828b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/2c2021491fbf31ca77a2e7cc9ce29cbbebee5483
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/modbus-connection/compare/3.9.0...4.10.0
-
-Changelog: https://github.com/home-assistant-libs/modbus-connection/releases/tag/4.10.0
+Diff: https://github.com/ThyMYthOS/python-stiebel-eltron/compare/v0.6.2...v0.7.0
 ---
- .../python-modules/modbus-connection/default.nix            | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pystiebeleltron/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/modbus-connection/default.nix b/pkgs/development/python-modules/modbus-connection/default.nix
-index 7ba1641e9cd2..b9573d1490c5 100644
---- a/pkgs/development/python-modules/modbus-connection/default.nix
-+++ b/pkgs/development/python-modules/modbus-connection/default.nix
-@@ -1,6 +1,7 @@
- {
-   buildPythonPackage,
-   fetchFromGitHub,
-+  gitMinimal,
-   hatchling,
-   lib,
-   pymodbus,
-@@ -12,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pystiebeleltron/default.nix b/pkgs/development/python-modules/pystiebeleltron/default.nix
+index d53de9894a71..ac2af829e0df 100644
+--- a/pkgs/development/python-modules/pystiebeleltron/default.nix
++++ b/pkgs/development/python-modules/pystiebeleltron/default.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "modbus-connection";
--  version = "3.9.0";
-+  version = "4.10.0";
+ buildPythonPackage rec {
+   pname = "pystiebeleltron";
+-  version = "0.6.2";
++  version = "0.7.0";
    pyproject = true;
-   __structuredAttrs = true;
  
-@@ -20,7 +21,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "home-assistant-libs";
-     repo = "modbus-connection";
-     tag = finalAttrs.version;
--    hash = "sha256-WmPjIAxC9e6tYxPJSQpvdhUNj2tbYim5e1RP5MIiL9M=";
-+    hash = "sha256-7k1JRIbxgN8EGbs6j0BxQiiqiBBq3s3OLUjJ7smd5hc=";
+   src = fetchFromGitHub {
+     owner = "ThyMYthOS";
+     repo = "python-stiebel-eltron";
+     tag = "v${version}";
+-    hash = "sha256-tX9n+ez6+ToK7nVxZfhjywdk4hjqi685kTboNxSW+Ag=";
++    hash = "sha256-U68vMb7bps9lO1IA4JFJeVJYTR0h6DcwTXzGC7HMFwI=";
    };
  
-   nativeBuildInputs = [
-@@ -43,6 +44,7 @@ buildPythonPackage (finalAttrs: {
-   };
- 
-   nativeCheckInputs = [
-+    gitMinimal
-     pytest-asyncio
-     pytestCheckHook
-   ]
+   build-system = [ hatchling ];
