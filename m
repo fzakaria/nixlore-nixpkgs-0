@@ -1,32 +1,32 @@
 From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] keybase-gui: mark insecure due to EOL Electron
-Date: Wed, 02 Sep 2026 20:26:41 +0000
-Message-ID: <559276.patch.66766d517f7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] inav-configurator: mark as insecure due to EOL Electron
+Date: Wed, 02 Sep 2026 20:26:42 +0000
+Message-ID: <559276.patch.96326e280185@nixpkgs.nixlore.dev>
 In-Reply-To: <559276@nixpkgs.nixlore.dev>
 References: <559276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559276/commits/66766d517f7c4fe2233f1568f4f56faa4e7d3029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559276/commits/96326e28018561142c27ef385eb69971619b94c6
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed3691fc32945aea055fd2437a10cd84165d0a2f)
+(cherry picked from commit 35e74831d475dab80cef9a8a7bdb1eb67db50454)
 ---
- pkgs/tools/security/keybase/gui.nix | 3 +++
+ pkgs/by-name/in/inav-configurator/package.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
-index dc3ae3bec622..15e84a06509e 100644
---- a/pkgs/tools/security/keybase/gui.nix
-+++ b/pkgs/tools/security/keybase/gui.nix
-@@ -158,5 +158,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/by-name/in/inav-configurator/package.nix b/pkgs/by-name/in/inav-configurator/package.nix
+index ffb5ad7d11e6..a3aaae2f6837 100644
+--- a/pkgs/by-name/in/inav-configurator/package.nix
++++ b/pkgs/by-name/in/inav-configurator/package.nix
+@@ -79,5 +79,8 @@ stdenv.mkDerivation rec {
+       wucke13
      ];
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     license = lib.licenses.bsd3;
+     platforms = lib.platforms.linux;
 +    knownVulnerabilities = [
-+      "Uses Electron 28, EOL on 05 Dec 2023. Has many known CVEs"
++      "Uses Electron 38.7.2, EOL on 28-Jan-2026, with several known CVEs."
 +    ];
    };
  }
