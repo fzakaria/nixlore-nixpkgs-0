@@ -1,47 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.cudnn-frontend: 1.27.0 -> 1.28.0
-Date: Wed, 02 Sep 2026 07:56:48 +0000
-Message-ID: <559014.c5506381815@nixpkgs.nixlore.dev>
-In-Reply-To: <559014@nixpkgs.nixlore.dev>
-References: <559014@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] batman-adv: 2026.2 -> 2026.3
+Date: Wed, 02 Sep 2026 07:58:58 +0000
+Message-ID: <559034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559014#issuecomment-5506381815
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559034
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #558694.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 559014`
-Commit: `35e9191438317a87ae578f9250f1077c81b4da4a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cudaPackages.cudnn-frontend
-- dlpack
-- python313Packages.nvidia-cudnn-frontend
-- python314Packages.nvidia-cudnn-frontend
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cudaPackages.cudnn-frontend
-- dlpack
-- python313Packages.nvidia-cudnn-frontend
-- python314Packages.nvidia-cudnn-frontend
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- dlpack
+GitHub: https://github.com/NixOS/nixpkgs/pull/559034
+base-commit: c19db427a1fdfc7591c0b0baeb4665dcef2c61da
