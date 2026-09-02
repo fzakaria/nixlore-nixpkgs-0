@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gitRaiku" <gitRaiku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: update darwin 16 patches
-Date: Wed, 02 Sep 2026 08:44:06 +0000
-Message-ID: <557567.c5506910446@nixpkgs.nixlore.dev>
-In-Reply-To: <557567@nixpkgs.nixlore.dev>
-References: <557567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nextpnr: Update to 0.11.1 and add support for nexus and gatemate
+Date: Wed, 02 Sep 2026 09:15:40 +0000
+Message-ID: <557828.rc3912563076@nixpkgs.nixlore.dev>
+In-Reply-To: <557828.rc3909487775@nixpkgs.nixlore.dev>
+References: <557828@nixpkgs.nixlore.dev> <557828.rc3909487775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557567#issuecomment-5506910446
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557828#discussion_r3912563076
+X-GitHub-Login: gitRaiku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ne/nextpnr/package.nix b/pkgs/by-name/ne/nextpnr/package.nix
+> @@ -28,33 +48,78 @@ let
+> [...]
+>      repo = "nextpnr";
+> -    tag = "nextpnr-${finalAttrs.version}";
+> +    rev = "dec04b3b6494c8b14e8a91701dd9186c6e0ff7d9";
+> +    hash = "sha256-ypT3koRlQLDU9lcj+jnB8/nxAAf38QN4UlmpevNZ5ts=";
+>      fetchSubmodules = true;
+> -    hash = "sha256-goHHEvkBw+9s3RHGfQtRaueXRBnoI14TmfGmb+1WPAY=";
+> +    leaveDotGit = true;
+> +    postFetch = "rm -rf $out/.git";
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-557567-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-557567-to-staging-26.05
-git switch --create backport-557567-to-staging-26.05
-git cherry-pick -x 633d317403a7989be9d84ba3b36efe2761f5fb49
-```
+This was to solve the this issue introduced by fetching submodules with the git fetcher: https://github.com/NixOS/nixpkgs/issues/100498 as I have had a package fail to reproduce due to what i assume to be this issue. However, this may have been solved in https://github.com/NixOS/nixpkgs/issues/524215 but I am not sure whether the fix is for the same problem.
+
+I did however sanity check myself to make sure i'm not the only package adding this piece of code and it seems that typst is also doing the same thing https://github.com/NixOS/nixpkgs/blob/92d5583dbf34ea1f197ca6903c0a103e65cbbf07/pkgs/by-name/ty/typst/package.nix#L24
+
+So I would still lean into keeping this the way it is for the time being, as it does not break anything as far as I know.
