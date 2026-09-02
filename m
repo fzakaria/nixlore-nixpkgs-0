@@ -1,42 +1,54 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "koyfm" <koyfm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zinit: 3.15.0 -> 3.17.0
-Date: Wed, 02 Sep 2026 17:15:19 +0000
-Message-ID: <559079.c5513460248@nixpkgs.nixlore.dev>
-In-Reply-To: <559079@nixpkgs.nixlore.dev>
-References: <559079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hyper-headset: init at 1.10.1
+Date: Wed, 02 Sep 2026 17:16:13 +0000
+Message-ID: <559213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559079#issuecomment-5513460248
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559213
+X-GitHub-Login: koyfm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+[HyperHeadset](https://github.com/LennardKittner/HyperHeadset) is a CLI and tray application for monitoring and managing HyperX headsets.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+## Things done
 
-Command: `nixpkgs-review pr 559079`
-Commit: [`809497ec52315c80c5ea375eba94bbba0c442acf`](https://github.com/NixOS/nixpkgs/commit/809497ec52315c80c5ea375eba94bbba0c442acf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/809497ec52315c80c5ea375eba94bbba0c442acf..pull/559079/head))
-Merge: [`d182fa521f15ec687d1cb519f5e396dd3cea7fcc`](https://github.com/NixOS/nixpkgs/commit/d182fa521f15ec687d1cb519f5e396dd3cea7fcc)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @kaynetik (48174247)
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/33658957655/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+The app uses mode 0666 for udev rules however the derivation rewrites the rules to use uaccess tag so that only the logged in user gets access via systemd-logind.
+The rules file prefix is changed to 60- because the uaccess tag is used by systemd's 73-seat-late.rules.
+[HYPERHEADSET_NO_AUTO_UDEV=1](https://github.com/LennardKittner/HyperHeadset/pull/61) is set to disable the app from trying to write the udev rules on its own (thanks @ch4og).
+I verified the x86_64-linux build works on my HyperX Cloud III S Wireless (03f0:06be).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- zinit
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- zinit
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- zinit
+GitHub: https://github.com/NixOS/nixpkgs/pull/559213
+base-commit: d6c1449bf05eeae0c455c3c6e3e9f0ab4285d8b1
