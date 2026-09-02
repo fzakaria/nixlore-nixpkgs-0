@@ -1,50 +1,36 @@
-From: "duncannah" <duncannah@users.noreply.github.com>
+From: "duncannah" <38371914+duncannah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jpexs: 24.1.0 -> 26.2.1
-Date: Wed, 02 Sep 2026 14:45:46 +0000
-Message-ID: <559176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jpexs: 24.1.0 -> 26.2.1
+Date: Wed, 02 Sep 2026 14:45:47 +0000
+Message-ID: <559176.patch.79954e66ce00@nixpkgs.nixlore.dev>
+In-Reply-To: <559176@nixpkgs.nixlore.dev>
+References: <559176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559176/commits/79954e66ce00e58b529f01b74c6e58a2a482be83
 X-GitHub-Login: duncannah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/jindrapetrik/jpexs-decompiler/releases/tag/version26.2.1
-Diff: https://github.com/jindrapetrik/jpexs-decompiler/compare/version24.1.0...version26.2.1
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559176
-base-commit: 1d48bfbc56f1672c4dee1ddd945474decf763148
+ pkgs/by-name/jp/jpexs/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/jp/jpexs/package.nix b/pkgs/by-name/jp/jpexs/package.nix
+index 110aad4b2086..3a497d601d8e 100644
+--- a/pkgs/by-name/jp/jpexs/package.nix
++++ b/pkgs/by-name/jp/jpexs/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jpexs";
+-  version = "24.1.0";
++  version = "26.2.1";
+ 
+   src = fetchzip {
+     url = "https://github.com/jindrapetrik/jpexs-decompiler/releases/download/version${finalAttrs.version}/ffdec_${finalAttrs.version}.zip";
+-    hash = "sha256-k6cnyiRyU4B5UdsVnY9LpzTO/o7Q9/aRS0Il2jV4PQ0=";
++    hash = "sha256-ReHYd+50dkDO/KcTDpFglm4FtJtt3EPfF4mDjaFZjb8=";
+     stripRoot = false;
+   };
+ 
