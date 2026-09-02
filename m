@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] calamares-nixos-extensions: remove redundant wireplumber default
-Date: Wed, 02 Sep 2026 07:59:24 +0000
-Message-ID: <559035@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calamares-nixos-extensions: remove redundant wireplumber default
+Date: Wed, 02 Sep 2026 07:59:25 +0000
+Message-ID: <559035.patch.c9a497c464a1@nixpkgs.nixlore.dev>
+In-Reply-To: <559035@nixpkgs.nixlore.dev>
+References: <559035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559035/commits/c9a497c464a119b6ba9a6ec2be4c771826275cf0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552797.
+`services.pipewire.wireplumber.enable = true` is already the default if
+`services.pipewire.enable` is true. Commenting it out would suggest that
+it isn't.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
+(cherry picked from commit 547b9992cd48a6034dc1a57abe85c713194686e9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559035
-base-commit: c19db427a1fdfc7591c0b0baeb4665dcef2c61da
+ .../ca/calamares-nixos-extensions/src/modules/nixos/main.py    | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+index bff0df9b76c3..3d1dd51c3e47 100644
+--- a/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
++++ b/pkgs/by-name/ca/calamares-nixos-extensions/src/modules/nixos/main.py
+@@ -259,9 +259,6 @@ cfgmisc = """\
+     pulse.enable = true;
+     # If you want to use JACK applications, uncomment this
+     #jack.enable = true;
+-
+-    # Use the WirePlumber session manager
+-    #wireplumber.enable = true;
+   };
+ 
+   # Enable touchpad support (enabled default in most desktopManager).
