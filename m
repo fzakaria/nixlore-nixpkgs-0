@@ -1,268 +1,148 @@
 From: "AhmedAmrNabil" <ahmedamr24680@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] labplot: improve packaging
-Date: Wed, 02 Sep 2026 21:46:46 +0000
-Message-ID: <559296.patch.03491850fa7c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dbc-parser-cpp: init at 0.5.0
+Date: Wed, 02 Sep 2026 21:46:47 +0000
+Message-ID: <559296.patch.6bd1b2a7b277@nixpkgs.nixlore.dev>
 In-Reply-To: <559296@nixpkgs.nixlore.dev>
 References: <559296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559296/commits/03491850fa7cfdfaf84d81b0cec00b371af5a006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559296/commits/6bd1b2a7b277fd3a7b189f72ec4ddfe58724b646
 X-GitHub-Login: AhmedAmrNabil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add teams.ngi as maintainers
-- Add missing optional libraries for extra features
-- Expose with* options for optional features (default = true)
-- Enable tests
 ---
- pkgs/by-name/la/labplot/package.nix | 194 +++++++++++++++++++++-------
- 1 file changed, 150 insertions(+), 44 deletions(-)
+ .../0001-fix-pkg-config-file.patch            | 12 ++++
+ .../0002-fix-testcase-aarch64.patch           | 29 +++++++++
+ pkgs/by-name/db/dbc-parser-cpp/package.nix    | 64 +++++++++++++++++++
+ 3 files changed, 105 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbc-parser-cpp/0001-fix-pkg-config-file.patch
+ create mode 100644 pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch
+ create mode 100644 pkgs/by-name/db/dbc-parser-cpp/package.nix
 
-diff --git a/pkgs/by-name/la/labplot/package.nix b/pkgs/by-name/la/labplot/package.nix
-index 83fb62803d2c..f5dd53a16e6b 100644
---- a/pkgs/by-name/la/labplot/package.nix
-+++ b/pkgs/by-name/la/labplot/package.nix
-@@ -5,27 +5,68 @@
-   fetchpatch,
-   cmake,
-   pkg-config,
-+  ninja,
-   kdePackages,
--  qt6,
-   shared-mime-info,
-   bison,
-   flex,
--
-   gsl,
-+  zlib,
-+  glibcLocales,
-+  writableTmpDirAsHomeHook,
-+
-+  withLiborigin ? true,
-+  liborigin,
-+
-+  withCantor ? true,
-+  withFftw ? true,
-+  fftw ? null,
- 
--  poppler,
--  fftw,
-+  withHdf5 ? true,
-   hdf5,
-+
-+  withNetcdf ? true,
-   netcdf,
-+
-+  withMqtt ? true,
-+  withQtSerialPort ? true,
-+  withQtSvg ? true,
-+
-+  withFits ? true,
-   cfitsio,
-+
-+  withLibcerf ? true,
-   libcerf,
--  zlib,
-+
-+  withMcap ? true,
-+  zstd,
-+
-+  withRoot ? true, # zip support via zlib+lz4
-   lz4,
-+
-+  withReadstat ? !stdenv.hostPlatform.isFreeBSD,
-   readstat,
-+
-+  withXlsx ? true,
-+
-+  withMatio ? true,
-   matio,
-+
-+  withDiscount ? true,
-   discount,
--}:
- 
-+  withOrcus ? true,
-+  liborcus,
-+  libixion,
-+  boost,
-+
-+  withEigen ? true,
-+  eigen,
-+
-+  withVectorBlf ? true,
-+  vector-blf,
-+  dbc-parser-cpp,
+diff --git a/pkgs/by-name/db/dbc-parser-cpp/0001-fix-pkg-config-file.patch b/pkgs/by-name/db/dbc-parser-cpp/0001-fix-pkg-config-file.patch
+new file mode 100644
+index 000000000000..8fc163f2893b
+--- /dev/null
++++ b/pkgs/by-name/db/dbc-parser-cpp/0001-fix-pkg-config-file.patch
+@@ -0,0 +1,12 @@
++--- a/dbc.pc.in
+++++ b/dbc.pc.in
++@@ -1,7 +1,7 @@
++ prefix=@CMAKE_INSTALL_PREFIX@
++ exec_prefix=${prefix}
++-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
++-libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+++includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@
+++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
++ 
++ Name: @PROJECT_NAME@
++ Description: @CPACK_PACKAGE_DESCRIPTION_SUMMARY@
+\ No newline at end of file
+diff --git a/pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch b/pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch
+new file mode 100644
+index 000000000000..896e91b790cf
+--- /dev/null
++++ b/pkgs/by-name/db/dbc-parser-cpp/0002-fix-testcase-aarch64.patch
+@@ -0,0 +1,29 @@
++--- a/test/test_parse_message.cpp
+++++ b/test/test_parse_message.cpp
++@@ -50,7 +50,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
++ 		CHECK(refData.size() == 7);
++ 		CHECK(out_values.size() == refData.size());
++ 		for (size_t i = 0; i < refData.size(); i++) {
++-			CHECK(out_values.at(i) == refData.at(i));
+++			CHECK(out_values.at(i) == Catch::Approx(refData.at(i)).margin(1e-9));
++ 		}
++ 	}
++ 
++@@ -61,7 +61,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
++ 		CHECK(refData.size() == 7);
++ 		CHECK(out_values.size() == refData.size());
++ 		for (size_t i = 0; i < refData.size(); i++) {
++-			CHECK(out_values.at(i) == refData.at(i));
+++			CHECK(out_values.at(i) == Catch::Approx(refData.at(i)).margin(1e-9));
++ 		}
++ 	}
++ 
++@@ -72,7 +72,7 @@ TEST_CASE("Parse Message Big Number not aligned little endian") {
++ 		CHECK(refData.size() == 7);
++ 		CHECK(out_values.size() == refData.size());
++ 		for (size_t i = 0; i < refData.size(); i++) {
++-			CHECK(out_values.at(i) == refData.at(i));
+++			CHECK(out_values.at(i) == Catch::Approx(refData.at(i)).margin(1e-9));
++ 		}
++ 	}
++ }
+\ No newline at end of file
+diff --git a/pkgs/by-name/db/dbc-parser-cpp/package.nix b/pkgs/by-name/db/dbc-parser-cpp/package.nix
+new file mode 100644
+index 000000000000..261dc614fc5f
+--- /dev/null
++++ b/pkgs/by-name/db/dbc-parser-cpp/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  fast-float,
++  catch2_3,
 +}:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "labplot";
-   version = "2.12.1";
-@@ -42,10 +83,13 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://invent.kde.org/education/labplot/-/commit/c2db2ec28aa8958f7041ae5cd03ddae9f44e5aa3.diff";
-       hash = "sha256-0biKZXWMs5y1U9phAivEAbd2N4C/CiOKvk/QRAaPimo=";
-     })
--  ];
- 
--  cmakeFlags = [
--    "-DQT_FIND_PRIVATE_MODULES=ON"
-+    # support liborcus-0.21
-+    # FIXME: remove in next update
-+    (fetchpatch {
-+      url = "https://invent.kde.org/education/labplot/-/commit/ee17e7659a97b36b58cab28b2b56cede7cd153c6.patch";
-+      sha256 = "sha256-NC5CjO4X27NGlt17CwcPNsLx4ClbpE1zacH/XGaWwTs=";
-+    })
-   ];
- 
-   nativeBuildInputs = [
-@@ -55,44 +99,105 @@ stdenv.mkDerivation (finalAttrs: {
-     shared-mime-info
-     bison
-     flex
--    qt6.wrapQtAppsHook
-+    kdePackages.wrapQtAppsHook
-+    ninja
-   ];
- 
--  buildInputs = [
--    qt6.qtbase
--
--    kdePackages.karchive
--    kdePackages.kcompletion
--    kdePackages.kconfig
--    kdePackages.kcoreaddons
--    kdePackages.kcrash
--    kdePackages.kdoctools
--    kdePackages.ki18n
--    kdePackages.kiconthemes
--    kdePackages.kio
--    kdePackages.knewstuff
--    kdePackages.kparts
--    kdePackages.ktextwidgets
--    kdePackages.kxmlgui
--
--    kdePackages.syntax-highlighting
--    gsl
--
--    kdePackages.poppler
--    fftw
--    hdf5
--    netcdf
--    cfitsio
--    libcerf
--    kdePackages.cantor
--    zlib
--    lz4
--    readstat
--    matio
--    qt6.qtserialport
--    discount
-+  buildInputs =
-+    with kdePackages;
-+    [
-+      qtbase
-+      karchive
-+      kcompletion
-+      kconfig
-+      kcoreaddons
-+      kcrash
-+      ki18n
-+      kiconthemes
-+      kio
-+      ktextwidgets
-+      kxmlgui
-+      knewstuff
-+      kdoctools
-+      kparts
-+      kuserfeedback
-+      purpose
-+      syntax-highlighting
-+      poppler
-+    ]
-+    ++ [
-+      gsl
-+      zlib
-+    ]
-+    ++ lib.optionals withLiborigin [ liborigin ]
-+    ++ lib.optionals withCantor [ kdePackages.cantor ]
-+    ++ lib.optionals withFftw [ fftw ]
-+    ++ lib.optionals withHdf5 [ hdf5 ]
-+    ++ lib.optionals withNetcdf [ netcdf ]
-+    ++ lib.optionals withMqtt [ kdePackages.qtmqtt ]
-+    ++ lib.optionals withQtSerialPort [ kdePackages.qtserialport ]
-+    ++ lib.optionals withQtSvg [ kdePackages.qtsvg ]
-+    ++ lib.optionals withFits [ cfitsio ]
-+    ++ lib.optionals withLibcerf [ libcerf ]
-+    ++ lib.optionals withMcap [
-+      zstd
-+      lz4
-+    ]
-+    ++ lib.optionals withRoot [ lz4 ]
-+    ++ lib.optionals withReadstat [ readstat ]
-+    ++ lib.optionals withXlsx [ kdePackages.qxlsx ]
-+    ++ lib.optionals withMatio [ matio ]
-+    ++ lib.optionals withDiscount [ discount ]
-+    ++ lib.optionals withOrcus [
-+      liborcus
-+      libixion
-+      boost # needed for libixion headers
-+    ]
-+    ++ lib.optionals withEigen [ eigen ]
-+    ++ lib.optionals withVectorBlf [
-+      dbc-parser-cpp
-+      vector-blf
-+    ];
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dbc-parser-cpp";
++  version = "0.5.0";
 +
-+  cmakeFlags = [
-+    (lib.cmakeBool "QT_FIND_PRIVATE_MODULES" true)
-+    (lib.cmakeBool "ENABLE_REPRODUCIBLE" true)
-+    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
-+    (lib.cmakeBool "ENABLE_LIBORIGIN" withLiborigin)
-+    (lib.cmakeBool "ENABLE_CANTOR" withCantor)
-+    (lib.cmakeBool "ENABLE_FFTW" withFftw)
-+    (lib.cmakeBool "ENABLE_HDF5" withHdf5)
-+    (lib.cmakeBool "ENABLE_NETCDF" withNetcdf)
-+    (lib.cmakeBool "ENABLE_MQTT" withMqtt)
-+    (lib.cmakeBool "ENABLE_QTSERIALPORT" withQtSerialPort)
-+    (lib.cmakeBool "ENABLE_QTSVG" withQtSvg)
-+    (lib.cmakeBool "ENABLE_FITS" withFits)
-+    (lib.cmakeBool "ENABLE_LIBCERF" withLibcerf)
-+    (lib.cmakeBool "ENABLE_MCAP" withMcap)
-+    (lib.cmakeBool "ENABLE_ROOT" withRoot)
-+    (lib.cmakeBool "ENABLE_READSTAT" withReadstat)
-+    (lib.cmakeBool "ENABLE_XLSX" withXlsx)
-+    (lib.cmakeBool "ENABLE_MATIO" withMatio)
-+    (lib.cmakeBool "ENABLE_DISCOUNT" withDiscount)
-+    (lib.cmakeBool "ENABLE_ORCUS" withOrcus)
-+    (lib.cmakeBool "ENABLE_EIGEN3" withEigen)
-+    (lib.cmakeBool "ENABLE_VECTOR_BLF" withVectorBlf)
++  src = fetchFromGitHub {
++    owner = "LinuxDevon";
++    repo = "dbc_parser_cpp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-oyC7NihrlYvoR3CH07FeZcXfQ1JH2Ymsb7ocgim4dZ8=";
++  };
++
++  patches = [
++    # Submitted upstream:  https://github.com/LinuxDevon/dbc_parser_cpp/pull/37
++    # Remove when upstream merges the PR
++    ./0001-fix-pkg-config-file.patch
++  ]
++  # Submitted upstream: https://github.com/LinuxDevon/dbc_parser_cpp/pull/36
++  # Remove when upstream merges the PR
++  ++ lib.optional stdenv.hostPlatform.isAarch64 ./0002-fix-testcase-aarch64.patch;
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
 +  ];
 +
-+  nativeCheckInputs = [
-+    glibcLocales
-+    writableTmpDirAsHomeHook
-   ];
- 
-+  preCheck = ''
-+    export QT_QPA_PLATFORM=offscreen
-+    export TZ=UTC
-+  '';
++  buildInputs = [
++    fast-float
++  ];
++
++  checkInputs = [
++    catch2_3
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "DBC_ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
++    # Cmake test file doesn't check for system installed Catch2 and directly uses FetchContent to download Catch2
++    (lib.cmakeFeature "FETCHCONTENT_TRY_FIND_PACKAGE_MODE" "ALWAYS")
++  ];
 +
 +  doCheck = true;
 +
-+  enableParallelBuilding = true;
++  __structuredAttrs = true;
++  strictDeps = true;
 +
-   meta = {
-     description = "Free, open source and cross-platform data visualization and analysis software accessible to everyone";
-     homepage = "https://labplot.kde.org";
-@@ -109,7 +214,8 @@ stdenv.mkDerivation (finalAttrs: {
-       mit
-     ];
-     maintainers = [ ];
--    mainProgram = "labplot2";
++  meta = {
++    description = "DBC file parsing library written in C++";
++    homepage = "https://github.com/LinuxDevon/dbc_parser_cpp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      AhmedAmr
++    ];
 +    teams = with lib.teams; [ ngi ];
-     platforms = lib.platforms.unix;
-+    mainProgram = "labplot";
-   };
- })
++    platforms = lib.platforms.all;
++  };
++})
