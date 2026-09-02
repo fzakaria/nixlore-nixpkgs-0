@@ -1,40 +1,58 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/93] python3Packages.knx-frontend: 2026.8.2.133643 -> 2026.8.28.62336
-Date: Wed, 02 Sep 2026 20:39:53 +0000
-Message-ID: <559280.patch.f49918920965@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/93] python3Packages.powerfox: 2.1.2 -> 2.1.3
+Date: Wed, 02 Sep 2026 20:39:54 +0000
+Message-ID: <559280.patch.c63e36bd02ea@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/f49918920965a8c3a4cfadd5fe655baeff420d3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/c63e36bd02ea4a1a119289dda1da8952376ca129
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/XKNX/knx-frontend/releases/tag/2026.8.28.62336
----
- pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/klaasnicolaas/python-powerfox/compare/v2.1.2...v2.1.3
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index fbc952a92f9a..df722b9e8990 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -7,14 +7,14 @@
+Changelog: https://github.com/klaasnicolaas/python-powerfox/releases/tag/v2.1.3
+---
+ pkgs/development/python-modules/powerfox/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/powerfox/default.nix b/pkgs/development/python-modules/powerfox/default.nix
+index a68d36d5a336..c2070065a53b 100644
+--- a/pkgs/development/python-modules/powerfox/default.nix
++++ b/pkgs/development/python-modules/powerfox/default.nix
+@@ -11,20 +11,20 @@
+   pytest-asyncio,
+   pytest-cov-stub,
+   pytestCheckHook,
+-  syrupy,
++  syrupy_6,
+   yarl,
+ }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "knx-frontend";
--  version = "2026.8.2.133643";
-+  version = "2026.8.28.62336";
+   pname = "powerfox";
+-  version = "2.1.2";
++  version = "2.1.3";
    pyproject = true;
  
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit (finalAttrs) version;
--    hash = "sha256-X1/nLJ53HYAB5XUPCCAwF0R9TnGbrTpmjmG2gT1dxNY=";
-+    hash = "sha256-jxJQlwrvMjH6IBR4VzvrxyISpPalnSWjJl0Z1udXXj4=";
+   src = fetchFromGitHub {
+     owner = "klaasnicolaas";
+     repo = "python-powerfox";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Uki9yIRac2V3v85f+v+Qzle7bAxlmHz2MZOsIntN8Sw=";
++    hash = "sha256-290ZCJZk/aFGlGpSpreSMh+sXBJDw+d37sANvIBhwgg=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [ poetry-core ];
+@@ -45,7 +45,7 @@ buildPythonPackage (finalAttrs: {
+     pytest-asyncio
+     pytest-cov-stub
+     pytestCheckHook
+-    syrupy
++    syrupy_6
+   ];
+ 
+   pythonImportsCheck = [ "powerfox" ];
