@@ -1,26 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gamebeaker" <gamebeaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] voxtype: add OSD frontends, fix PATH wrapping, enable upstream features
-Date: Wed, 02 Sep 2026 06:40:14 +0000
-Message-ID: <542882.rc3911419201@nixpkgs.nixlore.dev>
-In-Reply-To: <542882.rc3819203060@nixpkgs.nixlore.dev>
-References: <542882@nixpkgs.nixlore.dev> <542882.rc3819203060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyMediaManager: init at 5.3.2
+Date: Wed, 02 Sep 2026 12:06:54 +0000
+Message-ID: <543024.rc3913883708@nixpkgs.nixlore.dev>
+In-Reply-To: <543024.rc3833057860@nixpkgs.nixlore.dev>
+References: <543024@nixpkgs.nixlore.dev> <543024.rc3833057860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#discussion_r3911419201
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543024#discussion_r3913883708
+X-GitHub-Login: gamebeaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-> @@ -162,6 +175,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
->          --prefix LD_LIBRARY_PATH : "${lib.getLib onnxruntime}/lib"
->        ''}
->    ''
-> +  + lib.optionalString osdNativeSupport ''
-> +    wrapProgram $out/bin/voxtype-osd-native \
-> +      --prefix LD_LIBRARY_PATH : "${
-> +        lib.makeLibraryPath [
-> +          vulkan-loader
+> diff --git a/pkgs/by-name/ti/tinymediamanager/package.nix b/pkgs/by-name/ti/tinymediamanager/package.nix
+> @@ -0,0 +1,202 @@
+> [...]
+> +    "aarch64-linux" = {
+> +      arch = "arm64";
+> +      binaryname = "tinyMediaManager-arm";
+> +    };
+> +  };
+> +
+> +  # Select the source based on the current system
+> +  sysSrc =
 
-Indeed.
+In buildMavenPackage i need src for fetching the gitlab repo so i can't change it.
