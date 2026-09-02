@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] jenkins: 2.568.2 -> 2.568.3
-Date: Wed, 02 Sep 2026 16:34:03 +0000
-Message-ID: <559202@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jenkins: 2.568.2 -> 2.568.3
+Date: Wed, 02 Sep 2026 16:34:04 +0000
+Message-ID: <559202.patch.0515192cd764@nixpkgs.nixlore.dev>
+In-Reply-To: <559202@nixpkgs.nixlore.dev>
+References: <559202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559202
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559202/commits/0515192cd764c13d0c01149eca9e7e03e982daa7
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #559184.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
+(cherry picked from commit 6f44084ada20aea1fbe5392a59e23343836d0216)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559202
-base-commit: f80ba9ce4682c1cfb78e9141c5c7235bba77f6f0
+ pkgs/by-name/je/jenkins/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/je/jenkins/package.nix b/pkgs/by-name/je/jenkins/package.nix
+index fd2039199db9..afa05f0889cf 100644
+--- a/pkgs/by-name/je/jenkins/package.nix
++++ b/pkgs/by-name/je/jenkins/package.nix
+@@ -18,11 +18,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "jenkins";
+-  version = "2.568.2";
++  version = "2.568.3";
+ 
+   src = fetchurl {
+     url = "https://get.jenkins.io/war-stable/${finalAttrs.version}/jenkins.war";
+-    hash = "sha256-m7srMp5Scwun3s0aehCVmH9iUOx2H7IRV9uyy80e9ZA=";
++    hash = "sha256-zNv9zq3oNInjQoWk1XwSE0/+oKCcogBiKC5YDL+l8J4=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
