@@ -1,17 +1,27 @@
-From: "sodagunz" <sodagunz@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] ncspot: 1.3.3 -> 1.4.0
-Date: Wed, 02 Sep 2026 14:25:59 +0000
-Message-ID: <557284.r5090959756@nixpkgs.nixlore.dev>
-In-Reply-To: <557284@nixpkgs.nixlore.dev>
-References: <557284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
+Date: Wed, 02 Sep 2026 16:07:39 +0000
+Message-ID: <557438.rc3916138016@nixpkgs.nixlore.dev>
+In-Reply-To: <557438.rc3886132194@nixpkgs.nixlore.dev>
+References: <557438@nixpkgs.nixlore.dev> <557438.rc3886132194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557284#pullrequestreview-5090959756
-X-GitHub-Login: sodagunz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3916138016
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/up/upbrr/package.nix b/pkgs/by-name/up/upbrr/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    "-X main.version=${finalAttrs.version}"
+> +    "-X main.buildIdentifier="
+> +  ];
+> +
+> +  # One of the tests that is executed checks path redaction from the logs, and
+> +  # expects TMPDIR to be in /tmp. Since nix sets it inside the nix build
+> +  # directory, we can not execute the tests without breaking it.
+> +  doCheck = false;
 
-Reviewed-by: sodagunz <sodagunz@users.noreply.github.com>
+Can we [selectively disable failing tests](https://nixos.org/manual/nixpkgs/unstable/#ssec-skip-go-tests)?
