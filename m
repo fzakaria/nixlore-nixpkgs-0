@@ -1,61 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/93] python3Packages.google-nest-sdm: 9.1.2 -> 9.2.1
-Date: Wed, 02 Sep 2026 20:39:51 +0000
-Message-ID: <559280.patch.20cc040a0d47@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/93] python3Packages.habluetooth: 6.26.5 -> 6.26.11
+Date: Wed, 02 Sep 2026 20:39:52 +0000
+Message-ID: <559280.patch.c8861814208e@nixpkgs.nixlore.dev>
 In-Reply-To: <559280@nixpkgs.nixlore.dev>
 References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/20cc040a0d47cef85f86286ec473e51e70a90a94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280/commits/c8861814208e007080c802bc2b7e7eb81ae74347
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/allenporter/python-google-nest-sdm/compare/9.1.2...9.2.1
+Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/v6.26.5...v6.26.11
 
-Changelog: https://github.com/allenporter/python-google-nest-sdm/releases/tag/9.2.1
+Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v6.26.11/CHANGELOG.md
 ---
- .../python-modules/google-nest-sdm/default.nix            | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-nest-sdm/default.nix b/pkgs/development/python-modules/google-nest-sdm/default.nix
-index fabddc2270e7..f3dd373fa161 100644
---- a/pkgs/development/python-modules/google-nest-sdm/default.nix
-+++ b/pkgs/development/python-modules/google-nest-sdm/default.nix
-@@ -2,8 +2,8 @@
-   lib,
-   aiohttp,
-   buildPythonPackage,
--  coreutils,
-   fetchFromGitHub,
-+  freezegun,
-   google-auth,
-   google-auth-oauthlib,
-   google-cloud-pubsub,
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
+index 1bf121660201..9049d5f352b9 100644
+--- a/pkgs/development/python-modules/habluetooth/default.nix
++++ b/pkgs/development/python-modules/habluetooth/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "google-nest-sdm";
--  version = "9.1.2";
-+  version = "9.2.1";
+   pname = "habluetooth";
+-  version = "6.26.5";
++  version = "6.26.11";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "allenporter";
-     repo = "python-google-nest-sdm";
-     tag = finalAttrs.version;
--    hash = "sha256-yElmh+ajNVbjhsnNsUtQ3mJw9fvJtXqgS58iow+Nwi8=";
-+    hash = "sha256-cFTcLWHHSJOEvpx9YwKZ1FW87P4VvvNTO3j3b0F5y1M=";
+     owner = "Bluetooth-Devices";
+     repo = "habluetooth";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-IM3M4fWTdD4wT3UsNiLZq7QX3p9pf+lR3x84vuOICMM=";
++    hash = "sha256-US5ElghTeGV4N96g2Iy+ZsBrYndf8yLMGEpdSakXqjw=";
    };
  
-   build-system = [ setuptools ];
-@@ -43,7 +43,7 @@ buildPythonPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   nativeCheckInputs = [
--    coreutils
-+    freezegun
-     pytest-aiohttp
-     pytest-asyncio
-     pytestCheckHook
+   build-system = [
