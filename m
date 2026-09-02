@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixl: 1.4.0 -> 1.4.1
-Date: Wed, 02 Sep 2026 11:38:50 +0000
-Message-ID: <559045.merged.1788349130@nixpkgs.nixlore.dev>
-In-Reply-To: <559045@nixpkgs.nixlore.dev>
-References: <559045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tdlib: 1.8.66 -> 1.8.67
+Date: Wed, 02 Sep 2026 11:40:55 +0000
+Message-ID: <558978.r5089099190@nixpkgs.nixlore.dev>
+In-Reply-To: <558978@nixpkgs.nixlore.dev>
+References: <558978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559045
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558978#pullrequestreview-5089099190
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b70c1e406c162bb289eba56d1e2a83d30710989.
+Approved.
+
+Reviewed-by: Vonfry <Vonfry@users.noreply.github.com>
