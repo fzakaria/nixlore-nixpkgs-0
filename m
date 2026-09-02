@@ -1,31 +1,17 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bbedit: remove iedame as maintainer
-Date: Wed, 02 Sep 2026 13:45:37 +0000
-Message-ID: <559154.patch.4eeed846f2a9@nixpkgs.nixlore.dev>
-In-Reply-To: <559154@nixpkgs.nixlore.dev>
-References: <559154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] plexRaw: 1.43.2.10687-563d026ea -> 1.43.3.10861-07dfddaeb
+Date: Wed, 02 Sep 2026 13:49:28 +0000
+Message-ID: <559057.c5510589323@nixpkgs.nixlore.dev>
+In-Reply-To: <559057@nixpkgs.nixlore.dev>
+References: <559057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559154/commits/4eeed846f2a960ed7c3565a2837f43589eae0ddf
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559057#issuecomment-5510589323
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bb/bbedit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Screenshot version
 
-diff --git a/pkgs/by-name/bb/bbedit/package.nix b/pkgs/by-name/bb/bbedit/package.nix
-index 313dd0129c50..018e8dedb6a7 100644
---- a/pkgs/by-name/bb/bbedit/package.nix
-+++ b/pkgs/by-name/bb/bbedit/package.nix
-@@ -34,7 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Powerful and full-featured professional HTML and text editor for macOS";
-     homepage = "https://www.barebones.com/products/bbedit/";
-     license = lib.licenses.unfree;
--    maintainers = with lib.maintainers; [ iedame ];
-+    maintainers = [ ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+https://github.com/user-attachments/assets/bdef10f9-8478-4612-91f6-95a602227b0a
