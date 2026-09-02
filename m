@@ -1,33 +1,42 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix-required-mounts: Fix eval test
-Date: Wed, 02 Sep 2026 09:02:59 +0000
-Message-ID: <559053.patch.1e19ae474202@nixpkgs.nixlore.dev>
-In-Reply-To: <559053@nixpkgs.nixlore.dev>
-References: <559053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typescript-go: update repository, enable __structuredAttrs
+Date: Wed, 02 Sep 2026 09:03:48 +0000
+Message-ID: <559051.c5507135229@nixpkgs.nixlore.dev>
+In-Reply-To: <559051@nixpkgs.nixlore.dev>
+References: <559051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559053/commits/1e19ae474202ba16f3252664fb4f681e7e29de5e
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559051#issuecomment-5507135229
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this I'm getting an error:
 
-error: The option `fileSystems."/".fsType' was accessed but has no value defined. Try setting the option.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559051`
+Commit: `9bdf768824312bc10da6587b37e4e81cf3fb65a5`
+
 ---
- pkgs/by-name/ni/nix-required-mounts/eval-test.nix | 1 +
- 1 file changed, 1 insertion(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ni/nix-required-mounts/eval-test.nix b/pkgs/by-name/ni/nix-required-mounts/eval-test.nix
-index 81f1a4f8ca84..7ce3268d57d1 100644
---- a/pkgs/by-name/ni/nix-required-mounts/eval-test.nix
-+++ b/pkgs/by-name/ni/nix-required-mounts/eval-test.nix
-@@ -11,6 +11,7 @@ let
-       presets.nvidia-gpu.enable = true;
-     };
-     fileSystems."/".device = "/dev/null";
-+    fileSystems."/".fsType = "none";
-     boot.loader.grub.enable = false;
-     system.stateVersion = lib.trivial.release;
-   };
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- typescript-go
