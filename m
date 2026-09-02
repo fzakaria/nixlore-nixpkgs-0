@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.4 -> 2.1.5
-Date: Wed, 02 Sep 2026 14:41:00 +0000
-Message-ID: <559175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] garnet: 2.1.4 -> 2.1.5
+Date: Wed, 02 Sep 2026 14:41:01 +0000
+Message-ID: <559175.patch.4cd9ab252937@nixpkgs.nixlore.dev>
+In-Reply-To: <559175@nixpkgs.nixlore.dev>
+References: <559175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559175/commits/4cd9ab252937ca5a5b39a3af8e66b9c39e336baa
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558760.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9f995ce5d7268352972647bcc394ff7c479bcd82)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559175
-base-commit: 821db4d1d3d6dd05c679540a57c7c0f61b5579fe
+ pkgs/by-name/ga/garnet/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
+index 876f5b6571b1..1eebfa4bb0cb 100644
+--- a/pkgs/by-name/ga/garnet/package.nix
++++ b/pkgs/by-name/ga/garnet/package.nix
+@@ -8,13 +8,13 @@
+ 
+ buildDotnetModule rec {
+   pname = "garnet";
+-  version = "2.1.4";
++  version = "2.1.5";
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "garnet";
+     tag = "v${version}";
+-    hash = "sha256-bzmB7PbYp09Jo7WZO1e4yipaonFljnLJfkucA+qAF/4=";
++    hash = "sha256-4KyZZOyl5ntqXXZDaJlkLoQ3cvHaDzydP6lMDWUK4vA=";
+   };
+ 
+   projectFile = "main/GarnetServer/GarnetServer.csproj";
