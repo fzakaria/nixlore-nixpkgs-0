@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflare-dynamic-dns: 4.5.5 -> 4.5.7
-Date: Wed, 02 Sep 2026 05:47:34 +0000
-Message-ID: <559007.patch.8ead24dc097b@nixpkgs.nixlore.dev>
-In-Reply-To: <559007@nixpkgs.nixlore.dev>
-References: <559007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faugus-launcher: 2.1.0 -> 2.2.1
+Date: Wed, 02 Sep 2026 05:48:57 +0000
+Message-ID: <558996.c5505082476@nixpkgs.nixlore.dev>
+In-Reply-To: <558996@nixpkgs.nixlore.dev>
+References: <558996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559007/commits/8ead24dc097b5c7dfd061c295bdf18b3f4e8d6a9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558996#issuecomment-5505082476
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@RoGreat wants to merge this PR.
 
-diff --git a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-index 511f38a3a075..7ff93505332b 100644
---- a/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-+++ b/pkgs/by-name/cl/cloudflare-dynamic-dns/package.nix
-@@ -6,7 +6,7 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "cloudflare-dynamic-dns";
--  version = "4.5.5";
-+  version = "4.5.7";
- 
-   __structuredAttrs = true;
- 
-@@ -14,10 +14,10 @@ buildGoModule (finalAttrs: {
-     owner = "zebradil";
-     repo = "cloudflare-dynamic-dns";
-     tag = finalAttrs.version;
--    hash = "sha256-+mFApn2ClRXAPY7pSLm9SDw3gibxH5471Y/whn/cQg8=";
-+    hash = "sha256-8rkQkPbFkz1XTMBRHFxoQx09eHFv2M91Q9RCyeD+ZbM=";
-   };
- 
--  vendorHash = "sha256-7yqvpl6BvDiBMHu4cpoK66t9a5gwtK0PEfkjIHe6fJQ=";
-+  vendorHash = "sha256-aYQsDAFck0qt675E+u1Aq9qKcsxMARrqRVpIxgM1yok=";
- 
-   subPackages = ".";
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: RoGreat is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: RoGreat is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
