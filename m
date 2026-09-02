@@ -1,100 +1,54 @@
-From: "Mateusz Wykurz" <wykurz@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcp: 0.37.0 -> 0.40.0
-Date: Wed, 02 Sep 2026 01:59:26 +0000
-Message-ID: <558972.patch.42d123ebf9bb@nixpkgs.nixlore.dev>
-In-Reply-To: <558972@nixpkgs.nixlore.dev>
-References: <558972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] openvswitch: 3.7.1 -> 4.0.0
+Date: Wed, 02 Sep 2026 02:00:47 +0000
+Message-ID: <558973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558972/commits/42d123ebf9bb0928a419f6d64f5ed2e5957fe32c
-X-GitHub-Login: wykurz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558973
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wykurz/rcp/blob/v0.40.0/CHANGELOG.md
+- **openvswitch: 3.7.1 -> 4.0.0**
+- **openvswitch: enable pytest tests**
+- **nixos/openvswitch: use RestartMode=direct**
+- **nixos/openvswitch: use socket activation for ovsdb**
 
-Use upstream's rcp_nix_sandbox cfg-based test selection instead of maintaining downstream test-name skips.
+Adopt 4.0.0. Update NixOS module to use the new socket activation for ovsdb-server, which allows vswitchd to survive ovsdb-server restart, and allows clients to wait on the db socket while ovsdb-server restarts. Also, adopt RestartMode=direct to better handling of ovs service crashes (and align with upstream units).
 
-Assisted-by: Codex (GPT-5)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/rc/rcp/package.nix | 57 ++++++++-------------------------
- 1 file changed, 14 insertions(+), 43 deletions(-)
-
-diff --git a/pkgs/by-name/rc/rcp/package.nix b/pkgs/by-name/rc/rcp/package.nix
-index 40f8072897e8..ca936f1f27e9 100644
---- a/pkgs/by-name/rc/rcp/package.nix
-+++ b/pkgs/by-name/rc/rcp/package.nix
-@@ -6,58 +6,29 @@
- 
- pkgsStatic.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rcp";
--  version = "0.37.0";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "wykurz";
-     repo = "rcp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-svJA9QyqwpY1xzOQ09qFlZwrGp3HZXW9T2AICVJfqOs=";
-+    hash = "sha256-xAuKhgnH5j5NioXDivwpaZFKkkTzGWJglbmVw5koaqE=";
-   };
- 
--  cargoHash = "sha256-QJr6kM520OWxje7Q5FZWgJH1IS8j+Jv1vNf7VyCINNA=";
-+  cargoHash = "sha256-hNZhL+kZgm2pX28mKdCgpGyBexI33idlEfPB8OmgGOY=";
- 
--  env.RUSTFLAGS = "--cfg tokio_unstable";
--
--  checkFlags = [
--    # these tests set setuid permissions on a test file (3oXXX) which doesn't work in a sandbox
--    "--skip=copy::copy_tests::check_default_mode"
--    "--skip=test_weird_permissions"
--    "--skip=test_edge_case_special_permissions"
--    "--skip=test_default_strips_special_bits_on_directories"
--    "--skip=test_default_strips_special_bits_on_files"
--    "--skip=test_default_preserves_special_bits_on_directories"
--    "--skip=test_preserve_all_preserves_special_bits_on_directories"
--    "--skip=test_preserve_all_preserves_special_bits_on_files"
--    "--skip=test_preserve_settings_dir_gid_time_7777"
--    "--skip=test_preserve_settings_dir_7777_preserves_special_bits"
--    "--skip=test_preserve_settings_file_7777_preserves_special_bits"
--    "--skip=test_preserve_settings_none_strips_special_bits_on_directories"
--    "--skip=no_setid_clears_bits_for_unchanged_owner_rule"
--    "--skip=no_setid_clears_existing_bits_for_unrelated_mode"
--    "--skip=no_setid_dry_run_reports_but_does_not_clear_bits"
--    "--skip=no_setid_respects_filter_and_per_type_scope"
--    "--skip=no_setid_retains_sticky_and_clears_setgid_on_directory"
--    # this test expects overwrite behavior that doesn't work in a sandbox
--    "--skip=test_overwrite_behavior"
--    # these tests require network access to determine local IP address
--    "--skip=test_remote"
--    # these tests expect to find version/git info from Cargo.toml, which isn't available in the sandbox
--    "--skip=version::tests::test_current_version"
--    "--skip=test_protocol_version_has_git_info"
--    "--skip=test_rcpd_protocol_version_has_git_info"
--    # these tests shell out to `getent` to resolve real user/group names, which isn't available in the sandbox
--    "--skip=chmod::tests::getent_real_resolves_root"
--    "--skip=chmod::tests::getent_real_option_like_name_fails_closed_no_injection"
--    "--skip=rejects_unknown_group"
--    # these tests change ownership and set setuid/setgid bits (fchown / chmod / chgrp),
--    # which the unprivileged sandbox build user isn't permitted to do (EPERM)
--    "--skip=safedir::tests::set_dir_metadata_fd_applies"
--    "--skip=safedir::tests::set_file_metadata_fd_ordering_preserves_setuid"
--    "--skip=applies_per_type_modes_recursively"
--    "--skip=group_change_preserves_setgid_across_chgrp"
--    "--skip=preserves_setgid_through_mode_change"
-+  # Enable upstream's Nix sandbox test filter without replacing nixpkgs'
-+  # target-specific Rust flags. Keep this config identical in both phases so
-+  # Cargo can reuse the release artifacts built before the checks.
-+  cargoBuildFlags = [
-+    "--config"
-+    ''target.'cfg(all())'.rustflags=["--cfg","tokio_unstable","--cfg","rcp_nix_sandbox"]''
-   ];
-+  cargoTestFlags = finalAttrs.cargoBuildFlags;
-+
-+  # fixtures that mutate process-global admission, congestion, hook and file-descriptor
-+  # state are only supported under nextest's process isolation or single-threaded libtest
-+  dontUseCargoParallelTests = true;
- 
-   meta = {
-     changelog = "https://github.com/wykurz/rcp/releases/tag/v${finalAttrs.version}";
+GitHub: https://github.com/NixOS/nixpkgs/pull/558973
+base-commit: 1d782a6f1c51703648b93ecd8dd17a50dbb5fd1b
