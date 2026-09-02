@@ -1,49 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "epicrazzmatazz" <epicrazzmatazz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] ctx7: 0.5.7 -> 0.5.8
-Date: Wed, 02 Sep 2026 23:14:55 +0000
-Message-ID: <559318.patch.a619f9bdee66@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] nixos/suricata: add new dnp3 rules to default blacklist
+Date: Wed, 02 Sep 2026 23:14:56 +0000
+Message-ID: <559318.patch.b3adc699a28e@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/a619f9bdee66c7a84b01d6e090293641965dd173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/b3adc699a28e9fa786045a8e79e0e7a1cc765a2a
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream added new rules for dnp3, causing the daemon to fail on rule
+evaluation again.
 ---
- pkgs/by-name/ct/ctx7/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/networking/suricata/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ct/ctx7/package.nix b/pkgs/by-name/ct/ctx7/package.nix
-index ecf0121f9f32..86afcd891849 100644
---- a/pkgs/by-name/ct/ctx7/package.nix
-+++ b/pkgs/by-name/ct/ctx7/package.nix
-@@ -16,7 +16,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ctx7";
--  version = "0.5.7";
-+  version = "0.5.8";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "upstash";
-     repo = "context7";
-     tag = "${finalAttrs.pname}@${finalAttrs.version}";
--    hash = "sha256-nltS7ziDgJ/U+vstycNP2oZqUPa+GWCyeSSIjQngrP0=";
-+    hash = "sha256-ocO8tXxooMIOWuCTpSgORRg4hjMs0o0uoBxEkaNKCu8=";
-   };
- 
-   nativeBuildInputs = [
-@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-yFppXHv3sBcS8YYERYLTuRPw2jmhi1G+taiPVH1Vix4=";
-+    hash = "sha256-F3c2/y3fgtPiUQOsg3hFdAp9b85AFs2mCTO1Eoa0i5E=";
-   };
- 
-   buildPhase = ''
+diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
+index 2e17655fc1e8..4b3613690b36 100644
+--- a/nixos/modules/services/networking/suricata/default.nix
++++ b/nixos/modules/services/networking/suricata/default.nix
+@@ -144,6 +144,9 @@ in
+         "2270002"
+         "2270003"
+         "2270004"
++        "2270005"
++        "2270006"
++        "2270007"
+       ];
+       description = ''
+         List of rules that should be disabled.
