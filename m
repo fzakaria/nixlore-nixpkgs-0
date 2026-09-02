@@ -1,47 +1,42 @@
-From: "bleetube" <bleetube@users.noreply.github.com>
+From: "bleetube" <github@blee.tube>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lnd: 0.21.2-beta -> 0.21.3-beta
-Date: Wed, 02 Sep 2026 19:09:01 +0000
-Message-ID: <559248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lnd: 0.21.2-beta -> 0.21.3-beta
+Date: Wed, 02 Sep 2026 19:09:02 +0000
+Message-ID: <559248.patch.48a72b33f593@nixpkgs.nixlore.dev>
+In-Reply-To: <559248@nixpkgs.nixlore.dev>
+References: <559248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559248/commits/48a72b33f593b7f6ffe08d96d2cd1258c26a52e5
 X-GitHub-Login: bleetube
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559248
-base-commit: 4d2de3c34dfb7704bb57b9feda7213613244acbf
+ pkgs/by-name/ln/lnd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ln/lnd/package.nix b/pkgs/by-name/ln/lnd/package.nix
+index e975e1d11aff..b86528c0c924 100644
+--- a/pkgs/by-name/ln/lnd/package.nix
++++ b/pkgs/by-name/ln/lnd/package.nix
+@@ -23,16 +23,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "lnd";
+-  version = "0.21.2-beta";
++  version = "0.21.3-beta";
+ 
+   src = fetchFromGitHub {
+     owner = "lightningnetwork";
+     repo = "lnd";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-8HSKntW0cLkJi4You8gJgXaUoQoevl2zY+mji3fprJI=";
++    hash = "sha256-sz0BSf6QnxGQxLw/8fPNsg9/v742JNMCs+lTWa6lPD0=";
+   };
+ 
+-  vendorHash = "sha256-YdrgmzTbxrsW/smmxFBiHQ1jB+cxNgNxPAsrPPS61AU=";
++  vendorHash = "sha256-/TKQLgVCgBF6DLnaXUJCVvOmOXZ3sJUGbyKQGsBi1dE=";
+ 
+   subPackages = [
+     "cmd/lncli"
