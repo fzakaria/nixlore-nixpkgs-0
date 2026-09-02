@@ -1,47 +1,61 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.nomadnet: 1.2.8 -> 1.2.9
-Date: Wed, 02 Sep 2026 17:00:18 +0000
-Message-ID: <559211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.lxmf: 1.1.0 -> 1.1.1
+Date: Wed, 02 Sep 2026 17:00:19 +0000
+Message-ID: <559211.patch.7fc354c812f3@nixpkgs.nixlore.dev>
+In-Reply-To: <559211@nixpkgs.nixlore.dev>
+References: <559211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559211/commits/7fc354c812f3aeb1a207ae0400ec60e928a0d7bd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559211
-base-commit: 0cd0e3ba11707bc5c6430170f9eb516a89905798
+ pkgs/development/python-modules/lxmf/default.nix | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/lxmf/default.nix b/pkgs/development/python-modules/lxmf/default.nix
+index 4dd76bdccc70..cd15b5ec0e08 100644
+--- a/pkgs/development/python-modules/lxmf/default.nix
++++ b/pkgs/development/python-modules/lxmf/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
++  fetchPypi,
+   # rns optionally depends on lxmf but we can't have two versions of rns in a closure
+   propagateRns ? false,
+   qrcode,
+@@ -12,15 +12,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "lxmf";
+-  version = "1.1.0";
++  version = "1.1.1";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "markqvist";
+-    repo = "lxmf";
+-    tag = finalAttrs.version;
+-    hash = "sha256-XiBBf9eqW7BWCcRJzgQ0SrItoF9hr33u9nK6VBkSM9Y=";
++  src = fetchPypi {
++    inherit (finalAttrs) version;
++    pname = "lxmf";
++    hash = "sha256-8vfqF9eT/MMsq4JugejpgkQE0CXR/HGxQ74yQtReal4=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -45,7 +44,7 @@ buildPythonPackage (finalAttrs: {
+   meta = {
+     description = "Lightweight Extensible Message Format for Reticulum";
+     homepage = "https://github.com/markqvist/lxmf";
+-    changelog = "https://github.com/markqvist/LXMF/releases/tag/${finalAttrs.src.tag}";
++    changelog = "https://github.com/markqvist/LXMF/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.reticulum;
+     maintainers = with lib.maintainers; [
+       drupol
