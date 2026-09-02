@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] keycloakPlugins.keycloak-orgs: 0.172 -> 0.173
-Date: Wed, 02 Sep 2026 23:14:40 +0000
-Message-ID: <559318.patch.70d9304d73b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] kargo: 1.10.9 -> 1.11.0
+Date: Wed, 02 Sep 2026 23:14:41 +0000
+Message-ID: <559318.patch.8c599830991f@nixpkgs.nixlore.dev>
 In-Reply-To: <559318@nixpkgs.nixlore.dev>
 References: <559318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/70d9304d73b89a5637eb49bde5c93152c4f38117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559318/commits/8c599830991f856b209938391a2e498941566714
 X-GitHub-Login: raducu427
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ka/kargo/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-index ce78e87392e5..3dffbf70533a 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-orgs/default.nix
-@@ -6,13 +6,13 @@
- }:
- maven.buildMavenPackage (finalAttrs: {
-   pname = "keycloak-orgs";
--  version = "0.172";
-+  version = "0.173";
+diff --git a/pkgs/by-name/ka/kargo/package.nix b/pkgs/by-name/ka/kargo/package.nix
+index 297ae77b3411..3056cd1b27f2 100644
+--- a/pkgs/by-name/ka/kargo/package.nix
++++ b/pkgs/by-name/ka/kargo/package.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "kargo";
+-  version = "1.10.9";
++  version = "1.11.0";
  
    src = fetchFromGitHub {
-     owner = "p2-inc";
-     repo = "keycloak-orgs";
+     owner = "akuity";
+     repo = "kargo";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-5GAoZYOA6IiXeWcfuiz3u4JahttEfsbhG0c0SB88APk=";
-+    hash = "sha256-Q6nsupwDbAs/CFpFSPomB1AgXw8iZJevYL0+1oAqLtQ=";
+-    hash = "sha256-IQJJuw4ZGBJHo3bddVVYiw4NYLHFAlKGpvJwB/MjMX8=";
++    hash = "sha256-yeHLLgRfKb6DYCxKRh0tNupT7ifTsdCt+qRCde+U91s=";
    };
  
-   mvnHash = "sha256-kU9nmiu/hWJaEfQzdVKC/IIWqZarRPpOqDP/bJQIIEY=";
+-  vendorHash = "sha256-tucXuZhcCVplFAmRzWJtxbBQccxiVTAheTA55wHMkyw=";
++  vendorHash = "sha256-2kInoWXC01BbvISg6F02KC2xUWUcc4SGlm41imW45DU=";
+ 
+   subPackages = [ "cmd/cli" ];
+ 
