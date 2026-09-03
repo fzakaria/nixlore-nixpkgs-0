@@ -1,15 +1,30 @@
-From: "shinishiho" <shinishiho@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python314Packages.pyqt5
-Date: Thu, 03 Sep 2026 10:08:07 +0000
-Message-ID: <559458.c5524075860@nixpkgs.nixlore.dev>
-In-Reply-To: <559458@nixpkgs.nixlore.dev>
-References: <559458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] github-runner: 2.336.0 -> 2.337.0
+Date: Thu, 03 Sep 2026 10:10:27 +0000
+Message-ID: <559473.c5524103062@nixpkgs.nixlore.dev>
+In-Reply-To: <559473@nixpkgs.nixlore.dev>
+References: <559473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559458#issuecomment-5524075860
-X-GitHub-Login: shinishiho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559473#issuecomment-5524103062
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it's related to https://github.com/Python-SIP/sip/issues/114. https://github.com/Python-SIP/sip/commit/09598895c607f3e41f0249ade217ace0a4da6437
+@schmittlauch wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: schmittlauch is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: schmittlauch is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
