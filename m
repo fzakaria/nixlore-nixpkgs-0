@@ -1,23 +1,52 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] home-assistant: 2026.8.3 -> 2026.9.0
-Date: Thu, 03 Sep 2026 11:19:03 +0000
-Message-ID: <559280.rc3923959718@nixpkgs.nixlore.dev>
-In-Reply-To: <559280.rc3920641927@nixpkgs.nixlore.dev>
-References: <559280@nixpkgs.nixlore.dev> <559280.rc3920641927@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.shap: 0.50.0 -> 0.52.0; python3Packages.slicer: cleanup, fix
+Date: Thu, 03 Sep 2026 11:24:09 +0000
+Message-ID: <559496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280#discussion_r3923959718
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559496
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/update-component-packages.py b/pkgs/servers/home-assistant/update-component-packages.py
-> @@ -199,11 +199,15 @@ def name_to_attr_path(req: str, packages: dict[str, dict[str, str]]) -> str | No
->      for name in names:
->          # treat "-" and "_" equally
->          name = re.sub("[-_]", "[-_]", name)
-> +        # Packages from the main python package set contain a python(minor).(major)- prefix,
-> +        # but packages that only exist in home-assistant's own constructed pythonPackages do not.
+## Things done
 
-Damn it! I used nix-init one time and then this happens... Next time i just copy some other package from the python-modules directory again...
+- **python3Packages.shap: 0.50.0 -> 0.52.0**
+- **python3Packages.slicer: cleanup, fix**
+
+---
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559496
+base-commit: cd8705e0e85fb624fb0b6255c7a9d561b67dd749
