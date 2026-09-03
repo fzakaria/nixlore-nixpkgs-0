@@ -1,96 +1,19 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] korrosync: init at 0.4.0
-Date: Thu, 03 Sep 2026 18:04:43 +0000
-Message-ID: <559612.patch.16615f2b2fc3@nixpkgs.nixlore.dev>
-In-Reply-To: <559612@nixpkgs.nixlore.dev>
-References: <559612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wdotool: init at 0.5.3
+Date: Thu, 03 Sep 2026 18:12:07 +0000
+Message-ID: <559597.c5530078999@nixpkgs.nixlore.dev>
+In-Reply-To: <559597@nixpkgs.nixlore.dev>
+References: <559597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559612/commits/16615f2b2fc38717cb9f2d67ba2d327d23b3cc8a
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559597#issuecomment-5530078999
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/korrosync/package.nix | 71 +++++++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/ko/korrosync/package.nix
+> As the CI mentions:
+> 
+> Please enable `__structuredAttrs = true;`
 
-diff --git a/pkgs/by-name/ko/korrosync/package.nix b/pkgs/by-name/ko/korrosync/package.nix
-new file mode 100644
-index 000000000000..e4398f26470a
---- /dev/null
-+++ b/pkgs/by-name/ko/korrosync/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+
-+  # nativeBuildInputs
-+  pkg-config,
-+
-+  # buildInputs
-+  openssl,
-+  apple-sdk,
-+
-+  # nativeCheckInputs
-+  addBinToPathHook,
-+  versionCheckHook,
-+  cacert,
-+
-+  withTls ? false,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "korrosync";
-+  version = "0.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "szaffarano";
-+    repo = "korrosync";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-ubGOQ6JM9wo5428Yf1F1K+nllG9EDQBrBx4yr6PMPG0=";
-+  };
-+
-+  cargoHash = "sha256-3oMPREUWwKNEeaf8FdWHdjPMLU5xMSMzxKrmrhU+iko=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    apple-sdk
-+  ];
-+
-+  buildFeatures = lib.optional withTls "tls";
-+
-+  nativeCheckInputs = [
-+    addBinToPathHook
-+    cacert
-+    versionCheckHook
-+  ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  meta = {
-+    changelog = "https://github.com/szaffarano/korrosync/releases/tag/${finalAttrs.src.tag}";
-+    description = "KOReader Sync Server";
-+    homepage = "https://github.com/szaffarano/korrosync";
-+    license = lib.licenses.mit;
-+    mainProgram = "korrosync";
-+    maintainers = with lib.maintainers; [ shymega ];
-+    platforms = lib.platforms.unix ++ lib.platforms.darwin;
-+  };
-+})
+Thanks for the quick feedback! I should have left this in draft, sorry. Still churning on CI.
