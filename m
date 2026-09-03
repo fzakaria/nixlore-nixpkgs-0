@@ -1,39 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vitess: 24.0.2 -> 24.0.3
-Date: Thu, 03 Sep 2026 19:08:03 +0000
-Message-ID: <559622.patch.f270751300cf@nixpkgs.nixlore.dev>
-In-Reply-To: <559622@nixpkgs.nixlore.dev>
-References: <559622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wdotool: init at 0.5.3
+Date: Thu, 03 Sep 2026 19:08:08 +0000
+Message-ID: <559597.c5530765817@nixpkgs.nixlore.dev>
+In-Reply-To: <559597@nixpkgs.nixlore.dev>
+References: <559597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559622/commits/f270751300cf9395dc9ea38f62b8df9adedcc414
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559597#issuecomment-5530765817
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vitess/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vitess/package.nix b/pkgs/by-name/vi/vitess/package.nix
-index 07eb0b3abd70..a074c6f1386d 100644
---- a/pkgs/by-name/vi/vitess/package.nix
-+++ b/pkgs/by-name/vi/vitess/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vitess";
--  version = "24.0.2";
-+  version = "24.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "vitessio";
-     repo = "vitess";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-DAhAchR7N/uCDly6+3pu7Jj2cQ5j9a5i5kh3UZ63MoI=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-uORRLos9ybCYmqdR0XM4TwtLr1pmVnbDLCvHkjtl4rE=";
-   };
- 
-   vendorHash = "sha256-S6hzgSIYJdTKFMFpNqYyWzcMGT4aSaWE6SfmOWB7NOM=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 559597`
+Commit: [`3f7b954322319533350e263304ae4aa3766671ea`](https://github.com/NixOS/nixpkgs/commit/3f7b954322319533350e263304ae4aa3766671ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3f7b954322319533350e263304ae4aa3766671ea..pull/559597/head))
+Merge: [`49c59ff947e6fa192c00d6900f9cb441748174ff`](https://github.com/NixOS/nixpkgs/commit/49c59ff947e6fa192c00d6900f9cb441748174ff)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33793715495/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wdotool
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wdotool
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
