@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mago: 1.47.3 -> 1.47.4
-Date: Thu, 03 Sep 2026 13:20:46 +0000
-Message-ID: <559528.patch.5d1d9ee36433@nixpkgs.nixlore.dev>
-In-Reply-To: <559528@nixpkgs.nixlore.dev>
-References: <559528@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lomiri.libusermetrics: Link against our qdjango build again
+Date: Thu, 03 Sep 2026 13:22:38 +0000
+Message-ID: <559529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559528/commits/5d1d9ee364332ea722830069d076dbbe52403bd4
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559529
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7c487f6284045eab8c1e30a0c233699d5325e680)
----
- pkgs/by-name/ma/mago/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/559395#issuecomment-5526294317
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index 32fff71d26d2..c22e7c4a8a20 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -11,17 +11,17 @@
- 
- rustPackages_1_97.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mago";
--  version = "1.47.3";
-+  version = "1.47.4";
- 
-   src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = finalAttrs.version;
--    hash = "sha256-XHEwkE732i2Is9hl7hzOrdn2AmlqYVccx4DT5F+EYAI=";
-+    hash = "sha256-Qi1Bz5u/ZDupJz/9ueAwCnJ1hUWIpx1B32dGzcp87Fo=";
-     forceFetchGit = true; # Does not download all files otherwise
-   };
- 
--  cargoHash = "sha256-ibZ/YFKwwW1j7ZQonw0tizEFmFItuIDeKqgKOm3KZmc=";
-+  cargoHash = "sha256-iw9ipn86SjXCdmC5W2naJvaSpYCYb6uNPkKVtA/ZMd4=";
- 
-   env = {
-     # Get openssl-sys to use pkg-config
+> I'm aware that qdjango is dead, and so are the lomiri upstream devs. I'm waiting for https://gitlab.com/ubports/development/core/libusermetrics/-/merge_requests/24 to get finalised & merged so we can fully get rid of it in both of our trees.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559529
+base-commit: 3e3c0558dee9ac2fe47c66c676bc71fbd5e0ed12
