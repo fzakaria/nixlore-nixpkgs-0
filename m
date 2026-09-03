@@ -1,218 +1,142 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.headerkit: init at 0.42.2
-Date: Thu, 03 Sep 2026 06:45:07 +0000
-Message-ID: <559403.patch.584804fcf283@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.pynng: 0.8.1-unstable-2025-05-14 -> 0.9.0-unstable-2026-03-22
+Date: Thu, 03 Sep 2026 06:45:08 +0000
+Message-ID: <559403.patch.b3ec31093862@nixpkgs.nixlore.dev>
 In-Reply-To: <559403@nixpkgs.nixlore.dev>
 References: <559403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559403/commits/584804fcf2831ca03c58e156afe75f47216a8c13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559403/commits/b3ec31093862f81e68ccf6d5a606b5132bbc221c
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/codypiersall/pynng/compare/2179328f8a858bbb3e177f66ac132bde4a5aa859...fb03025298dd40ea49fdeb0034ce6bfff055bce3
 ---
- .../python-modules/headerkit/default.nix      | 93 +++++++++++++++++++
- .../headerkit/use-system-libclang.patch       | 78 ++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 173 insertions(+)
- create mode 100644 pkgs/development/python-modules/headerkit/default.nix
- create mode 100644 pkgs/development/python-modules/headerkit/use-system-libclang.patch
+ .../python-modules/pynng/default.nix          | 78 ++++++++++++-------
+ 1 file changed, 51 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/development/python-modules/headerkit/default.nix b/pkgs/development/python-modules/headerkit/default.nix
-new file mode 100644
-index 000000000000..92c00cbb7849
---- /dev/null
-+++ b/pkgs/development/python-modules/headerkit/default.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  replaceVars,
-+
-+  hatchling,
-+
-+  pythonOlder,
-+  tomli,
-+
-+  pytest,
-+  pytestCheckHook,
-+  pytest-timeout,
-+  pytest-tripwire,
-+  dirty-equals,
-+
-+  tree-sitter,
-+  tree-sitter-grammars,
-+
-+  llvmPackages,
-+  writableTmpDirAsHomeHook,
-+  nim,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "headerkit";
-+  version = "0.42.2";
-+  pyproject = true;
-+
+diff --git a/pkgs/development/python-modules/pynng/default.nix b/pkgs/development/python-modules/pynng/default.nix
+index 40834e556e0f..45aa1dff4e48 100644
+--- a/pkgs/development/python-modules/pynng/default.nix
++++ b/pkgs/development/python-modules/pynng/default.nix
+@@ -3,8 +3,11 @@
+   cmake,
+   ninja,
+   buildPythonPackage,
++  applyPatches,
+   fetchFromGitHub,
+-  setuptools,
++  isPyPy,
++  scikit-build-core,
++  headerkit,
+   setuptools-scm,
+   cffi,
+   sniffio,
+@@ -14,34 +17,56 @@
+   pytest-asyncio,
+ }:
+ let
+-  nng = fetchFromGitHub {
+-    owner = "nanomsg";
+-    repo = "nng";
+-    tag = "v1.6.0";
+-    hash = "sha256-Kq8QxPU6SiTk0Ev2IJoktSPjVOlAS4/e1PQvw2+e8UA=";
 +  src = fetchFromGitHub {
-+    owner = "axiomantic";
-+    repo = "headerkit";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JlwL3RvvqnugeB8oJezxaH1it7CSSfjB99mh/G4KNik=";
++    owner = "codypiersall";
++    repo = "pynng";
++    rev = "fb03025298dd40ea49fdeb0034ce6bfff055bce3";
++    hash = "sha256-ujSi8pjOVS4OzYUQdX/b568OJncrvABiReItkJcnsME=";
 +  };
 +
-+  patches = [
-+    (replaceVars ./use-system-libclang.patch {
-+      libclangPath = "${lib.getLib llvmPackages.libclang}/lib/libclang${stdenvNoCC.hostPlatform.extensions.sharedLibrary}";
-+    })
++  nng = applyPatches {
++    src = fetchFromGitHub {
++      owner = "nanomsg";
++      repo = "nng";
++      tag = "v1.11";
++      hash = "sha256-yH/iK/DuVff2qby/wk6jJ9Tsmxrl9eMrb9bOxCzvmdA=";
++    };
++    patches = [ "${src}/patches/nng-mbedtls-hostname.patch" ];
+   };
+ 
+   mbedtls = fetchFromGitHub {
+     owner = "ARMmbed";
+     repo = "mbedtls";
+-    tag = "v3.5.1";
+-    hash = "sha256-HxsHcGbSExp1aG5yMR/J3kPL4zqnmNoN5T5wfV3APaw=";
++    tag = "v3.6.5";
++    hash = "sha256-CAMksh7i4mg5zVTYLB/SZWFVmgQBMhPnislLCD9j7+o=";
++    fetchSubmodules = true;
+   };
+-
+ in
+-buildPythonPackage {
++buildPythonPackage (finalAttrs: {
+   pname = "pynng";
+-  version = "0.8.1-unstable-2025-05-14";
++  version = "0.9.0-unstable-2026-03-22";
+   pyproject = true;
+ 
+-  src = fetchFromGitHub {
+-    owner = "codypiersall";
+-    repo = "pynng";
+-    rev = "2179328f8a858bbb3e177f66ac132bde4a5aa859";
+-    hash = "sha256-TxIVcqc+4bro+krc1AWgLdZKGGuQ2D6kybHnv5z1oHg=";
+-  };
++  disabled = isPyPy;
++
++  inherit src;
++
++  postPatch =
++    let
++      version = lib.head (lib.strings.splitString "-" finalAttrs.version);
++    in
++    ''
++      substituteInPlace pyproject.toml \
++        --replace-fail 'dynamic = ["version"]' 'version = "${version}"' \
++        --replace-fail '"cffi_buildtool",' ""
+ 
+-  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.8.1";
++      substituteInPlace CMakeLists.txt \
++        --replace-fail "cffi_buildtool" "cffi.gen_src"
++
++      substituteInPlace build_pynng.py \
++        --replace-fail "ffibuilder.cdef(cdef_content + callbacks)" \
++        'ffibuilder.cdef(cdef_content.replace("enum nng_pipe_ev", "nng_pipe_ev") + callbacks)'
++    '';
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -49,18 +74,17 @@ buildPythonPackage {
+   ];
+ 
+   build-system = [
+-    setuptools
++    scikit-build-core
++    cffi
++    headerkit
+     setuptools-scm
+   ];
+ 
+-  preBuild = ''
+-    cp -r ${mbedtls} mbedtls
+-    chmod -R +w mbedtls
+-    cp -r ${nng} nng
+-    chmod -R +w nng
+-  '';
+-
+   dontUseCmakeConfigure = true;
++  cmakeFlags = [
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_NNG" "${nng}")
++    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MBEDTLS" "${mbedtls}")
 +  ];
-+
-+  build-system = [ hatchling ];
-+  dependencies = lib.optional (pythonOlder "3.11") tomli ++ [
-+    pytest
-+  ];
-+
-+  optional-dependencies = {
-+    treesitter = [
-+      tree-sitter
-+      tree-sitter-grammars.tree-sitter-c
-+      tree-sitter-grammars.tree-sitter-cpp
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "headerkit" ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-timeout
-+    pytest-tripwire
-+    dirty-equals
-+    llvmPackages.clang
-+    writableTmpDirAsHomeHook
-+    nim
-+  ]
-+  ++ lib.flatten (lib.attrValues finalAttrs.passthru.optional-dependencies);
-+
-+  disabledTestPaths = [
-+    "tests/test_backends/test_libclang.py::TestLinuxVersionedSearchPaths"
-+    "tests/test_backends/test_libclang.py::TestLibclangSearchPathsWindows"
-+    "tests/test_backends/test_libclang.py::TestPipClangNativeSearchPath"
-+  ];
-+  disabledTests = [
-+    "test_generated_tests_pass_against_the_real_library"
-+    "test_generated_tripwire_fails_when_the_native_library_is_absent"
-+    "test_generated_python_suite_executes_against_a_real_library"
-+  ];
-+
-+  meta = {
-+    description = "C/C++ header parsing toolkit with pluggable backends and writers";
-+    homepage = "https://github.com/axiomantic/headerkit";
-+    changelog = "https://github.com/axiomantic/headerkit/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    license =
-+      with lib.licenses;
-+      AND [
-+        mit
-+        (WITH asl20 llvm-exception)
-+      ];
-+    maintainers = [ lib.maintainers.ryand56 ];
-+  };
+ 
+   dependencies = [
+     cffi
+@@ -80,4 +104,4 @@ buildPythonPackage {
+     maintainers = with lib.maintainers; [ afermg ];
+     platforms = lib.platforms.all;
+   };
+-}
 +})
-diff --git a/pkgs/development/python-modules/headerkit/use-system-libclang.patch b/pkgs/development/python-modules/headerkit/use-system-libclang.patch
-new file mode 100644
-index 000000000000..85bfe4fab018
---- /dev/null
-+++ b/pkgs/development/python-modules/headerkit/use-system-libclang.patch
-@@ -0,0 +1,78 @@
-+diff --git a/headerkit/backends/libclang.py b/headerkit/backends/libclang.py
-+index 12357def53..96e7e063fe 100644
-+--- a/headerkit/backends/libclang.py
-++++ b/headerkit/backends/libclang.py
-+@@ -149,72 +149,7 @@
-+     """
-+     paths: list[str] = []
-+ 
-+-    if sys.platform == "darwin":
-+-        # Homebrew on Apple Silicon (most common modern setup)
-+-        paths.append("/opt/homebrew/opt/llvm/lib/libclang.dylib")
-+-        # Homebrew versioned installs on Apple Silicon (sorted newest first)
-+-        paths.extend(sorted(glob.glob("/opt/homebrew/Cellar/llvm/*/lib/libclang.dylib"), reverse=True))
-+-        # Homebrew on Intel Macs
-+-        paths.append("/usr/local/opt/llvm/lib/libclang.dylib")
-+-        paths.extend(sorted(glob.glob("/usr/local/Cellar/llvm/*/lib/libclang.dylib"), reverse=True))
-+-        # Xcode Command Line Tools
-+-        paths.append("/Library/Developer/CommandLineTools/usr/lib/libclang.dylib")
-+-        # Xcode.app (canonical path)
-+-        paths.append(
-+-            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/libclang.dylib"
-+-        )
-+-        # Xcode versioned app bundles (e.g. Xcode_16.2.app on GitHub Actions runners)
-+-        paths.extend(
-+-            sorted(
-+-                glob.glob(
-+-                    "/Applications/Xcode*.app/Contents/Developer/Toolchains"
-+-                    "/XcodeDefault.xctoolchain/usr/lib/libclang.dylib"
-+-                ),
-+-                reverse=True,
-+-            )
-+-        )
-+-        # xcrun-based discovery (works for any Xcode installation)
-+-        paths.extend(_get_xcrun_libclang_paths())
-+-
-+-    elif sys.platform == "linux":
-+-        # Debian/Ubuntu versioned LLVM packages (sorted newest first)
-+-        paths.extend(sorted(glob.glob("/usr/lib/llvm-*/lib/libclang.so*"), reverse=True))
-+-        # RHEL/Fedora/CentOS (64-bit) -- versioned names from clang-libs
-+-        _add_versioned_so_paths(paths, "/usr/lib64")
-+-        # Generic Linux -- also check versioned
-+-        _add_versioned_so_paths(paths, "/usr/lib")
-+-        paths.append("/usr/local/lib/libclang.so")
-+-
-+-    elif sys.platform == "win32":
-+-        # Official LLVM installer (use env vars, not hardcoded paths)
-+-        program_files = os.environ.get("PROGRAMFILES", r"C:\Program Files")
-+-        program_files_x86 = os.environ.get("PROGRAMFILES(X86)", r"C:\Program Files (x86)")
-+-        paths.append(os.path.join(program_files, "LLVM", "bin", "libclang.dll"))
-+-        paths.append(os.path.join(program_files_x86, "LLVM", "bin", "libclang.dll"))
-+-
-+-        # Scoop package manager (per-user install)
-+-        userprofile = os.environ.get("USERPROFILE", "")
-+-        if userprofile:
-+-            paths.append(os.path.join(userprofile, "scoop", "apps", "llvm", "current", "bin", "libclang.dll"))
-+-
-+-        # MSYS2 environments (default install location; MSYS2 does not expose
-+-        # a reliable environment variable for its install dir outside MSYS2 shells)
-+-        for msys2_env in ("mingw64", "ucrt64", "clang64"):
-+-            paths.append(os.path.join("C:\\msys64", msys2_env, "bin", "libclang.dll"))
-+-
-+-    # pip install libclang: the PyPI package installs to site-packages/clang/native/
-+-    try:
-+-        import importlib.util
-+-
-+-        spec = importlib.util.find_spec("clang")
-+-        if spec and spec.submodule_search_locations:
-+-            native_dir = os.path.join(spec.submodule_search_locations[0], "native")
-+-            if os.path.isdir(native_dir):
-+-                lib_patterns = {"win32": "libclang*.dll", "darwin": "libclang*.dylib"}
-+-                pattern = lib_patterns.get(sys.platform, "libclang*.so*")
-+-                paths.extend(glob.glob(os.path.join(native_dir, pattern)))
-+-    except (ImportError, ValueError):
-+-        pass
-++    paths.append("@libclangPath@")
-+ 
-+     return paths
-+ 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 177ca5bf0cd1..f0999bf6cc46 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7549,6 +7549,8 @@ self: super: with self; {
- 
-   hdmedians = callPackage ../development/python-modules/hdmedians { };
- 
-+  headerkit = callPackage ../development/python-modules/headerkit { };
-+
-   headerparser = callPackage ../development/python-modules/headerparser { };
- 
-   heapdict = callPackage ../development/python-modules/heapdict { };
