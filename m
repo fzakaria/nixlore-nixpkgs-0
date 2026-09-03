@@ -1,15 +1,24 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins: 2.7.0 -> 2.8.0
+Subject: [PATCH 0/1] [Backport release-26.05] freerdp: 3.30.0 -> 3.31.1
 Date: Thu, 03 Sep 2026 13:19:02 +0000
-Message-ID: <559380.c5526428017@nixpkgs.nixlore.dev>
-In-Reply-To: <559380@nixpkgs.nixlore.dev>
-References: <559380@nixpkgs.nixlore.dev>
+Message-ID: <559527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559380#issuecomment-5526428017
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559527
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh yeah, I forgot this wasn't in `pkgs/by-name/**`. Guess I'll need to ask a committer.
+Bot-based backport to `release-26.05`, triggered by a label in #559377.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559527
+base-commit: bfac2b0b1ca0f5d1c5acc69c7fe49955c371e7e1
