@@ -1,44 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaziPlugins: update on 2026-09-03
-Date: Thu, 03 Sep 2026 09:35:43 +0000
-Message-ID: <559469.c5523691749@nixpkgs.nixlore.dev>
-In-Reply-To: <559469@nixpkgs.nixlore.dev>
-References: <559469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: 0.20.4 -> 0.22.2
+Date: Thu, 03 Sep 2026 09:37:38 +0000
+Message-ID: <559245.c5523714142@nixpkgs.nixlore.dev>
+In-Reply-To: <559245@nixpkgs.nixlore.dev>
+References: <559245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559469#issuecomment-5523691749
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559245#issuecomment-5523714142
+X-GitHub-Login: BenediktBroich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I started the following applications and tested their basic functionality. They work fine:
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `dfd59fe666933c2512859f27b3c53c5715a6dfa6`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.mediainfo
-- yaziPlugins.yafg
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.mediainfo
-- yaziPlugins.yafg
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- yaziPlugins.mediainfo
-- yaziPlugins.yafg
+- nautilus
+- alpaca
+- amberol
+- gnome-control-center
+- cine
+- gnome-terminal
+- gnome-maps
+- gnome-calendar
+- gnome-contacts
