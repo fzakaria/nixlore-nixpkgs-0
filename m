@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] itgmaniaPackages.arrowcloud-theme: 20260525 -> 20260901.2
-Date: Thu, 03 Sep 2026 21:55:25 +0000
-Message-ID: <559664.patch.b4e6386eaa75@nixpkgs.nixlore.dev>
-In-Reply-To: <559664@nixpkgs.nixlore.dev>
-References: <559664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ci/github-script/check-target-branch-policy: add exemption for kernels
+Date: Thu, 03 Sep 2026 21:56:39 +0000
+Message-ID: <559665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559664/commits/b4e6386eaa75f27b68daddff14071075b9d57f63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559665
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/it/itgmania/themes/arrowcloud-theme.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #559316.
 
-diff --git a/pkgs/by-name/it/itgmania/themes/arrowcloud-theme.nix b/pkgs/by-name/it/itgmania/themes/arrowcloud-theme.nix
-index ef98195f0265..9b3780f81a44 100644
---- a/pkgs/by-name/it/itgmania/themes/arrowcloud-theme.nix
-+++ b/pkgs/by-name/it/itgmania/themes/arrowcloud-theme.nix
-@@ -6,13 +6,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "arrowcloud-theme";
--  version = "20260525";
-+  version = "20260901.2";
- 
-   src = fetchFromGitHub {
-     owner = "Arrow-Cloud";
-     repo = "theme";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HrvDJ5bxVDge6SvUjFwBjy15H9sUHeKiwCX9biPw338=";
-+    hash = "sha256-In+XfEHlq5UOJgaSxhosALcJ7lqnLnTf/7yevyMNOPY=";
-   };
- 
-   postInstall = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559665
+base-commit: b6a2dd59a4014f671dac27fe5fe83a74114e5345
