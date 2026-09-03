@@ -1,32 +1,55 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwjs: mark as insecure
-Date: Thu, 03 Sep 2026 16:01:48 +0000
-Message-ID: <559566.patch.5f8e124749ba@nixpkgs.nixlore.dev>
-In-Reply-To: <559566@nixpkgs.nixlore.dev>
-References: <559566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] llama-swap: 249 -> 262
+Date: Thu, 03 Sep 2026 16:02:40 +0000
+Message-ID: <559567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559566/commits/5f8e124749ba78086bd8471eea573ff67a95507f
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559567
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our version is old, and is based on an old Chromium.
----
- pkgs/by-name/nw/nwjs/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+- **llama-swap: 249 -> 262**
+- **llama-swap: clean up outputs**
+- **nixos/llama-swap: now validate config by default**
+- **nixos/llama-swap: fix test**
 
-diff --git a/pkgs/by-name/nw/nwjs/package.nix b/pkgs/by-name/nw/nwjs/package.nix
-index 838488ee21c7..220af28a79d9 100644
---- a/pkgs/by-name/nw/nwjs/package.nix
-+++ b/pkgs/by-name/nw/nwjs/package.nix
-@@ -175,5 +175,8 @@ stdenv.mkDerivation {
-     maintainers = [ lib.maintainers.mikaelfangel ];
-     mainProgram = "nw";
-     license = lib.licenses.mit;
-+    knownVulnerabilities = [
-+      "Uses Chrome 139.0.7258.128, known to have many vulnerabilities."
-+    ];
-   };
- }
+With an invalid matrix config:
+https://github.com/user-attachments/assets/3f3fd490-b08d-4de9-b2e9-0bf9a2081241
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559567
+base-commit: f9e6a0137f638896c012a587ae5422217b8f38bf
