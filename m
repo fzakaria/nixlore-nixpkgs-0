@@ -1,19 +1,24 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-08-31 -> 0-unstable-2026-09-03
-Date: Thu, 03 Sep 2026 23:24:12 +0000
-Message-ID: <559688.r5107723209@nixpkgs.nixlore.dev>
-In-Reply-To: <559688@nixpkgs.nixlore.dev>
-References: <559688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.17.1 -> 2.18.1
+Date: Thu, 03 Sep 2026 23:26:47 +0000
+Message-ID: <559697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559688#pullrequestreview-5107723209
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #558202.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559697
+base-commit: b28a3b1eb914086195cd050099fd34d4e9dccb3c
