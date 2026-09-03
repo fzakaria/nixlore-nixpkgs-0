@@ -1,17 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] acli: 1.3.29-stable -> 1.3.36-stable
-Date: Thu, 03 Sep 2026 03:15:50 +0000
-Message-ID: <559096.r5097388039@nixpkgs.nixlore.dev>
-In-Reply-To: <559096@nixpkgs.nixlore.dev>
-References: <559096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.newrelic_newrelic: 3.96.3 -> 3.97.1
+Date: Thu, 03 Sep 2026 03:16:39 +0000
+Message-ID: <559360.merged.1788405399@nixpkgs.nixlore.dev>
+In-Reply-To: <559360@nixpkgs.nixlore.dev>
+References: <559360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559096#pullrequestreview-5097388039
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559360
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
+Merged into master as 0968519e14f7aa7d3e9b389682bd74d2b51c8ce8.
