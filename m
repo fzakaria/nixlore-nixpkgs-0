@@ -1,17 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mediafire-dl: drop
-Date: Thu, 03 Sep 2026 12:18:17 +0000
-Message-ID: <559456.r5101768245@nixpkgs.nixlore.dev>
-In-Reply-To: <559456@nixpkgs.nixlore.dev>
-References: <559456@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored Chromium/Electron versions
+Date: Thu, 03 Sep 2026 12:18:36 +0000
+Message-ID: <559231.c5525632351@nixpkgs.nixlore.dev>
+In-Reply-To: <559231@nixpkgs.nixlore.dev>
+References: <559231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559456#pullrequestreview-5101768245
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559231#issuecomment-5525632351
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+We can resolve 3 more versions:
 
-Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
+- trilium-desktop: share/trilium/resources/app.asar contains an Electron version declaration of 43.4.0, Nixpkgs removes its libraries and launches with 43.4.1
+- obs-studio: Release/libcef.so contains Chrome/127.0.6533.120
+- isabelle: bundled VSCodium installation contains an Electron declaration of 37.6.0 / Chromium 138.0.7204.251, Nixpkgs replaces it with Electron 43.4.1
