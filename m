@@ -1,15 +1,17 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpomatic: init at 2.19.1
-Date: Thu, 03 Sep 2026 03:47:40 +0000
-Message-ID: <554828.c5520035562@nixpkgs.nixlore.dev>
-In-Reply-To: <554828@nixpkgs.nixlore.dev>
-References: <554828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.cuda-pathfinder: 1.6.0 -> 1.8.0
+Date: Thu, 03 Sep 2026 11:09:42 +0000
+Message-ID: <554914.r5101126870@nixpkgs.nixlore.dev>
+In-Reply-To: <554914@nixpkgs.nixlore.dev>
+References: <554914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554828#issuecomment-5520035562
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554914#pullrequestreview-5101126870
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000: I cannot re-request review, but just pinging you because the comments were addressed
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
