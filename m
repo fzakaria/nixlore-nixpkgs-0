@@ -1,27 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/selfoss: add support for configuring nginx, add nixos test
-Date: Thu, 03 Sep 2026 00:34:51 +0000
-Message-ID: <559239.rc3919961074@nixpkgs.nixlore.dev>
-In-Reply-To: <559239.patch.2b11bfedc6b4@nixpkgs.nixlore.dev>
-References: <559239@nixpkgs.nixlore.dev> <559239.patch.2b11bfedc6b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/93] home-assistant: 2026.8.3 -> 2026.9.0
+Date: Thu, 03 Sep 2026 00:36:17 +0000
+Message-ID: <559280.c5518507808@nixpkgs.nixlore.dev>
+In-Reply-To: <559280@nixpkgs.nixlore.dev>
+References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559239#discussion_r3919961074
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280#issuecomment-5518507808
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/selfoss.nix b/nixos/tests/selfoss.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +    registration = api("/source", f"--json '{json.dumps({
-> +        "title": "Test feed",
-> +        "spout": "spouts_rss_feed",
-> +        "url": "http://feed.local/rss.xml",
-> +    })}'")
-> +    assert registration["success"]
-> +
-> +    machine.succeed("systemctl start selfoss-update.service")
-
-Would `--wait` work here to avoid the need for retries?
+The orjson update is required for one test to pass https://github.com/home-assistant/core/commit/5bc3a5bb0f7e711ad6e3d8b50a8c7f3702a0b0df ...
