@@ -1,17 +1,17 @@
-From: "patka-123" <patka-123@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] connman-gtk: drop
-Date: Thu, 03 Sep 2026 13:09:26 +0000
-Message-ID: <559454.r5102299306@nixpkgs.nixlore.dev>
-In-Reply-To: <559454@nixpkgs.nixlore.dev>
-References: <559454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdjango: drop
+Date: Thu, 03 Sep 2026 13:09:53 +0000
+Message-ID: <559395.c5526294317@nixpkgs.nixlore.dev>
+In-Reply-To: <559395@nixpkgs.nixlore.dev>
+References: <559395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559454#pullrequestreview-5102299306
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559395#issuecomment-5526294317
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I guess `libusermetrics` switched to a vendored copy of this library at some point, let me submit a patch for that…
 
-Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
+I'm aware that qdjango is dead, and so are the lomiri upstream devs. I'm waiting for https://gitlab.com/ubports/development/core/libusermetrics/-/merge_requests/24 to get finalised & merged so we can fully get rid of it in both of our trees.
