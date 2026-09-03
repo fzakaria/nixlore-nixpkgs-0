@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnissa-horizon-client: 2605 -> 2606
-Date: Thu, 03 Sep 2026 20:33:24 +0000
-Message-ID: <559544.c5531768213@nixpkgs.nixlore.dev>
-In-Reply-To: <559544@nixpkgs.nixlore.dev>
-References: <559544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gnustep: drop toolchain closure
+Date: Thu, 03 Sep 2026 20:50:19 +0000
+Message-ID: <559551.rc3928598593@nixpkgs.nixlore.dev>
+In-Reply-To: <559551.patch.928b7bc0fba8@nixpkgs.nixlore.dev>
+References: <559551@nixpkgs.nixlore.dev> <559551.patch.928b7bc0fba8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559544#issuecomment-5531768213
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559551#discussion_r3928598593
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/wr/wrapGNUstepAppsHook/wrapGNUstepAppsHook.sh b/pkgs/by-name/wr/wrapGNUstepAppsHook/wrapGNUstepAppsHook.sh
+> @@ -38,30 +41,59 @@ if [[ -z "${__nix_wrapGNUstepAppsHook-}" ]]; then
+> [...]
+> +            local -n pathsRef="$1"
+> +            local -a kept=()
+> +            local entry prefix
+> +            local IFS=:
+> +
+> +            for entry in ${pathsRef-}; do
+> +                for prefix in "${gnustepRuntimePrefixes[@]}"; do
+> +                    if [[ "$entry" == "$prefix" || "$entry" == "$prefix"/* ]]; then
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7506
+```suggestion
+                    if [[ "$entry" =~ ^"$prefix"(/|$) ]]; then
+```
+
+Seems like file globbing would be the wrong thing to use here? Unless this is a special case in [[.
