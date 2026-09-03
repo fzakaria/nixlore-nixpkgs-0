@@ -1,15 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] firefox/wrapper: add appDataDir argument
-Date: Thu, 03 Sep 2026 00:29:57 +0000
-Message-ID: <559332.closed.1788395397@nixpkgs.nixlore.dev>
-In-Reply-To: <559332@nixpkgs.nixlore.dev>
-References: <559332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/selfoss: add support for configuring nginx, add nixos test
+Date: Thu, 03 Sep 2026 00:32:12 +0000
+Message-ID: <559239.rc3919949291@nixpkgs.nixlore.dev>
+In-Reply-To: <559239.patch.2b11bfedc6b4@nixpkgs.nixlore.dev>
+References: <559239@nixpkgs.nixlore.dev> <559239.patch.2b11bfedc6b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559332
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559239#discussion_r3919949291
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/tests/selfoss.nix b/nixos/tests/selfoss.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +
+> +    services.selfoss = {
+> +      enable = true;
+> +      nginx = {
+> +        enable = true;
+> +        virtualHost = "selfoss.local";
+> +      };
+> +      extraConfig = ''
+
+Should switch to settings now that #556683 was merged.
