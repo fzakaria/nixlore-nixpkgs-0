@@ -1,42 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyeconet: 0.2.5 -> 0.2.6
-Date: Thu, 03 Sep 2026 21:21:58 +0000
-Message-ID: <559652.patch.4c9ce978a7ed@nixpkgs.nixlore.dev>
-In-Reply-To: <559652@nixpkgs.nixlore.dev>
-References: <559652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.83.2 -> 0.84.1
+Date: Thu, 03 Sep 2026 21:22:06 +0000
+Message-ID: <559582.r5106951076@nixpkgs.nixlore.dev>
+In-Reply-To: <559582@nixpkgs.nixlore.dev>
+References: <559582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559652/commits/4c9ce978a7eddda0d7f2e56a7124f77a22e408e3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559582#pullrequestreview-5106951076
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/w1ll1am23/pyeconet/compare/v0.2.5...v0.2.6
+Approved.
 
-Changelog: https://github.com/w1ll1am23/pyeconet/releases/tag/v0.2.6
+Tested basic functionality locally, works fine
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559582`
+Commit: `8a0bc7e480d413d0ef874d63c0beda02a247a936`
+
 ---
- pkgs/development/python-modules/pyeconet/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/pyeconet/default.nix b/pkgs/development/python-modules/pyeconet/default.nix
-index 51689a2facac..08b56847bc0d 100644
---- a/pkgs/development/python-modules/pyeconet/default.nix
-+++ b/pkgs/development/python-modules/pyeconet/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyeconet";
--  version = "0.2.5";
-+  version = "0.2.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "w1ll1am23";
-     repo = "pyeconet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GxmtTnpw5DB8vGn+bNnoXxcYOrMRM4VqEKrx1sPM4yg=";
-+    hash = "sha256-I7DSiV9p/+reSFrd3ENWwCbHwl+i3K1WwM+xx1+rftY=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- dnsproxy
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
