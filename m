@@ -1,51 +1,40 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "blenderfreaky" <blenderfreaky@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] ivpn{,-service,-ui}: 3.15.13 -> 3.15.15
-Date: Thu, 03 Sep 2026 16:55:15 +0000
-Message-ID: <559595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ivpn-service: 3.15.13 -> 3.15.15
+Date: Thu, 03 Sep 2026 16:55:16 +0000
+Message-ID: <559595.patch.35b0731d7cfa@nixpkgs.nixlore.dev>
+In-Reply-To: <559595@nixpkgs.nixlore.dev>
+References: <559595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559595/commits/35b0731d7cfaa4acfb340d0770642e2d134a41e6
 X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ivpn/desktop-app/compare/v3.15.13...v3.15.15
-
-Changelog: https://github.com/ivpn/desktop-app/releases/tag/v3.15.15
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559595
-base-commit: 1a662c3d6251125fd069fecc30faeea85dff4c20
+ pkgs/by-name/iv/ivpn-service/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/iv/ivpn-service/package.nix b/pkgs/by-name/iv/ivpn-service/package.nix
+index 7eae387ebe1a..981f995bab70 100644
+--- a/pkgs/by-name/iv/ivpn-service/package.nix
++++ b/pkgs/by-name/iv/ivpn-service/package.nix
+@@ -17,7 +17,7 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "ivpn-service";
+-  version = "3.15.13";
++  version = "3.15.15";
+ 
+   buildInputs = [
+     wirelesstools
+@@ -29,7 +29,7 @@ buildGoModule (finalAttrs: {
+     owner = "ivpn";
+     repo = "desktop-app";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-F5MhJ09ioqL4Xf4r2cdXUKmkK8ebj/qRFWfxKuodH3k=";
++    hash = "sha256-CQOmVVTegOZVwWjGzSek6BehdJCQ5ddOR6M9seWqZRw=";
+   };
+ 
+   strictDeps = true;
