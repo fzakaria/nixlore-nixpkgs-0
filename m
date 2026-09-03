@@ -1,17 +1,17 @@
-From: "saadndm" <saadndm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impala: 0.7.4 -> 0.9.0
-Date: Thu, 03 Sep 2026 04:48:15 +0000
-Message-ID: <557449.r5097852578@nixpkgs.nixlore.dev>
-In-Reply-To: <557449@nixpkgs.nixlore.dev>
-References: <557449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dingtalk-workspace-cli: init at 1.0.64
+Date: Thu, 03 Sep 2026 06:47:34 +0000
+Message-ID: <557219.c5521722269@nixpkgs.nixlore.dev>
+In-Reply-To: <557219@nixpkgs.nixlore.dev>
+References: <557219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557449#pullrequestreview-5097852578
-X-GitHub-Login: saadndm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557219#issuecomment-5521722269
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: saadndm <saadndm@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7501
