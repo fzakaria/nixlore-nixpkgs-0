@@ -1,15 +1,15 @@
 From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] filecheck: 1.0.3 -> 1.0.5
-Date: Thu, 03 Sep 2026 07:54:49 +0000
-Message-ID: <559372.c5522472912@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 08:00:57 +0000
+Message-ID: <559372.merged.1788422457@nixpkgs.nixlore.dev>
 In-Reply-To: <559372@nixpkgs.nixlore.dev>
 References: <559372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559372#issuecomment-5522472912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559372
 X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 7 failing packages were already broken
+Merged into master as d14558125f7d7e6462e4587719699729a54da124.
