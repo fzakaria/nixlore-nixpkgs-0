@@ -1,41 +1,37 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] gnome-desktop: 51.alpha -> 51.0
-Date: Thu, 03 Sep 2026 11:50:08 +0000
-Message-ID: <559510.patch.9d197d6e02da@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] gnome-initial-setup: 51.rc -> 51.0
+Date: Thu, 03 Sep 2026 11:50:09 +0000
+Message-ID: <559510.patch.d5431cfade84@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/9d197d6e02da6e54d68da469d098dd4ed061cceb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/d5431cfade844ffebe1aa089b0af2c62c279485f
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-desktop/-/compare/51.alpha...51.0
+https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/51.rc...51.0
 ---
- pkgs/by-name/gn/gnome-desktop/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-initial-setup/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-desktop/package.nix b/pkgs/by-name/gn/gnome-desktop/package.nix
-index 8d4298f99ea5..0eaa540befbd 100644
---- a/pkgs/by-name/gn/gnome-desktop/package.nix
-+++ b/pkgs/by-name/gn/gnome-desktop/package.nix
-@@ -30,7 +30,7 @@
+diff --git a/pkgs/by-name/gn/gnome-initial-setup/package.nix b/pkgs/by-name/gn/gnome-initial-setup/package.nix
+index 687d9d33bd6f..959befd1a8a1 100644
+--- a/pkgs/by-name/gn/gnome-initial-setup/package.nix
++++ b/pkgs/by-name/gn/gnome-initial-setup/package.nix
+@@ -37,11 +37,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-desktop";
--  version = "51.alpha";
+   pname = "gnome-initial-setup";
+-  version = "51.rc";
 +  version = "51.0";
  
-   outputs = [
-     "out"
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-desktop/${lib.versions.major finalAttrs.version}/gnome-desktop-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-ik0JYY/siP/xVJ5bgKxBd276zLjWXbP7dzRbU5SBmTI=";
-+    sha256 = "sha256-nr658XadPDEMrq3ZIas0yPJkuSk3dAUYs7yFmleaaRI=";
+     url = "mirror://gnome/sources/gnome-initial-setup/${lib.versions.major finalAttrs.version}/gnome-initial-setup-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-EFegQJQGgl6tm1MW3lANnkgHH54V5WC/ourqLhpEgNM=";
++    hash = "sha256-IqG2H8z55NqfklRSmE5FjYWzQyP0OZElzTaFT162bMQ=";
    };
  
-   patches = lib.optionals stdenv.hostPlatform.isLinux [
+   patches = [
