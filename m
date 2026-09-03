@@ -1,104 +1,130 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] ministream: init at 0.99.1
-Date: Thu, 03 Sep 2026 11:48:36 +0000
-Message-ID: <559510.patch.90c397e1d5e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] gnome-extensions-app: init at 51.alpha
+Date: Thu, 03 Sep 2026 11:48:37 +0000
+Message-ID: <559510.patch.85f01da4f932@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/90c397e1d5e783ca956e0217e0c28ff105e22f99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/85f01da4f93279a932853bf0ac48f281fadde77a
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/ministream
+https://gitlab.gnome.org/GNOME/gnome-extensions-app
 
-Introduced as a lightweight replacement for appstream for libadwaita.
+The "Extensions" app was removed from GNOME Shell and moved to its own repository.
 ---
- pkgs/by-name/mi/ministream/package.nix | 76 ++++++++++++++++++++++++++
- 1 file changed, 76 insertions(+)
- create mode 100644 pkgs/by-name/mi/ministream/package.nix
+ .../services/desktop-managers/gnome.nix       |  1 +
+ .../gn/gnome-extensions-app/package.nix       | 70 +++++++++++++++++++
+ .../gnome-extensions-app/shew-gir-path.patch  | 11 +++
+ 3 files changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/gn/gnome-extensions-app/package.nix
+ create mode 100644 pkgs/by-name/gn/gnome-extensions-app/shew-gir-path.patch
 
-diff --git a/pkgs/by-name/mi/ministream/package.nix b/pkgs/by-name/mi/ministream/package.nix
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index d6537622102f..97fff5959e97 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -461,6 +461,7 @@ in
+             pkgs.gtk3.out # for gtk-launch program
+             pkgs.xdg-user-dirs # Update user dirs as described in https://freedesktop.org/wiki/Software/xdg-user-dirs/
+             pkgs.xdg-user-dirs-gtk # Used to create the default bookmarks
++            pkgs.gnome-extensions-app
+           ];
+         in
+         mandatoryPackages ++ removeExcluded optionalPackages;
+diff --git a/pkgs/by-name/gn/gnome-extensions-app/package.nix b/pkgs/by-name/gn/gnome-extensions-app/package.nix
 new file mode 100644
-index 000000000000..51e50bd5a934
+index 000000000000..18be66d3ea27
 --- /dev/null
-+++ b/pkgs/by-name/mi/ministream/package.nix
-@@ -0,0 +1,76 @@
++++ b/pkgs/by-name/gn/gnome-extensions-app/package.nix
+@@ -0,0 +1,70 @@
 +{
-+  lib,
-+  stdenv,
-+  buildPackages,
++  desktop-file-utils,
 +  fetchurl,
++  gjs,
++  glib,
++  gnome,
++  gobject-introspection,
++  gtk4,
++  lib,
++  libadwaita,
 +  meson,
 +  ninja,
 +  pkg-config,
-+  glib,
-+  testers,
-+  gnome,
-+  gobject-introspection,
-+  withIntrospection ?
-+    lib.meta.availableOn stdenv.hostPlatform gobject-introspection
-+    && stdenv.hostPlatform.emulatorAvailable buildPackages,
++  stdenv,
++  wrapGAppsHook4,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "ministream";
-+  version = "0.99.1";
++  pname = "gnome-extensions-app";
++  version = "51.alpha";
 +
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/ministream/${lib.versions.majorMinor finalAttrs.version}/ministream-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-TIY7WI+pofjgu0akNXysVzdoLYLQkilxVokUX8NKrYM=";
++    url = "mirror://gnome/sources/gnome-extensions-app/${lib.versions.major finalAttrs.version}/gnome-extensions-app-${finalAttrs.version}.tar.xz";
++    hash = "sha256-xgmY+rH2fnP86+qkDFgG3B6//W4esW47dHLcQmkcheY=";
 +  };
 +
-+  strictDeps = true;
 +  __structuredAttrs = true;
++  strictDeps = true;
++
++  patches = [
++    # Use absolute path for libshew installation to make our patched gobject-introspection
++    # aware of the location to hardcode in the generated GIR file.
++    ./shew-gir-path.patch
++  ];
++
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail "gjs = find_program('gjs')" "gjs = find_program('${lib.getExe gjs}')"
++  '';
 +
 +  nativeBuildInputs = [
++    desktop-file-utils
++    glib
++    gobject-introspection
 +    meson
 +    ninja
 +    pkg-config
-+  ]
-+  ++ lib.optionals withIntrospection [
-+    gobject-introspection
++    wrapGAppsHook4
 +  ];
 +
 +  buildInputs = [
-+    glib
++    gjs
++    gtk4
++    libadwaita
 +  ];
-+
-+  mesonFlags = [
-+    (lib.mesonEnable "as-compare" false)
-+    (lib.mesonEnable "introspection" withIntrospection)
-+    (lib.mesonBool "tests" finalAttrs.finalPackage.doCheck)
-+  ];
-+
-+  doCheck = true;
 +
 +  passthru = {
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      versionCheck = true;
-+    };
-+    updateScript = gnome.updateScript {
-+      packageName = "ministream";
-+    };
++    updateScript = gnome.updateScript { packageName = "gnome-extensions-app"; };
 +  };
 +
 +  meta = {
-+    description = "Subset of libappstream for libadwaita";
-+    longDescription = ''
-+      Ministream is a small subset of libappstream, intended to be used by
-+      libadwaita to automatically populate its AboutDialog with data
-+      contained in the application's AppStream manifest. Unlike libappstream,
-+      this library only depends on GLib.
-+    '';
-+    homepage = "https://gitlab.gnome.org/GNOME/ministream";
-+    changelog = "https://gitlab.gnome.org/GNOME/ministream/-/blob/${finalAttrs.version}/NEWS";
-+    license = lib.licenses.lgpl21Plus;
++    description = "Small app for managing GNOME Shell extensions";
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-extensions-app";
++    changelog = "https://gitlab.gnome.org/GNOME/gnome-extensions-app/-/blob/${finalAttrs.version}/NEWS";
++    license = lib.licenses.gpl2Plus;
 +    teams = [ lib.teams.gnome ];
-+    platforms = lib.platforms.unix;
-+    pkgConfigModules = [ "ministream" ];
++    platforms = lib.platforms.linux;
++    mainProgram = "gnome-extensions-app";
 +  };
 +})
+diff --git a/pkgs/by-name/gn/gnome-extensions-app/shew-gir-path.patch b/pkgs/by-name/gn/gnome-extensions-app/shew-gir-path.patch
+new file mode 100644
+index 000000000000..6efdff420d04
+--- /dev/null
++++ b/pkgs/by-name/gn/gnome-extensions-app/shew-gir-path.patch
+@@ -0,0 +1,11 @@
++--- a/subprojects/libshew/src/meson.build
+++++ b/subprojects/libshew/src/meson.build
++@@ -15,7 +15,7 @@ shew_sources = [
++ libshew = library(full_name,
++   sources: shew_sources,
++   dependencies: [gtk_dep],
++-  install_dir: pkglibdir,
+++  install_dir: get_option('prefix') / pkglibdir,
++   install: true,
++ )
++ 
