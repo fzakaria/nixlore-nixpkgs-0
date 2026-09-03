@@ -1,63 +1,30 @@
-From: "Ruud van Asseldonk" <dev@ruuda.nl>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] butane: 0.29.0 -> 2.27.0
-Date: Thu, 03 Sep 2026 12:08:48 +0000
-Message-ID: <559513.patch.c2dc83c91856@nixpkgs.nixlore.dev>
-In-Reply-To: <559513@nixpkgs.nixlore.dev>
-References: <559513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitrise: 2.42.2 -> 2.43.2
+Date: Thu, 03 Sep 2026 12:13:20 +0000
+Message-ID: <559386.c5525555888@nixpkgs.nixlore.dev>
+In-Reply-To: <559386@nixpkgs.nixlore.dev>
+References: <559386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559513/commits/c2dc83c9185677a94eeef7a610f4979ae0c195c4
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559386#issuecomment-5525555888
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream, Butane has been merged into the Ignition repository. This
-means that they now share a version number, every Ignition release is
-also a Butane release. This means a one-time big jump in version number.
----
- pkgs/by-name/bu/butane/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+@ofalvai wants to merge this PR.
 
-diff --git a/pkgs/by-name/bu/butane/package.nix b/pkgs/by-name/bu/butane/package.nix
-index 7897a9b2d95d..4a8fbd4085b4 100644
---- a/pkgs/by-name/bu/butane/package.nix
-+++ b/pkgs/by-name/bu/butane/package.nix
-@@ -6,23 +6,23 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "butane";
--  version = "0.29.0";
-+  version = "2.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "coreos";
--    repo = "butane";
-+    repo = "ignition";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-lijMfxhUBopwbfEP4fEgszXh7zaRz7Xy1Y8PmatXXTE=";
-+    hash = "sha256-CjYiBcUdbfrQWpMzvKjFG53SPVkQyxbQ/8coQt7BuH8=";
-   };
- 
-   vendorHash = null;
- 
-   doCheck = false;
- 
--  subPackages = [ "internal" ];
-+  subPackages = [ "butane/internal" ];
- 
-   ldflags = [
--    "-X github.com/coreos/butane/internal/version.Raw=v${finalAttrs.version}"
-+    "-X github.com/coreos/ignition/v2/butane/internal/version.Raw=v${finalAttrs.version}"
-   ];
- 
-   postInstall = ''
-@@ -33,7 +33,7 @@ buildGoModule (finalAttrs: {
-     description = "Translates human-readable Butane configs into machine-readable Ignition configs";
-     mainProgram = "butane";
-     license = lib.licenses.asl20;
--    homepage = "https://github.com/coreos/butane";
-+    homepage = "https://github.com/coreos/ignition";
-     maintainers = with lib.maintainers; [
-       elijahcaine
-       ruuda
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ofalvai is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ofalvai is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
