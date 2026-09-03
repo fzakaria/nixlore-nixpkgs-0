@@ -1,51 +1,61 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmi: 1.1.0 -> 2.0.0
-Date: Thu, 03 Sep 2026 01:06:01 +0000
-Message-ID: <559337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmi: 1.1.0 -> 2.0.0
+Date: Thu, 03 Sep 2026 01:06:02 +0000
+Message-ID: <559337.patch.e0d9c4c5a563@nixpkgs.nixlore.dev>
+In-Reply-To: <559337@nixpkgs.nixlore.dev>
+References: <559337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559337/commits/e0d9c4c5a56359f033919661efc3d266c0f10b66
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meta.homepage for wasmi is: https://github.com/wasmi-labs/wasmi
-
-meta.changelog for wasmi is: https://github.com/wasmi-labs/wasmi/blob/v2.0.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559337
-base-commit: aef93b9d1942b371302572a17a2d15b8ba343bcc
+ pkgs/by-name/wa/wasmi/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wa/wasmi/package.nix b/pkgs/by-name/wa/wasmi/package.nix
+index 65e9e01b0aa7..953ed0e1bfca 100644
+--- a/pkgs/by-name/wa/wasmi/package.nix
++++ b/pkgs/by-name/wa/wasmi/package.nix
+@@ -3,21 +3,27 @@
+   rustPlatform,
+   fetchFromGitHub,
+   nix-update-script,
++  testers,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wasmi";
+-  version = "1.1.0";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wasmi-labs";
+     repo = "wasmi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-54mZxX7ygmX93V3l1ZRqDdbGe5uk772GSaNmXnV3iEQ=";
++    hash = "sha256-oGuw8//jsmeTxwHli7EAy4+W/iB/kSW40DFLjObA4hg=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-v38ThWgelSmxWLhOHqmJIbh1sisB1K56825ut/mZoMs=";
++  cargoHash = "sha256-QhSY6VGtpy2s7Dmp+cm65PCkM4zoeJ/ZrjjEGVWLgm4=";
++
++  passthru.tests.version = testers.testVersion {
++    package = finalAttrs.finalPackage;
++  };
++
+   passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+@@ -29,6 +35,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       mit
+     ];
+     maintainers = with lib.maintainers; [ iamanaws ];
+-    mainProgram = "wasmi_cli";
++    mainProgram = "wasmi";
+   };
+ })
