@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuicr: 0.24.0 -> 0.25.0
-Date: Thu, 03 Sep 2026 20:14:38 +0000
-Message-ID: <559500.merged.1788466478@nixpkgs.nixlore.dev>
-In-Reply-To: <559500@nixpkgs.nixlore.dev>
-References: <559500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2026-08-06 -> 0-unstable-2026-09-01
+Date: Thu, 03 Sep 2026 20:15:17 +0000
+Message-ID: <559541.merged.1788466517@nixpkgs.nixlore.dev>
+In-Reply-To: <559541@nixpkgs.nixlore.dev>
+References: <559541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559500
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1bcdb0e3eb59f18d9cea4ad60938f03bbc6a9605.
+Merged into master as acd07914d9e043b7586f5fef3d1a3fe86dcab0f3.
