@@ -1,23 +1,49 @@
-From: "arntanguy" <arntanguy@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.notmuch-nvim: init at 0.4.0
-Date: Thu, 03 Sep 2026 07:12:46 +0000
-Message-ID: <559197.c5522002035@nixpkgs.nixlore.dev>
-In-Reply-To: <559197@nixpkgs.nixlore.dev>
-References: <559197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulseaudio-dlna: drop
+Date: Thu, 03 Sep 2026 07:13:51 +0000
+Message-ID: <559411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559197#issuecomment-5522002035
-X-GitHub-Login: arntanguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559411
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review !
+Upstream fork is inactive since 2022: https://github.com/Cygn/pulseaudio-dlna
 
-Surprisingly I did not find plugins with optional values to use as reference implementation. My attempt is thus:
-- I moved it to a non-generated plugin, added an `optionalHandlers ? [w3m, pandoc, ...]` argument with working default values so that it can be overridden. `notmuch.nvim` selects a suitable one from a predefined list of preferred apps [here](https://github.com/yousefakbar/notmuch.nvim/blob/v0.4.0/lua/notmuch/handlers.lua).
-- Regarding the `notmuch` dependency. I believe that it does not need to be in `propagatedBuildInputs`, but needs to be in both `checkInputs` and `runtimeDeps`. However if notmuch is not installed and configured system-wide, its use as a `runtimeDeps` here probably does not make much sense. I guess one could also configure it within a wrapper module such as birdeehub's.
+## Things done
 
-Let me know if this is a better approach.
-Best regards,
-Arnaud
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559411
+base-commit: faa40676ef7c2cfa3cd256824a9da7f13f16041e
