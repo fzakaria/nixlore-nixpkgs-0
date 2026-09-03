@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] apm-cli: 0.21.0 -> 0.29.0
-Date: Thu, 03 Sep 2026 18:40:54 +0000
-Message-ID: <558404.merged.1788460854@nixpkgs.nixlore.dev>
-In-Reply-To: <558404@nixpkgs.nixlore.dev>
-References: <558404@nixpkgs.nixlore.dev>
+Subject: Re: dolibarr: security issues < 24.0.0
+Date: Thu, 03 Sep 2026 20:00:27 +0000
+Message-ID: <558332.closed.1788465627@nixpkgs.nixlore.dev>
+In-Reply-To: <558332@nixpkgs.nixlore.dev>
+References: <558332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558404
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558332
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8629aa1b2f66ac56abce56faaa1cd0d4de5f2ac6.
+Closed.
