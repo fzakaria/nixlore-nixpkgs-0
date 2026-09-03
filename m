@@ -1,19 +1,27 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] jetbrains.*: expose libdbm, general cleanups
-Date: Thu, 03 Sep 2026 15:28:51 +0000
-Message-ID: <553326.r5103620207@nixpkgs.nixlore.dev>
-In-Reply-To: <553326@nixpkgs.nixlore.dev>
-References: <553326@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 15:36:19 +0000
+Message-ID: <553326.rc3926105713@nixpkgs.nixlore.dev>
+In-Reply-To: <553326.rc3925922615@nixpkgs.nixlore.dev>
+References: <553326@nixpkgs.nixlore.dev> <553326.rc3925922615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#pullrequestreview-5103620207
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553326#discussion_r3926105713
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/je/jetbrains-libdbm/libdbusmenu.nix b/pkgs/by-name/je/jetbrains-libdbm/libdbusmenu.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  pkg-config,
+> +  stdenv,
+> +  vala,
+> +}:
+> +# This is directly based on ../../li/libdbusmenu .
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "libdbusmenu-glib";
+> +  version = "16.04.0-jetbrains-fork";
 
-SGTM, great refactors and significant cleanup! Thanks
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Sounds good, why not, have changed it.
