@@ -1,48 +1,56 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ivpn{,-service,-ui}: 3.15.13 -> 3.15.15
-Date: Thu, 03 Sep 2026 17:02:24 +0000
-Message-ID: <559595.c5529221277@nixpkgs.nixlore.dev>
-In-Reply-To: <559595@nixpkgs.nixlore.dev>
-References: <559595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.suntime: init at 1.4.0, python3Packages.pyopensprinkler: 0.7.19 -> 0.7.22, home-assistant-custom-components.opensprinkler: 1.6.1 -> 2.2.0
+Date: Thu, 03 Sep 2026 17:02:42 +0000
+Message-ID: <559596.c5529224912@nixpkgs.nixlore.dev>
+In-Reply-To: <559596@nixpkgs.nixlore.dev>
+References: <559596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559595#issuecomment-5529221277
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559596#issuecomment-5529224912
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 559595`
-Commit: [`b99b8ad312d09376c054259597c63003d91bc99d`](https://github.com/NixOS/nixpkgs/commit/b99b8ad312d09376c054259597c63003d91bc99d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b99b8ad312d09376c054259597c63003d91bc99d..pull/559595/head))
-Merge: [`94287da391da31825a28ce1fbc794ff914e3d91b`](https://github.com/NixOS/nixpkgs/commit/94287da391da31825a28ce1fbc794ff914e3d91b)
-
-Logs: https://github.com/kilyanni/nixpkgs-review-gha/actions/runs/33781690412/attempts/1
+Command: `nixpkgs-review pr 559596`
+Commit: `f2bfe9e6e10acf94e847687701dc0eb5cf362f29`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :x: 1 package failed to build:
 
-- ivpn
-- ivpn-service
-- ivpn-ui
-
----
-### `aarch64-linux`
+- home-assistant-custom-components.opensprinkler
 
   :white_check_mark: 2 packages built:
 
-- ivpn
-- ivpn-service
+- python313Packages.pyopensprinkler
+- python314Packages.pyopensprinkler
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
 
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+home-assistant-custom-components.opensprinkler
+<pre>shrinking RPATHs of ELF executables and libraries in /nix/store/d7vyzbikgkdcfyqf0zibij62j68alhyv-python3.14-vinteo-opensprinkler-2.2.0
+checking for references to /build/ in /nix/store/d7vyzbikgkdcfyqf0zibij62j68alhyv-python3.14-vinteo-opensprinkler-2.2.0...
+patching script interpreter paths in /nix/store/d7vyzbikgkdcfyqf0zibij62j68alhyv-python3.14-vinteo-opensprinkler-2.2.0
+Executing pythonRemoveTestsDir
+Finished executing pythonRemoveTestsDir
+Running phase: installCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;installCheckPhase&quot; }
+no Makefile or custom installCheckPhase, doing nothing
+Running phase: pythonCatchConflictsPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonCatchConflictsPhase&quot; }
+Running phase: pythonRemoveBinBytecodePhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRemoveBinBytecodePhase&quot; }
+Running phase: pythonImportsCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonImportsCheckPhase&quot; }
+Executing pythonImportsCheckPhase
+Running phase: manifestCheckPhase
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;manifestCheckPhase&quot; }
+Executing manifestCheckPhase
+Checking manifests ./custom_components/opensprinkler/manifest.json
+  - suntime==1.3.2 not installed</pre>
