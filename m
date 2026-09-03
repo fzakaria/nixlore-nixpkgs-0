@@ -1,17 +1,50 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdjango: drop
-Date: Thu, 03 Sep 2026 13:09:53 +0000
-Message-ID: <559395.c5526294317@nixpkgs.nixlore.dev>
-In-Reply-To: <559395@nixpkgs.nixlore.dev>
-References: <559395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.shap: 0.50.0 -> 0.52.0; python3Packages.slicer: cleanup, fix
+Date: Thu, 03 Sep 2026 13:10:27 +0000
+Message-ID: <559496.c5526301963@nixpkgs.nixlore.dev>
+In-Reply-To: <559496@nixpkgs.nixlore.dev>
+References: <559496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559395#issuecomment-5526294317
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559496#issuecomment-5526301963
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess `libusermetrics` switched to a vendored copy of this library at some point, let me submit a patch for that…
+## `nixpkgs-review` result
 
-I'm aware that qdjango is dead, and so are the lomiri upstream devs. I'm waiting for https://gitlab.com/ubports/development/core/libusermetrics/-/merge_requests/24 to get finalised & merged so we can fully get rid of it in both of our trees.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559496`
+Commit: `75ba9ca2622e2a0e5d675d71920973fccd79b02e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.shap
+- python313Packages.slicer
+- python314Packages.shap
+- python314Packages.slicer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.shap
+- python313Packages.slicer
+- python314Packages.shap
+- python314Packages.slicer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.shap
+- python313Packages.slicer
+- python314Packages.shap
+- python314Packages.slicer
