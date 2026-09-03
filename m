@@ -1,42 +1,24 @@
-From: "Kajus Naujokaitis" <kajusn@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tuned: drop unused tuna and pyperf dependencies
-Date: Thu, 03 Sep 2026 08:24:53 +0000
-Message-ID: <559430.patch.f10452c5989b@nixpkgs.nixlore.dev>
-In-Reply-To: <559430@nixpkgs.nixlore.dev>
-References: <559430@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] github-runner: fix build reproducibility
+Date: Thu, 03 Sep 2026 08:25:18 +0000
+Message-ID: <559431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559430/commits/f10452c5989b792ef83a8010928cc176f8edeff9
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559431
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Kajus Naujokaitis <kajusn@gmail.com>
----
- pkgs/by-name/tu/tuned/package.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #554392.
 
-diff --git a/pkgs/by-name/tu/tuned/package.nix b/pkgs/by-name/tu/tuned/package.nix
-index 6fd6df17ac4b..a85fb929a5d4 100644
---- a/pkgs/by-name/tu/tuned/package.nix
-+++ b/pkgs/by-name/tu/tuned/package.nix
-@@ -16,7 +16,6 @@
-   pkg-config,
-   powertop,
-   python3Packages,
--  tuna,
-   util-linux,
-   versionCheckHook,
-   virt-what,
-@@ -84,10 +83,8 @@ stdenv.mkDerivation (finalAttrs: {
-     dbus-python
-     pygobject3
-     pyinotify
--    pyperf
-     python-linux-procfs
-     pyudev
--    tuna
-   ];
- 
-   makeFlags = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559431
+base-commit: bb3720baf2d813fc293d97b3e725818315207c66
