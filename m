@@ -1,19 +1,17 @@
-From: "Tarinaky" <Tarinaky@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lycheeslicer: register lycheeslicer URI scheme
-Date: Thu, 03 Sep 2026 18:22:02 +0000
-Message-ID: <548348.c5530206843@nixpkgs.nixlore.dev>
-In-Reply-To: <548348@nixpkgs.nixlore.dev>
-References: <548348@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nodejs-slim
+Date: Thu, 03 Sep 2026 21:02:29 +0000
+Message-ID: <548402.c5532093202@nixpkgs.nixlore.dev>
+In-Reply-To: <548402@nixpkgs.nixlore.dev>
+References: <548402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548348#issuecomment-5530206843
-X-GitHub-Login: Tarinaky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548402#issuecomment-5532093202
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi! Just checking in on this PR as it's been over a month now.
-> 
-> As far as I'm aware I've addressed the previous feedback and it's all good to go, but please let me know if there's anything else I need to change. Thanks!
+The crypto failure is 100% reproducible and is due to new openssl. It no longer fails on the input that the test expects to fail: https://github.com/openssl/openssl/commit/40083132858d571bed3c6919355aa4ace9e3e826
 
-I'm not sure what the hold up is. I've tried to ping it for attention in the Discord but I'm not sure what else I can do about it.
+Debian skips the test and so should we: https://www.mail-archive.com/debian-devel-changes%40lists.debian.org/msg988370.html
