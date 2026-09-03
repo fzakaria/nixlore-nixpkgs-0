@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parallel-disk-usage: 0.21.1 -> 0.24.0
-Date: Thu, 03 Sep 2026 19:12:41 +0000
-Message-ID: <559523.c5530818689@nixpkgs.nixlore.dev>
-In-Reply-To: <559523@nixpkgs.nixlore.dev>
-References: <559523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.39.20 -> 4.39.22
+Date: Thu, 03 Sep 2026 19:15:20 +0000
+Message-ID: <559481.c5530851469@nixpkgs.nixlore.dev>
+In-Reply-To: <559481@nixpkgs.nixlore.dev>
+References: <559481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559523#issuecomment-5530818689
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559481#issuecomment-5530851469
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Command: `nixpkgs-review pr 559523`
-Commit: [`bbcfca74c78ab9b6a8468f61cf3735db41a9c82d`](https://github.com/NixOS/nixpkgs/commit/bbcfca74c78ab9b6a8468f61cf3735db41a9c82d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bbcfca74c78ab9b6a8468f61cf3735db41a9c82d..pull/559523/head))
-Merge: [`b8a5fcd5f6196b9c4f0a26bd5b2c1794699bc864`](https://github.com/NixOS/nixpkgs/commit/b8a5fcd5f6196b9c4f0a26bd5b2c1794699bc864)
+Command: `nixpkgs-review pr 559481`
+Commit: [`e04c3bff9d92f97b7e3e48e3bd5cf380d280d088`](https://github.com/NixOS/nixpkgs/commit/e04c3bff9d92f97b7e3e48e3bd5cf380d280d088) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e04c3bff9d92f97b7e3e48e3bd5cf380d280d088..pull/559481/head))
+Merge: [`f89fe707f5d5fec2db9407780fb63fe37f4d3552`](https://github.com/NixOS/nixpkgs/commit/f89fe707f5d5fec2db9407780fb63fe37f4d3552)
 
 Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33794427288/attempts/1
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/33794799097/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- parallel-disk-usage
+- authelia
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- parallel-disk-usage
+- authelia
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- parallel-disk-usage
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
