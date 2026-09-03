@@ -1,40 +1,63 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] blueprint-compiler: 0.20.4 -> 0.22.2
-Date: Thu, 03 Sep 2026 11:48:43 +0000
-Message-ID: <559510.patch.5a85b030ab1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] epiphany: 50.4 -> 51.rc
+Date: Thu, 03 Sep 2026 11:48:44 +0000
+Message-ID: <559510.patch.4a6912422eed@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/5a85b030ab1c540503c0f318e0db136bd97d6e0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/4a6912422eed45274d2a1a16aab6755f2044b6d2
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/blueprint-compiler/-/compare/v0.20.4...v0.22.2
+https://gitlab.gnome.org/GNOME/epiphany/-/compare/50.4...51.rc
 ---
- pkgs/by-name/bl/blueprint-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ep/epiphany/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/bl/blueprint-compiler/package.nix b/pkgs/by-name/bl/blueprint-compiler/package.nix
-index f6c53be3fd4c..9d5876dd03da 100644
---- a/pkgs/by-name/bl/blueprint-compiler/package.nix
-+++ b/pkgs/by-name/bl/blueprint-compiler/package.nix
-@@ -16,14 +16,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "blueprint-compiler";
--  version = "0.20.4";
-+  version = "0.22.2";
+diff --git a/pkgs/by-name/ep/epiphany/package.nix b/pkgs/by-name/ep/epiphany/package.nix
+index 04542f042fd5..2ca546248041 100644
+--- a/pkgs/by-name/ep/epiphany/package.nix
++++ b/pkgs/by-name/ep/epiphany/package.nix
+@@ -33,6 +33,7 @@
+   gst_all_1,
+   json-glib,
+   libadwaita,
++  libpwquality,
+   buildPackages,
+   withPantheon ? false,
+   pantheon,
+@@ -40,20 +41,15 @@
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = "blueprint-compiler";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-dA+FQTRmTz6rl5ToZJ8CXY1Zd7Em7VwvF3U3Qoyvu80=";
-+    hash = "sha256-DRpPUfiufwK2c2RW01IYIX6tgVyxfFl5hnv5F8+9aD4=";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "epiphany";
+-  version = "50.4";
++  version = "51.rc";
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/epiphany/${lib.versions.major finalAttrs.version}/epiphany-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Hib5kB8PCL/pQ6pwFjyVMzTH7D1K78jTVOipwUCzNKc=";
++    hash = "sha256-FNWFwPpQmgifUqlWIZkswvn+xPvWDUpseUt/lOc7vQw=";
    };
  
-   postPatch = ''
+   patches = [
+-    # Required for `CVE-2026-18487.patch` to apply
+-    (fetchpatch {
+-      name = "fix-ipv6-address-prettification.patch";
+-      url = "https://gitlab.gnome.org/GNOME/epiphany/-/commit/e63bfdc7f117c9b60ea54b5760363ab256b9ff2b.patch";
+-      hash = "sha256-9m8R5GUOBCm3xDXVHBDrV/HbjfIDL+D3wUGkkqc4RmA==";
+-    })
++    # Remove when updating to 51.0
+     # Upstream issue: https://gitlab.gnome.org/GNOME/epiphany/-/work_items/2897
+     # Upstream PR: https://gitlab.gnome.org/GNOME/epiphany/-/merge_requests/2123
+     ./CVE-2026-18487.patch
+@@ -90,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     isocodes
+     json-glib
+     libadwaita
++    libpwquality
+     libportal-gtk4
+     libarchive
+     libsecret
