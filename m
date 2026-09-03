@@ -1,59 +1,29 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.planta: init at 1.3.1
-Date: Thu, 03 Sep 2026 07:02:53 +0000
-Message-ID: <559409.patch.0d2830ac538f@nixpkgs.nixlore.dev>
-In-Reply-To: <559409@nixpkgs.nixlore.dev>
-References: <559409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xml2rfc: 3.33.0 -> 3.34.0
+Date: Thu, 03 Sep 2026 07:03:37 +0000
+Message-ID: <559402.c5521896709@nixpkgs.nixlore.dev>
+In-Reply-To: <559402@nixpkgs.nixlore.dev>
+References: <559402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559409/commits/0d2830ac538f3758b8aaa4732285a88dcfc2355e
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559402#issuecomment-5521896709
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/planta/package.nix      | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/planta/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-components/planta/package.nix b/pkgs/servers/home-assistant/custom-components/planta/package.nix
-new file mode 100644
-index 000000000000..af54edc2b9ba
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/planta/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  stringcase,
-+}:
-+
-+buildHomeAssistantComponent (finalAttrs: {
-+  owner = "natekspencer";
-+  domain = "planta";
-+  version = "1.3.1";
-+
-+  src = fetchFromGitHub {
-+    inherit (finalAttrs) owner;
-+    repo = "ha-planta";
-+    tag = finalAttrs.version;
-+    hash = "sha256-LqRBWeman+ZwkIwfSWGuAW2aCwgmLXIME0U6uz+IDVE=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace custom_components/planta/manifest.json \
-+      --replace-fail '"version": "0.0.0"' '"version": "${finalAttrs.version}"'
-+  '';
-+
-+  dependencies = [ stringcase ];
-+
-+  meta = {
-+    description = "Home Assistant integration for the Planta plant care app";
-+    homepage = "https://github.com/natekspencer/ha-planta";
-+    changelog = "https://github.com/natekspencer/ha-planta/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.jamiemagee ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559402`
+Commit: `5fe777da6871a0374eec2226542bb44e82674827`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.xml2rfc
+- python314Packages.xml2rfc
+- xml2rfc
