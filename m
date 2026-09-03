@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SiYuan before v3.8.2 Stored XSS via incomplete asset blocklist
-Date: Thu, 03 Sep 2026 11:45:06 +0000
-Message-ID: <559504@nixpkgs.nixlore.dev>
+Subject: BookStack before 26.05.4 Stored XSS via Drawing Upload
+Date: Thu, 03 Sep 2026 11:45:07 +0000
+Message-ID: <559505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559505
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2486)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2487)
 
-## [CVE-2026-84803](https://nvd.nist.gov/vuln/detail/CVE-2026-84803)
+## [CVE-2026-84695](https://nvd.nist.gov/vuln/detail/CVE-2026-84695)
 
-**8.6 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**9.3 CRITICAL** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:N/SC:H/SI:H/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -23,9 +23,9 @@ Content-Transfer-Encoding: 8bit
 - User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): High (H)
+- Subsequent System Impact Integrity (SI): High (H)
 - Subsequent System Impact Availability (SA): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
@@ -34,9 +34,9 @@ Content-Transfer-Encoding: 8bit
 - Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): High (H)
+- Modified Subsequent System Impact Integrity (MSI): High (H)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,20 +49,24 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**SiYuan before v3.8.2 Stored XSS via incomplete asset blocklist**
-SiYuan before v3.8.2 contains a stored cross-site scripting vulnerability in asset serving due to an incomplete extension blocklist that misses script-capable file types. Attackers can upload files with extensions like .xht, .ehtml, .xsl, .xbl, or .rdf that resolve to executable media types and execute JavaScript to steal API tokens and compromise workspaces.
+**BookStack before 26.05.4 Stored XSS via Drawing Upload**
+BookStack before 26.05.4 contains a stored cross-site scripting vulnerability in the drawing upload endpoint that accepts unvalidated base64 content and stores it without content inspection. Attackers with editor permissions can upload SVG files containing scripts that execute in administrator browsers when accessed through the image gallery API without content-type validation or CSP headers.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-7h8j-qw37-w46g)](https://github.com/siyuan-note/siyuan/security/advisories/GHSA-7h8j-qw37-w46g) (`vendor-advisory`, `exploit`)
-- [VulnCheck Advisory: SiYuan before v3.8.2 Stored XSS via incomplete asset blocklist](https://www.vulncheck.com/advisories/siyuan-before-3.8.2-stored-xss-via-incomplete-asset-blocklist) (`third-party-advisory`)
+- https://github.com/BookStackApp/BookStack (`product`)
+- [Patch Commit](https://github.com/BookStackApp/BookStack/commit/ac0348a79f3ddd004ca87703948cb9c7d19a420a) (`patch`)
+- https://github.com/BookStackApp/BookStack/blob/v26.05.3/app/Uploads/ImageService.php (`technical-description`)
+- [BookStack v26.05.4 Release Notes](https://github.com/BookStackApp/BookStack/releases/tag/v26.05.4) (`release-notes`)
+- https://www.bookstackapp.com/blog/bookstack-release-v26-05-4/ (`vendor-advisory`)
+- [VulnCheck Advisory: BookStack before 26.05.4 Stored XSS via Drawing Upload](https://www.vulncheck.com/advisories/bookstack-before-26.05.4-stored-xss-via-drawing-upload) (`third-party-advisory`)
 
 ### Affected packages
 
-- `siyuan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+siyuan+in%3Atitle+-%3E+in%3Atitle))
-  - 3.6.5@nixos-26.05
-  - 3.6.5@nixos-unstable
-Affected package maintainers: cc @L-Trump, @mtul0729, @TomaSajt
+- `bookstack` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bookstack+in%3Atitle+-%3E+in%3Atitle))
+  - 26.05.1@nixos-26.05
+  - 26.05.1@nixos-unstable
+Affected package maintainers: cc @savyajha
 
 # Next steps
 
@@ -70,4 +74,4 @@ Affected package maintainers: cc @L-Trump, @mtul0729, @TomaSajt
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/559504
+GitHub: https://github.com/NixOS/nixpkgs/issues/559505
