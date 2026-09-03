@@ -1,49 +1,33 @@
-From: "Mikilio" <Mikilio@users.noreply.github.com>
+From: "Mikilio" <official.mikilio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] rosec: mark wasm providers as broken
-Date: Thu, 03 Sep 2026 10:54:55 +0000
-Message-ID: <559492@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] rosec-bitwarden-pm: mark as broken
+Date: Thu, 03 Sep 2026 10:54:56 +0000
+Message-ID: <559492.patch.877df62e0208@nixpkgs.nixlore.dev>
+In-Reply-To: <559492@nixpkgs.nixlore.dev>
+References: <559492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559492/commits/877df62e020869a15fd36519781651bdd1696c5e
 X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the installation path of wasm providers so rosec can pcik them up.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+rosecd can not load providers from the nix store currently, so the package
+cannot be used; waiting on upstream changes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559492
-base-commit: 99358e9409a4d8ed0a08328b22316a3681814906
+ pkgs/by-name/ro/rosec-bitwarden-pm/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix b/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix
+index 6a70da1aef62..919352a798c5 100644
+--- a/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix
++++ b/pkgs/by-name/ro/rosec-bitwarden-pm/package.nix
+@@ -27,5 +27,8 @@ rustPlatform.buildRustPackage (finalAttrs: rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ mikilio ];
+     platforms = lib.platforms.wasi;
++    # rosecd can not load providers from the nix store currently; waiting
++    # on upstream changes.
++    broken = true;
+   };
+ })
