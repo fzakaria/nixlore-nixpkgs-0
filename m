@@ -1,33 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.mypy-boto3-sagemaker-featurestore-runtime: 1.43.37 -> 1.43.87
-Date: Thu, 03 Sep 2026 16:32:31 +0000
-Message-ID: <559579.patch.0485d68074de@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] python3Packages.boto3-stubs: 1.43.86 -> 1.43.87
+Date: Thu, 03 Sep 2026 16:32:32 +0000
+Message-ID: <559579.patch.68b08c96bbac@nixpkgs.nixlore.dev>
 In-Reply-To: <559579@nixpkgs.nixlore.dev>
 References: <559579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559579/commits/0485d68074de66a6177705cc50a6e517a181ccd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559579/commits/68b08c96bbac2010d89339edc911dadd427add40
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 05ebea7055eb..c576b05179d3 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1182,8 +1182,8 @@ in
-       "sha256-wwBlAR8kwqMGpHHMmXTUD1jW8YvtMl4lRR9KTV6RxME=";
+diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
+index b428c525172e..7c083a97530c 100644
+--- a/pkgs/development/python-modules/boto3-stubs/default.nix
++++ b/pkgs/development/python-modules/boto3-stubs/default.nix
+@@ -358,13 +358,13 @@
  
-   mypy-boto3-sagemaker-featurestore-runtime =
--    buildMypyBoto3Package "sagemaker-featurestore-runtime" "1.43.37"
--      "sha256-JmZgzh0J2hg8r8H8eKEddjcRynff3qLR7zjRF3cT2HI=";
-+    buildMypyBoto3Package "sagemaker-featurestore-runtime" "1.43.87"
-+      "sha256-XkRHzmjBHdNHQwwOS62vbJPTg2kKFuokOvXO+qUsxvA=";
+ buildPythonPackage (finalAttrs: {
+   pname = "boto3-stubs";
+-  version = "1.43.86";
++  version = "1.43.87";
+   pyproject = true;
  
-   mypy-boto3-sagemaker-geospatial =
-     buildMypyBoto3Package "sagemaker-geospatial" "1.43.0"
+   src = fetchPypi {
+     pname = "boto3_stubs";
+     inherit (finalAttrs) version;
+-    hash = "sha256-RBP6g7v0yyEsu7p9nt7oWGXvloFIPh4CniUxszNqm4I=";
++    hash = "sha256-keMOAPVVlVjuiyCYP/qs4j5IEAEIUC1tlkuQ14bf88A=";
+   };
+ 
+   build-system = [ setuptools ];
