@@ -1,38 +1,63 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evilmonkey19" <evilmonkey19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.24.2457 -> 0.24.2527
+Subject: =?utf-8?q?Update_Request:_Containerlab_0.71.0_=E2=86=92_0.79.0?=
 Date: Thu, 03 Sep 2026 16:44:52 +0000
-Message-ID: <559585.patch.d7fc897c508c@nixpkgs.nixlore.dev>
-In-Reply-To: <559585@nixpkgs.nixlore.dev>
-References: <559585@nixpkgs.nixlore.dev>
+Message-ID: <559586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559585/commits/d7fc897c508c95a2f81d5947186752161507d3ee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559586
+X-GitHub-Login: evilmonkey19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jackett/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ja/jackett/package.nix b/pkgs/by-name/ja/jackett/package.nix
-index f26ddba96e85..0febf7f49fa2 100644
---- a/pkgs/by-name/ja/jackett/package.nix
-+++ b/pkgs/by-name/ja/jackett/package.nix
-@@ -12,13 +12,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "jackett";
--  version = "0.24.2457";
-+  version = "0.24.2527";
- 
-   src = fetchFromGitHub {
-     owner = "jackett";
-     repo = "jackett";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oLKej0+Loiwn2yEAOHMeCqv1fU4d0vd7nzX/uTl3dFU=";
-+    hash = "sha256-IbSXGddfsD9r0ElsSToQ+n75F09WUnF2jHirFOAiu+Q=";
-   };
- 
-   projectFile = "src/Jackett.Server/Jackett.Server.csproj";
+- Unstable (26.11)
+
+### Package name
+
+Containerlab
+
+### Upstream version
+
+0.79.0
+
+### Nixpkgs version
+
+0.71.0
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+In containerlab repo there is flake.nix. What is needed to send automatically PRs when a new version comes out?
+
+https://github.com/srl-labs/containerlab
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/559586
