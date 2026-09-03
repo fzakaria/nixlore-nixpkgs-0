@@ -1,15 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] t3code: 0.0.34 -> 0.0.38
-Date: Thu, 03 Sep 2026 11:54:31 +0000
-Message-ID: <558233.c5525324052@nixpkgs.nixlore.dev>
-In-Reply-To: <558233@nixpkgs.nixlore.dev>
-References: <558233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] installAgentSkills: init hook and convert various
+Date: Thu, 03 Sep 2026 12:43:51 +0000
+Message-ID: <558216.rc3924639109@nixpkgs.nixlore.dev>
+In-Reply-To: <558216.rc3893713979@nixpkgs.nixlore.dev>
+References: <558216@nixpkgs.nixlore.dev> <558216.rc3893713979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558233#issuecomment-5525324052
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558216#discussion_r3924639109
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Most prs can only be merged by commiters, so we should wait untill one of them press a button
+> diff --git a/pkgs/by-name/in/installAgentSkills/setup-hook.sh b/pkgs/by-name/in/installAgentSkills/setup-hook.sh
+> @@ -0,0 +1,75 @@
+> [...]
+> +  if [ -e "$destdir/$1" ]; then
+> +    nixErrorLog "error: $destdir/$1 already exists"
+> +    exit 1
+> +  fi
+> +
+> +  nixInfoLog "installing skill $1"
+> +  mkdir -p "$destdir"
+> +  cp -RL "$1" "$destdir"
+
+Ah yes sorry I did these out of order. Nice catch. Thanks
