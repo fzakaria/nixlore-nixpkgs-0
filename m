@@ -1,26 +1,30 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/selfoss: add support for configuring nginx, add nixos test
-Date: Thu, 03 Sep 2026 13:56:42 +0000
-Message-ID: <559239.rc3925287452@nixpkgs.nixlore.dev>
-In-Reply-To: <559239.rc3919930294@nixpkgs.nixlore.dev>
-References: <559239@nixpkgs.nixlore.dev> <559239.rc3919930294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.puae: 0-unstable-2026-07-30 -> 0-unstable-2026-09-01
+Date: Thu, 03 Sep 2026 13:57:34 +0000
+Message-ID: <559483.c5526895605@nixpkgs.nixlore.dev>
+In-Reply-To: <559483@nixpkgs.nixlore.dev>
+References: <559483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559239#discussion_r3925287452
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559483#issuecomment-5526895605
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
-> @@ -175,5 +196,25 @@ in
->  
->      };
->  
-> +    services.nginx = mkIf cfg.nginx.enable {
-> +      enable = true;
-> +      virtualHosts.${cfg.nginx.virtualHost} = {
-> +        root = dataDir;
-> +        locations."/" = {
+@igorcafe wants to merge this PR.
 
-I ended up vendoring the config, that way it's somewhat accessible through the module system and minimizes the diff whenever the 2.20 update is ready.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: igorcafe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
