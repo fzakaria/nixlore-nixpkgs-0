@@ -1,15 +1,16 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vesktop: Tray Icon not showing on KDE Plasma 6.11+ since bump, using wrong Electron version
-Date: Thu, 03 Sep 2026 22:21:45 +0000
-Message-ID: <558235.c5532900692@nixpkgs.nixlore.dev>
-In-Reply-To: <558235@nixpkgs.nixlore.dev>
-References: <558235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams-for-linux: 2.17.1 -> 2.18.1
+Date: Thu, 03 Sep 2026 23:26:48 +0000
+Message-ID: <558202.c5533435403@nixpkgs.nixlore.dev>
+In-Reply-To: <558202@nixpkgs.nixlore.dev>
+References: <558202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558235#issuecomment-5532900692
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558202#issuecomment-5533435403
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-related https://github.com/NixOS/nixpkgs/issues/556106
+Successfully created backport PR for `release-26.05`:
+- #559697
