@@ -1,15 +1,15 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.surt: migrate to pyproject
-Date: Thu, 03 Sep 2026 22:07:23 +0000
-Message-ID: <557975.merged.1788473243@nixpkgs.nixlore.dev>
-In-Reply-To: <557975@nixpkgs.nixlore.dev>
-References: <557975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sumtypes: migrate to pyproject
+Date: Thu, 03 Sep 2026 22:07:40 +0000
+Message-ID: <557974.merged.1788473260@nixpkgs.nixlore.dev>
+In-Reply-To: <557974@nixpkgs.nixlore.dev>
+References: <557974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557974
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6d12cd220362e0ef38d8edc1bf0d5124e5ed0b0.
+Merged into master as 6eebd3ef30d72a12dc04818d3bfea396029c2d20.
