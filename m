@@ -1,37 +1,45 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] gsettings-desktop-schemas: 50.1 -> 51.rc
-Date: Thu, 03 Sep 2026 11:49:12 +0000
-Message-ID: <559510.patch.b9c2e92c5ec0@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] gst-thumbnailers: 1.0.0 -> 1.1.0
+Date: Thu, 03 Sep 2026 11:49:13 +0000
+Message-ID: <559510.patch.e8aa814474fe@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/b9c2e92c5ec07de53f513083de62767fd3eb55d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/e8aa814474fededf3b0cc2b8f1f6846451432c49
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gsettings-desktop-schemas/-/compare/50.1...51.rc
 ---
- pkgs/by-name/gs/gsettings-desktop-schemas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/gs/gst-thumbnailers/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix b/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
-index bcff3cd981a2..1a4fd75bcb6c 100644
---- a/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
-+++ b/pkgs/by-name/gs/gsettings-desktop-schemas/package.nix
-@@ -17,11 +17,11 @@
+diff --git a/pkgs/by-name/gs/gst-thumbnailers/package.nix b/pkgs/by-name/gs/gst-thumbnailers/package.nix
+index 939c0567e5e3..cc3015ca39f3 100644
+--- a/pkgs/by-name/gs/gst-thumbnailers/package.nix
++++ b/pkgs/by-name/gs/gst-thumbnailers/package.nix
+@@ -21,19 +21,19 @@
  
- stdenv.mkDerivation rec {
-   pname = "gsettings-desktop-schemas";
--  version = "50.1";
-+  version = "51.rc";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gst-thumbnailers";
+-  version = "1.0.0";
++  version = "1.1.0";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gsettings-desktop-schemas/${lib.versions.major version}/gsettings-desktop-schemas-${version}.tar.xz";
--    hash = "sha256-CiqiUIJnJYXRb82rYcew4z8DX7h0dlBceU8pVlr6SFs=";
-+    hash = "sha256-TrFukxXPEYL6UKS9Se6YvsJT142wETzUFkTMDJolri4=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gst-thumbnailers";
+     tag = finalAttrs.version;
+-    hash = "sha256-QxOdjtPnX4ulGsenASQzKJckbIqfSU7FeR+iW1ZL878=";
++    hash = "sha256-LWQ8a4sMz3XalPuToSlOOWczqQsEwVs+UUEid+nTWO4=";
    };
  
-   strictDeps = true;
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-irXwoGGcVeZza02Ob5HTkeTBD3PaXmfJ4vuqXk9BadA=";
++    hash = "sha256-+smvLJ+Zz1uM39f6inZitJaz2CWKDwYOynJI00OPFSg=";
+   };
+ 
+   nativeBuildInputs = [
