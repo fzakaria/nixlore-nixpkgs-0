@@ -1,50 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicale: 3.7.8 -> 3.8.0
-Date: Thu, 03 Sep 2026 22:48:42 +0000
-Message-ID: <559685.patch.379c1b94b21f@nixpkgs.nixlore.dev>
-In-Reply-To: <559685@nixpkgs.nixlore.dev>
-References: <559685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 152.0.7977.75 -> 152.0.7977.82
+Date: Thu, 03 Sep 2026 22:49:00 +0000
+Message-ID: <559674.c5533128119@nixpkgs.nixlore.dev>
+In-Reply-To: <559674@nixpkgs.nixlore.dev>
+References: <559674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559685/commits/379c1b94b21f9e718db61f759216785955167cd5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559674#issuecomment-5533128119
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Kozea/Radicale/compare/v3.7.8...v3.8.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/Kozea/Radicale/blob/v3.8.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1426eb0`](https://github.com/Defelo/nixpkgs-review-gha/commit/1426eb0f2432c16ca2c139c349835d0584dfdcf8))
+
+Command: `nixpkgs-review pr 559674 -a google-chrome.passthru.tests`
+Commit: [`351f53f9c3f3172f9ac15d81e791de38e2a66118`](https://github.com/NixOS/nixpkgs/commit/351f53f9c3f3172f9ac15d81e791de38e2a66118) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/351f53f9c3f3172f9ac15d81e791de38e2a66118..pull/559674/head))
+Merge: [`1a5c0de5886f234b09cbf77bc9ca744c53303db3`](https://github.com/NixOS/nixpkgs/commit/1a5c0de5886f234b09cbf77bc9ca744c53303db3)
+
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/33814325341/attempts/1
+
 ---
- pkgs/by-name/ra/radicale/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ra/radicale/package.nix b/pkgs/by-name/ra/radicale/package.nix
-index ceb845363b49..3646eff73384 100644
---- a/pkgs/by-name/ra/radicale/package.nix
-+++ b/pkgs/by-name/ra/radicale/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "radicale";
--  version = "3.7.8";
-+  version = "3.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Kozea";
-     repo = "Radicale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yANC2XD1DXjjb/FTl8zgdd0XnINkcokIo6dVcrDWGEw=";
-+    hash = "sha256-xeNiLbh2/OsivbQ9RKGCqqs/VPpBtEjj4sqXcQ9p9pw=";
-   };
- 
-   build-system = with python3.pkgs; [
-@@ -30,6 +30,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
-       pika
-       requests
-       ldap3
-+      python-pam
-     ]
-     ++ libpass.optional-dependencies.argon2
-     ++ libpass.optional-dependencies.bcrypt;
+  :white_check_mark: 3 packages built:
+
+- google-chrome
+- google-chrome.passthru.tests.version
+- netflix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- google-chrome
+- google-chrome.passthru.tests.version
+- netflix
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- google-chrome
+- google-chrome.passthru.tests.version
+- netflix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- google-chrome
+- google-chrome.passthru.tests.version
+- netflix
