@@ -1,49 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emscripten: 6.0.8 -> 6.0.9
-Date: Thu, 03 Sep 2026 10:29:29 +0000
-Message-ID: <559482.patch.3421ee0fa684@nixpkgs.nixlore.dev>
-In-Reply-To: <559482@nixpkgs.nixlore.dev>
-References: <559482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jenkins: 2.568.2 -> 2.568.3
+Date: Thu, 03 Sep 2026 10:30:52 +0000
+Message-ID: <559202.c5524341129@nixpkgs.nixlore.dev>
+In-Reply-To: <559202@nixpkgs.nixlore.dev>
+References: <559202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559482/commits/3421ee0fa684ee286d65a8b96379172f404be044
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559202#issuecomment-5524341129
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/emscripten/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/development/compilers/emscripten/default.nix b/pkgs/development/compilers/emscripten/default.nix
-index 25dc6e1cc03b..269b5af10df4 100644
---- a/pkgs/development/compilers/emscripten/default.nix
-+++ b/pkgs/development/compilers/emscripten/default.nix
-@@ -22,7 +22,7 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "emscripten";
--  version = "6.0.8";
-+  version = "6.0.9";
- 
-   llvmEnv = symlinkJoin {
-     name = "emscripten-llvm-${version}";
-@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
-     name = "emscripten-node-modules-${version}";
-     inherit pname version src;
- 
--    npmDepsHash = "sha256-kvWxM0Omq5y6y3vuwFs2Tb2/u9AAwxvmBJWeVhAQagk=";
-+    npmDepsHash = "sha256-t0ekoKE9LQk6an4Sk51IOqKBOSmA7sbnoYLsOlsEZIo=";
- 
-     dontBuild = true;
- 
-@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "emscripten-core";
-     repo = "emscripten";
--    hash = "sha256-e8wPF4VPIkOGXHPVvTPgAjAVn5kLLmigSO4keh48lBI=";
-+    hash = "sha256-zfNbudFzII/nc0oyojalEaVppSWbCg7v1yiM7ENYQSE=";
-     rev = version;
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
