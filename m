@@ -1,15 +1,15 @@
-From: "willfish" <willfish@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forte: init at 1.1.0
-Date: Wed, 02 Sep 2026 15:07:24 +0000
-Message-ID: <552583.closed.1788361644@nixpkgs.nixlore.dev>
-In-Reply-To: <552583@nixpkgs.nixlore.dev>
-References: <552583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
+Date: Thu, 03 Sep 2026 18:18:07 +0000
+Message-ID: <552662.c5530160202@nixpkgs.nixlore.dev>
+In-Reply-To: <552662@nixpkgs.nixlore.dev>
+References: <552662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552583
-X-GitHub-Login: willfish
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#issuecomment-5530160202
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@ShamrockLee Are you happy with this as a final state / since there has been no other movement over the last week, do you mind if it gets merged?
