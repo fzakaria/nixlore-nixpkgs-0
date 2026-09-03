@@ -1,12 +1,12 @@
 From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/opengist: init; opengist: add git to path
-Date: Thu, 03 Sep 2026 09:55:57 +0000
-Message-ID: <555141.rc3923311393@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 09:57:01 +0000
+Message-ID: <555141.rc3923319851@nixpkgs.nixlore.dev>
 In-Reply-To: <555141.rc3922489705@nixpkgs.nixlore.dev>
 References: <555141@nixpkgs.nixlore.dev> <555141.rc3922489705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555141#discussion_r3923311393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555141#discussion_r3923319851
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,14 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  config = mkIf cfg.enable {
 > +    systemd.services.opengist = {
 
-No, it would be
-
-```nix
-{
-  process.argv = [
-    # launch the process
-  ];
-} // lib.optionalAttrs ( options ? systemd) {
-  # systemd config
-}
-```
+`environmentFile` is tricky if there are secrets - otherwise we can wrap the opengist package and source the `environmentFile`.
