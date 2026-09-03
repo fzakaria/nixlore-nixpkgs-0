@@ -1,42 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-critic: 0.14.4 -> 0.15.0
-Date: Thu, 03 Sep 2026 16:52:13 +0000
-Message-ID: <559591.patch.2db51a960d9f@nixpkgs.nixlore.dev>
-In-Reply-To: <559591@nixpkgs.nixlore.dev>
-References: <559591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
+Date: Thu, 03 Sep 2026 16:53:29 +0000
+Message-ID: <559579.c5529114737@nixpkgs.nixlore.dev>
+In-Reply-To: <559579@nixpkgs.nixlore.dev>
+References: <559579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559591/commits/2db51a960d9f9c6649bdd9c401de836923eca9f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559579#issuecomment-5529114737
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-critic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/go-critic/package.nix b/pkgs/by-name/go/go-critic/package.nix
-index af6de6fbfc9d..344c305cf31e 100644
---- a/pkgs/by-name/go/go-critic/package.nix
-+++ b/pkgs/by-name/go/go-critic/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-critic";
--  version = "0.14.4";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "go-critic";
-     repo = "go-critic";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-RrofJ2/IsndBYvGZLlMbz7kZUGtMOwM4kGrzAiAk0Qs=";
-+    hash = "sha256-fR5wWZyBJ0pnKsWkgvFUOqzZ5L+8AgdcGNMbpj+nhyQ=";
-   };
- 
--  vendorHash = "sha256-2tzBJI2d9/EY1lPgJDrOGfgh8dz2bYwP5kWifJ46a8I=";
-+  vendorHash = "sha256-o7je2efcEr6nQV+u/zlzVLS1+Pozx2sPCbCZIT5NIIM=";
- 
-   subPackages = [
-     "cmd/gocritic"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559579`
+Commit: `68b08c96bbac2010d89339edc911dadd427add40`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 17 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-appintegrations
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-mgn
+- python313Packages.mypy-boto3-mwaa
+- python313Packages.mypy-boto3-sagemaker
+- python313Packages.mypy-boto3-sagemaker-featurestore-runtime
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-appintegrations
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-medialive
+- python314Packages.mypy-boto3-mgn
+- python314Packages.mypy-boto3-mwaa
+- python314Packages.mypy-boto3-sagemaker
+- python314Packages.mypy-boto3-sagemaker-featurestore-runtime
