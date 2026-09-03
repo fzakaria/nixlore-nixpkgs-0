@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "psmedianator" <psmedianator@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] treewide: Mark packages with EOL vendored Electron as insecure
-Date: Wed, 02 Sep 2026 20:47:38 +0000
-Message-ID: <552746.closed.1788382058@nixpkgs.nixlore.dev>
-In-Reply-To: <552746@nixpkgs.nixlore.dev>
-References: <552746@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: hdmi_cec component does not work
+Date: Thu, 03 Sep 2026 01:38:17 +0000
+Message-ID: <552855.c5518996356@nixpkgs.nixlore.dev>
+In-Reply-To: <552855@nixpkgs.nixlore.dev>
+References: <552855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552746
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552855#issuecomment-5518996356
+X-GitHub-Login: psmedianator
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi @aanderse @cpages @dschrempf @nvmd @minijackson @peterhoeg @fabaff, do you have any thoughts how to fix this? I have created PR to fix `home-assistant` systemd service access to cec devices. Next step would be to resolve `libcec` python bindings situation, but as I said above I'm not sure how to go about it.
