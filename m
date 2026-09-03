@@ -1,24 +1,64 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] firefox/wrapper: add appDataDir argument
-Date: Thu, 03 Sep 2026 00:24:33 +0000
-Message-ID: <559332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox/wrapper: add appDataDir argument
+Date: Thu, 03 Sep 2026 00:24:34 +0000
+Message-ID: <559332.patch.caa9521ebd80@nixpkgs.nixlore.dev>
+In-Reply-To: <559332@nixpkgs.nixlore.dev>
+References: <559332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559332/commits/caa9521ebd804c1526b5f6a0dfd841c336afe8a5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #556611.
+This is immediately helpful on MacOS 27+ where access to default datadir
+is now restricted to apps that are signed by Mozilla.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Moving datadir to a new location implies a completely new profile will
+be created, unless users migrate their datadirs from the default
+location to the new one. Nixpkgs derivation cannot execute this
+migration for the users, nor it includes any tools to help with it. For
+this reason, users on 27+ will have to explicitly opt-in their firefox
+to use a new location, potentially also migrating their existing
+datadir beforehand.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+I expect Home Manager programs.firefox module to allow to set the
+argument to:
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+${cfg.home.homeDirectory}/Library/Application Support/org.nixos.firefox
 
+Other package consumers are advised to use the same directory for
+portability reasons.
+
+Fixes #535123
+
+(cherry picked from commit 2452ba690cfa131ce5bb55b2974b99a01ac94709)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559332
-base-commit: ab9c5360ae1bc90dd9be55ebd8cbcdcba9e99c30
+ pkgs/applications/networking/browsers/firefox/wrapper.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+index 9d08133aa610..9631e5ed0773 100644
+--- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
++++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+@@ -72,6 +72,7 @@ let
+       pkcs11Modules ? [ ],
+       useGlvnd ? (!isDarwin),
+       cfg ? config.${applicationName} or { },
++      appDataDir ? null,
+ 
+       ## Following options are needed for extra prefs & policies
+       # For more information about anti tracking (german website)
+@@ -341,6 +342,11 @@ let
+         "MOZ_ALLOW_DOWNGRADE"
+         "1"
+       ]
++      ++ lib.optionals (appDataDir != null) [
++        "--set"
++        "MOZ_APP_DATA"
++        appDataDir
++      ]
+       ++ lib.optionals (!isDarwin) [
+         "--suffix"
+         "GTK_PATH"
