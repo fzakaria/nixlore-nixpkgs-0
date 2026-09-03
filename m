@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kulala-core: 0.30.0 -> 0.31.1
-Date: Tue, 01 Sep 2026 13:52:57 +0000
-Message-ID: <550384.closed.1788270777@nixpkgs.nixlore.dev>
-In-Reply-To: <550384@nixpkgs.nixlore.dev>
-References: <550384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.voip-utils: 0.4.0 -> 0.4.3
+Date: Thu, 03 Sep 2026 04:02:04 +0000
+Message-ID: <550276.merged.1788408124@nixpkgs.nixlore.dev>
+In-Reply-To: <550276@nixpkgs.nixlore.dev>
+References: <550276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550384
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550276
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into wip-home-assistant as 3b9af53a2221cdd6e6e63ed5e18998e874fdfdfc.
