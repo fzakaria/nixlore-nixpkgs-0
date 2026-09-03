@@ -1,17 +1,29 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wdotool: init at 0.5.3
-Date: Thu, 03 Sep 2026 18:43:22 +0000
-Message-ID: <559597.r5105560755@nixpkgs.nixlore.dev>
-In-Reply-To: <559597@nixpkgs.nixlore.dev>
-References: <559597@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 18:44:43 +0000
+Message-ID: <559597.rc3927619544@nixpkgs.nixlore.dev>
+In-Reply-To: <559597.patch.3f7b95432231@nixpkgs.nixlore.dev>
+References: <559597@nixpkgs.nixlore.dev> <559597.patch.3f7b95432231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559597#pullrequestreview-5105560755
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559597#discussion_r3927619544
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/wd/wdotool/package.nix b/pkgs/by-name/wd/wdotool/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-0sifatYl+aGX+on2mXlMJg7/zKjpORNV3pEv9ZcdZZI=";
+> +
+> +  cargoBuildFlags = [ "--package=wdotool" ];
+> +  cargoTestFlags = finalAttrs.cargoBuildFlags;
+> +
+> +  strictDeps = true;
 
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+```suggestion
+```
+This is the default set by `buildRustPackage`, but it's not a big deal to say it explicitly.
