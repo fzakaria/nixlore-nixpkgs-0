@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebuilderd: 0.27.0 -> 0.28.0
-Date: Thu, 03 Sep 2026 12:45:16 +0000
-Message-ID: <559382.merged.1788439516@nixpkgs.nixlore.dev>
-In-Reply-To: <559382@nixpkgs.nixlore.dev>
-References: <559382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [nixos-26.05] dokuwiki: 2026-07-14a -> 2026-07-14c
+Date: Thu, 03 Sep 2026 12:45:36 +0000
+Message-ID: <559319.merged.1788439536@nixpkgs.nixlore.dev>
+In-Reply-To: <559319@nixpkgs.nixlore.dev>
+References: <559319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559382
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559319
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dc3d9ec5c5ce69868ad638a1903862eca00941b9.
+Merged into release-26.05 as d59375b921846d5bfa442ac237ec2e6468cecb87.
