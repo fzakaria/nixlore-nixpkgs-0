@@ -1,99 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pidginPackages.purple-xmpp-http-upload: drop
-Date: Thu, 03 Sep 2026 06:36:36 +0000
-Message-ID: <559392.patch.8e46c2c88ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <559392@nixpkgs.nixlore.dev>
-References: <559392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-neb: drop
+Date: Thu, 03 Sep 2026 06:37:04 +0000
+Message-ID: <559393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559392/commits/8e46c2c88ae35dc934e3ca066007038addc43584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559393
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream declared it unmaintained: https://github.com/Junker/purple-xmpp-http-upload/commit/940c79c05f4f713336322fa346ec9a3dc3d79271
----
- .../pidgin/pidgin-plugins/default.nix         |  3 +-
- .../purple-xmpp-http-upload/default.nix       | 38 -------------------
- pkgs/top-level/aliases.nix                    |  2 +-
- 3 files changed, 2 insertions(+), 41 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
+Upstream discontinued it: https://github.com/matrix-org/go-neb
 
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-index 47cac9288547..3df7a5e23cf8 100644
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/default.nix
-@@ -48,8 +48,6 @@ lib.makeScope newScope (
- 
-     purple-slack = callPackage ./purple-slack { };
- 
--    purple-xmpp-http-upload = callPackage ./purple-xmpp-http-upload { };
--
-   }
-   // lib.optionalAttrs config.allowAliases {
-     tdlib-purple = throw "'pidginPackages.tdlib-purple' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-@@ -62,5 +60,6 @@ lib.makeScope newScope (
-     purple-facebook = throw "'pidginPackages.purple-facebook' has been removed as it is unmaintained and doesn't support e2ee enforced by facebook.";
-     pidgin-opensteamworks = throw "'pidginPackages.pidgin-opensteamworks' has been removed as it is unmaintained and no longer works with Steam.";
-     purple-vk-plugin = throw "'pidginPackages.purple-vk-plugin' has been removed as upstream repository was deleted and no active forks are found.";
-+    purple-xmpp-http-upload = throw "'pidginPackages.purple-xmpp-http-upload' has been removed because it is no longer maintained upstream."; # Added 2026-09-02
-   }
- )
-diff --git a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix b/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
-deleted file mode 100644
-index 228e0d3cd537..000000000000
---- a/pkgs/applications/networking/instant-messengers/pidgin/pidgin-plugins/purple-xmpp-http-upload/default.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  pidgin,
--  glib,
--  libxml2,
--}:
--
--stdenv.mkDerivation {
--  pname = "purple-xmpp-upload";
--  version = "unstable-2021-11-04";
--
--  src = fetchFromGitHub {
--    owner = "Junker";
--    repo = "purple-xmpp-http-upload";
--    rev = "f370b4a2c474c6fe4098d929d8b7c18aeba87b6b";
--    sha256 = "0n05jybmibn44xb660p08vrrbanfsyjn17w1xm9gwl75fxxq8cdc";
--  };
--
--  buildInputs = [
--    pidgin
--    glib
--    libxml2
--  ];
--
--  installPhase = ''
--    install -Dm644 -t $out/lib/purple-2 jabber_http_file_upload.so
--  '';
--
--  meta = {
--    homepage = "https://github.com/Junker/purple-xmpp-http-upload";
--    description = "HTTP File Upload plugin for libpurple (XMPP Protocol XEP-0363)";
--    license = lib.licenses.gpl3;
--    platforms = lib.platforms.linux;
--    maintainers = with lib.maintainers; [ emmanuelrosa ];
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 35cbb274e051..7e8c76013625 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2099,7 +2099,7 @@ mapAliases {
-   purple-plugin-pack = throw "'purple-plugin-pack' has been renamed to/replaced by 'pidginPackages.purple-plugin-pack'"; # Converted to throw 2025-10-27
-   purple-slack = throw "'purple-slack' has been renamed to/replaced by 'pidginPackages.purple-slack'"; # Converted to throw 2025-10-27
-   purple-vk-plugin = throw "'purple-vk-plugin' has been removed as upstream repository was deleted and no active forks are found."; # Added 2025-09-17
--  purple-xmpp-http-upload = throw "'purple-xmpp-http-upload' has been renamed to/replaced by 'pidginPackages.purple-xmpp-http-upload'"; # Converted to throw 2025-10-27
-+  purple-xmpp-http-upload = throw "'purple-xmpp-http-upload' has been removed because it is no longer maintained upstream."; # Added 2026-09-02
-   pyca = throw "'pyca' was removed, because it was hard to maintain and not required by anything"; # Added 2026-07-31
-   pyCA = warnAlias "'pyCA' was renamed to 'pyca'" pyca; # Added 2026-02-12
-   pylint-exit = throw "'pylint-exit' was removed as it dependent on m2r which was removed."; # Added 2026-05-27
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559393
+base-commit: d14558125f7d7e6462e4587719699729a54da124
