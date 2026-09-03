@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "sebastienrousseau" <sebastienrousseau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] peertube: 8.2.3 -> 8.2.4; add update script
-Date: Thu, 03 Sep 2026 19:27:47 +0000
-Message-ID: <559624.c5530997249@nixpkgs.nixlore.dev>
-In-Reply-To: <559624@nixpkgs.nixlore.dev>
-References: <559624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noya-cli: init at 0.0.31
+Date: Thu, 03 Sep 2026 19:29:13 +0000
+Message-ID: <559604.c5531013703@nixpkgs.nixlore.dev>
+In-Reply-To: <559604@nixpkgs.nixlore.dev>
+References: <559604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559624#issuecomment-5530997249
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559604#issuecomment-5531013703
+X-GitHub-Login: sebastienrousseau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Rewritten to follow the template, thanks.
