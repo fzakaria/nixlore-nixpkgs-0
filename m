@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages.cudnn-frontend: 1.27.0 -> 1.28.0
-Date: Thu, 03 Sep 2026 16:01:50 +0000
-Message-ID: <559014.merged.1788451310@nixpkgs.nixlore.dev>
-In-Reply-To: <559014@nixpkgs.nixlore.dev>
-References: <559014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyrate-limiter: 4.4.0 -> 4.5.0
+Date: Thu, 03 Sep 2026 17:27:22 +0000
+Message-ID: <559021.r5104883106@nixpkgs.nixlore.dev>
+In-Reply-To: <559021@nixpkgs.nixlore.dev>
+References: <559021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559014
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559021#pullrequestreview-5104883106
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcbaf796f4fb83327147bb31ee56e673c78d5a62.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
