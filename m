@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harfbuzz: 13.2.1 -> 14.5.0
-Date: Wed, 02 Sep 2026 16:21:20 +0000
-Message-ID: <524641.c5512760065@nixpkgs.nixlore.dev>
-In-Reply-To: <524641@nixpkgs.nixlore.dev>
-References: <524641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: enable RDMA for all supported platforms
+Date: Thu, 03 Sep 2026 09:08:39 +0000
+Message-ID: <524657.c5523360231@nixpkgs.nixlore.dev>
+In-Reply-To: <524657@nixpkgs.nixlore.dev>
+References: <524657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524641#issuecomment-5512760065
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524657#issuecomment-5523360231
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7497
+This makes perless NixOS systems very annoying because now perl is in everything that uses iptables. I don't think we should enable this in the normal libpcap. If anything this should've been a separate variant of the library.
