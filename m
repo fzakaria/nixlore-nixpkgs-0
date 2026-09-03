@@ -1,17 +1,15 @@
-From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkycap: init at v26.9.6
-Date: Thu, 03 Sep 2026 19:32:04 +0000
-Message-ID: <558841.c5531047094@nixpkgs.nixlore.dev>
-In-Reply-To: <558841@nixpkgs.nixlore.dev>
-References: <558841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mayavi: drop libsForQt5.callPackage
+Date: Thu, 03 Sep 2026 20:50:05 +0000
+Message-ID: <558936.merged.1788468605@nixpkgs.nixlore.dev>
+In-Reply-To: <558936@nixpkgs.nixlore.dev>
+References: <558936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558841#issuecomment-5531047094
-X-GitHub-Login: bitbloxhub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558936
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> initially vibecoded (qwen3.8-27B)
-
-The commit should probably have an `Assisted-by:` trailer then, see the [AI Policy](https://github.com/NixOS/nixpkgs/blob/8d9500f3d1311d5251a72d67f0ffb4ac313cac6b/CONTRIBUTING.md#transparency).
+Merged into master as 869b949b7968f2f042ac854a9c125306f4f2c99f.
