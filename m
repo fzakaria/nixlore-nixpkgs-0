@@ -1,179 +1,105 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "zariel" <zariel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gcr*: add explicit version suffix to attr, enable structuredAttrs
-Date: Thu, 03 Sep 2026 22:12:14 +0000
-Message-ID: <559662.c5532816311@nixpkgs.nixlore.dev>
-In-Reply-To: <559662@nixpkgs.nixlore.dev>
-References: <559662@nixpkgs.nixlore.dev>
+Subject: Build failure: python314Packages.pyqt5
+Date: Thu, 03 Sep 2026 22:12:40 +0000
+Message-ID: <559671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559662#issuecomment-5532816311
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559671
+X-GitHub-Login: zariel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 559662 --additional-package nixosTests.gnome`
-Commit: `bb7f06803a8c843026e982cfb62c3cbc03893063`
+### Steps to reproduce
+
+  1. On `x86_64-linux`, build PyQt5 from the revision above:
+
+`nix build --no-link 'github:NixOS/nixpkgs/9387b3fcc0c23c86661636da63faabad4235a0a6#python314Packages.pyqt5'`
+
+  2. The build fails while generating the `PyQt5.QtCore` bindings.
+
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/344246066
+
+### Relevant log output
+
+```console
+This is the GPL version of PyQt 5.15.10 for Python 3.14.7 on linux.
+
+Generating the QtCore bindings...
+
+_in_process.py: ABI v12 is being targeted but the PyQt5.QtCore module doesn't support it
+
+ERROR Backend subprocess exited when trying to invoke build_wheel
+```
+
+### Additional context
+
+The nixpkgs expression currently exposes PyQt5 5.15.10 for Python 3.14 and does not mark it as broken.
+
+PyQt5 is not a direct dependency of the application I was installing. It is pulled in through this dependency chain:
+
+```
+qmk 1.2.0
+└── avrdude 8.2
+  └── TeXLive documentation dependencies
+      └── asymptote 3.09
+          └── Python 3.14 environment
+              └── PyQt5 5.15.10
+```
+
+The original system build fails because `qmk` is present in the system package list. The Qt/OpenGL configuration checks complete
+successfully; the failure occurs during SIP/PyQt binding generation.
+
+This appears related to the open [tracking issue for Python 3.14 failures](https://github.com/NixOS/nixpkgs/issues/475732), although PyQt5 is not currently listed there.
+
+Upstream's [PyQt 5.15.10 release notes](https://riverbankcomputing.com/news/PyQt_v5.15.10_Released) state that this release added Python 3.12 support. The nixpkgs package source is [here](https://github.com/NixOS/nixpkgs/blob/9387b3fcc0c23c86661636da63faabad4235a0a6/pkgs/development/python-modules/pyqt/5.x.nix).
+
+
+
+### System metadata
+
+- system: `x86_64-linux`
+- host OS: `NixOS 26.11 (Zokor), 26.11.20260829.e8be781`
+- kernel: `Linux 7.2.2`
+- multi-user?: `no`
+- sandbox: `yes`
+- Nix: `nix-env (Nix) 2.34.8`
+- flake nixpkgs input: `9387b3fcc0c23c86661636da63faabad4235a0a6`
+
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- xmonad-log-applet
 
-  :fast_forward: 2 packages blacklisted:
+### I assert that this issue is relevant for Nixpkgs
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-  :white_check_mark: 1 test built:
+### Is this issue important to you?
 
-- nixosTests.gnome
+Add a :+1: [reaction] to [issues you find important].
 
-  :white_check_mark: 140 packages built:
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-- adapta-gtk-theme
-- almanah
-- ayatana-indicator-datetime
-- ayatana-indicator-session
-- beyond-identity
-- bitwarden-desktop
-- bubblemail
-- budgie-analogue-clock-applet
-- budgie-control-center
-- budgie-desktop
-- budgie-desktop-with-plugins
-- budgie-gsettings-overrides
-- budgie-session
-- budgie-systemmonitor-applet
-- budgie-user-indicator-redux
-- calls
-- cheese
-- cinnamon
-- cinnamon-control-center
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- devtoolbox
-- endeavour
-- epiphany
-- evolution
-- evolution-data-server
-- evolution-data-server-gtk4
-- evolution-ews
-- evolutionWithPlugins
-- field-monitor
-- folks
-- gcr_3
-- gcr_4
-- geary
-- github-desktop
-- gnome-applets
-- gnome-browser-connector
-- gnome-calendar
-- gnome-contacts
-- gnome-control-center
-- gnome-disk-utility
-- gnome-flashback
-- gnome-initial-setup
-- gnome-keyring
-- gnome-music
-- gnome-notes
-- gnome-online-accounts
-- gnome-online-accounts-gtk
-- gnome-panel
-- gnome-panel-with-modules
-- gnome-session
-- gnome-settings-daemon
-- gnome-settings-daemon48
-- gnome-shell
-- gnome-tweaks
-- gnome.gvfs
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gpaste
-- grilo-plugins
-- htb-toolkit
-- libcryptui
-- libmsgraph
-- libnma
-- libnma-gtk4
-- lomiri.lomiri
-- lomiri.lomiri-history-service
-- lomiri.lomiri-session
-- lomiri.lomiri-telephony-service
-- marble-shell-theme
-- mutter
-- mutter48
-- nemo-seahorse
-- networkmanager-fortisslvpn
-- networkmanager-iodine
-- networkmanager-l2tp
-- networkmanager-openconnect
-- networkmanager-openvpn
-- networkmanager-ssh
-- networkmanager-sstp
-- networkmanager-strongswan
-- networkmanager-vpnc
-- networkmanagerapplet
-- pan
-- pantheon-tweaks
-- pantheon.elementary-calendar
-- pantheon.elementary-capnet-assist
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-mail
-- pantheon.elementary-monitor
-- pantheon.elementary-onboarding
-- pantheon.elementary-session-settings
-- pantheon.elementary-settings-daemon
-- pantheon.elementary-shortcut-overlay
-- pantheon.elementary-tasks
-- pantheon.epiphany
-- pantheon.gala
-- pantheon.pantheon-agent-polkit
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-network
-- pantheon.switchboard-plug-onlineaccounts
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-- phoc
-- phosh
-- phosh-mobile-settings
-- pinentry-all
-- pinentry-gnome3
-- planify
-- seahorse
-- shotwell
-- stamp
-- streamcontroller
-- surf
-- surf-display
-- themechanger
-- totem
-- valent
-- wingpanel-indicator-namarupa
-- xdg-desktop-portal-gtk
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/559671
