@@ -1,53 +1,93 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] gvfs: 1.60.3 -> 1.61.91
-Date: Thu, 03 Sep 2026 11:49:17 +0000
-Message-ID: <559510.patch.9eb83e126693@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] libadwaita: 1.9.3 -> 1.10.beta.1
+Date: Thu, 03 Sep 2026 11:49:18 +0000
+Message-ID: <559510.patch.5aa24669b9b6@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/9eb83e126693621ed87e291b8cce6d9699e4fbce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/5aa24669b9b6203f622366dd8cd366a06ea1ed3d
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gvfs/-/compare/1.60.3...1.61.91
+https://gitlab.gnome.org/GNOME/libadwaita/-/compare/1.9.3...1.10.beta.1
 ---
- pkgs/by-name/gv/gvfs/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/li/libadwaita/package.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/gv/gvfs/package.nix b/pkgs/by-name/gv/gvfs/package.nix
-index b681e59170e0..7bd89159e70e 100644
---- a/pkgs/by-name/gv/gvfs/package.nix
-+++ b/pkgs/by-name/gv/gvfs/package.nix
-@@ -17,7 +17,6 @@
-   polkit,
-   libgphoto2,
-   avahi,
--  libarchive,
-   fuse3,
-   libcdio,
-   libxml2,
-@@ -46,11 +45,11 @@
+diff --git a/pkgs/by-name/li/libadwaita/package.nix b/pkgs/by-name/li/libadwaita/package.nix
+index c158da4ee9af..9a056354e547 100644
+--- a/pkgs/by-name/li/libadwaita/package.nix
++++ b/pkgs/by-name/li/libadwaita/package.nix
+@@ -1,15 +1,16 @@
+ {
+   lib,
+   stdenv,
+-  fetchFromGitLab,
++  fetchurl,
+   gi-docgen,
++  glibcLocalesUtf8,
+   meson,
++  ministream,
+   ninja,
+   pkg-config,
+   sassc,
+   vala,
+   gobject-introspection,
+-  appstream,
+   fribidi,
+   glib,
+   gtk4,
+@@ -23,7 +24,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gvfs";
--  version = "1.60.3";
-+  version = "1.61.91";
+   pname = "libadwaita";
+-  version = "1.9.3";
++  version = "1.10.beta.1";
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/gvfs/${lib.versions.majorMinor finalAttrs.version}/gvfs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-TLIdURwuKVEamfOhk96qkUqLt9njciKGc8awha/2P0s=";
-+    hash = "sha256-S1VhWzUfZBg+Y2gAzUXaDA2Slf6DnHOwl6GXLXqHGOI=";
+   outputs = [
+     "out"
+@@ -32,12 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+   outputBin = "devdoc"; # demo app
+ 
+-  src = fetchFromGitLab {
+-    domain = "gitlab.gnome.org";
+-    owner = "GNOME";
+-    repo = "libadwaita";
+-    tag = finalAttrs.version;
+-    hash = "sha256-1V3L10YgRnOoJud/lybfSj2AYOY0kRAJdfamJg+S1fo=";
++  src = fetchurl {
++    url = "mirror://gnome/sources/libadwaita/${lib.versions.majorMinor finalAttrs.version}/libadwaita-${finalAttrs.version}.tar.xz";
++    hash = "sha256-rthyFmnYqg1nPmZkivhg0K8fow4+q1Mlko6Rd8skRTQ=";
    };
  
-   patches = [
-@@ -81,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
-     dbus
-     libgphoto2
-     avahi
--    libarchive
-     libimobiledevice
-     libbluray
-     libnfs
+   depsBuildBuild = [
+@@ -63,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
+-    appstream
++    ministream
+     fribidi
+   ];
+ 
+@@ -73,6 +71,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   nativeCheckInputs = [
+     adwaita-icon-theme
++    glibcLocalesUtf8
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+     xvfb-run
+@@ -128,7 +127,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${finalAttrs.src.tag}/NEWS";
++    changelog = "https://gitlab.gnome.org/GNOME/libadwaita/-/blob/${finalAttrs.version}/NEWS";
+     description = "Library to help with developing UI for mobile devices using GTK/GNOME";
+     mainProgram = "adwaita-1-demo";
+     homepage = "https://gitlab.gnome.org/GNOME/libadwaita";
