@@ -1,15 +1,17 @@
 From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glean: fix package metadata and maintainer entry
-Date: Thu, 03 Sep 2026 16:14:56 +0000
-Message-ID: <558751.c5528631632@nixpkgs.nixlore.dev>
-In-Reply-To: <558751@nixpkgs.nixlore.dev>
-References: <558751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dfdisk: init at 0.1.2
+Date: Thu, 03 Sep 2026 16:17:49 +0000
+Message-ID: <558725.c5528668167@nixpkgs.nixlore.dev>
+In-Reply-To: <558725@nixpkgs.nixlore.dev>
+References: <558725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558751#issuecomment-5528631632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558725#issuecomment-5528668167
 X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can just reapply it, or open a new one. Either way is fine.
+Why did you modify the PR template? Please do not to that. 
+
+Please both read all the listed guidelines in the template, (they are there for a reason!) and reapply the template. Re-open the PR when you have done so, and a reviewer will get to your PR when they are able to. Thank you.
