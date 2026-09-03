@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.beancount-black: 1.0.5 -> 1.0.6
-Date: Thu, 03 Sep 2026 12:39:00 +0000
-Message-ID: <559518.patch.b20e26e2c8ab@nixpkgs.nixlore.dev>
-In-Reply-To: <559518@nixpkgs.nixlore.dev>
-References: <559518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rebuilderd: 0.27.0 -> 0.28.0
+Date: Thu, 03 Sep 2026 12:39:21 +0000
+Message-ID: <559382.c5525885428@nixpkgs.nixlore.dev>
+In-Reply-To: <559382@nixpkgs.nixlore.dev>
+References: <559382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559518/commits/b20e26e2c8ab9248b040bf9b5148e16b2e53be7f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559382#issuecomment-5525885428
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/beancount-black/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/beancount-black/default.nix b/pkgs/development/python-modules/beancount-black/default.nix
-index 91f9bc12a3b1..10b7ffa7481c 100644
---- a/pkgs/development/python-modules/beancount-black/default.nix
-+++ b/pkgs/development/python-modules/beancount-black/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "beancount-black";
--  version = "1.0.5";
-+  version = "1.0.6";
- 
-   pyproject = true;
- 
-@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "LaunchPlatform";
-     repo = "beancount-black";
-     tag = finalAttrs.version;
--    hash = "sha256-vo11mlgDhyc8YFnULJ4AFrANWmGpAMNX5jJ6QaUNqk0=";
-+    hash = "sha256-fi6HCPgjQUC2PDYlpcB9rDDzDJ6wb1GyVNQWnx92hkA=";
-   };
- 
-   buildInputs = [ poetry-core ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559382`
+Commit: [`a074f1f9de94017cd90706bf593d66d6871c3d20`](https://github.com/NixOS/nixpkgs/commit/a074f1f9de94017cd90706bf593d66d6871c3d20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a074f1f9de94017cd90706bf593d66d6871c3d20..pull/559382/head))
+Merge: [`80497f1c5f26ea22f8919439d16613b3fab85811`](https://github.com/NixOS/nixpkgs/commit/80497f1c5f26ea22f8919439d16613b3fab85811)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/33755289871/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rebuilderd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rebuilderd
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rebuilderd
