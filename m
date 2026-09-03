@@ -1,37 +1,37 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] gnome-calendar: 50.0 -> 51.rc
-Date: Thu, 03 Sep 2026 11:48:54 +0000
-Message-ID: <559510.patch.41ef4a4f01ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] gnome-characters: 50.0 -> 51.rc
+Date: Thu, 03 Sep 2026 11:48:55 +0000
+Message-ID: <559510.patch.99e594f90499@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/41ef4a4f01ad00af6b68167953f7698544ed7149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/99e594f904999b1c76ee12bd3fd6f5ad11f03b46
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-calendar/-/compare/50.0...51.rc
+https://gitlab.gnome.org/GNOME/gnome-characters/-/compare/50.0...51.rc
 ---
- pkgs/by-name/gn/gnome-calendar/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-characters/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-calendar/package.nix b/pkgs/by-name/gn/gnome-calendar/package.nix
-index 9f76e9a89df2..1148df2b26bc 100644
---- a/pkgs/by-name/gn/gnome-calendar/package.nix
-+++ b/pkgs/by-name/gn/gnome-calendar/package.nix
-@@ -25,11 +25,11 @@
+diff --git a/pkgs/by-name/gn/gnome-characters/package.nix b/pkgs/by-name/gn/gnome-characters/package.nix
+index bd5822f9767c..e63e24a1092d 100644
+--- a/pkgs/by-name/gn/gnome-characters/package.nix
++++ b/pkgs/by-name/gn/gnome-characters/package.nix
+@@ -22,11 +22,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-calendar";
+   pname = "gnome-characters";
 -  version = "50.0";
 +  version = "51.rc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-calendar/${lib.versions.major finalAttrs.version}/gnome-calendar-${finalAttrs.version}.tar.xz";
--    hash = "sha256-S3XfBxpS2Y+zXmR9AYAwEp0k2QB3kNAkV3RsmGF66rA=";
-+    hash = "sha256-tOKrwiEOx0MDJxfeRlibHEgNIo06sfzJT+7v/FEICYE=";
+     url = "mirror://gnome/sources/gnome-characters/${lib.versions.major finalAttrs.version}/gnome-characters-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-QHBzTdY5swlL5Ge7BVpUYbL8MBzfyf7dy0po9HbtWq0=";
++    hash = "sha256-6V2nLsm6ZXmrEBMJy5uO5jUJQLZJEJOfQUjcGmDpAYw=";
    };
  
    nativeBuildInputs = [
