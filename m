@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dingtalk-workspace-cli: init at 1.0.64
-Date: Thu, 03 Sep 2026 06:47:34 +0000
-Message-ID: <557219.c5521722269@nixpkgs.nixlore.dev>
-In-Reply-To: <557219@nixpkgs.nixlore.dev>
-References: <557219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
+Date: Thu, 03 Sep 2026 08:18:53 +0000
+Message-ID: <557438.rc3922501158@nixpkgs.nixlore.dev>
+In-Reply-To: <557438.rc3916159384@nixpkgs.nixlore.dev>
+References: <557438@nixpkgs.nixlore.dev> <557438.rc3916159384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557219#issuecomment-5521722269
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3922501158
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/up/upbrr/package.nix b/pkgs/by-name/up/upbrr/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +        version
+> +        src
+> +        sourceRoot
+> +        ;
+> +      pnpm = pnpm_11;
+> +      fetcherVersion = 4;
+> +      hash = "sha256-eMpoFe+TfD1MVQM4JrXrfgc4MNjkeDT3GAVXJ8sbp/A=";
+> +    };
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7501
+I guess I can put it inside passthru, I was just following the pattern of the qui and autobrr packages.
