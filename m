@@ -1,27 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alberand" <alberand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] favirecon: 1.0.3 -> 1.0.4
-Date: Thu, 03 Sep 2026 19:42:31 +0000
-Message-ID: <559478.c5531167852@nixpkgs.nixlore.dev>
-In-Reply-To: <559478@nixpkgs.nixlore.dev>
-References: <559478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xfstests: add alberand as maintainer
+Date: Thu, 03 Sep 2026 19:44:16 +0000
+Message-ID: <559548.rc3928093354@nixpkgs.nixlore.dev>
+In-Reply-To: <559548.rc3927766594@nixpkgs.nixlore.dev>
+References: <559548@nixpkgs.nixlore.dev> <559548.rc3927766594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559478#issuecomment-5531167852
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559548#discussion_r3928093354
+X-GitHub-Login: alberand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 559478`
-Commit: `39dd65fefaacdbd1d0acb3a29aea990d63c2e19d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- favirecon
+Sure, done
