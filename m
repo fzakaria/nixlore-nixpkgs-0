@@ -1,53 +1,52 @@
-From: "kajusnau" <kajusnau@users.noreply.github.com>
+From: "Kajus Naujokaitis" <kajusn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tuned: 2.27.0 -> 2.28.0
-Date: Thu, 03 Sep 2026 08:24:51 +0000
-Message-ID: <559430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tuned: 2.27.0 -> 2.28.0
+Date: Thu, 03 Sep 2026 08:24:52 +0000
+Message-ID: <559430.patch.0e471a9b5ec5@nixpkgs.nixlore.dev>
+In-Reply-To: <559430@nixpkgs.nixlore.dev>
+References: <559430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559430/commits/0e471a9b5ec5c562937a858e42082b923eaee5d8
 X-GitHub-Login: kajusnau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Updated TuneD to 2.27.0 -> 2.28.0
-   Added substitution for hard-coded bash, grep, ls, and sed calls in the new [upstream test](https://github.com/redhat-performance/tuned/blob/a4907c9af9ea0a29f208b8f024465af16a7c9cbf/tests/unit/test_functions.py)
-- Dropped unused `tuna` and `pyperf` dependencies
-
-Changelog: https://github.com/redhat-performance/tuned/releases/tag/v2.28.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Kajus Naujokaitis <kajusn@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559430
-base-commit: a718ac06264a6eb180294b577aa9067c3f69e7e8
+ pkgs/by-name/tu/tuned/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/tu/tuned/package.nix b/pkgs/by-name/tu/tuned/package.nix
+index 53dcd7d20ea1..6fd6df17ac4b 100644
+--- a/pkgs/by-name/tu/tuned/package.nix
++++ b/pkgs/by-name/tu/tuned/package.nix
+@@ -26,7 +26,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tuned";
+-  version = "2.27.0";
++  version = "2.28.0";
+ 
+   outputs = [
+     "out"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "redhat-performance";
+     repo = "tuned";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PlF2T+EpveFkKPMU/6ZMXDO0q8Efzol4HJ4CX0wsBoY=";
++    hash = "sha256-WBQgtmlCbSUkeEtfYfCgf7kCCA9G+IZiWArOX9i/OH8=";
+   };
+ 
+   patches = [
+@@ -63,6 +63,10 @@ stdenv.mkDerivation (finalAttrs: {
+       $(find profiles/ -type f -executable -name '*.sh') \
+       --replace-warn "/usr/share" "$out/share" \
+       --replace-warn "/usr/lib" "$out/lib"
++
++    substituteInPlace tests/unit/test_functions.py \
++      --replace-fail "/bin/bash" "${stdenv.shell}" \
++      --replace-fail '"/bin/" + command' "shutil.which(command)"
+   '';
+ 
+   strictDeps = true;
