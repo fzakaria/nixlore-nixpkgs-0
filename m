@@ -1,17 +1,19 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuicr: 0.24.0 -> 0.25.0
-Date: Thu, 03 Sep 2026 13:38:56 +0000
-Message-ID: <559500.r5102611056@nixpkgs.nixlore.dev>
-In-Reply-To: <559500@nixpkgs.nixlore.dev>
-References: <559500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidginPackages.purple-xmpp-http-upload: drop
+Date: Thu, 03 Sep 2026 13:39:40 +0000
+Message-ID: <559392.r5102619169@nixpkgs.nixlore.dev>
+In-Reply-To: <559392@nixpkgs.nixlore.dev>
+References: <559392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559500#pullrequestreview-5102611056
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559392#pullrequestreview-5102619169
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Looks good to me.
+
+Reviewed-by: emmanuelrosa <emmanuelrosa@users.noreply.github.com>
