@@ -1,29 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] home-assistant: 2026.8.3 -> 2026.9.0
-Date: Thu, 03 Sep 2026 16:30:57 +0000
-Message-ID: <559280.rc3926553274@nixpkgs.nixlore.dev>
-In-Reply-To: <559280.patch.722e2e01d2b1@nixpkgs.nixlore.dev>
-References: <559280@nixpkgs.nixlore.dev> <559280.patch.722e2e01d2b1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidginPackages.purple-xmpp-http-upload: drop
+Date: Thu, 03 Sep 2026 16:31:18 +0000
+Message-ID: <559392.merged.1788453078@nixpkgs.nixlore.dev>
+In-Reply-To: <559392@nixpkgs.nixlore.dev>
+References: <559392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280#discussion_r3926553274
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559392
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix b/pkgs/servers/home-assistant/python-modules/gazetteer-matcher/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/OHF-Voice/gazetteer-matcher/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-> +    description = "Constraint-driven intent recognizer for Home Assistant voice commands";
-> +    homepage = "https://github.com/OHF-Voice/gazetteer-matcher";
-> +    license = lib.licenses.asl20;
-> +    mainProgram = "gazetteer-matcher";
-
-```suggestion
-    mainProgram = "gazetteer-match";
-```
+Merged into master as bf353dcdfcbeb3007e4b4accf248b3ccd477b11c.
