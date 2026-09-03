@@ -1,15 +1,29 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] peertube: 8.2.2 -> 8.2.3; add changelog
-Date: Thu, 03 Sep 2026 18:54:30 +0000
-Message-ID: <559615.c5530598202@nixpkgs.nixlore.dev>
-In-Reply-To: <559615@nixpkgs.nixlore.dev>
-References: <559615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dfdisk: init at 0.1.2
+Date: Thu, 03 Sep 2026 18:54:36 +0000
+Message-ID: <559587.rc3927698683@nixpkgs.nixlore.dev>
+In-Reply-To: <559587.patch.878d35faeef1@nixpkgs.nixlore.dev>
+References: <559587@nixpkgs.nixlore.dev> <559587.patch.878d35faeef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559615#issuecomment-5530598202
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559587#discussion_r3927698683
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/df/dfdisk/package.nix b/pkgs/by-name/df/dfdisk/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +        ]
+> +      }
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Modern forensic disk imaging, damaged media rescue and conversion CLI/TUI tool";
+> +    homepage = "https://github.com/tylerstyle/dfdisk";
+> +    changelog = "https://github.com/tylerstyle/dfdisk/releases/tag/v${version}";
+
+```suggestion
+    changelog = "https://github.com/tylerstyle/dfdisk/releases/tag/${finalAttrs.src.tag}";
+```
