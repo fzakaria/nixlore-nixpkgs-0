@@ -1,17 +1,15 @@
-From: "dwoffinden" <dwoffinden@users.noreply.github.com>
+From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.types-regex: 2026.7.19.20260720 -> 2026.8.31.20260901
-Date: Thu, 03 Sep 2026 07:05:48 +0000
-Message-ID: <559400.r5098841734@nixpkgs.nixlore.dev>
-In-Reply-To: <559400@nixpkgs.nixlore.dev>
-References: <559400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonora: init at 0.42.0
+Date: Thu, 03 Sep 2026 07:06:30 +0000
+Message-ID: <559258.c5521929690@nixpkgs.nixlore.dev>
+In-Reply-To: <559258@nixpkgs.nixlore.dev>
+References: <559258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559400#pullrequestreview-5098841734
-X-GitHub-Login: dwoffinden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559258#issuecomment-5521929690
+X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dwoffinden <dwoffinden@users.noreply.github.com>
+From what I've seen, the creator uses Nix/NixOS as well, wouldn't it make sense to ask him if he'd like to be a maintainer too?
