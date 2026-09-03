@@ -1,15 +1,19 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] freerdp: 3.30.0 -> 3.31.1
-Date: Thu, 03 Sep 2026 15:48:59 +0000
-Message-ID: <559527.merged.1788450539@nixpkgs.nixlore.dev>
-In-Reply-To: <559527@nixpkgs.nixlore.dev>
-References: <559527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gnustep: drop toolchain closure
+Date: Thu, 03 Sep 2026 15:49:15 +0000
+Message-ID: <559551.r5103974735@nixpkgs.nixlore.dev>
+In-Reply-To: <559551@nixpkgs.nixlore.dev>
+References: <559551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559527
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559551#pullrequestreview-5103974735
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f7988e9d4c6f027ec98c0939ed0f5ed155cbf766.
+Approved.
+
+Looking good, thank you!
+
+Reviewed-by: jceb <jceb@users.noreply.github.com>
