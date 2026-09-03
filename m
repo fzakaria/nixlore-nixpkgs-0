@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xfstests: add alberand as maintainer
-Date: Thu, 03 Sep 2026 22:11:13 +0000
-Message-ID: <559548.merged.1788473473@nixpkgs.nixlore.dev>
-In-Reply-To: <559548@nixpkgs.nixlore.dev>
-References: <559548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyzx: 0.10.5 -> 0.10.6
+Date: Thu, 03 Sep 2026 22:12:33 +0000
+Message-ID: <559329.r5107331235@nixpkgs.nixlore.dev>
+In-Reply-To: <559329@nixpkgs.nixlore.dev>
+References: <559329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559548
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559329#pullrequestreview-5107331235
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a9281684d8522d2f0c498f6d78745401c8f3f9a.
+Approved.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
