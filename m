@@ -1,39 +1,30 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fishPlugins.pure: add update script
-Date: Thu, 03 Sep 2026 07:49:25 +0000
-Message-ID: <559418.patch.84f4425e3686@nixpkgs.nixlore.dev>
-In-Reply-To: <559418@nixpkgs.nixlore.dev>
-References: <559418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amp-cli: 0.0.1787515258-g1cbe6b -> 0.0.1788367255-g70055c
+Date: Thu, 03 Sep 2026 07:49:38 +0000
+Message-ID: <559267.c5522415672@nixpkgs.nixlore.dev>
+In-Reply-To: <559267@nixpkgs.nixlore.dev>
+References: <559267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559418/commits/84f4425e36864b9ee9318ea57272bdac46dcd96b
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559267#issuecomment-5522415672
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/pure.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@keegancsmith wants to merge this PR.
 
-diff --git a/pkgs/shells/fish/plugins/pure.nix b/pkgs/shells/fish/plugins/pure.nix
-index 791d23d5279d..71e1d46c0740 100644
---- a/pkgs/shells/fish/plugins/pure.nix
-+++ b/pkgs/shells/fish/plugins/pure.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   git,
-   fishtape_3,
-+  nix-update-script,
- }:
- buildFishPlugin (finalAttrs: {
-   pname = "pure";
-@@ -25,6 +26,8 @@ buildFishPlugin (finalAttrs: {
-     fishtape tests/*.test.fish
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Pretty, minimal and fast Fish prompt, ported from zsh";
-     homepage = "https://github.com/pure-fish/pure";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
