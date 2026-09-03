@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diamond: 2.2.5 -> 2.2.6
-Date: Thu, 03 Sep 2026 16:34:18 +0000
-Message-ID: <559516.c5528878347@nixpkgs.nixlore.dev>
-In-Reply-To: <559516@nixpkgs.nixlore.dev>
-References: <559516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.shap: 0.50.0 -> 0.52.0; python3Packages.slicer: cleanup, fix
+Date: Thu, 03 Sep 2026 16:35:04 +0000
+Message-ID: <559496.rc3926587088@nixpkgs.nixlore.dev>
+In-Reply-To: <559496.patch.eb04e719954e@nixpkgs.nixlore.dev>
+References: <559496@nixpkgs.nixlore.dev> <559496.patch.eb04e719954e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559516#issuecomment-5528878347
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559496#discussion_r3926587088
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@debtquity wants to merge this PR.
+> diff --git a/pkgs/development/python-modules/shap/default.nix b/pkgs/development/python-modules/shap/default.nix
+> @@ -2,73 +2,81 @@
+> [...]
+>      slicer
+>      tqdm
+>    ];
+>  
+> -  pythonRelaxDeps = [
+> -    "numba"
+> -    "llvmlite"
+> -  ];
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+shap has a tendency to break often, perhaps we should leave these in?
