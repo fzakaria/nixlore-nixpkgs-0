@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] siyuan: 3.7.3 -> 3.8.2
-Date: Thu, 03 Sep 2026 18:22:00 +0000
-Message-ID: <556604.c5530206360@nixpkgs.nixlore.dev>
-In-Reply-To: <556604@nixpkgs.nixlore.dev>
-References: <556604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.7.0
+Date: Thu, 03 Sep 2026 18:46:39 +0000
+Message-ID: <556651.c5530504854@nixpkgs.nixlore.dev>
+In-Reply-To: <556651@nixpkgs.nixlore.dev>
+References: <556651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556604#issuecomment-5530206360
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556651#issuecomment-5530504854
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Should this also be packaged and added to the module?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3299
+Almost certainly yes
