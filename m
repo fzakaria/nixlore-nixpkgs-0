@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.4.87 -> 0.4.97
-Date: Thu, 03 Sep 2026 17:37:05 +0000
-Message-ID: <559598.merged.1788457025@nixpkgs.nixlore.dev>
-In-Reply-To: <559598@nixpkgs.nixlore.dev>
-References: <559598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.suntime: init at 1.4.0, python3Packages.pyopensprinkler: 0.7.19 -> 0.7.22, home-assistant-custom-components.opensprinkler: 1.6.1 -> 2.2.0
+Date: Thu, 03 Sep 2026 17:39:22 +0000
+Message-ID: <559596.c5529677531@nixpkgs.nixlore.dev>
+In-Reply-To: <559596@nixpkgs.nixlore.dev>
+References: <559596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559598
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559596#issuecomment-5529677531
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ffe61f98c2bd3271f51edd65dfe240c6b7e9cd8.
+Fixed. hass-opensprinkler depends on a new package suntime, which I've init-ed in this PR.
+
+The CI failure seems to be unrelated.
