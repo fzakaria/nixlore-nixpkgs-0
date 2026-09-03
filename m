@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Dustin Sweigart" <dustin@swigg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nixos/step-ca: add extraArgs option for additional step-ca CLI flags
-Date: Thu, 03 Sep 2026 13:55:55 +0000
-Message-ID: <559537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/step-ca: add extraArgs option for additional step-ca CLI flags
+Date: Thu, 03 Sep 2026 13:55:56 +0000
+Message-ID: <559537.patch.c5ab90ec04e9@nixpkgs.nixlore.dev>
+In-Reply-To: <559537@nixpkgs.nixlore.dev>
+References: <559537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559537/commits/c5ab90ec04e938ab19d2f7747e0413c52cb97b0b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #541493.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8bd1fa478dc05512b6399b57eefbaed846108d4f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559537
-base-commit: 542f4fdcade6b22165a4397e29cad777fb419f80
+ nixos/modules/services/security/step-ca.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/security/step-ca.nix b/nixos/modules/services/security/step-ca.nix
+index d92900b7220b..1fb880d067cd 100644
+--- a/nixos/modules/services/security/step-ca.nix
++++ b/nixos/modules/services/security/step-ca.nix
+@@ -54,6 +54,15 @@ in
+           :::
+         '';
+       };
++      extraArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        example = [
++          "--resolver=10.1.2.3:53"
++          "--quiet"
++        ];
++        description = "Ad-hoc command-line arguments passed to the service at startup.";
++      };
+       intermediatePasswordFile = lib.mkOption {
+         type = lib.types.nullOr lib.types.externalPath;
+         default = null;
+@@ -114,6 +123,7 @@ in
+               + lib.optionalString (
+                 cfg.intermediatePasswordFile != null
+               ) " --password-file \${CREDENTIALS_DIRECTORY}/intermediate_password"
++              + lib.optionalString (cfg.extraArgs != [ ]) " ${lib.escapeShellArgs cfg.extraArgs}"
+             )
+           ];
+ 
