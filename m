@@ -1,15 +1,17 @@
-From: "OldUser101" <OldUser101@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] impactor: init at 2.6.0
-Date: Wed, 02 Sep 2026 22:29:36 +0000
-Message-ID: <547597.c5517332454@nixpkgs.nixlore.dev>
-In-Reply-To: <547597@nixpkgs.nixlore.dev>
-References: <547597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm_12: init at 12.3.4
+Date: Thu, 03 Sep 2026 22:37:09 +0000
+Message-ID: <547612.c5533032519@nixpkgs.nixlore.dev>
+In-Reply-To: <547612@nixpkgs.nixlore.dev>
+References: <547612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547597#issuecomment-5517332454
-X-GitHub-Login: OldUser101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547612#issuecomment-5533032519
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Impactor [2.6.1](https://github.com/claration/Impactor/releases/tag/v2.6.1) was released a few hours ago, looks like the overall build process is identical to 2.6.0 though.
+At the speed upstream is moving it might be difficult to keep this PR updated :sweat_smile: 
+
+I've also added (and tested) the `updateScript` that was missing.
