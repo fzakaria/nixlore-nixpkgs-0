@@ -1,13 +1,13 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Thu, 03 Sep 2026 09:10:52 +0000
-Message-ID: <557438.rc3922933050@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 09:20:05 +0000
+Message-ID: <557438.rc3923015043@nixpkgs.nixlore.dev>
 In-Reply-To: <557438.rc3916159384@nixpkgs.nixlore.dev>
 References: <557438@nixpkgs.nixlore.dev> <557438.rc3916159384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3922933050
-X-GitHub-Login: pta2002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3923015043
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,18 @@ Content-Transfer-Encoding: 8bit
 > +      hash = "sha256-eMpoFe+TfD1MVQM4JrXrfgc4MNjkeDT3GAVXJ8sbp/A=";
 > +    };
 
-I don't understand `passthru` very well, so I went and looked it up, and the manual says:
+Indeed, if you write:
+```nix
+  buildPhase = ''
+    cp ${finalAttrs.passthru.child} $out/child
+  '';
 
-> As opposed to most other mkDerivation input attributes, passthru is not passed to the derivation’s [builder executable](https://nixos.org/manual/nix/stable/expressions/derivations.html#attr-builder). Changing it will not trigger a rebuild – it is “passed through”. Its value can be accessed as if it was set inside a derivation.
+  passthru.child = mkDerivation {...};
+```
+Then when you override `passthru.child`, your reference to `finalAttrs.passthru.child` will use the new version, and `buildPhase` will be (correctly) modified to use the new attribute.
 
-Is this desired for the frontend? We very much want a rebuild if we change the value. I know that the end result will be the same (it'll rebuild anyway since it's going to get referenced by the build phase) but I don't see any advantages to using `passthru` in this case.
+What the manual is saying is that, unless explicitly referenced in the derivation, `passthru` attributes are not passed to the builder -- this is useful for e.g: `passthru.tests.my-nixos-test`, which doesn't rebuild the package whenever the NixOS test driver is modified.
+
+---
+
+I think most derivations I've seen seem to use `passthru.<name>` for dependant derivations (e.g: frontends, data dependencies), but I haven't done a large survey of Nixpkgs to compare which approach is more popular. Feel free to ignore me (that's why it's a nit) 🤷.
