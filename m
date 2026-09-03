@@ -1,43 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.mypy-boto3-*: updates
-Date: Thu, 03 Sep 2026 16:53:29 +0000
-Message-ID: <559579.c5529114737@nixpkgs.nixlore.dev>
-In-Reply-To: <559579@nixpkgs.nixlore.dev>
-References: <559579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jujutsu: 0.44.0 -> 0.45.1
+Date: Thu, 03 Sep 2026 16:53:33 +0000
+Message-ID: <559592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559579#issuecomment-5529114737
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559592
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelogs:
+https://github.com/jj-vcs/jj/releases/tag/v0.45.0
+https://github.com/jj-vcs/jj/releases/tag/v0.45.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff: https://github.com/jj-vcs/jj/compare/v0.44.0...v0.45.1
 
-Command: `nixpkgs-review pr 559579`
-Commit: `68b08c96bbac2010d89339edc911dadd427add40`
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 17 packages built:
-
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-appintegrations
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-medialive
-- python313Packages.mypy-boto3-mgn
-- python313Packages.mypy-boto3-mwaa
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker-featurestore-runtime
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-appintegrations
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-medialive
-- python314Packages.mypy-boto3-mgn
-- python314Packages.mypy-boto3-mwaa
-- python314Packages.mypy-boto3-sagemaker
-- python314Packages.mypy-boto3-sagemaker-featurestore-runtime
+GitHub: https://github.com/NixOS/nixpkgs/pull/559592
+base-commit: 1a662c3d6251125fd069fecc30faeea85dff4c20
