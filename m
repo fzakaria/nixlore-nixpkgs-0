@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocket-tts: 3.0.2 -> 3.1.0
-Date: Thu, 03 Sep 2026 22:21:31 +0000
-Message-ID: <559569.r5107383545@nixpkgs.nixlore.dev>
-In-Reply-To: <559569@nixpkgs.nixlore.dev>
-References: <559569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 152.0.7977.75 -> 152.0.7977.82
+Date: Thu, 03 Sep 2026 22:22:20 +0000
+Message-ID: <559657.merged.1788474140@nixpkgs.nixlore.dev>
+In-Reply-To: <559657@nixpkgs.nixlore.dev>
+References: <559657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559569#pullrequestreview-5107383545
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559657
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as cbf65c2796843fb0b1f507cef57dcf4e0cb08eed.
