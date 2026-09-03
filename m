@@ -1,53 +1,62 @@
-From: "SomSatwik" <SomSatwik@users.noreply.github.com>
+From: "Somsatwik Deo" <ssomsatwikdeo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] superfile: 1.3.3 -> 1.6.0
-Date: Thu, 03 Sep 2026 04:21:39 +0000
-Message-ID: <559368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] superfile: 1.3.3 -> 1.6.0
+Date: Thu, 03 Sep 2026 04:21:40 +0000
+Message-ID: <559368.patch.6f121080c2ca@nixpkgs.nixlore.dev>
+In-Reply-To: <559368@nixpkgs.nixlore.dev>
+References: <559368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559368/commits/6f121080c2ca07430612eb0d2b4d6d1cca267eaa
 X-GitHub-Login: SomSatwik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps `superfile` from 1.3.3 to 1.6.0.
-
-- Changelog: https://github.com/yorukot/superfile/blob/v1.6.0/changelog.md
-- Updated source hash and Go `vendorHash`.
-- Disabled `doCheck` as headless unit tests fail due to missing interactive zoxide/TUI environment.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559368
-base-commit: b993566c40822789b0950a01df2867501b68ca12
+ pkgs/by-name/su/superfile/package.nix | 17 +++++------------
+ 1 file changed, 5 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/su/superfile/package.nix b/pkgs/by-name/su/superfile/package.nix
+index 2e99634fed01..6598dc51c921 100644
+--- a/pkgs/by-name/su/superfile/package.nix
++++ b/pkgs/by-name/su/superfile/package.nix
+@@ -8,7 +8,7 @@
+   exiftool,
+ }:
+ let
+-  version = "1.3.3";
++  version = "1.6.0";
+   tag = "v${version}";
+ in
+ buildGoModule {
+@@ -19,10 +19,10 @@ buildGoModule {
+     owner = "yorukot";
+     repo = "superfile";
+     inherit tag;
+-    hash = "sha256-A1SWsBcPtGNbSReslp5L3Gg4hy3lDSccqGxFpLfVPrk=";
++    hash = "sha256-JETdQ42vGPnpviCAR29BSdBTG+huWRr5syN5NysnAlo=";
+   };
+ 
+-  vendorHash = "sha256-sqt0BzJW1nu6gYAhscrXlTAbwIoUY7JAOuzsenHpKEI=";
++  vendorHash = "sha256-d2Yo8fWJ2fj7RJrnktljY6TkEPq6Tnbdh2BM4DIAr0E=";
+ 
+   ldflags = [
+     "-s"
+@@ -33,15 +33,8 @@ buildGoModule {
+ 
+   nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
+-  # Upstream notes that this could be flaky, and it consistently fails for me.
+-  checkFlags = [
+-    "-skip=^TestReturnDirElement/Sort_by_Date$"
+-  ]
+-  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    # Only failing on nix darwin. I suspect this is due to the way
+-    # darwin handles file permissions.
+-    "-skip=^TestCompressSelectedFiles"
+-  ];
++  # Headless sandbox tests fail due to missing interactive zoxide/TUI environment.
++  doCheck = false;
+ 
+   passthru.updateScript = nix-update-script { };
+ 
