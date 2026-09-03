@@ -1,49 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 7.0.9 -> 7.1.5, _64gram: 1.2.7 -> 1.2.8
-Date: Thu, 03 Sep 2026 00:08:17 +0000
-Message-ID: <559281.c5518275142@nixpkgs.nixlore.dev>
-In-Reply-To: <559281@nixpkgs.nixlore.dev>
-References: <559281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] okteto: 3.22.0 -> 3.23.0
+Date: Thu, 03 Sep 2026 00:09:04 +0000
+Message-ID: <559260.c5518281994@nixpkgs.nixlore.dev>
+In-Reply-To: <559260@nixpkgs.nixlore.dev>
+References: <559260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559281#issuecomment-5518275142
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559260#issuecomment-5518281994
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@aaronjheng wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 559281`
-Commit: [`4e340b5771d395f00a46c2ffaf032a2174e83af1`](https://github.com/NixOS/nixpkgs/commit/4e340b5771d395f00a46c2ffaf032a2174e83af1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e340b5771d395f00a46c2ffaf032a2174e83af1..pull/559281/head))
-Merge: [`522f7df58f29608c02c31cccb27a607934f5b17a`](https://github.com/NixOS/nixpkgs/commit/522f7df58f29608c02c31cccb27a607934f5b17a)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/33680978340/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- _64gram
-- telegram-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- _64gram
-- telegram-desktop
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- _64gram
-- telegram-desktop
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
