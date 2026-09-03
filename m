@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbt: 2.0.7 -> 2.0.8
-Date: Thu, 03 Sep 2026 17:30:44 +0000
-Message-ID: <559593.c5529574061@nixpkgs.nixlore.dev>
-In-Reply-To: <559593@nixpkgs.nixlore.dev>
-References: <559593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt-with-scala-native: 2.0.7 -> 2.0.8
+Date: Thu, 03 Sep 2026 17:30:45 +0000
+Message-ID: <559594.c5529574461@nixpkgs.nixlore.dev>
+In-Reply-To: <559594@nixpkgs.nixlore.dev>
+References: <559594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559593#issuecomment-5529574061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559594#issuecomment-5529574461
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
