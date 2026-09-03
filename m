@@ -1,24 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9ana?= <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] wired: add libxkbcommon to rpath
-Date: Thu, 03 Sep 2026 16:39:06 +0000
-Message-ID: <559583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wired: add libxkbcommon to rpath
+Date: Thu, 03 Sep 2026 16:39:07 +0000
+Message-ID: <559583.patch.254fdc18d17a@nixpkgs.nixlore.dev>
+In-Reply-To: <559583@nixpkgs.nixlore.dev>
+References: <559583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559583/commits/254fdc18d17a1fc554359ee157135c799c1805d9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558578.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit e6699049618a164d488fa26fb28973009a690cab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559583
-base-commit: f7988e9d4c6f027ec98c0939ed0f5ed155cbf766
+ pkgs/by-name/wi/wired/package.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/by-name/wi/wired/package.nix b/pkgs/by-name/wi/wired/package.nix
+index 75eab1ae98d6..2dee76a18a8c 100644
+--- a/pkgs/by-name/wi/wired/package.nix
++++ b/pkgs/by-name/wi/wired/package.nix
+@@ -6,6 +6,7 @@
+   dbus,
+   pango,
+   cairo,
++  libxkbcommon,
+   libxscrnsaver,
+   libxrandr,
+   libxi,
+@@ -46,6 +47,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     install -Dm444 -t $out/etc/wired wired.ron wired_multilayout.ron
+   '';
+ 
++  preFixup = ''
++    patchelf $out/bin/wired \
++      --add-needed libxkbcommon-x11.so \
++      --add-rpath ${libxkbcommon}/lib
++  '';
++
+   meta = {
+     description = "Lightweight notification daemon written in Rust";
+     homepage = "https://github.com/Toqozz/wired-notify";
