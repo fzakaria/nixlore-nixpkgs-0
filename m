@@ -1,19 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] noctalia: enable tests
-Date: Thu, 03 Sep 2026 18:32:26 +0000
-Message-ID: <559606.r5105461796@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 18:38:56 +0000
+Message-ID: <559606.merged.1788460736@nixpkgs.nixlore.dev>
 In-Reply-To: <559606@nixpkgs.nixlore.dev>
 References: <559606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559606#pullrequestreview-5105461796
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559606
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm 👍
-
-Reviewed-by: samiser <samiser@users.noreply.github.com>
+Merged into master as 02184cfc04aedcd074c20cfc0c7c756e42042524.
