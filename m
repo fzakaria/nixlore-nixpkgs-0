@@ -1,15 +1,15 @@
-From: "esteve" <esteve@users.noreply.github.com>
+From: "takeaship" <takeaship@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.1
-Date: Thu, 03 Sep 2026 14:45:54 +0000
-Message-ID: <559539.reopened.1788446754@nixpkgs.nixlore.dev>
-In-Reply-To: <559539@nixpkgs.nixlore.dev>
-References: <559539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apm-cli: 0.21.0 -> 0.29.0
+Date: Thu, 03 Sep 2026 14:48:32 +0000
+Message-ID: <559322.c5527537800@nixpkgs.nixlore.dev>
+In-Reply-To: <559322@nixpkgs.nixlore.dev>
+References: <559322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559539
-X-GitHub-Login: esteve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559322#issuecomment-5527537800
+X-GitHub-Login: takeaship
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Thanks! I picked up the `pythonRemoveDeps` cleanup and `tomli` removal in #558404.
