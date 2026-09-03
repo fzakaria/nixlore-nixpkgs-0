@@ -1,19 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: fix 1.98.0 build on darwin
-Date: Thu, 03 Sep 2026 01:08:19 +0000
-Message-ID: <556949.r5096764461@nixpkgs.nixlore.dev>
-In-Reply-To: <556949@nixpkgs.nixlore.dev>
-References: <556949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: simplify imaginary configuration
+Date: Thu, 03 Sep 2026 01:11:45 +0000
+Message-ID: <556974.c5518786477@nixpkgs.nixlore.dev>
+In-Reply-To: <556974@nixpkgs.nixlore.dev>
+References: <556974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556949#pullrequestreview-5096764461
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556974#issuecomment-5518786477
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks.
-
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+thank you, addressed the issues :)
