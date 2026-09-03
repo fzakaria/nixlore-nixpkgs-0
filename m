@@ -1,18 +1,21 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] ci: Flag mass rebuilds on staging-nixos
-Date: Wed, 02 Sep 2026 23:35:55 +0000
-Message-ID: <553786.c5517992166@nixpkgs.nixlore.dev>
-In-Reply-To: <553786@nixpkgs.nixlore.dev>
-References: <553786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpe-ltfs: drop
+Date: Thu, 03 Sep 2026 02:40:22 +0000
+Message-ID: <553788.c5519508205@nixpkgs.nixlore.dev>
+In-Reply-To: <553788@nixpkgs.nixlore.dev>
+References: <553788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553786#issuecomment-5517992166
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553788#issuecomment-5519508205
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> The problem with dropping this package is that you will make unreadable the data that users will have written with it.
+> 
+> 
+> 
+> I'm not quite sure how to ensure continued access in the face of this.  Let me dig for a day or two.
 
-> I guess we need to exempt `pkgs/os-specific/linux/kernel/kernels-org.json`?
-
-Opened https://github.com/NixOS/nixpkgs/pull/559316
+Found any better solution? Maybe adding knownvuln but keeping the pkg in nixpkgs?
