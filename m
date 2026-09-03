@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/93] home-assistant: 2026.8.3 -> 2026.9.0
-Date: Thu, 03 Sep 2026 04:14:17 +0000
-Message-ID: <559280.r5097677283@nixpkgs.nixlore.dev>
-In-Reply-To: <559280@nixpkgs.nixlore.dev>
-References: <559280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onvif-parsers: 2.3.1 -> 2.4.0
+Date: Thu, 03 Sep 2026 04:17:30 +0000
+Message-ID: <559365.r5097691227@nixpkgs.nixlore.dev>
+In-Reply-To: <559365@nixpkgs.nixlore.dev>
+References: <559365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280#pullrequestreview-5097677283
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559365#pullrequestreview-5097691227
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 1668 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
