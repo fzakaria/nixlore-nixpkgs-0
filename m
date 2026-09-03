@@ -1,17 +1,20 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] connman-gtk: drop
-Date: Thu, 03 Sep 2026 14:24:54 +0000
-Message-ID: <559454.r5103142465@nixpkgs.nixlore.dev>
-In-Reply-To: <559454@nixpkgs.nixlore.dev>
-References: <559454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nh3: 0.3.2 -> 0.3.7
+Date: Thu, 03 Sep 2026 14:24:55 +0000
+Message-ID: <559540.r5103142784@nixpkgs.nixlore.dev>
+In-Reply-To: <559540@nixpkgs.nixlore.dev>
+References: <559540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559454#pullrequestreview-5103142465
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559540#pullrequestreview-5103142784
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+The PR's base branch is set to `master`, and this PR causes 772 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
