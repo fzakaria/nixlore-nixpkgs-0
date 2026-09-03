@@ -1,51 +1,47 @@
-From: "ETCaton" <ETCaton@users.noreply.github.com>
+From: "Eamon Caton" <eamon@cy2sec.comm.eng.osaka-u.ac.jp>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sip: fix python3Packages.pyqt5 build by backporting upstream fix
-Date: Thu, 03 Sep 2026 11:07:36 +0000
-Message-ID: <559495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sip: fix python3Packages.pyqt5 build by backporting upstream fix
+Date: Thu, 03 Sep 2026 11:07:37 +0000
+Message-ID: <559495.patch.60e5dfaea812@nixpkgs.nixlore.dev>
+In-Reply-To: <559495@nixpkgs.nixlore.dev>
+References: <559495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559495/commits/60e5dfaea812532a924bdf4c98eb1385fb0b2e50
 X-GitHub-Login: ETCaton
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`python3Packages.pyqt5` fails to compile due to it apparently not specifying a minimum ABI version, which was noticed and fixed upstream though not released yet.
-
-Resolves: #559458
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559495
-base-commit: 3a5466bb997820b34b3865c9ce480f710f54c37d
+ pkgs/development/python-modules/sip/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index 5e3fb1bcab78..beedae84943c 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
++  fetchpatch,
+   fetchPypi,
+   setuptools,
+   setuptools-scm,
+@@ -32,6 +33,16 @@ buildPythonPackage (finalAttrs: {
+     setuptools
+   ];
+ 
++  patches = [
++    # Backports pyqt5 compile failure fix from upstream
++    # https://github.com/Python-SIP/sip/issues/114
++    (fetchpatch {
++      name = "legacy-api-binding-fix.patch";
++      url = "https://github.com/Python-SIP/sip/commit/09598895c607f3e41f0249ade217ace0a4da6437.patch";
++      hash = "sha256-v0YeHyg0ymB0v32gpVRbMBIUk9U2etjs93VuOGPGg2M=";
++    })
++  ];
++
+   # There aren't tests
+   doCheck = false;
+ 
