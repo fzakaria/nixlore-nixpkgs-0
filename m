@@ -1,8 +1,8 @@
 From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/btrfs: refactor autoScrub services
-Date: Thu, 03 Sep 2026 20:00:42 +0000
-Message-ID: <559627.closed.1788465642@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 20:00:48 +0000
+Message-ID: <559627.reopened.1788465648@nixpkgs.nixlore.dev>
 In-Reply-To: <559627@nixpkgs.nixlore.dev>
 References: <559627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
