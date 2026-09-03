@@ -1,59 +1,75 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] loupe: 50.0 -> 51.rc
-Date: Thu, 03 Sep 2026 11:49:27 +0000
-Message-ID: <559510.patch.33eebae3a64a@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] mutter: 50.4 -> 51.rc
+Date: Thu, 03 Sep 2026 11:49:28 +0000
+Message-ID: <559510.patch.ae682d6f654b@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/33eebae3a64aa802b058b6c9136f70ba1b632268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/ae682d6f654bea1d59d3162ba074d8e13f4f6753
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/loupe/-/compare/50.0...51.rc
+https://gitlab.gnome.org/GNOME/mutter/-/compare/50.4...51.rc
 ---
- pkgs/by-name/lo/loupe/package.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/by-name/mu/mutter/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/by-name/lo/loupe/package.nix b/pkgs/by-name/lo/loupe/package.nix
-index c5befdebb201..1597f6b51695 100644
---- a/pkgs/by-name/lo/loupe/package.nix
-+++ b/pkgs/by-name/lo/loupe/package.nix
-@@ -11,7 +11,6 @@
-   rustc,
-   wrapGAppsHook4,
+diff --git a/pkgs/by-name/mu/mutter/package.nix b/pkgs/by-name/mu/mutter/package.nix
+index bbb61ad35838..dfdaa522673a 100644
+--- a/pkgs/by-name/mu/mutter/package.nix
++++ b/pkgs/by-name/mu/mutter/package.nix
+@@ -40,7 +40,6 @@
+   libdisplay-info,
+   gsettings-desktop-schemas,
+   glib,
+-  libglycin,
+   atk,
    gtk4,
--  lcms2,
-   libadwaita,
-   libgweather,
-   libseccomp,
-@@ -25,16 +24,16 @@
+   fribidi,
+@@ -72,7 +71,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "loupe";
--  version = "50.0";
+   pname = "mutter";
+-  version = "50.5";
 +  version = "51.rc";
  
+   outputs = [
+     "out"
+@@ -83,16 +82,12 @@ stdenv.mkDerivation (finalAttrs: {
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/loupe/${lib.versions.major finalAttrs.version}/loupe-${finalAttrs.version}.tar.xz";
--    hash = "sha256-euT7rl4ZMWqmQMVvgNxaeRRIpi3Y8P8G4ppYutgTqZQ=";
-+    hash = "sha256-ZsKovxptUtNT/42JnRvoXfM/Hsgj6gomFGlU8GfGkOM=";
+     url = "mirror://gnome/sources/mutter/${lib.versions.major finalAttrs.version}/mutter-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-cvpaeDR7A6bpmifb21+lzDs4iyPupzzkUBKBjbmLeUE=";
++    hash = "sha256-byTw/nCjKq0vtRcKgYYDYKBWTrVZHea0sOyfItCfUpg=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-I4z5qjX10AUuwk+JdX/1ZU0uCAVPQj8HkEc+n9aMczE=";
-+    hash = "sha256-7YBCpFIYqyG0LcKv4+J1oJmbbE64L5SxJc9dItcy3mw=";
-   };
+   mesonFlags = [
+-    "-Degl_device=true"
+     "-Dinstalled_tests=false" # TODO: enable these
+     "-Dtests=disabled"
+-    # For NVIDIA proprietary driver up to 470.
+-    # https://src.fedoraproject.org/rpms/mutter/pull-request/49
+-    "-Dwayland_eglstream=true"
+     "-Dprofiler=true"
+     "-Dxwayland_path=${lib.getExe xwayland}"
+     # This should be auto detected, but it looks like it manages a false
+@@ -131,7 +126,6 @@ stdenv.mkDerivation (finalAttrs: {
+     cairo
+     egl-wayland
+     glib
+-    libglycin
+     gnome-desktop
+     gnome-settings-daemon
+     gsettings-desktop-schemas
+@@ -207,7 +201,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doInstallCheck = true;
  
-   postPatch = ''
-@@ -60,7 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
-     libglycin.setupHook
-     glycin-loaders
-     gtk4
--    lcms2
-     libadwaita
-     libgweather
-     libseccomp
+   passthru = {
+-    libmutter_api_version = "18"; # bumped each dev cycle
++    libmutter_api_version = "51"; # bumped each dev cycle
+     libdir = "${finalAttrs.finalPackage}/lib/mutter-${finalAttrs.passthru.libmutter_api_version}";
+ 
+     tests = {
