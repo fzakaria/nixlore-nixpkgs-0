@@ -1,49 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.treescope: cleanup, fix
-Date: Thu, 03 Sep 2026 21:14:32 +0000
-Message-ID: <559646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.treescope: cleanup, fix
+Date: Thu, 03 Sep 2026 21:14:33 +0000
+Message-ID: <559646.patch.3946b95be0c9@nixpkgs.nixlore.dev>
+In-Reply-To: <559646@nixpkgs.nixlore.dev>
+References: <559646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559646/commits/3946b95be0c92de6f4c5f7c4b8fba729bb8fa8c1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Regression from https://github.com/NixOS/nixpkgs/pull/533426.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559646
-base-commit: e932db2c92b4bc05d5c9a3c3146ee1aeae2f7d1f
+ .../python-modules/treescope/default.nix      | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/treescope/default.nix b/pkgs/development/python-modules/treescope/default.nix
+index 1fede7454d5b..ad077140ea48 100644
+--- a/pkgs/development/python-modules/treescope/default.nix
++++ b/pkgs/development/python-modules/treescope/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  fetchpatch,
+ 
+   # build-system
+   flit-core,
+@@ -23,18 +24,29 @@
+   torch,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "treescope";
+   version = "0.1.10";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "google-deepmind";
+     repo = "treescope";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-SfycwuI/B7S/rKkaqxtnJI26q89313pvj/Xsomg6qyA=";
+   };
+ 
++  patches = [
++    # Handle PyTorch versions without named tensor support (removed in torch 2.13):
++    # https://github.com/google-deepmind/treescope/pull/72
++    (fetchpatch {
++      name = "torch-without-named-tensors.patch";
++      url = "https://github.com/google-deepmind/treescope/commit/20a94822d0c4c0a55c10eaa8fed96a77757f4068.patch";
++      hash = "sha256-amv4AG2G7TXnzGYBE14mARQh8IYuH3RswtbywTmi4b4=";
++    })
++  ];
++
+   build-system = [ flit-core ];
+ 
+   dependencies = [ numpy ];
+@@ -62,8 +74,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Interactive HTML pretty-printer for machine learning research in IPython notebooks";
+     homepage = "https://github.com/google-deepmind/treescope";
+-    changelog = "https://github.com/google-deepmind/treescope/releases/tag/v${version}";
++    changelog = "https://github.com/google-deepmind/treescope/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+-}
++})
