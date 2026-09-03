@@ -1,48 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghostfolio: 3.59.1 -> 3.65.0
-Date: Thu, 03 Sep 2026 18:17:43 +0000
-Message-ID: <559614.patch.3824839c5442@nixpkgs.nixlore.dev>
-In-Reply-To: <559614@nixpkgs.nixlore.dev>
-References: <559614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peertube: 8.2.3 -> 8.2.4; add update script
+Date: Thu, 03 Sep 2026 18:18:00 +0000
+Message-ID: <559602.c5530158731@nixpkgs.nixlore.dev>
+In-Reply-To: <559602@nixpkgs.nixlore.dev>
+References: <559602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559614/commits/3824839c5442b92ea54d39f22a2dcd5b46ca48be
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559602#issuecomment-5530158731
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d091dc2b580d0f0bca93eb122090c8a75f486a9)
----
- pkgs/by-name/gh/ghostfolio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gh/ghostfolio/package.nix b/pkgs/by-name/gh/ghostfolio/package.nix
-index 87ef4c119c1b..975358dc5a60 100644
---- a/pkgs/by-name/gh/ghostfolio/package.nix
-+++ b/pkgs/by-name/gh/ghostfolio/package.nix
-@@ -12,13 +12,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "ghostfolio";
--  version = "3.59.1";
-+  version = "3.65.0";
- 
-   src = fetchFromGitHub {
-     owner = "ghostfolio";
-     repo = "ghostfolio";
-     tag = finalAttrs.version;
--    hash = "sha256-Wf5uxU4lLB/Xw8SoZKFyyZulmpQCKKIIonDmyUlDyHs=";
-+    hash = "sha256-a6gPbu9HsTTd5nIn2Ydj2CNv6Pg8NLpDhMr2B/pG8Go=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -28,7 +28,7 @@ buildNpmPackage (finalAttrs: {
-     '';
-   };
- 
--  npmDepsHash = "sha256-pUE/zXM+q9RcV9pEMBMAhGUMB6Exn3ZWCbvFggzz0N8=";
-+  npmDepsHash = "sha256-WpKjPSCXcP2L/yK8S3L6zxbobxX6blNbWh1dZBeKL58=";
- 
-   postPatch = ''
-     substituteInPlace replace.build.mjs \
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 559602`
+Commit: [`a55eca2602f7b5175fbd26907e0cf9442dfa6834`](https://github.com/NixOS/nixpkgs/commit/a55eca2602f7b5175fbd26907e0cf9442dfa6834) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a55eca2602f7b5175fbd26907e0cf9442dfa6834..pull/559602/head))
+Merge: [`1d319c63b484b803c716af6b928df5d25b66d862`](https://github.com/NixOS/nixpkgs/commit/1d319c63b484b803c716af6b928df5d25b66d862)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33788176052/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- peertube
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- peertube
