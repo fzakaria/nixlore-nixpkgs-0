@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] github-runner: fix build reproducibility
+Subject: =?utf-8?q?[PATCH_1/2]_yaziPlugins.mediainfo:_0-unstable-2026-08-23_?= =?utf-8?q?=E2=86=92_0-unstable-2026-08-31?=
 Date: Thu, 03 Sep 2026 09:35:17 +0000
-Message-ID: <559431.c5523686321@nixpkgs.nixlore.dev>
-In-Reply-To: <559431@nixpkgs.nixlore.dev>
-References: <559431@nixpkgs.nixlore.dev>
+Message-ID: <559469.patch.de313aeea69c@nixpkgs.nixlore.dev>
+In-Reply-To: <559469@nixpkgs.nixlore.dev>
+References: <559469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559431#issuecomment-5523686321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559469/commits/de313aeea69c18505ea88a48ac4d84589ecf3269
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@schmittlauch wants to merge this PR.
+Compare: https://github.com/boydaihungst/mediainfo.yazi/compare/73a36587bd896a20a0c84c0b79b341a0cb7e7b92...d2dd310bfbc3a819acf1c9c9c32f402ab6774d3a
+---
+ pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: schmittlauch is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: schmittlauch is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+diff --git a/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
+index b2600757e674..059f34fd1885 100644
+--- a/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
+@@ -5,13 +5,13 @@
+ }:
+ mkYaziPlugin {
+   pname = "mediainfo.yazi";
+-  version = "0-unstable-2026-08-23";
++  version = "0-unstable-2026-08-31";
+ 
+   src = fetchFromGitHub {
+     owner = "boydaihungst";
+     repo = "mediainfo.yazi";
+-    rev = "73a36587bd896a20a0c84c0b79b341a0cb7e7b92";
+-    hash = "sha256-cdIVIqVxsr+V1I/pqAhr2dxfujTL/de7DFTAOd2jfUk=";
++    rev = "d2dd310bfbc3a819acf1c9c9c32f402ab6774d3a";
++    hash = "sha256-nmhn2lcs5F+MRlmqBPbsU74NNiO0Y0Js4YEjRfD9IPE=";
+   };
+ 
+   meta = {
