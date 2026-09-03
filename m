@@ -1,19 +1,17 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packges.uni-curses: rename from unicurses, fix build
-Date: Thu, 03 Sep 2026 15:36:51 +0000
-Message-ID: <544661.r5103847437@nixpkgs.nixlore.dev>
-In-Reply-To: <544661@nixpkgs.nixlore.dev>
-References: <544661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] obs-studio: refactor, switch from rev to tag
+Date: Thu, 03 Sep 2026 16:15:27 +0000
+Message-ID: <544714.c5528638514@nixpkgs.nixlore.dev>
+In-Reply-To: <544714@nixpkgs.nixlore.dev>
+References: <544714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544661#pullrequestreview-5103847437
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544714#issuecomment-5528638514
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-fix https://hydra.nixos.org/build/343640542/log/tail
-
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+2 things:
+1. Please rebase the branch to solve the conflicts
+2. If you used an LLM please disclose it according to nixpkgs llm policy.
