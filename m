@@ -1,15 +1,24 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "calliecameron" <calliecameron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmi: 1.1.0 -> 2.0.0
-Date: Thu, 03 Sep 2026 01:06:06 +0000
-Message-ID: <559008.closed.1788397566@nixpkgs.nixlore.dev>
-In-Reply-To: <559008@nixpkgs.nixlore.dev>
-References: <559008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] catdoc: apply debian patches
+Date: Thu, 03 Sep 2026 08:13:27 +0000
+Message-ID: <559054.rc3922459480@nixpkgs.nixlore.dev>
+In-Reply-To: <559054.rc3913531626@nixpkgs.nixlore.dev>
+References: <559054@nixpkgs.nixlore.dev> <559054.rc3913531626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559008
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559054#discussion_r3922459480
+X-GitHub-Login: calliecameron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ca/catdoc/package.nix b/pkgs/by-name/ca/catdoc/package.nix
+> @@ -16,9 +16,41 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    patches = [
+>      (fetchpatch {
+> -      url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-4.1/debian/patches/05-CVE-2017-11110.patch";
+> +      url = "https://sources.debian.org/data/main/c/catdoc/1:0.95-6/debian/patches/01-amd64_fixes.patch";
+> +      sha256 = "sha256-aIbtmYm291mo4Sfm1KaucnvmUi9RgbXGexInfOQxxug=";
+
+Done.
