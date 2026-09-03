@@ -1,49 +1,55 @@
-From: "brokkohli" <brokkohli@users.noreply.github.com>
+From: "brokkoli" <brokkolidev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05]: Frigate/multiprocessing - Prevent gc of multiprocessing forkserver socket due to default systemd tmpfiles rules
-Date: Thu, 03 Sep 2026 11:42:52 +0000
-Message-ID: <559502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/frigate: exclude python multiprocessing sockets from tmpfiles cleanup
+Date: Thu, 03 Sep 2026 11:42:53 +0000
+Message-ID: <559502.patch.7c66676bf2c2@nixpkgs.nixlore.dev>
+In-Reply-To: <559502@nixpkgs.nixlore.dev>
+References: <559502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559502/commits/7c66676bf2c2407d5057a32e9dc7a3e8281761af
 X-GitHub-Login: brokkohli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Orginal PR: [555428](https://github.com/NixOS/nixpkgs/pull/555428)
+Frigate runs with PrivateTmp = true. Frigate uses python's
+multiprocessing
+library to manage its detector processes. Python's multiprocessing
+creates files in
+/tmp/systemd-private-%b-*/tmp/pymp-*.
 
-## Things done
+The following systemd default tmpfiles rules
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
+        # /etc/tmpfiles.d/systemd-tmp.conf
+        x /tmp/systemd-private-%b-*
+        X /tmp/systemd-private-%b-*/tmp
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+        # /etc/tmpfiles.d/tmp.conf
+        q /tmp 1777 root root 10d
 
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+clean out the python multiprocessing sockets that frigate uses.
+this leads to a FileNotFoundError when frigate tries to restart
+its detectors.
 
+This adds a tmpfiles exclude rule to keep the sockets.
+
+(cherry picked from commit 4093442be1fe7899864b6c961128dc42b4bae4e6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559502
-base-commit: 27511e7652165213094b71e2d227f1c121ab8943
+ nixos/modules/services/video/frigate.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/modules/services/video/frigate.nix b/nixos/modules/services/video/frigate.nix
+index 387dc965cbee..43941e64ac0d 100644
+--- a/nixos/modules/services/video/frigate.nix
++++ b/nixos/modules/services/video/frigate.nix
+@@ -802,5 +802,10 @@ in
+         ProtectProc = "invisible";
+       };
+     };
++
++    systemd.tmpfiles.settings."frigate" = {
++      # prevent gc of multiprocessing forkserver socket due to default systemd tmpfiles rules
++      "/tmp/systemd-private-%b-${config.systemd.services.frigate.name}-*/tmp/pymp-*".x = { };
++    };
+   };
+ }
