@@ -1,73 +1,42 @@
-From: "KangaZero" <samuelyongw@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dipc: 1.1.0 -> 1.2.0
-Date: Thu, 03 Sep 2026 01:29:05 +0000
-Message-ID: <559347.patch.213056323bf4@nixpkgs.nixlore.dev>
-In-Reply-To: <559347@nixpkgs.nixlore.dev>
-References: <559347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-typify: 0.6.2 -> 0.7.0
+Date: Thu, 03 Sep 2026 01:29:33 +0000
+Message-ID: <559345.c5518927735@nixpkgs.nixlore.dev>
+In-Reply-To: <559345@nixpkgs.nixlore.dev>
+References: <559345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559347/commits/213056323bf43beb3ea7dd3e9933425b305bfc17
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559345#issuecomment-5518927735
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactored to use `finalAttrs` pattern
-Switched to `tag` attrs instead of `rev`
-Added Kanagawa theme patch
-Added `versionCheckHook`
----
- pkgs/by-name/di/dipc/package.nix | 27 +++++++++++++++++++++------
- 1 file changed, 21 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/di/dipc/package.nix b/pkgs/by-name/di/dipc/package.nix
-index e5055ae9d055..cd2e483cc6a7 100644
---- a/pkgs/by-name/di/dipc/package.nix
-+++ b/pkgs/by-name/di/dipc/package.nix
-@@ -2,20 +2,35 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
-+  fetchpatch,
-+  versionCheckHook,
- }:
- 
--rustPlatform.buildRustPackage {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dipc";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "doprz";
-     repo = "dipc";
--    rev = "b111b8cb997e3337974f861f44a73b557fb3c294";
--    hash = "sha256-qP7LRwNIM92p5xQeuvQ03kwBM/HnRH+BniiKeYoihKw=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sK4wyrEr1RCdug6uDjFQvMlZzrhPAcXi6yTiiWiPQcc=";
-   };
- 
--  cargoHash = "sha256-F6EYnkquvTsw4C7rl28Y1h9i9ChGccwZGkYSVrsEhVk=";
-+  cargoHash = "sha256-BCJXROjsaztzv6HWi1+i2GYCoeEgdXbYrEjpEdUvGFg=";
-+
-+  patches = [
-+    # TODO: Remove it once it goes to the next version (>1.2.0)
-+    # feat(theme): add Kanagawa theme (#45)
-+    (fetchpatch {
-+      name = "kanagawa-theme";
-+      url = "https://github.com/doprz/dipc/commit/e5a7d851117ccef1250f2a7999ab05dfd9538c53.patch";
-+      hash = "sha256-OteBFaRT+HdDtWNe5nLaoIgNjapzNOdZfAttOA7G+2E=";
-+    })
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
- 
-   meta = {
-     description = "Convert your favorite images and wallpapers with your favorite color palettes/themes";
-@@ -30,4 +45,4 @@ rustPlatform.buildRustPackage {
-     ];
-     mainProgram = "dipc";
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559345`
+Commit: [`4e166ae5274b0b120d0c653e2f5ae93bb943c30c`](https://github.com/NixOS/nixpkgs/commit/4e166ae5274b0b120d0c653e2f5ae93bb943c30c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4e166ae5274b0b120d0c653e2f5ae93bb943c30c..pull/559345/head))
+Merge: [`3d8081f359643f40b1681be108a5baaf1fa1dfed`](https://github.com/NixOS/nixpkgs/commit/3d8081f359643f40b1681be108a5baaf1fa1dfed)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/33703320798/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-typify
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- cargo-typify
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- cargo-typify
