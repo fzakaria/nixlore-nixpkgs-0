@@ -1,81 +1,53 @@
-From: "John Rinehart" <johnrichardrinehart@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wdotool: init at 0.5.3
-Date: Thu, 03 Sep 2026 16:57:31 +0000
-Message-ID: <559597.patch.3f7b95432231@nixpkgs.nixlore.dev>
-In-Reply-To: <559597@nixpkgs.nixlore.dev>
-References: <559597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: 249 -> 262
+Date: Thu, 03 Sep 2026 16:57:45 +0000
+Message-ID: <559567.c5529165951@nixpkgs.nixlore.dev>
+In-Reply-To: <559567@nixpkgs.nixlore.dev>
+References: <559567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559597/commits/3f7b954322319533350e263304ae4aa3766671ea
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559567#issuecomment-5529165951
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Oh My Pi using OpenAI Codex (GPT-5.6)
----
- pkgs/by-name/wd/wdotool/package.nix | 55 +++++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/wd/wdotool/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wd/wdotool/package.nix b/pkgs/by-name/wd/wdotool/package.nix
-new file mode 100644
-index 000000000000..4bc9e438be80
---- /dev/null
-+++ b/pkgs/by-name/wd/wdotool/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  rustPlatform,
-+  stdenv,
-+  fetchFromGitHub,
-+  libxkbcommon,
-+  nix-update-script,
-+  pkg-config,
-+  versionCheckHook,
-+  wayland,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "wdotool";
-+  version = "0.5.3";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "cushycush";
-+    repo = "wdotool";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-kmEMkkU5cy2AqEzbpm4Dp+FzguzldzWqD5KSr7uskLE=";
-+  };
-+
-+  cargoHash = "sha256-0sifatYl+aGX+on2mXlMJg7/zKjpORNV3pEv9ZcdZZI=";
-+
-+  cargoBuildFlags = [ "--package=wdotool" ];
-+  cargoTestFlags = finalAttrs.cargoBuildFlags;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    libxkbcommon
-+    wayland
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Wayland-native input and window automation tool";
-+    homepage = "https://github.com/cushycush/wdotool";
-+    changelog = "https://github.com/cushycush/wdotool/releases/tag/v${finalAttrs.version}";
-+    license =
-+      with lib.licenses;
-+      OR [
-+        asl20
-+        mit
-+      ];
-+    maintainers = with lib.maintainers; [ johnrichardrinehart ];
-+    mainProgram = "wdotool";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 559567`
+Commit: [`5877b537346a4f78107b3360b3a5412f40439689`](https://github.com/NixOS/nixpkgs/commit/5877b537346a4f78107b3360b3a5412f40439689) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5877b537346a4f78107b3360b3a5412f40439689..pull/559567/head))
+Merge: [`a1cb10ecf0af0743ea702f6ffa33a5dae5e42683`](https://github.com/NixOS/nixpkgs/commit/a1cb10ecf0af0743ea702f6ffa33a5dae5e42683)
+
+Triggered by @06kellyjac (9866621)
+Logs: https://github.com/06kellyjac/nixpkgs-review-gha/actions/runs/33780932427/attempts/1
+
+---
+### `x86_64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- llama-swap
+- llama-swap-minimal
+
+---
+### `aarch64-linux`
+:fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+:white_check_mark: 2 packages built:
+
+- llama-swap
+- llama-swap-minimal
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- llama-swap
+- llama-swap-minimal
