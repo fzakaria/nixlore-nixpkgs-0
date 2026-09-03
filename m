@@ -1,29 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildstream-plugins-community: init at 2.3.3
-Date: Thu, 03 Sep 2026 18:02:03 +0000
-Message-ID: <510072.rc3927278359@nixpkgs.nixlore.dev>
-In-Reply-To: <510072.rc3198186629@nixpkgs.nixlore.dev>
-References: <510072@nixpkgs.nixlore.dev> <510072.rc3198186629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildstream-plugins: Use `finalAttrs` pattern, fix `meta.changelog`
+Date: Thu, 03 Sep 2026 23:19:33 +0000
+Message-ID: <510073.c5533378386@nixpkgs.nixlore.dev>
+In-Reply-To: <510073@nixpkgs.nixlore.dev>
+References: <510073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510072#discussion_r3927278359
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510073#issuecomment-5533378386
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/buildstream-plugins-community/default.nix b/pkgs/development/python-modules/buildstream-plugins-community/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  build-system = [
-> +    setuptools
-> +    setuptools-scm
-> +  ];
-> +
-> +  # Do not run pyTest, causes infinite recursion as `buildstream-plugins`
-> +  # depends on `Buildstream`, and vice-versa for tests.
-> +  # May be fixable by skipping certain tests? TODO.
-
-Decided to resolve this thread for now and work on this in a follow-up PR.
-
-I don't want to block this PR any further with the `passthru` tests, so let's work on it another time.
+Using `buildstream.meta.platforms` here seems fragile, as now there is a dependency loop. `buildstream.meta.platforms` is also set to `lib.platforms.linux` so nothing is changing.
