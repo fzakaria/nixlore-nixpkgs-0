@@ -1,15 +1,15 @@
-From: "psmedianator" <psmedianator@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: hdmi_cec component does not work
-Date: Thu, 03 Sep 2026 01:38:17 +0000
-Message-ID: <552855.c5518996356@nixpkgs.nixlore.dev>
-In-Reply-To: <552855@nixpkgs.nixlore.dev>
-References: <552855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] haskellPackages: various fixes around Cabal 3.18
+Date: Thu, 03 Sep 2026 09:39:14 +0000
+Message-ID: <553005.c5523732913@nixpkgs.nixlore.dev>
+In-Reply-To: <553005@nixpkgs.nixlore.dev>
+References: <553005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552855#issuecomment-5518996356
-X-GitHub-Login: psmedianator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553005#issuecomment-5523732913
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @aanderse @cpages @dschrempf @nvmd @minijackson @peterhoeg @fabaff, do you have any thoughts how to fix this? I have created PR to fix `home-assistant` systemd service access to cec devices. Next step would be to resolve `libcec` python bindings situation, but as I said above I'm not sure how to go about it.
+@wolfgangwalther I think we can proceed now
