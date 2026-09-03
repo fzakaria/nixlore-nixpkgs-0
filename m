@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xiaomi-ble: 1.15.0 -> 1.16.0
-Date: Thu, 03 Sep 2026 04:03:19 +0000
-Message-ID: <542214.merged.1788408199@nixpkgs.nixlore.dev>
-In-Reply-To: <542214@nixpkgs.nixlore.dev>
-References: <542214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: Default-disable AltiVec with powerpc64-linux LLVM
+Date: Thu, 03 Sep 2026 15:38:28 +0000
+Message-ID: <542358.c5528169489@nixpkgs.nixlore.dev>
+In-Reply-To: <542358@nixpkgs.nixlore.dev>
+References: <542358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542214
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542358#issuecomment-5528169489
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into wip-home-assistant as 683843925c3f729d555e9020a498f47016f3d809.
+@Ericson2314 ping :)
