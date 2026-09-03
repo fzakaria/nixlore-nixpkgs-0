@@ -1,47 +1,86 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fred21O4" <fred21O4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rebuilderd: 0.27.0 -> 0.28.0
-Date: Thu, 03 Sep 2026 05:54:51 +0000
-Message-ID: <559382.patch.a074f1f9de94@nixpkgs.nixlore.dev>
-In-Reply-To: <559382@nixpkgs.nixlore.dev>
-References: <559382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/wireguard: add endpointCommand option
+Date: Thu, 03 Sep 2026 05:55:32 +0000
+Message-ID: <559383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559382/commits/a074f1f9de94017cd90706bf593d66d6871c3d20
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559383
+X-GitHub-Login: fred21O4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/rebuilderd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Allows using a custom command to determine the peers endpoint.
+This can be used for more advanced setups such as the network namespace approach described here https://www.wireguard.com/netns/
 
-diff --git a/pkgs/by-name/re/rebuilderd/package.nix b/pkgs/by-name/re/rebuilderd/package.nix
-index 61642d6fc678..111c9fc87332 100644
---- a/pkgs/by-name/re/rebuilderd/package.nix
-+++ b/pkgs/by-name/re/rebuilderd/package.nix
-@@ -21,13 +21,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rebuilderd";
--  version = "0.27.0";
-+  version = "0.28.0";
- 
-   src = fetchFromGitHub {
-     owner = "kpcyrd";
-     repo = "rebuilderd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-f+WfmkV0P4VfaOXxX3t5t9g/uJYCh2A587HEq9OK5QU=";
-+    hash = "sha256-ALYL407mWi8DCY+rLcURuPE1imPmcXfEFCn9ryp35Fo=";
-   };
- 
-   postPatch = ''
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail '/bin/echo' 'echo'
-   '';
- 
--  cargoHash = "sha256-se5u7+SF3fW5WqdUA3qmztUw5oPa0YXbgOp9GIVOQu0=";
-+  cargoHash = "sha256-2z7EfGwdSBaW8qhcPXrhknAkRRf8pH6D7kVRY4ZV1bg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+The current approach is not available when using the namespace setup, as currently all peer endpoints are resolved using the system nameserver in the namespace that contains the wireguard interface.
+If all traffic is routed over the same peer we are trying to resolve the endpoint for, or this peer is used as a nameserver, this will always fail.
+
+To solve the above issue using this option you can set it as in the example below, where it runs dig in a different namespace that has network connectivity outside wireguard, you could also specify the nameserver to dig instead of using the one configured in the namespaces /etc/resolv.conf.
+
+This approach is fully flexible, as all you need is a command that returns a domain:port for wireguard to use as the endpoint, how one obtains the endpoint doesn't need to be through dns, it could be through any other method as long as the command returns a domain:port.
+
+Tested using namespace setup similar to the following config
+```nix
+networking.wireguard = {
+  enable = true;
+  interfaces."wg0" = {
+    socketNamespace = "outside";
+    interfaceNamespace = "init";
+    privateKeyFile = "...";
+    ips = ["..."];
+    peers = [
+      {
+        publicKey = "...";
+        endpointCommand = ''
+          echo "$(ip netns exec outside ${pkgs.dig}/bin/dig +short example.com):51820"
+        '';
+        dynamicEndpointRefreshSeconds = 30;
+        allowedIPs = [
+          "0.0.0.0/0"
+          "::/0"
+        ];
+      }
+    ];
+  };
+};
+```
+When endpointCommand is not set, behaviour is identical as previous behaviour
+
+Fixes #169128
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559383
+base-commit: ee913135571704c7c808e628332bedda4e7f7cf0
