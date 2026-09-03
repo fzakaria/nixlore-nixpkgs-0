@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.model-checker: 1.3.3 -> 1.3.9
-Date: Thu, 03 Sep 2026 16:54:42 +0000
-Message-ID: <559487.r5104588600@nixpkgs.nixlore.dev>
-In-Reply-To: <559487@nixpkgs.nixlore.dev>
-References: <559487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.shap: 0.50.0 -> 0.52.0; python3Packages.slicer: cleanup, fix
+Date: Thu, 03 Sep 2026 16:55:22 +0000
+Message-ID: <559496.merged.1788454522@nixpkgs.nixlore.dev>
+In-Reply-To: <559496@nixpkgs.nixlore.dev>
+References: <559496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559487#pullrequestreview-5104588600
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559496
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 36295fb60333832fc49c0aa6df69ddf5b4ad44ef.
