@@ -1,30 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnissa-horizon-client: 2605 -> 2606
-Date: Thu, 03 Sep 2026 20:09:52 +0000
-Message-ID: <559544.c5531492872@nixpkgs.nixlore.dev>
-In-Reply-To: <559544@nixpkgs.nixlore.dev>
-References: <559544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbneo: 0-unstable-2026-08-06 -> 0-unstable-2026-09-01
+Date: Thu, 03 Sep 2026 20:10:06 +0000
+Message-ID: <559541.c5531496135@nixpkgs.nixlore.dev>
+In-Reply-To: <559541@nixpkgs.nixlore.dev>
+References: <559541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559544#issuecomment-5531492872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559541#issuecomment-5531496135
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mhutter wants to merge this PR.
+@igorcafe wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
+- :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: mhutter is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: mhutter is a maintainer of all touched packages on the master branch.
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: igorcafe is a maintainer of all touched packages on the master branch.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
