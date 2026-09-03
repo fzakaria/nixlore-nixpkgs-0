@@ -1,15 +1,28 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 152.0.7977.75 -> 152.0.7977.82
-Date: Thu, 03 Sep 2026 22:35:07 +0000
-Message-ID: <559674.reopened.1788474907@nixpkgs.nixlore.dev>
-In-Reply-To: <559674@nixpkgs.nixlore.dev>
-References: <559674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkosi: 26 -> 27
+Date: Thu, 03 Sep 2026 22:35:57 +0000
+Message-ID: <559676.c5533022387@nixpkgs.nixlore.dev>
+In-Reply-To: <559676@nixpkgs.nixlore.dev>
+References: <559676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559674
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559676#issuecomment-5533022387
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559676`
+Commit: `c2c79ff35e424446a21c6298f2c84b978695261b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mkosi
+- mkosi-full
