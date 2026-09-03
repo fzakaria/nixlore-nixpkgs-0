@@ -1,40 +1,48 @@
-From: "sollniss" <sollniss@web.de>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sogo: don't embed the compile command line in installed binaries
-Date: Thu, 03 Sep 2026 15:17:48 +0000
-Message-ID: <559551.patch.86922aed38d2@nixpkgs.nixlore.dev>
-In-Reply-To: <559551@nixpkgs.nixlore.dev>
-References: <559551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atac: 0.23.0 -> 0.23.1
+Date: Thu, 03 Sep 2026 15:20:58 +0000
+Message-ID: <559464.c5527945737@nixpkgs.nixlore.dev>
+In-Reply-To: <559464@nixpkgs.nixlore.dev>
+References: <559464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559551/commits/86922aed38d27988ccd43389690e797feff82661
-X-GitHub-Login: sollniss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559464#issuecomment-5527945737
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same .GCC.command.line issue as sope: -frecord-gcc-switches from
-general.make kept clang, llvm, gcc and gnustep-base's dev output in the
-runtime closure.
+## :white_check_mark: `nixpkgs-review` result
 
-Co-Authored-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559464`
+Commit: [`aa2795a527a93665b38b919c3a3a6b7c251de59b`](https://github.com/NixOS/nixpkgs/commit/aa2795a527a93665b38b919c3a3a6b7c251de59b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aa2795a527a93665b38b919c3a3a6b7c251de59b..pull/559464/head))
+Merge: [`15b0cbbc648490cf7de4073562c02fef6be450a8`](https://github.com/NixOS/nixpkgs/commit/15b0cbbc648490cf7de4073562c02fef6be450a8)
+
+Logs: https://github.com/vinnymeller/nixpkgs-review-gha/actions/runs/33770910592/attempts/1
+
 ---
- pkgs/by-name/so/sogo/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/so/sogo/package.nix b/pkgs/by-name/so/sogo/package.nix
-index 366371d0e079..82447f6f940d 100644
---- a/pkgs/by-name/so/sogo/package.nix
-+++ b/pkgs/by-name/so/sogo/package.nix
-@@ -58,6 +58,12 @@ clangStdenv.mkDerivation rec {
-   patches = lib.optional enableActiveSync ./enable-activesync.patch;
- 
-   postPatch = ''
-+    # Don't record the compile command line in .GCC.command.line sections of
-+    # the installed binaries: it embeds the store paths of the whole toolchain
-+    # and turns clang, llvm and gcc into runtime dependencies.
-+    substituteInPlace general.make \
-+      --replace-fail ' $(call cc-option,-frecord-gcc-switches)' ""
-+
-     # Exclude NIX_ variables
-     sed -i 's/grep GNUSTEP_/grep ^GNUSTEP_/g' configure
- 
+  :white_check_mark: 1 package built:
+
+- atac
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- atac
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- atac
