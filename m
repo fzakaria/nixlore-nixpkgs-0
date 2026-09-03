@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "theverygaming" <theverygaming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.cuda-pathfinder: 1.6.0 -> 1.8.0
-Date: Thu, 03 Sep 2026 11:15:14 +0000
-Message-ID: <554914.merged.1788434114@nixpkgs.nixlore.dev>
-In-Reply-To: <554914@nixpkgs.nixlore.dev>
-References: <554914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satdump: 1.2.2 -> 2.0.0-unstable-2026-08-17
+Date: Thu, 03 Sep 2026 11:52:50 +0000
+Message-ID: <554751.r5101518163@nixpkgs.nixlore.dev>
+In-Reply-To: <554751@nixpkgs.nixlore.dev>
+References: <554751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554914
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554751#pullrequestreview-5101518163
+X-GitHub-Login: theverygaming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd8705e0e85fb624fb0b6255c7a9d561b67dd749.
+Approved.
+
+Reviewed-by: theverygaming <theverygaming@users.noreply.github.com>
