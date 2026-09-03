@@ -1,104 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fancy-motd: drop
-Date: Thu, 03 Sep 2026 09:03:25 +0000
-Message-ID: <559455.patch.0e019a18ec75@nixpkgs.nixlore.dev>
-In-Reply-To: <559455@nixpkgs.nixlore.dev>
-References: <559455@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mediafire-dl: drop
+Date: Thu, 03 Sep 2026 09:03:38 +0000
+Message-ID: <559456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559455/commits/0e019a18ec754b91741e1001f74cb4adb96820b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559456
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Owner archived it: https://github.com/bcyran/fancy-motd
----
- pkgs/by-name/fa/fancy-motd/package.nix | 65 --------------------------
- pkgs/top-level/aliases.nix             |  1 +
- 2 files changed, 1 insertion(+), 65 deletions(-)
- delete mode 100644 pkgs/by-name/fa/fancy-motd/package.nix
+Owner archived it: https://github.com/Juvenal-Yescas/mediafire-dl
 
-diff --git a/pkgs/by-name/fa/fancy-motd/package.nix b/pkgs/by-name/fa/fancy-motd/package.nix
-deleted file mode 100644
-index 9345d2e59ad2..000000000000
---- a/pkgs/by-name/fa/fancy-motd/package.nix
-+++ /dev/null
-@@ -1,65 +0,0 @@
--{
--  stdenv,
--  lib,
--  fetchFromGitHub,
--  bc,
--  curl,
--  figlet,
--  fortune,
--  gawk,
--  iproute2,
--  procps,
--}:
--
--stdenv.mkDerivation {
--  pname = "fancy-motd";
--  version = "0-unstable-2022-06-06";
--
--  src = fetchFromGitHub {
--    owner = "bcyran";
--    repo = "fancy-motd";
--    rev = "812c58f04f65053271f866f3797baa2eba7324f5";
--    sha256 = "sha256-O/euB63Dyj+NyfZK42egSEYwZhL8B0jCxSSDYoT4cpo=";
--  };
--
--  buildInputs = [
--    bc
--    curl
--    figlet
--    fortune
--    gawk
--    iproute2
--  ];
--
--  postPatch = ''
--    substituteInPlace motd.sh \
--      --replace 'BASE_DIR="$(dirname "$(readlink -f "$0")")"' "BASE_DIR=\"$out/lib\""
--
--    substituteInPlace modules/20-uptime \
--      --replace "uptime -p" "${procps}/bin/uptime -p"
--
--    # does not work on nixos
--    rm modules/41-updates
--  '';
--
--  installPhase = ''
--    runHook preInstall
--
--    install -D motd.sh $out/bin/motd
--
--    install -D framework.sh $out/lib/framework.sh
--    install -D config.sh.example $out/lib/config.sh
--    find modules -type f -exec install -D {} $out/lib/{} \;
--
--    runHook postInstall
--  '';
--
--  meta = {
--    description = "Fancy, colorful MOTD written in bash. Server status at a glance";
--    homepage = "https://github.com/bcyran/fancy-motd";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ rhoriguchi ];
--    platforms = lib.platforms.linux;
--    mainProgram = "motd";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 35cbb274e051..e8494e57a1be 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -802,6 +802,7 @@ mapAliases {
-   fabs = throw "'fabs' has been removed due to being broken for more than a year; see RFC 180"; # Added 2026-02-05
-   falcon = throw "'falcon' has been removed as it is unmaintained and depends on pcre, which is deprecated"; # Added 2026-06-16
-   fancontrol-gui = throw "'fancontrol-gui' has been removed due to outdated KF5 dependencies"; # Added 2026-05-01
-+  fancy-motd = throw "'fancy-motd' has been removed because upstream archived the project in September 2025."; # Added 2026-09-02
-   fasd = throw "'fasd' has been removed because it was archived upstream"; # Added 2026-08-15
-   fast-cli = throw "'fast-cli' has been removed because it was unmaintainable in nixpkgs"; # Added 2025-11-17
-   fastfetchMinimal = warnAlias "'fastfetchMinimal' has been renamed to 'fastfetch-unwrapped'" fastfetch-unwrapped; # Added 2026-05-18
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559456
+base-commit: c21637f214e2d8cfbdda29e5ce89cf80eb16e391
