@@ -1,51 +1,54 @@
-From: "Kajus Naujokaitis" <kajusn@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cosmic-ext-calculator: 0.2.0 -> 0.2.1
-Date: Thu, 03 Sep 2026 08:33:56 +0000
-Message-ID: <559434.patch.28e4ca383c05@nixpkgs.nixlore.dev>
-In-Reply-To: <559434@nixpkgs.nixlore.dev>
-References: <559434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nomadnet: 1.3.0 -> 1.3.1
+Date: Thu, 03 Sep 2026 08:35:25 +0000
+Message-ID: <559424.c5522956142@nixpkgs.nixlore.dev>
+In-Reply-To: <559424@nixpkgs.nixlore.dev>
+References: <559424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559434/commits/28e4ca383c05eac6978a3c002f4a835214173060
-X-GitHub-Login: kajusnau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559424#issuecomment-5522956142
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Kajus Naujokaitis <kajusn@gmail.com>
----
- pkgs/by-name/co/cosmic-ext-calculator/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/cosmic-ext-calculator/package.nix b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
-index 34fe72dee161..c4d50d553ba6 100644
---- a/pkgs/by-name/co/cosmic-ext-calculator/package.nix
-+++ b/pkgs/by-name/co/cosmic-ext-calculator/package.nix
-@@ -15,24 +15,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-ext-calculator";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "cosmic-utils";
-     repo = "calculator";
-     tag = finalAttrs.version;
--    hash = "sha256-qPo+Qi6P0m3rNA6Qo6iNsgzGyirPqzXk4nj3OG6IuZ0=";
-+    hash = "sha256-t8xuM0B2eh2AbAhDgSOGapTwmmm9eC+wHsqwq4Jn5yU=";
-   };
- 
--  cargoHash = "sha256-Pq1E4O6lZMe+wKJgQKDBmgdsJJsJTyK0FDXU53n+Di4=";
--
--  # TODO: Remove in the next release
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/cosmic-utils/calculator/commit/fc176a8d5d8af7fd808d450a78635432db6b64e6.patch";
--      hash = "sha256-amSB+67rwCUqfqOTFGCkInvoZmA//wAR0viuvNdPkuc=";
--    })
--  ];
-+  cargoHash = "sha256-a4WckNyKXS71dT0uYbO7tUUmD0Dw8vSzrPp29O4aiAk=";
- 
-   nativeBuildInputs = [
-     libcosmicAppHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559424`
+Commit: [`9aabed34cd38438e463eb06051401f9cc7a9a6b6`](https://github.com/NixOS/nixpkgs/commit/9aabed34cd38438e463eb06051401f9cc7a9a6b6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9aabed34cd38438e463eb06051401f9cc7a9a6b6..pull/559424/head))
+Merge: [`4f3192a5a9df175316ad77c3aec687728e663b81`](https://github.com/NixOS/nixpkgs/commit/4f3192a5a9df175316ad77c3aec687728e663b81)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/33731662158/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nomadnet
+- python313Packages.nomadnet
+- python314Packages.nomadnet
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- nomadnet
+- python313Packages.nomadnet
+- python314Packages.nomadnet
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- nomadnet
+- python313Packages.nomadnet
+- python314Packages.nomadnet
