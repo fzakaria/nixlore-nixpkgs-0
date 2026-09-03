@@ -1,49 +1,63 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] electrum{,-grs,-ltc}: use top-level callPackage
-Date: Thu, 03 Sep 2026 23:10:02 +0000
-Message-ID: <559694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] electrum: use top-level callPackage
+Date: Thu, 03 Sep 2026 23:10:03 +0000
+Message-ID: <559694.patch.5ac65f191c5d@nixpkgs.nixlore.dev>
+In-Reply-To: <559694@nixpkgs.nixlore.dev>
+References: <559694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559694/commits/5ac65f191c5df334a92b3c76f18d424aba32a6fb
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR drops another 3 explicit usages of `libsForQt5.callPackage` in Nixpkgs. Hopefully all usages in https://github.com/NixOS/nixpkgs/issues/180841#issuecomment-2423659515 could be migrated by the end of the year...
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559694
-base-commit: 5e2f5bd8445c0a58289898b02e16413a4f032959
+ pkgs/applications/misc/electrum/default.nix | 7 +++----
+ pkgs/top-level/all-packages.nix             | 2 +-
+ 2 files changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/electrum/default.nix b/pkgs/applications/misc/electrum/default.nix
+index f031fbdfcb0a..036ab4be6bb0 100644
+--- a/pkgs/applications/misc/electrum/default.nix
++++ b/pkgs/applications/misc/electrum/default.nix
+@@ -2,13 +2,12 @@
+   lib,
+   stdenv,
+   fetchurl,
+-  wrapQtAppsHook,
+   python3,
+   zbar,
+   enableQt ? true,
++  qt5,
+   enablePythonEcdsa ? false,
+   callPackage,
+-  qtwayland,
+ 
+   writableTmpDirAsHomeHook,
+ }:
+@@ -38,9 +37,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     python3.pkgs.pythonRelaxDepsHook
+   ]
+   ++ lib.optionals enableQt [
+-    wrapQtAppsHook
++    qt5.wrapQtAppsHook
+   ];
+-  buildInputs = lib.optional (stdenv.hostPlatform.isLinux && enableQt) qtwayland;
++  buildInputs = lib.optional (stdenv.hostPlatform.isLinux && enableQt) qt5.qtwayland;
+ 
+   dependencies =
+     with python3.pkgs;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a0760bff694a..a14889dc638c 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8394,7 +8394,7 @@ with pkgs;
+ 
+   eclipses = recurseIntoAttrs (callPackage ../applications/editors/eclipse { });
+ 
+-  electrum = libsForQt5.callPackage ../applications/misc/electrum { };
++  electrum = callPackage ../applications/misc/electrum { };
+ 
+   electrum-grs = libsForQt5.callPackage ../applications/misc/electrum/grs.nix { };
+ 
