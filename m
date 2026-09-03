@@ -1,39 +1,36 @@
 From: "Victor Engmark" <victor@engmark.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] crosswords: Specify package categories
-Date: Thu, 03 Sep 2026 21:03:17 +0000
-Message-ID: <559645.patch.e5a300c918ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] daggerfall-unity: Specify package categories
+Date: Thu, 03 Sep 2026 21:03:18 +0000
+Message-ID: <559645.patch.3599829a53ac@nixpkgs.nixlore.dev>
 In-Reply-To: <559645@nixpkgs.nixlore.dev>
 References: <559645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559645/commits/e5a300c918ca07381f6e8fa44761b8ab5ccff56e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559645/commits/3599829a53ac9447b79c0d6aa7c0efcd28002219
 X-GitHub-Login: tr3foil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/crosswords/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/da/daggerfall-unity/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/by-name/cr/crosswords/package.nix b/pkgs/by-name/cr/crosswords/package.nix
-index 4e6e0b6fddda..14a7f639b887 100644
---- a/pkgs/by-name/cr/crosswords/package.nix
-+++ b/pkgs/by-name/cr/crosswords/package.nix
-@@ -68,5 +68,16 @@ stdenv.mkDerivation (finalAttrs: {
-       l0b0
-     ];
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/by-name/da/daggerfall-unity/package.nix b/pkgs/by-name/da/daggerfall-unity/package.nix
+index 2a94cbc6b451..efadc7c9a187 100644
+--- a/pkgs/by-name/da/daggerfall-unity/package.nix
++++ b/pkgs/by-name/da/daggerfall-unity/package.nix
+@@ -122,5 +122,13 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ l0b0 ];
+     platforms = [ "x86_64-linux" ];
 +    categories = with lib.categories; [
-+      game.puzzle
-+      implementedIn.c
-+      interface.x11
++      game.rpg
++      implementedIn.cSharp
++      interface._3d
 +      role.program
 +      scope.application
-+      uitoolkit.gtk
-+      use.editing
 +      use.gameplaying
-+      worksWith.file
 +    ];
    };
  })
