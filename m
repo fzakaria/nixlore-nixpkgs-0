@@ -1,17 +1,15 @@
-From: "justkrysteq" <justkrysteq@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zennotes-desktop: 2.39.0 -> 2.45.0
-Date: Thu, 03 Sep 2026 03:18:05 +0000
-Message-ID: <559246.r5097398903@nixpkgs.nixlore.dev>
-In-Reply-To: <559246@nixpkgs.nixlore.dev>
-References: <559246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] acli: 1.3.29-stable -> 1.3.36-stable
+Date: Thu, 03 Sep 2026 03:18:14 +0000
+Message-ID: <559096.c5519810674@nixpkgs.nixlore.dev>
+In-Reply-To: <559096@nixpkgs.nixlore.dev>
+References: <559096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559246#pullrequestreview-5097398903
-X-GitHub-Login: justkrysteq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559096#issuecomment-5519810674
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: justkrysteq <justkrysteq@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
