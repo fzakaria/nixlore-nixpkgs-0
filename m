@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mayavi: drop libsForQt5.callPackage
-Date: Thu, 03 Sep 2026 20:50:05 +0000
-Message-ID: <558936.merged.1788468605@nixpkgs.nixlore.dev>
-In-Reply-To: <558936@nixpkgs.nixlore.dev>
-References: <558936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] models-dev: sdk-v0.0.5-unstable-2026-08-13 -> sdk-v0.0.5-unstable-2026-08-31
+Date: Thu, 03 Sep 2026 20:58:20 +0000
+Message-ID: <558612.c5532048145@nixpkgs.nixlore.dev>
+In-Reply-To: <558612@nixpkgs.nixlore.dev>
+References: <558612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558936
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558612#issuecomment-5532048145
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 869b949b7968f2f042ac854a9c125306f4f2c99f.
+@NixOS/nixpkgs-merge-bot merge
