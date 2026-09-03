@@ -1,19 +1,32 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] exiv2: fix i686-linux build
-Date: Thu, 03 Sep 2026 08:04:17 +0000
-Message-ID: <538986.c5522576942@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 08:58:05 +0000
+Message-ID: <538986.c5523231173@nixpkgs.nixlore.dev>
 In-Reply-To: <538986@nixpkgs.nixlore.dev>
 References: <538986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538986#issuecomment-5522576942
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538986#issuecomment-5523231173
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For me the current diff seems to fix only one of four failing tests. (applying this PR atop nixpkgs master)
+```
+/nix/store/wqxyw8alnig7vyfp6xvi4i49dhkrhwav-exiv2-0.28.9.drv
 
- I cannot reproduce this with this PR applied to current nixpkgs master. A forced i686 rebuild passes all five CTest suites, including all 533 tests in lensTests. Without the patch, 28 of those tests fail. Which four tests are failing for you?
+[...]
+FAILED (failures=77, skipped=10)
 
-I’ll mark this PR as draft until we understand the discrepancy.
+
+40% tests passed, 3 tests failed out of 5
+
+Total Test time (real) =   8.57 sec
+
+The following tests FAILED:
+          1 - bugfixTests (Failed)
+          3 - tiffTests (Failed)
+          5 - regressionTests (Failed)
+Errors while running CTest
+make: *** [Makefile:71: test] Error 8
+```
