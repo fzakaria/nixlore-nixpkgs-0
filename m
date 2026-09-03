@@ -1,46 +1,71 @@
 From: "Mikilio" <official.mikilio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] nixos/tests/rosec: copy config before login
-Date: Thu, 03 Sep 2026 10:55:00 +0000
-Message-ID: <559492.patch.ba7bb39b719b@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] rosec-bitwarden-pm-bin: init at 0.0.34
+Date: Thu, 03 Sep 2026 10:55:01 +0000
+Message-ID: <559492.patch.8670cfd88dc2@nixpkgs.nixlore.dev>
 In-Reply-To: <559492@nixpkgs.nixlore.dev>
 References: <559492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559492/commits/ba7bb39b719b0cf1b8f4b04e8c040699775bb9da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559492/commits/8670cfd88dc2928b365c79f5bea4c44acc5f4e88
 X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pam_rosec helper D-Bus-activates rosecd during login with a bounded
-retry, so rosecd must find config.toml at startup. Otherwise it loads
-defaults (no providers) and 'secret-tool store' fails with 'no
-write-capable provider available', racing the hot-reload watcher. This
-behaviour landed in rosec 0.0.29 (30f243c); with the test as written,
-0.0.28 was the last version that passed.
+Add a prebuilt variant of the Bitwarden Personal provider, fetching the
+signed wasm bundle from the GitHub release. rosecd requires each provider
+to ship a three-file bundle (.wasm + .wasm.policy.toml + .wasm.minisig)
+and verifies the minisig against the keys embedded in the daemon, so a
+package rebuilt from source can never carry a valid signature. The
+self-built rosec-bitwarden-pm stays marked broken pending upstream
+changes; this -bin package matches the upstream AUR packaging.
 ---
- nixos/tests/rosec.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ro/rosec-bitwarden-pm-bin/package.nix     | 39 +++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/ro/rosec-bitwarden-pm-bin/package.nix
 
-diff --git a/nixos/tests/rosec.nix b/nixos/tests/rosec.nix
-index d1c844c053f6..929933072deb 100644
---- a/nixos/tests/rosec.nix
-+++ b/nixos/tests/rosec.nix
-@@ -54,6 +54,8 @@ in
-     in
-     ''
-       machine.wait_until_tty_matches("1", "login: ")
-+      machine.succeed("su - alice -c 'mkdir -p ~/.config/rosec ~/.local/share/rosec/providers'")
-+      machine.succeed("su - alice -c 'cp ${config-path} ~/.config/rosec/config.toml'")
-       machine.send_chars("alice\n")
-       machine.wait_until_tty_matches("1", "login: alice")
-       machine.wait_until_succeeds("pgrep login")
-@@ -61,8 +63,6 @@ in
-       machine.send_chars("${user.password}\n")
-       machine.wait_until_succeeds("pgrep -u alice bash")
- 
--      machine.succeed("su - alice -c 'mkdir -p ~/.config/rosec ~/.local/share/rosec/providers'")
--      machine.succeed("su - alice -c 'cp ${config-path} ~/.config/rosec/config.toml'")
-       machine.succeed("su - alice -c 'systemctl --user import-environment SSH_ASKPASS SSH_ASKPASS_REQUIRE'")
- 
-       with subtest("D-Bus activation starts rosecd and registers portal"):
+diff --git a/pkgs/by-name/ro/rosec-bitwarden-pm-bin/package.nix b/pkgs/by-name/ro/rosec-bitwarden-pm-bin/package.nix
+new file mode 100644
+index 000000000000..7c987638f216
+--- /dev/null
++++ b/pkgs/by-name/ro/rosec-bitwarden-pm-bin/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  rosec,
++  nix-update-script,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "rosec-bitwarden-pm-bin";
++
++  inherit (rosec) version;
++
++  src = fetchurl {
++    url = "https://github.com/jmylchreest/rosec/releases/download/v${finalAttrs.version}/rosec-provider-bitwarden-pm-${finalAttrs.version}.wasm.tar.gz";
++    hash = "sha256-EqkoCbsEfg3HPX2Si+67EhoI2ivoayx7LPVZSScoVQA=";
++  };
++
++  sourceRoot = ".";
++
++  dontStrip = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm644 rosec_bitwarden_pm.wasm $out/lib/rosec/providers/rosec_bitwarden_pm.wasm
++    install -Dm644 rosec_bitwarden_pm.wasm.policy.toml $out/lib/rosec/providers/rosec_bitwarden_pm.wasm.policy.toml
++    install -Dm644 rosec_bitwarden_pm.wasm.minisig $out/lib/rosec/providers/rosec_bitwarden_pm.wasm.minisig
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Bitwarden (Personal) provider for rosec (prebuilt)";
++    homepage = "https://github.com/jmylchreest/rosec";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mikilio ];
++    platforms = lib.platforms.all;
++  };
++})
