@@ -1,41 +1,46 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] libshumate: 1.6.3 -> 1.7.rc
-Date: Thu, 03 Sep 2026 11:49:25 +0000
-Message-ID: <559510.patch.c4d508068d3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] localsearch: 3.11.1 -> 3.12.rc
+Date: Thu, 03 Sep 2026 11:49:26 +0000
+Message-ID: <559510.patch.58fa6adbbd71@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/c4d508068d3abeb85caf2825f836e8affd3d80f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/58fa6adbbd711f048be0f4b2d39605d4b15e7a54
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.6.3...1.7.rc
+https://gitlab.gnome.org/GNOME/localsearch/-/compare/3.11.1...3.12.rc
 ---
- pkgs/by-name/li/libshumate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/lo/localsearch/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libshumate/package.nix b/pkgs/by-name/li/libshumate/package.nix
-index 1070378b3b8a..7d770f215ab3 100644
---- a/pkgs/by-name/li/libshumate/package.nix
-+++ b/pkgs/by-name/li/libshumate/package.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
+index 51702625ae46..148c677d8782 100644
+--- a/pkgs/by-name/lo/localsearch/package.nix
++++ b/pkgs/by-name/lo/localsearch/package.nix
+@@ -48,11 +48,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libshumate";
--  version = "1.6.3";
-+  version = "1.7.rc";
- 
-   outputs = [
-     "out"
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "localsearch";
+-  version = "3.11.1";
++  version = "3.12.rc";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/libshumate/${lib.versions.majorMinor finalAttrs.version}/libshumate-${finalAttrs.version}.tar.xz";
--    hash = "sha256-/RXJE5bc2C/OMCFkhUGqiR5xpr3e/8A9OFl1gKfajKE=";
-+    hash = "sha256-vTf+mdHKmAKv9UqnLPeynPXhofQHpjBv9yDlzOXUcqU=";
+     url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-ezmmwoqKzysXLxWy+17nx6N2TER8L0oUyqI5t+vmGUI=";
++    hash = "sha256-/kahhRFhCvP/HpmSLDTdb5JHbTvk8RyHEp77OPheJHo=";
    };
  
-   depsBuildBuild = [
+   patches = [
+@@ -116,6 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
+   mesonFlags = [
+     # TODO: tests do not like our sandbox
+     "-Dfunctional_tests=false"
++    # avformat (from ffmpeg) and libmediainfo are interchangable
++    "-Dlibmediainfo=disabled"
+   ]
+   ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+     "-Dbattery_detection=none"
