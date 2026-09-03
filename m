@@ -1,41 +1,47 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] glibmm_2_68: 2.89.1 -> 2.90.0
-Date: Thu, 03 Sep 2026 11:49:57 +0000
-Message-ID: <559510.patch.effda61115e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] libglycin: 2.2.beta.1 -> 2.2.1
+Date: Thu, 03 Sep 2026 11:49:58 +0000
+Message-ID: <559510.patch.9aa29d7cecdb@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/effda61115e99e802709107973e6fce70412a995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/9aa29d7cecdb0b1f2bb7eef19485677c4e7346c5
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/glibmm/-/compare/2.89.1...2.90.0
+https://gitlab.gnome.org/GNOME/glycin/-/compare/2.2.beta.1...2.2.1
 ---
- pkgs/by-name/gl/glibmm_2_68/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libglycin/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glibmm_2_68/package.nix b/pkgs/by-name/gl/glibmm_2_68/package.nix
-index 6c4329edec69..1b6cb629cdec 100644
---- a/pkgs/by-name/gl/glibmm_2_68/package.nix
-+++ b/pkgs/by-name/gl/glibmm_2_68/package.nix
-@@ -13,7 +13,7 @@
- 
+diff --git a/pkgs/by-name/li/libglycin/package.nix b/pkgs/by-name/li/libglycin/package.nix
+index da3f918ac3f6..7e299f3361e7 100644
+--- a/pkgs/by-name/li/libglycin/package.nix
++++ b/pkgs/by-name/li/libglycin/package.nix
+@@ -31,7 +31,7 @@
+ }:
  stdenv.mkDerivation (finalAttrs: {
-   pname = "glibmm";
--  version = "2.89.1";
-+  version = "2.90.0";
+   pname = "libglycin";
+-  version = "2.2.beta.1";
++  version = "2.2.1";
  
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+   outputs = [
+     "out"
+@@ -43,12 +43,12 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/glibmm/${lib.versions.majorMinor finalAttrs.version}/glibmm-${finalAttrs.version}.tar.xz";
--    hash = "sha256-8ksymAeHMPuW7XBm+QC/R287rqiyg6KXXTvz9Oje9RM=";
-+    hash = "sha256-4u+kVkPxa5/qLWKZ8vQD1nLq6s3fD/f4CU4a+bD1mAs=";
+     url = "mirror://gnome/sources/glycin/${lib.versions.majorMinor finalAttrs.version}/glycin-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-cp4nQEYOE7F8CotGrKDACEmTJdi66G3g/l54RuMyjeE=";
++    hash = "sha256-k3rlcddsDeXlnblE0RlJgTYL437peHVyl4G8OBbd6v4=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-zL0kQtajGiic2/3CZ85FOGFW0dZ9MpSd31QglVT6fOU=";
++    hash = "sha256-juN2dr0zknZIXIQNgxsJHhnR2kn4bDtlyc6P6AwNKOU=";
    };
  
    nativeBuildInputs = [
