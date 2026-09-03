@@ -1,17 +1,15 @@
-From: "detroyejr" <detroyejr@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: positron-bin: exports snowflake.log file into directory it is excecuted
-Date: Thu, 03 Sep 2026 15:44:28 +0000
-Message-ID: <558190.c5528243246@nixpkgs.nixlore.dev>
-In-Reply-To: <558190@nixpkgs.nixlore.dev>
-References: <558190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencloud-desktop: 3.0.3 -> 4.0.0
+Date: Thu, 03 Sep 2026 15:54:03 +0000
+Message-ID: <558445.merged.1788450843@nixpkgs.nixlore.dev>
+In-Reply-To: <558445@nixpkgs.nixlore.dev>
+References: <558445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558190#issuecomment-5528243246
-X-GitHub-Login: detroyejr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558445
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream issue https://github.com/posit-dev/positron/issues/14036
-
-Seems to affect distros other than nix.
+Merged into master as 6e217fc13da4b4d2efc02362ae546560c8f48eef.
