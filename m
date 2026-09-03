@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencloud-desktop: 3.0.3 -> 4.0.0
-Date: Thu, 03 Sep 2026 15:54:03 +0000
-Message-ID: <558445.merged.1788450843@nixpkgs.nixlore.dev>
-In-Reply-To: <558445@nixpkgs.nixlore.dev>
-References: <558445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic: add meta.mainProgram
+Date: Thu, 03 Sep 2026 16:02:33 +0000
+Message-ID: <558105.rc3926325650@nixpkgs.nixlore.dev>
+In-Reply-To: <558105.rc3916634433@nixpkgs.nixlore.dev>
+References: <558105@nixpkgs.nixlore.dev> <558105.rc3916634433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558445
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558105#discussion_r3926325650
+X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e217fc13da4b4d2efc02362ae546560c8f48eef.
+> diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
+> @@ -49,7 +49,6 @@ let
+>        "-dedicated"
+>      else
+>        "-what-even-am-i";
+
+Applied
