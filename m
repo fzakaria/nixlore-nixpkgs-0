@@ -1,17 +1,16 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spec-kit: 1.0.1 -> 1.0.3
-Date: Thu, 03 Sep 2026 04:19:47 +0000
-Message-ID: <559173.r5097701434@nixpkgs.nixlore.dev>
-In-Reply-To: <559173@nixpkgs.nixlore.dev>
-References: <559173@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored Chromium/Electron versions
+Date: Thu, 03 Sep 2026 04:21:23 +0000
+Message-ID: <559231.c5520299360@nixpkgs.nixlore.dev>
+In-Reply-To: <559231@nixpkgs.nixlore.dev>
+References: <559231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559173#pullrequestreview-5097701434
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559231#issuecomment-5520299360
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: luochen1990 <luochen1990@users.noreply.github.com>
+* `bloodhound`: Maps to the legacy one https://github.com/SpecterOps/BloodHound-Legacy which is deprecated
+* `hakuneko`: Per https://github.com/manga-download/hakuneko/issues/8662 hakuneko is not maintained
