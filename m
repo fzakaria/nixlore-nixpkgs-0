@@ -1,31 +1,15 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libde265: enable structuredAttrs
-Date: Thu, 03 Sep 2026 09:37:56 +0000
-Message-ID: <559470.patch.807141161b81@nixpkgs.nixlore.dev>
-In-Reply-To: <559470@nixpkgs.nixlore.dev>
-References: <559470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blueprint-compiler: 0.20.4 -> 0.22.2
+Date: Thu, 03 Sep 2026 09:39:10 +0000
+Message-ID: <559245.c5523731979@nixpkgs.nixlore.dev>
+In-Reply-To: <559245@nixpkgs.nixlore.dev>
+References: <559245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559470/commits/807141161b81c444ec23eaebef325a3fe60e6d95
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559245#issuecomment-5523731979
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libde265/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
-index a8ab148d21bf..9fe8f9192869 100644
---- a/pkgs/by-name/li/libde265/package.nix
-+++ b/pkgs/by-name/li/libde265/package.nix
-@@ -43,6 +43,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://github.com/strukturag/libde265";
-     changelog = "https://github.com/strukturag/libde265/releases/tag/${finalAttrs.src.tag}";
+Thanks! We'll keep that in mind when doing the GNOME 51 upgrade (should start soon-ish).
