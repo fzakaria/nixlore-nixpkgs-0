@@ -1,39 +1,54 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "M0streng0" <M0streng0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: include all rules from systemd in /etc
-Date: Thu, 03 Sep 2026 08:11:35 +0000
-Message-ID: <559314.rc3922445073@nixpkgs.nixlore.dev>
-In-Reply-To: <559314.patch.ca3961f76815@nixpkgs.nixlore.dev>
-References: <559314@nixpkgs.nixlore.dev> <559314.patch.ca3961f76815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ostui: 1.3.8 -> 1.3.9
+Date: Thu, 03 Sep 2026 08:12:02 +0000
+Message-ID: <559426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559314#discussion_r3922445073
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559426
+X-GitHub-Login: M0streng0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -60,7 +53,7 @@ let
->            # We only include the out output here to avoid needing to include all
->            # other outputs in the installer tests as well
->            # We only need the udevadm command anyway
-> -          pkgs.buildPackages.systemdMinimal.out
-> +          config.systemd.package.out
+A simple package update. No need to change anything else in the package build process.
 
-Hey, this is all kinds of wrong.
-we *can't* use the systemd of a system we are trying to install in `nativeBuildInputs`, it is the completely wrong platform. Trying to execute `udevadm` later for cross-system will explode with an exec format error.
-
-If you REALLY want this, this may work:
-
-```suggestion
-          pkgs.buildPackages.systemdMinimal.out
-        ];
-        buildInputs = [
-          config.systemd.package.out
-        ];
-        strictDeps = true;
+Upstream:
 ```
+332de1bb — Sean E. Russell a day ago main v1.3.9
+Fixes regression in lyrics updates in the TUI
+```
+## Things done
 
-`nativeBuildInputs` is certainly wrong, should be `buildInputs` if you are copying from it.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-You could also try to replace the explicit `udevadm verify --resolve-names=late --no-style $out` with a `udevCheckHook` in `nativeInstallCheckInputs` and setting `doInstallCheck = true;`, that would probably be cleaner than doing something custom here.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559426
+base-commit: d14558125f7d7e6462e4587719699729a54da124
