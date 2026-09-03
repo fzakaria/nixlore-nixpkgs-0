@@ -1,112 +1,30 @@
-From: "Rachala Raj" <rachaalaraj@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stowaway: init at 1.0.1
-Date: Thu, 03 Sep 2026 09:09:57 +0000
-Message-ID: <559459.patch.c15e9c343a76@nixpkgs.nixlore.dev>
-In-Reply-To: <559459@nixpkgs.nixlore.dev>
-References: <559459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: 4.2.5 -> 4.2.6
+Date: Thu, 03 Sep 2026 09:10:11 +0000
+Message-ID: <559378.c5523378856@nixpkgs.nixlore.dev>
+In-Reply-To: <559378@nixpkgs.nixlore.dev>
+References: <559378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559459/commits/c15e9c343a7661553e3fd50e6f6936bddd864c10
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559378#issuecomment-5523378856
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini 3.7 Flash)
----
- pkgs/by-name/st/stowaway/package.nix | 86 ++++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/st/stowaway/package.nix
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/st/stowaway/package.nix b/pkgs/by-name/st/stowaway/package.nix
-new file mode 100644
-index 000000000000..f47fdecf8352
---- /dev/null
-+++ b/pkgs/by-name/st/stowaway/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
-+  pkg-config,
-+  qt6,
-+  quickshell,
-+  cliphist,
-+  wl-clipboard,
-+  nix-update-script,
-+  testers,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "stowaway";
-+  version = "1.0.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AstraSuite";
-+    repo = "Stowaway";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8IQvpDudoADAkdtPHuretEnTJDYqUDVvmj8bbH5Wj1M=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace launcher/main.cpp \
-+      --replace-fail '/etc/xdg/quickshell/astra-stowaway/shell.qml' "$out/etc/xdg/quickshell/astra-stowaway/shell.qml" \
-+      --replace-fail '"/usr/lib/qt6/qml"' "\"$out/lib/qt6/qml\"" \
-+      --replace-fail '"/usr/lib/qt6/qml/Astra/Stowaway"' "\"$out/lib/qt6/qml/Astra/Stowaway\""
-+    substituteInPlace assets/stowaway.service \
-+      --replace-fail 'ExecStart=stowaway' "ExecStart=$out/bin/stowaway"
-+  '';
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+    pkg-config
-+    qt6.wrapQtAppsHook
-+  ];
-+
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.qtdeclarative
-+    qt6.qtsvg
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeFeature "STOWAWAY_VERSION" finalAttrs.version)
-+    (lib.cmakeFeature "INSTALL_QSCONFDIR" "${placeholder "out"}/etc/xdg/quickshell/astra-stowaway")
-+  ];
-+
-+  preFixup = ''
-+    qtWrapperArgs+=(
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          quickshell
-+          cliphist
-+          wl-clipboard
-+        ]
-+      }
-+      --prefix QML2_IMPORT_PATH : "$out/lib/qt6/qml"
-+    )
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+      command = "stowaway --version";
-+    };
-+  };
-+
-+  meta = {
-+    description = "Modern Wayland clipboard manager and emoji picker overlay";
-+    homepage = "https://github.com/AstraSuite/Stowaway";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ rachalaraj ];
-+    mainProgram = "stowaway";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
