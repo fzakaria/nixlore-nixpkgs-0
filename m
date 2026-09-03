@@ -1,40 +1,266 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_2/2]_yaziPlugins.yafg:_0-unstable-2026-05-06_=E2=86=92_0?= =?utf-8?q?-unstable-2026-09-01?=
-Date: Thu, 03 Sep 2026 09:35:18 +0000
-Message-ID: <559469.patch.dfd59fe66693@nixpkgs.nixlore.dev>
-In-Reply-To: <559469@nixpkgs.nixlore.dev>
-References: <559469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2026-09-03
+Date: Thu, 03 Sep 2026 09:35:38 +0000
+Message-ID: <559468.c5523690528@nixpkgs.nixlore.dev>
+In-Reply-To: <559468@nixpkgs.nixlore.dev>
+References: <559468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559469/commits/dfd59fe666933c2512859f27b3c53c5715a6dfa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559468#issuecomment-5523690528
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/XYenon/yafg.yazi/compare/e6ba85125bfa4e3a60ef28b70949299712103b2a...bd03a32e7de7c718c966e21f800c23bd26b717cb
----
- pkgs/by-name/ya/yazi/plugins/yafg/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/yafg/default.nix b/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
-index d9ad954d73d2..4a049a9f3d11 100644
---- a/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/yafg/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "yafg.yazi";
--  version = "0-unstable-2026-05-06";
-+  version = "0-unstable-2026-09-01";
- 
-   src = fetchFromGitHub {
-     owner = "XYenon";
-     repo = "yafg.yazi";
--    rev = "e6ba85125bfa4e3a60ef28b70949299712103b2a";
--    hash = "sha256-IKQscTTirtfbsXKzCmaokPDrQZqXa4MSY2+6DbEQluU=";
-+    rev = "bd03a32e7de7c718c966e21f800c23bd26b717cb";
-+    hash = "sha256-8LKyY0GpvcOlWavcaWKfvh/nQzcHMrnLeoStRGHCXrk=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `0d9e64c6aaf4a8dd654e71a2bc4d4d6888290c10`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 76 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base46
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.coc-nvim
+- vimPlugins.compiler-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.corePlugins
+- vimPlugins.crates-nvim
+- vimPlugins.csvview-nvim
+- vimPlugins.debugmaster-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.diagram-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.evergarden-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.glance-nvim
+- vimPlugins.go-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.hardhat-nvim
+- vimPlugins.hare-vim
+- vimPlugins.img-clip-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.mason-nvim-dap-nvim
+- vimPlugins.mesone-nvim
+- vimPlugins.neo-tree-diagnostics-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neotest-golang
+- vimPlugins.netman-nvim
+- vimPlugins.nightfly
+- vimPlugins.nix-develop-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-cortex-debug
+- vimPlugins.nvim-dap-disasm
+- vimPlugins.nvim-dap-lldb
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-rego
+- vimPlugins.nvim-dap-rr
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-view
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-dap-vscode-js
+- vimPlugins.nvim-java
+- vimPlugins.nvim-lsp-file-operations
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvzone-menu
+- vimPlugins.obsidian-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.package-info-nvim
+- vimPlugins.persistent-breakpoints-nvim
+- vimPlugins.pi-nvim
+- vimPlugins.spring-boot-nvim
+- vimPlugins.telescope-dap-nvim
+- vimPlugins.telescope_hoogle
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.treewalker-nvim
+- vimPlugins.vim-lsp
+- vimPlugins.vim-moonfly-colors
+- vimPlugins.vscode-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 76 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base46
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.coc-nvim
+- vimPlugins.compiler-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.corePlugins
+- vimPlugins.crates-nvim
+- vimPlugins.csvview-nvim
+- vimPlugins.debugmaster-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.diagram-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.evergarden-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.glance-nvim
+- vimPlugins.go-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.hardhat-nvim
+- vimPlugins.hare-vim
+- vimPlugins.img-clip-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.mason-nvim-dap-nvim
+- vimPlugins.mesone-nvim
+- vimPlugins.neo-tree-diagnostics-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neotest-golang
+- vimPlugins.netman-nvim
+- vimPlugins.nightfly
+- vimPlugins.nix-develop-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-cortex-debug
+- vimPlugins.nvim-dap-disasm
+- vimPlugins.nvim-dap-lldb
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-rego
+- vimPlugins.nvim-dap-rr
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-view
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-dap-vscode-js
+- vimPlugins.nvim-java
+- vimPlugins.nvim-lsp-file-operations
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvzone-menu
+- vimPlugins.obsidian-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.package-info-nvim
+- vimPlugins.persistent-breakpoints-nvim
+- vimPlugins.pi-nvim
+- vimPlugins.spring-boot-nvim
+- vimPlugins.telescope-dap-nvim
+- vimPlugins.telescope_hoogle
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.treewalker-nvim
+- vimPlugins.vim-lsp
+- vimPlugins.vim-moonfly-colors
+- vimPlugins.vscode-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 76 packages built:
+
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.bamboo-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.base46
+- vimPlugins.cmake-tools-nvim
+- vimPlugins.cmp-dap
+- vimPlugins.cmp-vim-lsp
+- vimPlugins.coc-nvim
+- vimPlugins.compiler-nvim
+- vimPlugins.coq_nvim
+- vimPlugins.corePlugins
+- vimPlugins.crates-nvim
+- vimPlugins.csvview-nvim
+- vimPlugins.debugmaster-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.diagram-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.evergarden-nvim
+- vimPlugins.flit-nvim
+- vimPlugins.flutter-tools-nvim
+- vimPlugins.glance-nvim
+- vimPlugins.go-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.hardhat-nvim
+- vimPlugins.hare-vim
+- vimPlugins.img-clip-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.leap-ast-nvim
+- vimPlugins.leap-nvim
+- vimPlugins.mason-nvim-dap-nvim
+- vimPlugins.mesone-nvim
+- vimPlugins.neo-tree-diagnostics-nvim
+- vimPlugins.neo-tree-nvim
+- vimPlugins.neoconf-nvim
+- vimPlugins.neotest-golang
+- vimPlugins.netman-nvim
+- vimPlugins.nightfly
+- vimPlugins.nix-develop-nvim
+- vimPlugins.nvchad
+- vimPlugins.nvchad-ui
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-cortex-debug
+- vimPlugins.nvim-dap-disasm
+- vimPlugins.nvim-dap-lldb
+- vimPlugins.nvim-dap-python
+- vimPlugins.nvim-dap-rego
+- vimPlugins.nvim-dap-rr
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-view
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-dap-vscode-js
+- vimPlugins.nvim-java
+- vimPlugins.nvim-lsp-file-operations
+- vimPlugins.nvim-navbuddy
+- vimPlugins.nvim-navic
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvzone-menu
+- vimPlugins.obsidian-nvim
+- vimPlugins.overseer-nvim
+- vimPlugins.package-info-nvim
+- vimPlugins.persistent-breakpoints-nvim
+- vimPlugins.pi-nvim
+- vimPlugins.spring-boot-nvim
+- vimPlugins.telescope-dap-nvim
+- vimPlugins.telescope_hoogle
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.treewalker-nvim
+- vimPlugins.vim-lsp
+- vimPlugins.vim-moonfly-colors
+- vimPlugins.vscode-nvim
