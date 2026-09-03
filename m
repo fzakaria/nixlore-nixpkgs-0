@@ -1,48 +1,48 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdrive: init at 4.0.4
-Date: Mon, 31 Aug 2026 21:26:12 +0000
-Message-ID: <536261.c5484834222@nixpkgs.nixlore.dev>
-In-Reply-To: <536261@nixpkgs.nixlore.dev>
-References: <536261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: 0.27.0 -> 0.31.1
+Date: Thu, 03 Sep 2026 08:23:33 +0000
+Message-ID: <536315.c5522808079@nixpkgs.nixlore.dev>
+In-Reply-To: <536315@nixpkgs.nixlore.dev>
+References: <536315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536261#issuecomment-5484834222
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536315#issuecomment-5522808079
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @nicolas-goudry 
+## :white_check_mark: `nixpkgs-review` result
 
-I received a notification for the kDrive 3.8.6 release.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-I built it locally removing the line 127 `mv $out/kDrive/sync-exclude.lst $out/bin` that is now integrated but there is also a need to correct the patch. Could you throw an eye on that from your side ?
+Command: `nixpkgs-review pr 536315`
+Commit: [`cae14f35714e3fcb2330b3b511d3ad85a997141c`](https://github.com/NixOS/nixpkgs/commit/cae14f35714e3fcb2330b3b511d3ad85a997141c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cae14f35714e3fcb2330b3b511d3ad85a997141c..pull/536315/head))
+Merge: [`f0627737b656542f600f16070d5962669709f6a6`](https://github.com/NixOS/nixpkgs/commit/f0627737b656542f600f16070d5962669709f6a6)
 
-Copilot suggests that but I'm not an expert :
+Logs: https://github.com/codgician/nixpkgs-review-gha/actions/runs/33732737201/attempts/1
 
-```
-modules/gui/kdrive-CMakeLists.txt.patch --- Text
- 1 diff --git a/CMakeLists.txt b/CMakeLists.txt                                                             1 diff --git a/CMakeLists.txt b/CMakeLists.txt
- 2 index 8f0ac5c47..e2fa70454 100644                                                                        .
- 3 --- a/CMakeLists.txt                                                                                     2 --- a/CMakeLists.txt
- 4 +++ b/CMakeLists.txt                                                                                     3 +++ b/CMakeLists.txt
- 5 @@ -317,11 +317,13 @@ elseif(BUILD_CLIENT)                                                               4 @@ -327,3 +327,5 @@ elseif(BUILD_CLIENT)
- 6          message(STATUS "CMAKE_SYSTEM_PROCESSOR=${CMAKE_SYSTEM_PROCESSOR}")                              .
- 7          if(CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64")                                                    .
- 8              find_program(CRASHPAD_HANDLER_PROGRAM NAMES crashpad_handler NO_CACHE)                      .
- 9 -            message(STATUS "crashpad_handler found in ${CRASHPAD_HANDLER_PROGRAM}")                     5 -        message(STATUS "crashpad_handler found in ${CRASHPAD_HANDLER_PROGRAM}")
-10 -            if(CMAKE_BUILD_TYPE STREQUAL "Debug")                                                       6 -        file(COPY ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${BIN_OUTPUT_DIRECTORY})
-11 -                file(COPY ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${BIN_OUTPUT_DIRECTORY})              .
-12 -            else()                                                                                      .
-13 -                install(PROGRAMS ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${CMAKE_INSTALL_BINDIR})       7 -        install(PROGRAMS ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${CMAKE_INSTALL_BINDIR})
-14 +            if(CRASHPAD_HANDLER_PROGRAM)                                                                8 +        if(CRASHPAD_HANDLER_PROGRAM)
-15 +                message(STATUS "crashpad_handler found in ${CRASHPAD_HANDLER_PROGRAM}")                 9 +            message(STATUS "crashpad_handler found in ${CRASHPAD_HANDLER_PROGRAM}")
-16 +                if(CMAKE_BUILD_TYPE STREQUAL "Debug")                                                  10 +            file(COPY ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${BIN_OUTPUT_DIRECTORY})
-17 +                    file(COPY ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${BIN_OUTPUT_DIRECTORY})         ..
-18 +                else()                                                                                 ..
-19 +                    install(PROGRAMS ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${CMAKE_INSTALL_BINDIR})  11 +            install(PROGRAMS ${CRASHPAD_HANDLER_PROGRAM} DESTINATION ${CMAKE_INSTALL_BINDIR})
-20 +                endif()                                                                                12 +        endif()
-21              endif()
-22          endif()
-23      endif()
-```
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- agent-browser
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- agent-browser
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- agent-browser
