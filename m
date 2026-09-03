@@ -1,142 +1,147 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.pynng: 0.8.1-unstable-2025-05-14 -> 0.9.0-unstable-2026-03-22
-Date: Thu, 03 Sep 2026 06:45:08 +0000
-Message-ID: <559403.patch.b3ec31093862@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.kicad-python: 0.5.0 -> 0.8.0
+Date: Thu, 03 Sep 2026 06:45:09 +0000
+Message-ID: <559403.patch.26c885438c25@nixpkgs.nixlore.dev>
 In-Reply-To: <559403@nixpkgs.nixlore.dev>
 References: <559403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559403/commits/b3ec31093862f81e68ccf6d5a606b5132bbc221c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559403/commits/26c885438c25912426e0484c7117af7b73aa0111
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/codypiersall/pynng/compare/2179328f8a858bbb3e177f66ac132bde4a5aa859...fb03025298dd40ea49fdeb0034ce6bfff055bce3
+Diff: https://gitlab.com/kicad/code/kicad-python/-/compare/0.5.0...0.8.0
 ---
- .../python-modules/pynng/default.nix          | 78 ++++++++++++-------
- 1 file changed, 51 insertions(+), 27 deletions(-)
+ .../python-modules/kicad-python/default.nix   | 46 ++++++++++++-------
+ .../kicad-python/use-packaged-kicad.patch     | 20 ++++++++
+ 2 files changed, 50 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/kicad-python/use-packaged-kicad.patch
 
-diff --git a/pkgs/development/python-modules/pynng/default.nix b/pkgs/development/python-modules/pynng/default.nix
-index 40834e556e0f..45aa1dff4e48 100644
---- a/pkgs/development/python-modules/pynng/default.nix
-+++ b/pkgs/development/python-modules/pynng/default.nix
-@@ -3,8 +3,11 @@
-   cmake,
-   ninja,
+diff --git a/pkgs/development/python-modules/kicad-python/default.nix b/pkgs/development/python-modules/kicad-python/default.nix
+index 7ff7938917c2..37c922c30974 100644
+--- a/pkgs/development/python-modules/kicad-python/default.nix
++++ b/pkgs/development/python-modules/kicad-python/default.nix
+@@ -2,30 +2,51 @@
+   lib,
    buildPythonPackage,
-+  applyPatches,
-   fetchFromGitHub,
--  setuptools,
-+  isPyPy,
-+  scikit-build-core,
-+  headerkit,
-   setuptools-scm,
-   cffi,
-   sniffio,
-@@ -14,34 +17,56 @@
-   pytest-asyncio,
- }:
- let
--  nng = fetchFromGitHub {
--    owner = "nanomsg";
--    repo = "nng";
--    tag = "v1.6.0";
--    hash = "sha256-Kq8QxPU6SiTk0Ev2IJoktSPjVOlAS4/e1PQvw2+e8UA=";
-+  src = fetchFromGitHub {
-+    owner = "codypiersall";
-+    repo = "pynng";
-+    rev = "fb03025298dd40ea49fdeb0034ce6bfff055bce3";
-+    hash = "sha256-ujSi8pjOVS4OzYUQdX/b568OJncrvABiReItkJcnsME=";
-+  };
+   fetchFromGitLab,
++  replaceVars,
+   poetry-core,
+   protoletariat,
+   mypy-protobuf_3_6,
+   pkgs,
+   protobuf,
+   pynng,
++  jsonschema,
+   pytestCheckHook,
+-  gitMinimal,
+   pythonOlder,
+   typing-extensions,
 +
-+  nng = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "nanomsg";
-+      repo = "nng";
-+      tag = "v1.11";
-+      hash = "sha256-yH/iK/DuVff2qby/wk6jJ9Tsmxrl9eMrb9bOxCzvmdA=";
-+    };
-+    patches = [ "${src}/patches/nng-mbedtls-hostname.patch" ];
-   };
- 
-   mbedtls = fetchFromGitHub {
-     owner = "ARMmbed";
-     repo = "mbedtls";
--    tag = "v3.5.1";
--    hash = "sha256-HxsHcGbSExp1aG5yMR/J3kPL4zqnmNoN5T5wfV3APaw=";
-+    tag = "v3.6.5";
-+    hash = "sha256-CAMksh7i4mg5zVTYLB/SZWFVmgQBMhPnislLCD9j7+o=";
-+    fetchSubmodules = true;
-   };
--
- in
--buildPythonPackage {
-+buildPythonPackage (finalAttrs: {
-   pname = "pynng";
--  version = "0.8.1-unstable-2025-05-14";
-+  version = "0.9.0-unstable-2026-03-22";
++  kicad,
+ }:
+ buildPythonPackage (finalAttrs: {
+   pname = "kicad-python";
+-  version = "0.5.0";
++  version = "0.8.0";
    pyproject = true;
  
--  src = fetchFromGitHub {
--    owner = "codypiersall";
--    repo = "pynng";
--    rev = "2179328f8a858bbb3e177f66ac132bde4a5aa859";
--    hash = "sha256-TxIVcqc+4bro+krc1AWgLdZKGGuQ2D6kybHnv5z1oHg=";
--  };
-+  disabled = isPyPy;
-+
-+  inherit src;
-+
-+  postPatch =
-+    let
-+      version = lib.head (lib.strings.splitString "-" finalAttrs.version);
-+    in
-+    ''
-+      substituteInPlace pyproject.toml \
-+        --replace-fail 'dynamic = ["version"]' 'version = "${version}"' \
-+        --replace-fail '"cffi_buildtool",' ""
+   src = fetchFromGitLab {
+     owner = "kicad/code";
+     repo = "kicad-python";
+     tag = finalAttrs.version;
+-    hash = "sha256-FIWTYBUauq4yUdnijjPgxaXynh/U03ppnLU8YVkKYHw=";
+-    fetchSubmodules = true;
++    hash = "sha256-Zt32e1Ib996cvE1lFEUEKcUb3rfPOfcOJu1Ikrhp7h4=";
+   };
  
--  env.SETUPTOOLS_SCM_PRETEND_VERSION = "0.8.1";
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail "cffi_buildtool" "cffi.gen_src"
++  patches = [
++    (replaceVars ./use-packaged-kicad.patch {
++      kicadVersion = kicad.version;
++    })
++  ];
 +
-+      substituteInPlace build_pynng.py \
-+        --replace-fail "ffibuilder.cdef(cdef_content + callbacks)" \
-+        'ffibuilder.cdef(cdef_content.replace("enum nng_pipe_ev", "nng_pipe_ev") + callbacks)'
-+    '';
++  postPatch = ''
++    rm -rf kicad
++    ln -sfn ${kicad.src} kicad
++
++    # fixes: FileExistsError: File already exists .../kipy/__init__.py
++    substituteInPlace pyproject.toml \
++      --replace-fail 'script =' "#"
++  '';
++
++  preBuild = ''
++    python build.py
++  '';
++
+   build-system = [
+     poetry-core
+     protoletariat
+@@ -34,27 +55,17 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     protobuf
+     pynng
++    jsonschema
+   ]
+   ++ (lib.optional (pythonOlder "3.13") typing-extensions);
  
    nativeBuildInputs = [
-     cmake
-@@ -49,18 +74,17 @@ buildPythonPackage {
+     pkgs.protobuf
+     mypy-protobuf_3_6
+-    gitMinimal
    ];
  
-   build-system = [
--    setuptools
-+    scikit-build-core
-+    cffi
-+    headerkit
-     setuptools-scm
-   ];
+   pythonRelaxDeps = [ "protobuf" ];
  
--  preBuild = ''
--    cp -r ${mbedtls} mbedtls
--    chmod -R +w mbedtls
--    cp -r ${nng} nng
--    chmod -R +w nng
+-  # fixes: FileExistsError: File already exists .../kipy/__init__.py
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'script =' "#"
 -  '';
 -
-   dontUseCmakeConfigure = true;
-+  cmakeFlags = [
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_NNG" "${nng}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_MBEDTLS" "${mbedtls}")
-+  ];
+-  preBuild = ''
+-    python build.py
+-  '';
+-
+   pythonImportsCheck = [ "kipy" ];
  
-   dependencies = [
-     cffi
-@@ -80,4 +104,4 @@ buildPythonPackage {
-     maintainers = with lib.maintainers; [ afermg ];
-     platforms = lib.platforms.all;
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -64,6 +75,9 @@ buildPythonPackage (finalAttrs: {
+     homepage = "https://kicad.org/";
+     downloadPage = "https://gitlab.com/kicad/code/kicad-python";
+     license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ sigmanificient ];
++    maintainers = with lib.maintainers; [
++      sigmanificient
++      ryand56
++    ];
    };
--}
-+})
+ })
+diff --git a/pkgs/development/python-modules/kicad-python/use-packaged-kicad.patch b/pkgs/development/python-modules/kicad-python/use-packaged-kicad.patch
+new file mode 100644
+index 000000000000..1633af2682dd
+--- /dev/null
++++ b/pkgs/development/python-modules/kicad-python/use-packaged-kicad.patch
+@@ -0,0 +1,20 @@
++diff --git a/build.py b/build.py
++index a7e5db5421..b4ec731793 100644
++--- a/build.py
+++++ b/build.py
++@@ -30,13 +30,10 @@
++     proto_out = os.path.join(os.getcwd(), "kipy/proto")
++     generate_protos(proto_in, proto_out)
++ 
++-    os.chdir(os.path.join(os.getcwd(), "kicad"))
++-    stream = os.popen('git describe --long')
++-    git_description = stream.read().strip()
++-    version_file_path = os.path.join(os.getcwd(), "../kipy/kicad_api_version.py")
+++    version_file_path = os.path.join(os.getcwd(), "kipy/kicad_api_version.py")
++     with open(version_file_path, 'w') as version_file:
++         version_file.write("# This file is automatically generated, do not modify it\n")
++-        version_file.write(f'KICAD_API_VERSION = "{git_description}"\n')
+++        version_file.write(f'KICAD_API_VERSION = "@kicadVersion@"\n')
++ 
++     # Change back to the original directory
++     os.chdir(os.path.dirname(os.path.abspath(__file__)))
