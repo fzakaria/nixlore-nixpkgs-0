@@ -1,226 +1,114 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.numba: cleanup
-Date: Thu, 03 Sep 2026 10:11:25 +0000
-Message-ID: <559477.patch.ae55d1178062@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.numba: 0.66.0 -> 0.67.0
+Date: Thu, 03 Sep 2026 10:11:26 +0000
+Message-ID: <559477.patch.c20d9c4cf443@nixpkgs.nixlore.dev>
 In-Reply-To: <559477@nixpkgs.nixlore.dev>
 References: <559477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559477/commits/ae55d117806227628a8dedcccebd113d83fff6f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559477/commits/c20d9c4cf443389afc37a2d959b164c24740549e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/numba/cuda_path.patch      | 79 -------------------
- .../python-modules/numba/default.nix          | 40 +++++++---
- .../numba/nvidia-libs-paths.patch             | 43 ++++++++++
- 3 files changed, 73 insertions(+), 89 deletions(-)
- delete mode 100644 pkgs/development/python-modules/numba/cuda_path.patch
- create mode 100644 pkgs/development/python-modules/numba/nvidia-libs-paths.patch
+Diff: https://github.com/numba/numba/compare/0.66.0...0.67.0
 
-diff --git a/pkgs/development/python-modules/numba/cuda_path.patch b/pkgs/development/python-modules/numba/cuda_path.patch
-deleted file mode 100644
-index 73f38e283d8c..000000000000
---- a/pkgs/development/python-modules/numba/cuda_path.patch
-+++ /dev/null
-@@ -1,79 +0,0 @@
--diff --git a/numba/cuda/cuda_paths.py b/numba/cuda/cuda_paths.py
--index d195bbc29..0699b365b 100644
----- a/numba/cuda/cuda_paths.py
--+++ b/numba/cuda/cuda_paths.py
--@@ -24,11 +24,7 @@ def _find_valid_path(options):
-- 
-- def _get_libdevice_path_decision():
--     options = [
---        ('Conda environment', get_conda_ctk()),
---        ('Conda environment (NVIDIA package)', get_nvidia_libdevice_ctk()),
---        ('CUDA_HOME', get_cuda_home('nvvm', 'libdevice')),
---        ('System', get_system_ctk('nvvm', 'libdevice')),
---        ('Debian package', get_debian_pkg_libdevice()),
--+        ('Nix store', get_nix_ctk('nvvm', 'libdevice')),
--     ]
--     by, libdir = _find_valid_path(options)
--     return by, libdir
--@@ -36,17 +32,14 @@ def _get_libdevice_path_decision():
-- 
-- def _nvvm_lib_dir():
--     if IS_WIN32:
---        return 'nvvm', 'bin'
--+        return 'bin',
--     else:
---        return 'nvvm', 'lib64'
--+        return 'lib64',
-- 
-- 
-- def _get_nvvm_path_decision():
--     options = [
---        ('Conda environment', get_conda_ctk()),
---        ('Conda environment (NVIDIA package)', get_nvidia_nvvm_ctk()),
---        ('CUDA_HOME', get_cuda_home(*_nvvm_lib_dir())),
---        ('System', get_system_ctk(*_nvvm_lib_dir())),
--+        ('Nix store', get_nix_ctk(*_nvvm_lib_dir())),
--     ]
--     by, path = _find_valid_path(options)
--     return by, path
--@@ -66,7 +59,7 @@ def _cudalib_path():
--     if IS_WIN32:
--         return 'bin'
--     else:
---        return 'lib64'
--+        return 'lib'
-- 
-- 
-- def _cuda_home_static_cudalib_path():
--@@ -78,10 +71,7 @@ def _cuda_home_static_cudalib_path():
-- 
-- def _get_cudalib_dir_path_decision():
--     options = [
---        ('Conda environment', get_conda_ctk()),
---        ('Conda environment (NVIDIA package)', get_nvidia_cudalib_ctk()),
---        ('CUDA_HOME', get_cuda_home(_cudalib_path())),
---        ('System', get_system_ctk(_cudalib_path())),
--+        ('Nix store', get_nix_lib_ctk(_cudalib_path())),
--     ]
--     by, libdir = _find_valid_path(options)
--     return by, libdir
--@@ -239,3 +229,19 @@ def get_debian_pkg_libdevice():
--     if not os.path.exists(pkg_libdevice_location):
--         return None
--     return pkg_libdevice_location
--+
--+
--+def get_nix_ctk(*subdirs):
--+    """Return path to nix store cudatoolkit; or, None if it doesn't exist.
--+    """
--+    base = '@cuda_toolkit_path@'
--+    if os.path.exists(base):
--+        return os.path.join(base, *subdirs)
--+
--+
--+def get_nix_lib_ctk(*subdirs):
--+    """Return path to nix store cudatoolkit-lib; or, None if it doesn't exist.
--+    """
--+    base = '@cuda_toolkit_lib_path@'
--+    if os.path.exists(base):
--+        return os.path.join(base, *subdirs)
+Changelog: https://numba.readthedocs.io/en/stable/release/0.67.0-notes.html
+---
+ .../python-modules/numba/default.nix          | 25 +++---------------
+ .../python-modules/numba/numpy2.5.patch       | 26 -------------------
+ 2 files changed, 3 insertions(+), 48 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/numba/numpy2.5.patch
+
 diff --git a/pkgs/development/python-modules/numba/default.nix b/pkgs/development/python-modules/numba/default.nix
-index dbf3255e8e66..f9e436a384c4 100644
+index f9e436a384c4..a1cb75b877f2 100644
 --- a/pkgs/development/python-modules/numba/default.nix
 +++ b/pkgs/development/python-modules/numba/default.nix
-@@ -39,12 +39,27 @@
- }:
- 
- let
--  cudatoolkit = cudaPackages.cuda_nvcc;
-+  # `libnvvm.so` and `libdevice.10.bc` are bundled in `cuda_nvcc` up to CUDA 12.x, and shipped as a
-+  # dedicated redistributable from CUDA 13.0 onwards
-+  nvvmRoot =
-+    if cudaPackages.cudaOlder "13.0" then
-+      "${lib.getLib cudaPackages.cuda_nvcc}/nvvm"
-+    else
-+      "${lib.getLib cudaPackages.libnvvm}";
-+
-+  libCudaPath =
-+    # Use cuda_compat to provide libcuda.so on pre-Thor Jetsons
-+    if (cudaPackages.cuda_compat.meta.available or false) then
-+      cudaPackages.cuda_compat
-+    # Else, use the host CUDA driver library
-+    else
-+      addDriverRunpath.driverLink;
+@@ -56,7 +56,7 @@ let
+       addDriverRunpath.driverLink;
  in
  buildPythonPackage (finalAttrs: {
-   version = "0.66.0";
+-  version = "0.66.0";
++  version = "0.67.0";
    pname = "numba";
    pyproject = true;
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
+@@ -73,13 +73,10 @@ buildPythonPackage (finalAttrs: {
+     postFetch = ''
+       sed -i 's/git_refnames = "[^"]*"/git_refnames = " (tag: ${finalAttrs.src.tag})"/' $out/numba/_version.py
+     '';
+-    hash = "sha256-qkljZWvd+1mwPm4okQBW8w0qCTQnEigM6QkZHN2iwyk=";
++    hash = "sha256-xQFJSO9kcRwyNx/G/ALQXZWE6+4wL1Dz+5kIDXK5Eow=";
+   };
  
-   src = fetchFromGitHub {
-     owner = "numba";
-@@ -65,22 +80,27 @@ buildPythonPackage (finalAttrs: {
-     ./numpy2.5.patch
-   ]
-   ++ lib.optionals cudaSupport [
--    (replaceVars ./cuda_path.patch {
--      cuda_toolkit_path = cudatoolkit;
--      cuda_toolkit_lib_path = lib.getLib cudatoolkit;
-+    # Hardcode the paths of the NVIDIA libraries which numba looks up at runtime, instead of
-+    # relying on its discovery heuristics (conda environment, `CUDA_HOME`, `/usr/local/cuda`, ...)
-+    (replaceVars ./nvidia-libs-paths.patch {
-+      libcuda = libCudaPath;
-+      libcudart = lib.getLib cudaPackages.cuda_cudart;
-+      libcudart_static = lib.getOutput "static" cudaPackages.cuda_cudart;
-+      libnvrtc = lib.getLib cudaPackages.cuda_nvrtc;
-+      libnvvm = nvvmRoot;
+-  patches = [
+-    ./numpy2.5.patch
+-  ]
+-  ++ lib.optionals cudaSupport [
++  patches = lib.optionals cudaSupport [
+     # Hardcode the paths of the NVIDIA libraries which numba looks up at runtime, instead of
+     # relying on its discovery heuristics (conda environment, `CUDA_HOME`, `/usr/local/cuda`, ...)
+     (replaceVars ./nvidia-libs-paths.patch {
+@@ -91,18 +88,6 @@ buildPythonPackage (finalAttrs: {
      })
    ];
  
-   postPatch = ''
--    substituteInPlace numba/cuda/cudadrv/driver.py \
-+    substituteInPlace setup.py \
-       --replace-fail \
--        "dldir = [" \
--        "dldir = [ '${addDriverRunpath.driverLink}/lib', "
-+        'max_numpy_run_version = "2.5"' \
-+        'max_numpy_run_version = "2.6"'
- 
+-  postPatch = ''
 -    substituteInPlace setup.py \
--      --replace-fail 'max_numpy_run_version = "2.5"' 'max_numpy_run_version = "2.6"'
-     substituteInPlace numba/__init__.py \
--      --replace-fail "(2, 4)" "(2, 6)"
-+      --replace-fail \
-+        "(2, 4)" \
-+        "(2, 6)"
-   '';
- 
+-      --replace-fail \
+-        'max_numpy_run_version = "2.5"' \
+-        'max_numpy_run_version = "2.6"'
+-
+-    substituteInPlace numba/__init__.py \
+-      --replace-fail \
+-        "(2, 4)" \
+-        "(2, 6)"
+-  '';
+-
    build-system = [
-diff --git a/pkgs/development/python-modules/numba/nvidia-libs-paths.patch b/pkgs/development/python-modules/numba/nvidia-libs-paths.patch
-new file mode 100644
-index 000000000000..475adba60153
---- /dev/null
-+++ b/pkgs/development/python-modules/numba/nvidia-libs-paths.patch
-@@ -0,0 +1,43 @@
-+diff --git a/numba/cuda/cuda_paths.py b/numba/cuda/cuda_paths.py
-+index 8ff96640d..7eb262a22 100644
-+--- a/numba/cuda/cuda_paths.py
-++++ b/numba/cuda/cuda_paths.py
-+@@ -235,12 +235,20 @@ def get_cuda_paths():
-+     if hasattr(get_cuda_paths, '_cached_result'):
-+         return get_cuda_paths._cached_result
-+     else:
-+-        # Not in cache
-++        # Not in cache.
-++        # The CUDA libraries are installed at fixed, known locations in the Nix
-++        # store, so the discovery heuristics above (conda environment,
-++        # CUDA_HOME, /usr/local/cuda, ...) are bypassed entirely. Note that
-++        # `find_file` also accepts a list of directories, which is needed since
-++        # each library lives in its own store path.
-+         d = {
-+-            'nvvm': _get_nvvm_path(),
-+-            'libdevice': _get_libdevice_paths(),
-+-            'cudalib_dir': _get_cudalib_dir(),
-+-            'static_cudalib_dir': _get_static_cudalib_dir(),
-++            'nvvm': _env_path_tuple('Nix store', '@libnvvm@/lib/libnvvm.so'),
-++            'libdevice': _env_path_tuple(
-++                'Nix store', '@libnvvm@/libdevice/libdevice.10.bc'),
-++            'cudalib_dir': _env_path_tuple(
-++                'Nix store', ['@libcudart@/lib', '@libnvrtc@/lib']),
-++            'static_cudalib_dir': _env_path_tuple(
-++                'Nix store', '@libcudart_static@/lib'),
-+         }
-+         # Cache result
-+         get_cuda_paths._cached_result = d
-+diff --git a/numba/cuda/cudadrv/driver.py b/numba/cuda/cudadrv/driver.py
-+index bea271fce..79312f1ae 100644
-+--- a/numba/cuda/cudadrv/driver.py
-++++ b/numba/cuda/cudadrv/driver.py
-+@@ -118,7 +118,7 @@ def locate_driver_and_loader():
-+     else:
-+         # Assume to be *nix like
-+         dlloader = ctypes.CDLL
-+-        dldir = ['/usr/lib', '/usr/lib64']
-++        dldir = ['@libcuda@/lib']
-+         dlnames = ['libcuda.so', 'libcuda.so.1']
-+ 
-+     if envpath:
+     setuptools
+     numpy
+@@ -115,10 +100,6 @@ buildPythonPackage (finalAttrs: {
+ 
+   buildInputs = lib.optionals cudaSupport [ cudaPackages.cuda_cudart ];
+ 
+-  pythonRelaxDeps = [
+-    "numpy"
+-  ];
+-
+   dependencies = [
+     numpy
+     llvmlite
+diff --git a/pkgs/development/python-modules/numba/numpy2.5.patch b/pkgs/development/python-modules/numba/numpy2.5.patch
+deleted file mode 100644
+index 7cc84679ced9..000000000000
+--- a/pkgs/development/python-modules/numba/numpy2.5.patch
++++ /dev/null
+@@ -1,26 +0,0 @@
+-diff --git a/numba/np/arrayobj.py b/numba/np/arrayobj.py
+-index ae81627ec..dd69a2a45 100644
+---- a/numba/np/arrayobj.py
+-+++ b/numba/np/arrayobj.py
+-@@ -6639,7 +6639,7 @@ def impl_np_vstack(tup):
+-         return impl
+- 
+- 
+--if numpy_version >= (2, 0):
+-+if (2, 0) <= numpy_version < (2, 5):
+-     overload(np.row_stack)(impl_np_vstack)
+- 
+- 
+-diff --git a/numba/tests/test_dyn_array.py b/numba/tests/test_dyn_array.py
+-index 99328052c..dfbf57589 100644
+---- a/numba/tests/test_dyn_array.py
+-+++ b/numba/tests/test_dyn_array.py
+-@@ -36,7 +36,7 @@ def np_vstack(a, b, c):
+-     return np.vstack((a, b, c))
+- 
+- def np_row_stack(a, b, c):
+--    return np.row_stack((a, b, c))
+-+    return np.vstack((a, b, c))
+- 
+- def np_dstack(a, b, c):
+-     return np.dstack((a, b, c))
