@@ -1,56 +1,30 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: include all rules from systemd in /etc
-Date: Thu, 03 Sep 2026 16:33:14 +0000
-Message-ID: <559314.rc3926572080@nixpkgs.nixlore.dev>
-In-Reply-To: <559314.rc3922445073@nixpkgs.nixlore.dev>
-References: <559314@nixpkgs.nixlore.dev> <559314.rc3922445073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diamond: 2.2.5 -> 2.2.6
+Date: Thu, 03 Sep 2026 16:34:18 +0000
+Message-ID: <559516.c5528878347@nixpkgs.nixlore.dev>
+In-Reply-To: <559516@nixpkgs.nixlore.dev>
+References: <559516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559314#discussion_r3926572080
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559516#issuecomment-5528878347
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -60,7 +53,7 @@ let
->            # We only include the out output here to avoid needing to include all
->            # other outputs in the installer tests as well
->            # We only need the udevadm command anyway
-> -          pkgs.buildPackages.systemdMinimal.out
-> +          config.systemd.package.out
+@debtquity wants to merge this PR.
 
-Like, i'd suggest something like this (untested):
-```diff
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 95e74ebc7bf5..10ea4dc45834 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -49,12 +49,8 @@ let
-         allowSubstitutes = false;
-         packages = lib.unique (map toString udevPackages);
- 
--        nativeBuildInputs = [
--          # We only include the out output here to avoid needing to include all
--          # other outputs in the installer tests as well
--          # We only need the udevadm command anyway
--          config.systemd.package.out
--        ];
-+        nativeInstallCheckInputs = lib.optional (lib.versionAtLeast systemd.version pkgs.buildPackages.systemdMinimal.version) pkgs.buildPackages.udevCheckHook;
-+        doInstallCheck = true;
-       }
-       ''
-         mkdir -p $out
-@@ -149,11 +145,6 @@ let
-           exit 1
-         fi
- 
--        # Verify all the udev rules
--        echo "Verifying udev rules using udevadm verify..."
--        udevadm verify --resolve-names=late --no-style $out
--        echo "OK"
--
-         # If auto-configuration is disabled, then remove
-         # udev's 80-drivers.rules file, which contains rules for
-         # automatically calling modprobe.
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: debtquity is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: debtquity is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
