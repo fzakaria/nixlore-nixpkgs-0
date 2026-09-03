@@ -1,38 +1,37 @@
-From: "tomasriveral" <tomasriveral@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/opengist: init; opengist: add git to path
-Date: Thu, 03 Sep 2026 08:59:06 +0000
-Message-ID: <555141.c5523244361@nixpkgs.nixlore.dev>
-In-Reply-To: <555141@nixpkgs.nixlore.dev>
-References: <555141@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 09:55:57 +0000
+Message-ID: <555141.rc3923311393@nixpkgs.nixlore.dev>
+In-Reply-To: <555141.rc3922489705@nixpkgs.nixlore.dev>
+References: <555141@nixpkgs.nixlore.dev> <555141.rc3922489705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555141#issuecomment-5523244361
-X-GitHub-Login: tomasriveral
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555141#discussion_r3923311393
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: The option `nodes.machine.system.services.opengist.settings' does not exist. Definition values:
-       - In `/nix/store/7d81dnz6qc9jxahfnbm8cmkjd4gp8hm1-source/nixos/tests/opengist.nix':
-           {
-             opengist-home = "/tmp/test";
-           }
+> diff --git a/pkgs/by-name/op/opengist/service.nix b/pkgs/by-name/op/opengist/service.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +          Supported options can be found in the [example config](https://github.com/thomiceli/opengist/blob/master/config.yml). [Most setings](https://github.com/thomiceli/opengist/blob/master/docs/configuration/cheat-sheet.md) can also be set from the environment file.
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd.services.opengist = {
 
-       Did you mean `nodes.machine.system.services.opengist.services', `nodes.machine.system.services.opengist.warnings' or `nodes.machine.system.services.opengist.assertions'?
-```
-
-How to I set the options in the nixosTest ?
-
-I have :
+No, it would be
 
 ```nix
-  nodes.machine = { pkgs, ... }: {
-    system.services."opengist" = {
-      imports = [ pkgs.opengist.services.default ];
-      settings = {
-        opengist-home = "/tmp/test";
-      };
-    };
-  };
+{
+  process.argv = [
+    # launch the process
+  ];
+} // lib.optionalAttrs ( options ? systemd) {
+  # systemd config
+}
 ```
