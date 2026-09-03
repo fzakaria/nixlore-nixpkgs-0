@@ -1,53 +1,46 @@
 From: "Mikilio" <official.mikilio@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] rosecFull: remove
-Date: Thu, 03 Sep 2026 10:54:59 +0000
-Message-ID: <559492.patch.8a5bdb35c22a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] nixos/tests/rosec: copy config before login
+Date: Thu, 03 Sep 2026 10:55:00 +0000
+Message-ID: <559492.patch.ba7bb39b719b@nixpkgs.nixlore.dev>
 In-Reply-To: <559492@nixpkgs.nixlore.dev>
 References: <559492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559492/commits/8a5bdb35c22a3e1f3232727cda63b569d46337ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559492/commits/ba7bb39b719b0cf1b8f4b04e8c040699775bb9da
 X-GitHub-Login: Mikilio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rosecd cannot load the bundled wasm providers from the nix store, and the
-providers are marked broken pending upstream support for build-time trusted
-provider directories.
+The pam_rosec helper D-Bus-activates rosecd during login with a bounded
+retry, so rosecd must find config.toml at startup. Otherwise it loads
+defaults (no providers) and 'secret-tool store' fails with 'no
+write-capable provider available', racing the hot-reload watcher. This
+behaviour landed in rosec 0.0.29 (30f243c); with the test as written,
+0.0.28 was the last version that passed.
 ---
- pkgs/top-level/aliases.nix      | 1 +
- pkgs/top-level/all-packages.nix | 8 --------
- 2 files changed, 1 insertion(+), 8 deletions(-)
+ nixos/tests/rosec.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9f42e126081e..fff0ba9b373b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -2299,6 +2299,7 @@ mapAliases {
-   romdirfs = throw "'romdirfs' has been removed as it is unmaintained, and depends on fuse2"; # Added 2026-05-05
-   root5 = throw "root5 has been removed from nixpkgs because it's a legacy version"; # Added 2025-07-17
-   rose-pine-gtk-theme = throw "'rose-pine-gtk-theme' has been removed because it depended on 'gtk-engine-murrine', which was removed because it was unmaintained upstream and depended on GTK 2."; # Added 2026-07-22
-+  rosecFull = throw "rosecFull has been removed: rosecd cannot load its bundled wasm providers from the nix store"; # Added 2026-09-25
-   rote = throw "rote has been removed due to lack of upstream maintenance"; # Added 2025-09-10
-   rott = throw "'rott' has been dropped in favor of its maintained fork 'taradino'"; # Added 2026-01-25
-   rott-shareware = throw "'rott-shareware' has been dropped in favor of its maintained fork 'taradino-shareware'"; # Added 2026-01-25
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 95347665390a..51f71d5b1fa8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2777,14 +2777,6 @@ with pkgs;
+diff --git a/nixos/tests/rosec.nix b/nixos/tests/rosec.nix
+index d1c844c053f6..929933072deb 100644
+--- a/nixos/tests/rosec.nix
++++ b/nixos/tests/rosec.nix
+@@ -54,6 +54,8 @@ in
+     in
+     ''
+       machine.wait_until_tty_matches("1", "login: ")
++      machine.succeed("su - alice -c 'mkdir -p ~/.config/rosec ~/.local/share/rosec/providers'")
++      machine.succeed("su - alice -c 'cp ${config-path} ~/.config/rosec/config.toml'")
+       machine.send_chars("alice\n")
+       machine.wait_until_tty_matches("1", "login: alice")
+       machine.wait_until_succeeds("pgrep login")
+@@ -61,8 +63,6 @@ in
+       machine.send_chars("${user.password}\n")
+       machine.wait_until_succeeds("pgrep -u alice bash")
  
-   rmate = rubyPackages.rmate;
+-      machine.succeed("su - alice -c 'mkdir -p ~/.config/rosec ~/.local/share/rosec/providers'")
+-      machine.succeed("su - alice -c 'cp ${config-path} ~/.config/rosec/config.toml'")
+       machine.succeed("su - alice -c 'systemctl --user import-environment SSH_ASKPASS SSH_ASKPASS_REQUIRE'")
  
--  rosecFull = pkgs.rosec.override {
--    provider = with pkgsCross.wasi32; [
--      rosec-bitwarden-pm
--      rosec-bitwarden-sm
--      rosec-gnome-keyring
--    ];
--  };
--
-   rpatool = with python3Packages; toPythonApplication rpatool;
- 
-   rpm = callPackage ../tools/package-management/rpm {
+       with subtest("D-Bus activation starts rosecd and registers portal"):
