@@ -1,106 +1,66 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python3Packages.python-openstackclient: 10.0.0 -> 10.3.0
-Date: Thu, 03 Sep 2026 03:22:12 +0000
-Message-ID: <559362.patch.79b057ebb1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] manilaclient: 6.0.0 -> 6.3.0
+Date: Thu, 03 Sep 2026 03:22:13 +0000
+Message-ID: <559362.patch.6e4db0bf821c@nixpkgs.nixlore.dev>
 In-Reply-To: <559362@nixpkgs.nixlore.dev>
 References: <559362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559362/commits/79b057ebb1e31593402f11f8c2c7e0452654e9a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559362/commits/6e4db0bf821c46e2f9cca0e3166ddf502aa9e306
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openstack/python-openstackclient/compare/10.0.0...10.3.0
 ---
- .../python-openstackclient/default.nix            | 15 +++++++--------
- .../python-openstackclient/fix-pyproject.patch    | 13 -------------
- 2 files changed, 7 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/development/python-modules/python-openstackclient/fix-pyproject.patch
+ .../python-modules/python-manilaclient/default.nix        | 4 ++--
+ .../python-modules/python-manilaclient/tests.nix          | 8 ++------
+ 2 files changed, 4 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
-index a9ac07f09333..e15125c39a3d 100644
---- a/pkgs/development/python-modules/python-openstackclient/default.nix
-+++ b/pkgs/development/python-modules/python-openstackclient/default.nix
-@@ -11,7 +11,6 @@
-   pbr,
-   aodhclient,
-   python-barbicanclient,
--  python-cinderclient,
-   python-designateclient,
-   python-heatclient,
-   python-ironicclient,
-@@ -36,20 +35,16 @@
+diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
+index 106d4755dd99..07cb464ae267 100644
+--- a/pkgs/development/python-modules/python-manilaclient/default.nix
++++ b/pkgs/development/python-modules/python-manilaclient/default.nix
+@@ -21,13 +21,13 @@
  
- buildPythonPackage (finalAttrs: {
-   pname = "python-openstackclient";
--  version = "10.0.0";
-+  version = "10.3.0";
+ buildPythonPackage rec {
+   pname = "python-manilaclient";
+-  version = "6.0.0";
++  version = "6.3.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "openstack";
-     repo = "python-openstackclient";
-     tag = finalAttrs.version;
--    hash = "sha256-UczEgOtZz4roIFg1R6RDGg0tiiiT6lAgJCdgpmK0960=";
-+    hash = "sha256-xOvDAwnJGYbMJDG+lO1TCLRFavlciJRVmbjYqU/E1DY=";
+   src = fetchPypi {
+     pname = "python_manilaclient";
+     inherit version;
+-    hash = "sha256-EQwsbwZzFXE+KKDH2SxlC6G8oFvdXo2bK4bJKJZfrVw=";
++    hash = "sha256-ktc2Z6GsIKsINYjokStZdpvgcG8g+26YRewG09cnI9Q=";
    };
  
--  patches = [
--    ./fix-pyproject.patch
--  ];
--
-   env.PBR_VERSION = finalAttrs.version;
- 
    build-system = [
-@@ -64,7 +59,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     osc-lib
-     pbr
--    python-cinderclient
-+    python-manilaclient
-     python-keystoneclient
-     requests
-   ]
-@@ -99,16 +94,20 @@ buildPythonPackage (finalAttrs: {
-     # See https://github.com/openstack/python-openstackclient/blob/master/doc/source/contributor/plugins.rst
-     cli-plugins = [
-       aodhclient
-+      # gnocchiclient not packaged
-       osc-placement
-       python-barbicanclient
-+      # python-cyborgclient not packaged
-       python-designateclient
-       python-heatclient
-       python-ironicclient
-+      # python-ironic-inspector-client not packaged
-       python-magnumclient
-       python-manilaclient
-       python-mistralclient
-       python-neutronclient
-       python-octaviaclient
-+      # python-troveclient not packaged
-       python-watcherclient
-       python-zaqarclient
-       python-zunclient
-diff --git a/pkgs/development/python-modules/python-openstackclient/fix-pyproject.patch b/pkgs/development/python-modules/python-openstackclient/fix-pyproject.patch
-deleted file mode 100644
-index f04adec52144..000000000000
---- a/pkgs/development/python-modules/python-openstackclient/fix-pyproject.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/pyproject.toml b/pyproject.toml
--index 50d90b4c..b256bb2a 100644
----- a/pyproject.toml
--+++ b/pyproject.toml
--@@ -776,7 +776,7 @@ volume_summary = "openstackclient.volume.v3.volume:VolumeSummary"
-- volume_revert = "openstackclient.volume.v3.volume:VolumeRevertToSnapshot"
-- 
-- [tool.setuptools.packages.find]
---include = ["openstackclient"]
--+include = ["openstackclient", "openstackclient.*"]
-- 
-- [tool.mypy]
-- python_version = "3.11"
-\ No newline at end of file
+diff --git a/pkgs/development/python-modules/python-manilaclient/tests.nix b/pkgs/development/python-modules/python-manilaclient/tests.nix
+index 47c17f976b8c..1292fc544e68 100644
+--- a/pkgs/development/python-modules/python-manilaclient/tests.nix
++++ b/pkgs/development/python-modules/python-manilaclient/tests.nix
+@@ -5,7 +5,7 @@
+   python-manilaclient,
+   python-openstackclient,
+   requests-mock,
+-  stestr,
++  stestrCheckHook,
+   tempest,
+   testtools,
+ }:
+@@ -24,12 +24,8 @@ buildPythonPackage {
+     python-manilaclient
+     python-openstackclient
+     requests-mock
+-    stestr
++    stestrCheckHook
+     tempest
+     testtools
+   ];
+-
+-  checkPhase = ''
+-    stestr run
+-  '';
+ }
