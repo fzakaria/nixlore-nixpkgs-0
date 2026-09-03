@@ -1,69 +1,144 @@
-From: "fred21O4" <fred21O4@users.noreply.github.com>
+From: "fred21O4" <67189813+fred21O4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/wireguard: add options for nameserver and namespace used for peer endpoint resolution
-Date: Thu, 03 Sep 2026 04:25:06 +0000
-Message-ID: <559371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/wireguard: make nameserver and namespace used for peer endpoint resolution configurable
+Date: Thu, 03 Sep 2026 04:25:07 +0000
+Message-ID: <559371.patch.02c826586964@nixpkgs.nixlore.dev>
+In-Reply-To: <559371@nixpkgs.nixlore.dev>
+References: <559371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559371
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559371/commits/02c826586964bee673d602c748a9168939963dc3
 X-GitHub-Login: fred21O4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently it is impossible to use a domain for a peer, when that peer is also used for dns/system traffic.
-This is due to the current implementation doing endpoint resolution using system dns and in the same namespace as the wireguard interface.
-This change adds options to control what dns nameserver and network namespace is used to resolve a peers endpoint
-This allows using the wireguard network namespace approach outlined on wireguards website: https://www.wireguard.com/netns/
-I have implemented this in a way such that if the new options are unset/null it will behave the same as it does currently: resolve in the wireguard interface namespace using system dns nameservers.
-
-I have tested this change in the following configurations:
-- Normal setup, with none of the new options set, and no socketNamespace or interfaceNamespace.
-  Tested with both ip address and domain as endpoint, in both cases peer endpoint is set correctly.
-  if peer is used as system dns server, needed endpointDNS to use different dns server,
-  this worked as long as traffic to this nameserver is not routed through wireguard.
-- Namespace setup, with socketNamspace="outside"  interfaceNamespace = "init"; endpointDNSNamespace = "outside"
-  endpoint was resolved and set correctly.
-- Container setup, socketNamespace = "container" interfaceNamespace = null endpointDNSNamespace = null
-  Peer endpoint is resolved with system nameserver from inside the container namespace, if the namespace has its own /etc/resolv.conf this would be used, e.g. adding an override in /etc/netns/\<namespace\>/resolv.conf
-  Same as the normal setup in that the traffic to the nameserver needs to not be routed through wireguard
-
-I'm not 100% sold on the option names, but couldn't think of anything better
-Suggestions welcome
-
-Fixes #169128
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559371
-base-commit: e697c5f2e01ef4491a0f5df6639b6c15b61bd6b9
+ .../modules/services/networking/wireguard.nix | 87 +++++++++++++++++--
+ 1 file changed, 81 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/networking/wireguard.nix b/nixos/modules/services/networking/wireguard.nix
+index 771301852745..00f4b97873d9 100644
+--- a/nixos/modules/services/networking/wireguard.nix
++++ b/nixos/modules/services/networking/wireguard.nix
+@@ -326,6 +326,32 @@ let
+         '';
+       };
+ 
++      endpointDNS = mkOption {
++        default = null;
++        example = "1.1.1.1";
++        type = with types; nullOr str;
++        description = ''
++          The dns nameserver to use when resolving the peer endpoint
++          When null the configured nameservers in /etc/resolv.conf will be used
++
++          ::: {.note}
++          If this peer is used for routing, DNS queries will also be routed through it
++          Consider adding a route for the nameserver, or using namespaces to avoid this
++          See [documentation](https://www.wireguard.com/netns/).
++          :::
++        '';
++      };
++
++      endpointDNSNamespace = mkOption {
++        default = null;
++        example = "container";
++        type = with types; nullOr str;
++        description = ''
++          The pre-existing network namespace to use when resolving this peers endpoint
++          When `null` dns resolution occurs in the same namespace as the wireguard interface
++        '';
++      };
++
+       dynamicEndpointRefreshSeconds = mkOption {
+         default = null;
+         defaultText = literalExpression "config.networking.wireguard.interfaces.<name>.dynamicEndpointRefreshSeconds";
+@@ -471,6 +497,8 @@ let
+       path = with pkgs; [
+         iproute2
+         wgPackages.${interfaceCfg.type}
++        ipcalc # for testing if the endpoint is a domain and should be resolved
++        dig # for resolving peer endpoints if the endpoint is a domain
+       ];
+ 
+       serviceConfig =
+@@ -504,7 +532,6 @@ let
+           wg_setup = concatStringsSep " " (
+             [ ''${wg} set ${interfaceName} peer "${peer.publicKey}"'' ]
+             ++ optional (psk != null) ''preshared-key "${psk}"''
+-            ++ optional (peer.endpoint != null) ''endpoint "${peer.endpoint}"''
+             ++ optional (
+               peer.persistentKeepalive != null
+             ) ''persistent-keepalive "${toString peer.persistentKeepalive}"''
+@@ -518,18 +545,66 @@ let
+               }''
+             ) peer.allowedIPs
+           );
++          endpointSplit = lib.splitString ":" peer.endpoint;
++          domain = head endpointSplit;
++          port = last endpointSplit;
++          # if peer.endpointDNSNamespace is null, use the interfaceNamespace for endpoint resolution
++          digNamespace = if peer.endpointDNSNamespace == null then dst else peer.endpointDNSNamespace;
++          # if digNamespace is null (when both endpointDNSNamespace and interfaceNamespace are null) use the socketNamespace
++          # nsWrap falls back to the init namespace when all are null, this ensures that dig is always run in either endpointDNSNamespace,
++          # or if endpointDNSNamespace is null, the namespace that the wireguard interface is in
++          digCmd =
++            "${nsWrap "dig" src digNamespace} "
++            + "+short " # only return resolved address
++            + "+retry=0" # don't retry on failure
++            + optionalString (peer.endpointDNS != null) "@${peer.endpointDNS}"; # use provided nameserver if set
+         in
+         ''
+           ${wg_setup}
++          ${optionalString (peer.endpoint != null) ''
++            # check with ipcalc if endpoint is a domain or ip address
++            if ipcalc -c "${domain}" 2> /dev/null; then
++              # if endpoint is an ip addr just directly use wg to set peer endpoint without resolving
++              ${wg} set '${interfaceName}' peer '${peer.publicKey}' endpoint '${peer.endpoint}'
++            else
++              # if endpoint is a domain, attempt to resolve it
++              if res=$(${digCmd} '${domain}'); then
++                # if resolving works, set peer endpoint
++                ${wg} set '${interfaceName}' peer '${peer.publicKey}' endpoint "$res:${port}"
++              else
++                # if resolving fails, log to stderr and don't set endpoint
++                # dig prints errors to stdout, not stderr so this is needed
++                echo "$res" >&2
++              fi
++            fi
++          ''}
+           ${route_setup}
+ 
+           ${optionalString (dynamicEndpointRefreshSeconds != 0) ''
+-            # Re-execute 'wg' periodically to notice DNS / hostname changes.
+-            # Note this will not time out on transient DNS failures such as DNS names
+-            # because we have set 'WG_ENDPOINT_RESOLUTION_RETRIES=infinity'.
+-            # Also note that 'wg' limits its maximum retry delay to 20 seconds as of writing.
+-            while ${wg_setup}; do
++            # Run dig in configured namespace periodically to notice DNS / hostname changes.
++            # Using dig allows setting a custom nameserver per peer, useful if the peer is used for system dns
++            # in which case if the peer endpoint changes the system dns would no longer work
++            # Being able to set a namespace for dns resolution is needed for similar reasons
++            # if the init namespace is fully routed through this peer then dns resolution would fail
++            while true; do
+               sleep "${toString dynamicEndpointRefreshSeconds}";
++              ${optionalString (peer.endpoint != null) ''
++                # check with ipcalc if endpoint is a domain or ip address
++                if ipcalc -c "${domain}" 2> /dev/null; then
++                  # if endpoint is an ip addr just directly use wg to set peer endpoint without resolving
++                  ${wg} set '${interfaceName}' peer '${peer.publicKey}' endpoint '${peer.endpoint}'
++                else
++                  # if endpoint is a domain, attempt to resolve it
++                  if res=$(${digCmd} '${domain}'); then
++                    # if resolving works, set peer endpoint
++                    ${wg} set '${interfaceName}' peer '${peer.publicKey}' endpoint "$res:${port}"
++                  else
++                    # if resolving fails, log to stderr
++                    # dig prints errors to stdout, not stderr so this is needed
++                    echo "$res" >&2
++                  fi
++                fi
++              ''}
+             done
+           ''}
+         '';
