@@ -1,17 +1,30 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dfdisk: init at 0.1.2
-Date: Thu, 03 Sep 2026 18:53:19 +0000
-Message-ID: <559587.r5105648164@nixpkgs.nixlore.dev>
-In-Reply-To: <559587@nixpkgs.nixlore.dev>
-References: <559587@nixpkgs.nixlore.dev>
+Date: Thu, 03 Sep 2026 18:53:23 +0000
+Message-ID: <559587.rc3927689143@nixpkgs.nixlore.dev>
+In-Reply-To: <559587.patch.878d35faeef1@nixpkgs.nixlore.dev>
+References: <559587@nixpkgs.nixlore.dev> <559587.patch.878d35faeef1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559587#pullrequestreview-5105648164
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559587#discussion_r3927689143
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/df/dfdisk/package.nix b/pkgs/by-name/df/dfdisk/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  libewf,
+> +  smartmontools,
+> +  ddrescue,
+> +  util-linux,
+> +  systemd,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-Reviewed-by: gaelj <gaelj@users.noreply.github.com>
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```
+We prefer to use this pattern over `rec` in Nixpkgs
