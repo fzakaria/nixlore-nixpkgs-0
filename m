@@ -1,37 +1,40 @@
-From: "Leon Klingele" <git@leonklingele.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] go_1_27: 1.27rc3 -> 1.27.0
+Subject: [PATCH 1/1] python3Packages.anndata: 0.13.2 -> 0.13.3.post0
 Date: Thu, 03 Sep 2026 22:38:10 +0000
-Message-ID: <559681.patch.e943b12a1c47@nixpkgs.nixlore.dev>
-In-Reply-To: <559681@nixpkgs.nixlore.dev>
-References: <559681@nixpkgs.nixlore.dev>
+Message-ID: <559682.patch.6f5fa335e137@nixpkgs.nixlore.dev>
+In-Reply-To: <559682@nixpkgs.nixlore.dev>
+References: <559682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559681/commits/e943b12a1c477dbfa881851bcda1177d75509fee
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559682/commits/6f5fa335e13713afc8bd574b2372cfb7a9fa6a3d
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 30a8631bb18996a3cf754344f31f1a49050e56b9)
 ---
- pkgs/development/compilers/go/1.27.nix | 4 ++--
+ pkgs/development/python-modules/anndata/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
-index b6a0efa1040e..afa36cce9880 100644
---- a/pkgs/development/compilers/go/1.27.nix
-+++ b/pkgs/development/compilers/go/1.27.nix
-@@ -25,11 +25,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "go";
--  version = "1.27rc3";
-+  version = "1.27.0";
+diff --git a/pkgs/development/python-modules/anndata/default.nix b/pkgs/development/python-modules/anndata/default.nix
+index 6bd4467dac3a..4117ac0ec2c7 100644
+--- a/pkgs/development/python-modules/anndata/default.nix
++++ b/pkgs/development/python-modules/anndata/default.nix
+@@ -40,7 +40,7 @@
  
-   src = fetchurl {
-     url = "https://go.dev/dl/go${finalAttrs.version}.src.tar.gz";
--    hash = "sha256-6eIO3RcgCV+RCWluljpmBp0/bUjQDrk4jIiM4GYx31w=";
-+    hash = "sha256-cAJAPXzERSnvbSb2mkSBgmM5Xq18FsBaWAiuBH6+sOU=";
+ buildPythonPackage (finalAttrs: {
+   pname = "anndata";
+-  version = "0.13.2";
++  version = "0.13.3.post0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -48,7 +48,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "scverse";
+     repo = "anndata";
+     tag = finalAttrs.version;
+-    hash = "sha256-Iw8LJklySaJGcyvtv6nl81xC63+bALtmH83H+LidHkQ=";
++    hash = "sha256-ApwWoSVfeYqIP10HbIBl/3WJTcQjiZEVKgPSiEVOiv4=";
    };
  
-   strictDeps = true;
+   build-system = [
