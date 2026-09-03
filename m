@@ -1,49 +1,31 @@
-From: "HigherOrderLogic" <HigherOrderLogic@users.noreply.github.com>
+From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docs/tauri: update bundle type link
-Date: Thu, 03 Sep 2026 04:46:11 +0000
-Message-ID: <559374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docs/tauri: update bundle type link
+Date: Thu, 03 Sep 2026 04:46:12 +0000
+Message-ID: <559374.patch.ea036f3ae4ee@nixpkgs.nixlore.dev>
+In-Reply-To: <559374@nixpkgs.nixlore.dev>
+References: <559374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559374/commits/ea036f3ae4ee825597d95435135cfe306dbe42c1
 X-GitHub-Login: HigherOrderLogic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The v1 link is outdated.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559374
-base-commit: e697c5f2e01ef4491a0f5df6639b6c15b61bd6b9
+ doc/hooks/tauri.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/hooks/tauri.section.md b/doc/hooks/tauri.section.md
+index 0eb1740644b4..f6af168793aa 100644
+--- a/doc/hooks/tauri.section.md
++++ b/doc/hooks/tauri.section.md
+@@ -73,7 +73,7 @@ Controls the flags passed to `cargo tauri build`.
+ 
+ #### `tauriBundleType` {#tauri-bundle-type}
+ 
+-The [bundle type](https://tauri.app/v1/guides/building/) to build.
++The [bundle type](https://tauri.app/reference/javascript/api/namespaceapp/#bundletype) to build.
+ 
+ #### `dontTauriBuild` {#dont-tauri-build}
+ 
