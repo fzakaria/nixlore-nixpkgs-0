@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202609021 -> 0.1.202609031
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260830 -> 1.0.2.20260902
 Date: Thu, 03 Sep 2026 16:25:57 +0000
-Message-ID: <559399.merged.1788452757@nixpkgs.nixlore.dev>
-In-Reply-To: <559399@nixpkgs.nixlore.dev>
-References: <559399@nixpkgs.nixlore.dev>
+Message-ID: <559401.merged.1788452757@nixpkgs.nixlore.dev>
+In-Reply-To: <559401@nixpkgs.nixlore.dev>
+References: <559401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559401
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea6cfa8089d3eb76a31ae58f9260132c4bb4c961.
+Merged into master as d61005ee2c14a16012a404c32158c00bfd9dc0a3.
