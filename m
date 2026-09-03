@@ -1,15 +1,15 @@
-From: "HarisDotParis" <HarisDotParis@users.noreply.github.com>
+From: "takeaship" <takeaship@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 2.17.1 -> 2.18.1
-Date: Thu, 03 Sep 2026 14:27:05 +0000
-Message-ID: <558202.c5527267356@nixpkgs.nixlore.dev>
-In-Reply-To: <558202@nixpkgs.nixlore.dev>
-References: <558202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] apm-cli: 0.21.0 -> 0.29.0
+Date: Thu, 03 Sep 2026 14:51:12 +0000
+Message-ID: <558404.c5527572194@nixpkgs.nixlore.dev>
+In-Reply-To: <558404@nixpkgs.nixlore.dev>
+References: <558404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558202#issuecomment-5527267356
-X-GitHub-Login: HarisDotParis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558404#issuecomment-5527572194
+X-GitHub-Login: takeaship
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+I reviewed #559322 and incorporated two improvements from it here: using `pythonRemoveDeps` for `llm-github-models`, and dropping `tomli` since upstream only requires it on Python < 3.11. Thanks @fabaff!
