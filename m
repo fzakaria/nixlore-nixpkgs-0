@@ -1,37 +1,37 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] xdg-desktop-portal-gnome: 50.0 -> 51.rc
-Date: Thu, 03 Sep 2026 11:49:40 +0000
-Message-ID: <559510.patch.d8fce8c70017@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] yelp: 49.1 -> 49.2
+Date: Thu, 03 Sep 2026 11:49:41 +0000
+Message-ID: <559510.patch.8cdcbc428331@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/d8fce8c700172bf4b29c35b80a523601cb51035e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/8cdcbc4283311b94c9759118c27ab43f36d99385
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/xdg-desktop-portal-gnome/-/compare/50.0...51.rc
+https://gitlab.gnome.org/GNOME/yelp/-/compare/49.1...49.2
 ---
- pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix | 4 ++--
+ pkgs/by-name/ye/yelp/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
-index 95c538036275..e2dcccaa1cd3 100644
---- a/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
-+++ b/pkgs/by-name/xd/xdg-desktop-portal-gnome/package.nix
-@@ -23,11 +23,11 @@
+diff --git a/pkgs/by-name/ye/yelp/package.nix b/pkgs/by-name/ye/yelp/package.nix
+index 30b0cbce2796..f2ae6876f38f 100644
+--- a/pkgs/by-name/ye/yelp/package.nix
++++ b/pkgs/by-name/ye/yelp/package.nix
+@@ -24,11 +24,11 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "xdg-desktop-portal-gnome";
--  version = "50.0";
-+  version = "51.rc";
+   pname = "yelp";
+-  version = "49.1";
++  version = "49.2";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/xdg-desktop-portal-gnome/${lib.versions.major finalAttrs.version}/xdg-desktop-portal-gnome-${finalAttrs.version}.tar.xz";
--    hash = "sha256-zu7y+2izSz9mo97wozKiKnCvJyZB+2xQBlt6L949V1k=";
-+    hash = "sha256-Enw1nxA1T994vNqUZZc+Ibs1Co+7Ifk472EYHqkGzyc=";
+     url = "mirror://gnome/sources/yelp/${lib.versions.major finalAttrs.version}/yelp-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Pj6U7y0slIfMUQYuOvv6FXjOvSnYDIQ1e21+5tz9inQ=";
++    hash = "sha256-WvyOdzCEUe5F7pGe/uWhVMo8FTqQ4qG1jOv3gnq4itA=";
    };
  
    nativeBuildInputs = [
