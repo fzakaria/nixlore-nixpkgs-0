@@ -1,37 +1,39 @@
 From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] gnome-initial-setup: 51.rc -> 51.0
-Date: Thu, 03 Sep 2026 11:50:09 +0000
-Message-ID: <559510.patch.d5431cfade84@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] gnome-maps: 51.rc -> 51.0
+Date: Thu, 03 Sep 2026 11:50:10 +0000
+Message-ID: <559510.patch.c7b64f25ff41@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/d5431cfade844ffebe1aa089b0af2c62c279485f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/c7b64f25ff41995943acecc9df9523373cc0f2b6
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-initial-setup/-/compare/51.rc...51.0
+https://gitlab.gnome.org/GNOME/gnome-maps/-/compare/51.rc...51.0
 ---
- pkgs/by-name/gn/gnome-initial-setup/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-maps/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-initial-setup/package.nix b/pkgs/by-name/gn/gnome-initial-setup/package.nix
-index 687d9d33bd6f..959befd1a8a1 100644
---- a/pkgs/by-name/gn/gnome-initial-setup/package.nix
-+++ b/pkgs/by-name/gn/gnome-initial-setup/package.nix
-@@ -37,11 +37,11 @@
+diff --git a/pkgs/by-name/gn/gnome-maps/package.nix b/pkgs/by-name/gn/gnome-maps/package.nix
+index 5627e412e360..ea9324f4ed57 100644
+--- a/pkgs/by-name/gn/gnome-maps/package.nix
++++ b/pkgs/by-name/gn/gnome-maps/package.nix
+@@ -32,13 +32,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-initial-setup";
+   pname = "gnome-maps";
 -  version = "51.rc";
 +  version = "51.0";
  
+   strictDeps = true;
+ 
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-initial-setup/${lib.versions.major finalAttrs.version}/gnome-initial-setup-${finalAttrs.version}.tar.xz";
--    hash = "sha256-EFegQJQGgl6tm1MW3lANnkgHH54V5WC/ourqLhpEgNM=";
-+    hash = "sha256-IqG2H8z55NqfklRSmE5FjYWzQyP0OZElzTaFT162bMQ=";
+     url = "mirror://gnome/sources/gnome-maps/${lib.versions.major finalAttrs.version}/gnome-maps-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-e4rRxNaNZwL63LWuk1NTByRK6rsBXEosL4ZctFGtdLo=";
++    hash = "sha256-kTbU/bWUdJtj6S+kYIJgzLxPccxtvxliDbZWXrVuj2c=";
    };
  
-   patches = [
+   doCheck = !stdenv.hostPlatform.isDarwin;
