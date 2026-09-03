@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NicoWeio" <NicoWeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysd-manager: init at 2.20.4
-Date: Thu, 03 Sep 2026 10:19:39 +0000
-Message-ID: <537402.c5524209681@nixpkgs.nixlore.dev>
-In-Reply-To: <537402@nixpkgs.nixlore.dev>
-References: <537402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] claude-desktop: init at 4.4212.0
+Date: Thu, 03 Sep 2026 13:39:01 +0000
+Message-ID: <537215.c5526664389@nixpkgs.nixlore.dev>
+In-Reply-To: <537215@nixpkgs.nixlore.dev>
+References: <537215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537402#issuecomment-5524209681
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537215#issuecomment-5526664389
+X-GitHub-Login: NicoWeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7502
+FYI: Numtide has also packaged claude-desktop. (You can see an inverse mention above, but I'm putting this here so it doesn't get overlooked.)
+https://github.com/numtide/llm-agents.nix/tree/main/packages/claude-desktop
