@@ -1,52 +1,15 @@
-From: "r0chd" <oskarrochowiak@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sessiond-hooks: init at 0.1.0
-Date: Thu, 03 Sep 2026 16:35:39 +0000
-Message-ID: <559581.patch.cdb86f5c1ed1@nixpkgs.nixlore.dev>
-In-Reply-To: <559581@nixpkgs.nixlore.dev>
-References: <559581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fasttransport: 0.0.2 -> 0.0.4
+Date: Thu, 03 Sep 2026 16:37:08 +0000
+Message-ID: <559574.merged.1788453428@nixpkgs.nixlore.dev>
+In-Reply-To: <559574@nixpkgs.nixlore.dev>
+References: <559574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559581/commits/cdb86f5c1ed1e1eccaba1263c7f5f1d42bd11365
-X-GitHub-Login: r0chd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559574
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/sessiond-hooks/package.nix | 27 ++++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/se/sessiond-hooks/package.nix
-
-diff --git a/pkgs/by-name/se/sessiond-hooks/package.nix b/pkgs/by-name/se/sessiond-hooks/package.nix
-new file mode 100644
-index 000000000000..cdecb6f1ede8
---- /dev/null
-+++ b/pkgs/by-name/se/sessiond-hooks/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  fetchgit,
-+  rustPlatform,
-+}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  __structuredAttrs = true;
-+  pname = "sessiond-hooks";
-+  version = "0.1.0";
-+
-+  cargoHash = "sha256-XD2g3nkV4iz9ZQlb0+0YDuJl+8XdMOdwbMcCnCjKGT8=";
-+
-+  src = fetchgit {
-+    url = "https://tangled.org/did:plc:ujej26vte653yzllxk3q2dtf";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zVEHxDNjF0xRydp2Y+oqM6O5KqM4zZTv0IqlHGXCgsA=";
-+  };
-+
-+  meta = {
-+    description = "Launch and supervise per-user session hooks with sessiond";
-+    homepage = "https://tangled.org/did:plc:ujej26vte653yzllxk3q2dtf";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = builtins.attrValues { inherit (lib.maintainers) r0chd; };
-+    platforms = lib.platforms.linux;
-+    mainProgram = "sessiond-hooks";
-+  };
-+})
+Merged into master as 61651af15f129fe6a2e742799d8969d30209e5da.
