@@ -1,37 +1,85 @@
-From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] yelp: 49.1 -> 49.2
-Date: Thu, 03 Sep 2026 11:49:41 +0000
-Message-ID: <559510.patch.8cdcbc428331@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] blueprint-compiler: convert to buildPythonApplication
+Date: Thu, 03 Sep 2026 11:49:42 +0000
+Message-ID: <559510.patch.a574b47d3223@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/8cdcbc4283311b94c9759118c27ab43f36d99385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/a574b47d3223974c5b8af1adb9ffa8c187cd4280
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/yelp/-/compare/49.1...49.2
 ---
- pkgs/by-name/ye/yelp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../by-name/bl/blueprint-compiler/package.nix | 21 ++++++++++++-------
+ 1 file changed, 13 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/ye/yelp/package.nix b/pkgs/by-name/ye/yelp/package.nix
-index 30b0cbce2796..f2ae6876f38f 100644
---- a/pkgs/by-name/ye/yelp/package.nix
-+++ b/pkgs/by-name/ye/yelp/package.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/by-name/bl/blueprint-compiler/package.nix b/pkgs/by-name/bl/blueprint-compiler/package.nix
+index 9d5876dd03da..a24f48c20be1 100644
+--- a/pkgs/by-name/bl/blueprint-compiler/package.nix
++++ b/pkgs/by-name/bl/blueprint-compiler/package.nix
+@@ -6,17 +6,19 @@
+   libadwaita,
+   meson,
+   ninja,
+-  python3,
+   runCommand,
+   stdenv,
+   testers,
+   wrapGAppsNoGuiHook,
+   xvfb-run,
+   gnome,
++  python3Packages,
+ }:
+-stdenv.mkDerivation (finalAttrs: {
++
++python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "blueprint-compiler";
+   version = "0.22.2";
++  pyproject = false;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "yelp";
--  version = "49.1";
-+  version = "49.2";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+@@ -34,17 +36,11 @@ stdenv.mkDerivation (finalAttrs: {
+     gobject-introspection
+     meson
+     ninja
+-    python3
+     wrapGAppsNoGuiHook
+   ];
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/yelp/${lib.versions.major finalAttrs.version}/yelp-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Pj6U7y0slIfMUQYuOvv6FXjOvSnYDIQ1e21+5tz9inQ=";
-+    hash = "sha256-WvyOdzCEUe5F7pGe/uWhVMo8FTqQ4qG1jOv3gnq4itA=";
-   };
+   buildInputs = [
+     libadwaita
+-    (python3.withPackages (
+-      ps: with ps; [
+-        pygobject3
+-      ]
+-    ))
+   ];
  
-   nativeBuildInputs = [
+   propagatedBuildInputs = [
+@@ -52,6 +48,8 @@ stdenv.mkDerivation (finalAttrs: {
+     gobject-introspection
+   ];
+ 
++  dependencies = [ python3Packages.pygobject3 ];
++
+   nativeCheckInputs = [
+     dbus
+     xvfb-run
+@@ -70,6 +68,13 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postCheck
+   '';
+ 
++  # Prevent double wrapping, let the Python wrapper use the args in preFixup.
++  dontWrapGApps = true;
++
++  preFixup = ''
++    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
++  '';
++
+   passthru = {
+     tests = {
+       version = testers.testVersion {
