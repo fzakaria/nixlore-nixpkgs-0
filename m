@@ -1,15 +1,17 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SiYuan before v3.8.2 Stored XSS via incomplete asset blocklist
-Date: Thu, 03 Sep 2026 13:03:38 +0000
-Message-ID: <559504.c5526211526@nixpkgs.nixlore.dev>
-In-Reply-To: <559504@nixpkgs.nixlore.dev>
-References: <559504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-unpacker: drop
+Date: Thu, 03 Sep 2026 13:06:04 +0000
+Message-ID: <559457.r5102262831@nixpkgs.nixlore.dev>
+In-Reply-To: <559457@nixpkgs.nixlore.dev>
+References: <559457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559504#issuecomment-5526211526
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559457#pullrequestreview-5102262831
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#556604
+Approved.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
