@@ -1,68 +1,61 @@
 From: =?utf-8?b?TWFyY28gIkNhcHlwYXJhIiBLw7ZwY2tl?= <hello@capypara.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] gdm: 50.2 -> 51.rc
-Date: Thu, 03 Sep 2026 11:48:46 +0000
-Message-ID: <559510.patch.e586e0a6cfdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gjs: 1.88.1 -> 1.89.90
+Date: Thu, 03 Sep 2026 11:48:47 +0000
+Message-ID: <559510.patch.433f9a63d0f3@nixpkgs.nixlore.dev>
 In-Reply-To: <559510@nixpkgs.nixlore.dev>
 References: <559510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/e586e0a6cfdcf9c69fe10321adee32c7fb737d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559510/commits/433f9a63d0f3f0cef5dc25345422f82825850e08
 X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gdm/-/compare/50.2...51.rc
+https://gitlab.gnome.org/GNOME/gjs/-/compare/1.88.1...1.89.90
 ---
- pkgs/by-name/gd/gdm/package.nix | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+ pkgs/by-name/gj/gjs/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdm/package.nix b/pkgs/by-name/gd/gdm/package.nix
-index ca207b294483..77993818dc59 100644
---- a/pkgs/by-name/gd/gdm/package.nix
-+++ b/pkgs/by-name/gd/gdm/package.nix
-@@ -12,12 +12,10 @@
-   itstool,
-   accountsservice,
-   libx11,
--  libxdmcp,
--  libxcb,
-+  libxau,
-   gnome,
-   systemd,
-   dconf,
--  gtk3,
-   pam,
-   libgudev,
-   libselinux,
-@@ -44,7 +42,7 @@ in
- 
+diff --git a/pkgs/by-name/gj/gjs/package.nix b/pkgs/by-name/gj/gjs/package.nix
+index 8f6e794042aa..77bd7a874e69 100644
+--- a/pkgs/by-name/gj/gjs/package.nix
++++ b/pkgs/by-name/gj/gjs/package.nix
+@@ -1,5 +1,6 @@
+ {
+   fetchurl,
++  fetchpatch,
+   lib,
+   stdenv,
+   meson,
+@@ -42,7 +43,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gdm";
--  version = "50.2";
-+  version = "51.rc";
+   pname = "gjs";
+-  version = "1.88.1";
++  version = "1.89.90";
  
    outputs = [
      "out"
-@@ -53,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -52,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gdm/${lib.versions.major finalAttrs.version}/gdm-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ikZ55Hzd/osKG9nTg2BC3raPs+Gw5+Yt/QYx3FtvxUE=";
-+    hash = "sha256-oe20nWbQIldZfmtJ3hMW7mfuPMGdjcRkbVTBfHrhnbo=";
+     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-dnurgOZl1nLLAFY8JfCzkqnsjCmW7R1EVMaYtMLwo9k=";
++    hash = "sha256-Za7JPCYcQR2jIVrsNCwkv7fndZIxZbODLZlUkdjAVOY=";
    };
  
-   mesonFlags = [
-@@ -83,11 +81,9 @@ stdenv.mkDerivation (finalAttrs: {
-     audit
-     glib
-     json-glib
--    gtk3
-     keyutils
-     libx11
--    libxdmcp
--    libxcb
-+    libxau
-     libgudev
-     libselinux
-     pam
+   patches = [
+@@ -71,6 +72,12 @@ stdenv.mkDerivation (finalAttrs: {
+     # not ok 796 Filename tests various types of path existing
+     # Message: Error opening file “/build/.UGHEA3/öäü-3”: Invalid or incomplete multibyte or wide character in /build/gjs-1.84.2/build/../installed-tests/js/testGIMarshalling.js (line 2937)
+     ./disable-umlaut-test.patch
++
++    # Fixes build: https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/1114
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/1114.patch";
++      hash = "sha256-AiBuTJHdpzANzl27yHkq+Og1oEva3NpUcSEhSOWnF9s=";
++    })
+   ];
+ 
+   nativeBuildInputs = [
