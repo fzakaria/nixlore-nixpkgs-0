@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqlite: Apply Fedora patch to fix test/fts3corrupt4.test on big-endian, make test failures fatal again
-Date: Thu, 03 Sep 2026 13:34:53 +0000
-Message-ID: <554480.c5526617033@nixpkgs.nixlore.dev>
-In-Reply-To: <554480@nixpkgs.nixlore.dev>
-References: <554480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pages.services.default: init
+Date: Thu, 03 Sep 2026 15:27:48 +0000
+Message-ID: <554366.c5528031625@nixpkgs.nixlore.dev>
+In-Reply-To: <554366@nixpkgs.nixlore.dev>
+References: <554366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554480#issuecomment-5526617033
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554366#issuecomment-5528031625
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolved conflicts with #553056 (that PR went to master and the condition was promised to go away soon, so I'm not touching the wrong platform comparison…)
+I'm happy to keep up with and fix any potential breaking changes that arrive in the future. It's already very clear that this is still experimental.
+
+If this is satisfactory then let me know if I can continue this service as a modular service? Or do you still suggest I consider the classic approach.
