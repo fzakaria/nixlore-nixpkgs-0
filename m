@@ -1,8 +1,8 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microsoft-edge: 152.0.4191.53 -> 152.0.4191.62
-Date: Fri, 04 Sep 2026 08:00:43 +0000
-Message-ID: <559778.closed.1788508843@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 08:00:47 +0000
+Message-ID: <559778.reopened.1788508847@nixpkgs.nixlore.dev>
 In-Reply-To: <559778@nixpkgs.nixlore.dev>
 References: <559778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
