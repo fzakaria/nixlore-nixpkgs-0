@@ -1,49 +1,39 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] dnsvizor: init at 0-unstable-2026-09-12
-Date: Fri, 04 Sep 2026 14:58:59 +0000
-Message-ID: <559923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] ocamlPackages.mirage: 4.10.2 -> 4.11.2
+Date: Fri, 04 Sep 2026 14:59:00 +0000
+Message-ID: <559923.patch.0e2a76be71c6@nixpkgs.nixlore.dev>
+In-Reply-To: <559923@nixpkgs.nixlore.dev>
+References: <559923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923/commits/0e2a76be71c641ce2fba78de7d7c743a5d04bc02
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build https://github.com/robur-coop/dnsvizor in nixpkgs without weird external deps!
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559923
-base-commit: ae89d049a25c61e74b9ce4e943dc7b31916f252a
+ pkgs/development/ocaml-modules/mirage/runtime.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/mirage/runtime.nix b/pkgs/development/ocaml-modules/mirage/runtime.nix
+index 002ab19e65b8..d9d04cfcf8cf 100644
+--- a/pkgs/development/ocaml-modules/mirage/runtime.nix
++++ b/pkgs/development/ocaml-modules/mirage/runtime.nix
+@@ -11,13 +11,13 @@
+ 
+ buildDunePackage (finalAttrs: {
+   pname = "mirage-runtime";
+-  version = "4.10.2";
++  version = "4.11.2";
+   src = fetchurl {
+     url = "https://github.com/mirage/mirage/releases/download/v${finalAttrs.version}/mirage-${finalAttrs.version}.tbz";
+-    hash = "sha256:4184cbc7e51b0dcdcf4345c98818c34129ff42879ef091e54849faa57b29d397";
++    hash = "sha256-LL15JPgtha2O1rqy+NyV5r0VpyNTIZO1avAYE6sgsac=";
+   };
+ 
+-  minimalOCamlVersion = "4.08";
++  minimalOCamlVersion = "4.13";
+ 
+   propagatedBuildInputs = [
+     cmdliner
