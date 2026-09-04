@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] typescript: 5.9.3 -> 7.0.2
-Date: Fri, 04 Sep 2026 21:12:15 +0000
-Message-ID: <558890.rc3937915615@nixpkgs.nixlore.dev>
-In-Reply-To: <558890.patch.3ad6957249d8@nixpkgs.nixlore.dev>
-References: <558890@nixpkgs.nixlore.dev> <558890.patch.3ad6957249d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: 1.56.0 -> 1.57.0
+Date: Fri, 04 Sep 2026 21:28:35 +0000
+Message-ID: <558833.merged.1788557315@nixpkgs.nixlore.dev>
+In-Reply-To: <558833@nixpkgs.nixlore.dev>
+References: <558833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558890#discussion_r3937915615
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558833
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ag/ags_1/package.nix b/pkgs/by-name/ag/ags_1/package.nix
-> @@ -14,12 +14,11 @@
-> [...]
->    upower,
-> -  typescript,
-> +  typescript_5,
->    wrapGAppsHook3,
->    linux-pam,
->    nix-update-script,
->  }:
-> -
-
-And indeed, these unrelated changes need to be removed from each commit.
+Merged into master as fe7d62386b4011089c0cac69b33b3cfa13282f52.
