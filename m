@@ -1,13 +1,13 @@
-From: "northbymidwest" <northbymidwest@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cdebug: init at 0.0.19
-Date: Fri, 04 Sep 2026 06:00:40 +0000
-Message-ID: <559748.c5536389613@nixpkgs.nixlore.dev>
-In-Reply-To: <559748@nixpkgs.nixlore.dev>
-References: <559748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] various: fix meta.mainProgram
+Date: Fri, 04 Sep 2026 06:01:50 +0000
+Message-ID: <559749.c5536399621@nixpkgs.nixlore.dev>
+In-Reply-To: <559749@nixpkgs.nixlore.dev>
+References: <559749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559748#issuecomment-5536389613
-X-GitHub-Login: northbymidwest
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559749#issuecomment-5536399621
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 559748`
-Commit: `592aba544a84eb672a1e02cd7dec44c8d9cd1758`
+Command: `nixpkgs-review pr 559749`
+Commit: `f9a1935ad9c0565048c5e53a6138f6c76673fd18`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- cdebug
+- adcskiller
+- cano
+- e-imzo-manager
+- gow
+- karlyriceditor
+- ntpstat
+- nucleiparser
+- sidequest
+- upgrade-assistant
