@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pietrasanta-traceroute: 0.0.5-unstable-2024-09-06 -> 0.1.36-unstable-2026-11-30
-Date: Fri, 04 Sep 2026 13:02:48 +0000
-Message-ID: <559881.patch.65006526b8f7@nixpkgs.nixlore.dev>
-In-Reply-To: <559881@nixpkgs.nixlore.dev>
-References: <559881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] htb-toolkit: drop
+Date: Fri, 04 Sep 2026 13:05:02 +0000
+Message-ID: <559786.c5540843641@nixpkgs.nixlore.dev>
+In-Reply-To: <559786@nixpkgs.nixlore.dev>
+References: <559786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559881/commits/65006526b8f7e4d60cdd51f52150c22c67b373a5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559786#issuecomment-5540843641
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pietrasanta-traceroute/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pi/pietrasanta-traceroute/package.nix b/pkgs/by-name/pi/pietrasanta-traceroute/package.nix
-index 512e6e80cf0e..13972fc37a1a 100644
---- a/pkgs/by-name/pi/pietrasanta-traceroute/package.nix
-+++ b/pkgs/by-name/pi/pietrasanta-traceroute/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pietrasanta-traceroute";
--  version = "0.0.5-unstable-2024-09-06";
-+  version = "0.1.36-unstable-2026-11-30";
- 
-   src = fetchFromGitHub {
-     owner = "catchpoint";
-     repo = "Pietrasanta-traceroute";
--    rev = "e4a5cf94dccd646e03b9b75a762e9b014e3a3128";
--    hash = "sha256-5FbuITewgSh6UFUU1vttkokk8uZ2IrzkDwsCuWJPKlM=";
-+    rev = "2d6027ce320d695258ba8574b98f287cf6a6b3bb";
-+    hash = "sha256-BgwSqgRT5UJ55divPdBa96zmkDI0LBPVLBthyT5chDU=";
-   };
-   passthru.updateScript = unstableGitUpdater { };
- 
+Needs an alias
