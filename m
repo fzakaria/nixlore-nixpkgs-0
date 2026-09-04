@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "northbymidwest" <northbymidwest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyeconet: 0.2.5 -> 0.2.6
-Date: Fri, 04 Sep 2026 06:15:14 +0000
-Message-ID: <559652.merged.1788502514@nixpkgs.nixlore.dev>
-In-Reply-To: <559652@nixpkgs.nixlore.dev>
-References: <559652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdebug: init at 0.0.19
+Date: Fri, 04 Sep 2026 06:17:00 +0000
+Message-ID: <559748.c5536527233@nixpkgs.nixlore.dev>
+In-Reply-To: <559748@nixpkgs.nixlore.dev>
+References: <559748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559652
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559748#issuecomment-5536527233
+X-GitHub-Login: northbymidwest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1436b4a550167b9de5bde9e98028d32779244f6.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559748`
+Commit: `88b50b008301f089947f251ce2e9e190562c4fed`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cdebug
