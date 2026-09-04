@@ -1,15 +1,17 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.258 -> 2.1.259
-Date: Fri, 04 Sep 2026 06:44:14 +0000
-Message-ID: <559379.closed.1788504254@nixpkgs.nixlore.dev>
-In-Reply-To: <559379@nixpkgs.nixlore.dev>
-References: <559379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qtile: run checks in passthru
+Date: Fri, 04 Sep 2026 07:34:17 +0000
+Message-ID: <559192.r5110383644@nixpkgs.nixlore.dev>
+In-Reply-To: <559192@nixpkgs.nixlore.dev>
+References: <559192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559379
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559192#pullrequestreview-5110383644
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
