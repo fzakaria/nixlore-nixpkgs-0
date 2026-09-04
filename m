@@ -1,15 +1,17 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.6.0 -> 4.7.1
-Date: Fri, 04 Sep 2026 21:31:11 +0000
-Message-ID: <557835.c5546677474@nixpkgs.nixlore.dev>
-In-Reply-To: <557835@nixpkgs.nixlore.dev>
-References: <557835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.derpconf: drop
+Date: Fri, 04 Sep 2026 21:34:40 +0000
+Message-ID: <557960.r5118026012@nixpkgs.nixlore.dev>
+In-Reply-To: <557960@nixpkgs.nixlore.dev>
+References: <557960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557835#issuecomment-5546677474
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557960#pullrequestreview-5118026012
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@diogotcorreia running my ci now but otherwise should be g2g
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
