@@ -1,49 +1,43 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "Irgendeinwer" <irgendeinwer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rush-lyrics: add playerctl runtime dependency
-Date: Fri, 04 Sep 2026 10:53:54 +0000
-Message-ID: <559857@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rush-lyrics: add playerctl runtime dependency
+Date: Fri, 04 Sep 2026 10:53:55 +0000
+Message-ID: <559857.patch.44b1f9f3b30f@nixpkgs.nixlore.dev>
+In-Reply-To: <559857@nixpkgs.nixlore.dev>
+References: <559857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559857/commits/44b1f9f3b30fbb791909e4aaf89ebc5b456b3cf0
 X-GitHub-Login: Irgendeinwer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A simple fix for Rush at runtime: `rush-lyrics` relies on `playerctl` to get MPRIS metadata.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559857
-base-commit: cdd1cfc4d20d983eabb67b8c819ef562eb8578de
+ pkgs/by-name/ru/rush-lyrics/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rush-lyrics/package.nix b/pkgs/by-name/ru/rush-lyrics/package.nix
+index 6486c9758d7f..7dfb88bc4797 100644
+--- a/pkgs/by-name/ru/rush-lyrics/package.nix
++++ b/pkgs/by-name/ru/rush-lyrics/package.nix
+@@ -15,6 +15,7 @@
+   libxtst,
+   fontconfig,
+   libxkbcommon,
++  playerctl,
+ }:
+ 
+ let
+@@ -78,9 +79,10 @@ stdenv.mkDerivation (finalAttrs: {
+     mkdir -p $out/share/rush-lyrics
+     cp -r desktopApp/build/compose/binaries/main/app/Rush/* $out/share/rush-lyrics/
+ 
+-    # Wrap runtime binary to prefix graphics libraries
++    # Wrap runtime binary to prefix graphics libraries and playerctl CLI
+     makeWrapper $out/share/rush-lyrics/bin/Rush $out/bin/rush-lyrics \
+-      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
++      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}" \
++      --prefix PATH : "${lib.makeBinPath [ playerctl ]}"
+ 
+     # Install icon
+     install -Dm644 fastlane/metadata/android/en-US/images/icon.png $out/share/icons/hicolor/512x512/apps/rush-lyrics.png
