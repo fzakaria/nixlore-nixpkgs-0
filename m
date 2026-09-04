@@ -1,52 +1,53 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] ocamlPackages.mirage-solo5: init at 0.10.0
-Date: Fri, 04 Sep 2026 14:59:06 +0000
-Message-ID: <559923.patch.83cdaa717fe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] ocamlPackages.mirage-net-solo5: init at 0.8.1
+Date: Fri, 04 Sep 2026 14:59:07 +0000
+Message-ID: <559923.patch.fb54b3a673ab@nixpkgs.nixlore.dev>
 In-Reply-To: <559923@nixpkgs.nixlore.dev>
 References: <559923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923/commits/83cdaa717fe7df2a5ffb7709ac5b7d401d2cda4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923/commits/fb54b3a673ab0619a1350789ecfc3cd4dbdaafb9
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/mirage-solo5/default.nix    | 53 +++++++++++++++++++
+ .../mirage-net-solo5/default.nix              | 55 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-solo5/default.nix
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/mirage-net-solo5/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/mirage-solo5/default.nix b/pkgs/development/ocaml-modules/mirage-solo5/default.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-net-solo5/default.nix b/pkgs/development/ocaml-modules/mirage-net-solo5/default.nix
 new file mode 100644
-index 000000000000..2e83c37bef52
+index 000000000000..e6c6e2b1d5f2
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-solo5/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/ocaml-modules/mirage-net-solo5/default.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchurl,
-+  bheap,
-+  duration,
++  cstruct,
++  fmt,
++  logs,
 +  lwt,
++  macaddr,
 +  metrics,
-+  metrics-lwt,
-+  mirage-runtime,
-+  mirage-sleep,
++  mirage-net,
++  mirage-solo5,
 +  ocaml-solo5,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "mirage-solo5";
-+  version = "0.10.0";
++  pname = "mirage-net-solo5";
++  version = "0.8.1";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchurl {
-+    url = "https://github.com/mirage/mirage-solo5/releases/download/v${finalAttrs.version}/mirage-solo5-${finalAttrs.version}.tbz";
-+    hash = "sha256-iFzrIs5cfRF22r3tZpAnmr79LolCk4Pqxu5Xpz2XVIA=";
++    url = "https://github.com/mirage/mirage-net-solo5/releases/download/v${finalAttrs.version}/mirage-net-solo5-${finalAttrs.version}.tbz";
++    hash = "sha256-dcjX56KZz4pxbPDpFlm40vkrdW0pwVW4y+9Ihiikx3o=";
 +  };
 +
 +  nativeBuildInputs = [ ocaml-solo5 ];
@@ -59,34 +60,35 @@ index 000000000000..2e83c37bef52
 +  '';
 +
 +  propagatedBuildInputs = [
-+    bheap
-+    duration
++    cstruct
++    fmt
++    logs
 +    lwt
++    macaddr
 +    metrics
-+    metrics-lwt
-+    mirage-runtime
-+    mirage-sleep
++    mirage-net
++    mirage-solo5
 +  ];
 +
 +  meta = {
-+    description = "Solo5 core platform libraries for MirageOS";
-+    homepage = "https://github.com/mirage/mirage-solo5";
-+    changelog = "https://github.com/mirage/mirage-solo5/blob/v${finalAttrs.version}/CHANGES.md";
++    description = "Solo5 implementation of MirageOS network interface";
++    homepage = "https://github.com/mirage/mirage-net-solo5";
++    changelog = "https://github.com/mirage/mirage-net-solo5/blob/v${finalAttrs.version}/CHANGES.md";
 +    license = lib.licenses.isc;
 +    maintainers = [ lib.maintainers.stepbrobd ];
 +    inherit (ocaml-solo5.meta) platforms;
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index e6d36fdf17a7..bcd4a077ffd8 100644
+index bcd4a077ffd8..a9d70e5d6312 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1374,6 +1374,8 @@ let
+@@ -1358,6 +1358,8 @@ let
  
-         mirage-sleep = callPackage ../development/ocaml-modules/mirage-sleep { };
+         mirage-net = callPackage ../development/ocaml-modules/mirage-net { };
  
-+        mirage-solo5 = callPackage ../development/ocaml-modules/mirage-solo5 { };
++        mirage-net-solo5 = callPackage ../development/ocaml-modules/mirage-net-solo5 { };
 +
-         mirage-time = callPackage ../development/ocaml-modules/mirage-time { };
+         mirage-net-xen = callPackage ../development/ocaml-modules/mirage-net-xen { };
  
-         mirage-time-unix = callPackage ../development/ocaml-modules/mirage-time/unix.nix { };
+         mirage-profile = callPackage ../development/ocaml-modules/mirage-profile { };
