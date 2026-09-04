@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netboxPlugins.netbox-security: 1.5.10 -> 1.6.1
-Date: Thu, 03 Sep 2026 23:52:51 +0000
-Message-ID: <524567.merged.1788479571@nixpkgs.nixlore.dev>
-In-Reply-To: <524567@nixpkgs.nixlore.dev>
-References: <524567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpcap: enable RDMA for all supported platforms
+Date: Fri, 04 Sep 2026 14:45:19 +0000
+Message-ID: <524657.c5542137916@nixpkgs.nixlore.dev>
+In-Reply-To: <524657@nixpkgs.nixlore.dev>
+References: <524657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524567
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524657#issuecomment-5542137916
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd7d2854661aaa18835b25c53df176769d3f3a7f.
+I removed perl from rdma-core here: https://github.com/NixOS/nixpkgs/pull/559880
