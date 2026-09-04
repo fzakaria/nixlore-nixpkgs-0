@@ -1,23 +1,19 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: use production channel
-Date: Fri, 04 Sep 2026 14:57:19 +0000
-Message-ID: <558549.rc3935223355@nixpkgs.nixlore.dev>
-In-Reply-To: <558549.patch.4b0e0f5adccf@nixpkgs.nixlore.dev>
-References: <558549@nixpkgs.nixlore.dev> <558549.patch.4b0e0f5adccf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lstk: 0.22.1 -> 0.22.2
+Date: Fri, 04 Sep 2026 15:02:48 +0000
+Message-ID: <558251.r5114623075@nixpkgs.nixlore.dev>
+In-Reply-To: <558251@nixpkgs.nixlore.dev>
+References: <558251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558549#discussion_r3935223355
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558251#pullrequestreview-5114623075
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -4,7 +4,7 @@
->    bun,
->    darwin,
->    fetchFromGitHub,
-> -  makeBinaryWrapper,
-> +  makeWrapper,
+Approved.
 
-Maybe add a comment for the workaround, and that this should be removed/changed back in the future.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: purcell <purcell@users.noreply.github.com>
