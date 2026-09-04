@@ -1,48 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-authentication-service: 1.23.0 -> 1.24.0
-Date: Fri, 04 Sep 2026 08:32:27 +0000
-Message-ID: <559801.patch.a95105539d69@nixpkgs.nixlore.dev>
-In-Reply-To: <559801@nixpkgs.nixlore.dev>
-References: <559801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 152.0.4191.53 -> 152.0.4191.62
+Date: Fri, 04 Sep 2026 08:39:04 +0000
+Message-ID: <559778.c5537938760@nixpkgs.nixlore.dev>
+In-Reply-To: <559778@nixpkgs.nixlore.dev>
+References: <559778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559801/commits/a95105539d691fcbc275396dca50a334b99ab810
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559778#issuecomment-5537938760
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-authentication-service/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-index 11ecefbbc67c..3e3e5d109555 100644
---- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
-+++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
-@@ -21,21 +21,21 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-authentication-service";
--  version = "1.23.0";
-+  version = "1.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "matrix-authentication-service";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-DnaVIMp+pRRsNlyBZiTiqXajOgGFBT38sNLmC+IF8pU=";
-+    hash = "sha256-LWGnfM7os9GT6fa/Vk1wAEp9m1L5rEL7tSPmgEKMNfQ=";
-   };
- 
--  cargoHash = "sha256-3fBikvSbPTiIYXk7TQKoQ/YqjF5ZCoN0xQRSqCmHF9Q=";
-+  cargoHash = "sha256-jAJuRwhc+0IAikLyqctHuCQcS61iNj7iKWHJdRAqsAk=";
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     fetcherVersion = 4;
--    hash = "sha256-8dPqsa1/D4q7hdntV1AmbRxQyZgAf7Q/z+etj+R/jIE=";
-+    hash = "sha256-DxEjMhYqZGbnobQ/F0WFXq7qaxSkWDcoZ0kmWJsdxEQ=";
-   };
- 
-   pnpmRoot = "frontend";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559778`
+Commit: [`554553bdc25f687531ae714647b176bf9a9fe345`](https://github.com/NixOS/nixpkgs/commit/554553bdc25f687531ae714647b176bf9a9fe345) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/554553bdc25f687531ae714647b176bf9a9fe345..pull/559778/head))
+Merge: [`4b6125db9b84089415bc4798ede401cfe43e5a72`](https://github.com/NixOS/nixpkgs/commit/4b6125db9b84089415bc4798ede401cfe43e5a72)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/33854128151/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- microsoft-edge
+- msedgedriver
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
