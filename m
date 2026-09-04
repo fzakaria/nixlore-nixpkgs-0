@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.voip-utils: 0.4.0 -> 0.4.3
-Date: Fri, 04 Sep 2026 23:17:37 +0000
-Message-ID: <559905.closed.1788563857@nixpkgs.nixlore.dev>
-In-Reply-To: <559905@nixpkgs.nixlore.dev>
-References: <559905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bash: make startup guards nounset-safe
+Date: Fri, 04 Sep 2026 23:18:00 +0000
+Message-ID: <560032.r5118559623@nixpkgs.nixlore.dev>
+In-Reply-To: <560032@nixpkgs.nixlore.dev>
+References: <560032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559905
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560032#pullrequestreview-5118559623
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
