@@ -1,44 +1,30 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just-lsp: 0.6.2 -> 0.7.1
-Date: Fri, 04 Sep 2026 11:53:02 +0000
-Message-ID: <559866.patch.e19b379433cb@nixpkgs.nixlore.dev>
-In-Reply-To: <559866@nixpkgs.nixlore.dev>
-References: <559866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store-frontend: 2.29.10 -> 2.31.1
+Date: Fri, 04 Sep 2026 11:53:15 +0000
+Message-ID: <559862.c5540051497@nixpkgs.nixlore.dev>
+In-Reply-To: <559862@nixpkgs.nixlore.dev>
+References: <559862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559866/commits/e19b379433cb5e9049441d365597554fcc33cd36
-X-GitHub-Login: jeafleohj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559862#issuecomment-5540051497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/just-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@Moraxyc wants to merge this PR.
 
-diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
-index e150fbb3a946..c3b19a7d8c8b 100644
---- a/pkgs/by-name/ju/just-lsp/package.nix
-+++ b/pkgs/by-name/ju/just-lsp/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "just-lsp";
--  version = "0.6.2";
-+  version = "0.7.1";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "terror";
-     repo = "just-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-B9ydV1q73auAVVaW9FyYmgyPncX9OXlE4w1IPst9buU=";
-+    hash = "sha256-MQzXXsosKyFBRJBXB8Om9Su5aZDGSnW8rGdLfvuCo6U=";
-   };
- 
--  cargoHash = "sha256-vUILbwu5/EQFG/8GCr3tQtmipGrVVwzgoV1oyDHWx0o=";
-+  cargoHash = "sha256-D52hr/h2+/GTp95ZZJWxh6wXLa6FU/xVlP/2M8A6KL8=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
