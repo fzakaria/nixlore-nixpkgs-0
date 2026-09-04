@@ -1,32 +1,15 @@
-From: "wizardlink" <wizardlink@users.noreply.github.com>
+From: "SomSatwik" <SomSatwik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmms: zynaddsubfx plugin missing
-Date: Fri, 04 Sep 2026 10:43:51 +0000
-Message-ID: <559533.r5111948497@nixpkgs.nixlore.dev>
-In-Reply-To: <559533@nixpkgs.nixlore.dev>
-References: <559533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] superfile: 1.3.3 -> 1.6.0
+Date: Fri, 04 Sep 2026 11:38:56 +0000
+Message-ID: <559368.c5539909034@nixpkgs.nixlore.dev>
+In-Reply-To: <559368@nixpkgs.nixlore.dev>
+References: <559368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559533#pullrequestreview-5111948497
-X-GitHub-Login: wizardlink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559368#issuecomment-5539909034
+X-GitHub-Login: SomSatwik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 559533`
-Commit: `46dd7d64501c3255dcdfd7db79cdab4354dc966d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- lmms
-- lmms-full
-
-Reviewed-by: wizardlink <wizardlink@users.noreply.github.com>
+Thank you @RossSmyth! I have updated the PR description to apply the full standard Nixpkgs PR template with all sections and links intact.
