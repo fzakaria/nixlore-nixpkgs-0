@@ -1,45 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pysail: 0.7.0 -> 0.7.1
-Date: Fri, 04 Sep 2026 14:01:06 +0000
-Message-ID: <559901.patch.64258401db44@nixpkgs.nixlore.dev>
-In-Reply-To: <559901@nixpkgs.nixlore.dev>
-References: <559901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: enable strictDeps, structuredAttrs, use tag
+Date: Fri, 04 Sep 2026 14:01:29 +0000
+Message-ID: <559898.rc3934742973@nixpkgs.nixlore.dev>
+In-Reply-To: <559898.rc3934726599@nixpkgs.nixlore.dev>
+References: <559898@nixpkgs.nixlore.dev> <559898.rc3934726599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559901/commits/64258401db44106760dc4e35d5108d4c32ea1980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559898#discussion_r3934742973
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pysail/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
+> @@ -11,12 +11,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      hash = "sha256-Y2iBWSOYPCliGsy1rMBBsCT9imzGpgEWJgJHebN/jUA=";
+>    };
+>  
+> +  strictDeps = true;
+> +
+>    doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
+>  
+> +  __structuredAttrs = true;
 
-diff --git a/pkgs/development/python-modules/pysail/default.nix b/pkgs/development/python-modules/pysail/default.nix
-index 0a18a1fbc72c..60e48aaea6c2 100644
---- a/pkgs/development/python-modules/pysail/default.nix
-+++ b/pkgs/development/python-modules/pysail/default.nix
-@@ -13,19 +13,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pysail";
--  version = "0.7.0";
-+  version = "0.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "lakehq";
-     repo = "sail";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dNR2u3YuSkCtPEvJ4tFNLyPvMOSDKmv35dZxRSl44Eg=";
-+    hash = "sha256-UJP2d56IF0h9s/kZhNWVkCp/YfTf1RpQStM1NjzJKK4=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-ArXcrMmcsCvo/gIId3xplmD5Kw43rsDl3AWifzBGmIU=";
-+    hash = "sha256-a0NOVMH5dObFpwUaEsB6w66XVSjnWQRiK5i/KylEgAU=";
-   };
- 
-   # The `generate-import-lib` PyO3 feature only matters when building Windows
+I prefer to have `strictDeps` just below the various `*Input` lists (because it affects how the inputs are treated), and `__structuredAttrs` just above meta since in many cases it doesn't affect much so I don't like to draw much attention to it, but I'm happy to move them. Give me a minute.
+
+Edit: too slow - I see it's queued to merge already.
