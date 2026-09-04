@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] outline: shrink output closure size
-Date: Fri, 04 Sep 2026 12:41:28 +0000
-Message-ID: <559877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] outline: shrink output closure size
+Date: Fri, 04 Sep 2026 12:41:29 +0000
+Message-ID: <559877.patch.138cc42193c3@nixpkgs.nixlore.dev>
+In-Reply-To: <559877@nixpkgs.nixlore.dev>
+References: <559877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559877/commits/138cc42193c33a28c3281d8d5e7e4bfe3bbb76b8
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558528.
+Shrinks the closure from 1.2GB to 627MB. Removes various unneeded files
+and runs yarn workspaces focus to go to only production dependencies
+instead of shipping devDependencies that are unneeded.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d791316af5b67c8e5ffdcdb090c7cf037207e7f7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559877
-base-commit: b921b7a6108d2a6169f0b78ec0cedf59aa2588ce
+ pkgs/by-name/ou/outline/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/ou/outline/package.nix b/pkgs/by-name/ou/outline/package.nix
+index be0800e50df1..add6d2fc50a2 100644
+--- a/pkgs/by-name/ou/outline/package.nix
++++ b/pkgs/by-name/ou/outline/package.nix
+@@ -49,8 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
++    yarn workspaces focus --production
++
+     mkdir -p $out/bin $out/share/outline
+     mv build server public node_modules $out/share/outline/
++    find $out/share/outline/node_modules -name "*.map" -delete
++    find $out/share/outline/node_modules -name "*.d.ts" -delete
+ 
+     node_modules=$out/share/outline/node_modules
+     build=$out/share/outline/build
