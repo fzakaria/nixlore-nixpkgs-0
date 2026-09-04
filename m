@@ -1,43 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.shacl2code: 1.2.0 -> 1.3.2
-Date: Fri, 04 Sep 2026 00:10:39 +0000
-Message-ID: <559707.patch.2c9485e683be@nixpkgs.nixlore.dev>
-In-Reply-To: <559707@nixpkgs.nixlore.dev>
-References: <559707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-08-31 -> 0-unstable-2026-09-03
+Date: Fri, 04 Sep 2026 00:12:53 +0000
+Message-ID: <559688.c5533796219@nixpkgs.nixlore.dev>
+In-Reply-To: <559688@nixpkgs.nixlore.dev>
+References: <559688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559707/commits/2c9485e683beacd5e4256ff473de7468439e8e10
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559688#issuecomment-5533796219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/JPEWdev/shacl2code/compare/v1.2.0...v1.3.2
+@samiser wants to merge this PR.
 
-Changelog: https://github.com/JPEWdev/shacl2code/releases/tag/v1.3.2
----
- pkgs/development/python-modules/shacl2code/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: samiser is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: samiser is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/development/python-modules/shacl2code/default.nix b/pkgs/development/python-modules/shacl2code/default.nix
-index 748be754897e..fcf68d7533ba 100644
---- a/pkgs/development/python-modules/shacl2code/default.nix
-+++ b/pkgs/development/python-modules/shacl2code/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "shacl2code";
--  version = "1.2.0";
-+  version = "1.3.2";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "JPEWdev";
-     repo = "shacl2code";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YGZLvJRoA0sMjTvYYChZMWtERjXLWgHe1WgzNEG9xGc=";
-+    hash = "sha256-N6coxDngvaDOSZaETT7amjJQtQeorMVfa1qTM45H3gY=";
-   };
- 
-   build-system = [ hatchling ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
