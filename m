@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rift-wm: add updateScript, 0.4.3 -> 0.5.3
-Date: Fri, 04 Sep 2026 01:01:48 +0000
-Message-ID: <553940.c5534168287@nixpkgs.nixlore.dev>
-In-Reply-To: <553940@nixpkgs.nixlore.dev>
-References: <553940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multiple-outputs.sh: Fix propagatedBuildOutputs and structuredAttrs
+Date: Fri, 04 Sep 2026 05:25:11 +0000
+Message-ID: <553979.c5536115781@nixpkgs.nixlore.dev>
+In-Reply-To: <553979@nixpkgs.nixlore.dev>
+References: <553979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553940#issuecomment-5534168287
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979#issuecomment-5536115781
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3300
+Should be rebased now that the 1.98.0 rustc fix #556949 is merged
