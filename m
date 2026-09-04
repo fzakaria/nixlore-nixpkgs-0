@@ -1,41 +1,106 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cherrytree: remove unused gtksourceviewmm dependency
-Date: Fri, 04 Sep 2026 20:14:53 +0000
-Message-ID: <559992.patch.7621b0cdb300@nixpkgs.nixlore.dev>
-In-Reply-To: <559992@nixpkgs.nixlore.dev>
-References: <559992@nixpkgs.nixlore.dev>
+Subject: Build failure: velocity
+Date: Fri, 04 Sep 2026 20:15:27 +0000
+Message-ID: <559993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559992/commits/7621b0cdb300c9da4c404570a53739d322d2c9cc
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559993
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped upstream in version 1.2.0 [1].
+### Nixpkgs version
 
-[1] https://github.com/giuspen/cherrytree/blob/0445ed0df7192daee8c1446070364a5fc456eabd/changelog.txt#L155
+- Unstable (26.11)
+
+### Steps to reproduce
+
+- Attempt to build velocity (`nix build .#velocity`).
+- Observe build failure
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/344238448
+
+### Relevant log output
+
+```console
+Welcome to Gradle 9.7.1!
+
+Here are the highlights of this release:
+ - Isolated Projects graduates to incubating
+ - Broader Configuration Cache compatibility
+ - Resilient Sync helps you fix broken builds
+ - More source locations in problem reports
+
+For more details see https://docs.gradle.org/9.7.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For mor>
+Daemon will be stopped at the end of the build 
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Build file '/build/source/build-logic/build.gradle.kts' line: 1
+
+* What went wrong:
+Plugin [id: 'org.gradle.kotlin.kotlin-dsl', version: '6.7.3'] was not found in any of the fol>
+
+- Gradle Core Plugins (plugin is not in 'org.gradle' namespace)
+- Included Builds (No included builds contain this plugin)
+- Plugin Repositories (could not resolve plugin artifact 'org.gradle.kotlin.kotlin-dsl:org.gr>
+  Searched in the following repositories:
+    Gradle Central Plugin Repository
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 9s
+```
+
+### Additional context
+
+It seems to be a dependency problem.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.0, NixOS, 26.11 (Zokor), 26.11.20260819.ffb3c9b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/jpnpv93s5ppfb1kbvfp8qa763vfb4fjb-source`
+
+### Notify maintainers
+
+@Tert0 
+
 ---
- pkgs/by-name/ch/cherrytree/package.nix | 2 --
- 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/cherrytree/package.nix b/pkgs/by-name/ch/cherrytree/package.nix
-index 94acf177de62..2b18d23122b7 100644
---- a/pkgs/by-name/ch/cherrytree/package.nix
-+++ b/pkgs/by-name/ch/cherrytree/package.nix
-@@ -8,7 +8,6 @@
-   wrapGAppsHook3,
-   gtkmm3,
-   gtksourceview4,
--  gtksourceviewmm,
-   gspell,
-   libxmlxx,
-   sqlite,
-@@ -40,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
-   buildInputs = [
-     gtkmm3
-     gtksourceview4
--    gtksourceviewmm
-     gspell
-     libxmlxx
-     sqlite
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/559993
