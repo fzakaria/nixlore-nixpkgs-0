@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pyswitchbot: 2.6.0 -> 2.7.0
-Date: Fri, 04 Sep 2026 13:58:56 +0000
-Message-ID: <559900.patch.50814d5ac49e@nixpkgs.nixlore.dev>
-In-Reply-To: <559900@nixpkgs.nixlore.dev>
-References: <559900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hwdata: enable strictDeps, structuredAttrs, use tag
+Date: Fri, 04 Sep 2026 13:59:32 +0000
+Message-ID: <559898.rc3934726599@nixpkgs.nixlore.dev>
+In-Reply-To: <559898.patch.e3e0a1653639@nixpkgs.nixlore.dev>
+References: <559898@nixpkgs.nixlore.dev> <559898.patch.e3e0a1653639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559900/commits/50814d5ac49e1884a0db083cda9ddacdcd91f3f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559898#discussion_r3934726599
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/hw/hwdata/package.nix b/pkgs/by-name/hw/hwdata/package.nix
+> @@ -11,12 +11,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      hash = "sha256-Y2iBWSOYPCliGsy1rMBBsCT9imzGpgEWJgJHebN/jUA=";
+>    };
+>  
+> +  strictDeps = true;
+> +
+>    doCheck = false; # this does build machine-specific checks (e.g. enumerates PCI bus)
+>  
+> +  __structuredAttrs = true;
 
-diff --git a/pkgs/development/python-modules/pyswitchbot/default.nix b/pkgs/development/python-modules/pyswitchbot/default.nix
-index 577bf5306d1f..aef1217a81b3 100644
---- a/pkgs/development/python-modules/pyswitchbot/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbot/default.nix
-@@ -15,14 +15,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyswitchbot";
--  version = "2.6.0";
-+  version = "2.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Danielhiversen";
-     repo = "pySwitchbot";
-     tag = finalAttrs.version;
--    hash = "sha256-dyk3eAMwKkTLotv1yLBai9vvATTU2jeiwvPs0uurNz4=";
-+    hash = "sha256-Hg2xZqLdAJqd907JnY8THLjYN+3zHrW6+8IpsPtQuDA=";
-   };
- 
-   build-system = [ poetry-core ];
+Move structuredAttrs and strictDeps to the top? Just below pname and version? Not sure if that's the correct convention but I have seen it this way.
