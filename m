@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AkosSeres" <AkosSeres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-statici18n: 2.7.1 -> 2.8.0
-Date: Fri, 04 Sep 2026 06:36:40 +0000
-Message-ID: <559764.patch.009c807b65f6@nixpkgs.nixlore.dev>
-In-Reply-To: <559764@nixpkgs.nixlore.dev>
-References: <559764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multica-cli: 0.4.26 -> 0.4.39
+Date: Fri, 04 Sep 2026 06:41:45 +0000
+Message-ID: <559667.c5536754552@nixpkgs.nixlore.dev>
+In-Reply-To: <559667@nixpkgs.nixlore.dev>
+References: <559667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559764/commits/009c807b65f6bad4591072bb4ad8cb90bcaa5c6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559667#issuecomment-5536754552
+X-GitHub-Login: AkosSeres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-statici18n/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django-statici18n/default.nix b/pkgs/development/python-modules/django-statici18n/default.nix
-index d94b1d1c4cab..8ca6ab80e04b 100644
---- a/pkgs/development/python-modules/django-statici18n/default.nix
-+++ b/pkgs/development/python-modules/django-statici18n/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-statici18n";
--  version = "2.7.1";
-+  version = "2.8.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "zyegfryed";
-     repo = "django-statici18n";
-     tag = "v${version}";
--    hash = "sha256-e6sCH/9h+Ki96hfG4ftuLo34HfZbwImThi9YxmZOmRc=";
-+    hash = "sha256-t3Spxs+A+iQ0+F3eCIE0Ym8wxZE6oZPsl7bFSwA2B0Y=";
-   };
- 
-   build-system = [ setuptools ];
+@NixOS/nixpkgs-merge-bot merge
