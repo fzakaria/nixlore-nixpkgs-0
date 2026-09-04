@@ -1,27 +1,17 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: 1.63.2 -> 2.0.1
-Date: Fri, 04 Sep 2026 19:09:02 +0000
-Message-ID: <559979.c5545283031@nixpkgs.nixlore.dev>
-In-Reply-To: <559979@nixpkgs.nixlore.dev>
-References: <559979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryninja-free: 5.2.8722 -> 6.0.10601
+Date: Fri, 04 Sep 2026 19:09:21 +0000
+Message-ID: <559886.r5116932537@nixpkgs.nixlore.dev>
+In-Reply-To: <559886@nixpkgs.nixlore.dev>
+References: <559886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559979#issuecomment-5545283031
-X-GitHub-Login: VuiMuich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559886#pullrequestreview-5116932537
+X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 559979`
-Commit: `dc556c86c89b4e9559a0de33fd442b44b8cd2a5b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cliamp
+Reviewed-by: spencerpogo <spencerpogo@users.noreply.github.com>
