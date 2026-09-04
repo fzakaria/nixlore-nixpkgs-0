@@ -1,40 +1,42 @@
-From: "sh0uv1" <mirantuten@yandex.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmongocrypt: 1.7.4 -> 1.20.4
-Date: Fri, 04 Sep 2026 12:04:05 +0000
-Message-ID: <559872.patch.29c4abf121f1@nixpkgs.nixlore.dev>
-In-Reply-To: <559872@nixpkgs.nixlore.dev>
-References: <559872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: 0.6.2 -> 0.7.1
+Date: Fri, 04 Sep 2026 12:04:48 +0000
+Message-ID: <559866.c5540169698@nixpkgs.nixlore.dev>
+In-Reply-To: <559866@nixpkgs.nixlore.dev>
+References: <559866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559872/commits/29c4abf121f12c4681c04938820ad1cb969d42be
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559866#issuecomment-5540169698
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change request is subject to PR #411219. Once it is merged, it wil be possible to merge the changes to libmongocrypt.
----
- pkgs/by-name/li/libmongocrypt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libmongocrypt/package.nix b/pkgs/by-name/li/libmongocrypt/package.nix
-index 98efd633bdee..fc2ae17bec55 100644
---- a/pkgs/by-name/li/libmongocrypt/package.nix
-+++ b/pkgs/by-name/li/libmongocrypt/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libmongocrypt";
--  version = "1.7.4";
-+  version = "1.20.4";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "libmongocrypt";
--    rev = finalAttrs.version;
--    hash = "sha256-I4KG2BHAovin9EaF8lNzJzucARvi0Qptz5Y9gTt3WkE=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-u8g/ITw1nro4RVi+2aFfXAorUEPasOuptIBUFmw+hDc=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 559866`
+Commit: [`e19b379433cb5e9049441d365597554fcc33cd36`](https://github.com/NixOS/nixpkgs/commit/e19b379433cb5e9049441d365597554fcc33cd36) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e19b379433cb5e9049441d365597554fcc33cd36..pull/559866/head))
+Merge: [`61bfcab5a8695187420eb9f3154d931670ed5a26`](https://github.com/NixOS/nixpkgs/commit/61bfcab5a8695187420eb9f3154d931670ed5a26)
+
+Triggered by @jeafleohj (26931381)
+Logs: https://github.com/jeafleohj/nixpkgs-review-gha/actions/runs/33870106381/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- just-lsp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- just-lsp
