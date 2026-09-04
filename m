@@ -1,15 +1,18 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "tylerstyle" <tylerstyle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-tools: 1.39.2 -> 1.39.4, linuxPackages.bcachefs: support kernel 7.3
-Date: Fri, 04 Sep 2026 06:02:07 +0000
-Message-ID: <559721.merged.1788501727@nixpkgs.nixlore.dev>
-In-Reply-To: <559721@nixpkgs.nixlore.dev>
-References: <559721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dfdisk: init at 0.1.2
+Date: Fri, 04 Sep 2026 06:02:16 +0000
+Message-ID: <559587.c5536403080@nixpkgs.nixlore.dev>
+In-Reply-To: <559587@nixpkgs.nixlore.dev>
+References: <559587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559721
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559587#issuecomment-5536403080
+X-GitHub-Login: tylerstyle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-nixos as 5854c7431ed804bd94e893da1916f338b6228586.
+Put it up for NUR.
+
+Thanks again for your awesome work.
+See you in a bit.
