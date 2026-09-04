@@ -1,40 +1,30 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.alibabacloud-vpc20160428: 7.2.0 -> 7.2.1
-Date: Fri, 04 Sep 2026 23:57:38 +0000
-Message-ID: <560044.patch.9e47410adccc@nixpkgs.nixlore.dev>
-In-Reply-To: <560044@nixpkgs.nixlore.dev>
-References: <560044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] visual-paradigm-ce: 18.1.20260628 -> 18.1.20260838
+Date: Fri, 04 Sep 2026 23:59:52 +0000
+Message-ID: <560033.c5547833806@nixpkgs.nixlore.dev>
+In-Reply-To: <560033@nixpkgs.nixlore.dev>
+References: <560033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560044/commits/9e47410adccc62e4c3ea2b41f3f7e1c86438c0b6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560033#issuecomment-5547833806
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/alibabacloud-vpc20160428/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Dvd-Znf wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-index 6dc483cd634a..00df91098d84 100644
---- a/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-vpc20160428/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "alibabacloud-vpc20160428";
--  version = "7.2.0";
-+  version = "7.2.1";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -17,7 +17,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "alibabacloud_vpc20160428";
-     inherit (finalAttrs) version;
--    hash = "sha256-7z9ISKULT4/Cjssv7S6jt/qeXXbNNuYCqgwciMethvo=";
-+    hash = "sha256-AqxJfee3Eq3w8CueS2WjAEgrw7mH6nWeqqc6gdIXONA=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Dvd-Znf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Dvd-Znf is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
