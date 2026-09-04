@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interval-tree: 3.1.2 -> 3.1.4
-Date: Fri, 04 Sep 2026 20:20:35 +0000
-Message-ID: <559719.r5117468621@nixpkgs.nixlore.dev>
-In-Reply-To: <559719@nixpkgs.nixlore.dev>
-References: <559719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i18next-cli: 1.71.3 -> 1.73.0
+Date: Fri, 04 Sep 2026 20:20:39 +0000
+Message-ID: <559983.c5546007561@nixpkgs.nixlore.dev>
+In-Reply-To: <559983@nixpkgs.nixlore.dev>
+References: <559983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559719#pullrequestreview-5117468621
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559983#issuecomment-5546007561
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
