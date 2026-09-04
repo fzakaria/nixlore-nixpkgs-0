@@ -1,13 +1,13 @@
-From: "av-gal" <av-gal@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Fri, 04 Sep 2026 07:22:10 +0000
-Message-ID: <557438.rc3931807524@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 09:41:00 +0000
+Message-ID: <557438.rc3932765685@nixpkgs.nixlore.dev>
 In-Reply-To: <557438.rc3931536626@nixpkgs.nixlore.dev>
 References: <557438@nixpkgs.nixlore.dev> <557438.rc3931536626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3931807524
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3932765685
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeWrapper ];
 > +
 
-I've opened a PR upstream for the last two failing tests: https://github.com/autobrr/upbrr/pull/431. Maybe just disable them for now though.
+Thanks for this, I did not know about that hook. I will try getting the checks passing now.
