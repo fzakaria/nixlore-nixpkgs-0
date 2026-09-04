@@ -1,21 +1,37 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] git-pages.services.default: init
-Date: Fri, 04 Sep 2026 17:14:40 +0000
-Message-ID: <559960.r5115939915@nixpkgs.nixlore.dev>
-In-Reply-To: <559960@nixpkgs.nixlore.dev>
-References: <559960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfding: 1.13.0 -> 1.14.0
+Date: Fri, 04 Sep 2026 17:14:46 +0000
+Message-ID: <559860.c5544019323@nixpkgs.nixlore.dev>
+In-Reply-To: <559860@nixpkgs.nixlore.dev>
+References: <559860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559960#pullrequestreview-5115939915
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559860#issuecomment-5544019323
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-`nixosTests.git-pages-modular` passes on `aarch64-linux`. Package updates are also backported.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-I don't see further issues but I'm going to defer to someone else to merge because I'm tired.
+Command: `nixpkgs-review pr 559860 -p pdfding.passthru.tests.e2e`
+Commit: [`540dc713f7db88b910f44b7b2a03c23feb4f16f7`](https://github.com/NixOS/nixpkgs/commit/540dc713f7db88b910f44b7b2a03c23feb4f16f7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/540dc713f7db88b910f44b7b2a03c23feb4f16f7..pull/559860/head))
+Merge: [`ec54845dd40be1c3040e7c49f0b9e1c9ec077681`](https://github.com/NixOS/nixpkgs/commit/ec54845dd40be1c3040e7c49f0b9e1c9ec077681)
 
-Reviewed-by: dramforever <dramforever@users.noreply.github.com>
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/33897733049/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pdfding.passthru.tests.e2e
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- pdfding.passthru.tests.e2e
