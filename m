@@ -1,15 +1,17 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iocaine: 2.5.1 -> 3.5.1; nixos/iocaine: init module
-Date: Fri, 04 Sep 2026 00:15:14 +0000
-Message-ID: <527821.c5533814623@nixpkgs.nixlore.dev>
-In-Reply-To: <527821@nixpkgs.nixlore.dev>
-References: <527821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.auditok: migrate to pyproject; use finalAttrs
+Date: Fri, 04 Sep 2026 21:55:22 +0000
+Message-ID: <527605.r5118138074@nixpkgs.nixlore.dev>
+In-Reply-To: <527605@nixpkgs.nixlore.dev>
+References: <527605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527821#issuecomment-5533814623
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527605#pullrequestreview-5118138074
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on master
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
