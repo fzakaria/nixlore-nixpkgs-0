@@ -1,15 +1,22 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiple-outputs.sh: Fix propagatedBuildOutputs and structuredAttrs
-Date: Fri, 04 Sep 2026 05:25:11 +0000
-Message-ID: <553979.c5536115781@nixpkgs.nixlore.dev>
-In-Reply-To: <553979@nixpkgs.nixlore.dev>
-References: <553979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hpe-ltfs: drop
+Date: Fri, 04 Sep 2026 05:35:43 +0000
+Message-ID: <553788.rc3931176575@nixpkgs.nixlore.dev>
+In-Reply-To: <553788.patch.189fac3adbe1@nixpkgs.nixlore.dev>
+References: <553788@nixpkgs.nixlore.dev> <553788.patch.189fac3adbe1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979#issuecomment-5536115781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553788#discussion_r3931176575
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be rebased now that the 1.98.0 rustc fix #556949 is merged
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1112,6 +1099,7 @@ mapAliases {
+>    hop = throw "'hop' has been removed due to lack of maintenance"; # Added 2025-11-08
+>    hors = throw "'hors' has been removed due to being unmaintained upstream"; # Added 2026-05-04
+>    hostPlatform = warnAlias "'hostPlatform' has been renamed to/replaced by 'stdenv.hostPlatform'" stdenv.hostPlatform; # Converted to warning 2025-10-28
+> +  hpe-lfts = throw "'hpe-ltfs' has been removed due to being unmaintained and no longer offered upstream"; # Added 2026-08-17
+
+Typo: should be `hpe-ltfs`
