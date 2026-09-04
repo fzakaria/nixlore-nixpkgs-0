@@ -1,15 +1,17 @@
-From: "vancluever" <vancluever@users.noreply.github.com>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] egl-{wayland,gbm,x11}: update
-Date: Fri, 04 Sep 2026 17:35:34 +0000
-Message-ID: <559965.c5544242269@nixpkgs.nixlore.dev>
-In-Reply-To: <559965@nixpkgs.nixlore.dev>
-References: <559965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zinit: 3.14.0 -> 3.17.0
+Date: Fri, 04 Sep 2026 17:35:36 +0000
+Message-ID: <559609.r5116102145@nixpkgs.nixlore.dev>
+In-Reply-To: <559609@nixpkgs.nixlore.dev>
+References: <559609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559965#issuecomment-5544242269
-X-GitHub-Login: vancluever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559609#pullrequestreview-5116102145
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ccicnce113424 I think you meant to tag my PR here :wink: #559958
+Approved.
+
+Reviewed-by: kaynetik <kaynetik@users.noreply.github.com>
