@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jfrog-cli: 2.120.0 -> 2.123.0
-Date: Fri, 04 Sep 2026 20:28:00 +0000
-Message-ID: <559617.r5117523359@nixpkgs.nixlore.dev>
-In-Reply-To: <559617@nixpkgs.nixlore.dev>
-References: <559617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skggm: init at 0.2.8-unstable-2025-06-14
+Date: Fri, 04 Sep 2026 20:28:15 +0000
+Message-ID: <559907.rc3937681449@nixpkgs.nixlore.dev>
+In-Reply-To: <559907.patch.354437665531@nixpkgs.nixlore.dev>
+References: <559907@nixpkgs.nixlore.dev> <559907.patch.354437665531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559617#pullrequestreview-5117523359
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559907#discussion_r3937681449
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/skggm/default.nix b/pkgs/development/python-modules/skggm/default.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +    rev = "6792fe7d0079bb7c62e701921e37782a209234cb";
+> +    hash = "sha256-+9XxvmcWo4GMv4n+/NV/3J+pQbMkktEoy5U1c19DsEg=";
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace requirements.txt \
+> +      --replace-fail "numpy>=1.12.1, <2.0" "numpy>=1.12.1" \
+> +      --replace-fail "scikit-learn>=1.1.13" "scikit-learn>=1.1.3" \
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+We have 1.9.0
