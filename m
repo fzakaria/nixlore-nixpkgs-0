@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jmol: 16.4.21 -> 16.5.7
-Date: Fri, 04 Sep 2026 02:48:46 +0000
-Message-ID: <559731.patch.8f7a85cc04cc@nixpkgs.nixlore.dev>
-In-Reply-To: <559731@nixpkgs.nixlore.dev>
-References: <559731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html2pdf: 0.8.3 -> 0.9.0
+Date: Fri, 04 Sep 2026 02:50:33 +0000
+Message-ID: <559656.c5534967217@nixpkgs.nixlore.dev>
+In-Reply-To: <559656@nixpkgs.nixlore.dev>
+References: <559656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559731/commits/8f7a85cc04cc138ad8f076563496b0127fd1f001
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559656#issuecomment-5534967217
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jm/jmol/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/jm/jmol/package.nix b/pkgs/by-name/jm/jmol/package.nix
-index dd46ece74776..53203dd9bdb7 100644
---- a/pkgs/by-name/jm/jmol/package.nix
-+++ b/pkgs/by-name/jm/jmol/package.nix
-@@ -31,7 +31,7 @@ let
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
--  version = "16.4.21";
-+  version = "16.5.7";
-   pname = "jmol";
- 
-   src =
-@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-     in
-     fetchurl {
-       url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${finalAttrs.version}/Jmol-${finalAttrs.version}-binary.tar.gz";
--      hash = "sha256-eZuRhI8r2I1kud6EG9aakWiFI6R40VDTfdQ7z/n5sJ8=";
-+      hash = "sha256-L0Wl+fjAJ0MnPC25o9Z9IEh7BVMQ6l3xqppl34DwxD0=";
-     };
- 
-   patchPhase = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
