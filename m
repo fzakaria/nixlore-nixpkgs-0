@@ -1,27 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grocy: 4.6.0 -> 4.7.1
-Date: Fri, 04 Sep 2026 21:34:51 +0000
-Message-ID: <557835.c5546712317@nixpkgs.nixlore.dev>
-In-Reply-To: <557835@nixpkgs.nixlore.dev>
-References: <557835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.statistics: drop; xenomapper: drop unneeded statistics dependency
+Date: Fri, 04 Sep 2026 21:51:46 +0000
+Message-ID: <557971.r5118118487@nixpkgs.nixlore.dev>
+In-Reply-To: <557971@nixpkgs.nixlore.dev>
+References: <557971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557835#issuecomment-5546712317
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557971#pullrequestreview-5118118487
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 557835 --checkout commit`
-Commit: `b48b9cb06b0560549bd2d28279b1a11d048195a2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- grocy
+Hmm it does look required for [mappability.py](https://github.com/genomematt/xenomapper/blob/5c859fb75747cf98e0ba7c7061ff795c8091dad0/xenomapper/mappability.py), but that's also "an experimental addition"
