@@ -1,42 +1,47 @@
 From: "sophiebsw" <sophiebsw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] perlPackages.Badger: init at 0.16
-Date: Fri, 04 Sep 2026 01:09:20 +0000
-Message-ID: <559714.patch.18d09b3367fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] perlPackages.HTMLQuery: init at 0.09
+Date: Fri, 04 Sep 2026 01:09:21 +0000
+Message-ID: <559714.patch.f7ef75ecd699@nixpkgs.nixlore.dev>
 In-Reply-To: <559714@nixpkgs.nixlore.dev>
 References: <559714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714/commits/18d09b3367fd61b32a5f22e4399d784ef6013fbc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714/commits/f7ef75ecd699c555832235965c2d1e2ce23ee3e9
 X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
- 1 file changed, 20 insertions(+)
+ pkgs/top-level/perl-packages.nix | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8ecea10f4a39..e3be55c0989b 100644
+index e3be55c0989b..bd24663bb1b3 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -2305,6 +2305,26 @@ with self;
+@@ -16373,6 +16373,31 @@ with self;
      };
    };
  
-+  Badger = buildPerlPackage rec {
-+    pname = "Badger";
-+    version = "0.16";
++  HTMLQuery = buildPerlPackage rec {
++    pname = "HTML-Query";
++    version = "0.09";
 +
 +    src = fetchurl {
-+      url = "mirror://cpan/authors/id/A/AB/ABW/Badger-${version}.tar.gz";
-+      hash = "sha256-tL6Z4I3evcvalYONiqGvEgrB7OB71dszM1+7PzLDqqc=";
++      url = "mirror://cpan/authors/id/K/KA/KAMELKEV/HTML-Query-${version}.tar.gz";
++      hash = "sha256-HZocn4rE8YmmOi3JWDg7Y0kf2/Ap7gZYoJtVqu+vMIk=";
 +    };
 +
++    propagatedBuildInputs = with perlPackages; [
++      Badger
++      HTMLTree
++    ];
++
 +    meta = {
-+      changelog = "https://metacpan.org/dist/Badger/changes";
-+      description = "Perl Application Programming Toolkit";
-+      homepage = "https://github.com/abw/Badger";
++      changelog = "https://metacpan.org/dist/HTML-Query/changes";
++      description = "jQuery-like selection queries for HTML::Element";
++      homepage = "https://metacpan.org/pod/HTML::Query";
 +      license = with lib.licenses; [
 +        artistic1
 +        gpl1Plus
@@ -44,6 +49,6 @@ index 8ecea10f4a39..e3be55c0989b 100644
 +    };
 +  };
 +
-   BarcodeZBar = buildPerlPackage {
-     pname = "Barcode-ZBar";
-     version = "0.04pre";
+   HTMLQuoted = buildPerlPackage {
+     pname = "HTML-Quoted";
+     version = "0.04";
