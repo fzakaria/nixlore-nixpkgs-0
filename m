@@ -1,8 +1,8 @@
 From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] strawberry: 1.2.21 -> 1.2.31
-Date: Fri, 04 Sep 2026 22:19:29 +0000
-Message-ID: <560021.closed.1788560369@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 22:19:33 +0000
+Message-ID: <560021.reopened.1788560373@nixpkgs.nixlore.dev>
 In-Reply-To: <560021@nixpkgs.nixlore.dev>
 References: <560021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
