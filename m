@@ -1,17 +1,51 @@
-From: "bradfitz" <bradfitz@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go_1_27: 1.27.0 -> 1.27.1
-Date: Fri, 04 Sep 2026 02:21:00 +0000
-Message-ID: <559618.c5534754865@nixpkgs.nixlore.dev>
-In-Reply-To: <559618@nixpkgs.nixlore.dev>
-References: <559618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] espresso: 2.4 -> 2.5.1
+Date: Fri, 04 Sep 2026 02:25:35 +0000
+Message-ID: <559726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559618#issuecomment-5534754865
-X-GitHub-Login: bradfitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559726
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spot checking, so far it looks like all those failures are pre-existing, but it's wandb-core that uses go 1.27 and changing go 1.27 made that whole python world rebuild? But scikit-learn has been broken on Hydra for a few days now?
+This PR updates espresso to the latest version.
+Asciidoctor was added to the input to generate documentation.
+Also adds the changelog link.
 
-I can keep looking to figure out if Go 1.27.1 somehow caused anything, but Go is super serious about not regressing things even in minor releases, and even more so in patch releases, so I'd be surprised.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559726
+base-commit: 94aa2762715b736cea911d96d6a2f3b448f0b296
