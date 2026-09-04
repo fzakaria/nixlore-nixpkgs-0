@@ -1,15 +1,15 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 4.1.0-unstable-2026-08-14 -> 4.1.2-unstable-2026-09-01
-Date: Fri, 04 Sep 2026 21:06:40 +0000
-Message-ID: <559703.reopened.1788556000@nixpkgs.nixlore.dev>
-In-Reply-To: <559703@nixpkgs.nixlore.dev>
-References: <559703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoppscotch: 26.7.0-0 -> 26.8.0-0
+Date: Fri, 04 Sep 2026 21:08:23 +0000
+Message-ID: <559605.merged.1788556103@nixpkgs.nixlore.dev>
+In-Reply-To: <559605@nixpkgs.nixlore.dev>
+References: <559605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559703
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559605
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as b588f5430692ec5d9aa9195b990b93f5bf356478.
