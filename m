@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.google-cloud-pubsub: 2.39.1 -> 2.39.2
-Date: Fri, 04 Sep 2026 23:11:12 +0000
-Message-ID: <557392.c5547500238@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 23:14:49 +0000
+Message-ID: <557392.c5547525307@nixpkgs.nixlore.dev>
 In-Reply-To: <557392@nixpkgs.nixlore.dev>
 References: <557392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557392#issuecomment-5547500238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557392#issuecomment-5547525307
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,11 +22,7 @@ Commit: `39ddbbd8ac069b1fb1642c561b845efff57b5000`
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
-
-- python313Packages.opentelemetry-instrumentation-celery
-
-  :white_check_mark: 71 packages built:
+  :white_check_mark: 72 packages built:
 
 - dvc
 - dvc-with-remotes
@@ -64,6 +60,7 @@ Commit: `39ddbbd8ac069b1fb1642c561b845efff57b5000`
 - python313Packages.mmcv
 - python313Packages.mmengine
 - python313Packages.nameko
+- python313Packages.opentelemetry-instrumentation-celery
 - python313Packages.pytest-celery
 - python313Packages.swh-scheduler
 - python313Packages.tenant-schemas-celery
@@ -99,27 +96,3 @@ Commit: `39ddbbd8ac069b1fb1642c561b845efff57b5000`
 - tests.home-assistant-components.google_pubsub
 - tests.home-assistant-components.nest
 - weblate
-
----
-
-python313Packages.opentelemetry-instrumentation-celery
-<pre>    R = retval = fun(*args, **kwargs)
-                 ~~~^^^^^^^^^^^^^^^^^
-  File &quot;/nix/store/d66pr4a3wscgpr96xg6dz9nlkb8v5kiw-python3.13-celery-5.6.3/lib/python3.13/site-packages/celery/app/trace.py&quot;, line 858, in __protected_call__
-    return self.run(*args, **kwargs)
-           ~~~~~~~~^^^^^^^^^^^^^^^^^
-  File &quot;/build/source/instrumentation/opentelemetry-instrumentation-celery/tests/celery_test_tasks.py&quot;, line 29, in task_raises
-    raise CustomError(&quot;The task failed!&quot;)
-tests.celery_test_tasks.CustomError: The task failed!
-WARNING  opentelemetry.instrumentation.instrumentor:instrumentor.py:132 Attempting to uninstrument while already uninstrumented
-=============================== warnings summary ===============================
-../../../../nix/store/rlf4zjx3rfa5ychms8f1sl2b11cdvkqi-python3.13-pytest-9.1.1/lib/python3.13/site-packages/_pytest/cacheprovider.py:469
-  /nix/store/rlf4zjx3rfa5ychms8f1sl2b11cdvkqi-python3.13-pytest-9.1.1/lib/python3.13/site-packages/_pytest/cacheprovider.py:469: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/nodeids: [Errno 13] Permission denied: &#x27;/build/source/pytest-cache-files-lg3bfsy1&#x27;
-    config.cache.set(&quot;cache/nodeids&quot;, sorted(self.cached_nodeids))
-
-../../../../nix/store/rlf4zjx3rfa5ychms8f1sl2b11cdvkqi-python3.13-pytest-9.1.1/lib/python3.13/site-packages/_pytest/cacheprovider.py:423
-  /nix/store/rlf4zjx3rfa5ychms8f1sl2b11cdvkqi-python3.13-pytest-9.1.1/lib/python3.13/site-packages/_pytest/cacheprovider.py:423: PytestCacheWarning: could not create cache path /build/source/.pytest_cache/v/cache/lastfailed: [Errno 13] Permission denied: &#x27;/build/source/pytest-cache-files-xm5xrgi2&#x27;
-    config.cache.set(&quot;cache/lastfailed&quot;, self.lastfailed)
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-================== 1 failed, 28 passed, 2 warnings in 20.94s ===================</pre>
