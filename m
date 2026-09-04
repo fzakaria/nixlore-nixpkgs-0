@@ -1,31 +1,27 @@
-From: "hakan-demirli" <ehdemirli@proton.me>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.inline-snapshot: skip documentation tests
-Date: Fri, 04 Sep 2026 22:08:08 +0000
-Message-ID: <560020.patch.00588fd9037c@nixpkgs.nixlore.dev>
-In-Reply-To: <560020@nixpkgs.nixlore.dev>
-References: <560020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.corefreq: Use finalAttrs to make overrideable
+Date: Fri, 04 Sep 2026 22:08:56 +0000
+Message-ID: <559675.rc3938187660@nixpkgs.nixlore.dev>
+In-Reply-To: <559675.rc3932062542@nixpkgs.nixlore.dev>
+References: <559675@nixpkgs.nixlore.dev> <559675.rc3932062542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560020/commits/00588fd9037c0f7550f9346ce697010c3cd98b77
-X-GitHub-Login: hakan-demirli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559675#discussion_r3938187660
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/inline-snapshot/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/os-specific/linux/corefreq/default.nix b/pkgs/os-specific/linux/corefreq/default.nix
+> @@ -8,20 +8,20 @@
+> [...]
+>    pname = "corefreq";
+>    version = "2.1.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "cyring";
+>      repo = "CoreFreq";
+> -    rev = version;
+> +    rev = finalAttrs.version;
 
-diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
-index fd694d13f53d..4997f6756729 100644
---- a/pkgs/development/python-modules/inline-snapshot/default.nix
-+++ b/pkgs/development/python-modules/inline-snapshot/default.nix
-@@ -65,6 +65,8 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # Tests don't play nice with pytest-xdist
-     "tests/test_typing.py"
-+    # Sensitive to formatter versions
-+    "tests/test_docs.py"
-   ];
- 
-   meta = {
+fixed
