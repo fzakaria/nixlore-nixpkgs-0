@@ -1,106 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nailgun: drop
-Date: Fri, 04 Sep 2026 08:06:25 +0000
-Message-ID: <559791.patch.6328591c5664@nixpkgs.nixlore.dev>
-In-Reply-To: <559791@nixpkgs.nixlore.dev>
-References: <559791@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] r128gain: drop
+Date: Fri, 04 Sep 2026 08:06:48 +0000
+Message-ID: <559792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559791/commits/6328591c5664942ceeab96e9b41aeb897e852988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559792
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream declared it unmaintained: https://github.com/facebookarchive/nailgun
----
- pkgs/by-name/na/nailgun/package.nix | 80 -----------------------------
- 1 file changed, 80 deletions(-)
- delete mode 100644 pkgs/by-name/na/nailgun/package.nix
+Upstream recommends rsgain instead: https://github.com/desbma/r128gain
 
-diff --git a/pkgs/by-name/na/nailgun/package.nix b/pkgs/by-name/na/nailgun/package.nix
-deleted file mode 100644
-index ec5917aeae3d..000000000000
---- a/pkgs/by-name/na/nailgun/package.nix
-+++ /dev/null
-@@ -1,80 +0,0 @@
--{
--  lib,
--  stdenv,
--  stdenvNoCC,
--  fetchMavenArtifact,
--  fetchFromGitHub,
--  jre,
--  makeWrapper,
--  symlinkJoin,
--}:
--
--let
--  version = "1.0.0";
--  nailgun-server = fetchMavenArtifact {
--    groupId = "com.facebook";
--    artifactId = "nailgun-server";
--    inherit version;
--    sha256 = "1mk8pv0g2xg9m0gsb96plbh6mc24xrlyrmnqac5mlbl4637l4q95";
--  };
--
--  commonMeta = {
--    license = lib.licenses.asl20;
--    homepage = "https://www.martiansoftware.com/nailgun/";
--    platforms = lib.platforms.linux;
--    maintainers = [ ];
--  };
--
--  server = stdenvNoCC.mkDerivation {
--    pname = "nailgun-server";
--    inherit version;
--
--    nativeBuildInputs = [ makeWrapper ];
--
--    dontUnpack = true;
--    installPhase = ''
--      runHook preInstall
--
--      makeWrapper ${jre}/bin/java $out/bin/ng-server \
--        --add-flags '-classpath ${nailgun-server.jar}:$CLASSPATH com.facebook.nailgun.NGServer'
--
--      runHook postInstall
--    '';
--
--    meta = commonMeta // {
--      description = "Server for running Java programs from the command line without incurring the JVM startup overhead";
--      sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
--    };
--  };
--
--  client = stdenv.mkDerivation {
--    pname = "nailgun-client";
--    inherit version;
--
--    src = fetchFromGitHub {
--      owner = "facebook";
--      repo = "nailgun";
--      rev = "nailgun-all-v${version}";
--      sha256 = "1syyk4ss5vq1zf0ma00svn56lal53ffpikgqgzngzbwyksnfdlh6";
--    };
--
--    makeFlags = [ "PREFIX=$(out)" ];
--
--    meta = commonMeta // {
--      description = "Client for running Java programs from the command line without incurring the JVM startup overhead";
--    };
--  };
--in
--symlinkJoin rec {
--  pname = "nailgun";
--  inherit client server version;
--
--  paths = [
--    client
--    server
--  ];
--
--  meta = commonMeta // {
--    description = "Client, protocol, and server for running Java programs from the command line without incurring the JVM startup overhead";
--  };
--}
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559792
+base-commit: b35ad39a6a1c37704da808c7e14df7c113c872f5
