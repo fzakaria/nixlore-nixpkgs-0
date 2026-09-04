@@ -1,19 +1,19 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] {cpp-interop,xeus-cpp}: fix on darwin
-Date: Fri, 04 Sep 2026 01:03:42 +0000
-Message-ID: <559672.r5108221827@nixpkgs.nixlore.dev>
-In-Reply-To: <559672@nixpkgs.nixlore.dev>
-References: <559672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.native-sparse-attention-pytorch: init at 0.2.3
+Date: Fri, 04 Sep 2026 01:05:31 +0000
+Message-ID: <559690.rc3930014108@nixpkgs.nixlore.dev>
+In-Reply-To: <559690.patch.db4f4a243746@nixpkgs.nixlore.dev>
+References: <559690@nixpkgs.nixlore.dev> <559690.patch.db4f4a243746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559672#pullrequestreview-5108221827
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559690#discussion_r3930014108
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/native-sparse-attention-pytorch/default.nix b/pkgs/development/python-modules/native-sparse-attention-pytorch/default.nix
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
+```suggestion
+    tag = finalAttrs.version;
+```
