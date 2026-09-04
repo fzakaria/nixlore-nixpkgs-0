@@ -1,41 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mrx436" <Mrx436@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perfetto: 58.2 -> 58.3
-Date: Fri, 04 Sep 2026 14:37:00 +0000
-Message-ID: <559912.patch.b4826de80461@nixpkgs.nixlore.dev>
-In-Reply-To: <559912@nixpkgs.nixlore.dev>
-References: <559912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Install icon and desktop entry for Cliamp
+Date: Fri, 04 Sep 2026 14:38:27 +0000
+Message-ID: <559913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559912/commits/b4826de80461302e55a956505190f6d15c20f133
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559913
+X-GitHub-Login: Mrx436
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2768ed43dd3afd35465383ede8937d72edb78a97)
----
- pkgs/by-name/pe/perfetto/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Add installation of icon and desktop entry for Cliamp.
 
-diff --git a/pkgs/by-name/pe/perfetto/package.nix b/pkgs/by-name/pe/perfetto/package.nix
-index 87258b56da60..9cb320f68788 100644
---- a/pkgs/by-name/pe/perfetto/package.nix
-+++ b/pkgs/by-name/pe/perfetto/package.nix
-@@ -72,7 +72,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "perfetto";
--  version = "58.2";
-+  version = "58.3";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -81,7 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "google";
-     repo = "perfetto";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Ipr86zH0iGjMzz9ZM3QEvtA6FlAN4lhkiDgySSeNj5c=";
-+    hash = "sha256-73aE+qoHOkdD2Br3NmUE48BM6uE6uIBdug0+ZR2nn94=";
-   };
- 
-   patches = [
+## Things done
+
+- Built on platform:
+  - [ X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559913
+base-commit: 8200d29b981f5179f85cb0c7202676a60b481541
