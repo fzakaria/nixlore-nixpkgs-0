@@ -1,27 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv/problems: use generated problems for legacy field values
-Date: Fri, 04 Sep 2026 10:25:33 +0000
-Message-ID: <557381.rc3933088140@nixpkgs.nixlore.dev>
-In-Reply-To: <557381.rc3881383669@nixpkgs.nixlore.dev>
-References: <557381@nixpkgs.nixlore.dev> <557381.rc3881383669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/82] glibc: 2.42-84 -> 2.44-25
+Date: Fri, 04 Sep 2026 10:51:35 +0000
+Message-ID: <557451.c5539387447@nixpkgs.nixlore.dev>
+In-Reply-To: <557451@nixpkgs.nixlore.dev>
+References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557381#discussion_r3933088140
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451#issuecomment-5539387447
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -450,6 +450,9 @@ let
->    #   meta = checkMeta.commonMeta hostPlatform { inherit validity attrs pos references; };
->    #   validity = checkMeta.assertValidity hostPlatform { inherit meta attrs; };
->    commonMeta =
-> +    let
-> +      completeMetaProblems' = completeMetaProblems config;
-
-Mhm, I see your point but after moving it around I felt like that isn't the right call. There is only one consumer of it and until then we don't have to "clutter" the outer scope IMO.
-
-I'd argue the readability is fine like this because otherwise it requires a comment explaining what it is for. Like this it is tied to just the `commonMeta : : hostPlatform :: Attrs` thunk and not the whole (already too large) let-in statement surrounding it.
-
-If you strongly oppose I'm happy to change it but it does feel like we can do bike shedding on this forever 😅
+@vcunat @Gskartwii your feedback is acknowledged and I'll look into it later. Right now I'm trying to reduce regressions and thus I'm trying to avoid rebases or low-level changes to not stress Hydra too much while at it.
