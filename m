@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unordered_dense: 4.9.2 -> 4.11.0
-Date: Fri, 04 Sep 2026 20:23:47 +0000
-Message-ID: <559766.merged.1788553427@nixpkgs.nixlore.dev>
-In-Reply-To: <559766@nixpkgs.nixlore.dev>
-References: <559766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] livekit-cli: 2.18.2 -> 2.18.5
+Date: Fri, 04 Sep 2026 20:24:50 +0000
+Message-ID: <559746.r5117500114@nixpkgs.nixlore.dev>
+In-Reply-To: <559746@nixpkgs.nixlore.dev>
+References: <559746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559746#pullrequestreview-5117500114
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f31085cfe9c4b1940a153035264a35b90ddbd4f7.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
