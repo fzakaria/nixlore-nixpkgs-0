@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Ai-Ya-Ya" <Ai-Ya-Ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] resticprofile: 0.31.0 -> 0.32.0
-Date: Fri, 14 Aug 2026 19:10:49 +0000
-Message-ID: <477588.closed.1786734649@nixpkgs.nixlore.dev>
-In-Reply-To: <477588@nixpkgs.nixlore.dev>
-References: <477588@nixpkgs.nixlore.dev>
+Subject: Re: ./maintainers/scripts/haskell/regenerate-transitive-broken-packages.sh: nix-instantiate failing
+Date: Fri, 04 Sep 2026 14:38:09 +0000
+Message-ID: <477610.c5542035647@nixpkgs.nixlore.dev>
+In-Reply-To: <477610@nixpkgs.nixlore.dev>
+References: <477610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477588
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477610#issuecomment-5542035647
+X-GitHub-Login: Ai-Ya-Ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Couldn't reproduce on new machine. Closing.
