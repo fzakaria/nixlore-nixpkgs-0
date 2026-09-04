@@ -1,15 +1,17 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin: dev-2026-07a -> dev-2026-09, ols: dev-2026-06 -> dev-2026-08, temp fix for new asm syntax
-Date: Thu, 03 Sep 2026 17:17:09 +0000
-Message-ID: <549934.c5529410149@nixpkgs.nixlore.dev>
-In-Reply-To: <549934@nixpkgs.nixlore.dev>
-References: <549934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.kilocode.kilo-code: 7.4.16 -> 7.5.9
+Date: Fri, 04 Sep 2026 09:00:13 +0000
+Message-ID: <550011.r5111069404@nixpkgs.nixlore.dev>
+In-Reply-To: <550011@nixpkgs.nixlore.dev>
+References: <550011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549934#issuecomment-5529410149
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550011#pullrequestreview-5111069404
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed now with the patch removing the old inline assembler stuff taken from the master branch
+Approved.
+
+Reviewed-by: xiaoxiangmoe <xiaoxiangmoe@users.noreply.github.com>
