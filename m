@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.typegist: init at 0.0.0
-Date: Fri, 04 Sep 2026 09:53:41 +0000
-Message-ID: <559346.r5111418442@nixpkgs.nixlore.dev>
-In-Reply-To: <559346@nixpkgs.nixlore.dev>
-References: <559346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trilium-desktop: declare as unfree because of CKEditor premium features
+Date: Fri, 04 Sep 2026 09:54:09 +0000
+Message-ID: <559240.merged.1788515649@nixpkgs.nixlore.dev>
+In-Reply-To: <559240@nixpkgs.nixlore.dev>
+References: <559240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559346#pullrequestreview-5111418442
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559240
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vbgl <vbgl@users.noreply.github.com>
+Merged into staging-26.05 as 76c4ad948e27d3930c17f96f35790aacf3110848.
