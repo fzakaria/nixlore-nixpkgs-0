@@ -1,15 +1,16 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 152.0.7977.75-1 -> 152.0.7977.82-1
-Date: Fri, 04 Sep 2026 21:17:31 +0000
-Message-ID: <560002.merged.1788556651@nixpkgs.nixlore.dev>
-In-Reply-To: <560002@nixpkgs.nixlore.dev>
-References: <560002@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: velocity
+Date: Fri, 04 Sep 2026 21:17:33 +0000
+Message-ID: <559993.c5546553809@nixpkgs.nixlore.dev>
+In-Reply-To: <559993@nixpkgs.nixlore.dev>
+References: <559993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560002
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559993#issuecomment-5546553809
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bdc0a2d46b9797abc5339ae6edfc149711f54ad.
+If I understand it correctly this was introduced by a gradle update in #557979 without updating the dependencies of velocity (as the PR was tested on aarch64-darwin which is not supported by the velocity package).
+The issue should be fixed by #559703
