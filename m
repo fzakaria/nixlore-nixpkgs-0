@@ -1,51 +1,61 @@
-From: "baptiste0928" <baptiste0928@users.noreply.github.com>
+From: "Baptiste Girardeau" <contact@bgirardeau.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zmx: 0.7.1 -> 0.8.0
-Date: Fri, 04 Sep 2026 08:23:26 +0000
-Message-ID: <559799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zmx: 0.7.1 -> 0.8.0
+Date: Fri, 04 Sep 2026 08:23:27 +0000
+Message-ID: <559799.patch.67c8fc6a0fcc@nixpkgs.nixlore.dev>
+In-Reply-To: <559799@nixpkgs.nixlore.dev>
+References: <559799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559799/commits/67c8fc6a0fcce9ce862c8fe3a8d369b244ed1778
 X-GitHub-Login: baptiste0928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/neurosnap/zmx/blob/main/CHANGELOG.md#v080---2026-09-03
-
-Updated to Zig 0.16 as required by the new version.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559799
-base-commit: b35ad39a6a1c37704da808c7e14df7c113c872f5
+ pkgs/by-name/zm/zmx/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/zm/zmx/package.nix b/pkgs/by-name/zm/zmx/package.nix
+index 8ee2d72b6182..4a7d8d63c28f 100644
+--- a/pkgs/by-name/zm/zmx/package.nix
++++ b/pkgs/by-name/zm/zmx/package.nix
+@@ -5,11 +5,11 @@
+   apple-sdk,
+   installShellFiles,
+   writeShellScriptBin,
+-  zig_0_15,
++  zig_0_16,
+   nix-update-script,
+ }:
+ let
+-  zig = zig_0_15;
++  zig = zig_0_16;
+ 
+   sdkRoot = apple-sdk.sdkroot;
+   # Ghostty's Zig build asks Zig to discover the native Darwin SDK via
+@@ -24,7 +24,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "zmx";
+-  version = "0.7.1";
++  version = "0.8.0";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -32,13 +32,13 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "neurosnap";
+     repo = "zmx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-n4gdijFcHfXu5Z4BthLVQFE+g3tioiZF7d8xrzMecog=";
++    hash = "sha256-5z7XWEZ+6P4AuzagHQdszr8vWoymbmL8TakVz0N/2DU=";
+   };
+ 
+   zigDeps = zig.fetchDeps {
+     inherit (finalAttrs) src pname version;
+     fetchAll = true;
+-    hash = "sha256-w2jTusfDpW5Vk0lVhi2VNEGtir2n0NKQePsKSE2jpmc=";
++    hash = "sha256-W1vKzna0dYSBdTb8evGErec6ukemFy/9Fhz5uSJeaj0=";
+   };
+ 
+   postConfigure = ''
