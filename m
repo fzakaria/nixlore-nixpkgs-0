@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiopnsense: 1.1.7 -> 1.1.9
-Date: Fri, 04 Sep 2026 11:42:43 +0000
-Message-ID: <559865.patch.56970aefe487@nixpkgs.nixlore.dev>
-In-Reply-To: <559865@nixpkgs.nixlore.dev>
-References: <559865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sub-store-frontend: 2.29.10 -> 2.31.1
+Date: Fri, 04 Sep 2026 11:46:13 +0000
+Message-ID: <559862.r5112515980@nixpkgs.nixlore.dev>
+In-Reply-To: <559862@nixpkgs.nixlore.dev>
+References: <559862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559865/commits/56970aefe487e2a3dbf0e0e22bbbae69b4a57ebd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559862#pullrequestreview-5112515980
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiopnsense/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/aiopnsense/default.nix b/pkgs/development/python-modules/aiopnsense/default.nix
-index 310cb1a54d7f..1737298a1f62 100644
---- a/pkgs/development/python-modules/aiopnsense/default.nix
-+++ b/pkgs/development/python-modules/aiopnsense/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiopnsense";
--  version = "1.1.7";
-+  version = "1.1.9";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.14";
-@@ -24,7 +24,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "Snuffy2";
-     repo = "aiopnsense";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xVbbbhxQMNeK56d4k274Z8+X8ggScJjYKH9V4CfwrRk=";
-+    hash = "sha256-pcAW/4XOVrvCcZbUa3MuxZ/amCHkvBud3zUSgeybNk4=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
