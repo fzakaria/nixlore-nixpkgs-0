@@ -1,39 +1,65 @@
-From: "Samiser" <github@me.samiser.xyz>
+From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/21] noctalia: fix nvidia gpu support
-Date: Fri, 04 Sep 2026 15:39:49 +0000
-Message-ID: <559940.patch.c8020eb7c3bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/21] noctalia: 5.0.0-beta.6 -> 5.0.0-beta.7
+Date: Fri, 04 Sep 2026 15:39:50 +0000
+Message-ID: <559940.patch.527bc095406c@nixpkgs.nixlore.dev>
 In-Reply-To: <559940@nixpkgs.nixlore.dev>
 References: <559940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/c8020eb7c3bc6a9cd47bbe546d135d3ff6b4af9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/527bc095406c175e7f1a871c53225408578a12bb
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13585e73f9a8bf539584d55bc2952fea2eb8e5ae)
+(cherry picked from commit dd6a1ee8dfcdba7f5b3f3a3bd63f9d29a737efcd)
 ---
- pkgs/by-name/no/noctalia/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/no/noctalia/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index 60ae7e47d635..7d7ac5be87a9 100644
+index 7d7ac5be87a9..bfd9ace5967a 100644
 --- a/pkgs/by-name/no/noctalia/package.nix
 +++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -10,6 +10,7 @@
-   pkg-config,
-   wayland-scanner,
-   makeBinaryWrapper,
-+  autoAddDriverRunpath,
+@@ -21,10 +21,12 @@
+   harfbuzz,
+   jemalloc,
+   libGL,
++  libical,
+   libjxl,
+   libqalculate,
+   librsvg,
+   libsecret,
++  libsndfile,
+   libsodium,
+   libwebp,
+   libxkbcommon,
+@@ -63,13 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
  
-   # libraries
-   cairo,
-@@ -79,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
-     wayland-scanner
-     makeBinaryWrapper
-+    autoAddDriverRunpath
-   ];
+   pname = "noctalia";
+-  version = "5.0.0-beta.6";
++  version = "5.0.0-beta.7";
  
-   buildInputs = [
+   src = fetchFromGitHub {
+     owner = "noctalia-dev";
+     repo = "noctalia";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VJXqeaxCqyMOt/k7ePNoD4nAHdF1eTSuuddmrh/5O6Q=";
++    hash = "sha256-9RlJNIy2DFVm9SB2vwGEBsbHc1r3dIB+K+b+nd6Bdho=";
+   };
+ 
+   strictDeps = true;
+@@ -92,10 +94,12 @@ stdenv.mkDerivation (finalAttrs: {
+     harfbuzz
+     jemalloc
+     libGL
++    libical
+     libjxl
+     libqalculate
+     librsvg
+     libsecret
++    libsndfile
+     libsodium
+     libwebp
+     libxkbcommon
