@@ -1,17 +1,19 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lotus: 3.5.2 -> 3.5.7
-Date: Fri, 04 Sep 2026 05:42:28 +0000
-Message-ID: <559727.r5109575612@nixpkgs.nixlore.dev>
-In-Reply-To: <559727@nixpkgs.nixlore.dev>
-References: <559727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.4 -> 1.36.5
+Date: Fri, 04 Sep 2026 05:44:13 +0000
+Message-ID: <559651.r5109587393@nixpkgs.nixlore.dev>
+In-Reply-To: <559651@nixpkgs.nixlore.dev>
+References: <559651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559727#pullrequestreview-5109575612
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559651#pullrequestreview-5109587393
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
