@@ -1,56 +1,94 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 152.0.7977.75-1 -> 152.0.7977.82-1
-Date: Fri, 04 Sep 2026 20:45:37 +0000
-Message-ID: <560002@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 152.0.7977.75-1 -> 152.0.7977.82-1
+Date: Fri, 04 Sep 2026 20:45:38 +0000
+Message-ID: <560002.patch.98d09aad60ea@nixpkgs.nixlore.dev>
+In-Reply-To: <560002@nixpkgs.nixlore.dev>
+References: <560002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560002
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560002/commits/98d09aad60ea8dee63eea14d5603c0c6ba4e0f80
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same underlying changes as #559629
-
 https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_01882797386.html
 
-This update includes 12 security fixes. Google is aware that an exploit for CVE-2026-85046 exists in the wild.
+This update includes 12 security fixes. Google is aware that an exploit
+for CVE-2026-85046 exists in the wild.
 
 CVEs:
-CVE-2026-85046 CVE-2026-85052 CVE-2026-85043 CVE-2026-85048 CVE-2026-85045 CVE-2026-85050 CVE-2026-85053 CVE-2026-85042 CVE-2026-85049 CVE-2026-85051 CVE-2026-85047 CVE-2026-85044
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests] (`nix-build -A ungoogled nixos/tests/chromium.nix`).
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+CVE-2026-85046 CVE-2026-85052 CVE-2026-85043 CVE-2026-85048
+CVE-2026-85045 CVE-2026-85050 CVE-2026-85053 CVE-2026-85042
+CVE-2026-85049 CVE-2026-85051 CVE-2026-85047 CVE-2026-85044
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560002
-base-commit: c5bf8a8395473104d7c077e24daea9a12b66d3b4
+ .../networking/browsers/chromium/info.json    | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
+index 191cd0d064ef..b8fff62700cd 100644
+--- a/pkgs/applications/networking/browsers/chromium/info.json
++++ b/pkgs/applications/networking/browsers/chromium/info.json
+@@ -853,7 +853,7 @@
+     }
+   },
+   "ungoogled-chromium": {
+-    "version": "152.0.7977.75",
++    "version": "152.0.7977.82",
+     "deps": {
+       "depot_tools": {
+         "rev": "38c391feba5fb96812f9028da12413ffc39df394",
+@@ -865,16 +865,16 @@
+         "hash": "sha256-ovLx6KaORdXqnWgbsGEty10k2CHuCmTk3yEqy5//ovk="
+       },
+       "ungoogled-patches": {
+-        "rev": "152.0.7977.75-1",
+-        "hash": "sha256-HXWnJfk0SxC8sRcgtFdGBOOeiV7kEQD2YXQFBwMsU1s="
++        "rev": "152.0.7977.82-1",
++        "hash": "sha256-5KxsbzpRybc/ub6HJbN6QkJVL4iDdoAXE7vwjtjAJXA="
+       },
+       "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
+     },
+     "DEPS": {
+       "src": {
+         "url": "https://chromium.googlesource.com/chromium/src.git",
+-        "rev": "4999cc1efed37c4d91dc4ce6ec4b0a50e2a9a8cb",
+-        "hash": "sha256-RXykREnCulCwk8zkk8OAd62TM4qel6j4uhyaaYzgolY=",
++        "rev": "d04cdb24d67b081f6cf80200ffc5233f44b61109",
++        "hash": "sha256-JiYTfMJBtUWMUSicQdSCXNUtgjLGeaMj4vCNpMvYACk=",
+         "recompress": true
+       },
+       "src/third_party/clang-format/script": {
+@@ -944,8 +944,8 @@
+       },
+       "src/third_party/angle": {
+         "url": "https://chromium.googlesource.com/angle/angle.git",
+-        "rev": "736ed80c7552a4b267bd54a282b971aa4555cb3e",
+-        "hash": "sha256-3ZCIFT7j944HWPOiADQa88TQZctLej5vbrBFA/FwyHw="
++        "rev": "7df613367a1d4ca9aea9ece344d4580d32d132a9",
++        "hash": "sha256-bYGok5QvWJoCfliRPQqrDz0ttKf1r9HoFxoC4qwdI3o="
+       },
+       "src/third_party/angle/third_party/glmark2/src": {
+         "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
+@@ -1524,8 +1524,8 @@
+       },
+       "src/third_party/skia": {
+         "url": "https://skia.googlesource.com/skia.git",
+-        "rev": "b6d106297ff9ef2ff8094033695d045e87775581",
+-        "hash": "sha256-sun/P/JVhTKfRwmVK5dgnz8UZEFnQoyXZZS6PN5z9us="
++        "rev": "0873ec164a06966b90ae0d43ef783cfb180084ae",
++        "hash": "sha256-LbSs+UNakFipC2t9TSbZVreylVXHf1PsbK6z2qJh6QI="
+       },
+       "src/third_party/smhasher/src": {
+         "url": "https://chromium.googlesource.com/external/smhasher.git",
+@@ -1694,8 +1694,8 @@
+       },
+       "src/v8": {
+         "url": "https://chromium.googlesource.com/v8/v8.git",
+-        "rev": "3de6ffffbfdcf265e9f11a5c9d1cfb4d486d7550",
+-        "hash": "sha256-ZHEmeSe8r226gjazm91GYqlfbM9a5yi8KnFv4iAWFKE="
++        "rev": "4323497a6a73839e6d5260f6acd7ec0212cb3321",
++        "hash": "sha256-HUg4GGtYL4xGk/xw0QXxNZAnsFVcznklWGQaqhZj9QM="
+       },
+       "src/agents/shared": {
+         "url": "https://chromium.googlesource.com/chromium/agents.git",
