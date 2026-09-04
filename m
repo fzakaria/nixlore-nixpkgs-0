@@ -1,53 +1,59 @@
 From: "dish" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] noctalia: 5.0.0-beta.4 -> 5.0.0-beta.5
-Date: Fri, 04 Sep 2026 15:39:47 +0000
-Message-ID: <559940.patch.5191e65c84cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] noctalia: 5.0.0-beta.5 -> 5.0.0-beta.6
+Date: Fri, 04 Sep 2026 15:39:48 +0000
+Message-ID: <559940.patch.f1662cc27f9f@nixpkgs.nixlore.dev>
 In-Reply-To: <559940@nixpkgs.nixlore.dev>
 References: <559940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/5191e65c84cc99c7158f2c5968bcad48f4882205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/f1662cc27f9ff075bd8ddd5554ba0071178613be
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://noctalia.dev/changelogs#v5.0.0-beta.5
-(cherry picked from commit dd904cf1103ca69799e9d58856a53b6b38fa8399)
+Changelog: https://noctalia.dev/changelogs#v5.0.0-beta.6
+
+Needs libjxl dependency per release notes
+
+(cherry picked from commit fcfbd0acaf562643fd35a9d418d9f3316db5f4f5)
 ---
- pkgs/by-name/no/noctalia/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/no/noctalia/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index 8e3972a6fdad..70e55719d158 100644
+index 70e55719d158..60ae7e47d635 100644
 --- a/pkgs/by-name/no/noctalia/package.nix
 +++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -61,13 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -20,6 +20,7 @@
+   harfbuzz,
+   jemalloc,
+   libGL,
++  libjxl,
+   libqalculate,
+   librsvg,
+   libsecret,
+@@ -61,13 +62,13 @@ stdenv.mkDerivation (finalAttrs: {
    __structuredAttrs = true;
  
    pname = "noctalia";
--  version = "5.0.0-beta.4";
-+  version = "5.0.0-beta.5";
+-  version = "5.0.0-beta.5";
++  version = "5.0.0-beta.6";
  
    src = fetchFromGitHub {
      owner = "noctalia-dev";
      repo = "noctalia";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-jXz2vFHgidbyU46ScROLSuBIhsqqtyqNu2M0tmGX/FA=";
-+    hash = "sha256-iq/Eqx62P/JJDpW7CgEsMWWPwOexIWRKXtqKF/drawA=";
+-    hash = "sha256-iq/Eqx62P/JJDpW7CgEsMWWPwOexIWRKXtqKF/drawA=";
++    hash = "sha256-VJXqeaxCqyMOt/k7ePNoD4nAHdF1eTSuuddmrh/5O6Q=";
    };
  
    strictDeps = true;
-@@ -129,9 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   meta = {
--    description = "A sleek, customizable desktop shell crafted for Wayland.";
--    homepage = "https://github.com/noctalia-dev/noctalia";
--    changelog = "https://github.com/noctalia-dev/noctalia/releases/tag/v${finalAttrs.version}";
-+    description = "Sleek, customizable desktop shell crafted for Wayland";
-+    homepage = "https://noctalia.dev";
-+    changelog = "https://noctalia.dev/changelogs#v${finalAttrs.version}";
-     license = with lib.licenses; [
-       mit
-       asl20 # material_color_utilities is Apache 2.0
+@@ -89,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+     harfbuzz
+     jemalloc
+     libGL
++    libjxl
+     libqalculate
+     librsvg
+     libsecret
