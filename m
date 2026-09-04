@@ -1,36 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pangomm: 2.46.4 -> 2.46.5
-Date: Fri, 04 Sep 2026 13:55:49 +0000
-Message-ID: <559897.patch.ae97fda86f1e@nixpkgs.nixlore.dev>
-In-Reply-To: <559897@nixpkgs.nixlore.dev>
-References: <559897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] norgolith: 1.3.1 -> 1.4.0, norgolith-mcp: 1.1.0 -> 1.2.0, norgolith-plugin-sdk: 1.1.1 -> 1.2.0
+Date: Fri, 04 Sep 2026 13:55:52 +0000
+Message-ID: <559893.c5541471668@nixpkgs.nixlore.dev>
+In-Reply-To: <559893@nixpkgs.nixlore.dev>
+References: <559893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559897/commits/ae97fda86f1ed367950fd4c362f73a68b71e81bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559893#issuecomment-5541471668
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pangomm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/pangomm/default.nix b/pkgs/development/libraries/pangomm/default.nix
-index 7e2c5f652a14..19f20fa09a42 100644
---- a/pkgs/development/libraries/pangomm/default.nix
-+++ b/pkgs/development/libraries/pangomm/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pangomm";
--  version = "2.46.4";
-+  version = "2.46.5";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/pangomm/${lib.versions.majorMinor version}/pangomm-${version}.tar.xz";
--    sha256 = "sha256-uSAWZhUmQk3kuTd/FRL1l4H0H7FsnAJn1hM7oc1o2yI=";
-+    sha256 = "sha256-OMoLBQsGXeTj2gwYLfZXQ3dXBju/DEtslWfdugGbHWg=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 559893`
+Commit: [`a0b99c4e96a032a76eebc7832752f6ebc35020db`](https://github.com/NixOS/nixpkgs/commit/a0b99c4e96a032a76eebc7832752f6ebc35020db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0b99c4e96a032a76eebc7832752f6ebc35020db..pull/559893/head))
+Merge: [`c1d603d6826139e3725367891ce2ceb7c50a89cf`](https://github.com/NixOS/nixpkgs/commit/c1d603d6826139e3725367891ce2ceb7c50a89cf)
+
+Triggered by @Ladas552 (94762349)
+Logs: https://github.com/Ladas552/nixpkgs-review-gha/actions/runs/33879528836/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- norgolith
+- norgolith-mcp
+- norgolith-plugin-sdk
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- norgolith
+- norgolith-mcp
+- norgolith-plugin-sdk
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 3 packages built:
+
+- norgolith
+- norgolith-mcp
+- norgolith-plugin-sdk
