@@ -1,40 +1,30 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] outline: shrink output closure size
-Date: Fri, 04 Sep 2026 12:41:29 +0000
-Message-ID: <559877.patch.138cc42193c3@nixpkgs.nixlore.dev>
-In-Reply-To: <559877@nixpkgs.nixlore.dev>
-References: <559877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2457 -> 0.24.2527
+Date: Fri, 04 Sep 2026 12:42:31 +0000
+Message-ID: <559868.c5540584417@nixpkgs.nixlore.dev>
+In-Reply-To: <559868@nixpkgs.nixlore.dev>
+References: <559868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559877/commits/138cc42193c33a28c3281d8d5e7e4bfe3bbb76b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559868#issuecomment-5540584417
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Shrinks the closure from 1.2GB to 627MB. Removes various unneeded files
-and runs yarn workspaces focus to go to only production dependencies
-instead of shipping devDependencies that are unneeded.
+@nyanloutre wants to merge this PR.
 
-(cherry picked from commit d791316af5b67c8e5ffdcdb090c7cf037207e7f7)
----
- pkgs/by-name/ou/outline/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-26.05 branch.
 
-diff --git a/pkgs/by-name/ou/outline/package.nix b/pkgs/by-name/ou/outline/package.nix
-index be0800e50df1..add6d2fc50a2 100644
---- a/pkgs/by-name/ou/outline/package.nix
-+++ b/pkgs/by-name/ou/outline/package.nix
-@@ -49,8 +49,12 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
-+    yarn workspaces focus --production
-+
-     mkdir -p $out/bin $out/share/outline
-     mv build server public node_modules $out/share/outline/
-+    find $out/share/outline/node_modules -name "*.map" -delete
-+    find $out/share/outline/node_modules -name "*.d.ts" -delete
- 
-     node_modules=$out/share/outline/node_modules
-     build=$out/share/outline/build
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
