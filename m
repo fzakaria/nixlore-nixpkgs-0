@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 7.5.0 -> 7.5.1
-Date: Fri, 04 Sep 2026 07:34:22 +0000
-Message-ID: <559773.patch.c859b8ce6830@nixpkgs.nixlore.dev>
-In-Reply-To: <559773@nixpkgs.nixlore.dev>
-References: <559773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bookstack: 26.05.3 -> 26.05.4
+Date: Fri, 04 Sep 2026 07:34:56 +0000
+Message-ID: <559768.c5537271924@nixpkgs.nixlore.dev>
+In-Reply-To: <559768@nixpkgs.nixlore.dev>
+References: <559768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559773/commits/c859b8ce683080f85240bbf850a7acd782a6f758
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559768#issuecomment-5537271924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@savyajha wants to merge this PR.
 
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index f8b829821716..34215ca96f3f 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "7.5.0";
-+  version = "7.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-lyrTuZxsVui25JIfxDoezNcMTZDKgYOPJ9+VMOfhHjg=";
-+    hash = "sha256-FAYbqNZVPUpfBKOn+cXvk5d8o29M9+d8t5ecihCQ4aY=";
-     fetchLFS = true;
-   };
- 
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail 'rust-version = "1.96"' 'rust-version = "1.95"'
-   '';
- 
--  cargoHash = "sha256-y1MIiJ7NAP1F1c0IkrrVn1Wd2K+mrQD1RhqiumcPq1o=";
-+  cargoHash = "sha256-C+eH6lrFSpE7zuR3fyyP44KG/rV0N2Uh4E7She0HuEA=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: savyajha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: savyajha is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
