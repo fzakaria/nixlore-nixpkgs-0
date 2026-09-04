@@ -1,48 +1,30 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-grafana: 1.2.0 -> 2.0.0
-Date: Fri, 04 Sep 2026 20:29:29 +0000
-Message-ID: <559977.c5546093967@nixpkgs.nixlore.dev>
-In-Reply-To: <559977@nixpkgs.nixlore.dev>
-References: <559977@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i18next-cli: 1.71.3 -> 1.73.0
+Date: Fri, 04 Sep 2026 20:30:03 +0000
+Message-ID: <559983.c5546099106@nixpkgs.nixlore.dev>
+In-Reply-To: <559983@nixpkgs.nixlore.dev>
+References: <559983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559977#issuecomment-5546093967
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559983#issuecomment-5546099106
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@pbek wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pbek is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: pbek is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 559977`
-Commit: [`25c74a6f486bad9401a84e32c7dbceb42590edc0`](https://github.com/NixOS/nixpkgs/commit/25c74a6f486bad9401a84e32c7dbceb42590edc0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/25c74a6f486bad9401a84e32c7dbceb42590edc0..pull/559977/head))
-Merge: [`249add9c0b4adefd179214b8b53fb11c1423c2d1`](https://github.com/NixOS/nixpkgs/commit/249add9c0b4adefd179214b8b53fb11c1423c2d1)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/33915691813/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcp-grafana
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mcp-grafana
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- mcp-grafana
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
