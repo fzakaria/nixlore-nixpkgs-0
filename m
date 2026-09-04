@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.atari800: 0-unstable-2026-08-15 -> 0-unstable-2026-09-01
-Date: Fri, 04 Sep 2026 16:04:14 +0000
-Message-ID: <559949.patch.96921c1e7cbc@nixpkgs.nixlore.dev>
-In-Reply-To: <559949@nixpkgs.nixlore.dev>
-References: <559949@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bulwark: remove musl binaries on glibc and vice-versa
+Date: Fri, 04 Sep 2026 16:04:18 +0000
+Message-ID: <559950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559949/commits/96921c1e7cbca889b8078f7228bc97532ec99fca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559950
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/atari800.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Resolves #559565
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/atari800.nix b/pkgs/by-name/li/libretroPackages/cores/atari800.nix
-index 61b08054d776..c31cf056d6ec 100644
---- a/pkgs/by-name/li/libretroPackages/cores/atari800.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/atari800.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore rec {
-   core = "atari800";
--  version = "0-unstable-2026-08-15";
-+  version = "0-unstable-2026-09-01";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "libretro-atari800";
--    rev = "cd721790a0aa0e0772810949abcf5bd699c15371";
--    hash = "sha256-aNAvnd1fTPuecCcTdLK8EJ6GjWdO3Dc5sLA8sRxqRAE=";
-+    rev = "4e7fbc73765c1a9670c7506616046ad1d4ccda51";
-+    hash = "sha256-U5fP0mQjqhOmynqYoQuV3mF+svUbfBjxiKYEN2W2+4U=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559950
+base-commit: 597043243103a21fb6493b63fa4c9fa58936aea1
