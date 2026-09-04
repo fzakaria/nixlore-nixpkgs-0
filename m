@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] knot-dns: 3.5.7 -> 3.5.8
-Date: Fri, 04 Sep 2026 14:26:35 +0000
-Message-ID: <559822.merged.1788531995@nixpkgs.nixlore.dev>
-In-Reply-To: <559822@nixpkgs.nixlore.dev>
-References: <559822@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] knot-dns: 3.5.7 -> 3.5.8
+Date: Fri, 04 Sep 2026 14:27:08 +0000
+Message-ID: <559910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559822
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559910
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0b9df061c1a4c16d497443eff5cabc2ac33c57f.
+Bot-based backport to `release-26.05`, triggered by a label in #559822.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559910
+base-commit: f753728388491c4702f866be2dcad14e932a923e
