@@ -1,89 +1,87 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] python3Packages.jax-cuda13-pjrt: init at 0.11.1
-Date: Fri, 04 Sep 2026 20:46:17 +0000
-Message-ID: <560004.patch.3aca802d549d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] python3Packages.jax-cuda13-plugin: init at 0.11.1
+Date: Fri, 04 Sep 2026 20:46:18 +0000
+Message-ID: <560004.patch.b7d715330512@nixpkgs.nixlore.dev>
 In-Reply-To: <560004@nixpkgs.nixlore.dev>
 References: <560004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004/commits/3aca802d549ddadaf1c9b1b01c476bbdfeeef99d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004/commits/b7d71533051237cc814172756addad0545823f55
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jax-cuda13-pjrt/default.nix               | 132 ++++++++++++++++++
- .../python-modules/jaxlib/prefetch.sh         |   1 +
+ .../jax-cuda13-plugin/default.nix             | 127 ++++++++++++++++++
+ .../python-modules/jaxlib/prefetch.sh         |   2 +
  pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 135 insertions(+)
- create mode 100644 pkgs/development/python-modules/jax-cuda13-pjrt/default.nix
+ 3 files changed, 131 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jax-cuda13-plugin/default.nix
 
-diff --git a/pkgs/development/python-modules/jax-cuda13-pjrt/default.nix b/pkgs/development/python-modules/jax-cuda13-pjrt/default.nix
+diff --git a/pkgs/development/python-modules/jax-cuda13-plugin/default.nix b/pkgs/development/python-modules/jax-cuda13-plugin/default.nix
 new file mode 100644
-index 000000000000..295e06bd2acb
+index 000000000000..1cb6276bf2a2
 --- /dev/null
-+++ b/pkgs/development/python-modules/jax-cuda13-pjrt/default.nix
-@@ -0,0 +1,132 @@
++++ b/pkgs/development/python-modules/jax-cuda13-plugin/default.nix
+@@ -0,0 +1,127 @@
 +{
 +  lib,
 +  stdenv,
 +  buildPythonPackage,
 +  fetchPypi,
-+  addDriverRunpath,
 +  autoPatchelfHook,
 +  pypaInstallHook,
 +  wheelUnpackHook,
 +  cudaPackages,
 +  python,
 +  jaxlib,
++  jax-cuda13-pjrt,
 +}:
 +let
 +  inherit (jaxlib) version;
++  inherit (jax-cuda13-pjrt) cudaLibPath;
 +
 +  platforms = {
 +    x86_64-linux = {
 +      name = "manylinux_2_27_x86_64";
-+      hash = "sha256-TKiiYaVIWtuFL96VTkuRRfVCwNivRwSojgX67jVBryE=";
++      hashes = {
++        cp312 = "sha256-2zSLkZmBC+W1OAwRObTUgC1t7G8Mpr8Z/LgYgFNB9ZA=";
++        cp313 = "sha256-C1ebRy0AbJPOUGORCbdkhfLReJ3k4b+fAOz2eXN9Jf0=";
++        cp314 = "sha256-6CAG8dgVLjTPUySYWk1tcKHfrSXSWzP6Qhfhh8Z9vNI=";
++      };
 +    };
 +    aarch64-linux = {
 +      name = "manylinux_2_27_aarch64";
-+      hash = "sha256-gZx0TjXd8Cckv0WWpijSvjhzaah82mBXUTfuQ37NeXo=";
++      hashes = {
++        cp312 = "sha256-9udjg5/ChxzqewgrphHNOlufxQhstED7tMkgmPmxtWc=";
++        cp313 = "sha256-TqmizXyPmKVGVCF1mZW1HntI20yopYFFvOUyYnYC2CA=";
++        cp314 = "sha256-74XFhZxLy91yNLtvh152zfh0ElzV4eZBfJVzfUzeRNc=";
++      };
 +    };
 +  };
-+  currentPlatform = platforms.${stdenv.hostPlatform.system};
++  currentPlatform =
++    platforms.${stdenv.hostPlatform.system}
++      or (throw "jax-cuda13-plugin is not supported on ${stdenv.hostPlatform.system}");
 +
-+  cudaLibPath = lib.makeLibraryPath (
-+    with cudaPackages;
-+    [
-+      (lib.getLib libcublas) # libcublas.so
-+      (lib.getLib cuda_cupti) # libcupti.so
-+      (lib.getLib cuda_cudart) # libcudart.so
-+      (lib.getLib cudnn) # libcudnn.so
-+      (lib.getLib libcufft) # libcufft.so
-+      (lib.getLib libcusolver) # libcusolver.so
-+      (lib.getLib libcusparse) # libcusparse.so
-+      (lib.getLib nccl) # libnccl.so
-+      (lib.getLib libnvjitlink) # libnvJitLink.so
-+      (lib.getLib addDriverRunpath.driverLink) # libcuda.so
-+    ]
-+  );
-+
++  dist = "cp${lib.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
 +in
-+buildPythonPackage (finalAttrs: {
-+  pname = "jax-cuda13-pjrt";
++buildPythonPackage {
++  pname = "jax-cuda13-plugin";
 +  inherit version;
 +  pyproject = false;
 +  __structuredAttrs = true;
 +
 +  src = fetchPypi {
-+    pname = "jax_cuda13_pjrt";
-+    inherit version;
++    pname = "jax_cuda13_plugin";
++    inherit version dist;
 +    format = "wheel";
-+    python = "py3";
-+    dist = "py3";
++    python = dist;
++    abi = dist;
 +    platform = currentPlatform.name;
-+    inherit (currentPlatform) hash;
++    hash =
++      currentPlatform.hashes.${dist}
++        or (throw "python${python.pythonVersion}Packages.jax-cuda12-plugin is not supported");
 +  };
 +
 +  nativeBuildInputs = [
@@ -92,41 +90,38 @@ index 000000000000..295e06bd2acb
 +    wheelUnpackHook
 +  ];
 +
-+  # jax-cuda13-pjrt looks for ptxas, nvlink and nvvm at runtime, eg when running `jax.random.PRNGKey(0)`.
++  # jax-cuda13-plugin looks for ptxas at runtime, e.g. with a triton kernel.
 +  # Linking into $out is the least bad solution. See
 +  # * https://github.com/NixOS/nixpkgs/pull/164176#discussion_r828801621
 +  # * https://github.com/NixOS/nixpkgs/pull/288829#discussion_r1493852211
++  # * https://github.com/NixOS/nixpkgs/pull/375186
 +  # for more info.
 +  postInstall = ''
-+    export OUTPATH="$out/${python.sitePackages}/jax_plugins/nvidia/cu13"
-+    export BINPATH="$OUTPATH/bin"
++    export BINPATH="$out/${python.sitePackages}/jax_cuda13_plugin/cuda/bin"
 +    mkdir -p $BINPATH
-+    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "ptxas"} $BINPATH/ptxas
-+    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "nvlink"} $BINPATH/nvlink
-+    ln -s ${cudaPackages.cuda_nvcc}/nvvm $OUTPATH/nvvm
++    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "ptxas"} $BINPATH
++    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "nvlink"} $BINPATH
 +  '';
 +
-+  # jax-cuda13-pjrt contains shared libraries that open other shared libraries via dlopen
++  # jax-cuda12-plugin contains shared libraries that open other shared libraries via dlopen
 +  # and these implicit dependencies are not recognized by ldd or
 +  # autoPatchelfHook. That means we need to sneak them into rpath. This step
 +  # must be done after autoPatchelfHook and the automatic stripping of
 +  # artifacts. autoPatchelfHook runs in postFixup and auto-stripping runs in the
 +  # patchPhase.
 +  preInstallCheck = ''
-+    patchelf --add-rpath "${cudaLibPath}" $out/${python.sitePackages}/jax_plugins/xla_cuda13/xla_cuda_plugin.so
++    patchelf --add-rpath "${cudaLibPath}" $out/${python.sitePackages}/jax_cuda13_plugin/*.so
 +  '';
++
++  dependencies = [ jax-cuda13-pjrt ];
++
++  pythonImportsCheck = [ "jax_cuda13_plugin" ];
 +
 +  # FIXME: there are no tests, but we need to run preInstallCheck above
 +  doCheck = true;
 +
-+  pythonImportsCheck = [ "jax_plugins" ];
-+
-+  passthru = {
-+    inherit cudaLibPath;
-+  };
-+
 +  meta = {
-+    description = "JAX XLA PJRT Plugin for NVIDIA GPUs";
++    description = "JAX Plugin for CUDA13";
 +    homepage = "https://github.com/jax-ml/jax/tree/main/jax_plugins/cuda";
 +    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
 +    license = lib.licenses.asl20;
@@ -156,26 +151,29 @@ index 000000000000..295e06bd2acb
 +        };
 +      };
 +  };
-+})
++}
 diff --git a/pkgs/development/python-modules/jaxlib/prefetch.sh b/pkgs/development/python-modules/jaxlib/prefetch.sh
-index 5676a832c88f..11c7caf9ea56 100755
+index 11c7caf9ea56..5269e569fdfb 100755
 --- a/pkgs/development/python-modules/jaxlib/prefetch.sh
 +++ b/pkgs/development/python-modules/jaxlib/prefetch.sh
-@@ -20,4 +20,5 @@ done
+@@ -16,6 +16,8 @@ for py in "312" "313" "314"; do
+   prefetch "$py" "aarch64-darwin" "jaxlib-bin"
+   prefetch "$py" "x86_64-linux" "jax-cuda12-plugin"
+   prefetch "$py" "aarch64-linux" "jax-cuda12-plugin"
++  prefetch "$py" "x86_64-linux" "jax-cuda13-plugin"
++  prefetch "$py" "aarch64-linux" "jax-cuda13-plugin"
+ done
  
  for arch in "x86_64-linux" "aarch64-linux"; do
-   prefetch "312" "$arch" "jax-cuda12-pjrt"
-+  prefetch "312" "$arch" "jax-cuda13-pjrt"
- done
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29960a47fe05..454689a962a7 100644
+index 454689a962a7..be7fe7a0b728 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8692,6 +8692,8 @@ self: super: with self; {
+@@ -8694,6 +8694,8 @@ self: super: with self; {
  
-   jax-cuda12-plugin = callPackage ../development/python-modules/jax-cuda12-plugin { };
+   jax-cuda13-pjrt = callPackage ../development/python-modules/jax-cuda13-pjrt { };
  
-+  jax-cuda13-pjrt = callPackage ../development/python-modules/jax-cuda13-pjrt { };
++  jax-cuda13-plugin = callPackage ../development/python-modules/jax-cuda13-plugin { };
 +
    jax-jumpy = callPackage ../development/python-modules/jax-jumpy { };
  
