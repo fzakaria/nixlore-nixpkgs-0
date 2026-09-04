@@ -1,45 +1,34 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "flip111" <flip111@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv/problems: use generated problems for legacy field values
-Date: Fri, 04 Sep 2026 11:48:51 +0000
-Message-ID: <557381.c5540007496@nixpkgs.nixlore.dev>
-In-Reply-To: <557381@nixpkgs.nixlore.dev>
-References: <557381@nixpkgs.nixlore.dev>
+Subject: Re: haskell.compiler.ghc9124: GHC shared libraries built with gold 2.46 fail to link with mold
+Date: Fri, 04 Sep 2026 12:35:07 +0000
+Message-ID: <557382.c5540501060@nixpkgs.nixlore.dev>
+In-Reply-To: <557382@nixpkgs.nixlore.dev>
+References: <557382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557381#issuecomment-5540007496
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557382#issuecomment-5540501060
+X-GitHub-Login: flip111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running stats diff with `pkgs.firefox` (I don't trust the CI here, since it's got `checkMeta = true`):
-```json
-{
-  "attrset": {
-    "lookups": "-0.03%",
-    "merges": "+0%",
-    "mergeCopies": null
-  },
-  "list": {
-    "concats": null
-  },
-  "parser": {
-    "expressions": "+0%"
-  },
-  "memoryBytes": {
-    "envs": "+0.09%",
-    "list": "+0.01%",
-    "sets": "+0%",
-    "symbols": "+0.01%",
-    "values": "+0.06%",
-    "total": "+0.02%"
-  },
-  "speed": {
-    "primops": "+0.2%",
-    "functionCalls": "+0.04%",
-    "thunksMade": "+0.12%",
-    "thunksAvoided": "+0.07%"
-  }
-}
-```
-I'm surprised by the fact that there's a diff at all. I guess it's caused by the places wherethe final result of `meta` _is_ forced through something like `meta.mainProgram`, and therefore we just have more attributes in the names? That's acceptable to me - just making sure this doesn't affect us anywhere else.
+I rebuilt GHC 9.12.4 with each linker as the *writer*, then used each linker as the downstream *reader* when linking a minimal dynamic `Integer`-using module. Rows are the linker used to build GHC’s installed shared libraries; columns are the linker later asked to consume them.
+
+| GHC writer \\ downstream reader | bfd 2.46 | gold 2.46 | mold 2.41.0 | mold 2.42.0 | LLD 21.1.8 |
+| --- | --- | --- | --- | --- | --- |
+| bfd 2.46 | pass | pass | pass | pass | pass |
+| gold 2.46 | pass | pass | pass | **fail** | **fail** |
+| mold 2.41.0 | pass | pass | pass | pass | pass |
+| mold 2.42.0 | pass | pass | pass | pass | pass |
+| LLD 21.1.8 | pass | pass | pass | pass | pass |
+
+The two failures are both for GHC shared libraries written by gold 2.46, whose defined exported dynamic symbols have `.gnu.version` index 0 (`VER_NDX_LOCAL`):
+
+- mold 2.42.0: `invalid version index 0 for defined symbol`
+- LLD 21.1.8: `corrupt input file: version definition index 0 ... is out of bounds`
+
+Therefore this is not mold-specific. bfd and gold are permissive readers of gold’s output, while mold 2.42 and LLD reject it. GHC written with bfd, either tested mold version, or LLD was accepted by every tested reader.
+
+One correction to my original reproduction: the pinned nixpkgs revision in the command packages mold 2.41.0, whereas the reported failure requires mold 2.42.0 (which added this validation). The matrix explicitly tests both versions. The LLD failure is independent confirmation that using gold as GHC’s writing linker is the problematic choice.
+
+This supports changing the GHC build default away from gold while retaining explicit support for bfd, mold, and LLD.
