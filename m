@@ -1,25 +1,25 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Rancher: ext.cattle.io/v1 Token store: cross-user token disclosure via label-selector scoping bypass
-Date: Fri, 04 Sep 2026 08:57:50 +0000
-Message-ID: <559815@nixpkgs.nixlore.dev>
+Subject: Ollama 0.30.0 through 0.33.2 SSRF via Cross-Host Tensor Blob Redirect
+Date: Fri, 04 Sep 2026 08:57:52 +0000
+Message-ID: <559816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559816
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2500)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2501)
 
-## [CVE-2026-75035](https://nvd.nist.gov/vuln/detail/CVE-2026-75035)
+## [CVE-2026-85180](https://nvd.nist.gov/vuln/detail/CVE-2026-85180)
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): High (H)
 - Vulnerable System Impact Integrity (VI): None (N)
@@ -30,7 +30,7 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): High (H)
 - Modified Vulnerable System Impact Integrity (MVI): None (N)
@@ -49,29 +49,42 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Rancher: ext.cattle.io/v1 Token store: cross-user token disclosure via label-selector scoping bypass**
-A flaw was found in Rancher Manager. When a non-administrative caller supplied a label selector naming a different user, the ext.cattle.io/v1 Token store dropped its internal owner filter instead of returning an empty result. Any authenticated user could therefore list and watch every other user's tokens, disclosing token metadata and the stored salted hash of the bearer token.
-
-This issue affects Rancher: before 2.15.1.
+**Ollama 0.30.0 through 0.33.2 SSRF via Cross-Host Tensor Blob Redirect**
+Ollama fails to validate redirect destinations when pulling tensor-layer models, allowing unauthenticated attackers to redirect blob downloads to arbitrary hosts. An attacker can control a registry, serve a malicious tensor-layer manifest, and cause the server to issue GET requests to internal hosts including cloud metadata endpoints.
 
 ### References
 
-- https://github.com/rancher/rancher/releases/tag/v2.15.1
+- [GitHub Issue #17041](https://github.com/ollama/ollama/issues/17041) (`issue-tracking`)
+- https://github.com/ollama/ollama (`product`)
+- [x/transfer/download.go at v0.33.2](https://github.com/ollama/ollama/blob/v0.33.2/x/transfer/download.go) (`technical-description`)
+- [VulnCheck Advisory: Ollama 0.30.0 through 0.33.2 SSRF via Cross-Host Tensor Blob Redirect](https://www.vulncheck.com/advisories/ollama-0.30.0-through-0.33.2-ssrf-via-cross-host-tensor-blob-redirect) (`third-party-advisory`)
 
 ### Affected packages
 
-- `rancher` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rancher+in%3Atitle+-%3E+in%3Atitle))
-  - 2.14.1@nixos-26.05
-  - 2.14.2@nixos-unstable
+- `ollama` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama+in%3Atitle+-%3E+in%3Atitle))
+  - 0.30.6@nixos-26.05
+  - 0.30.7@nixos-unstable
+- `ollama-cpu` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-cpu+in%3Atitle+-%3E+in%3Atitle))
+  - 0.30.6@nixos-26.05
+  - 0.30.7@nixos-unstable
+- `ollama-cuda` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-cuda+in%3Atitle+-%3E+in%3Atitle))
+  - 0.30.6@nixos-26.05
+  - 0.30.7@nixos-unstable
+- `ollama-rocm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-rocm+in%3Atitle+-%3E+in%3Atitle))
+  - 0.30.6@nixos-26.05
+  - 0.30.7@nixos-unstable
+- `ollama-vulkan` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+ollama-vulkan+in%3Atitle+-%3E+in%3Atitle))
+  - 0.30.6@nixos-26.05
+  - 0.30.7@nixos-unstable
+- `pkgsRocm.ollama` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.ollama+in%3Atitle+-%3E+in%3Atitle))
+  - 0.30.6@nixos-26.05
+  - 0.30.7@nixos-unstable
+Affected package maintainers: cc @prusnak
 
-### Additional comment
-```
-Needs something for stable
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/559815
+GitHub: https://github.com/NixOS/nixpkgs/issues/559816
