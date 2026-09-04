@@ -1,15 +1,15 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnat{,13,14,15,16}Packages: 25.0.0 -> 26.0.0, fix build
-Date: Tue, 01 Sep 2026 13:32:22 +0000
-Message-ID: <521558.closed.1788269542@nixpkgs.nixlore.dev>
-In-Reply-To: <521558@nixpkgs.nixlore.dev>
-References: <521558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unciv: update to 4.22.11 and add Darwin app bundle support
+Date: Fri, 04 Sep 2026 16:51:06 +0000
+Message-ID: <521745.c5543757221@nixpkgs.nixlore.dev>
+In-Reply-To: <521745@nixpkgs.nixlore.dev>
+References: <521745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521558
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521745#issuecomment-5543757221
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Should be updated and ready to go @iedame
