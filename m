@@ -1,51 +1,72 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-26.05 backport] nodejs: fix build with latest OpenSSL
-Date: Fri, 04 Sep 2026 09:25:10 +0000
-Message-ID: <559833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs: fix build with latest OpenSSL
+Date: Fri, 04 Sep 2026 09:25:11 +0000
+Message-ID: <559833.patch.67680953e3dd@nixpkgs.nixlore.dev>
+In-Reply-To: <559833@nixpkgs.nixlore.dev>
+References: <559833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559833/commits/67680953e3dd8215e186bba0b21d9a589c3d0284
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of:
-
-- https://github.com/NixOS/nixpkgs/pull/559648
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 246165202148b337b50e5f2b20c5d9c4fc6d5882)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559833
-base-commit: c751ce924b1b80c5f08d4402dc99f0930ad8361b
+ pkgs/development/web/nodejs/v22.nix | 6 ++++++
+ pkgs/development/web/nodejs/v24.nix | 6 ++++++
+ pkgs/development/web/nodejs/v26.nix | 6 ++++++
+ 3 files changed, 18 insertions(+)
+
+diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
+index d80eb73a7e84..f1fefe7fcf49 100644
+--- a/pkgs/development/web/nodejs/v22.nix
++++ b/pkgs/development/web/nodejs/v22.nix
+@@ -57,6 +57,12 @@ buildNodejs {
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
+       ./use-nix-codesign.patch
++
++      # TODO: remove when support for OpenSSL 3.6.4 has landed upstream
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/40eac4a32f3676b286fd44435be4514962a40b79.patch?full_index=1";
++        hash = "sha256-zLMd79mQclmZpS1oiTOZ0JOPDSjKGtLl0e4itUNm4og=";
++      })
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
+       # Fix builds with shared llhttp
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 578c94262c53..3322507255a6 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -53,6 +53,12 @@ buildNodejs {
+       ./use-correct-env-in-tests.patch
+       ./bin-sh-node-run-v22.patch
+       ./use-nix-codesign.patch
++
++      # TODO: remove when support for OpenSSL 3.6.4 has landed upstream
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/a37601c99d7bde9abb3b3ae57b2fb2bacd81ec9d.patch?full_index=1";
++        hash = "sha256-AdAPMs1RZgqJ0bzNZ6IvChjT97lbW+XV4cRWygzU1qc=";
++      })
+     ]
+     ++ gypPatches
+     ++ lib.optionals (!stdenv.buildPlatform.isDarwin) [
+diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
+index 182d4b35991e..7d8394d2be13 100644
+--- a/pkgs/development/web/nodejs/v26.nix
++++ b/pkgs/development/web/nodejs/v26.nix
+@@ -49,6 +49,12 @@ buildNodejs {
+       ./use-nix-codesign.patch
+ 
+       ./fix-temporal-integration-with-shared-icu.patch
++
++      # TODO: remove when support for OpenSSL 3.6.4 has landed upstream
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/28b571c38af5631b95e993258764caa3604c3fca.patch?full_index=1";
++        hash = "sha256-fyQICYO3xwTJQKGWUqEcmsflhDy+uQtEFuC5KlZnsus=";
++      })
+     ]
+     ++ gypPatches;
+ }
