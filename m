@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pydanfossair: 0.3.0 -> 1.0.0
-Date: Fri, 04 Sep 2026 18:32:17 +0000
-Message-ID: <559803.r5116642782@nixpkgs.nixlore.dev>
-In-Reply-To: <559803@nixpkgs.nixlore.dev>
-References: <559803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.nocaselist: 2.2.0 -> 2.2.1
+Date: Fri, 04 Sep 2026 18:32:56 +0000
+Message-ID: <559930.r5116648083@nixpkgs.nixlore.dev>
+In-Reply-To: <559930@nixpkgs.nixlore.dev>
+References: <559930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559803#pullrequestreview-5116642782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559930#pullrequestreview-5116648083
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
