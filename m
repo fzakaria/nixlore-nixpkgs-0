@@ -1,36 +1,44 @@
 From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] psst: fix passthru.updateScript
-Date: Fri, 04 Sep 2026 20:00:52 +0000
-Message-ID: <559990.patch.3bf51dc61640@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] psst: 0-unstable-2025-11-16 -> 0-unstable-2026-08-18
+Date: Fri, 04 Sep 2026 20:00:53 +0000
+Message-ID: <559990.patch.342bc62e46a7@nixpkgs.nixlore.dev>
 In-Reply-To: <559990@nixpkgs.nixlore.dev>
 References: <559990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559990/commits/3bf51dc616403a4d4b82adbc49ec65d8cadf86f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559990/commits/342bc62e46a7ab5d6bebeda7623878692a77d4eb
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/jpochyla/psst/compare/cae05c43f4aee2c5936375225c4586ea35594835...3c3621aa79f820c737dd899e7e359b1359292466
 ---
- pkgs/by-name/ps/psst/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/ps/psst/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ps/psst/package.nix b/pkgs/by-name/ps/psst/package.nix
-index cb051dd9c29a..500e1bd513a7 100644
+index 500e1bd513a7..03302efe4745 100644
 --- a/pkgs/by-name/ps/psst/package.nix
 +++ b/pkgs/by-name/ps/psst/package.nix
-@@ -76,7 +76,12 @@ rustPlatform.buildRustPackage {
-     install -Dm644 ${desktopItem}/share/applications/* -t $out/share/applications
-   '';
+@@ -33,16 +33,16 @@ let
+ in
+ rustPlatform.buildRustPackage {
+   pname = "psst";
+-  version = "0-unstable-2025-11-16";
++  version = "0-unstable-2026-08-18";
  
--  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version=branch"
-+      "--version-regex=(0-unstable-.*)"
-+    ];
-+  };
+   src = fetchFromGitHub {
+     owner = "jpochyla";
+     repo = "psst";
+-    rev = "cae05c43f4aee2c5936375225c4586ea35594835";
+-    hash = "sha256-iCm5lvZq64Dmbe/stkZO0XvX0mWfmzFgl3MeCTI6/hM=";
++    rev = "3c3621aa79f820c737dd899e7e359b1359292466";
++    hash = "sha256-+Wh4dhlfF/hQhDoe/ixoYvA2yVlgUygEgMbeUgWVAG4=";
+   };
  
-   meta = {
-     description = "Spotify client with native GUI written in Rust, without Electron";
+-  cargoHash = "sha256-Q4xMsX6lJK3Or+oKuPOTCec2pe+oBWC33peCE1x7QRg=";
++  cargoHash = "sha256-sJX5iMPXsKE9UmD+WOAYqWTTouSzmiDbZppPtMoGue8=";
+ 
+   # specify the subdirectory of the binary crate to build from the workspace
+   buildAndTestSubdir = "psst-gui";
