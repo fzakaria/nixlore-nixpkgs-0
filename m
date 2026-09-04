@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript-go: switch to noembed build and bundle libs
-Date: Fri, 04 Sep 2026 23:06:01 +0000
-Message-ID: <559777.merged.1788563161@nixpkgs.nixlore.dev>
-In-Reply-To: <559777@nixpkgs.nixlore.dev>
-References: <559777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.voip-utils: 0.4.0 -> 0.4.3
+Date: Fri, 04 Sep 2026 23:09:28 +0000
+Message-ID: <559905.closed.1788563368@nixpkgs.nixlore.dev>
+In-Reply-To: <559905@nixpkgs.nixlore.dev>
+References: <559905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559777
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559905
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d7376b82c78e8de508b6e7b7472878bac1e3b7.
+Closed without merging.
