@@ -1,49 +1,51 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot: fix pagination
-Date: Fri, 04 Sep 2026 23:47:44 +0000
-Message-ID: <560041.patch.2e4bd2166b42@nixpkgs.nixlore.dev>
-In-Reply-To: <560041@nixpkgs.nixlore.dev>
-References: <560041@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qovery-cli: 1.168.4 -> 1.169.0
+Date: Fri, 04 Sep 2026 23:48:21 +0000
+Message-ID: <560042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560041/commits/2e4bd2166b42278e89fe89ea16cccbe17163f662
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560042
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ci/github-script/bot.js | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Diff: https://github.com/Qovery/qovery-cli/compare/v1.168.4...v1.169.0
 
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index 8748bc980c80..c1fba12c00c4 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -689,16 +689,21 @@ export default async ({ github, context, core, dry }) => {
-     if (context.payload.pull_request) {
-       await handle({ item: context.payload.pull_request, stats })
-     } else {
-+      // We don't use filters here because that causes GitHub to use an often-outdated index,
-+      // resulting in the cursor not being updated, and therefore causing the same PRs
-+      // to use up our rate limit over and over again.
-       const lastRun = (
-         await github.rest.actions.listWorkflowRuns({
-           ...context.repo,
-           workflow_id: 'bot.yml',
--          event: 'schedule',
--          status: 'success',
--          exclude_pull_requests: true,
--          per_page: 1,
-         })
--      ).data.workflow_runs[0]
-+      ).data.workflow_runs.find(
-+        (run) => run.event === 'schedule' && run.conclusion === 'success',
-+      )
-+
-+      core.info(
-+        `Last successful run created at: ${lastRun?.created_at ?? '<n/a>'}`,
-+      )
- 
-       const cutoff = new Date(
-         Math.max(
+Changelog: https://github.com/Qovery/qovery-cli/releases/tag/v1.169.0
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560042
+base-commit: e361c89231b87a289715d7580619082182583241
