@@ -1,8 +1,8 @@
 From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgconf-unwrapped: 2.5.1 -> 3.0.6
-Date: Fri, 04 Sep 2026 02:52:38 +0000
-Message-ID: <557083.reopened.1788490358@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 02:52:47 +0000
+Message-ID: <557083.closed.1788490367@nixpkgs.nixlore.dev>
 In-Reply-To: <557083@nixpkgs.nixlore.dev>
 References: <557083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.
