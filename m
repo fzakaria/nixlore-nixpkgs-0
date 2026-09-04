@@ -1,27 +1,54 @@
-From: "knightpp" <knightpp@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.corefreq: Use finalAttrs to make overrideable
-Date: Fri, 04 Sep 2026 22:08:56 +0000
-Message-ID: <559675.rc3938187660@nixpkgs.nixlore.dev>
-In-Reply-To: <559675.rc3932062542@nixpkgs.nixlore.dev>
-References: <559675@nixpkgs.nixlore.dev> <559675.rc3932062542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strawberry: 1.2.21 -> 1.2.31
+Date: Fri, 04 Sep 2026 22:10:44 +0000
+Message-ID: <560021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559675#discussion_r3938187660
-X-GitHub-Login: knightpp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560021
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/corefreq/default.nix b/pkgs/os-specific/linux/corefreq/default.nix
-> @@ -8,20 +8,20 @@
-> [...]
->    pname = "corefreq";
->    version = "2.1.2";
->  
->    src = fetchFromGitHub {
->      owner = "cyring";
->      repo = "CoreFreq";
-> -    rev = version;
-> +    rev = finalAttrs.version;
+strawberry: 1.2.21 -> 1.2.31
 
-fixed
+> [!IMPORTANT]
+> The upstream project uses apicredentials.h from the tar.xz file to obfuscate its secrets. This PR now fetches the .tar.xz and extracts just the apicredentials.h like other distributions do: [Arch Example](https://gitlab.archlinux.org/archlinux/packaging/packages/strawberry/-/commit/b47db528cf8d339e85575596bf89110e03162c97).
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/549533
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560021
+base-commit: c8ea1ca02f53bfff7d8cdb744208f32d66f7b7c3
