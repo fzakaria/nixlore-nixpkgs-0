@@ -1,40 +1,41 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rubyzip before 3.4.0 Path Traversal in Zip::Entry#extract via Sibling-Directory Prefix
-Date: Fri, 04 Sep 2026 08:57:44 +0000
-Message-ID: <559813@nixpkgs.nixlore.dev>
+Subject: SpecterOps BloodHound Graph Write Endpoint v2.go NewV2API improper authorization
+Date: Fri, 04 Sep 2026 08:57:48 +0000
+Message-ID: <559814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559814
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2498)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2499)
 
-## [CVE-2026-85396](https://nvd.nist.gov/vuln/detail/CVE-2026-85396)
+## [CVE-2026-85241](https://nvd.nist.gov/vuln/detail/CVE-2026-85241)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): Low (L)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): Not Defined (X)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -47,34 +48,29 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**rubyzip before 3.4.0 Path Traversal in Zip::Entry#extract via Sibling-Directory Prefix**
-rubyzip versions before 3.4.0 contain a path traversal vulnerability in Zip::Entry#extract that fails to properly validate extraction paths using prefix comparison without trailing separators. Attackers can craft archive entries with names like ../upload_backup/owned.sh to write files outside the intended extraction directory into sibling paths sharing the destination prefix.
+**SpecterOps BloodHound Graph Write Endpoint v2.go NewV2API improper authorization**
+A weakness has been identified in SpecterOps BloodHound up to 9.5.1. The affected element is the function NewV2API of the file cmd/api/src/api/registration/v2.go of the component Graph Write Endpoint. Executing a manipulation can lead to improper authorization. It is possible to launch the attack remotely. Upgrading to version 9.6.0-rc1, 9.6.0 and 9.7.0-rc3 is sufficient to fix this issue. This patch is called 39d1276a63e95a7713f954dea632a19651d9cebb. You should upgrade the affected component.
 
 ### References
 
-- [Patch Commit](https://github.com/rubyzip/rubyzip/commit/17edfbf4423b83211b075acc23a7d8640da63449) (`patch`)
-- https://github.com/rubyzip/rubyzip (`product`)
-- [rubyzip v3.4.0 Release Notes](https://github.com/rubyzip/rubyzip/releases/tag/v3.4.0) (`release-notes`)
-- https://github.com/rubyzip/rubyzip/blob/v3.3.1/lib/zip/entry.rb (`technical-description`)
-- https://github.com/geo-chen/oss/blob/main/rubyzip.md (`technical-description`)
-- [VulnCheck Advisory: rubyzip before 3.4.0 Path Traversal in Zip::Entry#extract via Sibling-Directory Prefix](https://www.vulncheck.com/advisories/rubyzip-before-3.4.0-path-traversal-in-zip-entry-extract-via-sibling-directory-prefix) (`third-party-advisory`)
+- [VDB-398471 | SpecterOps BloodHound Graph Write Endpoint v2.go NewV2API improper authorization](https://vuldb.com/vuln/398471) (`technical-description`, `vdb-entry`)
+- [VDB-398471 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/398471/cti) (`permissions-required`, `signature`)
+- [CVE-2026-85241 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-85241) (`third-party-advisory`)
+- [Submit #894488 | SpecterOps BloodHound 9.4.0 Improper Authorization](https://vuldb.com/submit/894488) (`third-party-advisory`)
+- https://github.com/SpecterOps/BloodHound/commit/39d1276a63e95a7713f954dea632a19651d9cebb (`patch`)
+- https://github.com/SpecterOps/BloodHound/releases/tag/v9.6.0-rc1 (`patch`)
+- https://github.com/SpecterOps/BloodHound/ (`product`)
 
 ### Affected packages
 
-- `rubyPackages.rubyzip` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages.rubyzip+in%3Atitle+-%3E+in%3Atitle))
-  - 2.4.1@nixos-26.05
-  - 2.4.1@nixos-unstable
-- `rubyPackages_3_3.rubyzip` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_3.rubyzip+in%3Atitle+-%3E+in%3Atitle))
-  - 2.4.1@nixos-26.05
-  - 2.4.1@nixos-unstable
-- `rubyPackages_3_4.rubyzip` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_3_4.rubyzip+in%3Atitle+-%3E+in%3Atitle))
-  - 2.4.1@nixos-26.05
-  - 2.4.1@nixos-unstable
-- `rubyPackages_4_0.rubyzip` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rubyPackages_4_0.rubyzip+in%3Atitle+-%3E+in%3Atitle))
-  - 2.4.1@nixos-26.05
-  - 2.4.1@nixos-unstable
+- `bloodhound` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bloodhound+in%3Atitle+-%3E+in%3Atitle))
+  - 4.3.1@nixos-26.05
+  - 4.3.1@nixos-unstable
+- `bloodhound-ce` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bloodhound-ce+in%3Atitle+-%3E+in%3Atitle))
+  - 8.3.1@nixos-26.05
+  - 8.3.1@nixos-unstable
+Affected package maintainers: cc @AkechiShiro, @42LoCo42
 
 # Next steps
 
@@ -82,4 +78,4 @@ rubyzip versions before 3.4.0 contain a path traversal vulnerability in Zip::Ent
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/559813
+GitHub: https://github.com/NixOS/nixpkgs/issues/559814
