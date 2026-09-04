@@ -1,39 +1,19 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgresqlPackages.pgvectorscale: mark as broken on pg19
-Date: Fri, 04 Sep 2026 22:46:18 +0000
-Message-ID: <560027.patch.bcbcabb086e2@nixpkgs.nixlore.dev>
-In-Reply-To: <560027@nixpkgs.nixlore.dev>
-References: <560027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/radicle-ci-broker: add setting logLevel
+Date: Fri, 04 Sep 2026 22:53:03 +0000
+Message-ID: <559798.r5118429186@nixpkgs.nixlore.dev>
+In-Reply-To: <559798@nixpkgs.nixlore.dev>
+References: <559798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560027/commits/bcbcabb086e28231af71fd058aac2a55c183b8b7
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559798#pullrequestreview-5118429186
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unmark broken on postgres 13 since that version is no longer available
-in nixpkgs.
----
- pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix b/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix
-index 5bcfff51b90d..a97710a47a9c 100644
---- a/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix
-@@ -65,8 +65,12 @@ buildPgrxExtension (finalAttrs: {
-   };
- 
-   meta = {
--    # Upstream removed support for PostgreSQL 13 on 0.9.0: https://github.com/timescale/pgvectorscale/releases/tag/0.9.0
--    broken = lib.versionOlder postgresql.version "14";
-+    # PostgreSQL 19 is not yet supported
-+    # See https://github.com/timescale/pgvectorscale/issues/281
-+    # Check after next package update.
-+    broken =
-+      lib.warnIf (finalAttrs.version != "0.9.1") "Is postgresql19Packages.pgvectorscale still broken?"
-+        (lib.versionAtLeast postgresql.version "19");
-     homepage = "https://github.com/timescale/pgvectorscale";
-     maintainers = [
-       lib.maintainers.leona
+Hey, thanks for your contribution!
+
+Instead of setting the `--log-level` cli flag I think we should rather set the `RUST_LOG` environment variable since this allows more fine-grained logging configuration (see `cib --help`). Then the `logLevel` option could simply be a `lib.types.str`, ideally with a sensible default like `info`. The `description` could of course still mention the most common configurations (i.e. the five log levels).
