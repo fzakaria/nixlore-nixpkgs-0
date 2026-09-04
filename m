@@ -1,38 +1,57 @@
-From: "ooonea" <35407790+ooonea@users.noreply.github.com>
+From: "ooonea" <ooonea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/throttled: restart service when configuration changes
-Date: Fri, 04 Sep 2026 23:11:24 +0000
-Message-ID: <560031.patch.2190f89631ae@nixpkgs.nixlore.dev>
-In-Reply-To: <560031@nixpkgs.nixlore.dev>
-References: <560031@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bash: make startup guards nounset-safe
+Date: Fri, 04 Sep 2026 23:12:37 +0000
+Message-ID: <560032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560031/commits/2190f89631aee93b58415482563004d9df1ea404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560032
 X-GitHub-Login: ooonea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing services.throttled.extraConfig replaces the generated configuration source, but the running service is otherwise left untouched. Track that source so switch-to-configuration restarts throttled when its configuration changes.
+With `set -u`, sourcing the generated profile, bashrc or bash_logout can fail on unset one-shot markers, opt-out variables or prompt variables. Use empty defaults for these optional variables, preserving the existing tests when they are set.
 
-Assisted-by: OpenAI Codex (gpt-5.6-sol; gpt-5.6-luna)
-Assisted-by: OpenAI Codex (gpt-5.6-terra)
+Validated the generated shell code on x86_64-linux against the parent commit: reproduced the unset-variable failures and checked profile initialization, bashrc's profile fallback, logout, and prompt initialization with `TERM`/`INSIDE_EMACS` absent and with `TERM=dumb`. The candidate passes these cases. Official treefmt and `git diff --check` passed; no full NixOS system build or VM test was run.
+
+This change covers the guards in `bash.nix`; it does not establish complete nounset compatibility for shell initialization. In particular, enabled bash completion still fails if `NIX_PROFILES` is unset in `bash-completion.nix`.
+
+Implementation and validation were assisted by OpenAI Codex (gpt-5.6-sol and gpt-5.6-luna), including the generated-shell regression harness. This PR description was also prepared with OpenAI Codex.
+
+## Things done
+
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] Basic functionality of all binary files, usually in `./result/bin/`.
+  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [Nixpkgs Release Notes]
+  - [ ] Package update: when the change is major or breaking.
+- [NixOS Release Notes]
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+[Nixpkgs Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/doc/release-notes
+[NixOS Release Notes]: https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes
+
 ---
- nixos/modules/services/hardware/throttled.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/hardware/throttled.nix b/nixos/modules/services/hardware/throttled.nix
-index c3f391515e5c..1e986becc3bb 100644
---- a/nixos/modules/services/hardware/throttled.nix
-+++ b/nixos/modules/services/hardware/throttled.nix
-@@ -23,7 +23,10 @@ in
-   config = lib.mkIf cfg.enable {
-     systemd.packages = [ pkgs.throttled ];
-     # The upstream package has this in Install, but that's not enough, see the NixOS manual
--    systemd.services.throttled.wantedBy = [ "multi-user.target" ];
-+    systemd.services.throttled = {
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ config.environment.etc."throttled.conf".source ];
-+    };
- 
-     environment.etc."throttled.conf".source =
-       if cfg.extraConfig != "" then
+GitHub: https://github.com/NixOS/nixpkgs/pull/560032
+base-commit: 6050076365c5f48149af0b48b347683bc21db395
