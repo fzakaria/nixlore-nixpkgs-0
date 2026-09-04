@@ -1,47 +1,49 @@
-From: "An Long" <aisk1988@gmail.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pick: update repository owner, add aisk as maintainer
-Date: Fri, 04 Sep 2026 12:10:30 +0000
-Message-ID: <559874.patch.f2e72a3433da@nixpkgs.nixlore.dev>
-In-Reply-To: <559874@nixpkgs.nixlore.dev>
-References: <559874@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbit-manage: 4.11.0 -> 4.13.0
+Date: Fri, 04 Sep 2026 12:24:03 +0000
+Message-ID: <559875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559874/commits/f2e72a3433daf6d67b417fe779fa0c56e83f4b78
-X-GitHub-Login: aisk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559875
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pick/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+https://github.com/StuffAnThings/qbit_manage/releases/tag/v4.13.0
 
-diff --git a/pkgs/development/python-modules/pick/default.nix b/pkgs/development/python-modules/pick/default.nix
-index e33be6a35e8b..9f215b1d8ee9 100644
---- a/pkgs/development/python-modules/pick/default.nix
-+++ b/pkgs/development/python-modules/pick/default.nix
-@@ -12,7 +12,7 @@ buildPythonPackage (finalAttrs: {
-   pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = "wong2";
-+    owner = "aisk";
-     repo = "pick";
-     tag = "v${finalAttrs.version}";
-     hash = "sha256-/cvnDTRS3V9mk1T0zHAqdrDeRuOrnco9UF7luy687BM=";
-@@ -26,9 +26,12 @@ buildPythonPackage (finalAttrs: {
- 
-   meta = {
-     description = "Module to create curses-based interactive selection list in the terminal";
--    homepage = "https://github.com/wong2/pick";
--    changelog = "https://github.com/wong2/pick/releases/tag/${finalAttrs.src.tag}";
-+    homepage = "https://github.com/aisk/pick";
-+    changelog = "https://github.com/aisk/pick/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ fab ];
-+    maintainers = with lib.maintainers; [
-+      fab
-+      aisk
-+    ];
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559875
+base-commit: 074b06a122e9f3e245e17fdc1199c3481c8b70b5
