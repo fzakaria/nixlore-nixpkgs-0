@@ -1,53 +1,35 @@
-From: "irgolic" <irgolic@users.noreply.github.com>
+From: "Rafael Irgolic" <hello@irgolic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pegasus-frontend: 2024-11-11 -> 2026-07-18
-Date: Fri, 04 Sep 2026 14:30:18 +0000
-Message-ID: <559911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add irgolic
+Date: Fri, 04 Sep 2026 14:30:19 +0000
+Message-ID: <559911.patch.d845c0b3e05d@nixpkgs.nixlore.dev>
+In-Reply-To: <559911@nixpkgs.nixlore.dev>
+References: <559911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559911/commits/d845c0b3e05d9c8cb83fe1826ca183c56d3273fe
 X-GitHub-Login: irgolic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Bumps pegasus-frontend from 2024-11-11 to 2026-07-18. FYI pegasus-frontend do not make releases, best we can do is pin a commit like this.
-
-In my own testing nothing breaks between these builds.
-
-I've also added myself as a maintainer – the package only has one maintainer at the moment, who seems to be inactive.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559911
-base-commit: ed55f0055d5455b1178ac19454436c589608bd91
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3b96c9aecccc..0befaf7cb30c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12339,6 +12339,12 @@
+     github = "Irgendeinwer";
+     githubId = 175053643;
+   };
++  irgolic = {
++    name = "Rafael Irgolič";
++    email = "hello@irgolic.com";
++    github = "irgolic";
++    githubId = 24586651;
++  };
+   ironicbadger = {
+     email = "alexktz@gmail.com";
+     github = "ironicbadger";
