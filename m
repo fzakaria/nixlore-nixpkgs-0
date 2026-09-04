@@ -1,36 +1,30 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazarr: separate frontend and backend packaging
-Date: Fri, 04 Sep 2026 10:36:24 +0000
-Message-ID: <558701.r5111886126@nixpkgs.nixlore.dev>
-In-Reply-To: <558701@nixpkgs.nixlore.dev>
-References: <558701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocketchat-desktop: 4.16.0 -> 4.17.0
+Date: Fri, 04 Sep 2026 10:41:10 +0000
+Message-ID: <558764.c5539279225@nixpkgs.nixlore.dev>
+In-Reply-To: <558764@nixpkgs.nixlore.dev>
+References: <558764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558701#pullrequestreview-5111886126
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558764#issuecomment-5539279225
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Mynacol wants to merge this PR.
 
-Thanks, this is awesome!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Mynacol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Mynacol is a maintainer of all touched packages on the master branch.
 
-Tested the module as well via curl to make sure frontend assets are being served correctly.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558701 --additional-package bazarr.tests`
-Commit: `fe7f97f4c85a717fc673cefe5647575cd4adb3b0`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- bazarr
-- bazarr.tests.smoke-test
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+:x: Merge failed with: Error: Pull request Pull request is already merged (#371492)
