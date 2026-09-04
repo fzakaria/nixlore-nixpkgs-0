@@ -1,92 +1,46 @@
-From: "FrameAutomata" <FrameAutomata@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conan: 2.31.2 -> 2.32.0
-Date: Fri, 04 Sep 2026 20:05:16 +0000
-Message-ID: <559922.r5117345029@nixpkgs.nixlore.dev>
-In-Reply-To: <559922@nixpkgs.nixlore.dev>
-References: <559922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andcli: 2.8.1 -> 2.9.0
+Date: Fri, 04 Sep 2026 20:09:40 +0000
+Message-ID: <559934.c5545898374@nixpkgs.nixlore.dev>
+In-Reply-To: <559934@nixpkgs.nixlore.dev>
+References: <559934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559922#pullrequestreview-5117345029
-X-GitHub-Login: FrameAutomata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559934#issuecomment-5545898374
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-##### Reviewed points
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on x86_64-linux
-- [x] executables tested on x86_64-linux
-- [x] any change of upstream are verified
-- [ ] the motives for any special packaging choices are documented *(N/A — the diff is a version and a hash)*
-- [x] all depending packages build
-- [ ] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed *(N/A — no patches)*
-- [ ] patches that are remotely available are fetched rather than vendored *(N/A — no patches)*
+Command: `nixpkgs-review pr 559934`
+Commit: [`eb209e0afb150c9f4997f015823b5dffdc164875`](https://github.com/NixOS/nixpkgs/commit/eb209e0afb150c9f4997f015823b5dffdc164875) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb209e0afb150c9f4997f015823b5dffdc164875..pull/559934/head))
+Merge: [`2c544458a12a11d6424c46c11a29d907f2977d49`](https://github.com/NixOS/nixpkgs/commit/2c544458a12a11d6424c46c11a29d907f2977d49)
 
-##### Tested
+Triggered by @Cameo007 (80521473)
+Logs: https://github.com/Cameo007/nixpkgs-review-gha/actions/runs/33914414353/attempts/1
 
-x86_64-linux, from a local build of the PR branch, run under
-`systemd-run --user -p PrivateNetwork=yes -p ProtectHome=yes -p PrivateTmp=yes`
-with `HOME` and the working directory inside the sandbox's private `/tmp`:
-```
-$ conan --version && conan new cmake_lib -d name=hello -d version=1.0 && conan inspect .
-Conan version 2.32.0
-File saved: CMakeLists.txt
-File saved: conanfile.py
-File saved: include/hello.h
-File saved: src/hello.cpp
-File saved: test_package/CMakeLists.txt
-File saved: test_package/conanfile.py
-File saved: test_package/src/example.cpp
-author: <Put your name here> <And your email here>
-default_options:
-    shared: False
-    fPIC: True
-description: <Description of hello package here>
-generators: []
-label:
-languages: []
-license: <Put the package license here>
-name: hello
-options:
-    fPIC: True
-    shared: False
-options_definitions:
-    shared: ['True', 'False']
-    fPIC: ['True', 'False']
-package_type: library
-requires: []
-revision_mode: hash
-settings: ['os', 'compiler', 'build_type', 'arch']
-topics: ['<Put some tag here>', '<here>', '<and here>']
-url: <Package recipe repository url here, for issues about the package>
-vendor: False
-version: 1.0
-```
-Not exercised: building an actual package, and any remote or registry operation
-— both need a compiler and network access, and the sandbox had neither.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-##### Possible improvements
+- andcli
 
-None.
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-##### Comments
+- andcli
 
-The build result here is worth a little more than a compile: the package runs
-upstream's own pytest suite in `checkPhase`, so the green report is that suite
-passing on both Linux systems. Two of the entries in `disabledTests`
-(`test_conan_new`, `test_conan_new_compiles`) are skipped for want of a `cmake`
-tool version, which is the path the `conan new` run above covers by hand.
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-The 2.32.0 release notes list the removal of the deprecated `--order-by`
-behavior and of empty version ranges as the notable removal in this release.
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-Build check run on my [nixpkgs-review-gha](https://github.com/FrameAutomata/nixpkgs-review-gha)
-fork: https://github.com/FrameAutomata/nixpkgs-review-gha/actions/runs/33889227032
-
-Parts of this comment were drafted with an AI assistant (Claude) and checked by me.
-
-Reviewed-by: FrameAutomata <FrameAutomata@users.noreply.github.com>
+- andcli
