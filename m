@@ -1,28 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.netio: 1.0.13 -> 2.0.1
-Date: Fri, 04 Sep 2026 14:11:45 +0000
-Message-ID: <559678.c5541668194@nixpkgs.nixlore.dev>
-In-Reply-To: <559678@nixpkgs.nixlore.dev>
-References: <559678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdma-core: move perl scripts to scripts output
+Date: Fri, 04 Sep 2026 14:13:14 +0000
+Message-ID: <559880.r5114017247@nixpkgs.nixlore.dev>
+In-Reply-To: <559880@nixpkgs.nixlore.dev>
+References: <559880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559678#issuecomment-5541668194
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559880#pullrequestreview-5114017247
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+That nicely reduces the closure size nice for .out by ~50%.
 
-Command: `nixpkgs-review pr 559678`
-Commit: `b85b38fb85cd65fb62ce184c76caaa068b00e198`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.netio
-- python314Packages.netio
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
