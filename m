@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoppscotch: 26.7.0-0 -> 26.8.0-0
+Subject: Re: [PATCH 0/1] kubectl-rabbitmq: 2.22.4 -> 2.22.5
 Date: Fri, 04 Sep 2026 21:08:23 +0000
-Message-ID: <559605.merged.1788556103@nixpkgs.nixlore.dev>
-In-Reply-To: <559605@nixpkgs.nixlore.dev>
-References: <559605@nixpkgs.nixlore.dev>
+Message-ID: <559608.merged.1788556103@nixpkgs.nixlore.dev>
+In-Reply-To: <559608@nixpkgs.nixlore.dev>
+References: <559608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559608
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b588f5430692ec5d9aa9195b990b93f5bf356478.
+Merged into master as 3b64a9beddce0ec66e48df4298cb34e2409a362a.
