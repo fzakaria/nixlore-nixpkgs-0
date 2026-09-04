@@ -1,34 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-140-unwrapped: 140.14.0esr -> 140.15.0esr
-Date: Fri, 04 Sep 2026 06:23:13 +0000
-Message-ID: <559758.patch.340d99c0cf07@nixpkgs.nixlore.dev>
-In-Reply-To: <559758@nixpkgs.nixlore.dev>
-References: <559758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260902 -> 1.0.2.20260903
+Date: Fri, 04 Sep 2026 06:23:28 +0000
+Message-ID: <559759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559758/commits/340d99c0cf073e13fc6c3bc6220160118ecc9ac7
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559759
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1942caeca5123df0c9f091fb7eade0b21b7a318)
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelog: https://github.com/ko-zu/psl/blob/v1.0.2.20260903-gha/CHANGES.md
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index cb64cc45b34c..158c63a47440 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -111,8 +111,8 @@ rec {
-   thunderbird-140 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "140.14.0esr";
--    sha512 = "4c95b1ca3fc7f6429b2360a7e732635bdfb60927622a7da4d8af9ca2abd550611b91763c587cddad5d51c0dd4e905ba8e106da3cd21591a1bec3dba1b9a2502d";
-+    version = "140.15.0esr";
-+    sha512 = "52f014fb75ac131780aba924dd973a1fb5d6a60be4f800c258dca931e2c6ad75baaad37a5ad52228e91d3d174823b6b4d38ddc2dbbf9c04b8700cc33079448bb";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-140";
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559759
+base-commit: c4b32f8e651bdd570ba274909509170e1a4598f9
