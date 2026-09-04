@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-config-inspect: 0-unstable-2026-07-09 -> 0-unstable-2026-09-04
-Date: Fri, 04 Sep 2026 21:41:17 +0000
-Message-ID: <559984.c5546768113@nixpkgs.nixlore.dev>
-In-Reply-To: <559984@nixpkgs.nixlore.dev>
-References: <559984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-authentication-service: 1.23.0 -> 1.24.0
+Date: Fri, 04 Sep 2026 21:42:19 +0000
+Message-ID: <559925.c5546776730@nixpkgs.nixlore.dev>
+In-Reply-To: <559925@nixpkgs.nixlore.dev>
+References: <559925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559984#issuecomment-5546768113
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559925#issuecomment-5546776730
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drakon64 wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: drakon64 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: drakon64 is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 559925`
+Commit: [`f2a1029a0a0aea1b1a8e18a5a0a80b601581597c`](https://github.com/NixOS/nixpkgs/commit/f2a1029a0a0aea1b1a8e18a5a0a80b601581597c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f2a1029a0a0aea1b1a8e18a5a0a80b601581597c..pull/559925/head))
+Merge: [`93fd8fb97fd1d6dab2477b26b17d190070cbd724`](https://github.com/NixOS/nixpkgs/commit/93fd8fb97fd1d6dab2477b26b17d190070cbd724)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/33920685202/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- matrix-authentication-service
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- matrix-authentication-service
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- matrix-authentication-service
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- matrix-authentication-service
