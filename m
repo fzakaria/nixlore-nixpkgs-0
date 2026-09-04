@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skggm: init at 0.2.8-unstable-2025-06-14
-Date: Fri, 04 Sep 2026 20:21:20 +0000
-Message-ID: <559907.c5546014172@nixpkgs.nixlore.dev>
-In-Reply-To: <559907@nixpkgs.nixlore.dev>
-References: <559907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lessc: 4.9.0 -> 4.9.1
+Date: Fri, 04 Sep 2026 20:21:41 +0000
+Message-ID: <559733.r5117476083@nixpkgs.nixlore.dev>
+In-Reply-To: <559733@nixpkgs.nixlore.dev>
+References: <559733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559907#issuecomment-5546014172
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559733#pullrequestreview-5117476083
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is not following the commit rules in the contribuing guide.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
