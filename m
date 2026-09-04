@@ -1,17 +1,43 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc: add passthru.tests.withCheck derivation running tests
-Date: Fri, 04 Sep 2026 13:23:14 +0000
-Message-ID: <553621.c5541061018@nixpkgs.nixlore.dev>
-In-Reply-To: <553621@nixpkgs.nixlore.dev>
-References: <553621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multiple-outputs.sh: Fix propagatedBuildOutputs and structuredAttrs
+Date: Fri, 04 Sep 2026 13:45:01 +0000
+Message-ID: <553979.c5541335195@nixpkgs.nixlore.dev>
+In-Reply-To: <553979@nixpkgs.nixlore.dev>
+References: <553979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553621#issuecomment-5541061018
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979#issuecomment-5541335195
+X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7510
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553979 --package gnucobol --package tzdata --package stdenv --package stdenvNoCC`
+Commit: `3060e37e5aa36f7c63c4a8122613aaaa4907f950`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- gnucobol
+- stdenv
+- stdenvNoCC
+- tzdata
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- gnucobol
+
+  :white_check_mark: 3 packages built:
+
+- stdenv
+- stdenvNoCC
+- tzdata
