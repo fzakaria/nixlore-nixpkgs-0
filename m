@@ -1,59 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.google-cloud-container: migrate to finalAttrs
-Date: Fri, 04 Sep 2026 12:40:51 +0000
-Message-ID: <559876.patch.ca9fd7b73e2a@nixpkgs.nixlore.dev>
-In-Reply-To: <559876@nixpkgs.nixlore.dev>
-References: <559876@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] outline: shrink output closure size
+Date: Fri, 04 Sep 2026 12:41:28 +0000
+Message-ID: <559877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559876/commits/ca9fd7b73e2a2344956b4ce61718456eabccc0b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559877
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../google-cloud-container/default.nix               | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #558528.
 
-diff --git a/pkgs/development/python-modules/google-cloud-container/default.nix b/pkgs/development/python-modules/google-cloud-container/default.nix
-index b8ab5255ae04..b1bcb82780c9 100644
---- a/pkgs/development/python-modules/google-cloud-container/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-container/default.nix
-@@ -12,22 +12,20 @@
-   setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "google-cloud-container";
-   version = "2.66.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "google_cloud_container";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-wCKi7VNx4Rac4rlHRi641R1MzTAoxiHvaZQot2a+DNw=";
-   };
- 
-   build-system = [ setuptools ];
- 
--  pythonRelaxDeps = [
--    "protobuf"
--  ];
-+  pythonRelaxDeps = [ "protobuf" ];
- 
-   dependencies = [
-     google-api-core
-@@ -57,8 +55,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Google Container Engine API client library";
-     homepage = "https://github.com/googleapis/google-cloud-python/tree/main/packages/google-cloud-container";
--    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-container-v${version}/packages/google-cloud-container/CHANGELOG.md";
-+    changelog = "https://github.com/googleapis/google-cloud-python/blob/google-cloud-container-v${finalAttrs.version}/packages/google-cloud-container/CHANGELOG.md";
-     license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
--}
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559877
+base-commit: b921b7a6108d2a6169f0b78ec0cedf59aa2588ce
