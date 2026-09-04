@@ -1,27 +1,15 @@
-From: "mugiwarix" <mugiwarix@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] palera1n: init at 2.2.1-unstable-2026-01-17
-Date: Fri, 04 Sep 2026 17:39:37 +0000
-Message-ID: <499940.rc3936511661@nixpkgs.nixlore.dev>
-In-Reply-To: <499940.rc3935291232@nixpkgs.nixlore.dev>
-References: <499940@nixpkgs.nixlore.dev> <499940.rc3935291232@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 21:10:10 +0000
+Message-ID: <499940.merged.1788556210@nixpkgs.nixlore.dev>
+In-Reply-To: <499940@nixpkgs.nixlore.dev>
+References: <499940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499940#discussion_r3936511661
-X-GitHub-Login: mugiwarix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499940
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/palera1n/package.nix b/pkgs/by-name/pa/palera1n/package.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +    aarch64-linux = "linux-arm64";
-> +    i686-linux = "linux-x86";
-> +    armv7l-linux = "linux-armel";
-> +  };
-> +  checkra1nName = checkra1nNames.${stdenv.hostPlatform.system};
-> +  checkra1n = fetchurl {
-> +    url = "https://assets.checkra.in/downloads/preview/${checkra1nVersion}/checkra1n-${checkra1nName}";
-> +    sha256 = "sha256-UxVNh1lM9nxWZZ8kVH8bW7Uzb4TqWMLULyWnst+BqWQ=";
-
-added missing binaries per supported platform
+Merged into master as e5c078975f9abf8c4f5d98ab1f15a2a6faeb69f3.
