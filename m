@@ -1,110 +1,22 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openhome: init at 1.15.2
-Date: Fri, 04 Sep 2026 02:01:33 +0000
-Message-ID: <559722.patch.688609fb33e8@nixpkgs.nixlore.dev>
-In-Reply-To: <559722@nixpkgs.nixlore.dev>
-References: <559722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bcachefs-tools: 1.39.2 -> 1.39.4, linuxPackages.bcachefs: support kernel 7.3
+Date: Fri, 04 Sep 2026 02:15:22 +0000
+Message-ID: <559721.r5108553375@nixpkgs.nixlore.dev>
+In-Reply-To: <559721@nixpkgs.nixlore.dev>
+References: <559721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559722/commits/688609fb33e8bddcbe12aef0f493a3d682490ae8
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559721#pullrequestreview-5108553375
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openhome/package.nix | 85 ++++++++++++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 pkgs/by-name/op/openhome/package.nix
-
-diff --git a/pkgs/by-name/op/openhome/package.nix b/pkgs/by-name/op/openhome/package.nix
-new file mode 100644
-index 000000000000..ab5d2b2a81f0
---- /dev/null
-+++ b/pkgs/by-name/op/openhome/package.nix
-@@ -0,0 +1,85 @@
-+{
-+  lib,
-+  binaryen,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  fetchPnpmDeps,
-+  cargo-tauri,
-+  nodejs_24,
-+  pnpm_11,
-+  pnpmConfigHook,
-+  pkg-config,
-+  lld,
-+  wasm-bindgen-cli_0_2_127,
-+  wasm-pack,
-+  wrapGAppsHook3,
-+  webkitgtk_4_1,
-+  openssl,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "openhome";
-+  version = "1.15.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "andrewbenington";
-+    repo = "OpenHome";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oFEVQrwyUpob/IhfCgzYgbEMy10zP/I3c/pbkWl1B7Y=";
-+  };
-+
-+  cargoHash = "sha256-/99xHv/5A5l2sGAhmR2qz62HqTNRpX9G0jzL0E8scLg=";
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    pnpm = pnpm_11;
-+    fetcherVersion = 4;
-+    hash = "sha256-RDSbvjbageRZBUmmFrG5qT4azz8ctloANQvjoZrvydo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    binaryen
-+    cargo-tauri.hook
-+    nodejs_24
-+    pnpm_11
-+    pnpmConfigHook
-+    pkg-config
-+    lld
-+    wasm-bindgen-cli_0_2_127
-+    wasm-pack
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+    webkitgtk_4_1
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  cargoRoot = ".";
-+  buildAndTestSubdir = finalAttrs.cargoRoot;
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    test -x "$out/bin/OpenHome"
-+    test -f "$out/share/applications/OpenHome.desktop"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool for moving Pokémon between game saves";
-+    homepage = "https://github.com/andrewbenington/OpenHome";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ evanp ];
-+    mainProgram = "OpenHome";
-+    platforms = lib.platforms.all;
-+  };
-+})
+The PR's base branch is set to `staging-nixos`, but 14 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto a535cd9d1dc0a709a05dfe981f6afb35fd1bcaaf 5fca99feb07a88140cde3e91dfb3da7886830e11
+  git push --force-with-lease
+  ```
