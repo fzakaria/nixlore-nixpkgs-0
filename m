@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.home-connect-async: 0.8.6 -> 0.8.8
-Date: Fri, 04 Sep 2026 12:03:08 +0000
-Message-ID: <559871.patch.9af60d841298@nixpkgs.nixlore.dev>
-In-Reply-To: <559871@nixpkgs.nixlore.dev>
-References: <559871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmongocrypt: 1.7.4 -> 1.20.4
+Date: Fri, 04 Sep 2026 12:04:04 +0000
+Message-ID: <559872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559871/commits/9af60d841298f963116c80665ccf9b5275989ea0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559872
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/home-connect-async/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This change request is subject to PR
+- #411219
 
-diff --git a/pkgs/development/python-modules/home-connect-async/default.nix b/pkgs/development/python-modules/home-connect-async/default.nix
-index 4abecad5d16c..7b20cd1c5b95 100644
---- a/pkgs/development/python-modules/home-connect-async/default.nix
-+++ b/pkgs/development/python-modules/home-connect-async/default.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "home-connect-async";
--  version = "0.8.6";
-+  version = "0.8.8";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "home_connect_async";
-     inherit version;
--    hash = "sha256-4iF63TqmT47nHGJd9H4D6SnzclToj5S5Z/pm4YxbvQA=";
-+    hash = "sha256-Iy0W0dVakaboyteEhVAvmGWkqjpFFaK4DrRuGsqiE3s=";
-   };
- 
-   build-system = [
+Once it is merged, it wil be possible to merge the changes to libmongocrypt.
+Resolves: #559810
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559872
+base-commit: 074b06a122e9f3e245e17fdc1199c3481c8b70b5
