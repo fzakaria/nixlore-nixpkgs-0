@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: util-linux libmount Privilege Escalation via Failed Mount Helper
-Date: Fri, 04 Sep 2026 08:57:56 +0000
-Message-ID: <559817@nixpkgs.nixlore.dev>
+Subject: Server-Side Request Forgery via Favicon Redirect to Local Network Resources in PlaywrightCapture
+Date: Fri, 04 Sep 2026 08:57:58 +0000
+Message-ID: <559818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559818
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2502)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2503)
 
-## [CVE-2026-76642](https://nvd.nist.gov/vuln/detail/CVE-2026-76642)
+## [CVE-2026-85242](https://nvd.nist.gov/vuln/detail/CVE-2026-85242)
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,26 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**util-linux libmount Privilege Escalation via Failed Mount Helper**
-util-linux versions through 2.41.5 and 2.42.2 fail to check mount helper exit status before running post-mount hooks, allowing unprivileged users to execute privileged operations on pre-existing filesystems. Attackers can exploit X-mount.idmap or X-mount.owner hooks to clone filesystems with inherited suid bits or modify target inode permissions after a helper fails, achieving privilege escalation.
+**Server-Side Request Forgery via Favicon Redirect to Local Network Resources in PlaywrightCapture**
+PlaywrightCapture contains a server-side request forgery (SSRF) vulnerability in its favicon retrieval functionality. When only_global_lookup is enabled, the application validates the initial favicon URL to prevent requests to localhost, loopback, or other non-public network addresses. However, redirects followed by aiohttp were not subjected to the same validation.
+
+An attacker able to influence the content of a page processed by PlaywrightCapture could specify a publicly reachable favicon URL that responds with an HTTP redirect to a local or otherwise restricted address, such as 127.0.0.1, localhost, or an internal network service. Because aiohttp automatically followed the redirect, the resulting request could bypass the application's local-address restrictions and cause the PlaywrightCapture host to issue HTTP requests to resources that should not be externally reachable.
+
+Depending on the services reachable from the PlaywrightCapture host and how retrieved favicon data is subsequently exposed or processed, this could be used to probe internal HTTP services or potentially obtain information from otherwise inaccessible endpoints.
+
+The patch introduces an aiohttp request middleware that applies the existing local-URL validation to every request in the redirect chain. Requests resolving to restricted/local destinations are rejected before they are issued.
 
 ### References
 
-- [GitHub Security Advisory (GHSA-m25x-3hj9-m26f)](https://github.com/util-linux/util-linux/security/advisories/GHSA-m25x-3hj9-m26f) (`vendor-advisory`, `exploit`)
-- [Patch Commit](https://github.com/util-linux/util-linux/commit/f57cea130839c0af8dc0525274267ae4cfd66bbf) (`patch`)
-- [Patch Commit](https://github.com/util-linux/util-linux/commit/1d14676ea70003e9f5b2a6a76af0cadb1190411a) (`patch`)
-- [Patch Commit](https://github.com/util-linux/util-linux/commit/a15c00a9e545aa8b9cf6ec0f888ff6c7b3eaeedc) (`patch`)
-- https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L476 (`technical-description`)
-- https://github.com/util-linux/util-linux/blob/v2.42.2/libmount/src/context_mount.c#L892 (`technical-description`)
-- https://github.com/util-linux/util-linux (`product`)
-- [VulnCheck Advisory: util-linux libmount Privilege Escalation via Failed Mount Helper](https://www.vulncheck.com/advisories/util-linux-libmount-privilege-escalation-via-failed-mount-helper) (`third-party-advisory`)
+- https://github.com/Lookyloo/PlaywrightCapture/commit/b912a04f7b190807b5e14e497048896bc5016fb9 (`patch`)
 
 ### Affected packages
 
-- `util-linux` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+util-linux+in%3Atitle+-%3E+in%3Atitle))
-  - 2.42@nixos-26.05
-  - 2.42@nixos-unstable
-Affected package maintainers: cc @numinit, @pyrox0, @andir, @balsoft
+- `python313Packages.playwrightcapture` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.playwrightcapture+in%3Atitle+-%3E+in%3Atitle))
+  - 1.36.2@nixos-26.05
+  - 1.40.0@nixos-unstable
+- `python314Packages.playwrightcapture` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.playwrightcapture+in%3Atitle+-%3E+in%3Atitle))
+  - 1.36.2@nixos-26.05
+  - 1.40.0@nixos-unstable
+Affected package maintainers: cc @fabaff
 
 # Next steps
 
@@ -76,4 +78,4 @@ Affected package maintainers: cc @numinit, @pyrox0, @andir, @balsoft
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/559817
+GitHub: https://github.com/NixOS/nixpkgs/issues/559818
