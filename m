@@ -1,19 +1,24 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpcap: revert "enable RDMA for all supported platforms"
-Date: Fri, 04 Sep 2026 14:44:24 +0000
-Message-ID: <559864.c5542125345@nixpkgs.nixlore.dev>
-In-Reply-To: <559864@nixpkgs.nixlore.dev>
-References: <559864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ddcci-driver: Fix build for kernel 7.2
+Date: Fri, 04 Sep 2026 14:44:35 +0000
+Message-ID: <559915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559864#issuecomment-5542125345
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559915
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed perl from rdma-core here: https://github.com/NixOS/nixpkgs/pull/559880
+Bot-based backport to `release-26.05`, triggered by a label in #556080.
 
-At least this problem should be solved. 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-However, rdma-core adds 8MIB to the closure of libpcap and will probably used by almost noone. So I still think it's better to not build libpcap with rdma support by default and instead introduce something like libpcapFull. Arch and Debian both do not links against rdma-core by default.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559915
+base-commit: f753728388491c4702f866be2dcad14e932a923e
