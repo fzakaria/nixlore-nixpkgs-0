@@ -1,164 +1,132 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.torch-checkpointing: init at 0.1.0
-Date: Fri, 04 Sep 2026 06:19:18 +0000
-Message-ID: <559753.patch.55fe011f541e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.torchtitan: 0.2.2 -> 0.3.0
+Date: Fri, 04 Sep 2026 06:19:19 +0000
+Message-ID: <559753.patch.9d84a06b458c@nixpkgs.nixlore.dev>
 In-Reply-To: <559753@nixpkgs.nixlore.dev>
 References: <559753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559753/commits/55fe011f541effac8e607c7703671cfd3a81045e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559753/commits/9d84a06b458c618ad3ff7f72b1dd135e670958c1
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../torch-checkpointing/default.nix           | 125 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 127 insertions(+)
- create mode 100644 pkgs/development/python-modules/torch-checkpointing/default.nix
+Diff: https://github.com/pytorch/torchtitan/compare/v0.2.2...v0.3.0
 
-diff --git a/pkgs/development/python-modules/torch-checkpointing/default.nix b/pkgs/development/python-modules/torch-checkpointing/default.nix
-new file mode 100644
-index 000000000000..3b58d592ca92
---- /dev/null
-+++ b/pkgs/development/python-modules/torch-checkpointing/default.nix
-@@ -0,0 +1,125 @@
-+{
-+  lib,
+Changelog: https://github.com/pytorch/torchtitan/releases/tag/v0.3.0
+---
+ .../python-modules/torchtitan/default.nix     | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/torchtitan/default.nix b/pkgs/development/python-modules/torchtitan/default.nix
+index 3bf24a97c2bd..f8fd8b61496a 100644
+--- a/pkgs/development/python-modules/torchtitan/default.nix
++++ b/pkgs/development/python-modules/torchtitan/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
 +  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  numpy,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -9,27 +10,31 @@
+   # dependencies
+   datasets,
+   einops,
+-  fsspec,
+   pillow,
 +  safetensors,
-+  torch,
-+  typing-extensions,
-+
-+  # tests
-+  expecttest,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "torch-checkpointing";
-+  version = "0.1.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "meta-pytorch";
-+    repo = "torch_checkpointing";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2D9iJVLPKUp5jAnqUHr/cdv0rb+mvWVr8AVkEM3qUjw=";
-+  };
-+
-+  build-system = [
-+    setuptools
++  spmd-types,
+   tensorboard,
+   tokenizers,
+-  tomli,
+   torch,
++  torch-checkpointing,
+   torchdata,
+   transformers,
+   tyro,
++  wandb,
+ 
+   # tests
+   expecttest,
++  flash-linear-attention,
+   pytestCheckHook,
+   tomli-w,
++  torchvision,
+   triton,
+   writableTmpDirAsHomeHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "torchtitan";
+-  version = "0.2.2";
++  version = "0.3.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -37,32 +42,39 @@ buildPythonPackage (finalAttrs: {
+     owner = "pytorch";
+     repo = "torchtitan";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-YXbbqNjmPBIFDRbvagHRIy5ph1pZmSerUxlqaF6f4cY=";
++    hash = "sha256-Wkhx1uGgzCLMiBDS2h7V6NVcaJYcSyDXkZkn2hUbgHE=";
+   };
+ 
+   build-system = [
+     setuptools
+   ];
+ 
++  pythonRelaxDeps = [
++    "spmd_types"
 +  ];
-+
-+  dependencies = [
-+    numpy
+   dependencies = [
+     datasets
+     einops
+-    fsspec
+     pillow
 +    safetensors
-+    torch
-+    typing-extensions
-+  ];
++    spmd-types
+     tensorboard
+     tokenizers
+-    tomli
+     torch
++    torch-checkpointing
+     torchdata
+     tyro
++    wandb
+   ];
+ 
+   pythonImportsCheck = [ "torchtitan" ];
+ 
+   nativeCheckInputs = [
+     expecttest
++    flash-linear-attention
+     pytestCheckHook
+     tomli-w
++    torchvision
+     transformers
+     triton
+     writableTmpDirAsHomeHook
+@@ -71,6 +83,13 @@ buildPythonPackage (finalAttrs: {
+   disabledTests = [
+     # Require internet access
+     "test_list_files"
 +
-+  pythonImportsCheck = [ "torch_checkpointing" ];
-+
-+  nativeCheckInputs = [
-+    expecttest
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # RuntimeError: Unexpected response from worker process: Traceback (most recent call last):
-+    # TypeError: timedout_subprocess_init_fn() takes 0 positional arguments but 2 were given
-+    "test_subprocess_initialization_timeout"
++    # Require helion, but it is broken at the moment
++    "TestHelionRoPEOverride"
 +  ]
 +  ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
-+    # aarch64-linux fails cpuinfo test, because /sys/devices/system/cpu/ does not exist in the sandbox:
-+    # RuntimeError: Failed to initialize cpuinfo!
-+    "test_write_read_multiple_dtypes"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # AttributeError: module 'os' has no attribute 'O_DIRECT'. Did you mean: 'O_CREAT'?
-+    "test_async_sequential_saves"
-+    "test_atomic_stream_write_preserves_file_after_failure"
-+    "test_atomic_stream_write_replaces_file_after_success"
-+    "test_checkpoint_write_future_state_dict"
-+    "test_checkpoint_write_sync_state_dict"
-+    "test_consolidate_hf_safetensors_balances_default_mapping_across_ranks"
-+    "test_consolidate_hf_safetensors_buffers_noncontiguous_destination_slices"
-+    "test_consolidate_hf_safetensors_can_disable_tensor_metadata_validation"
-+    "test_consolidate_hf_safetensors_converts_nested_path_at_hf_boundary"
-+    "test_consolidate_hf_safetensors_defaults_single_fqn_to_one_file"
-+    "test_consolidate_hf_safetensors_exports_plain_item_from_metadata"
-+    "test_consolidate_hf_safetensors_exports_plain_only_item"
-+    "test_consolidate_hf_safetensors_ignores_and_logs_mapping_fqns_not_in_checkpoint"
-+    "test_consolidate_hf_safetensors_ignores_unused_rank_layout"
-+    "test_consolidate_hf_safetensors_reads_contiguous_slices_into_output_buffer"
-+    "test_consolidate_hf_safetensors_uses_rank_zero_for_single_output_file"
-+    "test_consolidate_hf_safetensors_uses_replicated_metadata_for_plain_tensor"
-+    "test_consolidate_hf_safetensors_uses_replicated_metadata_for_plain_tensor"
-+    "test_consolidate_hf_safetensors_writes_to_separate_output_dir"
-+    "test_load_basic"
-+    "test_load_before_save_prepares_metadata"
-+    "test_load_full_model_from_partial_checkpoint"
-+    "test_load_returns_none"
-+    "test_load_with_metadata_manager"
-+    "test_make_async_checkpoint_saver"
-+    "test_make_sync_checkpoint_saver"
-+    "test_make_sync_checkpoint_saver_with_config_first"
-+    "test_make_sync_checkpoint_saver_with_custom_config"
-+    "test_metadata_cache_invalidation_on_structure_change"
-+    "test_metadata_file_written"
-+    "test_metadata_sent_once_to_subprocess"
-+    "test_mixed_serialization_formats"
-+    "test_multiple_saves_reuse_cached_metadata"
-+    "test_nested_dict_partial_load"
-+    "test_partial_load"
-+    "test_save_and_load_basic"
-+    "test_shared_memory_tensor_ipc"
-+    "test_write_calls_callbacks"
-+    "test_write_read_model_state_dict"
-+    "test_write_read_multiple_dtypes"
-+    "test_write_read_roundtrip_flat_tensors"
-+    "test_write_read_roundtrip_list_of_tensors"
-+    "test_write_read_roundtrip_nested_partial_target_reports_missing"
-+    "test_write_read_roundtrip_nested_tensors_no_target_returns_flat"
-+    "test_write_read_roundtrip_nested_tensors_with_target_renests"
-+    "test_write_read_with_metadata"
-+    "test_write_with_global_file_layout"
-+    "test_write_with_layout_extra_keys"
-+    "test_write_with_simple_layout"
-+    "test_write_without_callbacks"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "High-performance asynchronous checkpointing for PyTorch";
-+    homepage = "https://github.com/meta-pytorch/torch_checkpointing";
-+    changelog = "https://github.com/meta-pytorch/torch_checkpointing/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8e203f18cb48..52b2c8efa775 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20854,6 +20854,8 @@ self: super: with self; {
++    # torch._inductor.exc.InductorError: LoweringException: NotImplementedError: torch.compile on current platform is not supported for CPU.
++    "test_lora_forward"
+   ];
  
-   torch-c-dlpack-ext = callPackage ../development/python-modules/torch-c-dlpack-ext { };
+   disabledTestPaths = [
+@@ -80,6 +99,7 @@ buildPythonPackage (finalAttrs: {
  
-+  torch-checkpointing = callPackage ../development/python-modules/torch-checkpointing { };
-+
-   torch-cluster = callPackage ../development/python-modules/torch-cluster { };
- 
-   torch-einops-utils = callPackage ../development/python-modules/torch-einops-utils { };
+   meta = {
+     description = "PyTorch native platform for training generative AI models";
++    changelog = "https://github.com/pytorch/torchtitan/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/pytorch/torchtitan";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ GaetanLepage ];
