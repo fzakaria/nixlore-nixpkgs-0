@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/open-interpreter: reinit at 0.0.40
-Date: Fri, 04 Sep 2026 00:53:25 +0000
-Message-ID: <558470.merged.1788483205@nixpkgs.nixlore.dev>
-In-Reply-To: <558470@nixpkgs.nixlore.dev>
-References: <558470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] servo: 0.4.0 -> 0.5.0
+Date: Fri, 04 Sep 2026 00:55:12 +0000
+Message-ID: <558465.merged.1788483312@nixpkgs.nixlore.dev>
+In-Reply-To: <558465@nixpkgs.nixlore.dev>
+References: <558465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558470
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558465
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61cc950442bb323ed2471ecbc54eb3644fd9b6a6.
+Merged into release-26.05 as 59f89b3ee9857f80c3924ffef367761a18a5040c.
