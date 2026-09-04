@@ -1,73 +1,44 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.parsedmarc: 10.4.3 -> 11.0.1
-Date: Fri, 04 Sep 2026 15:59:27 +0000
-Message-ID: <559947.patch.085300f1d146@nixpkgs.nixlore.dev>
-In-Reply-To: <559947@nixpkgs.nixlore.dev>
-References: <559947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: fix build with pytorch 2.13
+Date: Fri, 04 Sep 2026 16:00:35 +0000
+Message-ID: <559741.c5543141441@nixpkgs.nixlore.dev>
+In-Reply-To: <559741@nixpkgs.nixlore.dev>
+References: <559741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559947/commits/085300f1d14668fb4a612120aa9d5b55dbaafbc1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559741#issuecomment-5543141441
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/parsedmarc/default.nix         | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
-index 4b6aa1e8a3a3..e96a555ca7ed 100644
---- a/pkgs/development/python-modules/parsedmarc/default.nix
-+++ b/pkgs/development/python-modules/parsedmarc/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   fetchurl,
-@@ -31,6 +32,8 @@
-   xmltodict,
- 
-   # test
-+  iana-etc,
-+  libredirect,
-   pytestCheckHook,
- }:
- 
-@@ -42,14 +45,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "parsedmarc";
--  version = "10.4.3";
-+  version = "11.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "domainaware";
-     repo = "parsedmarc";
-     tag = finalAttrs.version;
--    hash = "sha256-q5Zc0iWDBuuYfesmB2r8BeE32EmVsFPiChnXLEwX+SE=";
-+    hash = "sha256-tPGpYIKIi5TK5t4vwo/bUpVfgq4UhYW0IAn5sFYexrs=";
-   };
- 
-   postPatch = ''
-@@ -95,11 +98,15 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
-+  preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
-+    echo "nameserver 127.0.0.1" > resolv.conf
-+    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
-+      LD_PRELOAD=${libredirect}/lib/libredirect.so
-+  '';
-+
-   disabledTests = [
-     # contacts DNS servers at 1.1.1.1 and 8.8.8.8
-     "test_general_dns_settings_with_defaults"
--    "testErrorRaisedAfterRetriesExhausted"
--    "testTransientErrorIsRetried"
-     # AssertionError
-     "testWithoutAssumeUtcNaiveIsLocal"
-   ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559741 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `05b835b7d2532c7be3d7d855c6b5598fd08b5c36`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- python313Packages.kserve
+- python313Packages.torchrl
+- python313Packages.vllm
+- python314Packages.kserve
+- python314Packages.vllm
+- vllm
+
+  :x: 1 package failed to build:
+
+- python313Packages.unsloth
+
+  :white_check_mark: 5 packages built:
+
+- mistral-inference
+- python313Packages.mistral-inference
+- python313Packages.xformers
+- python314Packages.mistral-inference
+- python314Packages.xformers
