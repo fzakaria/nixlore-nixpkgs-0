@@ -1,39 +1,49 @@
 From: "sophiebsw" <sophiebsw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] perlPackages.DBIxSearchBuilder: 1.82 -> 1.85
-Date: Fri, 04 Sep 2026 01:09:19 +0000
-Message-ID: <559714.patch.e189d73b239e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] perlPackages.Badger: init at 0.16
+Date: Fri, 04 Sep 2026 01:09:20 +0000
+Message-ID: <559714.patch.18d09b3367fd@nixpkgs.nixlore.dev>
 In-Reply-To: <559714@nixpkgs.nixlore.dev>
 References: <559714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714/commits/e189d73b239ea0ec11a0a3a09c5640651170de6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714/commits/18d09b3367fd61b32a5f22e4399d784ef6013fbc
 X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/perl-packages.nix | 20 ++++++++++++++++++++
+ 1 file changed, 20 insertions(+)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dee690fcbb2d..8ecea10f4a39 100644
+index 8ecea10f4a39..e3be55c0989b 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -10492,12 +10492,12 @@ with self;
+@@ -2305,6 +2305,26 @@ with self;
      };
    };
  
--  DBIxSearchBuilder = buildPerlPackage {
-+  DBIxSearchBuilder = buildPerlPackage rec {
-     pname = "DBIx-SearchBuilder";
--    version = "1.82";
-+    version = "1.85";
-     src = fetchurl {
--      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.82.tar.gz";
--      hash = "sha256-3IDX5PRVdt4/2Ui2slD+3FAM/QCrzTC2qLLXeJV2uPE=";
-+      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-${version}.tar.gz";
-+      hash = "sha256-5iqwesIdGH5QRGkuSq2BaexO8u980ehxTrREoWpwOPc=";
-     };
-     buildInputs = [ DBDSQLite ];
-     propagatedBuildInputs = [
++  Badger = buildPerlPackage rec {
++    pname = "Badger";
++    version = "0.16";
++
++    src = fetchurl {
++      url = "mirror://cpan/authors/id/A/AB/ABW/Badger-${version}.tar.gz";
++      hash = "sha256-tL6Z4I3evcvalYONiqGvEgrB7OB71dszM1+7PzLDqqc=";
++    };
++
++    meta = {
++      changelog = "https://metacpan.org/dist/Badger/changes";
++      description = "Perl Application Programming Toolkit";
++      homepage = "https://github.com/abw/Badger";
++      license = with lib.licenses; [
++        artistic1
++        gpl1Plus
++      ];
++    };
++  };
++
+   BarcodeZBar = buildPerlPackage {
+     pname = "Barcode-ZBar";
+     version = "0.04pre";
