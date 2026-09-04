@@ -1,31 +1,35 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fzssh: add maintainer iedame
-Date: Fri, 04 Sep 2026 15:03:27 +0000
-Message-ID: <559927.patch.fd9cd3f545be@nixpkgs.nixlore.dev>
-In-Reply-To: <559927@nixpkgs.nixlore.dev>
-References: <559927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] perfetto: 58.2 -> 58.3
+Date: Fri, 04 Sep 2026 15:04:10 +0000
+Message-ID: <559912.c5542395842@nixpkgs.nixlore.dev>
+In-Reply-To: <559912@nixpkgs.nixlore.dev>
+References: <559912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559927/commits/fd9cd3f545be976d6a266cc37eb1a3aeeebd7545
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559912#issuecomment-5542395842
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fz/fzssh/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@aduh95 wants to merge this PR.
 
-diff --git a/pkgs/by-name/fz/fzssh/package.nix b/pkgs/by-name/fz/fzssh/package.nix
-index f208fa0acd7d..482ab10f5a1d 100644
---- a/pkgs/by-name/fz/fzssh/package.nix
-+++ b/pkgs/by-name/fz/fzssh/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://lib.filezilla-project.org/";
-     description = "SSH/SFTP library based on libfilezilla";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     pkgConfigModules = [ "libfzssh-client" ];
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: Enabled Auto Merge (#306934)
+
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
