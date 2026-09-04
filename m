@@ -1,19 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "gregorywaynepower" <gregorywaynepower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add zellij-no-web overwrite
-Date: Fri, 04 Sep 2026 20:08:19 +0000
-Message-ID: <558259.r5117369764@nixpkgs.nixlore.dev>
-In-Reply-To: <558259@nixpkgs.nixlore.dev>
-References: <558259@nixpkgs.nixlore.dev>
+Subject: Re: positron-bin: exports snowflake.log file into directory it is excecuted
+Date: Fri, 04 Sep 2026 20:21:00 +0000
+Message-ID: <558190.c5546010886@nixpkgs.nixlore.dev>
+In-Reply-To: <558190@nixpkgs.nixlore.dev>
+References: <558190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558259#pullrequestreview-5117369764
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558190#issuecomment-5546010886
+X-GitHub-Login: gregorywaynepower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @acuteaangle (79724236) following the successful run of `nixpkgs-review` ([Logs](https://github.com/acuteaangle/nixpkgs-review-gha/actions/runs/33913359025/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Looks like this may be fixed in https://github.com/posit-dev/publisher/pull/4373
