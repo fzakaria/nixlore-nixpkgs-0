@@ -1,40 +1,48 @@
-From: "ArcOnyx" <11323309+arconyx@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gleam: move erlang to nativeCheckInputs
-Date: Fri, 04 Sep 2026 08:51:53 +0000
-Message-ID: <559805.patch.dfa8c9d73d80@nixpkgs.nixlore.dev>
-In-Reply-To: <559805@nixpkgs.nixlore.dev>
-References: <559805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xformers: fix torch 2.13.0 compatibility
+Date: Fri, 04 Sep 2026 08:52:04 +0000
+Message-ID: <559802.c5538070455@nixpkgs.nixlore.dev>
+In-Reply-To: <559802@nixpkgs.nixlore.dev>
+References: <559802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559805/commits/dfa8c9d73d80def6d1cdfc0b64f20f8634112cb8
-X-GitHub-Login: arconyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559802#issuecomment-5538070455
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Erlang is only required for tests, not at build time.
----
- pkgs/by-name/gl/gleam/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gl/gleam/package.nix b/pkgs/by-name/gl/gleam/package.nix
-index 5bf606a2ebf3..432b248bd0a2 100644
---- a/pkgs/by-name/gl/gleam/package.nix
-+++ b/pkgs/by-name/gl/gleam/package.nix
-@@ -30,13 +30,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkg-config
--    beamPackages.erlang
-   ];
- 
-   nativeCheckInputs = [
-     # used by several tests
-     git
- 
-+    # erlang runtime is used for integration tests
-+    beamPackages.erlang
-+
-     # js runtimes used for integration tests
-     nodejs
-     bun
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559802`
+Commit: `e44571a93cd01a48d31f655d536999ce34a81d38`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- python313Packages.unsloth
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.xformers
+- python314Packages.xformers
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.xformers
+- python314Packages.xformers
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.xformers
+- python314Packages.xformers
