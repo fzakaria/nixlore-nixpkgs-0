@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go: enable strictDeps, structuredAttrs for bootstrap, use stdenvNoCC
-Date: Fri, 04 Sep 2026 17:36:39 +0000
-Message-ID: <559867.c5544253747@nixpkgs.nixlore.dev>
-In-Reply-To: <559867@nixpkgs.nixlore.dev>
-References: <559867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland2: 1.0.1 -> 1.0.2
+Date: Fri, 04 Sep 2026 17:38:01 +0000
+Message-ID: <559958.c5544270202@nixpkgs.nixlore.dev>
+In-Reply-To: <559958@nixpkgs.nixlore.dev>
+References: <559958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559867#issuecomment-5544253747
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559958#issuecomment-5544270202
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,17 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 559867 --package go.passthru.goBootstrap --package go.tests`
-Commit: `113007faa7d701df34f548789468a4b4d1046a8a`
+Command: `nixpkgs-review pr 559958`
+Commit: `b51022332fe01f0da5fb1a5d51f4272bfcef1c10`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- go.passthru.goBootstrap
-- go.tests.skopeo
-- go.tests.skopeo-bin-type
-- go.tests.uplosi
-- go.tests.uplosi-bin-type
-- go.tests.version
+- egl-wayland2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- egl-wayland2
