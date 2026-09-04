@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.free-proxy: 1.2.2 -> 1.2.3
-Date: Fri, 04 Sep 2026 19:52:11 +0000
-Message-ID: <559304.merged.1788551531@nixpkgs.nixlore.dev>
-In-Reply-To: <559304@nixpkgs.nixlore.dev>
-References: <559304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restinio: 0.7.9.1 -> 0.7.10
+Date: Fri, 04 Sep 2026 19:52:23 +0000
+Message-ID: <559503.r5117252518@nixpkgs.nixlore.dev>
+In-Reply-To: <559503@nixpkgs.nixlore.dev>
+References: <559503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559503#pullrequestreview-5117252518
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22cd3a972eddfbea24b5097c14a89384b787343c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
