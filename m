@@ -1,36 +1,30 @@
-From: "av-gal" <av-gal@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Fri, 04 Sep 2026 06:39:49 +0000
-Message-ID: <557438.rc3931536626@nixpkgs.nixlore.dev>
-In-Reply-To: <557438.patch.ea9dc6dec0c4@nixpkgs.nixlore.dev>
-References: <557438@nixpkgs.nixlore.dev> <557438.patch.ea9dc6dec0c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.256.0 -> 1.258.0
+Date: Fri, 04 Sep 2026 06:41:04 +0000
+Message-ID: <557128.c5536747283@nixpkgs.nixlore.dev>
+In-Reply-To: <557128@nixpkgs.nixlore.dev>
+References: <557128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3931536626
-X-GitHub-Login: av-gal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557128#issuecomment-5536747283
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upbrr/package.nix b/pkgs/by-name/up/upbrr/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +    '';
-> +  });
-> +
-> +  vendorHash = "sha256-fbqCCmSPfjtwyUituQ/wXvsm6Xs6QyJjvKOlpuPkr3w=";
-> +
-> +  buildInputs = [ ffmpeg ];
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
+@ereslibre wants to merge this PR.
 
-```suggestion
-  nativeCheckInputs = [ git writableTmpDirAsHomeHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ereslibre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ereslibre is a maintainer of all touched packages on the master branch.
 
-```
-
-Most of the tests are failing because the database cannot be created in `$HOME` - it looks like `go test` actually adheres to `$TMPDIR` by default - so they're fixed by adding `writableTmpDirAsHomeHook`.
-
-There are also three tests for the `commitmsgcheck` executable that are fixed by adding `git`. We could also just disable those tests instead, since I think that program is only used as a git hook during development. 
-
-The only tests that fail after this are `TestSanitizeMessagePreservesSavePathFieldOnly` and `TestOperationLoggerUsesRootSinkWithoutMutatingRootThreshold`. I'm not sure why.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
