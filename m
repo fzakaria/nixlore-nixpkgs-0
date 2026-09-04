@@ -1,13 +1,13 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexRaw: 1.43.3.10861-07dfddaeb -> 1.43.4.10903-e5521bd8c
-Date: Fri, 04 Sep 2026 17:46:40 +0000
-Message-ID: <559967.c5544362325@nixpkgs.nixlore.dev>
-In-Reply-To: <559967@nixpkgs.nixlore.dev>
-References: <559967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.caldav: 3.2.1 -> 3.3.0
+Date: Fri, 04 Sep 2026 17:57:06 +0000
+Message-ID: <559968.c5544472000@nixpkgs.nixlore.dev>
+In-Reply-To: <559968@nixpkgs.nixlore.dev>
+References: <559968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559967#issuecomment-5544362325
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559968#issuecomment-5544472000
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,17 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 559967 --checkout commit`
-Commit: `cf750c883fa964295c5e89fbc7e7705e9a4096bb`
+Command: `nixpkgs-review pr 559968`
+Commit: `4df088a32997c1e37fc8c736bce7e3a6f271e193`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 6 packages built:
 
-- plex
-- plexRaw
+- calendar-cli
+- errands
+- gtg
+- open-web-calendar
+- python313Packages.caldav
+- python314Packages.caldav
