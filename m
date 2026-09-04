@@ -1,81 +1,109 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] ocamlPackages.mirage-kv-mem: init at 4.0.1
-Date: Fri, 04 Sep 2026 14:59:03 +0000
-Message-ID: <559923.patch.e01c5432dd30@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] ocamlPackages.utcp: init at 0.0.9
+Date: Fri, 04 Sep 2026 14:59:04 +0000
+Message-ID: <559923.patch.7749925b8c16@nixpkgs.nixlore.dev>
 In-Reply-To: <559923@nixpkgs.nixlore.dev>
 References: <559923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923/commits/e01c5432dd30c6933f9bc5b5547a4530a6c524c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923/commits/7749925b8c165080fe454b439101aa69af8b7841
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/mirage-kv-mem/default.nix   | 42 +++++++++++++++++++
+ .../ocaml-modules/utcp/default.nix            | 70 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/mirage-kv-mem/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/utcp/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/mirage-kv-mem/default.nix b/pkgs/development/ocaml-modules/mirage-kv-mem/default.nix
+diff --git a/pkgs/development/ocaml-modules/utcp/default.nix b/pkgs/development/ocaml-modules/utcp/default.nix
 new file mode 100644
-index 000000000000..9c5fcb5e642c
+index 000000000000..40d2b7580f0f
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/mirage-kv-mem/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/ocaml-modules/utcp/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
 +  buildDunePackage,
 +  fetchurl,
 +  alcotest,
++  base64,
++  crowbar,
++  cstruct,
++  duration,
 +  fmt,
-+  mirage-kv,
-+  mirage-ptime,
-+  optint,
-+  ptime,
++  ipaddr,
++  ipaddr-cstruct,
++  logs,
++  lwt,
++  metrics,
++  mirage-crypto-rng,
++  mirage-mtime,
++  mirage-sleep,
++  mtime,
++  ohex,
++  randomconv,
++  tcpip,
 +}:
 +
 +buildDunePackage (finalAttrs: {
-+  pname = "mirage-kv-mem";
-+  version = "4.0.1";
++  pname = "utcp";
++  version = "0.0.9";
 +
 +  __structuredAttrs = true;
 +
++  minimalOCamlVersion = "4.13";
++
 +  src = fetchurl {
-+    url = "https://github.com/mirage/mirage-kv-mem/releases/download/v${finalAttrs.version}/mirage-kv-mem-${finalAttrs.version}.tbz";
-+    hash = "sha256-e5YRhYg3KO5LwFmi1JvnqlF3moeAkOa+MfKQPIqeXlE=";
++    url = "https://git.robur.coop/robur/utcp/releases/download/v${finalAttrs.version}/utcp-${finalAttrs.version}.tbz";
++    hash = "sha256-uJ5Aedu4Bm+mL35Ao7n3NCelb2/IIczkVKyE1yfTcQc=";
 +  };
 +
 +  propagatedBuildInputs = [
++    base64
++    cstruct
++    duration
 +    fmt
-+    mirage-kv
-+    mirage-ptime
-+    optint
-+    ptime
++    ipaddr
++    ipaddr-cstruct
++    logs
++    lwt
++    metrics
++    mirage-crypto-rng
++    mirage-mtime
++    mirage-sleep
++    mtime
++    randomconv
++    tcpip
 +  ];
 +
 +  doCheck = true;
-+  checkInputs = [ alcotest ];
++  checkInputs = [
++    alcotest
++    crowbar
++    ohex
++  ];
 +
 +  meta = {
-+    description = "MirageOS key-value store implementation in memory, not persistent";
-+    homepage = "https://github.com/mirage/mirage-kv-mem";
-+    changelog = "https://github.com/mirage/mirage-kv-mem/blob/v${finalAttrs.version}/CHANGES.md";
++    description = "Implementation of the Transmission Control Protocol in OCaml";
++    homepage = "https://github.com/robur-coop/utcp";
++    changelog = "https://github.com/robur-coop/utcp/blob/v${finalAttrs.version}/CHANGES.md";
 +    license = lib.licenses.isc;
 +    maintainers = [ lib.maintainers.stepbrobd ];
 +  };
 +})
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 59c53b065318..89a59bb53bcf 100644
+index 89a59bb53bcf..e6d36fdf17a7 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1348,6 +1348,8 @@ let
+@@ -2251,6 +2251,8 @@ let
  
-         mirage-kv = callPackage ../development/ocaml-modules/mirage-kv { };
+         uring = callPackage ../development/ocaml-modules/uring { };
  
-+        mirage-kv-mem = callPackage ../development/ocaml-modules/mirage-kv-mem { };
++        utcp = callPackage ../development/ocaml-modules/utcp { };
 +
-         mirage-logs = callPackage ../development/ocaml-modules/mirage-logs { };
+         utop = callPackage ../development/tools/ocaml/utop { };
  
-         mirage-mtime = callPackage ../development/ocaml-modules/mirage-mtime { };
+         uucd = callPackage ../development/ocaml-modules/uucd { };
