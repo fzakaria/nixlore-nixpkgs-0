@@ -1,15 +1,15 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/open-interpreter: add happysalada to maintainers
-Date: Fri, 04 Sep 2026 17:19:21 +0000
-Message-ID: <559904.merged.1788542361@nixpkgs.nixlore.dev>
-In-Reply-To: <559904@nixpkgs.nixlore.dev>
-References: <559904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.xformers: fix build with pytorch 2.13
+Date: Fri, 04 Sep 2026 17:23:11 +0000
+Message-ID: <559741.merged.1788542591@nixpkgs.nixlore.dev>
+In-Reply-To: <559741@nixpkgs.nixlore.dev>
+References: <559741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559741
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb9278a3d279620047e6698b7c7c1a7dd9ae8ba5.
+Merged into master as 1988feb3520edaf07c52be21df49a778dba3f90b.
