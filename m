@@ -1,28 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.168 -> 3.1.169
-Date: Fri, 04 Sep 2026 07:06:35 +0000
-Message-ID: <559757.c5536991912@nixpkgs.nixlore.dev>
-In-Reply-To: <559757@nixpkgs.nixlore.dev>
-References: <559757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bookstack: 26.05.3 -> 26.05.4
+Date: Fri, 04 Sep 2026 07:08:52 +0000
+Message-ID: <559768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559757#issuecomment-5536991912
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559768
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #558160.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 559757`
-Commit: `6201287e3e577f888394fce41bc316bf59285cda`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+GitHub: https://github.com/NixOS/nixpkgs/pull/559768
+base-commit: 84a519de31e10cd3d10277a21c5b8ce913b7da93
