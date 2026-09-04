@@ -1,12 +1,12 @@
 From: "sophiebsw" <sophiebsw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] perlPackages.TimeParseDate: 2015.103 -> 2026.033
-Date: Fri, 04 Sep 2026 01:09:18 +0000
-Message-ID: <559714.patch.2d6e0e36140a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] perlPackages.DBIxSearchBuilder: 1.82 -> 1.85
+Date: Fri, 04 Sep 2026 01:09:19 +0000
+Message-ID: <559714.patch.e189d73b239e@nixpkgs.nixlore.dev>
 In-Reply-To: <559714@nixpkgs.nixlore.dev>
 References: <559714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714/commits/2d6e0e36140a7c55515fda106618abbd94747b19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714/commits/e189d73b239ea0ec11a0a3a09c5640651170de6f
 X-GitHub-Login: sophiebsw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,23 +17,23 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 07c3ae530694..dee690fcbb2d 100644
+index dee690fcbb2d..8ecea10f4a39 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -37283,12 +37283,12 @@ with self;
+@@ -10492,12 +10492,12 @@ with self;
      };
    };
  
--  TimeParseDate = buildPerlPackage {
-+  TimeParseDate = buildPerlPackage rec {
-     pname = "Time-ParseDate";
--    version = "2015.103";
-+    version = "2026.033";
+-  DBIxSearchBuilder = buildPerlPackage {
++  DBIxSearchBuilder = buildPerlPackage rec {
+     pname = "DBIx-SearchBuilder";
+-    version = "1.82";
++    version = "1.85";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/M/MU/MUIR/modules/Time-ParseDate-2015.103.tar.gz";
--      hash = "sha256-LBoGI1v4EYE8qsnqqdqnGvdYZnzfewgstZhjIg/K7tE=";
-+      url = "mirror://cpan/authors/id/B/BP/BPS/Time-ParseDate-${version}.tar.gz";
-+      hash = "sha256-hGXIFGvRKdO+SkArReG5+cMG9CsPWKHlB7vb1lPyU7c=";
+-      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-1.82.tar.gz";
+-      hash = "sha256-3IDX5PRVdt4/2Ui2slD+3FAM/QCrzTC2qLLXeJV2uPE=";
++      url = "mirror://cpan/authors/id/B/BP/BPS/DBIx-SearchBuilder-${version}.tar.gz";
++      hash = "sha256-5iqwesIdGH5QRGkuSq2BaexO8u980ehxTrREoWpwOPc=";
      };
-     doCheck = false;
-     meta = {
+     buildInputs = [ DBDSQLite ];
+     propagatedBuildInputs = [
