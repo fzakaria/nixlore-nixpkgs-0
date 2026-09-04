@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GwendalBeaumont" <GwendalBeaumont@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: support aarch64-darwin
-Date: Thu, 03 Sep 2026 21:36:30 +0000
-Message-ID: <542339.merged.1788471390@nixpkgs.nixlore.dev>
-In-Reply-To: <542339@nixpkgs.nixlore.dev>
-References: <542339@nixpkgs.nixlore.dev>
+Subject: Re: texlivePackages.minted: Cannot build LaTeX pdf
+Date: Fri, 04 Sep 2026 15:09:00 +0000
+Message-ID: <542483.closed.1788534540@nixpkgs.nixlore.dev>
+In-Reply-To: <542483@nixpkgs.nixlore.dev>
+References: <542483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542339
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542483
+X-GitHub-Login: GwendalBeaumont
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3747947c9bda267f0c5694829d71a74770f65c80.
+Closed.
