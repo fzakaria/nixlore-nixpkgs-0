@@ -1,17 +1,15 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bs-manager: 1.5.6 -> 1.6.0
-Date: Fri, 04 Sep 2026 17:45:50 +0000
-Message-ID: <556190.r5116183712@nixpkgs.nixlore.dev>
-In-Reply-To: <556190@nixpkgs.nixlore.dev>
-References: <556190@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nomacs
+Date: Fri, 04 Sep 2026 18:16:57 +0000
+Message-ID: <556142.closed.1788545817@nixpkgs.nixlore.dev>
+In-Reply-To: <556142@nixpkgs.nixlore.dev>
+References: <556142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556190#pullrequestreview-5116183712
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556142
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ImSapphire <ImSapphire@users.noreply.github.com>
+Closed.
