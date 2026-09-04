@@ -1,46 +1,42 @@
-From: "Philip Johansson" <philip@phlipphlop.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qbit-manage: 4.11.0 -> 4.13.0
-Date: Fri, 04 Sep 2026 12:24:04 +0000
-Message-ID: <559875.patch.9f22d683fd95@nixpkgs.nixlore.dev>
-In-Reply-To: <559875@nixpkgs.nixlore.dev>
-References: <559875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wechat: 4.1.8.106-37335 -> 4.1.13.59-269627 for darwin; 4.1.1.4 -> 4.1.1.8 on linux
+Date: Fri, 04 Sep 2026 12:29:20 +0000
+Message-ID: <559740.c5540436434@nixpkgs.nixlore.dev>
+In-Reply-To: <559740@nixpkgs.nixlore.dev>
+References: <559740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559875/commits/9f22d683fd95b6404e8264c077bc17c7b7114088
-X-GitHub-Login: flyingpeakock
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559740#issuecomment-5540436434
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qb/qbit-manage/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qb/qbit-manage/package.nix b/pkgs/by-name/qb/qbit-manage/package.nix
-index 94186235f679..8a233bd85b98 100644
---- a/pkgs/by-name/qb/qbit-manage/package.nix
-+++ b/pkgs/by-name/qb/qbit-manage/package.nix
-@@ -8,13 +8,13 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "qbit-manage";
--  version = "4.11.0";
-+  version = "4.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "StuffAnThings";
-     repo = "qbit_manage";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3HYxrFvte38ZKcKJOW86Yp1nGvEvzmflapNkVd9hSGg=";
-+    hash = "sha256-Btj6Lavz5vcCURDKy7OTdEonTD5jwBbAwSMzK06lK3o=";
-   };
- 
-   pyproject = true;
-@@ -42,7 +42,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = [
-     "bencode.py"
--    "gitpython"
-     "humanize"
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 559740`
+Commit: [`303dfa3904bf70f1398e85305613a62356505401`](https://github.com/NixOS/nixpkgs/commit/303dfa3904bf70f1398e85305613a62356505401) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/303dfa3904bf70f1398e85305613a62356505401..pull/559740/head))
+Merge: [`32ee1edd6922ab99642c94560999ae2e9b96d377`](https://github.com/NixOS/nixpkgs/commit/32ee1edd6922ab99642c94560999ae2e9b96d377)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/33872593719/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- wechat
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- wechat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- wechat
