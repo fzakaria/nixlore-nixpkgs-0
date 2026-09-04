@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-140-unwrapped: 140.14.0esr -> 140.15.0esr
-Date: Fri, 04 Sep 2026 06:23:14 +0000
-Message-ID: <559521.c5536582292@nixpkgs.nixlore.dev>
-In-Reply-To: <559521@nixpkgs.nixlore.dev>
-References: <559521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiogram: 3.30.0 -> 3.31.0
+Date: Fri, 04 Sep 2026 06:26:16 +0000
+Message-ID: <559369.r5109847223@nixpkgs.nixlore.dev>
+In-Reply-To: <559369@nixpkgs.nixlore.dev>
+References: <559369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559521#issuecomment-5536582292
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559369#pullrequestreview-5109847223
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559758
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
