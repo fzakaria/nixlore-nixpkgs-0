@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuple: init at 3.2.0
-Date: Sun, 30 Aug 2026 01:10:41 +0000
-Message-ID: <495506.merged.1788052241@nixpkgs.nixlore.dev>
-In-Reply-To: <495506@nixpkgs.nixlore.dev>
-References: <495506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Contract for files containing secrets
+Date: Fri, 04 Sep 2026 18:01:53 +0000
+Message-ID: <495303.c5544522346@nixpkgs.nixlore.dev>
+In-Reply-To: <495303@nixpkgs.nixlore.dev>
+References: <495303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495506
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#issuecomment-5544522346
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cd98064f100b50d8bd637cfdd2c10dc2545ae52.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/modular-services-meeting-8-2026-09-04/79930/1
