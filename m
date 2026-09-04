@@ -1,49 +1,54 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pprof: 0-unstable-2026-03-02 -> 0-unstable-2026-09-03
-Date: Fri, 04 Sep 2026 10:52:08 +0000
-Message-ID: <559856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pprof: 0-unstable-2026-03-02 -> 0-unstable-2026-09-03
+Date: Fri, 04 Sep 2026 10:52:09 +0000
+Message-ID: <559856.patch.013f5f07cac6@nixpkgs.nixlore.dev>
+In-Reply-To: <559856@nixpkgs.nixlore.dev>
+References: <559856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559856/commits/013f5f07cac6c6c19dfe32a5c40f9a471c13f9a8
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to head.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559856
-base-commit: 82e56b19b0d59f04499c6ab81bd8738592b6c239
+ pkgs/by-name/pp/pprof/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/pp/pprof/package.nix b/pkgs/by-name/pp/pprof/package.nix
+index e10bfadc38f1..9448c69cfd7d 100644
+--- a/pkgs/by-name/pp/pprof/package.nix
++++ b/pkgs/by-name/pp/pprof/package.nix
+@@ -7,15 +7,17 @@
+ 
+ buildGoModule {
+   pname = "pprof";
+-  version = "0-unstable-2026-03-02";
++  version = "0-unstable-2026-09-03";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "pprof";
+-    rev = "a15ffb7f9dccb95074ad153aef0f1fcbb01e61e3";
+-    hash = "sha256-l+D7wbu+Nu8ePmDvhfDgOnu8jcn6mH9Wt3aUPOK+LsM=";
++    rev = "d6c3cb2f37ec22719bbaf5eb031d9a46635cb5b2";
++    hash = "sha256-2LflblPAds0JRZZPvxW986cgXCMV+R3qikLt9w+9vU0=";
+   };
+ 
++  __darwinAllowLocalNetworking = true;
++
+   nativeCheckInputs = [
+     libllvm
+   ];
+@@ -51,6 +53,9 @@ buildGoModule {
+       This is not an official Google product.
+     '';
+     mainProgram = "pprof";
+-    maintainers = with lib.maintainers; [ hzeller ];
++    maintainers = with lib.maintainers; [
++      hzeller
++      lromor
++    ];
+   };
+ }
