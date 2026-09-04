@@ -1,48 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] norgolith: 1.3.1 -> 1.4.0, norgolith-mcp: 1.1.0 -> 1.2.0, norgolith-plugin-sdk: 1.1.1 -> 1.2.0
-Date: Fri, 04 Sep 2026 13:55:52 +0000
-Message-ID: <559893.c5541471668@nixpkgs.nixlore.dev>
-In-Reply-To: <559893@nixpkgs.nixlore.dev>
-References: <559893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bytefetch: init at 1.0.0
+Date: Fri, 04 Sep 2026 13:56:07 +0000
+Message-ID: <559673.r5113801361@nixpkgs.nixlore.dev>
+In-Reply-To: <559673@nixpkgs.nixlore.dev>
+References: <559673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559893#issuecomment-5541471668
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559673#pullrequestreview-5113801361
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
-
-Command: `nixpkgs-review pr 559893`
-Commit: [`a0b99c4e96a032a76eebc7832752f6ebc35020db`](https://github.com/NixOS/nixpkgs/commit/a0b99c4e96a032a76eebc7832752f6ebc35020db) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0b99c4e96a032a76eebc7832752f6ebc35020db..pull/559893/head))
-Merge: [`c1d603d6826139e3725367891ce2ceb7c50a89cf`](https://github.com/NixOS/nixpkgs/commit/c1d603d6826139e3725367891ce2ceb7c50a89cf)
-
-Triggered by @Ladas552 (94762349)
-Logs: https://github.com/Ladas552/nixpkgs-review-gha/actions/runs/33879528836/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- norgolith
-- norgolith-mcp
-- norgolith-plugin-sdk
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- norgolith
-- norgolith-mcp
-- norgolith-plugin-sdk
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 3 packages built:
-
-- norgolith
-- norgolith-mcp
-- norgolith-plugin-sdk
+Hi @devcheckra1n, thanks for making your first contribution to Nixpkgs!  I left a quick question in the review below, but I also have another concern: I'm not sure this package meets the standards for being added to Nixpkgs yet.  See [Quick Start to Adding a Package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#quick-start-to-adding-a-package) for more details, but, in short, I think you should give this project a bit more time to mature and grow its userbase, and then come back to add it to Nixpkgs.  It is really cool, so you should definitely check out the [Nix User Repository](https://github.com/nix-community/NUR) in the meantime.
