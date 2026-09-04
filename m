@@ -1,15 +1,27 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htb-toolkit: drop
-Date: Fri, 04 Sep 2026 13:05:02 +0000
-Message-ID: <559786.c5540843641@nixpkgs.nixlore.dev>
-In-Reply-To: <559786@nixpkgs.nixlore.dev>
-References: <559786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: 1.1.4 -> 1.1.5
+Date: Fri, 04 Sep 2026 13:05:22 +0000
+Message-ID: <559837.c5540847934@nixpkgs.nixlore.dev>
+In-Reply-To: <559837@nixpkgs.nixlore.dev>
+References: <559837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559786#issuecomment-5540843641
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559837#issuecomment-5540847934
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs an alias
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559837 --package plakar`
+Commit: `47cffa9ba43e3ab204dcff7fea6eb47757ca08fb`
+
+---
+### `riscv64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plakar
