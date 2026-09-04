@@ -1,98 +1,30 @@
-From: "Henner Zeller" <h.zeller@acm.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perf_data_converter: 0-unstable-2026-03-10 -> 0-unstable-2026-09-02
-Date: Fri, 04 Sep 2026 10:32:02 +0000
-Message-ID: <559851.patch.0b66da58f33f@nixpkgs.nixlore.dev>
-In-Reply-To: <559851@nixpkgs.nixlore.dev>
-References: <559851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rumdl: 0.2.60 -> 0.2.64
+Date: Fri, 04 Sep 2026 10:33:18 +0000
+Message-ID: <559838.c5539199505@nixpkgs.nixlore.dev>
+In-Reply-To: <559838@nixpkgs.nixlore.dev>
+References: <559838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559851/commits/0b66da58f33fdda17338721e74f586e1f60d72f1
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559838#issuecomment-5539199505
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, switch to bazel_9, as bazel_7 is about to be deprecated.
----
- .../pe/perf_data_converter/package.nix        | 31 +++++++------------
- 1 file changed, 12 insertions(+), 19 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/pe/perf_data_converter/package.nix b/pkgs/by-name/pe/perf_data_converter/package.nix
-index d602f6b51cb0..e5987525a26f 100644
---- a/pkgs/by-name/pe/perf_data_converter/package.nix
-+++ b/pkgs/by-name/pe/perf_data_converter/package.nix
-@@ -3,7 +3,7 @@
-   stdenv,
-   buildBazelPackage,
-   fetchFromGitHub,
--  bazel_7,
-+  bazel_9,
-   jdk,
-   elfutils,
-   libcap,
-@@ -14,37 +14,29 @@ let
-   registry = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = "bazel-central-registry";
--    rev = "dc643526b97838ffe421b833dd8b9c95e71702e8";
--    hash = "sha256-SLtrNU5uEt8rRJDUdV/IaI37CujsTHLlE31l2zYoRss=";
-+    rev = "0aeaaaeee4bb913e21853a0ee0b935b2c114ae3f";
-+    hash = "sha256-OZjzzwO2+SmlhJvkTaW26gNvmZx0amCLF6e6MGJkRlI=";
-   };
- in
- buildBazelPackage {
-   pname = "perf_data_converter";
--  version = "0-unstable-2026-03-10";
-+  version = "0-unstable-2026-09-02";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "perf_data_converter";
--    rev = "e2c2da7494e1c6cb8bb343c1bb3023ee3f37ab38";
--    hash = "sha256-3YaaEQBlNenJihlEkAI3s4WyjOpWpV9rsfLyvubvfMU=";
-+    rev = "d4ea56c0c9c0c3f197e26a0161a5a0d9580d5ba7";
-+    hash = "sha256-qimXlAB4mk7TagnHWG2n+4aRX1fhtisSXFhbNvQw4UI=";
-   };
- 
--  bazel = bazel_7;
-+  bazel = bazel_9;
-   bazelFlags = [
-     "--registry"
-     "file://${registry}"
-   ];
- 
-   fetchAttrs = {
--    preInstall = ''
--      rm -rf $bazelOut/external/rules_shell~~sh_configure~local_config_shell
--    '';
--    hash =
--      {
--        aarch64-linux = "sha256-BlNTjS78QNuoiyIUFDmY5HeqIRJRVZQfrk5Y7+Q2DGo=";
--        x86_64-linux = "sha256-jOepM+Lor5RRIQEmdkwf3IJ1AAfbVq2VjMuwqjyfOio=";
--      }
--      .${system} or (throw "No hash for system: ${system}");
-+    hash = "sha256-aiKFVuOWi9/Ex+7+2L0Sb8ac9tqqVc4zRW+fLjOHtWI=";
-   };
- 
-   nativeBuildInputs = [ jdk ];
-@@ -54,8 +46,6 @@ buildBazelPackage {
-     libcap
-   ];
- 
--  removeRulesCC = false;
--
-   bazelBuildFlags = [ "-c opt" ];
-   bazelTargets = [ "src:perf_to_profile" ];
- 
-@@ -74,7 +64,10 @@ buildBazelPackage {
-     description = "Tool to convert Linux perf files to the profile.proto format used by pprof";
-     homepage = "https://github.com/google/perf_data_converter";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ hzeller ];
-+    maintainers = with lib.maintainers; [
-+      hzeller
-+      lromor
-+    ];
-     platforms = lib.platforms.linux;
-   };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
