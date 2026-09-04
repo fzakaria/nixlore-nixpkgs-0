@@ -1,12 +1,12 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] wasynth: add throw alias for deletion
-Date: Fri, 04 Sep 2026 13:33:22 +0000
-Message-ID: <559889.patch.1c7299ef12a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nailgun: add throw alias for deletion
+Date: Fri, 04 Sep 2026 13:33:23 +0000
+Message-ID: <559889.patch.20c96d927852@nixpkgs.nixlore.dev>
 In-Reply-To: <559889@nixpkgs.nixlore.dev>
 References: <559889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559889/commits/1c7299ef12a2a72fdc0302f675b63e2269453f79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559889/commits/20c96d92785229724fd7a8205fbb38411517ff9a
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,14 +17,14 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index def94a56d718..dc21e24ec08f 100644
+index dc21e24ec08f..c47c34f1309e 100644
 --- a/pkgs/top-level/aliases.nix
 +++ b/pkgs/top-level/aliases.nix
-@@ -2635,6 +2635,7 @@ mapAliases {
-   wasm3 = throw "'wasm3' has been removed as it is unmaintained upstream and has many known vulnerabilities"; # Added 2026-06-03
-   wasm-bindgen-cli = wasm-bindgen-cli_0_2_127;
-   wasm-strip = throw "'wasm-strip' has been removed due to upstream deprecation. Use 'wabt' instead."; # Added 2025-11-06
-+  wasynth = throw "'wasynth' has been removed as it was discontinued upstream."; # Added 2026-09-04
-   wavebox = throw "'wavebox' has been removed due to lack of maintenance in nixpkgs"; # Added 2025-06-24
-   wavm = throw "wavm has been removed, as it does not build with supported LLVM versions"; # Added 2025-08-10
-   wayv = throw "'wayv' has been removed as it is broken and unmaintained upstream"; # Added 2026-05-05
+@@ -1749,6 +1749,7 @@ mapAliases {
+   mysql-client = throw "mysql-client has been replaced by mariadb.client"; # Converted to throw 2025-10-26
+   n98-magerun = throw "n98-magerun doesn't support new PHP newer than 8.1"; # Added 2025-10-03
+   nagiosPluginsOfficial = throw "'nagiosPluginsOfficial' has been renamed to/replaced by 'monitoring-plugins'"; # Converted to throw 2025-10-27
++  nailgun = throw "'nailgun' has been removed as it is unmaintained upstream."; # Added 2026-09-04
+   namazu = throw "namazu has been removed, as it was broken"; # Added 2025-08-25
+   nanoblogger = throw "nanoblogger has been removed as upstream stopped development in 2013"; # Added 2025-09-10
+   nasc = throw "'nasc' has been removed as it was unmaintained and depends on deprecated webkitgtk_4_0"; # Added 2025-10-09
