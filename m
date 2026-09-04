@@ -1,24 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skggm: init at 0.2.8-unstable-2025-06-14
-Date: Fri, 04 Sep 2026 20:27:45 +0000
-Message-ID: <559907.rc3937678609@nixpkgs.nixlore.dev>
-In-Reply-To: <559907@nixpkgs.nixlore.dev>
-References: <559907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jfrog-cli: 2.120.0 -> 2.123.0
+Date: Fri, 04 Sep 2026 20:28:00 +0000
+Message-ID: <559617.r5117523359@nixpkgs.nixlore.dev>
+In-Reply-To: <559617@nixpkgs.nixlore.dev>
+References: <559617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559907#discussion_r3937678609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559617#pullrequestreview-5117523359
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nilearn/default.nix b/pkgs/development/python-modules/nilearn/default.nix
-> @@ -40,7 +40,8 @@ buildPythonPackage (finalAttrs: {
->  
->    postPatch = ''
->      substituteInPlace pyproject.toml \
-> -      --replace-fail " --template=maint_tools/templates/index.html" ""
-> +      --replace-fail " --template=maint_tools/templates/index.html" "" \
-> +      --replace-fail "scikit-learn>=1.5.0,!=1.7.0,!=1.9.0" "scikit-learn>=1.5.0,!=1.7.0"
+Approved.
 
-Why not use pythonRelaxDeps?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
