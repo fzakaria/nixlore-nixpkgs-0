@@ -1,180 +1,109 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] python3Packages.jax-cuda13-plugin: init at 0.11.1
-Date: Fri, 04 Sep 2026 20:46:18 +0000
-Message-ID: <560004.patch.b7d715330512@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] python3Packages.jax: fix cuda support with cuda 13
+Date: Fri, 04 Sep 2026 20:46:19 +0000
+Message-ID: <560004.patch.a91c686974ee@nixpkgs.nixlore.dev>
 In-Reply-To: <560004@nixpkgs.nixlore.dev>
 References: <560004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004/commits/b7d71533051237cc814172756addad0545823f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004/commits/a91c686974ee36a1a076db1faf3c9b84788cedb0
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jax-cuda13-plugin/default.nix             | 127 ++++++++++++++++++
- .../python-modules/jaxlib/prefetch.sh         |   2 +
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 131 insertions(+)
- create mode 100644 pkgs/development/python-modules/jax-cuda13-plugin/default.nix
+ .../python-modules/jax/default.nix            | 52 ++++++++++++++-----
+ 1 file changed, 40 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jax-cuda13-plugin/default.nix b/pkgs/development/python-modules/jax-cuda13-plugin/default.nix
-new file mode 100644
-index 000000000000..1cb6276bf2a2
---- /dev/null
-+++ b/pkgs/development/python-modules/jax-cuda13-plugin/default.nix
-@@ -0,0 +1,127 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchPypi,
-+  autoPatchelfHook,
-+  pypaInstallHook,
-+  wheelUnpackHook,
+diff --git a/pkgs/development/python-modules/jax/default.nix b/pkgs/development/python-modules/jax/default.nix
+index c9104a3f0458..574f841373aa 100644
+--- a/pkgs/development/python-modules/jax/default.nix
++++ b/pkgs/development/python-modules/jax/default.nix
+@@ -7,6 +7,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   cudaSupport ? config.cudaSupport,
 +  cudaPackages,
-+  python,
-+  jaxlib,
-+  jax-cuda13-pjrt,
-+}:
-+let
-+  inherit (jaxlib) version;
-+  inherit (jax-cuda13-pjrt) cudaLibPath;
-+
-+  platforms = {
-+    x86_64-linux = {
-+      name = "manylinux_2_27_x86_64";
-+      hashes = {
-+        cp312 = "sha256-2zSLkZmBC+W1OAwRObTUgC1t7G8Mpr8Z/LgYgFNB9ZA=";
-+        cp313 = "sha256-C1ebRy0AbJPOUGORCbdkhfLReJ3k4b+fAOz2eXN9Jf0=";
-+        cp314 = "sha256-6CAG8dgVLjTPUySYWk1tcKHfrSXSWzP6Qhfhh8Z9vNI=";
-+      };
+ 
+   # build-system
+   setuptools,
+@@ -20,6 +21,7 @@
+ 
+   # optional-dependencies
+   jax-cuda12-plugin,
++  jax-cuda13-plugin,
+ 
+   # tests
+   absl-py,
+@@ -69,11 +71,25 @@ buildPythonPackage (finalAttrs: {
+   ]
+   ++ lib.optionals cudaSupport finalAttrs.passthru.optional-dependencies.cuda;
+ 
+-  optional-dependencies = lib.fix (self: {
+-    cuda = [ jax-cuda12-plugin ];
+-    cuda12 = self.cuda;
+-    cuda12_local = self.cuda;
+-  });
++  optional-dependencies =
++    let
++      inherit (cudaPackages) cudaMajorVersion;
++      cuda12 = [ jax-cuda12-plugin ];
++      cuda13 = [ jax-cuda13-plugin ];
++    in
++    {
++      cuda =
++        if cudaMajorVersion == "12" then
++          cuda12
++        else if cudaMajorVersion == "13" then
++          cuda13
++        else
++          throw "Unsupported cudaPackages version (${cudaMajorVersion}). Supported versions are 12 and 13.";
++      cuda12 = cuda12;
++      cuda12_local = cuda12;
++      cuda13 = cuda13;
++      cuda13_local = cuda13;
 +    };
-+    aarch64-linux = {
-+      name = "manylinux_2_27_aarch64";
-+      hashes = {
-+        cp312 = "sha256-9udjg5/ChxzqewgrphHNOlufxQhstED7tMkgmPmxtWc=";
-+        cp313 = "sha256-TqmizXyPmKVGVCF1mZW1HntI20yopYFFvOUyYnYC2CA=";
-+        cp314 = "sha256-74XFhZxLy91yNLtvh152zfh0ElzV4eZBfJVzfUzeRNc=";
-+      };
-+    };
-+  };
-+  currentPlatform =
-+    platforms.${stdenv.hostPlatform.system}
-+      or (throw "jax-cuda13-plugin is not supported on ${stdenv.hostPlatform.system}");
-+
-+  dist = "cp${lib.replaceStrings [ "." ] [ "" ] python.pythonVersion}";
-+in
-+buildPythonPackage {
-+  pname = "jax-cuda13-plugin";
-+  inherit version;
-+  pyproject = false;
-+  __structuredAttrs = true;
-+
-+  src = fetchPypi {
-+    pname = "jax_cuda13_plugin";
-+    inherit version dist;
-+    format = "wheel";
-+    python = dist;
-+    abi = dist;
-+    platform = currentPlatform.name;
-+    hash =
-+      currentPlatform.hashes.${dist}
-+        or (throw "python${python.pythonVersion}Packages.jax-cuda12-plugin is not supported");
-+  };
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    pypaInstallHook
-+    wheelUnpackHook
-+  ];
-+
-+  # jax-cuda13-plugin looks for ptxas at runtime, e.g. with a triton kernel.
-+  # Linking into $out is the least bad solution. See
-+  # * https://github.com/NixOS/nixpkgs/pull/164176#discussion_r828801621
-+  # * https://github.com/NixOS/nixpkgs/pull/288829#discussion_r1493852211
-+  # * https://github.com/NixOS/nixpkgs/pull/375186
-+  # for more info.
-+  postInstall = ''
-+    export BINPATH="$out/${python.sitePackages}/jax_cuda13_plugin/cuda/bin"
-+    mkdir -p $BINPATH
-+    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "ptxas"} $BINPATH
-+    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "nvlink"} $BINPATH
-+  '';
-+
-+  # jax-cuda12-plugin contains shared libraries that open other shared libraries via dlopen
-+  # and these implicit dependencies are not recognized by ldd or
-+  # autoPatchelfHook. That means we need to sneak them into rpath. This step
-+  # must be done after autoPatchelfHook and the automatic stripping of
-+  # artifacts. autoPatchelfHook runs in postFixup and auto-stripping runs in the
-+  # patchPhase.
-+  preInstallCheck = ''
-+    patchelf --add-rpath "${cudaLibPath}" $out/${python.sitePackages}/jax_cuda13_plugin/*.so
-+  '';
-+
-+  dependencies = [ jax-cuda13-pjrt ];
-+
-+  pythonImportsCheck = [ "jax_cuda13_plugin" ];
-+
-+  # FIXME: there are no tests, but we need to run preInstallCheck above
-+  doCheck = true;
-+
-+  meta = {
-+    description = "JAX Plugin for CUDA13";
-+    homepage = "https://github.com/jax-ml/jax/tree/main/jax_plugins/cuda";
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    license = lib.licenses.asl20;
-+    teams = [ lib.teams.cuda ];
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    platforms = lib.attrNames platforms;
-+    problems =
-+      lib.optionalAttrs (cudaPackages.cudaMajorVersion != "13") {
-+        unsupported-cuda-version = {
-+          message = ''
-+            Incompatible cudaPackages version.
-+              - Expected: 13
-+              - Got: ${cudaPackages.cudaMajorVersion}
-+          '';
-+          kind = "broken";
-+        };
-+      }
-+      // lib.optionalAttrs (lib.versionAtLeast cudaPackages.cudnn.version "10.0") {
-+        unsupported-cudnn-version = {
-+          message = ''
-+            cudaPackages.cudnn is too new (${cudaPackages.cudnn.version}).
-+
-+            See CUDA compatibility matrix
-+            https://docs.jax.dev/en/latest/installation.html#pip-installation-nvidia-gpu-cuda-installed-locally-harder
-+          '';
-+          kind = "broken";
-+        };
-+      };
-+  };
-+}
-diff --git a/pkgs/development/python-modules/jaxlib/prefetch.sh b/pkgs/development/python-modules/jaxlib/prefetch.sh
-index 11c7caf9ea56..5269e569fdfb 100755
---- a/pkgs/development/python-modules/jaxlib/prefetch.sh
-+++ b/pkgs/development/python-modules/jaxlib/prefetch.sh
-@@ -16,6 +16,8 @@ for py in "312" "313" "314"; do
-   prefetch "$py" "aarch64-darwin" "jaxlib-bin"
-   prefetch "$py" "x86_64-linux" "jax-cuda12-plugin"
-   prefetch "$py" "aarch64-linux" "jax-cuda12-plugin"
-+  prefetch "$py" "x86_64-linux" "jax-cuda13-plugin"
-+  prefetch "$py" "aarch64-linux" "jax-cuda13-plugin"
- done
  
- for arch in "x86_64-linux" "aarch64-linux"; do
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 454689a962a7..be7fe7a0b728 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8694,6 +8694,8 @@ self: super: with self; {
+   nativeCheckInputs = [
+     absl-py
+@@ -101,13 +117,18 @@ buildPythonPackage (finalAttrs: {
+     "tests/"
+   ];
  
-   jax-cuda13-pjrt = callPackage ../development/python-modules/jax-cuda13-pjrt { };
+-  # Prevents `tests/export_back_compat_test.py::CompatTest::test_*` tests from failing on darwin with
+-  # PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/test_*.py'
+-  # See https://github.com/google/jax/blob/jaxlib-v0.4.27/jax/_src/internal_test_util/export_back_compat_test_util.py#L240-L241
+-  # NOTE: this doesn't seem to be an issue on linux
+-  preCheck = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    export TEST_UNDECLARED_OUTPUTS_DIR=$(mktemp -d)
+-  '';
++  preCheck =
++    # Prevents `tests/export_back_compat_test.py::CompatTest::test_*` tests from failing on darwin with
++    # PermissionError: [Errno 13] Permission denied: '/tmp/back_compat_testdata/test_*.py'
++    # See https://github.com/google/jax/blob/jaxlib-v0.4.27/jax/_src/internal_test_util/export_back_compat_test_util.py#L240-L241
++    # NOTE: this doesn't seem to be an issue on linux
++    lib.optionalString stdenv.hostPlatform.isDarwin ''
++      export TEST_UNDECLARED_OUTPUTS_DIR=$(mktemp -d)
++    ''
++    # Disable CUDA during tests when cudaSupport is enabled but no GPU is available
++    + lib.optionalString cudaSupport ''
++      export JAX_PLATFORMS=cpu
++    '';
  
-+  jax-cuda13-plugin = callPackage ../development/python-modules/jax-cuda13-plugin { };
+   disabledTests = [
+     # Exceeds tolerance when the machine is busy
+@@ -129,6 +150,13 @@ buildPythonPackage (finalAttrs: {
+     "test_custom_root_with_aux"
+     "testEigvalsGrad_shape"
+   ]
++  ++ lib.optionals cudaSupport [
++    # AssertionError: 'INFO' not found in "DEBUG:2026-09-05 10:11:42,262:jax._src.path:40: etils.epath was not found...
++    "test_subprocess_stderr_debug_logging"
 +
-   jax-jumpy = callPackage ../development/python-modules/jax-jumpy { };
- 
-   jax-tap = callPackage ../development/python-modules/jax-tap { };
++    # AssertionError: 'INFO' not found in 'I0905 10:11:44.349869   24500 pjrt_api.cc:119] GetPjrtApi was found for cuda at...
++    "test_subprocess_stderr_info_logging"
++  ]
+   ++ lib.optionals stdenv.hostPlatform.isx86_64 [
+     # The Mosaic GPU interpreter emulates tcgen05 MMA on the CPU backend and compares the
+     # result with `assert_array_equal`. On x86_64 the two sides contract differently and
