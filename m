@@ -1,17 +1,17 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bcachefs-tools: 1.39.2 -> 1.39.4, linuxPackages.bcachefs: support kernel 7.3
-Date: Fri, 04 Sep 2026 01:59:48 +0000
-Message-ID: <559721.r5108480922@nixpkgs.nixlore.dev>
-In-Reply-To: <559721@nixpkgs.nixlore.dev>
-References: <559721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.native-sparse-attention-pytorch: init at 0.2.3
+Date: Fri, 04 Sep 2026 02:01:04 +0000
+Message-ID: <559690.rc3930249857@nixpkgs.nixlore.dev>
+In-Reply-To: <559690.rc3930017707@nixpkgs.nixlore.dev>
+References: <559690@nixpkgs.nixlore.dev> <559690.rc3930017707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559721#pullrequestreview-5108480922
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559690#discussion_r3930249857
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
+> diff --git a/pkgs/development/python-modules/native-sparse-attention-pytorch/default.nix b/pkgs/development/python-modules/native-sparse-attention-pytorch/default.nix
 
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+hmm github ui really sucks but this is supposed to be potentially removing the line for `enabledTesetPaths`
