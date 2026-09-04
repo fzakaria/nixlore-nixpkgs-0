@@ -1,116 +1,53 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydocket: 0.24.1 -> 0.25.0
-Date: Fri, 04 Sep 2026 11:25:23 +0000
-Message-ID: <559756.c5539755109@nixpkgs.nixlore.dev>
-In-Reply-To: <559756@nixpkgs.nixlore.dev>
-References: <559756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libpcap: revert "enable RDMA for all supported platforms"
+Date: Fri, 04 Sep 2026 11:26:04 +0000
+Message-ID: <559864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559756#issuecomment-5539755109
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559864
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This reverts commit 57a48d81f4739e7545cc0994af6a704fb4bc5ec6.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The rdma-core package pulls in perl, which makes it really annoying on perlless and minimal systems. The old behaviour of having RDMA disabled by default makes the most sense to me, since most users probably never need libpcap with RDMA.
 
-Command: `nixpkgs-review pr 559756`
-Commit: `d646c2398d366c0c57eda0dbf3635ae199c897a8`
+See https://github.com/NixOS/nixpkgs/pull/524657
 
----
-### `x86_64-linux`
+## Things done
 
-  :white_check_mark: 18 packages built:
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-- ha-mcp
-- home-assistant-custom-components.ha_mcp_tools
-- mcp-nixos
-- music-assistant
-- oterm
-- pdf-mcp
-- prefect
-- python313Packages.fastmcp
-- python313Packages.ha-mcp
-- python313Packages.prefect
-- python313Packages.pydocket
-- python313Packages.pylitterbot
-- python314Packages.fastmcp
-- python314Packages.ha-mcp
-- python314Packages.prefect
-- python314Packages.pydocket
-- python314Packages.pylitterbot
-- tests.home-assistant-components.litterrobot
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- music-assistant
-
-  :white_check_mark: 17 packages built:
-
-- ha-mcp
-- home-assistant-custom-components.ha_mcp_tools
-- mcp-nixos
-- oterm
-- pdf-mcp
-- prefect
-- python313Packages.fastmcp
-- python313Packages.ha-mcp
-- python313Packages.prefect
-- python313Packages.pydocket
-- python313Packages.pylitterbot
-- python314Packages.fastmcp
-- python314Packages.ha-mcp
-- python314Packages.prefect
-- python314Packages.pydocket
-- python314Packages.pylitterbot
-- tests.home-assistant-components.litterrobot
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 15 packages built:
-
-- ha-mcp
-- mcp-nixos
-- oterm
-- pdf-mcp
-- prefect
-- python313Packages.fastmcp
-- python313Packages.ha-mcp
-- python313Packages.prefect
-- python313Packages.pydocket
-- python313Packages.pylitterbot
-- python314Packages.fastmcp
-- python314Packages.ha-mcp
-- python314Packages.prefect
-- python314Packages.pydocket
-- python314Packages.pylitterbot
-
----
-
-music-assistant
-<pre>
-tests/providers/smart_fades/test_provider.py::test_digital_silence_yields_finite_spectral_centroid
-  /nix/store/wrba9iw633j41rwwa6cd10dvjxv5cqhx-python3.14-torch-2.13.0/lib/python3.14/site-packages/torch/ao/quantization/quantize.py:570: DeprecationWarning: torch.ao.quantization is deprecated and will be removed in 2.10.
-  For migrations of users:
-  1. Eager mode quantization (torch.ao.quantization.quantize, torch.ao.quantization.quantize_dynamic), please migrate to use torchao eager mode quantize_ API instead
-  2. FX graph mode quantization (torch.ao.quantization.quantize_fx.prepare_fx,torch.ao.quantization.quantize_fx.convert_fx, please migrate to use torchao pt2e quantization API instead (prepare_pt2e, convert_pt2e)
-  3. pt2e quantization has been migrated to torchao (https://github.com/pytorch/ao/tree/main/torchao/quantization/pt2e)
-  see https://github.com/pytorch/ao/issues/2259 for more details
-    convert(model, mapping, inplace=True)
-
-tests/providers/smart_fades/test_provider.py::test_digital_silence_yields_finite_spectral_centroid
-  /nix/store/wrba9iw633j41rwwa6cd10dvjxv5cqhx-python3.14-torch-2.13.0/lib/python3.14/site-packages/torch/ao/nn/quantized/modules/utils.py:72: UserWarning: torch.quantize_per_tensor, torch.quantize_per_channel and other quantized tensor creation functions that produce tensors with dtype torch.quint8, torch.qint8, and torch.qint32 are deprecated and will be removed in a future PyTorch release. Please see https://github.com/pytorch/pytorch/issues/184982 for more information. (Triggered internally at /build/pytorch/aten/src/ATen/quantized/Quantizer.cpp:111.)
-    qweight = torch.quantize_per_tensor(
-
--- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
---------------------------- snapshot report summary ----------------------------
-47 snapshots passed.
-=========================== short test summary info ============================
-ERROR tests/providers/smart_fades/test_provider.py::test_digital_silence_yields_finite_spectral_centroid - RuntimeError: failed to initialize QNNPACK
-= 3271 passed, 7 skipped, 6 deselected, 4 warnings, 1 error in 233.73s (0:03:53) =</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/559864
+base-commit: 63a33247b72babc8ba9d69ad397f9ec4a88aed9d
