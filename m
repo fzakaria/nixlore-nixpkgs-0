@@ -1,21 +1,49 @@
-From: "nirvdrum" <nirvdrum@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastmail-desktop: 1.4.0 -> 1.7.0 (linux), 1.7.1 (darwin)
-Date: Fri, 04 Sep 2026 01:59:42 +0000
-Message-ID: <544808.c5534596574@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 04:32:10 +0000
+Message-ID: <544808.c5535683603@nixpkgs.nixlore.dev>
 In-Reply-To: <544808@nixpkgs.nixlore.dev>
 References: <544808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544808#issuecomment-5534596574
-X-GitHub-Login: nirvdrum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544808#issuecomment-5535683603
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Rewrite the commit message by hand, wrap it, make it concise. Having a huge LLM written commit message is disrespectful to all the human readers and maintainers IMO.
+> given I https://github.com/NixOS/nixpkgs/pull/550556#issuecomment-5480470355 that neither the code comment nor the commit message are LLM-generated.
 
-@supermarin This is rather frustrating, given I [already informed you](https://github.com/NixOS/nixpkgs/pull/550556#issuecomment-5480470355) that neither the code comment nor the commit message are LLM-generated. I appreciate that you don't like that level of detail and would have preferred if I wrote it for 80 column terminals and, honestly, that's fine. But insisting that: a) it is LLM-generated; and b) that I'm disrespecting other humans by writing a detailed message, is insulting. I spent a good chunk of a weekend figuring out what the source of the crash was. I think the cause is non-obvious. What you're claiming is disrespectful was my attempt at saving anyone else from having to make that same time investment. I've contributed to many projects and I always appreciate the ones with a detailed history and useful code comments. Most of my contentious LLM usage was trying to figure out why this undocumented derivation was doing what it was doing so I didn't inadvertently break anything.
+The reply in question:
 
-In any event, I really don't know what's going on here. It's been over a month since I opened my PR. I appreciate that people have lives and we're all volunteers, and I've been doing OSS for 25+ years, so I try not to be pushy. But, my PR solved the crashing problem that this PR did not. You indicated it worked for you and that he code was considerably simpler than what this PR was doing. Despite that, I've heard nothing from @nekowinston throughout this process, but seemingly need their approval for anyone to merge #550556. The _fastmail-desktop_ package has been unusable [since ~2026-07-22](https://github.com/NixOS/nixpkgs/issues/544729); there appears to be no urgency in fixing the issue.
+> @supermarin Fair enough. I tend to be thorough in both code comments and commit messages, particularly when subtle system effects can lull you into a false sense of security. I guess that's less common than I realized, given you're not the first person to assume a detailed message was bot-generated. But, I don't like attaching my name to text I didn't write. And I don't like how LLM-generated messages do hard-wrapping of commit messages.
 
-Fastmail just released ~1.7.0~ 1.7.1, which means this will be the ~third~ fourth version I need to update my PR to support and re-validate everything works properly. I've sunk a fair bit of time into this (both code and addressing comments and corresponding with Fastmail about a potential package archive) and I have zero indication the only maintainer is going to engage with any of that work. And to top it off, I've had my professional integrity questioned. Given all that, I'm going step away from this one. There are less aggravating ways for me to donate my time. Unfortunately, I had another _fastmail-desktop_ PR queued up, but I was waiting to see what the dev process was like. I'll file an issue instead.
+I apologize if my comments and code review sounded accusatory. I have misread your reply and understood that it was LLM generated (commit body pasted below for context).
+
+commit body
+```
+fastmail-desktop: 1.4.0 -> 1.6.0
+Fastmail unpublished the 1.4.0 release, so the previous download URLs now return 404 and the package could no longer be built. The update script was run against the current latest metadata, which points to 1.6.0 for all three platforms, and the new hashes were verified against the published latest-linux.yml, latest-linux-arm64.yml, and latest-mac.yml manifests.
+
+The 1.6.0 AppImages no longer bundle the musl variants of sharp, so the preFixup hook that removed them is no longer needed.
+
+The bundled sharp libraries can also no longer be rewritten with patchelf, which means autoPatchelfHook has to go. Its _init routine lives at file offset 0x25c in libvips-cpp, inside the region patchelf overwrites when it relocates the string table, and the rewritten library segfaults when electron loads it.
+
+Dropping the hook on its own would leave sharp unable to load at all. The libraries find each other through $ORIGIN-relative runpaths and pick up libgcc_s and glibc from electron, but nothing supplies libstdc++: electron does not link it, and while electron's own libstdc++ directory appears in its DT_RUNPATH, the loader does not consult a RUNPATH when resolving the dependencies of a dlopen'd object. Loading sharp therefore failed with "ERR_DLOPEN_FAILED: libstdc++.so.6: cannot open shared object file". The failure was quiet, because the app's sharp-shim.js catches it and carries on with image processing disabled, but it also reported the error to Fastmail's Sentry on every launch.
+
+Passing the libstdc++ directory through LD_LIBRARY_PATH in the wrapper resolves the dependency without touching the libraries, so sharp loads and libvips-cpp stays intact.
+
+Assisted-by: opencode-zen/deepseek-v4-flash-free
+Assisted-by: Claude Code/claude-opus-5
+```
+I have advocated for your PR to get in, reached out in Matrix a couple of times and tried to get @nekowinston attention on this. The commit body stretches out to 689 cols and I think asking to tidy it up is not completely unreasonable.
+
+I'm also sorry that your first nixpkgs contribution went this way.
+It usually moves much faster, and there's [Discourse](https://discourse.nixos.org/) and #review-requests:nixos.org on [matrix](https://matrix.to/#/#space:nixos.org) that are both pretty active channels if you get stuck like this.
+
+I encourage you to reopen the PR and get this in.
+If you give it another shot and [add yourself as a maintainer](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/fa/fastmail-desktop/package.nix#L25) things will move fast for subsequent updates.
+
+I wouldn't waste any more time keeping your PR up to date with Fastmail releases until you get a response from @nekowinston or someone else from nixpkgs with an action item and a path moving forward. Then a version bump should be a pretty fast follow up.
+
+In any case thank you for working on this and providing a great fix for the issue.
