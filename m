@@ -1,17 +1,17 @@
-From: "evysgarden" <evysgarden@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-image: 3.4.4 -> 3.4.6
-Date: Fri, 04 Sep 2026 07:02:38 +0000
-Message-ID: <559709.r5110145174@nixpkgs.nixlore.dev>
-In-Reply-To: <559709@nixpkgs.nixlore.dev>
-References: <559709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fastpotify: init at 0.7.1
+Date: Fri, 04 Sep 2026 07:05:23 +0000
+Message-ID: <559639.c5536979189@nixpkgs.nixlore.dev>
+In-Reply-To: <559639@nixpkgs.nixlore.dev>
+References: <559639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559709#pullrequestreview-5110145174
-X-GitHub-Login: evysgarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559639#issuecomment-5536979189
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: evysgarden <evysgarden@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7507
