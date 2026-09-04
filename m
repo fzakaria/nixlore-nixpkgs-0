@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hakan-demirli" <hakan-demirli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-config-inspect: 0-unstable-2026-07-09 -> 0-unstable-2026-09-04
-Date: Fri, 04 Sep 2026 22:06:13 +0000
-Message-ID: <560019.patch.53fa370d168d@nixpkgs.nixlore.dev>
-In-Reply-To: <560019@nixpkgs.nixlore.dev>
-References: <560019@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.inline-snapshot: skip documentation tests
+Date: Fri, 04 Sep 2026 22:08:07 +0000
+Message-ID: <560020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560019/commits/53fa370d168da74d40b2b8e0fccfae31228d3875
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560020
+X-GitHub-Login: hakan-demirli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 62774bf56e5f9443d8ff4dba9f39759e5f250e9a)
----
- pkgs/by-name/te/terraform-config-inspect/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`tests/test_docs.py` re-renders the project's docs and asserts only on python `3.12`:
+https://github.com/15r10nk/inline-snapshot/blob/0.34.2/tests/test_docs.py#L261-L264
 
-diff --git a/pkgs/by-name/te/terraform-config-inspect/package.nix b/pkgs/by-name/te/terraform-config-inspect/package.nix
-index 073b95d91a27..453f6fbb4870 100644
---- a/pkgs/by-name/te/terraform-config-inspect/package.nix
-+++ b/pkgs/by-name/te/terraform-config-inspect/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule {
-   pname = "terraform-config-inspect";
--  version = "0-unstable-2026-07-09";
-+  version = "0-unstable-2026-09-04";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "terraform-config-inspect";
--    rev = "2fb54c236733ee65ee877105d595c124c993c64d";
--    hash = "sha256-f8DyPP0XhOlgVdp0yjjFVyjaO2+ypfMfEEv6lwA8u3M=";
-+    rev = "75d64de68c31445dbe4ee8308350e0b6dda1571d";
-+    hash = "sha256-Pl4SFKIK7Tw4syism7nFpM/cBzktZxBRo2C8JNzTfdY=";
-   };
- 
-   vendorHash = "sha256-iYrSk9JqxvhYSJuSv/nhZep41gRr644ZzGFWXMGQgyc=";
+This breaks ceph, which pins python312.
+Because, nixpkgs has black 26.5.1 and it has different multiline string handling.
+https://github.com/psf/black/blob/26.5.1/CHANGES.md#L158-L173
+
+Downgrading only black to 25.1.0, with these tests enabled, makes it pass.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560020
+base-commit: 451195a01ef08edce1be0848274e3f94c92b2d6e
