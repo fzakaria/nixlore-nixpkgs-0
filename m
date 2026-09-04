@@ -1,21 +1,15 @@
-From: "eBardieCt" <eBardieCt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/wpa_supplicant: Broken EAP-TLS though wpa_supplicant
-Date: Fri, 04 Sep 2026 12:55:51 +0000
-Message-ID: <480355.c5540738226@nixpkgs.nixlore.dev>
-In-Reply-To: <480355@nixpkgs.nixlore.dev>
-References: <480355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioimaplib: patch tests for Python 3.14
+Date: Fri, 04 Sep 2026 16:00:20 +0000
+Message-ID: <480424.c5543138048@nixpkgs.nixlore.dev>
+In-Reply-To: <480424@nixpkgs.nixlore.dev>
+References: <480424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/480355#issuecomment-5540738226
-X-GitHub-Login: eBardieCt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/480424#issuecomment-5543138048
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating the SSID config in the tray GUI's "Edit connections…" window to change the file's location?
-
-Wondering why you're still seeing the same problem? 
-
-Make sure you don't have one or more duplicate entries in the list and that you are actually updating the one that NM is actually using.
-
-When I say "you"/"you're", obviously I mean "I"/"I'm" 😆
+FYI, the tests fail again.
