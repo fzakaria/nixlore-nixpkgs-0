@@ -1,27 +1,17 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Fri, 04 Sep 2026 11:07:25 +0000
-Message-ID: <557438.rc3933398243@nixpkgs.nixlore.dev>
-In-Reply-To: <557438.patch.ea9dc6dec0c4@nixpkgs.nixlore.dev>
-References: <557438@nixpkgs.nixlore.dev> <557438.patch.ea9dc6dec0c4@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 11:07:55 +0000
+Message-ID: <557438.r5112168056@nixpkgs.nixlore.dev>
+In-Reply-To: <557438@nixpkgs.nixlore.dev>
+References: <557438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#discussion_r3933398243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#pullrequestreview-5112168056
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/up/upbrr/package.nix b/pkgs/by-name/up/upbrr/package.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +  };
-> +
-> +  patches = [
-> +    # One of the tests that is executed checks path redaction from the logs,
-> +    # and expects TMPDIR to be in /tmp. Since nix sets it inside the nix build,
-> +    # we need to fix it to be able to execute those tests during the build.
-> +    # This patch corresponds to the upstream PR
-> +    # https://github.com/autobrr/upbrr/pull/431 which fixs this.
+Approved.
 
-FYI: we usually only link to the PR.
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
