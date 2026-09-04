@@ -1,51 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.parsedmarc: 10.4.3 -> 11.0.1
-Date: Fri, 04 Sep 2026 15:59:26 +0000
-Message-ID: <559947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.parsedmarc: 10.4.3 -> 11.0.1
+Date: Fri, 04 Sep 2026 15:59:27 +0000
+Message-ID: <559947.patch.085300f1d146@nixpkgs.nixlore.dev>
+In-Reply-To: <559947@nixpkgs.nixlore.dev>
+References: <559947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559947/commits/085300f1d14668fb4a612120aa9d5b55dbaafbc1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/domainaware/parsedmarc/releases/tag/11.0.1
-
-Addresses #559762 for `master`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559947
-base-commit: 87dda569b9f174d6dffd460ba44b5d998a4635c4
+ .../python-modules/parsedmarc/default.nix         | 15 +++++++++++----
+ 1 file changed, 11 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/parsedmarc/default.nix b/pkgs/development/python-modules/parsedmarc/default.nix
+index 4b6aa1e8a3a3..e96a555ca7ed 100644
+--- a/pkgs/development/python-modules/parsedmarc/default.nix
++++ b/pkgs/development/python-modules/parsedmarc/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   fetchurl,
+@@ -31,6 +32,8 @@
+   xmltodict,
+ 
+   # test
++  iana-etc,
++  libredirect,
+   pytestCheckHook,
+ }:
+ 
+@@ -42,14 +45,14 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "parsedmarc";
+-  version = "10.4.3";
++  version = "11.0.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "domainaware";
+     repo = "parsedmarc";
+     tag = finalAttrs.version;
+-    hash = "sha256-q5Zc0iWDBuuYfesmB2r8BeE32EmVsFPiChnXLEwX+SE=";
++    hash = "sha256-tPGpYIKIi5TK5t4vwo/bUpVfgq4UhYW0IAn5sFYexrs=";
+   };
+ 
+   postPatch = ''
+@@ -95,11 +98,15 @@ buildPythonPackage (finalAttrs: {
+     pytestCheckHook
+   ];
+ 
++  preCheck = lib.optionalString stdenv.hostPlatform.isLinux ''
++    echo "nameserver 127.0.0.1" > resolv.conf
++    export NIX_REDIRECTS=/etc/protocols=${iana-etc}/etc/protocols:/etc/resolv.conf=$(realpath resolv.conf) \
++      LD_PRELOAD=${libredirect}/lib/libredirect.so
++  '';
++
+   disabledTests = [
+     # contacts DNS servers at 1.1.1.1 and 8.8.8.8
+     "test_general_dns_settings_with_defaults"
+-    "testErrorRaisedAfterRetriesExhausted"
+-    "testTransientErrorIsRetried"
+     # AssertionError
+     "testWithoutAssumeUtcNaiveIsLocal"
+   ];
