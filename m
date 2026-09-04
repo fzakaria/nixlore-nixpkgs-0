@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lessc: 4.9.0 -> 4.9.1
-Date: Fri, 04 Sep 2026 02:50:50 +0000
-Message-ID: <559733.patch.0bb6b341e6e2@nixpkgs.nixlore.dev>
-In-Reply-To: <559733@nixpkgs.nixlore.dev>
-References: <559733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html2pdf: 0.8.3 -> 0.9.0
+Date: Fri, 04 Sep 2026 02:55:43 +0000
+Message-ID: <559656.merged.1788490543@nixpkgs.nixlore.dev>
+In-Reply-To: <559656@nixpkgs.nixlore.dev>
+References: <559656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559733/commits/0bb6b341e6e2b100c39b42f3e35188ab0c7aa955
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559656
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lessc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/le/lessc/package.nix b/pkgs/by-name/le/lessc/package.nix
-index 3d802d510a13..cd2909a92b20 100644
---- a/pkgs/by-name/le/lessc/package.nix
-+++ b/pkgs/by-name/le/lessc/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lessc";
--  version = "4.9.0";
-+  version = "4.9.1";
- 
-   src = fetchFromGitHub {
-     owner = "less";
-     repo = "less.js";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-VP2W0aU1ml+wO5aGVeLP7vAaBXB5xIJ0ko3+l4lAOBg=";
-+    hash = "sha256-kRhXqmClUyz+W42qXaeBZ2rJXyjZbYl+sxqLGOg5I3Q=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+Merged into master as e5ead30d0824debba629dcf0720abeddee57b7d6.
