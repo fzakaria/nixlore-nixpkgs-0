@@ -1,51 +1,34 @@
-From: "aisk" <aisk@users.noreply.github.com>
+From: "An Long" <aisk1988@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pick: update repository owner
-Date: Fri, 04 Sep 2026 12:10:28 +0000
-Message-ID: <559874@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add aisk
+Date: Fri, 04 Sep 2026 12:10:29 +0000
+Message-ID: <559874.patch.fa1394d9fe9f@nixpkgs.nixlore.dev>
+In-Reply-To: <559874@nixpkgs.nixlore.dev>
+References: <559874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559874
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559874/commits/fa1394d9fe9f062a594062e7f98f04e9ab650239
 X-GitHub-Login: aisk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `pick` upstream repository was transferred from `wong2` to `aisk` (me). https://github.com/wong2/pick now redirects there.
-
-This updates the owner, homepage and changelog URLs accordingly. The source hash is unchanged since the contents are identical. Also adds `aisk`, the current upstream maintainer, to the package's maintainer list.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559874
-base-commit: f6ebd9db42133173345dd481ed126748d0fe0192
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2eedf99c2311..258ef6b05700 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -967,6 +967,11 @@
+     githubId = 44871469;
+     name = "Etienne Wodey";
+   };
++  aisk = {
++    github = "aisk";
++    githubId = 699636;
++    name = "An Long";
++  };
+   aither64 = {
+     email = "aither@havefun.cz";
+     github = "aither64";
