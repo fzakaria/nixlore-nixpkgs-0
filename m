@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "brokenpip3" <brokenpip3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-latest: 154.0 -> 155.0
-Date: Fri, 04 Sep 2026 16:18:20 +0000
-Message-ID: <559020.merged.1788538700@nixpkgs.nixlore.dev>
-In-Reply-To: <559020@nixpkgs.nixlore.dev>
-References: <559020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bats-assert: 2.1.0 -> 2.2.4
+Date: Fri, 04 Sep 2026 16:29:21 +0000
+Message-ID: <559030.r5115554679@nixpkgs.nixlore.dev>
+In-Reply-To: <559030@nixpkgs.nixlore.dev>
+References: <559030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559020
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559030#pullrequestreview-5115554679
+X-GitHub-Login: brokenpip3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next-26.05 as 98fe1acb628db9d24ac29050a9c4f47db7a6070e.
+Approved.
+
+Reviewed-by: brokenpip3 <brokenpip3@users.noreply.github.com>
