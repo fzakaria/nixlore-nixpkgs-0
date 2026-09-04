@@ -1,30 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drupal: 11.4.5 -> 11.4.6
-Date: Fri, 04 Sep 2026 21:02:38 +0000
-Message-ID: <559850.c5546413890@nixpkgs.nixlore.dev>
-In-Reply-To: <559850@nixpkgs.nixlore.dev>
-References: <559850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/btrfs: refactor autoScrub services
+Date: Fri, 04 Sep 2026 21:06:15 +0000
+Message-ID: <559627.rc3937883908@nixpkgs.nixlore.dev>
+In-Reply-To: <559627.rc3936210679@nixpkgs.nixlore.dev>
+References: <559627@nixpkgs.nixlore.dev> <559627.rc3936210679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559850#issuecomment-5546413890
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559627#discussion_r3937883908
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OulipianSummer wants to merge this PR.
+> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+> @@ -149,66 +149,117 @@ in
+> [...]
+> -        listToAttrs (map scrubService cfgScrub.fileSystems);
+> +        # prevent problems with MemoryDenyWriteExecute
+> +        environment.PYTHON_JIT = "0";
+> +
+> +        unitConfig.RequiresMountsFor = "%f";
+> +
+> +        serviceConfig =
+> +          let
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: OulipianSummer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: OulipianSummer is a maintainer of all touched packages on the master branch.
+I disagree with silently skipping the service if the path to scrub is missing.
+Also, `RequiresMountsFor` can be used with device files, it just ensures `/dev` is mounted, leaving the mounting of the actual filesystem to the user.
+Maybe @cvengler can express her opinion on the matter.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Since I forgot about scrubbing device files I added them to the tests and adjusted the sandbox settings.
