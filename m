@@ -1,82 +1,49 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gshogi: drop
-Date: Fri, 04 Sep 2026 08:05:44 +0000
-Message-ID: <559789.patch.d6200775be46@nixpkgs.nixlore.dev>
-In-Reply-To: <559789@nixpkgs.nixlore.dev>
-References: <559789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasynth: drop
+Date: Fri, 04 Sep 2026 08:06:01 +0000
+Message-ID: <559790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559789/commits/d6200775be464620cab1a8926538b7a6ffdaf3b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559790
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream declared it no longer developed: https://github.com/johncheetham/gshogi
----
- pkgs/by-name/gs/gshogi/package.nix | 56 ------------------------------
- 1 file changed, 56 deletions(-)
- delete mode 100644 pkgs/by-name/gs/gshogi/package.nix
+Upstream discontinued it in favor of Spider: https://github.com/SovereignSatellite/Wasynth
 
-diff --git a/pkgs/by-name/gs/gshogi/package.nix b/pkgs/by-name/gs/gshogi/package.nix
-deleted file mode 100644
-index 81c7d0f55490..000000000000
---- a/pkgs/by-name/gs/gshogi/package.nix
-+++ /dev/null
-@@ -1,56 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  gobject-introspection,
--  gtk3,
--  python3,
--  wrapGAppsHook3,
--}:
--
--python3.pkgs.buildPythonApplication (finalAttrs: {
--  pname = "gshogi";
--  version = "0.5.1";
--  pyproject = true;
--
--  src = fetchFromGitHub {
--    owner = "johncheetham";
--    repo = "gshogi";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-EPOIYPSFAhilxuZeYfuZ4Cd29ReJs/E4KNF5/lyzbxs=";
--  };
--
--  doCheck = false; # no tests available
--
--  buildInputs = [
--    gtk3
--  ];
--
--  nativeBuildInputs = [
--    wrapGAppsHook3
--    gobject-introspection
--  ];
--
--  build-system = with python3.pkgs; [
--    setuptools
--  ];
--
--  dependencies = with python3.pkgs; [
--    pygobject3
--    pycairo
--  ];
--
--  dontWrapGApps = true;
--
--  preFixup = ''
--    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
--  '';
--
--  meta = {
--    homepage = "http://johncheetham.com/projects/gshogi/";
--    description = "Graphical implementation of the Shogi board game, also known as Japanese Chess";
--    mainProgram = "gshogi";
--    license = lib.licenses.gpl3Plus;
--    platforms = lib.platforms.linux;
--    maintainers = [ ];
--  };
--})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/559790
+base-commit: b35ad39a6a1c37704da808c7e14df7c113c872f5
