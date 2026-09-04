@@ -1,20 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mutter, gnome-shell: enable tests
-Date: Fri, 04 Sep 2026 11:15:39 +0000
-Message-ID: <559861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-media-driver: 26.2.4 -> 26.3.3
+Date: Fri, 04 Sep 2026 11:17:45 +0000
+Message-ID: <559683.c5539670938@nixpkgs.nixlore.dev>
+In-Reply-To: <559683@nixpkgs.nixlore.dev>
+References: <559683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559861
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559683#issuecomment-5539670938
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both `mutter` and `gnome-shell` have their tests disabled at the moment. We should probably enable them or  make them runable via `passthru.tests`.
-
-@NixOS/gnome 
-
-(There might be more critical components we should check).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/559861
+That is not a proper release tagged as the latest release https://github.com/intel/media-driver/releases/tag/intel-media-26.2.4
