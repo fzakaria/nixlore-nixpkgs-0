@@ -1,43 +1,42 @@
 From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] multiple-outputs.sh: Fix propagatedBuildOutputs and structuredAttrs
-Date: Fri, 04 Sep 2026 13:45:01 +0000
-Message-ID: <553979.c5541335195@nixpkgs.nixlore.dev>
+Date: Fri, 04 Sep 2026 13:49:20 +0000
+Message-ID: <553979.c5541387209@nixpkgs.nixlore.dev>
 In-Reply-To: <553979@nixpkgs.nixlore.dev>
 References: <553979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979#issuecomment-5541335195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979#issuecomment-5541387209
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Once again, gnucobol fails to compile, this time because of a Harfbuzz build failure:
+```
+219/221 shape+aots - harfbuzz:aots                                            OK              0.69s   800 subtests passed
+220/221 shape+text-rendering-tests - harfbuzz:text-rendering-tests            OK              0.70s   870 subtests passed
+▶ 221/221 - util/hb-shape /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/fonts/HarfBust.ttf --unicodes U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+0073,U+0074 --shaper=coretext --face-loader=ot --font-funcs=coretext --verify --unsafe-to-concat --safe-to-insert-tatweel FAIL
+221/221 shape+in-house - harfbuzz:in-house                                    FAIL            1.68s   7237/7238 subtests passed
+>>> MALLOC_PERTURB_=23 MSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 LD_LIBRARY_PATH=/nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/build/src MESON_TEST_ITERATION=1 ASAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1 DYLD_LIBRARY_PATH=/nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/build/src UBSAN_OPTIONS=halt_on_error=1:abort_on_error=1:print_summary=1:print_stacktrace=1 /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/run-tests.py util/hb-shape /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/aat-morx.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/aat-trak.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/arabic-fallback-shaping.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/arabic-feature-order.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/arabic-like-joining.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/arabic-mark-order.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/arabic-normalization.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/arabic-phags-pa.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/arabic-stch.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/automatic-fractions.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/cluster.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/collections.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/color-fonts.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/context-matching.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/coretext.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/cursive-positioning.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/default-ignorables.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/digits.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/directwrite.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/emoji.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/emoji-clusters.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/fallback-positioning.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/glyph-props-no-gdef.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/hangul-jamo.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/harfbust.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/hebrew-diacritics.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/hyphens.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-consonant-with-stacker.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-decompose.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-feature-order.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-init.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-joiner-candrabindu.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-joiners.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-malayalam-dot-reph.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-misc.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-old-spec.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-pref-blocking.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-script-extensions.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-special-cases.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-syllable.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/indic-vowel-letter-spoofing.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/item-context.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/kbts.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/kern-format2.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/khmer-mark-order.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/khmer-misc.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/language-tags.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/ligature-id.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/macos.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/mark-attachment.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/mark-filtering-sets.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/mongolian-variation-selector.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/myanmar-misc.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/myanmar-syllable.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/myanmar-zawgyi.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/nested-mark-filtering-sets.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/none-directional.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/positioning-features.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/per-script-kern-fallback.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/rand.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/reverse-sub.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/rotation.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/sara-am.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/simple.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/sinhala.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/spaces.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/synthetic.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/tibetan-contractions-1.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/tibetan-contractions-2.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/tibetan-vowels.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/tt-kern-gpos.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/uniscribe.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/unsafe-to-concat.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/use-indic3.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/use-javanese.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/use-marchen.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/use-syllable.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/use-vowel-letter-spoofing.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/use.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/use.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/variation-selectors.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/variations.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/variations-rvrn.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/vertical.tests /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/zero-width-marks.tests
+ ✀
+stderr:
+   ---
+   test_file: "/nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/tests/harfbust.tests"
+   cmd: "util/hb-shape /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/test/shape/data/in-house/fonts/HarfBust.ttf --unicodes U+0048,U+0061,U+0072,U+0066,U+0042,U+0075,U+0073,U+0074 --shaper=coretext --face-loader=ot --font-funcs=coretext --verify --unsafe-to-concat --safe-to-insert-tatweel"
+   actual:   "[harfbuzz=0+1671]"
+   expected: "[H=0+1022|a=1+990|r=2+710|f=3+574|B=4+980|u=5+1022|s=6+972|t=7+625]"
+   ...
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 553979 --package gnucobol --package tzdata --package stdenv --package stdenvNoCC`
-Commit: `3060e37e5aa36f7c63c4a8122613aaaa4907f950`
 
----
-### `aarch64-linux`
+Summary of Failures:
 
-  :white_check_mark: 4 packages built:
+221/221 shape+in-house - harfbuzz:in-house                           FAIL            1.68s   7237/7238 subtests passed
 
-- gnucobol
-- stdenv
-- stdenvNoCC
-- tzdata
+Ok:                214
+Fail:              1
+Skipped:           6
 
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- gnucobol
-
-  :white_check_mark: 3 packages built:
-
-- stdenv
-- stdenvNoCC
-- tzdata
+Full log written to /nix/var/nix/builds/nix-60471-3730332258/harfbuzz-13.2.1/build/meson-logs/testlog.txt
+```
