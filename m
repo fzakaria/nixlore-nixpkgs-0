@@ -1,49 +1,62 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "archer-65" <mario.liguori.056@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs31-macport: init
-Date: Fri, 04 Sep 2026 20:53:38 +0000
-Message-ID: <560007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs31-macport: init
+Date: Fri, 04 Sep 2026 20:53:39 +0000
+Message-ID: <560007.patch.736aa1aa217b@nixpkgs.nixlore.dev>
+In-Reply-To: <560007@nixpkgs.nixlore.dev>
+References: <560007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560007/commits/736aa1aa217bf7c27fa2df18a8d3d52af75f1835
 X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They are testing out Emacs 31 (https://github.com/jdtsmith/emacs-mac/issues/141). Since we have Emacs 31 already it's worth to add the macport variant.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [X] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560007
-base-commit: ed60ae7a4f7e764c1dcb0256fe83996e3c9fa175
+ pkgs/applications/editors/emacs/default.nix | 2 ++
+ pkgs/applications/editors/emacs/sources.nix | 8 ++++++++
+ pkgs/top-level/all-packages.nix             | 2 ++
+ 3 files changed, 12 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
+index 2c7253ffb7b7..ca92b61ca2d9 100644
+--- a/pkgs/applications/editors/emacs/default.nix
++++ b/pkgs/applications/editors/emacs/default.nix
+@@ -46,5 +46,7 @@ lib.makeScope pkgs.newScope (
+     };
+ 
+     emacs30-macport = callPackage (self.sources.emacs30-macport) inheritedArgs;
++
++    emacs31-macport = callPackage (self.sources.emacs31-macport) inheritedArgs;
+   }
+ )
+diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+index 1e00137cb90c..21496e77c95d 100644
+--- a/pkgs/applications/editors/emacs/sources.nix
++++ b/pkgs/applications/editors/emacs/sources.nix
+@@ -166,4 +166,12 @@ in
+       })
+     ];
+   });
++
++  emacs31-macport = import ./make-emacs.nix (mkArgs {
++    pname = "emacs-mac";
++    version = "31.1.50";
++    variant = "macport";
++    rev = "617ada906640ac5694cbec9f5fccf2246b17e21d"; # Tip of emacs-mac-31 as of 2026-09-02
++    hash = "sha256-aZaONqeyLzQk38NlLeKwnQtGup89RbBiZy01+13xvBo=";
++  });
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d9e5f3d717f..b17d3c403039 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8659,6 +8659,8 @@ with pkgs;
+     emacs30-pgtk
+ 
+     emacs30-macport
++
++    emacs31-macport
+     ;
+ 
+   emacs-macport = emacs30-macport;
