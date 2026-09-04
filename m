@@ -1,15 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hpe-ltfs: drop
-Date: Fri, 04 Sep 2026 05:35:55 +0000
-Message-ID: <553788.r5109536482@nixpkgs.nixlore.dev>
-In-Reply-To: <553788@nixpkgs.nixlore.dev>
-References: <553788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] limine: 12.5.1 -> 12.5.2
+Date: Fri, 04 Sep 2026 05:54:32 +0000
+Message-ID: <553796.merged.1788501272@nixpkgs.nixlore.dev>
+In-Reply-To: <553796@nixpkgs.nixlore.dev>
+References: <553796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553788#pullrequestreview-5109536482
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553796
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into release-26.05 as 84a519de31e10cd3d10277a21c5b8ce913b7da93.
