@@ -1,29 +1,40 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysdl3: 0.9.11b1 -> 0.9.12b1
-Date: Fri, 04 Sep 2026 21:22:19 +0000
-Message-ID: <560011.c5546596494@nixpkgs.nixlore.dev>
-In-Reply-To: <560011@nixpkgs.nixlore.dev>
-References: <560011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: use nix-update-script
+Date: Fri, 04 Sep 2026 21:22:30 +0000
+Message-ID: <560012.c5546598176@nixpkgs.nixlore.dev>
+In-Reply-To: <560012@nixpkgs.nixlore.dev>
+References: <560012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560011#issuecomment-5546596494
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560012#issuecomment-5546598176
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-Command: `nixpkgs-review pr 560011`
-Commit: `8d65ffa07998da4b48f9cfe1d22d7f0fdfde2223`
+Command: `nixpkgs-review pr 560012`
+Commit: [`bff137ddc7b813c57d1d4cb764aab92aae9d5c00`](https://github.com/NixOS/nixpkgs/commit/bff137ddc7b813c57d1d4cb764aab92aae9d5c00) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bff137ddc7b813c57d1d4cb764aab92aae9d5c00..pull/560012/head))
+Merge: [`4ce339ca9a375b36e955325d1a0eec7b55329869`](https://github.com/NixOS/nixpkgs/commit/4ce339ca9a375b36e955325d1a0eec7b55329869)
+
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/33920153884/attempts/1
+
 
 ---
 ### `x86_64-linux`
+:white_check_mark: *No rebuilds*
 
-  :white_check_mark: 3 packages built:
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
 
-- python313Packages.pysdl3
-- python314Packages.pysdl3
-- tauon
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
