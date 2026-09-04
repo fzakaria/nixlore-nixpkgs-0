@@ -1,15 +1,15 @@
-From: "JanLikar" <JanLikar@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: github-copilot-cli: versionCheckPhase error
-Date: Tue, 01 Sep 2026 11:19:02 +0000
-Message-ID: <505644.closed.1788261542@nixpkgs.nixlore.dev>
-In-Reply-To: <505644@nixpkgs.nixlore.dev>
-References: <505644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zlib: disable vectorized CRC32 when cross-compiling for s390x
+Date: Fri, 04 Sep 2026 17:15:21 +0000
+Message-ID: <505640.closed.1788542121@nixpkgs.nixlore.dev>
+In-Reply-To: <505640@nixpkgs.nixlore.dev>
+References: <505640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505644
-X-GitHub-Login: JanLikar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505640
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
