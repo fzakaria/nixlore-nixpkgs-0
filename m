@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] krep: 3.0.1 -> 3.0.2
-Date: Fri, 04 Sep 2026 11:00:10 +0000
-Message-ID: <559858.patch.eb9e0a713283@nixpkgs.nixlore.dev>
-In-Reply-To: <559858@nixpkgs.nixlore.dev>
-References: <559858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xformers: fix torch 2.13.0 compatibility
+Date: Fri, 04 Sep 2026 11:03:09 +0000
+Message-ID: <559802.rc3933369632@nixpkgs.nixlore.dev>
+In-Reply-To: <559802.rc3932521069@nixpkgs.nixlore.dev>
+References: <559802@nixpkgs.nixlore.dev> <559802.rc3932521069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559858/commits/eb9e0a713283589dd36b80483411129491547802
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559802#discussion_r3933369632
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/kr/krep/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/xformers/default.nix b/pkgs/development/python-modules/xformers/default.nix
+> @@ -147,6 +148,11 @@ buildPythonPackage.override { stdenv = effectiveStdenv; } (finalAttrs: {
+>      # Those tests require access to the GPU and should be tagged accordingly:
+>      # https://github.com/facebookresearch/xformers/pull/1385
+>      "tests/test_fwbw_overlap.py"
+> +
 
-diff --git a/pkgs/by-name/kr/krep/package.nix b/pkgs/by-name/kr/krep/package.nix
-index c65892a04640..8f241625e81a 100644
---- a/pkgs/by-name/kr/krep/package.nix
-+++ b/pkgs/by-name/kr/krep/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "krep";
--  version = "3.0.1";
-+  version = "3.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "davidesantangelo";
-     repo = "krep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-w37k/A6fBJUCqI9gg126NvWxur16Bs4roBe+cgTNy8M=";
-+    hash = "sha256-Nmu4wL0g5hTRACwn7Roi31uGDA+oBlY+0P/SCWLcVtc=";
-   };
- 
-   makeFlags = [
+Indeed, done!
