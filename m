@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] outline: shrink output closure size
-Date: Fri, 04 Sep 2026 12:41:32 +0000
-Message-ID: <558528.c5540573542@nixpkgs.nixlore.dev>
-In-Reply-To: <558528@nixpkgs.nixlore.dev>
-References: <558528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnulib: enable strictDeps, enable structuredAttrs
+Date: Fri, 04 Sep 2026 14:44:01 +0000
+Message-ID: <558379.r5114384169@nixpkgs.nixlore.dev>
+In-Reply-To: <558379@nixpkgs.nixlore.dev>
+References: <558379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558528#issuecomment-5540573542
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558379#pullrequestreview-5114384169
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559877
+Approved.
+
+Reviewed-by: corngood <corngood@users.noreply.github.com>
