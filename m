@@ -1,15 +1,23 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rush-lyrics: 6.6.0 -> 6.6.1
-Date: Fri, 04 Sep 2026 08:12:03 +0000
-Message-ID: <559775.c5537660300@nixpkgs.nixlore.dev>
-In-Reply-To: <559775@nixpkgs.nixlore.dev>
-References: <559775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: 249 -> 262
+Date: Fri, 04 Sep 2026 08:12:28 +0000
+Message-ID: <559567.r5110702992@nixpkgs.nixlore.dev>
+In-Reply-To: <559567@nixpkgs.nixlore.dev>
+References: <559567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559775#issuecomment-5537660300
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559567#pullrequestreview-5110702992
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
+
+- my models list is empty with this change. I don't see any errors when building / switching to my config and sudo systemctl status llama-swap.service shows no error either. If I set `validateConfigFile = false` I get my models back
+- llama-swap bumped to 253 about an hour ago. It now requires `buildGo127Module`
+
+updated hashses for 253:
+
+`hash = "sha256-ScD16a10vnVnKhEgCHQP8SuBIBqr82XsWr+luvznImM=";`
+`vendorHash = "sha256-QIZOduNzikWiVf58BrtW1LPKMAhKeU4jvovSDblzqbE=";`
