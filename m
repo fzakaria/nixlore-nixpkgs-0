@@ -1,30 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] multica-cli: 0.4.26 -> 0.4.39
-Date: Fri, 04 Sep 2026 06:46:51 +0000
-Message-ID: <559667.c5536810248@nixpkgs.nixlore.dev>
-In-Reply-To: <559667@nixpkgs.nixlore.dev>
-References: <559667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.codediff-nvim: 2.67.0 -> 4.0.5
+Date: Fri, 04 Sep 2026 06:47:14 +0000
+Message-ID: <559660.c5536813580@nixpkgs.nixlore.dev>
+In-Reply-To: <559660@nixpkgs.nixlore.dev>
+References: <559660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559667#issuecomment-5536810248
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559660#issuecomment-5536813580
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AkosSeres wants to merge this PR.
+This is a major version bump. From the [PR that introduced this](https://github.com/esmuellert/codediff.nvim/pull/538):
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: AkosSeres is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: AkosSeres is a maintainer of all touched packages on the master branch.
+> automatically downloads a second native artifact from the codediff release repository;
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I'm not sure if this was introduced in an earlier version (the PR I linked only bumps the version).
+Someone who uses codediff-nvim should probably check if this breaks it at runtime.
