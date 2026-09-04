@@ -1,15 +1,19 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: diffoscope: fails with KeyError when radare2 is in PATH
-Date: Fri, 04 Sep 2026 13:21:57 +0000
-Message-ID: <553088.c5541045026@nixpkgs.nixlore.dev>
-In-Reply-To: <553088@nixpkgs.nixlore.dev>
-References: <553088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frp: 0.70.1 -> 0.71.0
+Date: Fri, 04 Sep 2026 15:19:11 +0000
+Message-ID: <553180.r5114826964@nixpkgs.nixlore.dev>
+In-Reply-To: <553180@nixpkgs.nixlore.dev>
+References: <553180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553088#issuecomment-5541045026
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553180#pullrequestreview-5114826964
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-oh i also got my account approved but i never got around to making the pr, feel free to do it yourself
+Approved.
+
+Simple version bump. LGTM
+
+Reviewed-by: MaxwellDupre <MaxwellDupre@users.noreply.github.com>
