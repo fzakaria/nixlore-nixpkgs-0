@@ -1,21 +1,44 @@
-From: "trungfinity" <trungfinity@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] borgbackup: 1.4.4 -> 1.4.5
-Date: Fri, 04 Sep 2026 17:21:14 +0000
-Message-ID: <558692.c5544090348@nixpkgs.nixlore.dev>
-In-Reply-To: <558692@nixpkgs.nixlore.dev>
-References: <558692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailcat: 0.3.0 -> 0.6.0
+Date: Fri, 04 Sep 2026 18:46:31 +0000
+Message-ID: <558650.c5545045050@nixpkgs.nixlore.dev>
+In-Reply-To: <558650@nixpkgs.nixlore.dev>
+References: <558650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558692#issuecomment-5544090348
-X-GitHub-Login: trungfinity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558650#issuecomment-5545045050
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are the same two emborg failures the master bump hit: #543360 produced the identical `test_emborg_api` assertion (`tests/configs/subdir` missing from `paths`) plus the same four `test_emborg_with_configs` cases. Your read there was that emborg's tests are simply too strict, and it merged rather than waiting on the maintainer; #546780 landed two days later with the same failures, explicitly treated as non-blocking. emborg has been failing on master since.
+## :white_check_mark: `nixpkgs-review` result
 
-I don't want to wave away the difference, though: emborg does build on `release-26.05` today, so this backport would break it there. That's a fair reading of "regression" in a way it wasn't on master.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-My argument is just that the break is the known over-strict assertion rather than a functional problem in borg or emborg, and on the other side is CVE-2026-62268 in `borg extract` — the kind of fix a stable branch exists to carry.
+Command: `nixpkgs-review pr 558650`
+Commit: [`a0519b9660de30dc24ccfda37239ddfbd031adbd`](https://github.com/NixOS/nixpkgs/commit/a0519b9660de30dc24ccfda37239ddfbd031adbd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a0519b9660de30dc24ccfda37239ddfbd031adbd..pull/558650/head))
+Merge: [`56ae97e462e7fbe4f89dad2198094d70ff2bef72`](https://github.com/NixOS/nixpkgs/commit/56ae97e462e7fbe4f89dad2198094d70ff2bef72)
 
-Either route works for me: land the bump and let emborg match master, or I add a `disabledTests` entry for the over-strict assertion to this PR so nothing regresses on the branch. Happy to do the latter if you'd rather stable stay green.
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/33906720402/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tailcat
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tailcat
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tailcat
