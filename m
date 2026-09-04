@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.8.1 -> 4.9.2
-Date: Fri, 04 Sep 2026 14:07:07 +0000
-Message-ID: <559616.c5541610992@nixpkgs.nixlore.dev>
-In-Reply-To: <559616@nixpkgs.nixlore.dev>
-References: <559616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] microsoft-edge: 152.0.4191.53 -> 152.0.4191.62
+Date: Fri, 04 Sep 2026 14:07:41 +0000
+Message-ID: <559894.merged.1788530861@nixpkgs.nixlore.dev>
+In-Reply-To: <559894@nixpkgs.nixlore.dev>
+References: <559894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559616#issuecomment-5541610992
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559894
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can push it to 4.9.1 later
+Merged into release-26.05 as f753728388491c4702f866be2dcad14e932a923e.
