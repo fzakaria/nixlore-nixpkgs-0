@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.oracle_oci: 8.28.0 -> 9.1.0
-Date: Fri, 04 Sep 2026 02:38:24 +0000
-Message-ID: <559730.patch.ad8b1fa9990f@nixpkgs.nixlore.dev>
-In-Reply-To: <559730@nixpkgs.nixlore.dev>
-References: <559730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html2pdf: 0.8.3 -> 0.9.0
+Date: Fri, 04 Sep 2026 02:42:30 +0000
+Message-ID: <559656.r5108677177@nixpkgs.nixlore.dev>
+In-Reply-To: <559656@nixpkgs.nixlore.dev>
+References: <559656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559730/commits/ad8b1fa9990fe72bb3a57f0716dd71cf3e7ab8f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559656#pullrequestreview-5108677177
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 7fedb0ffc054..11b4ce9ee578 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1067,11 +1067,11 @@
-     "vendorHash": null
-   },
-   "oracle_oci": {
--    "hash": "sha256-3/apEon1W1iaB7UIkYgI4POV+f1uVDVXX4V6dyeqsLk=",
-+    "hash": "sha256-N/0SwbH9eYbXmfRP/X534AsaQVgyUGztVkBlUOHgRGY=",
-     "homepage": "https://registry.terraform.io/providers/oracle/oci",
-     "owner": "oracle",
-     "repo": "terraform-provider-oci",
--    "rev": "v8.28.0",
-+    "rev": "v9.1.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+I checked that my small portfolio site was converted into a readable PDF.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559656`
+Commit: `6f1195f756bb5b2423671bbec0a5230d147bfdf8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- html2pdf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- html2pdf
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- html2pdf
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
