@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wechat: 4.1.8.106-37335 -> 4.1.13.59-269627 for darwin; 4.1.1.4 -> 4.1.1.8 on linux
-Date: Fri, 04 Sep 2026 12:47:18 +0000
-Message-ID: <559740.merged.1788526038@nixpkgs.nixlore.dev>
-In-Reply-To: <559740@nixpkgs.nixlore.dev>
-References: <559740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2457 -> 0.24.2527
+Date: Fri, 04 Sep 2026 12:48:20 +0000
+Message-ID: <559868.merged.1788526100@nixpkgs.nixlore.dev>
+In-Reply-To: <559868@nixpkgs.nixlore.dev>
+References: <559868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559740
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559868
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe4e54bfe810eb3978ec904b01fe048d2ddda33e.
+Merged into release-26.05 as c10f3ffa41b1e7d432b399dda5d7a66fc329db65.
