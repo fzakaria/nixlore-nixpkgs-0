@@ -1,31 +1,52 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] go: enable structuredAttrs for bootstrap
-Date: Fri, 04 Sep 2026 11:57:21 +0000
-Message-ID: <559867.patch.e5a1f49564c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] go: use stdenvNoCC for bootstrap
+Date: Fri, 04 Sep 2026 11:57:22 +0000
+Message-ID: <559867.patch.0683ad8c01b6@nixpkgs.nixlore.dev>
 In-Reply-To: <559867@nixpkgs.nixlore.dev>
 References: <559867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559867/commits/e5a1f49564c288b03229ce3a8301cd82459b8e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559867/commits/0683ad8c01b660757cfdbe5f863288625b311186
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/go/binary.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/compilers/go/binary.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/compilers/go/binary.nix b/pkgs/development/compilers/go/binary.nix
-index 2c8ae189b69c..1d52db4c0548 100644
+index 1d52db4c0548..b4cc4b59b36a 100644
 --- a/pkgs/development/compilers/go/binary.nix
 +++ b/pkgs/development/compilers/go/binary.nix
-@@ -34,6 +34,8 @@ stdenv.mkDerivation {
-     runHook postInstall
-   '';
+@@ -1,15 +1,17 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchurl,
+   version,
+   hashes,
+   bashNonInteractive,
+ }:
+ let
+-  platform = with stdenv.hostPlatform.go; "${GOOS}-${if GOARCH == "arm" then "armv6l" else GOARCH}";
++  platform =
++    with stdenvNoCC.hostPlatform.go;
++    "${GOOS}-${if GOARCH == "arm" then "armv6l" else GOARCH}";
+ in
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   name = "go-${version}-${platform}-bootstrap";
  
-+  __structuredAttrs = true;
-+
-   meta = {
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-     changelog = "https://go.dev/doc/devel/release#go${lib.versions.majorMinor version}";
+   src = fetchurl {
+@@ -22,7 +24,7 @@ stdenv.mkDerivation {
+   ];
+ 
+   # We must preserve the signature on Darwin
+-  dontStrip = stdenv.hostPlatform.isDarwin;
++  dontStrip = stdenvNoCC.hostPlatform.isDarwin;
+ 
+   strictDeps = true;
+ 
