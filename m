@@ -1,59 +1,39 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "Samiser" <github@me.samiser.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] noctalia: 5.0.0-beta.5 -> 5.0.0-beta.6
-Date: Fri, 04 Sep 2026 15:39:48 +0000
-Message-ID: <559940.patch.f1662cc27f9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] noctalia: fix nvidia gpu support
+Date: Fri, 04 Sep 2026 15:39:49 +0000
+Message-ID: <559940.patch.c8020eb7c3bc@nixpkgs.nixlore.dev>
 In-Reply-To: <559940@nixpkgs.nixlore.dev>
 References: <559940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/f1662cc27f9ff075bd8ddd5554ba0071178613be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/c8020eb7c3bc6a9cd47bbe546d135d3ff6b4af9e
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://noctalia.dev/changelogs#v5.0.0-beta.6
-
-Needs libjxl dependency per release notes
-
-(cherry picked from commit fcfbd0acaf562643fd35a9d418d9f3316db5f4f5)
+(cherry picked from commit 13585e73f9a8bf539584d55bc2952fea2eb8e5ae)
 ---
- pkgs/by-name/no/noctalia/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/no/noctalia/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index 70e55719d158..60ae7e47d635 100644
+index 60ae7e47d635..7d7ac5be87a9 100644
 --- a/pkgs/by-name/no/noctalia/package.nix
 +++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -20,6 +20,7 @@
-   harfbuzz,
-   jemalloc,
-   libGL,
-+  libjxl,
-   libqalculate,
-   librsvg,
-   libsecret,
-@@ -61,13 +62,13 @@ stdenv.mkDerivation (finalAttrs: {
-   __structuredAttrs = true;
+@@ -10,6 +10,7 @@
+   pkg-config,
+   wayland-scanner,
+   makeBinaryWrapper,
++  autoAddDriverRunpath,
  
-   pname = "noctalia";
--  version = "5.0.0-beta.5";
-+  version = "5.0.0-beta.6";
+   # libraries
+   cairo,
+@@ -79,6 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pkg-config
+     wayland-scanner
+     makeBinaryWrapper
++    autoAddDriverRunpath
+   ];
  
-   src = fetchFromGitHub {
-     owner = "noctalia-dev";
-     repo = "noctalia";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-iq/Eqx62P/JJDpW7CgEsMWWPwOexIWRKXtqKF/drawA=";
-+    hash = "sha256-VJXqeaxCqyMOt/k7ePNoD4nAHdF1eTSuuddmrh/5O6Q=";
-   };
- 
-   strictDeps = true;
-@@ -89,6 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
-     harfbuzz
-     jemalloc
-     libGL
-+    libjxl
-     libqalculate
-     librsvg
-     libsecret
+   buildInputs = [
