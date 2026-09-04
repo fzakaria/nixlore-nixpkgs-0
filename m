@@ -1,44 +1,32 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] noctalia: run versionCheckHook
-Date: Fri, 04 Sep 2026 17:10:32 +0000
-Message-ID: <559962.patch.cc19db175e16@nixpkgs.nixlore.dev>
-In-Reply-To: <559962@nixpkgs.nixlore.dev>
-References: <559962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] util-linux: 2.42.2 -> 2.42.3
+Date: Fri, 04 Sep 2026 17:11:17 +0000
+Message-ID: <559888.c5543981273@nixpkgs.nixlore.dev>
+In-Reply-To: <559888@nixpkgs.nixlore.dev>
+References: <559888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559962/commits/cc19db175e16629455f9bf2e51809dbe03f1586a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559888#issuecomment-5543981273
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 39b29a23c7ec0170095cecbefd634d7b0f44bed5)
----
- pkgs/by-name/no/noctalia/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+We can merge this if we really want to, FWIW this is from the mailing list
 
-diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index a11c7f1cbcf9..4975e0787460 100644
---- a/pkgs/by-name/no/noctalia/package.nix
-+++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -12,6 +12,7 @@
-   makeBinaryWrapper,
-   autoAddDriverRunpath,
-   installShellFiles,
-+  versionCheckHook,
- 
-   # libraries
-   cairo,
-@@ -159,6 +160,12 @@ stdenv.mkDerivation (finalAttrs: {
-     gitMinimal
-   ];
- 
-+  doInstallCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+```
+The fix for CVE-2026-78408 shipped in util-linux v2.41.6 and v2.42.3 was
+insufficient due to a wrong cherry-pick — only the O_CLOEXEC defense-in-depth
+changes were backported, but the actual fix that closes the cgroup.procs file
+descriptor after use was not included.
+
+Additionally, v2.41.6 and v2.42.3 contain build issues.
+
+New releases v2.41.7 and v2.42.4 with the complete fix and build
+corrections will follow shortly.
+
+Affected versions: all util-linux with --join-cgroup support (v2.39+)
+
+Upstream commit:
+https://github.com/util-linux/util-linux/commit/afe067c97
+```
