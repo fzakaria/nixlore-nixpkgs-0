@@ -1,16 +1,24 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: velocity
-Date: Fri, 04 Sep 2026 21:17:33 +0000
-Message-ID: <559993.c5546553809@nixpkgs.nixlore.dev>
-In-Reply-To: <559993@nixpkgs.nixlore.dev>
-References: <559993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 152.0.7977.75-1 -> 152.0.7977.82-1
+Date: Fri, 04 Sep 2026 21:18:00 +0000
+Message-ID: <560013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559993#issuecomment-5546553809
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560013
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I understand it correctly this was introduced by a gradle update in #557979 without updating the dependencies of velocity (as the PR was tested on aarch64-darwin which is not supported by the velocity package).
-The issue should be fixed by #559703
+Bot-based backport to `release-26.05`, triggered by a label in #560002.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560013
+base-commit: 2882f247f29d265e01e45755100f05c2adabccb0
