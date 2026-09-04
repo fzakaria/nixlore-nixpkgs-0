@@ -1,27 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "sollniss" <sollniss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/udev: include all rules from systemd in /etc
-Date: Fri, 04 Sep 2026 15:00:00 +0000
-Message-ID: <559314.rc3935245535@nixpkgs.nixlore.dev>
-In-Reply-To: <559314.rc3922445073@nixpkgs.nixlore.dev>
-References: <559314@nixpkgs.nixlore.dev> <559314.rc3922445073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gnustep: drop toolchain closure
+Date: Fri, 04 Sep 2026 15:11:23 +0000
+Message-ID: <559551.rc3935338439@nixpkgs.nixlore.dev>
+In-Reply-To: <559551.rc3928598593@nixpkgs.nixlore.dev>
+References: <559551@nixpkgs.nixlore.dev> <559551.rc3928598593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559314#discussion_r3935245535
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559551#discussion_r3935338439
+X-GitHub-Login: sollniss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-> @@ -60,7 +53,7 @@ let
->            # We only include the out output here to avoid needing to include all
->            # other outputs in the installer tests as well
->            # We only need the udevadm command anyway
-> -          pkgs.buildPackages.systemdMinimal.out
-> +          config.systemd.package.out
+> diff --git a/pkgs/by-name/wr/wrapGNUstepAppsHook/wrapGNUstepAppsHook.sh b/pkgs/by-name/wr/wrapGNUstepAppsHook/wrapGNUstepAppsHook.sh
+> @@ -38,30 +41,59 @@ if [[ -z "${__nix_wrapGNUstepAppsHook-}" ]]; then
+> [...]
+> +            local -n pathsRef="$1"
+> +            local -a kept=()
+> +            local entry prefix
+> +            local IFS=:
+> +
+> +            for entry in ${pathsRef-}; do
+> +                for prefix in "${gnustepRuntimePrefixes[@]}"; do
+> +                    if [[ "$entry" == "$prefix" || "$entry" == "$prefix"/* ]]; then
 
-> Then i do not understand why you need to modify the udev rule collection logic at all?
-
-I **need** to do (1) ignore the check for tpm2_id because this rule is faulty upstream (this is fixed in the next systemd version though)  and I **want** to do (2) check for the `.rules` suffix because otherwise we would for example include the readme file from systemd's `lib/udev/rules.d`. 
-
-Anyways I changed the behaviour so now it should work for cross builds again.
+Changed it to the regex.
