@@ -1,15 +1,15 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mcstatus: 14.1.0 -> 14.2.0
-Date: Fri, 04 Sep 2026 21:45:08 +0000
-Message-ID: <559343.c5546800812@nixpkgs.nixlore.dev>
-In-Reply-To: <559343@nixpkgs.nixlore.dev>
-References: <559343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/93] home-assistant: 2026.8.3 -> 2026.9.0
+Date: Fri, 04 Sep 2026 21:46:54 +0000
+Message-ID: <559280.merged.1788558414@nixpkgs.nixlore.dev>
+In-Reply-To: <559280@nixpkgs.nixlore.dev>
+References: <559280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559343#issuecomment-5546800812
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559280
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/home-assistant/core/pull/181340 to fix the failure
+Merged into master as e3ad770848adcc45d6b426fcc156cb44c88dad88.
