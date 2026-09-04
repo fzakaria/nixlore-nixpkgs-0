@@ -1,49 +1,55 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-twirp_swagger: drop
-Date: Fri, 04 Sep 2026 08:07:50 +0000
-Message-ID: <559794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-twirp_swagger: drop
+Date: Fri, 04 Sep 2026 08:07:51 +0000
+Message-ID: <559794.patch.9789e1db1b65@nixpkgs.nixlore.dev>
+In-Reply-To: <559794@nixpkgs.nixlore.dev>
+References: <559794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559794/commits/9789e1db1b6524539d1621c3bf15bb2bf80f33ae
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Upstream archived it in favor of twirp-swagger-gen: https://github.com/elliots/protoc-gen-twirp_swagger
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/559794
-base-commit: b35ad39a6a1c37704da808c7e14df7c113c872f5
+ .../pr/protoc-gen-twirp_swagger/package.nix   | 29 -------------------
+ 1 file changed, 29 deletions(-)
+ delete mode 100644 pkgs/by-name/pr/protoc-gen-twirp_swagger/package.nix
+
+diff --git a/pkgs/by-name/pr/protoc-gen-twirp_swagger/package.nix b/pkgs/by-name/pr/protoc-gen-twirp_swagger/package.nix
+deleted file mode 100644
+index 41ca963090f1..000000000000
+--- a/pkgs/by-name/pr/protoc-gen-twirp_swagger/package.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-}:
+-
+-buildGoModule {
+-  pname = "protoc-gen-twirp_swagger";
+-  version = "0-unstable-2021-03-29";
+-
+-  src = fetchFromGitHub {
+-    owner = "elliots";
+-    repo = "protoc-gen-twirp_swagger";
+-    rev = "f21ef47d69e37c1602a7fb26146de05c092d30b6";
+-    sha256 = "sha256-uHU15NbHK7SYgNS3VK21H/OqDo/JyyTZdXw3i9lsgLY=";
+-  };
+-
+-  vendorHash = "sha256-g0+9l83Fc0XPzsZAKjLBrjD+tv2+Fot57hcilqAhOZk=";
+-
+-  subPackages = [ "." ];
+-
+-  meta = {
+-    description = "Swagger generator for twirp";
+-    mainProgram = "protoc-gen-twirp_swagger";
+-    homepage = "https://github.com/elliots/protoc-gen-twirp_swagger";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ jojosch ];
+-  };
+-}
