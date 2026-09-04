@@ -1,42 +1,42 @@
 From: "Samiser" <github@me.samiser.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] noctalia: 5.0.0-beta.9 -> 5.0.0-beta.10
-Date: Fri, 04 Sep 2026 15:39:59 +0000
-Message-ID: <559940.patch.2dd73411a7b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/21] noctalia-greeter: 1.2.1 -> 1.3.0
+Date: Fri, 04 Sep 2026 15:40:00 +0000
+Message-ID: <559940.patch.6934fe4b644d@nixpkgs.nixlore.dev>
 In-Reply-To: <559940@nixpkgs.nixlore.dev>
 References: <559940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/2dd73411a7b62149ca431cdd0ec2528a1c98d338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559940/commits/6934fe4b644d9aa3cfccbb84bc4f01afa01b6e92
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/noctalia-dev/noctalia/compare/v5.0.0-beta.9...v5.0.0-beta.10
-
-Changelog: https://noctalia.dev/changelogs#v5.0.0-beta.10
-(cherry picked from commit 1db923ff8ad1fa5081bb5d465d1d1573d82a944c)
+Diff: https://github.com/noctalia-dev/noctalia-greeter/compare/v1.2.1...v1.3.0
+(cherry picked from commit 8a07a58cd342d004386ab814470a1fb183628137)
 ---
- pkgs/by-name/no/noctalia/package.nix | 4 ++--
+ pkgs/by-name/no/noctalia-greeter/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/no/noctalia/package.nix b/pkgs/by-name/no/noctalia/package.nix
-index fd5020a71e77..20f5b5618324 100644
---- a/pkgs/by-name/no/noctalia/package.nix
-+++ b/pkgs/by-name/no/noctalia/package.nix
-@@ -66,13 +66,13 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/no/noctalia-greeter/package.nix b/pkgs/by-name/no/noctalia-greeter/package.nix
+index e223372a8a8a..d6de935460d0 100644
+--- a/pkgs/by-name/no/noctalia-greeter/package.nix
++++ b/pkgs/by-name/no/noctalia-greeter/package.nix
+@@ -42,7 +42,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "noctalia-greeter";
+-  version = "1.2.1";
++  version = "1.3.0";
+ 
    __structuredAttrs = true;
- 
-   pname = "noctalia";
--  version = "5.0.0-beta.9";
-+  version = "5.0.0-beta.10";
- 
-   src = fetchFromGitHub {
+   strictDeps = true;
+@@ -51,7 +51,7 @@ stdenv.mkDerivation (finalAttrs: {
      owner = "noctalia-dev";
-     repo = "noctalia";
+     repo = "noctalia-greeter";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-O07tHqxugZ/XE/90kx/UCZ0YCbHSI88v2ct2ezuCKi4=";
-+    hash = "sha256-WijEuINvjcXMO/e/zMqwG1lyGiWNosnVt1QY+ko0Rw8=";
+-    hash = "sha256-k/qCnifAoBqpHkRPYn6nUfEoRV1HXac01+Fh4aouWIE=";
++    hash = "sha256-veowX6t9Vo6nV6BzJ3YKSUDXgfgX8k8yHccd+6fYlBo=";
    };
  
-   strictDeps = true;
+   nativeBuildInputs = [
