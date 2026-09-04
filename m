@@ -1,80 +1,73 @@
 From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] ocamlPackages.charrua: init at 3.2.1
-Date: Fri, 04 Sep 2026 14:59:01 +0000
-Message-ID: <559923.patch.2306b52d8bb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] ocamlPackages.charrua-server: init at 3.2.1
+Date: Fri, 04 Sep 2026 14:59:02 +0000
+Message-ID: <559923.patch.3f32d90c641c@nixpkgs.nixlore.dev>
 In-Reply-To: <559923@nixpkgs.nixlore.dev>
 References: <559923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923/commits/2306b52d8bb231aa6f2e2dcc29cf6100412182f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923/commits/3f32d90c641c2e169dbe1ffd857fb435fee9ab9d
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/charrua/default.nix         | 42 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/charrua/default.nix
+ .../ocaml-modules/charrua/server.nix          | 35 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/charrua/server.nix
 
-diff --git a/pkgs/development/ocaml-modules/charrua/default.nix b/pkgs/development/ocaml-modules/charrua/default.nix
+diff --git a/pkgs/development/ocaml-modules/charrua/server.nix b/pkgs/development/ocaml-modules/charrua/server.nix
 new file mode 100644
-index 000000000000..7ada84a15bba
+index 000000000000..ba369f9fc09f
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/charrua/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/ocaml-modules/charrua/server.nix
+@@ -0,0 +1,35 @@
 +{
-+  lib,
 +  buildDunePackage,
-+  fetchurl,
++  alcotest,
++  charrua,
 +  cstruct,
-+  fmt,
++  cstruct-unix,
 +  ipaddr,
 +  macaddr,
-+  ohex,
++  menhir,
 +}:
 +
-+buildDunePackage (finalAttrs: {
-+  pname = "charrua";
-+  version = "3.2.1";
++buildDunePackage {
++  pname = "charrua-server";
++  inherit (charrua) version src;
 +
 +  __structuredAttrs = true;
 +
-+  minimalOCamlVersion = "4.13";
-+
-+  src = fetchurl {
-+    url = "https://github.com/mirage/charrua/releases/download/v${finalAttrs.version}/charrua-${finalAttrs.version}.tbz";
-+    hash = "sha256-I/66d92SSIPTNgWiS0Quvmzoc+ZzvGNMLHuLgoQ8PgU=";
-+  };
-+
++  nativeBuildInputs = [ menhir ];
 +  propagatedBuildInputs = [
++    charrua
 +    cstruct
-+    fmt
 +    ipaddr
 +    macaddr
-+    ohex
 +  ];
 +
 +  doCheck = true;
++  checkInputs = [
++    alcotest
++    cstruct-unix
++  ];
 +
-+  meta = {
-+    description = "DHCP wire frame encoder and decoder";
-+    homepage = "https://github.com/mirage/charrua";
-+    changelog = "https://github.com/mirage/charrua/blob/v${finalAttrs.version}/CHANGES.md";
-+    license = lib.licenses.isc;
-+    maintainers = [ lib.maintainers.stepbrobd ];
++  meta = charrua.meta // {
++    description = "DHCP server library";
 +  };
-+})
++}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index f8e7f16a1d61..d5836343cc7c 100644
+index d5836343cc7c..59c53b065318 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -265,6 +265,8 @@ let
+@@ -267,6 +267,8 @@ let
  
-         charon = callPackage ../development/ocaml-modules/charon { };
+         charrua = callPackage ../development/ocaml-modules/charrua { };
  
-+        charrua = callPackage ../development/ocaml-modules/charrua { };
++        charrua-server = callPackage ../development/ocaml-modules/charrua/server.nix { };
 +
          chrome-trace = callPackage ../development/ocaml-modules/chrome-trace { };
  
