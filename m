@@ -1,15 +1,15 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-combined: 0.77.1 -> 0.78.0
-Date: Fri, 04 Sep 2026 13:17:06 +0000
-Message-ID: <559636.closed.1788527826@nixpkgs.nixlore.dev>
-In-Reply-To: <559636@nixpkgs.nixlore.dev>
-References: <559636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gleam: move erlang to nativeCheckInputs
+Date: Fri, 04 Sep 2026 13:17:44 +0000
+Message-ID: <559805.merged.1788527864@nixpkgs.nixlore.dev>
+In-Reply-To: <559805@nixpkgs.nixlore.dev>
+References: <559805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559805
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c205dac3208ea012be98e540021ea40ae8a68831.
