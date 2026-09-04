@@ -1,15 +1,33 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailutils: enable tests on darwin
-Date: Fri, 04 Sep 2026 04:14:46 +0000
-Message-ID: <548624.c5535559050@nixpkgs.nixlore.dev>
-In-Reply-To: <548624@nixpkgs.nixlore.dev>
-References: <548624@nixpkgs.nixlore.dev>
+Subject: Re: ananicy-cpp: cpu controller for cgroup2 missing, cpu controller not available from start
+Date: Fri, 04 Sep 2026 05:45:14 +0000
+Message-ID: <548648.c5536268644@nixpkgs.nixlore.dev>
+In-Reply-To: <548648@nixpkgs.nixlore.dev>
+References: <548648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548624#issuecomment-5535559050
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548648#issuecomment-5536268644
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've stress-tested this PR on Darwin with 30 sequential/parallel rebuilds and observed no failures. So the tests don't seem as flaky as they are on Linux.
+Thanks the patch looks okay.
+
+You can proceed with a PR if you want.
+
+> # Clean up the cgroup dirs ananicy-cpp creates so the next start is silent
+>       # (otherwise it warns "cgroup cpu80 already exists, ignoring" on every
+>       # restart). rmdir --ignore-fail-on-non-empty is a no-op if a process is
+>       # still in the cgroup.
+>       ananicy-cpp.serviceConfig.ExecStopPost =
+>         let
+>           cleanup = pkgs.writeShellScript "ananicy-cpp-cgroup-cleanup" ''
+>             for d in /sys/fs/cgroup/cpu80 /sys/fs/cgroup/cpu85 /sys/fs/cgroup/cpu90; do
+>               [ -e "$d" ] && rmdir --ignore-fail-on-non-empty "$d" 2>/dev/null
+>             done
+>           '';
+>         in
+>         [ "${cleanup}" ];
+
+I am not sure about this though. why are we hardcoding specific cgroups? Are these created by default behaviour of ananicy-cpp? or influenced by a ruleset like the one cachyos has?
