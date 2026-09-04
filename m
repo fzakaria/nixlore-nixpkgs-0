@@ -1,34 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] egl-wayland2: 1.0.1 -> 1.0.2
-Date: Fri, 04 Sep 2026 17:38:01 +0000
-Message-ID: <559958.c5544270202@nixpkgs.nixlore.dev>
-In-Reply-To: <559958@nixpkgs.nixlore.dev>
-References: <559958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] llama-swap: 249 -> 262
+Date: Fri, 04 Sep 2026 17:40:32 +0000
+Message-ID: <559567.r5116142106@nixpkgs.nixlore.dev>
+In-Reply-To: <559567@nixpkgs.nixlore.dev>
+References: <559567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559958#issuecomment-5544270202
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559567#pullrequestreview-5116142106
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works fine now, although I haven't tried giving it a broken config to see if it fails.
 
-Command: `nixpkgs-review pr 559958`
-Commit: `b51022332fe01f0da5fb1a5d51f4272bfcef1c10`
+Edit: I can confirm the broken config detection is working
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- egl-wayland2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- egl-wayland2
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
