@@ -1,65 +1,48 @@
 From: "sh0uv1" <mirantuten@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] httptoolkit-server: 1.26.1 -> 1.27.1
-Date: Sat, 05 Sep 2026 17:35:06 +0000
-Message-ID: <560265.patch.5785a0f69da0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] httptoolkit: 1.26.0 -> 1.27.1
+Date: Sat, 05 Sep 2026 17:35:07 +0000
+Message-ID: <560265.patch.759fcd6f037d@nixpkgs.nixlore.dev>
 In-Reply-To: <560265@nixpkgs.nixlore.dev>
 References: <560265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560265/commits/5785a0f69da0e4d5e9ef6e73197335fb1e35be6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560265/commits/759fcd6f037dd257352b1358317ed4a79d6287c0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ed31217c27d0c32bd6dd272779705cfc90381e60)
+(cherry picked from commit 6b6bf3eda99761f7e63b782766ce247a7bfc77fc)
 ---
- pkgs/by-name/ht/httptoolkit-server/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/ht/httptoolkit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ht/httptoolkit-server/package.nix b/pkgs/by-name/ht/httptoolkit-server/package.nix
-index 9aa19b960d09..515e2fe10aea 100644
---- a/pkgs/by-name/ht/httptoolkit-server/package.nix
-+++ b/pkgs/by-name/ht/httptoolkit-server/package.nix
-@@ -21,13 +21,13 @@ let
+diff --git a/pkgs/by-name/ht/httptoolkit/package.nix b/pkgs/by-name/ht/httptoolkit/package.nix
+index c72ffcc910c4..b5e50f681ea5 100644
+--- a/pkgs/by-name/ht/httptoolkit/package.nix
++++ b/pkgs/by-name/ht/httptoolkit/package.nix
+@@ -22,13 +22,13 @@ buildNpmPackage (finalAttrs: {
  
-   # update together with httptoolkit
+   # update together with httptoolkit-server
    # nixpkgs-update: no auto update
--  version = "1.26.1";
+-  version = "1.26.0";
 +  version = "1.27.1";
  
    src = fetchFromGitHub {
      owner = "httptoolkit";
-     repo = "httptoolkit-server";
-     tag = "v${version}";
--    hash = "sha256-pCEz5bgpzEjGeBoOp3fb/WBW+loCzjvCckJTEwK0o7U=";
-+    hash = "sha256-t7Rxh8BuzfhdBfMGMNWUV/xMtbhgw0yU9t97LbdKB9o=";
+     repo = "httptoolkit-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-WEl0DGYdq1qa5zNEVO6L8TW6lgNTI0NdL0YXeR3Z0BI=";
++    hash = "sha256-6DvfAjMIdLngwnBsUJywlFPUoKM8fgALYrmWu6QT5ow=";
    };
  
-   overridesNodeModules = buildNpmPackage' {
-@@ -35,7 +35,7 @@ let
-     inherit version src;
-     sourceRoot = "${src.name}/overrides/js";
+   patches = [
+@@ -40,7 +40,7 @@ buildNpmPackage (finalAttrs: {
+       --replace-fail "@out@" "$out"
+   '';
  
--    npmDepsHash = "sha256-B/W6kD6x10bfsuehRb9oObi+Gf3Hovm0jMNLcbuigeo=";
-+    npmDepsHash = "sha256-oZcroK5zmQvvxBas9OmAXins+7+olGWwouUepprWFxk=";
+-  npmDepsHash = "sha256-fGVxHhJU/1ZsRyX3AnP6jM/jkY0PZHKDA1tb2z06lLs=";
++  npmDepsHash = "sha256-NF1FVh86pQdgqcYzqTHEzjM5x4jJamOqsculkyHyVEM=";
  
-     dontBuild = true;
- 
-@@ -45,6 +45,7 @@ let
-     '';
-   };
- 
-+  # Check update in package-lock.json
-   nodeDatachannel = buildNpmPackage' {
-     pname = "node-datachannel";
-     version = "0.12.0";
-@@ -105,7 +106,7 @@ buildNpmPackage' {
- 
-   patches = [ ./only-build-for-one-platform.patch ];
- 
--  npmDepsHash = "sha256-OO1QI2KNbZo/2Bl6xC6oORVfDtBqjr2tuQmk6s70znM=";
-+  npmDepsHash = "sha256-xICvMGB3RLsI0UDGPrtxkNrO1SgZqGGmfBzCQOFGJzY=";
- 
-   npmFlags = [ "--ignore-scripts" ];
+   makeCacheWritable = true;
  
