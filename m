@@ -1,15 +1,17 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xbyak: 7.40.1 -> 7.41.1
-Date: Sat, 05 Sep 2026 20:53:40 +0000
-Message-ID: <560072.c5554712998@nixpkgs.nixlore.dev>
-In-Reply-To: <560072@nixpkgs.nixlore.dev>
-References: <560072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.10.2 -> 0.10.5
+Date: Sat, 05 Sep 2026 20:54:24 +0000
+Message-ID: <560224.r5122967048@nixpkgs.nixlore.dev>
+In-Reply-To: <560224@nixpkgs.nixlore.dev>
+References: <560224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560072#issuecomment-5554712998
-X-GitHub-Login: ryand56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560224#pullrequestreview-5122967048
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: iamanaws <iamanaws@users.noreply.github.com>
