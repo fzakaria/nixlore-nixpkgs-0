@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] utils: init genSecretsReplacement
-Date: Fri, 04 Sep 2026 18:01:52 +0000
-Message-ID: <503858.c5544522140@nixpkgs.nixlore.dev>
-In-Reply-To: <503858@nixpkgs.nixlore.dev>
-References: <503858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse: 5.13.0 -> 7.10.0
+Date: Sat, 05 Sep 2026 00:47:17 +0000
+Message-ID: <503891.merged.1788569237@nixpkgs.nixlore.dev>
+In-Reply-To: <503891@nixpkgs.nixlore.dev>
+References: <503891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503858#issuecomment-5544522140
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503891
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/modular-services-meeting-8-2026-09-04/79930/1
+Merged into master as 71a9cad8ebbb3cdc9648e40e09c394bedaf2ae3d.
