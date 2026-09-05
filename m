@@ -1,40 +1,44 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component packages
-Date: Sat, 05 Sep 2026 05:47:19 +0000
-Message-ID: <560120.patch.713bd7d00c0c@nixpkgs.nixlore.dev>
-In-Reply-To: <560120@nixpkgs.nixlore.dev>
-References: <560120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.sofar-modbus: init at 0.5.0
+Date: Sat, 05 Sep 2026 05:47:29 +0000
+Message-ID: <560118.c5549770851@nixpkgs.nixlore.dev>
+In-Reply-To: <560118@nixpkgs.nixlore.dev>
+References: <560118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560120/commits/713bd7d00c0c8e4e6b5265554f9c0a8e80872f0c
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560118#issuecomment-5549770851
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 4fa0fa04b601..8d0aa3385ea7 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -6721,7 +6721,8 @@
-       ];
-     "somfy_mylink" =
-       ps: with ps; [
--      ]; # missing inputs: pysomfymylink
-+        pysomfymylink
-+      ];
-     "sonarr" =
-       ps: with ps; [
-         aiopyarr
-@@ -9242,6 +9243,7 @@
-     "solarman"
-     "solax"
-     "soma"
-+    "somfy_mylink"
-     "sonarr"
-     "songpal"
-     "sonos"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560118`
+Commit: [`aecfeb2c6b375c062f690e21e1b582b48b131095`](https://github.com/NixOS/nixpkgs/commit/aecfeb2c6b375c062f690e21e1b582b48b131095) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/aecfeb2c6b375c062f690e21e1b582b48b131095..pull/560118/head))
+Merge: [`d4f7ac09761ce7932462a495f7e98d19483cfcb6`](https://github.com/NixOS/nixpkgs/commit/d4f7ac09761ce7932462a495f7e98d19483cfcb6)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33947863003/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- tests.home-assistant-components.sofar
+:white_check_mark: 2 packages built:
+
+- python313Packages.sofar-modbus
+- python314Packages.sofar-modbus
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- tests.home-assistant-components.sofar
+:white_check_mark: 2 packages built:
+
+- python313Packages.sofar-modbus
+- python314Packages.sofar-modbus
