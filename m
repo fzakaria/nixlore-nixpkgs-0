@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libidn2: enable strictDeps, structuredAttrs for non-bootstrap build, modernize
-Date: Sat, 05 Sep 2026 20:59:39 +0000
-Message-ID: <558336.r5122990419@nixpkgs.nixlore.dev>
-In-Reply-To: <558336@nixpkgs.nixlore.dev>
-References: <558336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemacrawler: 17.14.0 -> 17.14.1
+Date: Sat, 05 Sep 2026 23:54:19 +0000
+Message-ID: <558452.merged.1788652459@nixpkgs.nixlore.dev>
+In-Reply-To: <558452@nixpkgs.nixlore.dev>
+References: <558452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558336#pullrequestreview-5122990419
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558452
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 8ed8a7435e30ea9f02d990ab923cd0f8b9cb0015.
