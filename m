@@ -1,41 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyopenjtalk-plus: disable failing tests on aarch64-linux
-Date: Sat, 05 Sep 2026 23:55:27 +0000
-Message-ID: <560360.patch.40114c3e088d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] piper-tts: enable tests
+Date: Sat, 05 Sep 2026 23:55:28 +0000
+Message-ID: <560360.patch.2c21ac1273a8@nixpkgs.nixlore.dev>
 In-Reply-To: <560360@nixpkgs.nixlore.dev>
 References: <560360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560360/commits/40114c3e088de7340bacad029f3c9fde60cba3ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560360/commits/2c21ac1273a873f5e768bb2addf152947627c254
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/pyopenjtalk-plus/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/pi/piper-tts/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pyopenjtalk-plus/default.nix b/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
-index bfb8bbf8b5c6..87dfc0a4307b 100644
---- a/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
-+++ b/pkgs/development/python-modules/pyopenjtalk-plus/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   replaceVars,
-   buildPythonPackage,
-   fetchFromGitHub,
-@@ -80,6 +81,11 @@ buildPythonPackage (finalAttrs: {
-     export OPEN_JTALK_DICT_DIR=_pyopenjtalk/dictionary
+diff --git a/pkgs/by-name/pi/piper-tts/package.nix b/pkgs/by-name/pi/piper-tts/package.nix
+index 81bfb4173402..1703466f35d2 100644
+--- a/pkgs/by-name/pi/piper-tts/package.nix
++++ b/pkgs/by-name/pi/piper-tts/package.nix
+@@ -127,6 +127,15 @@ python3Packages.buildPythonApplication rec {
+     cp -Rv src/piper/train/vits $train/
    '';
  
-+  disabledTestPaths = lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
-+    # onnxruntime.capi.onnxruntime_pybind11_state.NotImplemented
-+    "tests/test_tsqyomi_regression.py"
++  nativeCheckInputs = [
++    python3Packages.pytestCheckHook
 +  ];
 +
-   pythonImportsCheck = [ "pyopenjtalk" ];
- 
-   meta = {
++  disabledTests = [
++    # RuntimeError: cannot cache function '__o_fold': no locator available for file '/nix/store/byi2l9xb88xan6vf88xcx9vbklyvxha5-python3.14-librosa-1.0.0/lib/python3.14/site-packages/librosa/core/notation.py'
++    "test_training_phonemize_matches_inference_with_vowel_clusters"
++  ];
++
+   pythonImportsCheck = [
+     "piper"
+     "piper.tashkeel"
