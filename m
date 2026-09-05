@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tahoma-api: drop
-Date: Sat, 05 Sep 2026 13:30:29 +0000
-Message-ID: <550009.merged.1788615029@nixpkgs.nixlore.dev>
-In-Reply-To: <550009@nixpkgs.nixlore.dev>
-References: <550009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nordvpn fix nix update, 5.2.0 -> 5.3.0
+Date: Sat, 05 Sep 2026 13:36:21 +0000
+Message-ID: <549793.merged.1788615381@nixpkgs.nixlore.dev>
+In-Reply-To: <549793@nixpkgs.nixlore.dev>
+References: <549793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550009
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549793
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d4243b12bc96c5df0055d8457173fc97cc8c139c.
+Merged into master as c043004d1c6985732bcc1cbc5a9c9aecbbb4e0f0.
