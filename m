@@ -1,15 +1,15 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/etc-overlay: implement the (re)mount logic in rust in nixos-init and improve mutable state behaviour
-Date: Sat, 05 Sep 2026 03:16:33 +0000
-Message-ID: <533343.c5548986588@nixpkgs.nixlore.dev>
-In-Reply-To: <533343@nixpkgs.nixlore.dev>
-References: <533343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacious-plugins: 4.5.1 -> 4.6.1
+Date: Sat, 05 Sep 2026 18:42:15 +0000
+Message-ID: <533251.c5553976081@nixpkgs.nixlore.dev>
+In-Reply-To: <533251@nixpkgs.nixlore.dev>
+References: <533251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343#issuecomment-5548986588
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533251#issuecomment-5553976081
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've not tested it, but I've come across another issues where switching to resolved does not symlink `/run/systemd/resolve/stub-resolv.conf` to `/etc/resolv.conf`. My guess is that this PR would fix that as it is a similar issue.
+This PR has gone stale and should be closed in favour of #560284.
