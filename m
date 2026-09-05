@@ -1,42 +1,17 @@
-From: "Jade" <git@ahri.dev>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] komodo: 2.3.2 -> 2.3.3
-Date: Sat, 05 Sep 2026 07:56:33 +0000
-Message-ID: <560133.patch.e2f5db8a1c2e@nixpkgs.nixlore.dev>
-In-Reply-To: <560133@nixpkgs.nixlore.dev>
-References: <560133@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_vimPlugins.slang-server-nvim:_0-unstable-2026-0?= =?utf-8?q?6-22_->_0-unstable-202=E2=80=A6?=
+Date: Sat, 05 Sep 2026 08:01:02 +0000
+Message-ID: <560128.r5120394273@nixpkgs.nixlore.dev>
+In-Reply-To: <560128@nixpkgs.nixlore.dev>
+References: <560128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560133/commits/e2f5db8a1c2e2979c901ab9d1785b7bb6246d592
-X-GitHub-Login: gnosticJade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560128#pullrequestreview-5120394273
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/komodo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ko/komodo/package.nix b/pkgs/by-name/ko/komodo/package.nix
-index 1c49c22218fb..3164bd7b8dd3 100644
---- a/pkgs/by-name/ko/komodo/package.nix
-+++ b/pkgs/by-name/ko/komodo/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "komodo";
--  version = "2.3.2";
-+  version = "2.3.3";
- 
-   src = fetchFromGitHub {
-     owner = "moghtech";
-     repo = "komodo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UGzxRgNtt1BoWvQR0kcvieKVEN2b0Kws1BmO13gnnVo=";
-+    hash = "sha256-AT3YIT/aB5ZqfWZqv2M6hDs7xPRBGlSsU/wI38ZttNw=";
-   };
- 
--  cargoHash = "sha256-iQolR+V38TTWYaW8NdQCsp/OR7jh/C+Q/0ZgFVxRZqY=";
-+  cargoHash = "sha256-btiCaK/Tw5shuRRzxqGSpNsqst+XQANNbSge702zSnY=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>
