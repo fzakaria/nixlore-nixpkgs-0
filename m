@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] peertube: 8.2.2 -> 8.2.3; add changelog
-Date: Thu, 03 Sep 2026 18:23:36 +0000
-Message-ID: <544447.c5530226049@nixpkgs.nixlore.dev>
-In-Reply-To: <544447@nixpkgs.nixlore.dev>
-References: <544447@nixpkgs.nixlore.dev>
+Subject: Re: immich < 3.0.3 Shared Album Editor Ownership Takeover via updateUser
+Date: Sat, 05 Sep 2026 06:35:26 +0000
+Message-ID: <544172.c5550011510@nixpkgs.nixlore.dev>
+In-Reply-To: <544172@nixpkgs.nixlore.dev>
+References: <544172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544447#issuecomment-5530226049
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544172#issuecomment-5550011510
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #559615
+> I don't care about the stable branch.
+
+That may be a good argument to close it in your personal issue tracker, but not here.
