@@ -1,40 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.caido-schema-proxy: 0.58.2 -> 0.58.3
-Date: Sat, 05 Sep 2026 00:07:10 +0000
-Message-ID: <560045.patch.cdfc87901772@nixpkgs.nixlore.dev>
-In-Reply-To: <560045@nixpkgs.nixlore.dev>
-References: <560045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.boschshcpy: 0.6.8 -> 0.6.10
+Date: Sat, 05 Sep 2026 00:07:24 +0000
+Message-ID: <560046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560045/commits/cdfc8790177231c8b720735fd48488bb4c852839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560046
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/caido-schema-proxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/tschamm/boschshcpy/compare/v0.6.8...v0.6.10
 
-diff --git a/pkgs/development/python-modules/caido-schema-proxy/default.nix b/pkgs/development/python-modules/caido-schema-proxy/default.nix
-index b1054f0e8891..86074c163fb9 100644
---- a/pkgs/development/python-modules/caido-schema-proxy/default.nix
-+++ b/pkgs/development/python-modules/caido-schema-proxy/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "caido-schema-proxy";
--  version = "0.58.2";
-+  version = "0.58.3";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -16,7 +16,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "caido_schema_proxy";
-     inherit (finalAttrs) version;
--    hash = "sha256-AABaSkaSDs4meoDxG4sbOd/jxGTmo+dodDdqzE9UvWk=";
-+    hash = "sha256-E/Gv0cl9BPN2OMmzMVNzJdzxNmVVlRDL4siEayZAJKk=";
-   };
- 
-   build-system = [ hatchling ];
+Changelog: https://github.com/tschamm/boschshcpy/releases/tag/v0.6.10
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560046
+base-commit: c70c4cf339a187b62920fa8691839d0d0ce68691
