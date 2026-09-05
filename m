@@ -1,8 +1,8 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.tago: drop
-Date: Sat, 05 Sep 2026 08:06:17 +0000
-Message-ID: <550007.closed.1788595577@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 08:06:21 +0000
+Message-ID: <550007.reopened.1788595581@nixpkgs.nixlore.dev>
 In-Reply-To: <550007@nixpkgs.nixlore.dev>
 References: <550007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
