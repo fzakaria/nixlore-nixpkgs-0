@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.5_=E2=86=92_1.22.6?=
-Date: Sat, 05 Sep 2026 14:31:24 +0000
-Message-ID: <547815.c5552491093@nixpkgs.nixlore.dev>
-In-Reply-To: <547815@nixpkgs.nixlore.dev>
-References: <547815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rofi-rbw-wayland: 1.6.1 -> 1.7.0
+Date: Sat, 05 Sep 2026 15:43:03 +0000
+Message-ID: <548011.merged.1788622983@nixpkgs.nixlore.dev>
+In-Reply-To: <548011@nixpkgs.nixlore.dev>
+References: <548011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547815#issuecomment-5552491093
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548011
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560217
+Merged into master as 8b188f6dc21ca15514877437b4e75e6ca3b1128f.
