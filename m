@@ -1,23 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmysofa: enable tests
-Date: Sat, 05 Sep 2026 18:59:56 +0000
-Message-ID: <560238.rc3941719792@nixpkgs.nixlore.dev>
-In-Reply-To: <560238.rc3941594936@nixpkgs.nixlore.dev>
-References: <560238@nixpkgs.nixlore.dev> <560238.rc3941594936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.99.0 -> 2.100.0
+Date: Sat, 05 Sep 2026 19:03:17 +0000
+Message-ID: <560251.merged.1788634997@nixpkgs.nixlore.dev>
+In-Reply-To: <560251@nixpkgs.nixlore.dev>
+References: <560251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560238#discussion_r3941719792
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560251
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libmysofa/package.nix b/pkgs/by-name/li/libmysofa/package.nix
-> @@ -26,10 +28,19 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    buildInputs = [ zlib ];
->  
-> +  nativeCheckInputs = [
-> +    cunit
-
-Oops, no it isn't! (I had meant to remove it.)
+Merged into master as 87a19a23213b65d4d50c5c5db72ee8c1fbbc3f7d.
