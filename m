@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: aider 0.86.2 Remote Code Execution via .aider.conf.yml
-Date: Sat, 05 Sep 2026 11:20:33 +0000
-Message-ID: <560177@nixpkgs.nixlore.dev>
+Subject: tokenizers BpeBuilder Buffer Overflow via merge token
+Date: Sat, 05 Sep 2026 11:20:36 +0000
+Message-ID: <560178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560178
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2515)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2516)
 
-## [CVE-2026-85674](https://nvd.nist.gov/vuln/detail/CVE-2026-85674)
+## [CVE-2026-85670](https://nvd.nist.gov/vuln/detail/CVE-2026-85670)
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
 - User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,57 +49,25 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**aider 0.86.2 Remote Code Execution via .aider.conf.yml**
-aider (aider-chat) automatically loads a .aider.conf.yml configuration file from the root of the git repository it is launched in. A crafted repository can set test-cmd (executed at startup) or lint-cmd (executed on the first file edit), which aider runs through a shell (subprocess with shell=True) without any user confirmation, LLM interaction, or API key. Consequently, a user who clones and runs aider inside an attacker-supplied repository achieves arbitrary command execution on their machine. The behavior is long-standing and was confirmed on 0.86.3.dev (current main).
+**tokenizers BpeBuilder Buffer Overflow via merge token**
+tokenizers (Hugging Face) is affected by an out-of-bounds buffer access in BpeBuilder::build (tokenizers/src/models/bpe/model.rs). When loading a tokenizer.json via Tokenizer::from_file/from_str, the builder sizes a scratch buffer to the longest vocabulary key, then writes each concatenated merge rule into it. A merge whose concatenated token exceeds the longest vocabulary key overruns the buffer, which Rust turns into a panic that aborts the process in Rust and FFI embeddings. This occurs at load time with no encoding required, so an attacker who supplies a crafted tokenizer.json can cause a denial of service. A secondary defect at the same location can cause a usize underflow (panic in debug, potential memory corruption in release) when continuing_subword_prefix is set and a merge token is shorter than the prefix. Observed in version 0.23.1.
 
 ### References
 
-- [GitHub Issue #5254](https://github.com/Aider-AI/aider/issues/5254) (`issue-tracking`)
-- https://github.com/Aider-AI/aider/blob/v0.86.2/aider/main.py (`technical-description`)
-- [VulnCheck Advisory: aider 0.86.2 Remote Code Execution via .aider.conf.yml](https://www.vulncheck.com/advisories/aider-0.86.2-remote-code-execution-via-aider-conf-yml) (`third-party-advisory`)
+- [GitHub Issue #2094](https://github.com/huggingface/tokenizers/issues/2094) (`issue-tracking`, `exploit`)
+- https://github.com/huggingface/tokenizers (`product`)
+- https://github.com/huggingface/tokenizers/blob/v0.23.2/tokenizers/src/models/bpe/model.rs (`technical-description`)
+- [VulnCheck Advisory: tokenizers BpeBuilder Buffer Overflow via merge token](https://www.vulncheck.com/advisories/tokenizers-bpebuilder-buffer-overflow-via-merge-token) (`third-party-advisory`)
 
 ### Affected packages
 
-- `aider-chat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `aider-chat-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-full+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `pkgsRocm.aider-chat` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `aider-chat-with-help` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-help+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `aider-chat-with-bedrock` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-bedrock+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `aider-chat-with-browser` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-browser+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `pkgsRocm.aider-chat-full` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-full+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `aider-chat-with-playwright` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+aider-chat-with-playwright+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `pkgsRocm.aider-chat-with-help` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-help+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `pkgsRocm.vimPlugins.aider-nvim` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.vimPlugins.aider-nvim+in%3Atitle+-%3E+in%3Atitle))
-  - 0.7.0@nixos-26.05
-  - 0.7.0@nixos-unstable
-- `pkgsRocm.aider-chat-with-bedrock` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-bedrock+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `pkgsRocm.aider-chat-with-browser` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-browser+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-- `pkgsRocm.aider-chat-with-playwright` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.aider-chat-with-playwright+in%3Atitle+-%3E+in%3Atitle))
-  - 0.86.1@nixos-26.05
-  - 0.86.1@nixos-unstable
-Affected package maintainers: cc @yzx9, @happysalada
+- `python313Packages.tokenizers` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.tokenizers+in%3Atitle+-%3E+in%3Atitle))
+  - 0.22.2@nixos-26.05
+  - 0.22.2@nixos-unstable
+- `python314Packages.tokenizers` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.tokenizers+in%3Atitle+-%3E+in%3Atitle))
+  - 0.22.2@nixos-26.05
+  - 0.22.2@nixos-unstable
+Affected package maintainers: cc @GaetanLepage
 
 # Next steps
 
@@ -107,4 +75,4 @@ Affected package maintainers: cc @yzx9, @happysalada
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/560177
+GitHub: https://github.com/NixOS/nixpkgs/issues/560178
