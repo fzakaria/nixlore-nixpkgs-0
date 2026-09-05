@@ -1,15 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.30.1 -> 0.30.3
-Date: Sat, 05 Sep 2026 18:28:12 +0000
-Message-ID: <560159.merged.1788632892@nixpkgs.nixlore.dev>
-In-Reply-To: <560159@nixpkgs.nixlore.dev>
-References: <560159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fselect: 0.10.2 -> 0.10.3
+Date: Sat, 05 Sep 2026 18:42:58 +0000
+Message-ID: <560216.c5553980242@nixpkgs.nixlore.dev>
+In-Reply-To: <560216@nixpkgs.nixlore.dev>
+References: <560216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560159
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560216#issuecomment-5553980242
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29c8f019bb8c5d859642993361152ca93151be6c.
+## :white_check_mark: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 560216`
+Commit: [`9b1c4420590bb189aded4923211050f2af5f34a1`](https://github.com/NixOS/nixpkgs/commit/9b1c4420590bb189aded4923211050f2af5f34a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9b1c4420590bb189aded4923211050f2af5f34a1..pull/560216/head))
+Merge: [`56722f62d7f7738a7a50f957027acc9681816e30`](https://github.com/NixOS/nixpkgs/commit/56722f62d7f7738a7a50f957027acc9681816e30)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/33984560864/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fselect
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fselect
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- fselect
