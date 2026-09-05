@@ -1,32 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "preprocessor" <preprocessor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-lts: 26.3.17.110-lts -> 26.8.2.7-lts
-Date: Sat, 05 Sep 2026 22:10:10 +0000
-Message-ID: <560339.patch.51bfc5417675@nixpkgs.nixlore.dev>
-In-Reply-To: <560339@nixpkgs.nixlore.dev>
-References: <560339@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libertine: use installFonts
+Date: Sat, 05 Sep 2026 22:11:27 +0000
+Message-ID: <560340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560339/commits/51bfc5417675ae1fb07ea32bdf5ed7f7f0e83013
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560340
+X-GitHub-Login: preprocessor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Part of #495640
 
-diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
-index b40df415a6d0..0b76486fbafc 100644
---- a/pkgs/by-name/cl/clickhouse/lts.nix
-+++ b/pkgs/by-name/cl/clickhouse/lts.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "26.3.17.110-lts";
--  rev = "59141459d999fabdcf3d1dd88cdd5ed6f10136ee";
--  hash = "sha256-d2PWzWyZNVC9gdT8WKkjK8zwnMVx2bMIje8Q8GnLQNc=";
-+  version = "26.8.2.7-lts";
-+  rev = "c2930599c56702022276de06657ed51d83f31a05";
-+  hash = "sha256-AKEzqbWWfi04Llhw7R4MCEuWPrcyym1z59LR14OluRI=";
-   lts = true;
- }
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560340
+base-commit: ba0b058cc2fe71bf437446610729f407b836513b
