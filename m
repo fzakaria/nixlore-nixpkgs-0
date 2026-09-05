@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] incus-compose: 1.3.1 -> 1.3.2
-Date: Sat, 05 Sep 2026 18:28:29 +0000
-Message-ID: <560273.merged.1788632909@nixpkgs.nixlore.dev>
-In-Reply-To: <560273@nixpkgs.nixlore.dev>
-References: <560273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: sync gnome circle team packages with upstream
+Date: Sat, 05 Sep 2026 18:30:29 +0000
+Message-ID: <560266.r5122496460@nixpkgs.nixlore.dev>
+In-Reply-To: <560266@nixpkgs.nixlore.dev>
+References: <560266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560273
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560266#pullrequestreview-5122496460
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 645e2255cce6c74831bda429bc4ad700e2ee22e4.
+Approved.
+
+Reviewed-by: Cameo007 <Cameo007@users.noreply.github.com>
