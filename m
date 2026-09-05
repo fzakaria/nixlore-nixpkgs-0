@@ -1,55 +1,58 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "Perchun Pak" <git@perchun.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/networkmanager: warn when both `services.dnsmasq` and `cfg.dns` are set
-Date: Sat, 05 Sep 2026 14:37:42 +0000
-Message-ID: <560221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/networkmanager: warn when both `services.dnsmasq` and `cfg.dns` are set
+Date: Sat, 05 Sep 2026 14:37:43 +0000
+Message-ID: <560221.patch.1a3473cd2d97@nixpkgs.nixlore.dev>
+In-Reply-To: <560221@nixpkgs.nixlore.dev>
+References: <560221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560221/commits/1a3473cd2d97e8d9e949668594ee90b9e1fb6c8a
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually fixes https://github.com/NixOS/nixpkgs/issues/61230
-
-Had this error and was confused why something constantly tries to start `dnsmasq` and fails with "Address already in use"
-
-Note that there are still use cases where you want both to be enabled. For example, when `services.dnsmasq.settings.port` is set to 0, DNS functionality is disabled, and dnsmasq provides only DHCP and TFTP. In some cases, a user may want to bind dnsmasq and NetworkManager to different interfaces.
-
-In any case, this is just an optional warning for a common pitfall.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560221
-base-commit: 0b348c6b5541e8b3ac13db6682447d0bbfc5696d
+ .../services/networking/networkmanager.nix    | 21 +++++++++++++++++++
+ 1 file changed, 21 insertions(+)
+
+diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
+index 06052496d6e4..2680f1e78947 100644
+--- a/nixos/modules/services/networking/networkmanager.nix
++++ b/nixos/modules/services/networking/networkmanager.nix
+@@ -474,6 +474,16 @@ in
+           '';
+         };
+       };
++
++      checkForDnsmasq = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to check if both NetworkManager and dnsmasq are enabled
++          simultaneously. This is often a mistake, as NetworkManager runs its
++          own dnsmasq instance, but there are use-cases that need both.
++        '';
++      };
+     };
+   };
+ 
+@@ -549,6 +559,17 @@ in
+       }
+     ];
+ 
++    warnings =
++      lib.lists.optional
++        (
++          cfg.checkForDnsmasq
++          && cfg.dns == "dnsmasq"
++          && config.services.dnsmasq.enable
++          # setting port to 0 disables DNS functionality, and leaves only DHCP and/or TFTP enabled
++          && lib.toList (config.services.dnsmasq.settings.port or 53) != [ 0 ]
++        )
++        ''You probably don't want to enable both `services.dnsmasq` and `networking.networkmanager.dns = "dnsmasq"` at the same time, as NetworkManager runs its own instance of dnsmasq which may conflict with the systemd unit created by `services.dnsmasq`. You can disable this warning using the `networking.networkmanager.checkForDnsmasq` option.'';
++
+     hardware.wirelessRegulatoryDatabase = true;
+ 
+     environment.etc = {
