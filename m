@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libde265: 1.1.1 -> 1.1.2
-Date: Sat, 05 Sep 2026 18:08:16 +0000
-Message-ID: <560276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libde265: 1.1.1 -> 1.1.2
+Date: Sat, 05 Sep 2026 18:08:17 +0000
+Message-ID: <560276.patch.d7b504046410@nixpkgs.nixlore.dev>
+In-Reply-To: <560276@nixpkgs.nixlore.dev>
+References: <560276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560276/commits/d7b504046410076c45c79bed87123f1672ff59a4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #559358.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 04469b852a9357ba40987264b9b3f9795311bbe3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560276
-base-commit: dcc82614ef94522804ed36c2ac95fbe4679836f6
+ pkgs/by-name/li/libde265/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
+index 771b9e336634..c06ce4404ea8 100644
+--- a/pkgs/by-name/li/libde265/package.nix
++++ b/pkgs/by-name/li/libde265/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.1.1";
++  version = "1.1.2";
+   pname = "libde265";
+ 
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZHfPC86oylqt2bwWMJRWVjdMEEmX6UOKR7XkR0HPyok=";
++    hash = "sha256-dXUkSGviRfQkWacxMpH2vyLiSMvsetFw6ncrTW1SZaQ=";
+   };
+ 
+   nativeBuildInputs = [
