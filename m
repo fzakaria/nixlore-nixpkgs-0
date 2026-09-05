@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rclone: 1.75.0 -> 1.75.1
-Date: Sat, 05 Sep 2026 20:31:43 +0000
-Message-ID: <559994.merged.1788640303@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 20:32:13 +0000
+Message-ID: <559994.c5554594111@nixpkgs.nixlore.dev>
 In-Reply-To: <559994@nixpkgs.nixlore.dev>
 References: <559994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559994
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559994#issuecomment-5554594111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8597d3668744baa35ce84ef14769a21590af959.
+Successfully created backport PR for `release-26.05`:
+- #560320
