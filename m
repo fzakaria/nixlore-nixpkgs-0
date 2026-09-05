@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sip: fix python3Packages.pyqt5 build by backporting upstream fix
-Date: Sat, 05 Sep 2026 08:17:16 +0000
-Message-ID: <559495.c5550533765@nixpkgs.nixlore.dev>
-In-Reply-To: <559495@nixpkgs.nixlore.dev>
-References: <559495@nixpkgs.nixlore.dev>
+Subject: Re: Immich Locked Assets Remain Readable Through Albums and Shared Links
+Date: Sat, 05 Sep 2026 08:17:17 +0000
+Message-ID: <559273.c5550533839@nixpkgs.nixlore.dev>
+In-Reply-To: <559273@nixpkgs.nixlore.dev>
+References: <559273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559495#issuecomment-5550533765
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559273#issuecomment-5550533839
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560134
+The effected package list is totally wrong, only immich itself is effected.
