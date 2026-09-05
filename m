@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] rclone: 1.75.0 -> 1.75.1
-Date: Sat, 05 Sep 2026 20:32:10 +0000
-Message-ID: <560320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rclone: 1.75.0 -> 1.75.1
+Date: Sat, 05 Sep 2026 20:32:11 +0000
+Message-ID: <560320.patch.4e464867df1a@nixpkgs.nixlore.dev>
+In-Reply-To: <560320@nixpkgs.nixlore.dev>
+References: <560320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560320/commits/4e464867df1ac4e8675f33db5a2d0565d0e3fd4a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #559994.
+Diff: https://github.com/rclone/rclone/compare/v1.75.0...v1.75.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/rclone/rclone/blob/v1.75.1/docs/content/changelog.md
+(cherry picked from commit fdd5372e156cb6ed2c25464a1c51dfb59defca20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560320
-base-commit: e51ef8495fb9529b7e4819fae2f62fe8f6447d52
+ pkgs/by-name/rc/rclone/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/rc/rclone/package.nix b/pkgs/by-name/rc/rclone/package.nix
+index 12a0f918b981..4909ad91c9a2 100644
+--- a/pkgs/by-name/rc/rclone/package.nix
++++ b/pkgs/by-name/rc/rclone/package.nix
+@@ -17,7 +17,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "rclone";
+-  version = "1.75.0";
++  version = "1.75.1";
+ 
+   outputs = [
+     "out"
+@@ -28,10 +28,10 @@ buildGoModule (finalAttrs: {
+     owner = "rclone";
+     repo = "rclone";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-8Al3jB+R8U68TuIfDQ+q9V/OjIed176csajwiSljwZU=";
++    hash = "sha256-d2WGx9Rplf7nrUZbYRYJffPKB7Fk0OZc9o3TUVoaG50=";
+   };
+ 
+-  vendorHash = "sha256-jjbDyZwHCx9oeFuMVMY5sJeRNlCUyU9quO/aqzxeJnU=";
++  vendorHash = "sha256-3HkOymYmr3JFG/Cs8GKHImRioQaHbiI3MEJR1ZPhbu8=";
+ 
+   subPackages = [ "." ];
+ 
