@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript_5: rename from typescript, add alias
-Date: Sat, 05 Sep 2026 21:55:39 +0000
-Message-ID: <560311.merged.1788645339@nixpkgs.nixlore.dev>
-In-Reply-To: <560311@nixpkgs.nixlore.dev>
-References: <560311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krep: modernize
+Date: Sat, 05 Sep 2026 21:56:07 +0000
+Message-ID: <560332.r5123171945@nixpkgs.nixlore.dev>
+In-Reply-To: <560332@nixpkgs.nixlore.dev>
+References: <560332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560311
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560332#pullrequestreview-5123171945
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 30ceca632ebc2006e230f16044897072c4e222bf.
+Approved.
+
+lgtm
+
+Reviewed-by: codebam <codebam@users.noreply.github.com>
