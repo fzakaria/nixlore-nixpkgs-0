@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: 2.28.0 -> 2.29.0
-Date: Sat, 05 Sep 2026 03:52:12 +0000
-Message-ID: <560098.c5549164505@nixpkgs.nixlore.dev>
-In-Reply-To: <560098@nixpkgs.nixlore.dev>
-References: <560098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pond: init at 0-unstable-2025-01-03
+Date: Sat, 05 Sep 2026 04:07:51 +0000
+Message-ID: <560094.c5549239416@nixpkgs.nixlore.dev>
+In-Reply-To: <560094@nixpkgs.nixlore.dev>
+References: <560094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560098#issuecomment-5549164505
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560094#issuecomment-5549239416
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@t-monaghan wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: t-monaghan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: t-monaghan is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-:x: Pull Request could not be merged (#305350)
+Command: `nixpkgs-review pr 560094`
+Commit: [`1b86f49b321050da5429fccea5b3655cd35e5070`](https://github.com/NixOS/nixpkgs/commit/1b86f49b321050da5429fccea5b3655cd35e5070) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1b86f49b321050da5429fccea5b3655cd35e5070..pull/560094/head))
+Merge: [`bff8c14a22d5faa797a79d11a6a64038203f5941`](https://github.com/NixOS/nixpkgs/commit/bff8c14a22d5faa797a79d11a6a64038203f5941)
+
+Triggered by @KristijanZic (10299892)
+Logs: https://github.com/KristijanZic/nixpkgs-review-gha/actions/runs/33943484290/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pond
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pond
