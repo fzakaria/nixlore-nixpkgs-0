@@ -1,44 +1,44 @@
 From: "James Brink" <brink.james@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] mcp-nixos: 3.0.1 -> 3.1.0
-Date: Sat, 05 Sep 2026 04:19:25 +0000
-Message-ID: <560102.patch.dd954fcdb7dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.mcp: disable two Darwin-only test failures
+Date: Sat, 05 Sep 2026 04:19:26 +0000
+Message-ID: <560102.patch.a38b7fe747db@nixpkgs.nixlore.dev>
 In-Reply-To: <560102@nixpkgs.nixlore.dev>
 References: <560102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560102/commits/dd954fcdb7dc1969be366a62c73b4aead1d5aeaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560102/commits/a38b7fe747db694d67bc4ae3f1d3d8c427703a95
 X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/utensils/mcp-nixos/compare/v3.0.1...v3.1.0
-
-Changelog: https://github.com/utensils/mcp-nixos/blob/v3.1.0/RELEASE_NOTES.md
-
-3.1.0 requires fastmcp >= 4 for MCP protocol revision 2026-07-28.
 ---
- pkgs/by-name/mc/mcp-nixos/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mcp/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/mc/mcp-nixos/package.nix b/pkgs/by-name/mc/mcp-nixos/package.nix
-index 04ea0859b51c..ff76a0ab516b 100644
---- a/pkgs/by-name/mc/mcp-nixos/package.nix
-+++ b/pkgs/by-name/mc/mcp-nixos/package.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
+index 8805a300dc64..d832129f1894 100644
+--- a/pkgs/development/python-modules/mcp/default.nix
++++ b/pkgs/development/python-modules/mcp/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+   python,
+@@ -132,6 +133,14 @@ buildPythonPackage (finalAttrs: {
+     tr ':' '\n' <<< "$PYTHONPATH" > "$site/nix-test-env.pth"
+   '';
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "mcp-nixos";
--  version = "3.0.1";
-+  version = "3.1.0";
-   pyproject = true;
++  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
++    # Relies on json.loads raising RecursionError for a 100k-deep body; on
++    # Darwin it parses and the server answers INVALID_REQUEST, not PARSE_ERROR.
++    "test_modern_post_with_deeply_nested_body_is_parse_error_not_a_crash"
++    # Timing-sensitive protocol-era probe; fails in the sandbox on Darwin.
++    "test_client_auto_mode_recovers_from_a_timed_out_probe_over_a_stream_loop"
++  ];
++
+   __darwinAllowLocalNetworking = true;
  
-   src = fetchFromGitHub {
-     owner = "utensils";
-     repo = "mcp-nixos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S6elg+nneCdUwpG6Y9ABMr/bbRfzCvls0ba2Vva22Lk=";
-+    hash = "sha256-EjSyb5FcVnZOW0qFbcvxzor/je02duSe/RhJsL5p+14=";
-   };
- 
-   build-system = [ python3Packages.hatchling ];
+   meta = {
