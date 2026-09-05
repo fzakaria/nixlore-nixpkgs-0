@@ -1,38 +1,41 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vimPlugins.slang-server-nvim: 0-unstable-2026-06-22 -> 0-unstable-2026-09-04
-Date: Sat, 05 Sep 2026 06:49:38 +0000
-Message-ID: <560128.patch.e2e1d5d26a7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] vimPlugins.slang-server-nvim: add slang-server as runtime dependency
+Date: Sat, 05 Sep 2026 06:49:39 +0000
+Message-ID: <560128.patch.42c3f76f4069@nixpkgs.nixlore.dev>
 In-Reply-To: <560128@nixpkgs.nixlore.dev>
 References: <560128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560128/commits/e2e1d5d26a7d6f5e639e7721459da25ece304f3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560128/commits/42c3f76f40693fd90a3e8bb214386b93c603d26b
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/vim/plugins/overrides.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 64a70747c57e..5a2b0828e4ce 100644
---- a/pkgs/applications/editors/vim/plugins/generated.nix
-+++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -16383,12 +16383,12 @@ final: prev: {
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 3e0037cad3a4..8e893e6f77f7 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -40,6 +40,7 @@
+   openssl,
+   ranger,
+   ripgrep,
++  slang-server,
+   sqlite,
+   sshfs,
+   stylish-haskell,
+@@ -4164,6 +4165,10 @@ assertNoAdditions {
+   });
  
-   slang-server-nvim = buildVimPlugin {
-     pname = "slang-server.nvim";
--    version = "0-unstable-2026-06-22";
-+    version = "0-unstable-2026-09-04";
-     src = fetchFromGitHub {
-       owner = "hudson-trading";
-       repo = "slang-server.nvim";
--      rev = "fedf769c407b4f36335f758d2c152ccae21a928b";
--      hash = "sha256-+Xb0tqhql3/yObLQ/yNtPfYTw9HEy2nWaQp+Or/YZ0Q=";
-+      rev = "cdefd0d686fe5bbb7988d0e9f4a47a7a7408d43b";
-+      hash = "sha256-P1vDSF/uC1xw29b1b/4U3degOngSxk/vBWZZuitmXeI=";
-     };
-     meta.homepage = "https://github.com/hudson-trading/slang-server.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
+   slang-server-nvim = super.slang-server-nvim.overrideAttrs {
++    runtimeDeps = [
++      slang-server
++    ];
++
+     dependencies = [ self.nui-nvim ];
+   };
+ 
