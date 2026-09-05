@@ -1,27 +1,15 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs31-macport: init
-Date: Sat, 05 Sep 2026 16:47:25 +0000
-Message-ID: <560007.rc3941302446@nixpkgs.nixlore.dev>
-In-Reply-To: <560007.rc3940687734@nixpkgs.nixlore.dev>
-References: <560007@nixpkgs.nixlore.dev> <560007.rc3940687734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shairport-sync-airplay2: 5.2.3 -> 5.5
+Date: Sat, 05 Sep 2026 16:53:45 +0000
+Message-ID: <559902.merged.1788627225@nixpkgs.nixlore.dev>
+In-Reply-To: <559902@nixpkgs.nixlore.dev>
+References: <559902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560007#discussion_r3941302446
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559902
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-> @@ -130,16 +139,39 @@ in
-> [...]
->      ];
->    });
-> +
-> +  emacs31-macport = import ./make-emacs.nix (mkArgs {
-> +    pname = "emacs-mac";
-> +    version = "31.1.50";
-> +    variant = "macport";
-> +    rev = "617ada906640ac5694cbec9f5fccf2246b17e21d"; # Tip of emacs-mac-31 as of 2026-09-02
-
-https://github.com/jdtsmith/emacs-mac/issues/147
+Merged into master as beffb8dc5b32767547a7e5e61d2e3b4cb78db7a8.
