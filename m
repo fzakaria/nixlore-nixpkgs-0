@@ -1,31 +1,42 @@
 From: "Boosted-Bonobo" <243080157+Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] libtorrent-rasterbar: 2_0_x -> 2_1_x
-Date: Sat, 05 Sep 2026 16:06:07 +0000
-Message-ID: <560248.patch.4cc8d6ff0c7a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] deluge: pin libtorrent-rasterbar to 2.0
+Date: Sat, 05 Sep 2026 16:06:08 +0000
+Message-ID: <560248.patch.e7badd880113@nixpkgs.nixlore.dev>
 In-Reply-To: <560248@nixpkgs.nixlore.dev>
 References: <560248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248/commits/4cc8d6ff0c7a3fdfe2b7939fad86652f81834e66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248/commits/e7badd88011376c73b7134a4e33126394d479435
 X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/p2p/deluge/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index da470c83fb26..2bc848c86c37 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5834,7 +5834,7 @@ with pkgs;
-     libprom
-     ;
- 
--  libtorrent-rasterbar = libtorrent-rasterbar-2_0_x;
-+  libtorrent-rasterbar = libtorrent-rasterbar-2_1_x;
- 
-   libubox-nossl = libubox.override { with_ustream_ssl = false; };
- 
+diff --git a/pkgs/applications/networking/p2p/deluge/default.nix b/pkgs/applications/networking/p2p/deluge/default.nix
+index 69480e853644..5c196c423b4a 100644
+--- a/pkgs/applications/networking/p2p/deluge/default.nix
++++ b/pkgs/applications/networking/p2p/deluge/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   fetchurl,
+   intltool,
+-  libtorrent-rasterbar,
++  libtorrent-rasterbar-2_0_x,
+   python3Packages,
+   gtk3,
+   libappindicator,
+@@ -45,8 +45,8 @@ let
+           pyxdg
+           pyopenssl
+           service-identity
+-          libtorrent-rasterbar.dev
+-          libtorrent-rasterbar.python
++          libtorrent-rasterbar-2_0_x.dev
++          libtorrent-rasterbar-2_0_x.python
+           # pkg_resources was removed in setuptools>=82; deluge 2.2.0 still uses it
+           # standard-pkg-resources is an independent PyPI redistribution providing it
+           # TODO: remove once deluge migrates off pkg_resources
