@@ -1,40 +1,29 @@
 From: "Boosted-Bonobo" <243080157+Boosted-Bonobo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] vlc-bittorrent: pin libtorrent-rasterbar to 2.0
-Date: Sat, 05 Sep 2026 16:06:10 +0000
-Message-ID: <560248.patch.86461e2304c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] tribler: mark as broken
+Date: Sat, 05 Sep 2026 16:06:11 +0000
+Message-ID: <560248.patch.9ccbe401e0bc@nixpkgs.nixlore.dev>
 In-Reply-To: <560248@nixpkgs.nixlore.dev>
 References: <560248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248/commits/86461e2304c3e4743bafe51f15543e95de96ff73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248/commits/9ccbe401e0bc7139757af8a863be6bc34923df91
 X-GitHub-Login: Boosted-Bonobo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vl/vlc-bittorrent/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/tribler/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/vl/vlc-bittorrent/package.nix b/pkgs/by-name/vl/vlc-bittorrent/package.nix
-index 15fafef463df..93e50bd1b332 100644
---- a/pkgs/by-name/vl/vlc-bittorrent/package.nix
-+++ b/pkgs/by-name/vl/vlc-bittorrent/package.nix
-@@ -4,7 +4,7 @@
-   autoreconfHook,
-   boost,
-   fetchFromGitHub,
--  libtorrent-rasterbar,
-+  libtorrent-rasterbar-2_0_x,
-   libvlc,
-   openssl,
-   pkg-config,
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   buildInputs = [
-     boost
--    libtorrent-rasterbar
-+    libtorrent-rasterbar-2_0_x
-     libvlc
-     openssl
-   ];
+diff --git a/pkgs/by-name/tr/tribler/package.nix b/pkgs/by-name/tr/tribler/package.nix
+index ff2e02ffdeec..5d4c48668e34 100644
+--- a/pkgs/by-name/tr/tribler/package.nix
++++ b/pkgs/by-name/tr/tribler/package.nix
+@@ -153,5 +153,6 @@ python3.pkgs.buildPythonApplication {
+     ];
+     mainProgram = "tribler";
+     platforms = lib.platforms.linux;
++    broken = true; # https://github.com/Tribler/tribler/issues/9108
+   };
+ }
