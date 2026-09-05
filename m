@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wrangler: 4.126.0 -> 4.129.0
-Date: Sat, 05 Sep 2026 22:39:01 +0000
-Message-ID: <560346.patch.64b9d620ebb6@nixpkgs.nixlore.dev>
-In-Reply-To: <560346@nixpkgs.nixlore.dev>
-References: <560346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] viewnior: Add avif, heic, and jxl image support
+Date: Sat, 05 Sep 2026 22:54:16 +0000
+Message-ID: <560347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560346/commits/64b9d620ebb6002bf92fc3f0450b72b8930ed57b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560347
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wr/wrangler/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/wr/wrangler/package.nix b/pkgs/by-name/wr/wrangler/package.nix
-index fbf2db03ec81..75982f2b29e0 100644
---- a/pkgs/by-name/wr/wrangler/package.nix
-+++ b/pkgs/by-name/wr/wrangler/package.nix
-@@ -20,13 +20,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wrangler";
--  version = "4.126.0";
-+  version = "4.129.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = "workers-sdk";
-     rev = "wrangler@${finalAttrs.version}";
--    hash = "sha256-b5JAdryIkuABxsBJ72YG9IwkK1iMg0KtSi2403U+nWY=";
-+    hash = "sha256-IRO2nbJkKg+eG+6d0H/XnzOHurFXiW60JwaJrx0R/No=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_10;
-     fetcherVersion = 3;
--    hash = "sha256-hbOl7GkBTrZP5IiTEAPU9mTw+XdaSWNma/9ZgXfJxho=";
-+    hash = "sha256-X5ubr6K+iCzrAPs1cwz+lrH6UczlmESH3xUZykqP1dE=";
-   };
-   # pnpm packageManager version in workers-sdk root package.json may not match nixpkgs
-   postPatch = ''
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560347
+base-commit: 4936ca957bd6b304e4d5976c7a4ad923d2dacd25
