@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hdf5plugin: 7.0.0 -> 7.1.0
-Date: Sat, 05 Sep 2026 22:00:39 +0000
-Message-ID: <560337.patch.402a9f6bdc23@nixpkgs.nixlore.dev>
-In-Reply-To: <560337@nixpkgs.nixlore.dev>
-References: <560337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gh: 2.99.0 -> 2.100.0
+Date: Sat, 05 Sep 2026 22:05:00 +0000
+Message-ID: <560336.merged.1788645900@nixpkgs.nixlore.dev>
+In-Reply-To: <560336@nixpkgs.nixlore.dev>
+References: <560336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560337/commits/402a9f6bdc235f716b58607a45edd7892be19b73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560336
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hdf5plugin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/hdf5plugin/default.nix b/pkgs/development/python-modules/hdf5plugin/default.nix
-index e4731521e769..286fca04187a 100644
---- a/pkgs/development/python-modules/hdf5plugin/default.nix
-+++ b/pkgs/development/python-modules/hdf5plugin/default.nix
-@@ -28,14 +28,14 @@ let
- in
- buildPythonPackage (finalAttrs: {
-   pname = "hdf5plugin";
--  version = "7.0.0";
-+  version = "7.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "silx-kit";
-     repo = "hdf5plugin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wi5EITlRI8tgAXUV5u/CA3eiWjNAVs5ynT+PUsqcqVA=";
-+    hash = "sha256-xk8rnqZs6I/RoEF1rothdosORaLzkdCKyME0uVWg0d8=";
-   };
- 
-   build-system = [
+Merged into release-26.05 as 8b6d0ac8759bbc2499386ef5bcd7f11ee7f7ff52.
