@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rclone-ui: 3.5.4 -> 3.7.2
-Date: Fri, 04 Sep 2026 20:25:41 +0000
-Message-ID: <554737.merged.1788553541@nixpkgs.nixlore.dev>
-In-Reply-To: <554737@nixpkgs.nixlore.dev>
-References: <554737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: 0.3.0 -> 0.3.1
+Date: Sat, 05 Sep 2026 15:48:09 +0000
+Message-ID: <554917.merged.1788623289@nixpkgs.nixlore.dev>
+In-Reply-To: <554917@nixpkgs.nixlore.dev>
+References: <554917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554917
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bed6a7a032d5cb3367de47b74f5b4f3602fbb0d1.
+Merged into master as 23393c6fc55de081d146bce1e9dcc24b984e5713.
