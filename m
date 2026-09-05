@@ -1,19 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_runelite_2.7.2_=E2=86=92_2.8.0?=
-Date: Sat, 05 Sep 2026 07:24:29 +0000
-Message-ID: <560030.c5550271274@nixpkgs.nixlore.dev>
-In-Reply-To: <560030@nixpkgs.nixlore.dev>
-References: <560030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conan: 2.31.2 -> 2.32.0
+Date: Sat, 05 Sep 2026 07:28:35 +0000
+Message-ID: <559922.c5550291550@nixpkgs.nixlore.dev>
+In-Reply-To: <559922@nixpkgs.nixlore.dev>
+References: <559922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560030#issuecomment-5550271274
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559922#issuecomment-5550291550
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The launcher vs. client split adds some confusion here. In the separate jagex-launcher PR (#547255), it pulls down its own RuneLite.AppImage (the 2.8.0 launcher, distinct from the 1.12.38 client) into ~/.local/share/Jagex Launcher/games/runelite/ if it doesn't already exist.
+## :white_check_mark: `nixpkgs-review` result
 
-My understanding is that standalone runelite only works for legacy accounts without Jagex Account integration.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Since the Jagex Launcher handles login and launches the client from that hardcoded path, letting it fetch an arbitrary AppImage outside the Nix store isn't ideal. It would be much cleaner if we could redirect that path or symlink our packaged runelite
+Command: `nixpkgs-review pr 559922`
+Commit: [`f9037a0116551f3bb0534c3c22b53741ff7e2cd6`](https://github.com/NixOS/nixpkgs/commit/f9037a0116551f3bb0534c3c22b53741ff7e2cd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9037a0116551f3bb0534c3c22b53741ff7e2cd6..pull/559922/head))
+Merge: [`46b1f370f6fa87dc7eef954bdcb6123ec156291c`](https://github.com/NixOS/nixpkgs/commit/46b1f370f6fa87dc7eef954bdcb6123ec156291c)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/33952426301/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- conan
