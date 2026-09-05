@@ -1,19 +1,19 @@
-From: "im-dillis" <im-dillis@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Vintage Story - Update to 1.22.7
-Date: Sat, 05 Sep 2026 11:50:31 +0000
-Message-ID: <560173.c5551578298@nixpkgs.nixlore.dev>
-In-Reply-To: <560173@nixpkgs.nixlore.dev>
-References: <560173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kdePackages.aerothemeplasma: init at 6.7.0-unstable-2026-08-22; nixos/aerothemeplasma: init module
+Date: Sat, 05 Sep 2026 11:50:57 +0000
+Message-ID: <560156.c5551580653@nixpkgs.nixlore.dev>
+In-Reply-To: <560156@nixpkgs.nixlore.dev>
+References: <560156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560173#issuecomment-5551578298
-X-GitHub-Login: im-dillis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560156#issuecomment-5551580653
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I just checked the package file to see what version it was on since I wanted to play, and it was always behind. Saw an old version, and updated it real quick. Should've double checked that there wasn't something already done. 
+Also
 
-Still pretty new to NixOS and thought this would be a good intro to making a pr lol oops.
+> HIATUS NOTICE: This is a long overdue announcement, but development will slow down significantly as a result of real life priorities I have to take care of first. Estimated time until I continue development is unknown, but don't expect anything significant in the following few months, until August, probably. Thank you for your patience and support.
 
-Would adding a backport label like you mentioned enable the older verisons of NixOS to access?
+So upstream is dead, too.
