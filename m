@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-json-languageserver: 1.3.4 -> 1.136.1
-Date: Sat, 05 Sep 2026 13:58:54 +0000
-Message-ID: <560086.r5121490628@nixpkgs.nixlore.dev>
-In-Reply-To: <560086@nixpkgs.nixlore.dev>
-References: <560086@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libjpeg_turbo: 3.1.4.1 -> 3.2.0
+Date: Sat, 05 Sep 2026 14:03:12 +0000
+Message-ID: <560100.c5552328620@nixpkgs.nixlore.dev>
+In-Reply-To: <560100@nixpkgs.nixlore.dev>
+References: <560100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560086#pullrequestreview-5121490628
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560100#issuecomment-5552328620
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>  you definitely can't set it by default across the package set or it will infrec though.
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Yeah, I think that's what I did. Sorry for the noise. `nix-build --expr 'let pkgs = import ./. { }; in pkgs.libjpeg_turbo.override { enableJava = true; }'` works for me on a clean tree.
