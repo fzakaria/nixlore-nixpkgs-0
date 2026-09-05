@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yoinks: init at 0.3.1
-Date: Sat, 05 Sep 2026 15:37:45 +0000
-Message-ID: <560213.c5552880848@nixpkgs.nixlore.dev>
-In-Reply-To: <560213@nixpkgs.nixlore.dev>
-References: <560213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-hass-agent: 14.15.1 -> 14.16.0
+Date: Sat, 05 Sep 2026 15:38:46 +0000
+Message-ID: <560119.c5552886736@nixpkgs.nixlore.dev>
+In-Reply-To: <560119@nixpkgs.nixlore.dev>
+References: <560119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560213#issuecomment-5552880848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560119#issuecomment-5552886736
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,29 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Command: `nixpkgs-review pr 560213`
-Commit: [`62694f402079d1c4299ef6dc2096bdcdfd7c0498`](https://github.com/NixOS/nixpkgs/commit/62694f402079d1c4299ef6dc2096bdcdfd7c0498) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62694f402079d1c4299ef6dc2096bdcdfd7c0498..pull/560213/head))
-Merge: [`65ec2db473500d0b4153dfb063091c5c26cd17f8`](https://github.com/NixOS/nixpkgs/commit/65ec2db473500d0b4153dfb063091c5c26cd17f8)
+Command: `nixpkgs-review pr 560119`
+Commit: [`86ec2ce9d4a15d6ddf0dbc5a2d4fd3e6d65c6aef`](https://github.com/NixOS/nixpkgs/commit/86ec2ce9d4a15d6ddf0dbc5a2d4fd3e6d65c6aef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86ec2ce9d4a15d6ddf0dbc5a2d4fd3e6d65c6aef..pull/560119/head))
+Merge: [`f84eb849db2585819211de17fd5bf92bdec6ffc4`](https://github.com/NixOS/nixpkgs/commit/f84eb849db2585819211de17fd5bf92bdec6ffc4)
 
-Triggered by @airone01 (21955960)
-Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/33975100017/attempts/1
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/33975237241/attempts/1
 
 ---
 ### `x86_64-linux`
 :white_check_mark: 1 package built:
 
-- yoinks
+- go-hass-agent
 
 ---
 ### `aarch64-linux`
 :white_check_mark: 1 package built:
 
-- yoinks
+- go-hass-agent
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- yoinks
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
