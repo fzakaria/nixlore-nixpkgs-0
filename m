@@ -1,51 +1,66 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.playwrightcapture: 1.40.8 -> 1.41.2
-Date: Sat, 05 Sep 2026 09:15:40 +0000
-Message-ID: <560143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.playwrightcapture: 1.40.8 -> 1.41.2
+Date: Sat, 05 Sep 2026 09:15:41 +0000
+Message-ID: <560143.patch.26f0681c9e93@nixpkgs.nixlore.dev>
+In-Reply-To: <560143@nixpkgs.nixlore.dev>
+References: <560143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560143/commits/26f0681c9e93c6d09649134a3226924bf1a880b1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/Lookyloo/PlaywrightCapture/releases/tag/v1.41.2
-
-Addresses https://github.com/NixOS/nixpkgs/issues/559818 on `master`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560143
-base-commit: b0fe18313b63851654eeb0f289e983f322ffef03
+ .../python-modules/playwrightcapture/default.nix         | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/playwrightcapture/default.nix b/pkgs/development/python-modules/playwrightcapture/default.nix
+index 4678f17c3a9a..d82c8caaeacd 100644
+--- a/pkgs/development/python-modules/playwrightcapture/default.nix
++++ b/pkgs/development/python-modules/playwrightcapture/default.nix
+@@ -15,6 +15,7 @@
+   pure-magic-rs,
+   pydub,
+   pyfaup-rs,
++  python-socks,
+   pytz,
+   requests,
+   rfc3161-client,
+@@ -26,22 +27,23 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "playwrightcapture";
+-  version = "1.40.8";
++  version = "1.41.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Lookyloo";
+     repo = "PlaywrightCapture";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-UWWHU0ePW8ThHbC1jumpYot8k/yZLeBou9nsIEbObEA=";
++    hash = "sha256-aHdYewNwEc063QYLpZXTrg28uPVuy6NMS3JLokuH30k=";
+   };
+ 
+   pythonRelaxDeps = [
+-    "aiohttp"
+     "aiohttp-socks"
++    "aiohttp"
+     "beautifulsoup4"
+     "orjson"
+     "playwright"
++    "python-socks"
+     "setuptools"
+     "tzdata"
+   ];
+@@ -60,6 +62,7 @@ buildPythonPackage (finalAttrs: {
+     playwright-stealth
+     pure-magic-rs
+     pyfaup-rs
++    python-socks
+     pytz
+     requests
+     rfc3161-client
