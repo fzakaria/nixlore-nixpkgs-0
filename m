@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hockeypuck: 2.4 -> 2.4.1
-Date: Sat, 05 Sep 2026 21:08:32 +0000
-Message-ID: <560327.patch.c5c21ffc3a02@nixpkgs.nixlore.dev>
-In-Reply-To: <560327@nixpkgs.nixlore.dev>
-References: <560327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.avante-nvim: install avante executable
+Date: Sat, 05 Sep 2026 21:10:42 +0000
+Message-ID: <560296.c5554807429@nixpkgs.nixlore.dev>
+In-Reply-To: <560296@nixpkgs.nixlore.dev>
+References: <560296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560327/commits/c5c21ffc3a0235ed33d812a913f3d05caac4c37f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560296#issuecomment-5554807429
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hockeypuck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ho/hockeypuck/package.nix b/pkgs/by-name/ho/hockeypuck/package.nix
-index 96f52efedbe1..1edab9efc1c6 100644
---- a/pkgs/by-name/ho/hockeypuck/package.nix
-+++ b/pkgs/by-name/ho/hockeypuck/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "hockeypuck";
--  version = "2.4";
-+  version = "2.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "hockeypuck";
-     repo = "hockeypuck";
-     rev = finalAttrs.version;
--    sha256 = "sha256-EyXLOttABKMFKjXD/L1tXx7kvO2TEy2VZT8SIZJeLsI=";
-+    sha256 = "sha256-y1SoAgehsMdhb0dnLtTsZnzTbqE1L1v26Nzh0GLJyKI=";
-   };
- 
-   modRoot = "src/hockeypuck/";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560296`
+Commit: `eb53446b17263139e63e24970ef2b20163ab84c7`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.avante-nvim
