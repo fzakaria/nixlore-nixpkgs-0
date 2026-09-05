@@ -1,54 +1,36 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustfs: reduce test compilation resource usage
-Date: Sat, 05 Sep 2026 02:07:32 +0000
-Message-ID: <560081@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustfs: reduce test compilation resource usage
+Date: Sat, 05 Sep 2026 02:07:33 +0000
+Message-ID: <560081.patch.bee989149a80@nixpkgs.nixlore.dev>
+In-Reply-To: <560081@nixpkgs.nixlore.dev>
+References: <560081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560081
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560081/commits/bee989149a80188a963e093d800ea38b2251cda6
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-RustFS uses Nextest because tests share global state. The test binaries inherit the optimized release profile, including thin LTO and 1 codegen unit. On Hydra this spends 74 minutes compiling tests that run for 31 seconds, so we explicitly set the checkType = debug here. Release rustfs binary unchanged.
-
-On an 8-core machine:
-
-before: failed after 1h33m30s
-after: 1h19m08s
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Pi (OpenAI Codex GPT-5.6-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560081
-base-commit: 7d443e1d4bb0b31802755f3731205783d406cd60
+ pkgs/by-name/ru/rustfs/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/ru/rustfs/package.nix b/pkgs/by-name/ru/rustfs/package.nix
+index 08d32088da93..ba3f11d9ae1c 100644
+--- a/pkgs/by-name/ru/rustfs/package.nix
++++ b/pkgs/by-name/ru/rustfs/package.nix
+@@ -91,6 +91,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # Only build the main rustfs binary
+   cargoBuildFlags = "-p rustfs";
+ 
++  # Restore Cargo's defaults for non-incremental release checks.
++  preCheck = ''
++    export CARGO_PROFILE_RELEASE_LTO=false
++    export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
++  '';
++
+   useNextest = true;
+   cargoTestFlags = [
+     "--package"
