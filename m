@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samrewritten: 1.4.7 -> 1.5.0
-Date: Sat, 05 Sep 2026 07:26:38 +0000
-Message-ID: <556933.merged.1788593198@nixpkgs.nixlore.dev>
-In-Reply-To: <556933@nixpkgs.nixlore.dev>
-References: <556933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook-sitemap: init at 0.1.2
+Date: Sat, 05 Sep 2026 08:01:18 +0000
+Message-ID: <556802.r5120394796@nixpkgs.nixlore.dev>
+In-Reply-To: <556802@nixpkgs.nixlore.dev>
+References: <556802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556802#pullrequestreview-5120394796
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b109851478492fc72069e34b055fba17f46d5b7.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
