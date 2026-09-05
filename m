@@ -1,17 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmx: 0.7.1 -> 0.8.0
-Date: Sat, 05 Sep 2026 15:02:34 +0000
-Message-ID: <559799.r5121742996@nixpkgs.nixlore.dev>
-In-Reply-To: <559799@nixpkgs.nixlore.dev>
-References: <559799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-webui: 0.11.1 -> 0.11.3
+Date: Sat, 05 Sep 2026 15:05:44 +0000
+Message-ID: <559699.merged.1788620744@nixpkgs.nixlore.dev>
+In-Reply-To: <559699@nixpkgs.nixlore.dev>
+References: <559699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559799#pullrequestreview-5121742996
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andresilva <andresilva@users.noreply.github.com>
+Merged into master as 4d362e977876767bce585db594b65952c954ea52.
