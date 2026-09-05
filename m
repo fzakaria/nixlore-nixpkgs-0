@@ -1,20 +1,24 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/32] llvmPackages.*: enable strict Deps, enable structuredAttrs
-Date: Sat, 05 Sep 2026 03:43:39 +0000
-Message-ID: <553112.c5549122307@nixpkgs.nixlore.dev>
-In-Reply-To: <553112@nixpkgs.nixlore.dev>
-References: <553112@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.6_=E2=86=92_1.22.7?=
+Date: Sat, 05 Sep 2026 13:09:50 +0000
+Message-ID: <553384.c5552039488@nixpkgs.nixlore.dev>
+In-Reply-To: <553384@nixpkgs.nixlore.dev>
+References: <553384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553112#issuecomment-5549122307
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553384#issuecomment-5552039488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI this broke `lldb` and `mlir`. Both `strictDeps` and `__structuredAttrs` introduced regressions. See:
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-- https://github.com/NixOS/nixpkgs/pull/560068
-- https://github.com/NixOS/nixpkgs/pull/560071
-
-Also my attempt to squash one of the bad error-prone patterns treewide here: https://github.com/NixOS/nixpkgs/pull/560097
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-553384-to-release-26.05 origin/release-26.05
+cd .worktree/backport-553384-to-release-26.05
+git switch --create backport-553384-to-release-26.05
+git cherry-pick -x 3e1f44784c2980ae90507eec236140a3eee9eeea
+```
