@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Petingoso" <Petingoso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/calibre-web: breaks when separate calibre-web database and book files
-Date: Fri, 28 Aug 2026 22:43:06 +0000
-Message-ID: <503147.closed.1787956986@nixpkgs.nixlore.dev>
-In-Reply-To: <503147@nixpkgs.nixlore.dev>
-References: <503147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lanraragi: 0.9.60 -> 0.9.81
+Date: Sat, 05 Sep 2026 00:00:16 +0000
+Message-ID: <503164.c5547836929@nixpkgs.nixlore.dev>
+In-Reply-To: <503164@nixpkgs.nixlore.dev>
+References: <503164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/503147
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503164#issuecomment-5547836929
+X-GitHub-Login: Petingoso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Sorry for the delay. All the new features seem to work properly on my end. I just propose that we bring attention up stream to use findbin or more generics isntead of patching everything all the time.
+Otherwise LGTM
