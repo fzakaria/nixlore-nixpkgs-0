@@ -1,15 +1,16 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-ceintl.vscode-language-pack-fr: 1.129.2026071717 -> 1.131.2026082318
-Date: Sat, 05 Sep 2026 14:18:34 +0000
-Message-ID: <547577.merged.1788617914@nixpkgs.nixlore.dev>
-In-Reply-To: <547577@nixpkgs.nixlore.dev>
-References: <547577@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.5_=E2=86=92_1.22.6?=
+Date: Sat, 05 Sep 2026 14:31:24 +0000
+Message-ID: <547815.c5552491093@nixpkgs.nixlore.dev>
+In-Reply-To: <547815@nixpkgs.nixlore.dev>
+References: <547815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547577
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547815#issuecomment-5552491093
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09f9e0dd986fe79af7ab5b2bd0461619e3523c63.
+Successfully created backport PR for `release-26.05`:
+- #560217
