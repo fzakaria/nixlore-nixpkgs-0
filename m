@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.5_=E2=86=92_1.22.6?=
-Date: Sat, 05 Sep 2026 13:13:09 +0000
-Message-ID: <547815.c5552057195@nixpkgs.nixlore.dev>
-In-Reply-To: <547815@nixpkgs.nixlore.dev>
-References: <547815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.42crunch.vscode-openapi: 5.6.0 -> 5.9.0
+Date: Sat, 05 Sep 2026 14:16:50 +0000
+Message-ID: <547643.merged.1788617810@nixpkgs.nixlore.dev>
+In-Reply-To: <547643@nixpkgs.nixlore.dev>
+References: <547643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547815#issuecomment-5552057195
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547643
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-547815-to-release-26.05 origin/release-26.05
-cd .worktree/backport-547815-to-release-26.05
-git switch --create backport-547815-to-release-26.05
-git cherry-pick -x 13f693e65bc8de342c2679a16be76cf5a3b6da13
-```
+Merged into master as 442fde776cd5b544e7f5c9230747c331b7f26ed9.
