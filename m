@@ -1,15 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytelegrambotapi: 4.33.0 -> 4.36.1
-Date: Wed, 02 Sep 2026 16:30:47 +0000
-Message-ID: <482418.closed.1788366647@nixpkgs.nixlore.dev>
-In-Reply-To: <482418@nixpkgs.nixlore.dev>
-References: <482418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cargo c setup hook
+Date: Sat, 05 Sep 2026 13:55:27 +0000
+Message-ID: <482280.r5121483952@nixpkgs.nixlore.dev>
+In-Reply-To: <482280@nixpkgs.nixlore.dev>
+References: <482280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482418
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482280#pullrequestreview-5121483952
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Can we get this going?
