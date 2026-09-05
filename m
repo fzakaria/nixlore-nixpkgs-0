@@ -1,30 +1,28 @@
 From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Nordvpn fix nix update, 5.2.0 -> 5.3.0
-Date: Sat, 05 Sep 2026 00:49:12 +0000
-Message-ID: <549793.r5119047332@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 06:42:25 +0000
+Message-ID: <549793.c5550046755@nixpkgs.nixlore.dev>
 In-Reply-To: <549793@nixpkgs.nixlore.dev>
 References: <549793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549793#pullrequestreview-5119047332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549793#issuecomment-5550046755
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/user-attachments/assets/0ce60b56-833a-4ce6-afab-c68eb4cf44dc
 
-Tested on x86_64-linux (NixOS 26.05 + KDE Plasma) without switching the host generation.
+Follow-up VM test on x86_64-linux (host: NixOS 26.05 + KDE Plasma, not switched).
 
-nix build --impure \
-  'github:NixOS/nixpkgs/pull/549793/head#nordvpn' \
-  --out-link ~/tmp/nordvpn-pr-549793/result
+nixos-rebuild build-vm against this PR’s nixpkgs.
+VM: SDDM + Plasma 6, services.nordvpn.enable, user in group nordvpn.
 
-~/tmp/nordvpn-pr-549793/result/bin/nordvpn version
-→ NordVPN Version 5.3.0
+Results:
+- nordvpn version → NordVPN Version 5.3.0
+- systemctl is-active nordvpnd → active
+- nordvpn-gui opens (login / create-account screen)
 
-binaries: nordvpn, nordvpnd, nordvpn-gui, norduserd
-
-Did not run a VM or live connect on the host (stays on 5.2.0). Package builds and reports 5.3.0 as expected.
-
-Reviewed-by: novalkun <novalkun@users.noreply.github.com>
+Did not log in or run connect/disconnect/pause (no Nord account in the VM).
+Host generation still on 5.2.0.
