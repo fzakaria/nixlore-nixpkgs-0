@@ -1,17 +1,24 @@
-From: "bubylou" <bubylou@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_vintagestory:_1.22.6_?= =?utf-8?q?=E2=86=92_1.22.7?=
-Date: Sat, 05 Sep 2026 15:05:17 +0000
-Message-ID: <560229.r5121758951@nixpkgs.nixlore.dev>
-In-Reply-To: <560229@nixpkgs.nixlore.dev>
-References: <560229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] open-webui: 0.11.1 -> 0.11.3
+Date: Sat, 05 Sep 2026 15:06:16 +0000
+Message-ID: <560231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560229#pullrequestreview-5121758951
-X-GitHub-Login: bubylou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #559699.
 
-Reviewed-by: bubylou <bubylou@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560231
+base-commit: 0f13c1b3603bafceeb581e1aa1e09cc500324dba
