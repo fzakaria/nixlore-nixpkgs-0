@@ -1,51 +1,35 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "eveeifyeve" <kbkk7250@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.maintainers.eveeifyeve: update email, names and github
-Date: Sat, 05 Sep 2026 02:10:12 +0000
-Message-ID: <560083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.maintainers.eveeifyeve: update email, names and github
+Date: Sat, 05 Sep 2026 02:10:13 +0000
+Message-ID: <560083.patch.a36e99401a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <560083@nixpkgs.nixlore.dev>
+References: <560083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560083/commits/a36e99401a1ee284c09386f5dcf5367b5bef839a
 X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-1. My github is lowercase.
-2. I bought a domain `eveeifyeve.dev` and allocated a forwarded email address `open-source@eveeifyeve.dev`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560083
-base-commit: 7bd06a79ddcca2390c6659f9e58c575abd1a1a25
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a2b281588842..046c7baf7757 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8893,10 +8893,10 @@
+   };
+   eveeifyeve = {
+     name = "Eveeifyeve";
+-    github = "Eveeifyeve";
++    github = "eveeifyeve";
+     githubId = 88671402;
+     matrix = "@eveeifyeve:matrix.org";
+-    email = "eveeg1971@gmail.com";
++    email = "open-source@eveeifyeve.dev";
+   };
+   evenbrenden = {
+     email = "packages@anythingexternal.com";
