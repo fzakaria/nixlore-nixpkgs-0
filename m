@@ -1,19 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rox-filer: drop
-Date: Sat, 05 Sep 2026 07:57:43 +0000
-Message-ID: <560005.r5120385961@nixpkgs.nixlore.dev>
-In-Reply-To: <560005@nixpkgs.nixlore.dev>
-References: <560005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] terraform-config-inspect: 0-unstable-2026-07-09 -> 0-unstable-2026-09-04
+Date: Sat, 05 Sep 2026 07:58:28 +0000
+Message-ID: <560019.c5550436729@nixpkgs.nixlore.dev>
+In-Reply-To: <560019@nixpkgs.nixlore.dev>
+References: <560019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560005#pullrequestreview-5120385961
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560019#issuecomment-5550436729
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
