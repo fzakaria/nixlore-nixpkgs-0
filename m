@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stalwart-vandelay: 1.0.9 -> 1.0.10
-Date: Sat, 05 Sep 2026 15:42:13 +0000
-Message-ID: <560237.patch.51216f937db4@nixpkgs.nixlore.dev>
-In-Reply-To: <560237@nixpkgs.nixlore.dev>
-References: <560237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmysofa: enable tests
+Date: Sat, 05 Sep 2026 15:42:55 +0000
+Message-ID: <560238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560237/commits/51216f937db42152e98b8ac7718dd6c0ff0134e9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560238
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart-vandelay/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/st/stalwart-vandelay/package.nix b/pkgs/by-name/st/stalwart-vandelay/package.nix
-index 6e38ae53f659..cbd42efa32bd 100644
---- a/pkgs/by-name/st/stalwart-vandelay/package.nix
-+++ b/pkgs/by-name/st/stalwart-vandelay/package.nix
-@@ -8,14 +8,14 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "vandelay";
--  version = "1.0.9";
-+  version = "1.0.10";
-   src = fetchFromGitHub {
-     owner = "stalwartlabs";
-     repo = "vandelay";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-55lCpF71LvCi5FLvU3rbVFMK8QDRrWRBWOXBwkvGfnY=";
-+    hash = "sha256-Ai+rDNoBkt03GOQ+c3p4oTXKkyrsOa7LqWXi5tmXGR4=";
-   };
--  cargoHash = "sha256-qENsyfJ+KshFDRY281mUz3PJKVvKqq2tp0QlL6jUqag=";
-+  cargoHash = "sha256-eLr3f0xoKQZlTqmmipNsChXHa3C31vCv/VkNWNf+s/8=";
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
-   # called `Result::unwrap()` on an `Err` value: Tls("rustls platform verifier: unexpected error: No CA certificates were loaded from the system")
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560238
+base-commit: 6426286202ee29786fc7a1ce0f7331a9d8b0ee65
