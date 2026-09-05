@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] junkie: build with guile 3
-Date: Sat, 05 Sep 2026 21:30:25 +0000
-Message-ID: <557866.merged.1788643825@nixpkgs.nixlore.dev>
-In-Reply-To: <557866@nixpkgs.nixlore.dev>
-References: <557866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ersatztv: 26.8.0 -> 26.8.1
+Date: Sat, 05 Sep 2026 21:35:59 +0000
+Message-ID: <558019.merged.1788644159@nixpkgs.nixlore.dev>
+In-Reply-To: <558019@nixpkgs.nixlore.dev>
+References: <558019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557866
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558019
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 45bd0d52da208858e57d05222c98d3c5047993a7.
+Merged into master as 4b30db28fa23bf088191a4ad2b6b31a97cb6ab1c.
