@@ -1,58 +1,23 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "wgledbetter" <wgledbetter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/networkmanager: warn when both `services.dnsmasq` and `cfg.dns` are set
-Date: Sat, 05 Sep 2026 14:37:43 +0000
-Message-ID: <560221.patch.1a3473cd2d97@nixpkgs.nixlore.dev>
-In-Reply-To: <560221@nixpkgs.nixlore.dev>
-References: <560221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i2pd: add option for tunnel type
+Date: Sat, 05 Sep 2026 14:38:36 +0000
+Message-ID: <560212.rc3940939777@nixpkgs.nixlore.dev>
+In-Reply-To: <560212.rc3940897220@nixpkgs.nixlore.dev>
+References: <560212@nixpkgs.nixlore.dev> <560212.rc3940897220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560221/commits/1a3473cd2d97e8d9e949668594ee90b9e1fb6c8a
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560212#discussion_r3940939777
+X-GitHub-Login: wgledbetter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5.5)
----
- .../services/networking/networkmanager.nix    | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+> diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
+> @@ -263,6 +263,14 @@ in
+>            types.submodule {
+>              inherit freeformType;
+>              options = {
+> +              type = lib.mkOption {
+> +                type = types.str;
 
-diff --git a/nixos/modules/services/networking/networkmanager.nix b/nixos/modules/services/networking/networkmanager.nix
-index 06052496d6e4..2680f1e78947 100644
---- a/nixos/modules/services/networking/networkmanager.nix
-+++ b/nixos/modules/services/networking/networkmanager.nix
-@@ -474,6 +474,16 @@ in
-           '';
-         };
-       };
-+
-+      checkForDnsmasq = mkOption {
-+        type = types.bool;
-+        default = true;
-+        description = ''
-+          Whether to check if both NetworkManager and dnsmasq are enabled
-+          simultaneously. This is often a mistake, as NetworkManager runs its
-+          own dnsmasq instance, but there are use-cases that need both.
-+        '';
-+      };
-     };
-   };
- 
-@@ -549,6 +559,17 @@ in
-       }
-     ];
- 
-+    warnings =
-+      lib.lists.optional
-+        (
-+          cfg.checkForDnsmasq
-+          && cfg.dns == "dnsmasq"
-+          && config.services.dnsmasq.enable
-+          # setting port to 0 disables DNS functionality, and leaves only DHCP and/or TFTP enabled
-+          && lib.toList (config.services.dnsmasq.settings.port or 53) != [ 0 ]
-+        )
-+        ''You probably don't want to enable both `services.dnsmasq` and `networking.networkmanager.dns = "dnsmasq"` at the same time, as NetworkManager runs its own instance of dnsmasq which may conflict with the systemd unit created by `services.dnsmasq`. You can disable this warning using the `networking.networkmanager.checkForDnsmasq` option.'';
-+
-     hardware.wirelessRegulatoryDatabase = true;
- 
-     environment.etc = {
+Being explicit about the allowed types would help prevent me from accidentally setting a client type in a server configuration or vice versa, but I do see that it requires maintenance overhead if new types are added upstream.
