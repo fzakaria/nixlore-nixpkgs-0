@@ -1,28 +1,28 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "atomicptr" <atomicptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nordvpn fix nix update, 5.2.0 -> 5.3.0
-Date: Sat, 05 Sep 2026 06:42:25 +0000
-Message-ID: <549793.c5550046755@nixpkgs.nixlore.dev>
-In-Reply-To: <549793@nixpkgs.nixlore.dev>
-References: <549793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] odin: dev-2026-07a -> dev-2026-09, ols: dev-2026-06 -> dev-2026-08, temp fix for new asm syntax
+Date: Sat, 05 Sep 2026 06:53:24 +0000
+Message-ID: <549934.c5550102398@nixpkgs.nixlore.dev>
+In-Reply-To: <549934@nixpkgs.nixlore.dev>
+References: <549934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549793#issuecomment-5550046755
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549934#issuecomment-5550102398
+X-GitHub-Login: atomicptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/0ce60b56-833a-4ce6-afab-c68eb4cf44dc
+## `nixpkgs-review` result
 
-Follow-up VM test on x86_64-linux (host: NixOS 26.05 + KDE Plasma, not switched).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-nixos-rebuild build-vm against this PR’s nixpkgs.
-VM: SDDM + Plasma 6, services.nordvpn.enable, user in group nordvpn.
+Command: `nixpkgs-review pr 549934`
+Commit: `26aaa04ce52bff9dbe70edafc8a3407236bed1bf`
 
-Results:
-- nordvpn version → NordVPN Version 5.3.0
-- systemctl is-active nordvpnd → active
-- nordvpn-gui opens (login / create-account screen)
+---
+### `x86_64-linux`
 
-Did not log in or run connect/disconnect/pause (no Nord account in the VM).
-Host generation still on 5.2.0.
+  :white_check_mark: 2 packages built:
+
+- odin
+- ols
