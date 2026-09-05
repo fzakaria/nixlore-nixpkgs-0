@@ -1,23 +1,49 @@
-From: "one-d-wide" <one-d-wide@users.noreply.github.com>
+From: "1sixth" <1sixth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i2pd: add option for tunnel type
-Date: Sat, 05 Sep 2026 14:31:40 +0000
-Message-ID: <560212.rc3940923633@nixpkgs.nixlore.dev>
-In-Reply-To: <560212.rc3940897220@nixpkgs.nixlore.dev>
-References: <560212@nixpkgs.nixlore.dev> <560212.rc3940897220@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: fix Tree-Sitter WASM loading
+Date: Sat, 05 Sep 2026 14:33:15 +0000
+Message-ID: <560218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560212#discussion_r3940923633
-X-GitHub-Login: one-d-wide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560218
+X-GitHub-Login: 1sixth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-> @@ -263,6 +263,14 @@ in
->            types.submodule {
->              inherit freeformType;
->              options = {
-> +              type = lib.mkOption {
-> +                type = types.str;
+This should fix https://github.com/NixOS/nixpkgs/pull/556867#discussion_r3940818465.
 
-I've thought of it, but what if upstream adds another tunnel type at some point? Doing something like `either str (enum ...)` isn't probably much better than just linking the docs.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560218
+base-commit: 3c41abd1e820c220e7a9e3015a918a58a57655f4
