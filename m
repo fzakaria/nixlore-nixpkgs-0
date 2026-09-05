@@ -1,28 +1,23 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: disable stripped release debug info
-Date: Sat, 05 Sep 2026 04:37:22 +0000
-Message-ID: <560085.c5549382917@nixpkgs.nixlore.dev>
-In-Reply-To: <560085@nixpkgs.nixlore.dev>
-References: <560085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pond: init at 0-unstable-2025-01-03
+Date: Sat, 05 Sep 2026 04:38:55 +0000
+Message-ID: <560094.r5119798639@nixpkgs.nixlore.dev>
+In-Reply-To: <560094@nixpkgs.nixlore.dev>
+References: <560094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560085#issuecomment-5549382917
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560094#pullrequestreview-5119798639
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Seems like a finished tui animation to me. Seems like easy maintenance, can be patched directly here if needed.
 
-Command: `nixpkgs-review pr 560085`
-Commit: `98094e01a0dc6f5a0a8cab787bcd809fe61bf0f2`
+Welcome to the maintainers and congratulations on your first package!
+ 
+LGTM! 🚀
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- zed-editor
-- zed-editor-fhs
+Reviewed-by: KristijanZic <KristijanZic@users.noreply.github.com>
