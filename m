@@ -1,96 +1,92 @@
-From: "Misaka13514" <Misaka13514@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metasploit: 6.5.2 -> 6.5.3
-Date: Sat, 05 Sep 2026 13:47:50 +0000
-Message-ID: <560209.c5552242410@nixpkgs.nixlore.dev>
-In-Reply-To: <560209@nixpkgs.nixlore.dev>
-References: <560209@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.torch
+Date: Sat, 05 Sep 2026 13:49:43 +0000
+Message-ID: <560210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560209#issuecomment-5552242410
-X-GitHub-Login: Misaka13514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560210
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 560209`
-Commit: [`92a9d056b2c4959163986c983b4bc651a503a460`](https://github.com/NixOS/nixpkgs/commit/92a9d056b2c4959163986c983b4bc651a503a460) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92a9d056b2c4959163986c983b4bc651a503a460..pull/560209/head))
-Merge: [`4ef187a433ad6e8cbae2d45c4820f02d83131e98`](https://github.com/NixOS/nixpkgs/commit/4ef187a433ad6e8cbae2d45c4820f02d83131e98)
+### Steps to reproduce
 
-Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/33969319700/attempts/1
+`nixpkgs.config.rocmSupport = true;` and build torch.
 
-Download packages from cache:
+### Can Hydra reproduce this build failure?
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/6a27jc1nm8sxl1phig5403dfya8dr5vm-metasploit-framework-6.5.3 \
-  /nix/store/915pclpz90n45zj0a7ffvr6dmgp7nzga-social-engineer-toolkit-8.0.3 \
-  /nix/store/gjxffj6jv467vbw3qvisc90zy31gbc94-armitage-1.0-unstable-2022-12-05 \
-  /nix/store/2q3v0aqyxbkkwl5qwfdp4kdmd45d50kd-msfpc-1.4.5
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/344311684
+
+### Relevant log output
+```console
+-- Generating CK kernel instances...
+bash: /build/pytorch/aten/src/ATen/native/transformers/hip/flash_attn/ck/add_make_kernel_pt.sh: /bin/bash: bad interpreter: No such file or directory
+CMake Error at aten/src/ATen/native/transformers/hip/flash_attn/ck/CMakeLists.txt:85 (message):
+  CK Tile FMHA FAILED to change make_kernel to make_kernel_pt for the fwd
+  pass
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/xmbw5k1a73dq6cjd31y7fhrmgszyj16m-msfpc-1.4.5 \
-  /nix/store/nx1rnfq3c7hqf8s7wp33b2jad5s46nqy-armitage-1.0-unstable-2022-12-05 \
-  /nix/store/qy34kx8abw9x9rd8kccja6mvam87cl4j-metasploit-framework-6.5.3 \
-  /nix/store/csznxsd1g5kvgpqd69wbq9pxb8hv3xw8-social-engineer-toolkit-8.0.3
+### Additional context
+
+Patching the shebang fixes the obvious issue. It's unclear why that particular file is now broken as file and make invocation to call it are ~year old. Something in the build? configuration shifted from 2.12 -> 2.13 to invoke it.
+
+Result of https://github.com/NixOS/nixpkgs/pull/533426
+```diff
+diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
+index 13a39f523951..ba66325c0006 100644
+--- a/pkgs/development/python-modules/torch/source/default.nix
++++ b/pkgs/development/python-modules/torch/source/default.nix
+@@ -413,6 +413,9 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
+       --replace-fail \
+         "#include <omp.h>" \
+         '#include "${lib.getInclude llvmPackages.openmp}/include/omp.h"'
++  ''
++  + ''
++    patchShebangs aten/src/ATen/native/transformers/hip/flash_attn/ck/add_make_kernel_pt.sh
+   '';
+
+   # NOTE(@connorbaker): Though we do not disable Gloo or MPI when building with CUDA support, caution should be taken
+
 ```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
-  ' \
-  /nix/store/ag0ivmmpi39lh9p5d4kgds4f6dq5vyy6-metasploit-framework-6.5.3 \
-  /nix/store/yjh33rggkrpwqicdh03ka7312slfi9dn-msfpc-1.4.5 \
-  /nix/store/miq51xywp6cn6m7qf86j6aw3kaca5ka5-social-engineer-toolkit-8.0.3
-```
----
-### `x86_64-linux`
+### System metadata
 
-  :white_check_mark: 4 packages built:
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.45, NixOS, 26.11 (Zokor), 26.11pre1067334.801bef6abd86`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"home-manager, nixos, nixos-hardware"`
+ - nixpkgs: `/nix/store/6xj2vv19x702f7fvmyjizckwlw6i1fdd-nixos/nixos`
 
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
+### Notify maintainers
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- armitage
-- metasploit
-- msfpc
-- social-engineer-toolkit
+cc @GaetanLepage
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
 
-  :x: 1 package failed to build:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- armitage
+### I assert that this issue is relevant for Nixpkgs
 
-  :white_check_mark: 3 packages built:
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-- metasploit
-- msfpc
-- social-engineer-toolkit
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/560210
