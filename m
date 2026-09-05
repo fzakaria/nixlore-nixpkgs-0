@@ -1,17 +1,15 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.9.5 -> 2.9.6
-Date: Sat, 05 Sep 2026 16:29:38 +0000
-Message-ID: <557692.r5122040626@nixpkgs.nixlore.dev>
-In-Reply-To: <557692@nixpkgs.nixlore.dev>
-References: <557692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr: 10.7.0 -> 10.7.1
+Date: Sat, 05 Sep 2026 17:31:17 +0000
+Message-ID: <558007.c5553551344@nixpkgs.nixlore.dev>
+In-Reply-To: <558007@nixpkgs.nixlore.dev>
+References: <558007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557692#pullrequestreview-5122040626
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558007#issuecomment-5553551344
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Mynacol <Mynacol@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
