@@ -1,13 +1,13 @@
-From: "ReStranger" <ReStranger@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
-Date: Sat, 05 Sep 2026 08:46:43 +0000
-Message-ID: <558575.rc3940054236@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 08:53:56 +0000
+Message-ID: <558575.rc3940069585@nixpkgs.nixlore.dev>
 In-Reply-To: <558575.rc3939884333@nixpkgs.nixlore.dev>
 References: <558575@nixpkgs.nixlore.dev> <558575.rc3939884333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#discussion_r3940054236
-X-GitHub-Login: ReStranger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#discussion_r3940069585
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp -r packages/coding-agent/dist/modes/interactive/assets $out/share/pi/assets 2>/dev/null || true
 > +    cp -r packages/coding-agent/dist/core/export-html $out/share/pi/export-html 2>/dev/null || true
 
-In theory, if there is a lack of memory (I'm not sure if nix handles this in this case)/no files (for example, if upstream changes something drastically)
+I think Nix can handle the former (would be killed by Linux), and for the latter, we should really fail the build and investigate again.
