@@ -1,32 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "WackyIdeas" <WackyIdeas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich-kiosk: 0.42.0 -> 0.43.1
-Date: Sat, 05 Sep 2026 16:02:52 +0000
-Message-ID: <560195.rc3941183879@nixpkgs.nixlore.dev>
-In-Reply-To: <560195.patch.528fa38b1b38@nixpkgs.nixlore.dev>
-References: <560195@nixpkgs.nixlore.dev> <560195.patch.528fa38b1b38@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kdePackages.aerothemeplasma: init at 6.7.0-unstable-2026-08-22; nixos/aerothemeplasma: init module
+Date: Sat, 05 Sep 2026 16:03:58 +0000
+Message-ID: <560156.c5553038459@nixpkgs.nixlore.dev>
+In-Reply-To: <560156@nixpkgs.nixlore.dev>
+References: <560156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560195#discussion_r3941183879
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560156#issuecomment-5553038459
+X-GitHub-Login: WackyIdeas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich-kiosk/package.nix b/pkgs/by-name/im/immich-kiosk/package.nix
-> @@ -1,37 +1,37 @@
-> [...]
->    };
->  
->    postPatch = ''
->      # Delete vendor directory to regenerate it consistently across platforms
->      rm -rf vendor
->      # immich-kiosk bumps go at a faster cadence than nixpkgs
-> -    sed -i -E 's/^go 1\.26\.[0-9]+$/go 1.26/' go.mod
-> +    sed -i -E 's/^go 1\.27\.[0-9]+$/go 1.27/' go.mod
-
-this regex could be more generic by using capture groups
-
-
-```suggestion
-    sed -i -E 's/^go 1\.\([0-9]+\)\.[0-9]+$/go 1.\1/' go.mod
-```
+Hi, I was just notified about this, and (as the author of the upstream project in question) I agree and think it's probably best to not package aerothemeplasma and its dependencies in any official capacity. There is already a third-party flake available for those who'd like to run ATP on NixOS. Many thanks to the NixOS team and their hard work :)
