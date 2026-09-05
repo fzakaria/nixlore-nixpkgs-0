@@ -1,29 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: add functions to fish module
-Date: Sat, 05 Sep 2026 01:30:22 +0000
-Message-ID: <550580.rc3939000194@nixpkgs.nixlore.dev>
-In-Reply-To: <550580.patch.3332411a5b88@nixpkgs.nixlore.dev>
-References: <550580@nixpkgs.nixlore.dev> <550580.patch.3332411a5b88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] binaryninja-free: 5.2.8722 -> 5.3.9757
+Date: Sat, 05 Sep 2026 02:04:22 +0000
+Message-ID: <550630.c5548614722@nixpkgs.nixlore.dev>
+In-Reply-To: <550630@nixpkgs.nixlore.dev>
+References: <550630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550580#discussion_r3939000194
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550630#issuecomment-5548614722
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/fish.nix b/nixos/modules/programs/fish.nix
-> @@ -259,6 +314,21 @@ in
-> [...]
->        }
->  
-> +      {
-> +        etc = lib.mapAttrs' (name: value: {
-> +          name = "fish/functions/${name}.fish";
-> +          value.source =
-> +            let
-> +              modifiers = lib.join " " (lib.cli.toCommandLineGNU { } value.modifiers);
-
-```suggestion
-              modifiers = lib.cli.toCommandLineShellGNU { } value.modifiers;
-```
+superceded
