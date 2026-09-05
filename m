@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcerf: 3.3 -> 3.6
-Date: Sat, 05 Sep 2026 08:31:13 +0000
-Message-ID: <560137.patch.efb79b09614d@nixpkgs.nixlore.dev>
-In-Reply-To: <560137@nixpkgs.nixlore.dev>
-References: <560137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xfr: 0.9.25 -> 0.10.0
+Date: Sat, 05 Sep 2026 08:31:14 +0000
+Message-ID: <560138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560137/commits/efb79b09614d21c657214297612e31754da269f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560138
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcerf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #559738.
 
-diff --git a/pkgs/by-name/li/libcerf/package.nix b/pkgs/by-name/li/libcerf/package.nix
-index c5fac63733d6..1b73b6c19294 100644
---- a/pkgs/by-name/li/libcerf/package.nix
-+++ b/pkgs/by-name/li/libcerf/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcerf";
--  version = "3.3";
-+  version = "3.6";
- 
-   src = fetchFromGitLab {
-     domain = "jugit.fz-juelich.de";
-     owner = "mlz";
-     repo = "libcerf";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EPloejabyLzLP+GIPSIsh6dZDk2WodSEU6CPoICRxnM=";
-+    hash = "sha256-JLkZmKaB1TMM2nVg640QLY7xmUQU/Fl4MOSM+OLlMLs=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560138
+base-commit: a23ca853445eda4f26037dff1cb3f7bb81217951
