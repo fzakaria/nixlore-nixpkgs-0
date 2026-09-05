@@ -1,15 +1,27 @@
-From: "claymorwan" <claymorwan@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity_4: init at 4.0.0
-Date: Sat, 05 Sep 2026 22:52:16 +0000
-Message-ID: <559623.c5555329092@nixpkgs.nixlore.dev>
-In-Reply-To: <559623@nixpkgs.nixlore.dev>
-References: <559623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/btrfs: refactor autoScrub services
+Date: Sat, 05 Sep 2026 23:09:03 +0000
+Message-ID: <559627.rc3942346936@nixpkgs.nixlore.dev>
+In-Reply-To: <559627.rc3936188375@nixpkgs.nixlore.dev>
+References: <559627@nixpkgs.nixlore.dev> <559627.rc3936188375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559623#issuecomment-5555329092
-X-GitHub-Login: claymorwan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559627#discussion_r3942346936
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well personally as a user I'd expect the regular audacity package to be the latest one while still having `audicity_3` if i really want the old version. But that's just my opinion obviously if u don't like it or if other maintainers prefer ur way then yea having `audacity_4` is fine too
+> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+> @@ -149,66 +149,117 @@ in
+> [...]
+> -            };
+> -        in
+> -        listToAttrs (map scrubTimer cfgScrub.fileSystems);
+> +      systemd.services."btrfs-scrub@" = {
+> +        description = "btrfs scrub on %f";
+> +        documentation = [ "man:btrfs-scrub(8)" ];
+> +        # scrub prevents suspend2ram or proper shutdown
+> +        conflicts = [
+
+Nevermind, the author of the mentioned pull request merged it themselves.
