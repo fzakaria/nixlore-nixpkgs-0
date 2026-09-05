@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inspircdMinimal: 4.11.0 -> 4.12.0
-Date: Sat, 05 Sep 2026 20:03:17 +0000
-Message-ID: <560223.closed.1788638597@nixpkgs.nixlore.dev>
-In-Reply-To: <560223@nixpkgs.nixlore.dev>
-References: <560223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.10.2 -> 0.10.5
+Date: Sat, 05 Sep 2026 20:05:00 +0000
+Message-ID: <560224.r5122816567@nixpkgs.nixlore.dev>
+In-Reply-To: <560224@nixpkgs.nixlore.dev>
+References: <560224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560223
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560224#pullrequestreview-5122816567
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
