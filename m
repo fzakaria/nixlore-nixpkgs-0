@@ -1,15 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "northbymidwest" <northbymidwest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-lotus: 3.5.2 -> 3.5.7
-Date: Sat, 05 Sep 2026 02:12:54 +0000
-Message-ID: <559727.merged.1788574374@nixpkgs.nixlore.dev>
-In-Reply-To: <559727@nixpkgs.nixlore.dev>
-References: <559727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdebug: init at 0.0.19
+Date: Sat, 05 Sep 2026 02:15:11 +0000
+Message-ID: <559748.c5548672369@nixpkgs.nixlore.dev>
+In-Reply-To: <559748@nixpkgs.nixlore.dev>
+References: <559748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559727
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559748#issuecomment-5548672369
+X-GitHub-Login: northbymidwest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024cd00a3c6b98cf5243b9c032149fbce06c0e6c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559748`
+Commit: `6057ebe70dddd3198868b6422b740c6733c0a87a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cdebug
