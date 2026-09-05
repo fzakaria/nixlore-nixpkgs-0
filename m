@@ -1,17 +1,19 @@
-From: "arntanguy" <arntanguy@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.notmuch-nvim: init at 0.4.0
-Date: Sat, 05 Sep 2026 11:04:49 +0000
-Message-ID: <559197.c5551339857@nixpkgs.nixlore.dev>
-In-Reply-To: <559197@nixpkgs.nixlore.dev>
-References: <559197@nixpkgs.nixlore.dev>
+Subject: Re: Immich Locked Assets Remain Readable Through Albums and Shared Links
+Date: Sat, 05 Sep 2026 11:20:24 +0000
+Message-ID: <559273.c5551413595@nixpkgs.nixlore.dev>
+In-Reply-To: <559273@nixpkgs.nixlore.dev>
+References: <559273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559197#issuecomment-5551339857
-X-GitHub-Login: arntanguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559273#issuecomment-5551413595
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. I moved it back to `generated.nix` and took into account your comments. The optional runtime dependencies are now suggested as comments.
+I am not even sure this is a vulnerability worth worrying about for us, I wouldn't describe this as "high" even though that's what the CVSS score ends up as.
 
-Wouldn't it be a good idea for plugins that have optional dependencies to suggest them through a standardized passthru? This way downstream users could opt-in to auto-install them easily without having to dig through the plugin readme/code to figure out what optional dependencies they need?
+I fully agree with Sandro in https://github.com/immich-app/immich/issues/29526#issuecomment-5550522632
+
+Afaict this is not fixed in the 3.2.0 release candidates, at least the issue is still opened and there is no mention of it in the changelogs (embargo?). There doesn't seem to be anything we can do other than adding `knownVulnerabilities` to unstable too, which I think would be stupid for this particular "vulnerability".
