@@ -1,10 +1,12 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxml2: 2.15.3 -> 2.15.4
-Date: Sat, 05 Sep 2026 02:23:21 +0000
-Message-ID: <560087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxml2: 2.15.3 -> 2.15.4
+Date: Sat, 05 Sep 2026 02:23:22 +0000
+Message-ID: <560087.patch.5d6dec71ecb1@nixpkgs.nixlore.dev>
+In-Reply-To: <560087@nixpkgs.nixlore.dev>
+References: <560087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560087/commits/5d6dec71ecb1b390cd924906a8494157cf3b01aa
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 changelog: https://gitlab.gnome.org/GNOME/libxml2/-/blob/v2.15.4/NEWS
 diff: https://gitlab.gnome.org/GNOME/libxml2/-/compare/v2.15.3...v2.15.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560087
-base-commit: 88d56abf1b8fb36ac9b8a423f94b602a9d0d85ec
+ pkgs/development/libraries/libxml2/default.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index b19728125580..96b6611a298e 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -53,21 +53,14 @@ let
+       };
+     };
+     libxml2 = callPackage ./common.nix {
+-      version = "2.15.3";
++      version = "2.15.4";
+       src = fetchFromGitLab {
+         domain = "gitlab.gnome.org";
+         owner = "GNOME";
+         repo = "libxml2";
+         tag = "v${packages.libxml2.version}";
+-        hash = "sha256-fDntZDyITs223by8n7ueOXiO7yyzshtANoWbY0+yeqo=";
++        hash = "sha256-NHk5HIGBRmWwRbX2JMBmMDiIDdee2atZEfhz3QTgcOo=";
+       };
+-      extraPatches = [
+-        (fetchpatch {
+-          name = "CVE-2026-11979.patch";
+-          url = "https://gitlab.gnome.org/GNOME/libxml2/-/commit/c2e233fc1b341685fc99621b2768b503f777a72e.patch";
+-          hash = "sha256-s7hnAW7r4fbb95WnFHhUMZbMJzTynV7umKIqc7Kdp/Q=";
+-        })
+-      ];
+       extraMeta = {
+         maintainers = with lib.maintainers; [
+           jtojnar
