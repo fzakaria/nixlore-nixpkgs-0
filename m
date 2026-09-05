@@ -1,29 +1,30 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] scs: add GaetanLepage to maintainers
-Date: Sat, 05 Sep 2026 20:49:52 +0000
-Message-ID: <560323.patch.3ca9cb90ca7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.scs: add GaetanLepage to maintainers
+Date: Sat, 05 Sep 2026 20:49:53 +0000
+Message-ID: <560323.patch.7cd7f257db1d@nixpkgs.nixlore.dev>
 In-Reply-To: <560323@nixpkgs.nixlore.dev>
 References: <560323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560323/commits/3ca9cb90ca7eaf5820bb63be8d32f88b1ff0fc1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560323/commits/7cd7f257db1d2fd3f5329de9dad6490395b91378
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scs/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/scs/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sc/scs/package.nix b/pkgs/by-name/sc/scs/package.nix
-index 75afc48f978b..51e4096cbda0 100644
---- a/pkgs/by-name/sc/scs/package.nix
-+++ b/pkgs/by-name/sc/scs/package.nix
-@@ -65,5 +65,8 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/cvxgrp/scs/releases/tag/${finalAttrs.version}";
+diff --git a/pkgs/development/python-modules/scs/default.nix b/pkgs/development/python-modules/scs/default.nix
+index 7b6cc3ccad9b..f12c9d71a435 100644
+--- a/pkgs/development/python-modules/scs/default.nix
++++ b/pkgs/development/python-modules/scs/default.nix
+@@ -69,6 +69,8 @@ buildPythonPackage (finalAttrs: {
+     downloadPage = "https://github.com/bodono/scs-python";
+     changelog = "https://github.com/bodono/scs-python/releases/tag/${finalAttrs.src.tag}";
      license = lib.licenses.mit;
-     platforms = lib.platforms.all;
+-    maintainers = [ ];
 +    maintainers = with lib.maintainers; [
 +      GaetanLepage
 +    ];
