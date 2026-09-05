@@ -1,19 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "sheeeng" <sheeeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gram: disable stripped release debug info
-Date: Sat, 05 Sep 2026 20:55:56 +0000
-Message-ID: <560080.r5122973873@nixpkgs.nixlore.dev>
-In-Reply-To: <560080@nixpkgs.nixlore.dev>
-References: <560080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] entire: 0.10.2 -> 0.10.5
+Date: Sat, 05 Sep 2026 20:56:06 +0000
+Message-ID: <560224.r5122974639@nixpkgs.nixlore.dev>
+In-Reply-To: <560224@nixpkgs.nixlore.dev>
+References: <560224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560080#pullrequestreview-5122973873
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560224#pullrequestreview-5122974639
+X-GitHub-Login: sheeeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
