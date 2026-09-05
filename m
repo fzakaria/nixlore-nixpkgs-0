@@ -1,30 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellijPlugins.zjstatus: 0.24.0 -> 0.25.0
-Date: Sat, 05 Sep 2026 04:36:56 +0000
-Message-ID: <560076.c5549380882@nixpkgs.nixlore.dev>
-In-Reply-To: <560076@nixpkgs.nixlore.dev>
-References: <560076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: disable stripped release debug info
+Date: Sat, 05 Sep 2026 04:37:22 +0000
+Message-ID: <560085.c5549382917@nixpkgs.nixlore.dev>
+In-Reply-To: <560085@nixpkgs.nixlore.dev>
+References: <560085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560076#issuecomment-5549380882
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560085#issuecomment-5549382917
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wahjava wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: wahjava is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wahjava is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 560085`
+Commit: `98094e01a0dc6f5a0a8cab787bcd809fe61bf0f2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
