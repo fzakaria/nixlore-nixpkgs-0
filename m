@@ -1,30 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] conan: 2.31.2 -> 2.32.0
-Date: Sat, 05 Sep 2026 07:28:35 +0000
-Message-ID: <559922.c5550291550@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 07:35:18 +0000
+Message-ID: <559922.merged.1788593718@nixpkgs.nixlore.dev>
 In-Reply-To: <559922@nixpkgs.nixlore.dev>
 References: <559922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559922#issuecomment-5550291550
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559922
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
-
-Command: `nixpkgs-review pr 559922`
-Commit: [`f9037a0116551f3bb0534c3c22b53741ff7e2cd6`](https://github.com/NixOS/nixpkgs/commit/f9037a0116551f3bb0534c3c22b53741ff7e2cd6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f9037a0116551f3bb0534c3c22b53741ff7e2cd6..pull/559922/head))
-Merge: [`46b1f370f6fa87dc7eef954bdcb6123ec156291c`](https://github.com/NixOS/nixpkgs/commit/46b1f370f6fa87dc7eef954bdcb6123ec156291c)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/33952426301/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- conan
+Merged into master as 68f68d2f914dfba82a7fe743e6c698fe3ce214c1.
