@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ttnn-visualizer: init 0.88.0
-Date: Fri, 04 Sep 2026 15:17:32 +0000
-Message-ID: <529591.merged.1788535052@nixpkgs.nixlore.dev>
-In-Reply-To: <529591@nixpkgs.nixlore.dev>
-References: <529591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/gnome-circle: migrate to github based team
+Date: Sat, 05 Sep 2026 16:30:03 +0000
+Message-ID: <529587.merged.1788625803@nixpkgs.nixlore.dev>
+In-Reply-To: <529587@nixpkgs.nixlore.dev>
+References: <529587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529591
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529587
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 941dd53411d3e387baca8075f74fbcafedba475e.
+Merged into master as 77469060457e6592ae25f0a142b117e60e7057a3.
