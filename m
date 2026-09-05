@@ -1,13 +1,13 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "bitbloxhub" <bitbloxhub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat: 4.10.0 -> 4.10.1
-Date: Sat, 05 Sep 2026 16:19:51 +0000
-Message-ID: <560246.c5553134013@nixpkgs.nixlore.dev>
-In-Reply-To: <560246@nixpkgs.nixlore.dev>
-References: <560246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reframe: 1.20.1 -> 1.21.0
+Date: Sat, 05 Sep 2026 16:19:54 +0000
+Message-ID: <560206.c5553134377@nixpkgs.nixlore.dev>
+In-Reply-To: <560206@nixpkgs.nixlore.dev>
+References: <560206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560246#issuecomment-5553134013
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560206#issuecomment-5553134377
+X-GitHub-Login: bitbloxhub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 560246`
-Commit: `a03897edb895e51642ba2ed1d7a172473da571c6`
+Command: `nixpkgs-review pr 560206`
+Commit: `a530f701eefc711ef17553b965219d6c3a9cff3e`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- weechat
-- weechat-matrix-rs
-- weechat-unwrapped
+- reframe
