@@ -1,19 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jagex-launcher: init at 0.1.8
-Date: Sat, 05 Sep 2026 07:38:40 +0000
-Message-ID: <547255.c5550340371@nixpkgs.nixlore.dev>
-In-Reply-To: <547255@nixpkgs.nixlore.dev>
-References: <547255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] awscli: 1.44.21 -> 1.45.56
+Date: Sat, 05 Sep 2026 19:39:40 +0000
+Message-ID: <547241.rc3941837211@nixpkgs.nixlore.dev>
+In-Reply-To: <547241.patch.b68bf5940e6b@nixpkgs.nixlore.dev>
+References: <547241@nixpkgs.nixlore.dev> <547241.patch.b68bf5940e6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547255#issuecomment-5550340371
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547241#discussion_r3941837211
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like some code got duplicated when applying the suggestions (possibly via the GitHub web UI).
+> diff --git a/pkgs/development/python-modules/aiobotocore/default.nix b/pkgs/development/python-modules/aiobotocore/default.nix
 
-You can check this [gist with the complete working package](https://gist.github.com/iedame/24f84c1895dbe02099fe41aaa52d1778) that works on my end. After applying the fixes, please squash your commits.
-
-(Also needs to update PR title to version 0.1.6)
+Could you update the build and test inputs alongside the version bump? 3.9.0 uses `hatchling` and `hatch-fancy-pypi-readme`, but build-system still contains `setuptools`.
