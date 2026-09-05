@@ -1,32 +1,19 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pangomm_2_48: enable structuredAttrs and strictDeps
-Date: Sat, 05 Sep 2026 07:14:17 +0000
-Message-ID: <560130.patch.4365298b0fba@nixpkgs.nixlore.dev>
-In-Reply-To: <560130@nixpkgs.nixlore.dev>
-References: <560130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine{,-full}: 12.6.1 -> 12.7.0
+Date: Sat, 05 Sep 2026 07:38:45 +0000
+Message-ID: <560101.r5120343766@nixpkgs.nixlore.dev>
+In-Reply-To: <560101@nixpkgs.nixlore.dev>
+References: <560101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560130/commits/4365298b0fbad3ad5e5d147b4830e21723b80914
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560101#pullrequestreview-5120343766
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pangomm_2_48/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/pa/pangomm_2_48/package.nix b/pkgs/by-name/pa/pangomm_2_48/package.nix
-index 04c7c2d0cece..e57099e368f7 100644
---- a/pkgs/by-name/pa/pangomm_2_48/package.nix
-+++ b/pkgs/by-name/pa/pangomm_2_48/package.nix
-@@ -16,6 +16,9 @@ stdenv.mkDerivation rec {
-   pname = "pangomm";
-   version = "2.56.2";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   outputs = [
-     "out"
-     "dev"
+Ran the tests.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
