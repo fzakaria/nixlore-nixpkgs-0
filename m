@@ -1,38 +1,40 @@
-From: "Bruno Bigras" <24027+bbigras@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lnav: 0.14.0 -> 0.14.1
-Date: Sat, 05 Sep 2026 05:28:00 +0000
-Message-ID: <560116.patch.5dc30350569a@nixpkgs.nixlore.dev>
-In-Reply-To: <560116@nixpkgs.nixlore.dev>
-References: <560116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.samsung-exlink: init at 1.1.1
+Date: Sat, 05 Sep 2026 05:31:50 +0000
+Message-ID: <560115.c5549690855@nixpkgs.nixlore.dev>
+In-Reply-To: <560115@nixpkgs.nixlore.dev>
+References: <560115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560116/commits/5dc30350569aa8bcef84ad1aff8acd10877c9483
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560115#issuecomment-5549690855
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ln/lnav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ln/lnav/package.nix b/pkgs/by-name/ln/lnav/package.nix
-index 53cf366fb6c8..4c2ce4921919 100644
---- a/pkgs/by-name/ln/lnav/package.nix
-+++ b/pkgs/by-name/ln/lnav/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lnav";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "tstack";
-     repo = "lnav";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BP4QiGO6x2o+9hRvoB4gz1IfQbr/yLVHgT9PWX/k/3c=";
-+    hash = "sha256-JVoLTzuA/ulLbBZFtI8ALmttaqrSbajryIu1j8THt3s=";
-   };
- 
-   enableParallelBuilding = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560115`
+Commit: [`9911223d707413d785f052f6a159006206a6fa4c`](https://github.com/NixOS/nixpkgs/commit/9911223d707413d785f052f6a159006206a6fa4c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9911223d707413d785f052f6a159006206a6fa4c..pull/560115/head))
+Merge: [`a8a10636c1e4dacfe0576fc253450b04aa0d98b2`](https://github.com/NixOS/nixpkgs/commit/a8a10636c1e4dacfe0576fc253450b04aa0d98b2)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33947183592/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.samsung-exlink
+- python314Packages.samsung-exlink
+- tests.home-assistant-components.samsung_exlink
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.samsung-exlink
+- python314Packages.samsung-exlink
+- tests.home-assistant-components.samsung_exlink
