@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.22.0 -> 1.23.0
-Date: Sat, 05 Sep 2026 19:29:30 +0000
-Message-ID: <560306.patch.2106c16f39c0@nixpkgs.nixlore.dev>
-In-Reply-To: <560306@nixpkgs.nixlore.dev>
-References: <560306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 29.7.2 -> 29.8.0
+Date: Sat, 05 Sep 2026 19:32:00 +0000
+Message-ID: <560277.merged.1788636720@nixpkgs.nixlore.dev>
+In-Reply-To: <560277@nixpkgs.nixlore.dev>
+References: <560277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560306/commits/2106c16f39c036d5d95c2de87775b645dd3bd706
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560277
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index 53d029d08372..a52acd8f2b3a 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-binstall";
--  version = "1.22.0";
-+  version = "1.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9MxfariJbdol0nPB2fdWpDDrRL6LrBX994FFiKiD45E=";
-+    hash = "sha256-Z65k76pcm/j9loXI3KHJi6zSibZY90KJ2aNPycHhp9g=";
-   };
- 
--  cargoHash = "sha256-42m6TkdsyZm5i/ME8wneJYWmbWICX/Is/S/lqSkx5nw=";
-+  cargoHash = "sha256-xT4BzFPdQPPGOUsDBLEaM+0yod1+ww6zyi9tkw2cIJk=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into master as b7caa8b31e61f2fad7904225ca68b632af026fb7.
