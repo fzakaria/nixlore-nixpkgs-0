@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-hass-agent: 14.15.1 -> 14.16.0
-Date: Sat, 05 Sep 2026 15:34:17 +0000
-Message-ID: <560119.c5552860267@nixpkgs.nixlore.dev>
-In-Reply-To: <560119@nixpkgs.nixlore.dev>
-References: <560119@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-26.05]_vintagestory:_1.22.6_?= =?utf-8?q?=E2=86=92_1.22.7?=
+Date: Sat, 05 Sep 2026 15:35:37 +0000
+Message-ID: <560229.merged.1788622537@nixpkgs.nixlore.dev>
+In-Reply-To: <560229@nixpkgs.nixlore.dev>
+References: <560229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560119#issuecomment-5552860267
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560229
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Does the new version not build with buildGoModule or is it just generally preferred to specify a particular go builder version?
-
-See https://github.com/joshuar/go-hass-agent/blob/754f00ca1678f98780de0ed6acde92b99b5376f4/go.mod#L3
+Merged into release-26.05 as c9c521612c661f57b62e79e0814404900c29f62d.
