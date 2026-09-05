@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.jupynvim: 0.4.4 -> 0.4.5
-Date: Fri, 04 Sep 2026 22:01:16 +0000
-Message-ID: <559307.merged.1788559276@nixpkgs.nixlore.dev>
-In-Reply-To: <559307@nixpkgs.nixlore.dev>
-References: <559307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vimPlugins: update on 2026-09-03
+Date: Sat, 05 Sep 2026 01:13:20 +0000
+Message-ID: <559468.merged.1788570800@nixpkgs.nixlore.dev>
+In-Reply-To: <559468@nixpkgs.nixlore.dev>
+References: <559468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559307
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559468
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7f28577579fc53d65dad574cc586332c060da97.
+Merged into master as b020facddb1af2ba9299fca1dff1f20630dc9348.
