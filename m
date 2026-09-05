@@ -1,49 +1,67 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "Ali Heydari" <aliheidary1381@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/plasma-login-manager: add extraPackages option and fix XDG_DATA_DIRS
-Date: Sat, 05 Sep 2026 15:43:03 +0000
-Message-ID: <560239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/plasma-login-manager: add extraPackages
+Date: Sat, 05 Sep 2026 15:43:04 +0000
+Message-ID: <560239.patch.c5ff0359ac20@nixpkgs.nixlore.dev>
+In-Reply-To: <560239@nixpkgs.nixlore.dev>
+References: <560239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560239/commits/c5ff0359ac20db05aa88b6b7c4049b93730f2616
 X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When using custom global themes or icon themes, plasmalogin fails to resolve icon assets because XDG_DATA_DIRS only contains session .desktop files. This PR should fix that.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560239
-base-commit: 8b188f6dc21ca15514877437b4e75e6ca3b1128f
+ .../display-managers/plasma-login-manager.nix | 20 +++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/display-managers/plasma-login-manager.nix b/nixos/modules/services/display-managers/plasma-login-manager.nix
+index b0d2fb01b76e..29fe3e99c11c 100644
+--- a/nixos/modules/services/display-managers/plasma-login-manager.nix
++++ b/nixos/modules/services/display-managers/plasma-login-manager.nix
+@@ -34,6 +34,8 @@ let
+ 
+   defaultConfigFile = iniFmt.generate "00-nixos-defaults.conf" defaultConfig;
+   userConfigFile = iniFmt.generate "99-user.conf" cfg.settings;
++
++  xdgDataDirs = lib.makeSearchPath "share" ([ dmcfg.sessionData.desktops ] ++ cfg.extraPackages);
+ in
+ {
+   options.services.displayManager.plasma-login-manager = {
+@@ -51,6 +53,16 @@ in
+       };
+       description = "Additional settings for Plasma Login Manager (see `man plasmalogin.conf`)";
+     };
++
++    extraPackages = mkOption {
++      type = lib.types.listOf lib.types.package;
++      default = [ ];
++      example = lib.literalExpression "[ pkgs.kdePackages.breeze-icons ]";
++      description = ''
++        Extra packages to be made available to the Plasma Login Manager greeter environment.
++        Useful for custom icon themes, look-and-feel packages, cursors, and fonts.
++      '';
++    };
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -66,16 +78,12 @@ in
+       path = [ cfg.package ];
+       wantedBy = [ "graphical.target" ];
+       restartIfChanged = false;
+-      environment.XDG_DATA_DIRS = lib.mkIf (
+-        dmcfg.sessionPackages != [ ]
+-      ) "${dmcfg.sessionData.desktops}/share";
++      environment.XDG_DATA_DIRS = xdgDataDirs;
+     };
+ 
+     systemd.user.services.plasma-login = {
+       overrideStrategy = "asDropin";
+-      environment.XDG_DATA_DIRS = lib.mkIf (
+-        dmcfg.sessionPackages != [ ]
+-      ) "${dmcfg.sessionData.desktops}/share";
++      environment.XDG_DATA_DIRS = xdgDataDirs;
+     };
+ 
+     systemd.defaultUnit = "graphical.target";
