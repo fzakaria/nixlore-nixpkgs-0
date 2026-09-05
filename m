@@ -1,17 +1,17 @@
-From: "uuxyz" <uuxyz@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dora-ssr: init at 1.9.2
-Date: Sat, 05 Sep 2026 03:05:31 +0000
-Message-ID: <559941.c5548931567@nixpkgs.nixlore.dev>
-In-Reply-To: <559941@nixpkgs.nixlore.dev>
-References: <559941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] corteza: 2024.9.9 -> 2024.9.10
+Date: Sat, 05 Sep 2026 03:08:39 +0000
+Message-ID: <559732.r5119508411@nixpkgs.nixlore.dev>
+In-Reply-To: <559732@nixpkgs.nixlore.dev>
+References: <559732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559941#issuecomment-5548931567
-X-GitHub-Login: uuxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559732#pullrequestreview-5119508411
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello, could you please not delete the PR template? Please review the listed items on the template, and check the items you have done. It is there for a reason, and removing it makes reviewers' jobs harder.
+Approved.
 
-Thanks for pointing this out. I restored the PR template and reviewed the checklist, including the platform/build-test information and the required AI-assistance disclosure.
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
