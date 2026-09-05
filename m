@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unsloth-desktop: init at 0.1.804-beta
-Date: Sat, 05 Sep 2026 13:58:07 +0000
-Message-ID: <559716.merged.1788616687@nixpkgs.nixlore.dev>
-In-Reply-To: <559716@nixpkgs.nixlore.dev>
-References: <559716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gavin-bc: recreate the `dc` link with the default umask 022
+Date: Sat, 05 Sep 2026 13:58:41 +0000
+Message-ID: <559935.merged.1788616721@nixpkgs.nixlore.dev>
+In-Reply-To: <559935@nixpkgs.nixlore.dev>
+References: <559935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559716
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559935
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f9cb8a1e88b2b58d7a65df2f968af12c0249839.
+Merged into master as be99554b8a115be07db93805fe19ee27cd22f717.
