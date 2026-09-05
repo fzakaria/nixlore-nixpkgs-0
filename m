@@ -1,43 +1,37 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] p11-kit: 0.26.2 -> 0.26.5
+Subject: [PATCH 1/1] weechat: 4.10.0 -> 4.10.1
 Date: Sat, 05 Sep 2026 15:57:24 +0000
-Message-ID: <560245.patch.be993c952a8e@nixpkgs.nixlore.dev>
-In-Reply-To: <560245@nixpkgs.nixlore.dev>
-References: <560245@nixpkgs.nixlore.dev>
+Message-ID: <560246.patch.a03897edb895@nixpkgs.nixlore.dev>
+In-Reply-To: <560246@nixpkgs.nixlore.dev>
+References: <560246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560245/commits/be993c952a8e1a665c705ca823555b18c8edc18b
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560246/commits/a03897edb895e51642ba2ed1d7a172473da571c6
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/p11-glue/p11-kit/releases/tag/0.26.3
-https://github.com/p11-glue/p11-kit/releases/tag/0.26.4
-https://github.com/p11-glue/p11-kit/releases/tag/0.26.5
-
-Fixes: CVE-2026-13757, CVE-2026-18938
+Changes: https://github.com/weechat/weechat/releases/tag/v4.10.1
 ---
- pkgs/by-name/p1/p11-kit/package.nix | 4 ++--
+ pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/p1/p11-kit/package.nix b/pkgs/by-name/p1/p11-kit/package.nix
-index e730e02496d3..c9a954d7809a 100644
---- a/pkgs/by-name/p1/p11-kit/package.nix
-+++ b/pkgs/by-name/p1/p11-kit/package.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index 73c8763b5de5..e529cdd43919 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -105,11 +105,11 @@ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "p11-kit";
--  version = "0.26.2";
-+  version = "0.26.5";
+ stdenv.mkDerivation rec {
+   pname = "weechat";
+-  version = "4.10.0";
++  version = "4.10.1";
  
-   src = fetchFromGitHub {
-     owner = "p11-glue";
-     repo = "p11-kit";
-     tag = finalAttrs.version;
--    hash = "sha256-qFanbp0KPc6+CN4s5mMQNduzcxt/SrMcYWvIMZ0XnGY=";
-+    hash = "sha256-KfMdSxCYnAFns6z1G+PMwRsGJjduQROxwYH1lj61SB0=";
-     fetchSubmodules = true;
+   src = fetchurl {
+     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
+-    hash = "sha256-w6fnxqVAHd6aRtAmT6RKowMsqYqoZBDEVNPeXGlQXFQ=";
++    hash = "sha256-uHRMb13FVDBieR9WPgUW28lqNhYeGgPEaLO33Mi+Wv8=";
    };
  
+   # Why is this needed? https://github.com/weechat/weechat/issues/2031
