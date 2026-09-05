@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "KristijanZic" <KristijanZic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-rabbit: init at 2.1.1
-Date: Sat, 05 Sep 2026 20:40:16 +0000
-Message-ID: <550543.c5554639450@nixpkgs.nixlore.dev>
-In-Reply-To: <550543@nixpkgs.nixlore.dev>
-References: <550543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] processmonitor: init at 1.5.0
+Date: Sat, 05 Sep 2026 23:43:43 +0000
+Message-ID: <550383.c5555577184@nixpkgs.nixlore.dev>
+In-Reply-To: <550383@nixpkgs.nixlore.dev>
+References: <550383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550543#issuecomment-5554639450
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550383#issuecomment-5555577184
+X-GitHub-Login: KristijanZic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7516
+Now available using [**Kristijanzic/objective-see-nix**](https://github.com/KristijanZic/objective-see-nix) flake. Therefore closing this PR.
