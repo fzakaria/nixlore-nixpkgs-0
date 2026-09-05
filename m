@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libsoup: libsoup: heap use-after-free in libsoup http/2 client on_data_read() via goaway during body upload
-Date: Sat, 05 Sep 2026 23:21:36 +0000
-Message-ID: <560171.c5555472863@nixpkgs.nixlore.dev>
-In-Reply-To: <560171@nixpkgs.nixlore.dev>
-References: <560171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pshash: 0.1.20.2 -> 0.1.20.4
+Date: Sat, 05 Sep 2026 23:29:18 +0000
+Message-ID: <560127.merged.1788650958@nixpkgs.nixlore.dev>
+In-Reply-To: <560127@nixpkgs.nixlore.dev>
+References: <560127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560171#issuecomment-5555472863
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560127
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reproducibility of the PoC is currently unclear according to https://gitlab.gnome.org/GNOME/libsoup/-/work_items/552
+Merged into master as 8cbac90e1dfeb4a36b530d109adb9a50aa55b526.
