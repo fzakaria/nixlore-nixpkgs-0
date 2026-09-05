@@ -1,49 +1,43 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weechat: 4.10.0 -> 4.10.1
-Date: Sat, 05 Sep 2026 15:57:23 +0000
-Message-ID: <560246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] p11-kit: 0.26.2 -> 0.26.5
+Date: Sat, 05 Sep 2026 15:57:24 +0000
+Message-ID: <560245.patch.be993c952a8e@nixpkgs.nixlore.dev>
+In-Reply-To: <560245@nixpkgs.nixlore.dev>
+References: <560245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560246
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560245/commits/be993c952a8e1a665c705ca823555b18c8edc18b
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/weechat/weechat/releases/tag/v4.10.1
+https://github.com/p11-glue/p11-kit/releases/tag/0.26.3
+https://github.com/p11-glue/p11-kit/releases/tag/0.26.4
+https://github.com/p11-glue/p11-kit/releases/tag/0.26.5
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Fixes: CVE-2026-13757, CVE-2026-18938
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560246
-base-commit: 23393c6fc55de081d146bce1e9dcc24b984e5713
+ pkgs/by-name/p1/p11-kit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/p1/p11-kit/package.nix b/pkgs/by-name/p1/p11-kit/package.nix
+index e730e02496d3..c9a954d7809a 100644
+--- a/pkgs/by-name/p1/p11-kit/package.nix
++++ b/pkgs/by-name/p1/p11-kit/package.nix
+@@ -16,13 +16,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "p11-kit";
+-  version = "0.26.2";
++  version = "0.26.5";
+ 
+   src = fetchFromGitHub {
+     owner = "p11-glue";
+     repo = "p11-kit";
+     tag = finalAttrs.version;
+-    hash = "sha256-qFanbp0KPc6+CN4s5mMQNduzcxt/SrMcYWvIMZ0XnGY=";
++    hash = "sha256-KfMdSxCYnAFns6z1G+PMwRsGJjduQROxwYH1lj61SB0=";
+     fetchSubmodules = true;
+   };
+ 
