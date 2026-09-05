@@ -1,17 +1,15 @@
-From: "Anton-4" <Anton-4@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update Request: roc: update to zig beyond 0.13 and llvm beyond 18
-Date: Sat, 05 Sep 2026 17:11:16 +0000
-Message-ID: <556391.c5553433213@nixpkgs.nixlore.dev>
-In-Reply-To: <556391@nixpkgs.nixlore.dev>
-References: <556391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bs-manager: 1.5.6 -> 1.6.0
+Date: Sat, 05 Sep 2026 17:26:32 +0000
+Message-ID: <556190.merged.1788629192@nixpkgs.nixlore.dev>
+In-Reply-To: <556190@nixpkgs.nixlore.dev>
+References: <556190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556391#issuecomment-5553433213
-X-GitHub-Login: Anton-4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556190
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  I'm going to do cleanup and linux aarch64 next week
-
-I'm not done yet, my raspberry pi 5 was having boot issues, I should be done next week though.
+Merged into master as 52cc03fe732caaae572df2b4f7097b618cee8d0e.
