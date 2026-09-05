@@ -1,50 +1,46 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "sh0uv1" <mirantuten@yandex.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ntopng: apply patch for CVE-2026-86091 CVE-2026-86090
-Date: Sat, 05 Sep 2026 20:19:05 +0000
-Message-ID: <560316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ntopng: apply patch for CVE-2026-86091 CVE-2026-86090
+Date: Sat, 05 Sep 2026 20:19:06 +0000
+Message-ID: <560316.patch.98df70349e72@nixpkgs.nixlore.dev>
+In-Reply-To: <560316@nixpkgs.nixlore.dev>
+References: <560316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560316/commits/98df70349e72dfba2fc16dbd9d6c70a15d2e35bc
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: #560167
-
-Add patch for fix CVE-2026-86091 CVE-2026-86090
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560316
-base-commit: 8ef2818d76c7bacc893efce297882477b9f189e6
+ pkgs/by-name/nt/ntopng/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/nt/ntopng/package.nix b/pkgs/by-name/nt/ntopng/package.nix
+index fad390040f40..66925afc51a2 100644
+--- a/pkgs/by-name/nt/ntopng/package.nix
++++ b/pkgs/by-name/nt/ntopng/package.nix
+@@ -24,6 +24,7 @@
+   which,
+   zeromq,
+   cmake,
++  fetchpatch,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -38,6 +39,15 @@ stdenv.mkDerivation (finalAttrs: {
+     fetchSubmodules = true;
+   };
+ 
++  patches = [
++    # Fix CVE-2026-86091 CVE-2026-86090
++    (fetchpatch {
++      name = "CVE-2026-86090-CVE-2026-86091.patch";
++      url = "https://github.com/ntop/ntopng/commit/7d830f31af367745431c5d92e2e82fc432f6bdd8.patch";
++      hash = "sha256-8N0q/Ekd5ni1jxZh8Jatipz+z57r1jqu/77o/oI/FuE=";
++    })
++  ];
++
+   preConfigure = ''
+     substituteInPlace Makefile.in \
+       --replace "/bin/rm" "rm"
