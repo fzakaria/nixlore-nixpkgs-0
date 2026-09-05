@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "tree-sapii" <tree-sapii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpv: 0.9.0 -> 0.9.1
-Date: Sat, 05 Sep 2026 00:53:18 +0000
-Message-ID: <558489.closed.1788569598@nixpkgs.nixlore.dev>
-In-Reply-To: <558489@nixpkgs.nixlore.dev>
-References: <558489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] httptoolkit: 1.26.0 -> 1.27.1, bump electron version to v42, httptoolkit-server: 1.26.1 -> 1.27.1
+Date: Sat, 05 Sep 2026 01:21:53 +0000
+Message-ID: <558526.c5548377504@nixpkgs.nixlore.dev>
+In-Reply-To: <558526@nixpkgs.nixlore.dev>
+References: <558526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558489
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558526#issuecomment-5548377504
+X-GitHub-Login: tree-sapii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/httptoolkit/httptoolkit-desktop/releases/tag/v1.27.1 
+
+new version also exists.
