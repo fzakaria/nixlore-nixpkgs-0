@@ -1,42 +1,65 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ilovelinux" <ilovelinux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad-bin: init at 10.0.6
-Date: Sat, 05 Sep 2026 17:32:50 +0000
-Message-ID: <545027.c5553560838@nixpkgs.nixlore.dev>
-In-Reply-To: <545027@nixpkgs.nixlore.dev>
-References: <545027@nixpkgs.nixlore.dev>
+Subject: Re: fastmail-desktop: version 1.4.0 not available for aarch64-darwin
+Date: Sat, 05 Sep 2026 18:19:27 +0000
+Message-ID: <544729.c5553843993@nixpkgs.nixlore.dev>
+In-Reply-To: <544729@nixpkgs.nixlore.dev>
+References: <544729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545027#issuecomment-5553560838
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544729#issuecomment-5553843993
+X-GitHub-Login: ilovelinux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+FYI the same happens in x86_64 environment.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+```markdown
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.2, NixOS, 26.11 (Zokor), 26.11.20260904.801bef6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/dgl0m61l12l94psyr98mlyz7r48mkjnx-source`
+```
 
-Command: `nixpkgs-review pr 545027`
-Commit: [`7166977dcfdf57249b87b510b05a376bdd51c915`](https://github.com/NixOS/nixpkgs/commit/7166977dcfdf57249b87b510b05a376bdd51c915) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7166977dcfdf57249b87b510b05a376bdd51c915..pull/545027/head))
-Merge: [`a038a256b7fded5027e36f8a2eb8d8c99ae35094`](https://github.com/NixOS/nixpkgs/commit/a038a256b7fded5027e36f8a2eb8d8c99ae35094)
 
-Triggered by @delafthi (50531499)
-Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/33980870561/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- kicad-bin
+```
+error: Cannot build '/nix/store/46qn6sq4im5a22xkdjain7bmqygjyhqm-com.fastmail.Fastmail-1.4.0.AppImage.drv'.
+       Reason: builder failed with exit code 1.
+       Output paths:
+         /nix/store/7z6jcwcjmch4z48g98k7qirv9nswr41h-com.fastmail.Fastmail-1.4.0.AppImage
+       Last 21 log lines:
+       > structuredAttrs is enabled
+       >
+       > trying https://dl.fastmailcdn.com/desktop/production/linux/x64/com.fastmail.Fastmail-1.4.0.AppImage
+       >   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+       >                                  Dload  Upload  Total   Spent   Left   Speed
+       >
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Retrying in 1 second. 3 retries left.
+       >
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Retrying in 2 seconds. 2 retries left.
+       >
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > Warning: Problem (retrying all errors). Retrying in 4 seconds. 1 retry left.
+       >
+       >   0      0   0      0   0      0      0      0                              0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download com.fastmail.Fastmail-1.4.0.AppImage from any mirror
+       For full logs, run:
+         nix log /nix/store/46qn6sq4im5a22xkdjain7bmqygjyhqm-com.fastmail.Fastmail-1.4.0.AppImage.drv
+error: Cannot build '/nix/store/2h97xdnd1ymjpnzj0a2gzxr1pcv15ynz-fastmail-desktop-1.4.0-extracted.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/r9189fn006x5cw23czyhlrhfl9fszrmm-fastmail-desktop-1.4.0-extracted
+error: Cannot build '/nix/store/q21rd0mxncr0w5aj9n8zlyzdfpp8pa0d-fastmail-desktop-1.4.0.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/c0p5sz5fk65926m0yfbszd6ywxiimy60-fastmail-desktop-1.4.0
+```
