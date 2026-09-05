@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] songrec: 0.7.3 -> 0.7.4
-Date: Sun, 30 Aug 2026 18:36:59 +0000
-Message-ID: <533000.c5470529096@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 20:37:08 +0000
+Message-ID: <533000.c5554622341@nixpkgs.nixlore.dev>
 In-Reply-To: <533000@nixpkgs.nixlore.dev>
 References: <533000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533000#issuecomment-5470529096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533000#issuecomment-5554622341
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
