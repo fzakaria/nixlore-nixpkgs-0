@@ -1,17 +1,15 @@
-From: "sheeeng" <sheeeng@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] entire: 0.10.2 -> 0.10.5
-Date: Sat, 05 Sep 2026 20:05:00 +0000
-Message-ID: <560224.r5122816567@nixpkgs.nixlore.dev>
-In-Reply-To: <560224@nixpkgs.nixlore.dev>
-References: <560224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inspircd: 4.11.0 -> 4.12.0
+Date: Sat, 05 Sep 2026 20:08:48 +0000
+Message-ID: <560222.merged.1788638928@nixpkgs.nixlore.dev>
+In-Reply-To: <560222@nixpkgs.nixlore.dev>
+References: <560222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560224#pullrequestreview-5122816567
-X-GitHub-Login: sheeeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560222
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sheeeng <sheeeng@users.noreply.github.com>
+Merged into master as b26aa68be1d06410d53f8df090a176f740268dd9.
