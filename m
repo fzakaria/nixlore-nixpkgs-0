@@ -1,17 +1,15 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-dts2repl: 0-unstable-2026-08-24 -> 0-unstable-2026-09-04
-Date: Sat, 05 Sep 2026 13:13:21 +0000
-Message-ID: <560026.r5121373955@nixpkgs.nixlore.dev>
-In-Reply-To: <560026@nixpkgs.nixlore.dev>
-References: <560026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adb-sync: drop
+Date: Sat, 05 Sep 2026 13:18:28 +0000
+Message-ID: <559809.merged.1788614308@nixpkgs.nixlore.dev>
+In-Reply-To: <559809@nixpkgs.nixlore.dev>
+References: <559809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560026#pullrequestreview-5121373955
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559809
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+Merged into master as c3a6c1e7324decc33dee82703da248fd0f53596f.
