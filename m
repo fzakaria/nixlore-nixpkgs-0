@@ -1,55 +1,56 @@
-From: "VykosMolt" <VykosMolt@users.noreply.github.com>
+From: "VykosMolt" <illjaesterhazy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xrdp: enable FUSE for drive redirection
-Date: Sat, 05 Sep 2026 11:33:53 +0000
-Message-ID: <560188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xrdp: enable FUSE for drive redirection
+Date: Sat, 05 Sep 2026 11:33:54 +0000
+Message-ID: <560188.patch.d5699a0f454f@nixpkgs.nixlore.dev>
+In-Reply-To: <560188@nixpkgs.nixlore.dev>
+References: <560188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560188/commits/d5699a0f454f7961de1580081527ed1734137871
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-XRDP drive redirection needs the privileged `fusermount3` helper. Enabling XRDP now also enables `programs.fuse`, so redirected drives can mount for the logged-in user.
-
-Fixes #544807.
-
-The existing VM test now shares a client directory and reads a file from it as the server user. Both FreeRDP commands also use the supported `/cert:tofu` option; the old spelling prevented connections from opening. The test passes on x86_64-linux with sandboxing.
-
-Assisted by GPT-6 Astra for the issue, fix and tests, and Codex for wording.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6 Astra)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560188
-base-commit: 95a7743efd22e82fc710d64cec818acc6a80d01b
+ nixos/modules/services/networking/xrdp.nix | 2 ++
+ nixos/tests/xrdp.nix                       | 6 ++++--
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/networking/xrdp.nix b/nixos/modules/services/networking/xrdp.nix
+index 8938293fee28..0ce0038b7d1a 100644
+--- a/nixos/modules/services/networking/xrdp.nix
++++ b/nixos/modules/services/networking/xrdp.nix
+@@ -149,6 +149,8 @@ in
+ 
+     (mkIf cfg.enable {
+ 
++      programs.fuse.enable = true;
++
+       networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
+ 
+       # xrdp can run X11 program even if "services.xserver.enable = false"
+diff --git a/nixos/tests/xrdp.nix b/nixos/tests/xrdp.nix
+index 13f66bf03665..12c82e1d8350 100644
+--- a/nixos/tests/xrdp.nix
++++ b/nixos/tests/xrdp.nix
+@@ -45,14 +45,16 @@
+ 
+       client.execute("xterm >&2 &")
+       client.sleep(1)
+-      client.send_chars("xfreerdp /cert-tofu /w:640 /h:480 /v:127.0.0.1 /u:${user.name} /p:${user.password}\n")
++      client.send_chars("xfreerdp /cert:tofu /w:640 /h:480 /v:127.0.0.1 /u:${user.name} /p:${user.password}\n")
+       client.sleep(5)
+       client.screenshot("localrdp")
+ 
++      client.succeed("mkdir -p /tmp/shared", "echo hello > /tmp/shared/marker")
+       client.execute("xterm >&2 &")
+       client.sleep(1)
+-      client.send_chars("xfreerdp /cert-tofu /w:640 /h:480 /v:server /u:${user.name} /p:${user.password}\n")
++      client.send_chars("xfreerdp /cert:tofu /w:640 /h:480 /v:server /u:${user.name} /p:${user.password} /drive:shared,/tmp/shared\n")
+       client.sleep(5)
+       client.screenshot("remoterdp")
++      server.wait_until_succeeds("runuser -u ${user.name} -- grep -Fx hello ${user.home}/thinclient_drives/shared/marker")
+     '';
+ }
