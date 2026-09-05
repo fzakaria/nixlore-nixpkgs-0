@@ -1,41 +1,41 @@
 From: "aaravrav" <37036762+aaravrav@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] kdePackages.smod: init at 6.7.4-unstable-2026-08-23
-Date: Sat, 05 Sep 2026 10:45:37 +0000
-Message-ID: <560156.patch.0bb6bd9b81cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] kdePackages.aeroshell-kwin-components: init at 6.7.0-unstable-2026-08-08
+Date: Sat, 05 Sep 2026 10:45:38 +0000
+Message-ID: <560156.patch.50042b8bfdc2@nixpkgs.nixlore.dev>
 In-Reply-To: <560156@nixpkgs.nixlore.dev>
 References: <560156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560156/commits/0bb6bd9b81cf56e50bac3549209131c3cb5d059f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560156/commits/50042b8bfdc2132d0915bdb78aeda7a645763634
 X-GitHub-Login: aaravrav
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/kde/default.nix                  |   1 +
- pkgs/kde/third-party/smod/default.nix | 132 ++++++++++++++++++++++++++
- 2 files changed, 133 insertions(+)
- create mode 100644 pkgs/kde/third-party/smod/default.nix
+ pkgs/kde/default.nix                          |   1 +
+ .../aeroshell-kwin-components/default.nix     | 127 ++++++++++++++++++
+ 2 files changed, 128 insertions(+)
+ create mode 100644 pkgs/kde/third-party/aeroshell-kwin-components/default.nix
 
 diff --git a/pkgs/kde/default.nix b/pkgs/kde/default.nix
-index 4c79e7f8cec3..0ab255526fb9 100644
+index 0ab255526fb9..da3137daa2f9 100644
 --- a/pkgs/kde/default.nix
 +++ b/pkgs/kde/default.nix
-@@ -98,6 +98,7 @@ let
-         koi = self.callPackage ./third-party/koi { };
-         krohnkite = self.callPackage ./third-party/krohnkite { };
-         kzones = self.callPackage ./third-party/kzones { };
-+        smod = self.callPackage ./third-party/smod { };
-         wallpaper-engine-plugin = self.callPackage ./third-party/wallpaper-engine-plugin { };
-       }
-     );
-diff --git a/pkgs/kde/third-party/smod/default.nix b/pkgs/kde/third-party/smod/default.nix
+@@ -91,6 +91,7 @@ let
+         polkit-qt-1 = self.callPackage ./misc/polkit-qt-1 { };
+         pulseaudio-qt = self.callPackage ./misc/pulseaudio-qt { };
+ 
++        aeroshell-kwin-components = self.callPackage ./third-party/aeroshell-kwin-components { };
+         aerothemeplasma = self.callPackage ./third-party/aerothemeplasma { };
+         applet-window-buttons6 = self.callPackage ./third-party/applet-window-buttons6 { };
+         dynamic-workspaces = self.callPackage ./third-party/dynamic-workspaces { };
+diff --git a/pkgs/kde/third-party/aeroshell-kwin-components/default.nix b/pkgs/kde/third-party/aeroshell-kwin-components/default.nix
 new file mode 100644
-index 000000000000..72796e1ff822
+index 000000000000..33474f67ea79
 --- /dev/null
-+++ b/pkgs/kde/third-party/smod/default.nix
-@@ -0,0 +1,132 @@
++++ b/pkgs/kde/third-party/aeroshell-kwin-components/default.nix
+@@ -0,0 +1,127 @@
 +{
 +  lib,
 +  stdenv,
@@ -77,17 +77,17 @@ index 000000000000..72796e1ff822
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "smod";
-+  version = "6.7.4-unstable-2026-08-23";
++  pname = "aeroshell-kwin-components";
++  version = "6.7.0-unstable-2026-08-08";
 +
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitLab {
 +    domain = "gitgud.io";
 +    owner = "aeroshell";
-+    repo = "smod";
-+    rev = "44bbe37c8680df37779d157ac119a5f28f4fca78";
-+    hash = "sha256-Ha2K+BwptTH3YEHQRZt2Rdav68h6qKYWcTB8NA3ocoA=";
++    repo = "aeroshell-kwin-components";
++    rev = "ba5b59a4b5270a71a17768e0e7a22dc1be926833";
++    hash = "sha256-w+C0bNbf23GIyDcAtjqfDsRXI1dTx2KqU7x+6/cG4rE=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -131,22 +131,17 @@ index 000000000000..72796e1ff822
 +
 +  cmakeFlags = [
 +    (lib.cmakeBool "BUILD_TESTING" false)
++    (lib.cmakeBool "KWIN_BUILD_WAYLAND" true)
 +  ];
 +
 +  postInstall = ''
-+    export PKG_CONFIG_PATH=$out/lib/pkgconfig''${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}
++    # The Wayland build already installs shared data, rules, and translations, so omit them from the X11 build
++    cmake -S .. -B build-x11 -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=$out -DBUILD_TESTING=OFF \
++      -DKWIN_BUILD_WAYLAND=OFF -DKWIN_INSTALL_MISC=OFF
++    cmake --build build-x11 -j$NIX_BUILD_CORES
++    cmake --install build-x11
 +
-+    cmake -S .. -B build-smodglow-x11 \
-+      -DCMAKE_BUILD_TYPE=Release \
-+      -DCMAKE_INSTALL_PREFIX=$out \
-+      -DCMAKE_INSTALL_LIBDIR=$out/lib \
-+      -DBUILD_DECORATION=OFF \
-+      -DBUILD_EFFECT=OFF \
-+      -DBUILD_EFFECTX11=ON \
-+      -DBUILD_TESTING=OFF \
-+      -DKDE_INSTALL_PLUGINDIR=$out/${qtbase.qtPluginPrefix}
-+    cmake --build build-smodglow-x11 -j$NIX_BUILD_CORES
-+    cmake --install build-smodglow-x11
++    ln -s kwin $out/share/kwin-x11
 +  '';
 +
 +  passthru.updateScript = nix-update-script {
@@ -154,15 +149,15 @@ index 000000000000..72796e1ff822
 +  };
 +
 +  meta = {
-+    description = "AeroShell SMOD KDecoration3 engine";
-+    homepage = "https://gitgud.io/aeroshell/smod";
++    description = "AeroShell components related to KWin";
++    homepage = "https://gitgud.io/aeroshell/aeroshell-kwin-components";
 +    license = with lib.licenses; [
 +      agpl3Only
-+      bsd3
++      cc0
 +      gpl2Only
 +      gpl2Plus
 +      gpl3Only
-+      mit
++      gpl3Plus
 +    ];
 +    maintainers = with lib.maintainers; [ aaravrav ];
 +    platforms = lib.platforms.linux;
