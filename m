@@ -1,16 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_simulide=5F1=5F2=5F0_1.2.0_=E2=86=92_2.0.0?=
-Date: Sat, 05 Sep 2026 17:31:14 +0000
-Message-ID: <559684.c5553550981@nixpkgs.nixlore.dev>
-In-Reply-To: <559684@nixpkgs.nixlore.dev>
-References: <559684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] Firefox: 155.0 -> 155.0.1
+Date: Sat, 05 Sep 2026 17:38:41 +0000
+Message-ID: <560029.merged.1788629921@nixpkgs.nixlore.dev>
+In-Reply-To: <560029@nixpkgs.nixlore.dev>
+References: <560029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559684#issuecomment-5553550981
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560029
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As you might have seen 1.2.0 was scrapped in favor of 2.0.0
-What do you think should be done? Should I just drop 1.2.0?
+Merged into release-26.05 as 6564590aff9975d2cfcb3ffc319f709cf0c28f56.
