@@ -1,25 +1,116 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multiple-outputs.sh: Fix propagatedBuildOutputs and structuredAttrs
-Date: Sat, 05 Sep 2026 05:34:31 +0000
-Message-ID: <553979.c5549704262@nixpkgs.nixlore.dev>
-In-Reply-To: <553979@nixpkgs.nixlore.dev>
-References: <553979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] docker-compose: 5.4.0 -> 5.5.0
+Date: Sat, 05 Sep 2026 08:38:15 +0000
+Message-ID: <553666.c5550637687@nixpkgs.nixlore.dev>
+In-Reply-To: <553666@nixpkgs.nixlore.dev>
+References: <553666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553979#issuecomment-5549704262
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553666#issuecomment-5550637687
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Would the regression test demonstrate this is correct without waiting for either of those packages to build? Seems to me like we should add the test and just merge it, and let those dependencies be fixed later.
+## `nixpkgs-review` result
 
-Main thing is I just don't have a hard regression test right now. For testing, I've done a few things:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The one big test is `tzdata`, which has `__structuredAttrs = true` and `propagatedBuildOutputs = [ ];`. On master, this isn't properly respected, and building `tzdata.dev` you find a `nix-support/propagated-build-inputs` file containing the `bin` and `out` outputs. This should not exist, and on the tip of this branch on `aarch64-linux` and `aarch64-darwin` it doesn't anymore, which is the expected behaviour of `propagatedBuildOutputs`. `gnucobol` is just included as a test as without `propagatedBuildOutputs` being respected, a dependency cycle occurs between the `dev` and `bin` outputs, so the build fails.
+Command: `nixpkgs-review pr 553666`
+Commit: `7f6bb5ed1d619a7af433d06949caa330f1700f47`
 
-In the other direction, I just built `pkgs.awstats` on `aarch64-linux` and `aarch64-darwin`. It doesn't have `__structuredAttrs` set, but does have `propagatedBuildOutputs` set, and it also gives a dependency cycle so will fail to build if this isn't respected. On the tip of this branch, it builds on both `aarch64-linux` and `aarch64-darwin`
+---
+### `x86_64-linux`
 
-Furthermore, most of the stdenv now has `__structuredAttrs` enable, and no `propagatedBuildOutputs`, and still builds under this change.
+  :white_check_mark: 25 packages built:
 
-This makes me confident that the changes won't cause any regressions. Without `__structuredAttrs` things continue to work, with `__structuredAttrs` it now properly respects `propagatedBuildOutputs` if it exists, and has the same behaviour as before if not.
+- airlift
+- arion
+- charliecloud
+- clickable
+- colima
+- copacetic
+- devcontainer
+- docker (docker_29)
+- docker-client
+- docker-compose
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- gefyra
+- langgraph-cli
+- pipework
+- python313Packages.jupyter-repo2docker
+- python313Packages.langgraph-cli
+- python314Packages.jupyter-repo2docker
+- python314Packages.langgraph-cli
+- winboat
+- wrkflw
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- airlift
+- arion
+- charliecloud
+- clickable
+- colima
+- copacetic
+- devcontainer
+- docker (docker_29)
+- docker-client
+- docker-compose
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- gefyra
+- langgraph-cli
+- pipework
+- python313Packages.jupyter-repo2docker
+- python313Packages.langgraph-cli
+- python314Packages.jupyter-repo2docker
+- python314Packages.langgraph-cli
+- wrkflw
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- wrkflw
+
+  :white_check_mark: 19 packages built:
+
+- airlift
+- arion
+- clickable
+- colima
+- copacetic
+- devcontainer
+- docker (docker-client, docker_29)
+- docker-compose
+- docker-gc
+- docker-language-server
+- docker-sbom
+- docker-vackup
+- docker_25
+- fn-cli
+- langgraph-cli
+- python313Packages.jupyter-repo2docker
+- python313Packages.langgraph-cli
+- python314Packages.jupyter-repo2docker
+- python314Packages.langgraph-cli
+
+---
+
+wrkflw
+<pre>copying path &#x27;/nix/store/g9yjnkzdg56s0ppm3lym702a1a3pvyp8-source&#x27; from &#x27;https://cache.nixos.org&#x27;...
+copying path &#x27;/nix/store/g7grsm5agsl41g227h03pnrdjwmdhhcp-wrkflw-0.8.0-vendor&#x27; from &#x27;https://cache.nixos.org&#x27;...</pre>
