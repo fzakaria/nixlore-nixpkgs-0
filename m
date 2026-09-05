@@ -1,36 +1,51 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustfs: reduce test compilation resource usage
-Date: Sat, 05 Sep 2026 02:07:33 +0000
-Message-ID: <560081.patch.bee989149a80@nixpkgs.nixlore.dev>
-In-Reply-To: <560081@nixpkgs.nixlore.dev>
-References: <560081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aiohortos: init at 0.3.1
+Date: Sat, 05 Sep 2026 02:07:58 +0000
+Message-ID: <560082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560081/commits/bee989149a80188a963e093d800ea38b2251cda6
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560082
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Pi (OpenAI Codex GPT-5.6-sol)
----
- pkgs/by-name/ru/rustfs/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+- https://pypi.org/project/aiohortos/
+- https://github.com/wildekek/aiohortos
+- https://www.home-assistant.io/integrations/hortimax/
 
-diff --git a/pkgs/by-name/ru/rustfs/package.nix b/pkgs/by-name/ru/rustfs/package.nix
-index 08d32088da93..ba3f11d9ae1c 100644
---- a/pkgs/by-name/ru/rustfs/package.nix
-+++ b/pkgs/by-name/ru/rustfs/package.nix
-@@ -91,6 +91,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Only build the main rustfs binary
-   cargoBuildFlags = "-p rustfs";
- 
-+  # Restore Cargo's defaults for non-incremental release checks.
-+  preCheck = ''
-+    export CARGO_PROFILE_RELEASE_LTO=false
-+    export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=16
-+  '';
-+
-   useNextest = true;
-   cargoTestFlags = [
-     "--package"
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560082
+base-commit: de0ba0a81b0f6eed798a97fdec6f03a754b9d966
