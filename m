@@ -1,49 +1,40 @@
-From: "Jacka" <111729221+Jacka10086@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add jacka10086
-Date: Sat, 05 Sep 2026 02:43:30 +0000
-Message-ID: <560091.patch.6df78d23f929@nixpkgs.nixlore.dev>
-In-Reply-To: <560091@nixpkgs.nixlore.dev>
-References: <560091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiolibrenms: init at 0.0.3
+Date: Sat, 05 Sep 2026 02:44:16 +0000
+Message-ID: <560090.c5548823635@nixpkgs.nixlore.dev>
+In-Reply-To: <560090@nixpkgs.nixlore.dev>
+References: <560090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560091/commits/6df78d23f929273c61dfe553fd8a1de115f5cd75
-X-GitHub-Login: Jacka10086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560090#issuecomment-5548823635
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix                 | 5 +++++
- pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix | 3 +++
- 2 files changed, 8 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b83b28f67c9d..83bae5e63836 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12627,6 +12627,11 @@
-     githubId = 47289484;
-     name = "Jack Avery";
-   };
-+  jacka10086 = {
-+    github = "Jacka10086";
-+    githubId = 111729221;
-+    name = "Jacka";
-+  };
-   jackcres = {
-     email = "crespomerchano@gmail.com";
-     github = "omarcresp";
-diff --git a/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix b/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix
-index 6b3b5dbfb012..e6d24a081374 100644
---- a/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix
-+++ b/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix
-@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
-     libnl
-   ];
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   installPhase = ''
-     runHook preInstall
-     install -Dm755 hwsim_mgmt/hwsim_mgmt $out/bin/hwsim_mgmt
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560090`
+Commit: [`cc765d43c8aee2a7864da38bb19f72fe2470a977`](https://github.com/NixOS/nixpkgs/commit/cc765d43c8aee2a7864da38bb19f72fe2470a977) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc765d43c8aee2a7864da38bb19f72fe2470a977..pull/560090/head))
+Merge: [`a3227b2cede80f2cf304b7a382acdcb9f34a98f2`](https://github.com/NixOS/nixpkgs/commit/a3227b2cede80f2cf304b7a382acdcb9f34a98f2)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33939477992/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.aiolibrenms
+- python314Packages.aiolibrenms
+- tests.home-assistant-components.librenms
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.aiolibrenms
+- python314Packages.aiolibrenms
+- tests.home-assistant-components.librenms
