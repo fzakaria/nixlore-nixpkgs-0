@@ -1,44 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubectl-view-allocations: 3.0.2 -> 3.2.0
-Date: Sat, 05 Sep 2026 18:45:22 +0000
-Message-ID: <560293.patch.7172ad3ef1ce@nixpkgs.nixlore.dev>
-In-Reply-To: <560293@nixpkgs.nixlore.dev>
-References: <560293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audacious-plugins: 4.5.1 -> 4.6.1
+Date: Sat, 05 Sep 2026 18:47:15 +0000
+Message-ID: <560284.c5554006097@nixpkgs.nixlore.dev>
+In-Reply-To: <560284@nixpkgs.nixlore.dev>
+References: <560284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560293/commits/7172ad3ef1ce8b35f83d2a3df16678c5961fb66d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560284#issuecomment-5554006097
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-view-allocations/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubectl-view-allocations/package.nix b/pkgs/by-name/ku/kubectl-view-allocations/package.nix
-index cdbbe7ed0254..646c657b4d72 100644
---- a/pkgs/by-name/ku/kubectl-view-allocations/package.nix
-+++ b/pkgs/by-name/ku/kubectl-view-allocations/package.nix
-@@ -8,7 +8,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "kubectl-view-allocations";
--  version = "3.0.2";
-+  version = "3.2.0";
- 
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "davidB";
-     repo = "kubectl-view-allocations";
-     tag = finalAttrs.version;
--    hash = "sha256-/rtHY5vgurdl9BviyLdZ/8Rii4OCRTZYRl8OXriD8NM=";
-+    hash = "sha256-D1fLIFHXljGt1q8Q9Drfh+XhTfoWevG0v+RXBS4spP4=";
-   };
- 
--  cargoHash = "sha256-iK6oCAvFuZV7KAHHpFfxCIC5Gv7VpDIcPbBgaNLLfgM=";
-+  cargoHash = "sha256-hPZhXWLK5R/EE6yzGR7MVmxDhG0yW2t7DHnGkKOxwjY=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review rev HEAD -r .`
+Commit: `4c498efa9bd8c828366c1644f4c2a33545711a31`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- audacious
+- audacious-plugins
