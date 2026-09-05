@@ -1,45 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fastpotify: init at 0.7.1
-Date: Sat, 05 Sep 2026 20:07:59 +0000
-Message-ID: <559639.c5554460448@nixpkgs.nixlore.dev>
-In-Reply-To: <559639@nixpkgs.nixlore.dev>
-References: <559639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _2bwm: 0.3 -> 0.4
+Date: Sat, 05 Sep 2026 20:08:44 +0000
+Message-ID: <559710.r5122824380@nixpkgs.nixlore.dev>
+In-Reply-To: <559710@nixpkgs.nixlore.dev>
+References: <559710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559639#issuecomment-5554460448
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559710#pullrequestreview-5122824380
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
-
-Command: `nixpkgs-review pr 559639`
-Commit: [`ebf7cdd7ba667aa5342b84253935c6aa7592fe56`](https://github.com/NixOS/nixpkgs/commit/ebf7cdd7ba667aa5342b84253935c6aa7592fe56) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ebf7cdd7ba667aa5342b84253935c6aa7592fe56..pull/559639/head))
-Merge: [`f662b1e2b18e9a6e3f73a140b19c95bade2981ec`](https://github.com/NixOS/nixpkgs/commit/f662b1e2b18e9a6e3f73a140b19c95bade2981ec)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/33987844311/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fastpotify
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- fastpotify
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+C Standard workaround can be removed
