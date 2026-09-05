@@ -1,73 +1,50 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] versitygw: 1.7.0 -> 1.8.0
-Date: Sat, 05 Sep 2026 19:13:41 +0000
-Message-ID: <560300.patch.5e751c3b954a@nixpkgs.nixlore.dev>
-In-Reply-To: <560300@nixpkgs.nixlore.dev>
-References: <560300@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: 4.4.2 -> 4.4.3
+Date: Sat, 05 Sep 2026 19:14:17 +0000
+Message-ID: <560301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560300/commits/5e751c3b954aef9d24503d0d9663308ae76d3e95
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560301
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/versity/versitygw/releases/tag/v1.8.0
----
- pkgs/by-name/ve/versitygw/package.nix | 27 ++++++++++++++++++++++-----
- 1 file changed, 22 insertions(+), 5 deletions(-)
+Changelog: https://cmake.org/cmake/help/v4.4/release/4.4.html
+Diff: https://github.com/Kitware/CMake/compare/v4.4.2...v4.4.3
 
-diff --git a/pkgs/by-name/ve/versitygw/package.nix b/pkgs/by-name/ve/versitygw/package.nix
-index df2c75f61e10..651d2cb1910e 100644
---- a/pkgs/by-name/ve/versitygw/package.nix
-+++ b/pkgs/by-name/ve/versitygw/package.nix
-@@ -8,18 +8,23 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "versitygw";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "versity";
-     repo = "versitygw";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-O3rXqg0wSAb4YXxgXqf42oo9sJinZhZ1U6e5WCnvo9I=";
-+    hash = "sha256-fnmhA3Et3rF0GgRdV41rdTrBZCh2b8dvRYTATaqDb18=";
-   };
- 
--  vendorHash = "sha256-8WrGFLIoXmHQmyFGhOjBAFkaYZ1xhx0aldpyZULfAL4=";
-+  vendorHash = "sha256-HyDY6tTDvEDQI85Z4SGb11oDPTicnp8TR1sH7n7Bbcg=";
- 
-   excludedPackages = [
-+    # depends on cgo/cuda
-+    "cmd/cuobjtest"
-+    "cmd/vgwrdma"
-+    "rdma"
-+
-     "plugins/noop"
-     "tests/checker"
-     "tests/rest_scripts"
-@@ -32,8 +37,20 @@ buildGoModule (finalAttrs: {
-     "-X main.Version=v${finalAttrs.version}"
-   ];
- 
--  # requires real s3
--  checkFlags = [ "-skip=^TestIntegration$" ];
-+  env.CGO_ENABLED = "0";
-+
-+  checkFlags =
-+    let
-+      skippedTests = [
-+        # requires real s3
-+        "^TestIntegration$"
-+
-+        # requires extended attributes
-+        "^TestObjectPublishLockHonorsContextWhileWaiting$"
-+        "/xattr$"
-+      ];
-+    in
-+    [ "-skip=${builtins.concatStringsSep "|" skippedTests}" ];
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin (only the first one in the bootstrap and the subsequent LLVM)
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560301
+base-commit: 6426286202ee29786fc7a1ce0f7331a9d8b0ee65
