@@ -1,16 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.15.3 -> 2.15.4
-Date: Sat, 05 Sep 2026 04:35:51 +0000
-Message-ID: <560087.c5549375506@nixpkgs.nixlore.dev>
-In-Reply-To: <560087@nixpkgs.nixlore.dev>
-References: <560087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellijPlugins.zjframes: 0.24.0 -> 0.25.0
+Date: Sat, 05 Sep 2026 04:36:55 +0000
+Message-ID: <560077.c5549380812@nixpkgs.nixlore.dev>
+In-Reply-To: <560077@nixpkgs.nixlore.dev>
+References: <560077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560087#issuecomment-5549375506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560077#issuecomment-5549380812
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #560105
+@wahjava wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wahjava is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wahjava is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
