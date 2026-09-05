@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.torchao: 0.17.0 -> 0.18.0
-Date: Sat, 05 Sep 2026 08:14:36 +0000
-Message-ID: <559806.rc3939972299@nixpkgs.nixlore.dev>
-In-Reply-To: <559806.patch.0b9dbfd5fd88@nixpkgs.nixlore.dev>
-References: <559806@nixpkgs.nixlore.dev> <559806.patch.0b9dbfd5fd88@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 08:18:15 +0000
+Message-ID: <559806.rc3939979367@nixpkgs.nixlore.dev>
+In-Reply-To: <559806.rc3939972299@nixpkgs.nixlore.dev>
+References: <559806@nixpkgs.nixlore.dev> <559806.rc3939972299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559806#discussion_r3939972299
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559806#discussion_r3939979367
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  disabled = pythonAtLeast "3.14";
 > +  # disabled = pythonAtLeast "3.14";
 
-remove ?
+Oopsie. Done.
