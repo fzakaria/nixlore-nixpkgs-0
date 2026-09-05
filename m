@@ -1,29 +1,49 @@
 From: "preprocessor" <preprocessor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libertine: use installFonts
-Date: Sat, 05 Sep 2026 23:19:01 +0000
-Message-ID: <560340.rc3942368033@nixpkgs.nixlore.dev>
-In-Reply-To: <560340.rc3942267387@nixpkgs.nixlore.dev>
-References: <560340@nixpkgs.nixlore.dev> <560340.rc3942267387@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libre-bodoni: use installFonts
+Date: Sat, 05 Sep 2026 23:20:27 +0000
+Message-ID: <560352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560340#discussion_r3942368033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560352
 X-GitHub-Login: preprocessor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libertine/package.nix b/pkgs/by-name/li/libertine/package.nix
-> @@ -40,14 +45,12 @@ stdenv.mkDerivation {
-> [...]
-> -    runHook postInstall
-> +  postInstall = ''
-> +    installFont otf $out/share/fonts/opentype/public
-> +    installFont ttf $out/share/fonts/truetype/public
-> +    installFont pfb $out/share/fonts/type1/public
-> +    installFont enc $out/share/texmf/fonts/enc
-> +    installFont map $out/share/texmf/fonts/map
->    '';
+Part of #495640
 
-Currently [installFonts](https://github.com/NixOS/nixpkgs/pull/484477/changes#diff-2a4cb02d263d9bf105a764dffac2775ad88a8ec20243dad6eb57d0d20ca4ad14) moves fonts to more generic directories, `$out/share/fonts/opentype/` instead of `$out/share/fonts/opentype/public` for example. 
+## Things done
 
-To preserve the original behavior we need to specify the directories as well as adding `dontInstallFonts = true;` to stop the automatic behavior of the hook.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560352
+base-commit: f5f41d5cdfadcfedb240dcaf7ab67770e8ac423c
