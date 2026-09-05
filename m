@@ -1,86 +1,24 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_yarr:_2.6_=E2=86=92_2.8?=
-Date: Sat, 05 Sep 2026 17:29:12 +0000
-Message-ID: <560264.patch.7c9019aead21@nixpkgs.nixlore.dev>
-In-Reply-To: <560264@nixpkgs.nixlore.dev>
-References: <560264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] httptoolkit: 1.26.0 -> 1.27.1, bump electron version to v42, httptoolkit-server: 1.26.1 -> 1.27.1
+Date: Sat, 05 Sep 2026 17:35:04 +0000
+Message-ID: <560265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560264/commits/7c9019aead21e3acc303e22e0ba8438613dbbae3
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560265
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarr/package.nix | 27 ++++++++++++++++++++++++---
- 1 file changed, 24 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #558526.
 
-diff --git a/pkgs/by-name/ya/yarr/package.nix b/pkgs/by-name/ya/yarr/package.nix
-index e659fa62f305..61a67c0ca872 100644
---- a/pkgs/by-name/ya/yarr/package.nix
-+++ b/pkgs/by-name/ya/yarr/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   buildGoModule,
-+  buildNpmPackage,
-   fetchFromGitHub,
-   versionCheckHook,
-   nix-update-script,
-@@ -10,15 +11,30 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "yarr";
--  version = "2.6";
-+  version = "2.8";
- 
-   src = fetchFromGitHub {
-     owner = "nkanaev";
-     repo = "yarr";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-D/049qH6CFNL7MY5e54guA9i84pbAwGf2UPHnVQWCkU=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-9JzwuDaU/dV9SXBL5cAiDl0lehfFZMnClYS94dlUh88=";
-   };
- 
-+  assets = buildNpmPackage {
-+    pname = "${finalAttrs.pname}-assets";
-+    inherit (finalAttrs) version src;
-+    npmDepsHash = "sha256-1WUzvlllmQhtJ2k2rw+SzBu5ktwIFaATMSNZWq9EU0k=";
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r src/assets/static "$out"
-+      runHook postInstall
-+    '';
-+  };
-+
-+  postPatch = ''
-+    cp ${finalAttrs.assets}/bundle.{css,js} src/assets/static
-+  '';
-+
-   vendorHash = null;
- 
-   ldflags = [
-@@ -31,16 +47,21 @@ buildGoModule (finalAttrs: {
-   tags = [
-     "sqlite_foreign_keys"
-     "sqlite_json"
-+    "sqlite_fts5"
-   ];
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-+  checkFlags = [ "-short" ]; # skip docker tests
-+
-   passthru = {
-     updateScript = nix-update-script { };
-     tests = lib.optionalAttrs stdenv.hostPlatform.isLinux nixosTests.yarr;
-   };
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = {
-     description = "Yet another rss reader";
-     mainProgram = "yarr";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560265
+base-commit: c9c521612c661f57b62e79e0814404900c29f62d
