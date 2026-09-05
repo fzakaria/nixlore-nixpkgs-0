@@ -1,13 +1,13 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcc.libbpf-tools: init at 0.37.0
-Date: Mon, 24 Aug 2026 09:19:14 +0000
-Message-ID: <488231.reopened.1787563154@nixpkgs.nixlore.dev>
-In-Reply-To: <488231@nixpkgs.nixlore.dev>
-References: <488231@nixpkgs.nixlore.dev>
+Subject: Re: Libsoup: libsoup: credential leakage via http redirects
+Date: Sat, 05 Sep 2026 12:39:53 +0000
+Message-ID: <488133.reopened.1788611993@nixpkgs.nixlore.dev>
+In-Reply-To: <488133@nixpkgs.nixlore.dev>
+References: <488133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488231
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488133
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
