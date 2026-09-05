@@ -1,42 +1,69 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-css-languageserver: 1.105.0 -> 1.136.1
-Date: Sat, 05 Sep 2026 03:37:25 +0000
-Message-ID: <560079.c5549091520@nixpkgs.nixlore.dev>
-In-Reply-To: <560079@nixpkgs.nixlore.dev>
-References: <560079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: remove `optional cond [...]`
+Date: Sat, 05 Sep 2026 03:39:05 +0000
+Message-ID: <560097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560079#issuecomment-5549091520
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560097
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+As seen in https://github.com/NixOS/nixpkgs/pull/560068, nested lists in
+derivation attributes may badly interact with __structuredAttrs, which slowly
+becomes the default in nixpkgs.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
-
-Command: `nixpkgs-review pr 560079`
-Commit: [`56e66903aa4f5bf8e64a1450b4ec59fb31e4d68e`](https://github.com/NixOS/nixpkgs/commit/56e66903aa4f5bf8e64a1450b4ec59fb31e4d68e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/56e66903aa4f5bf8e64a1450b4ec59fb31e4d68e..pull/560079/head))
-Merge: [`6e6084b1bd1189dfade02b796c164c117f914537`](https://github.com/NixOS/nixpkgs/commit/6e6084b1bd1189dfade02b796c164c117f914537)
-
-Triggered by @ryota2357 (61523777)
-Logs: https://github.com/ryota2357/nixpkgs-review-gha/actions/runs/33942156432/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- vscode-css-languageserver
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- vscode-css-languageserver
+To be more specific, with __structuredAttrs enabled...
+```
+mkDerivation {
+    patches = [
+        patch0
+    ]
+    ++ optional cond [
+        patch1
+        patch2
+    ];
+}
+```
+...becomes `patches = null`. This may or may not result in a build failure.
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
 
-- vscode-css-languageserver
+This PR uses a `ast-grep` based tool to squash all occurrences of the pattern. Longer term, https://github.com/NixOS/nixpkgs-vet/pull/301 will enforce it programmatically in CI.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560097
+base-commit: cd4578ac641febce7f619649a0ffe0d4b4383466
