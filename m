@@ -1,40 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-hotspring: init at 2.1.0
-Date: Sat, 05 Sep 2026 06:15:48 +0000
-Message-ID: <560124.c5549912576@nixpkgs.nixlore.dev>
-In-Reply-To: <560124@nixpkgs.nixlore.dev>
-References: <560124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] libsigcxx*: add explicit version suffix to attr, enable structuredAttrs and strictDeps, move to pkgs/by-name
+Date: Sat, 05 Sep 2026 06:20:44 +0000
+Message-ID: <560126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560124#issuecomment-5549912576
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560126
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Having the older ABI version as the default seems odd, so drop the unsuffixed version similar to webkitgtk and as discussed in https://github.com/NixOS/nixpkgs/pull/543345#issuecomment-5199018730.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+Enabling `__structuredAttrs` and `strictDeps` for both packages and moving both packages to `pkgs/by-name` because we have to (CI treats them as new packages).
 
-Command: `nixpkgs-review pr 560124`
-Commit: [`feea905076ea4cee29b36db7d6d803a4d35d8c88`](https://github.com/NixOS/nixpkgs/commit/feea905076ea4cee29b36db7d6d803a4d35d8c88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/feea905076ea4cee29b36db7d6d803a4d35d8c88..pull/560124/head))
-Merge: [`dc8010940808898cbe9149b81a77bdfb08f94e56`](https://github.com/NixOS/nixpkgs/commit/dc8010940808898cbe9149b81a77bdfb08f94e56)
+No build output differences for `libsigcxx_{2,3}_0` apart from store paths.
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33949050751/attempts/1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux — `libsigcxx_{2,3}_0`
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.python-hotspring
-- python314Packages.python-hotspring
-- tests.home-assistant-components.hotspring
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.python-hotspring
-- python314Packages.python-hotspring
-- tests.home-assistant-components.hotspring
+GitHub: https://github.com/NixOS/nixpkgs/pull/560126
+base-commit: 1a5e3f739a9fc8c8a89448c593b05ada89ad3ae5
