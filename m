@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scalable-cli: init at 1.0.0
-Date: Sat, 05 Sep 2026 13:49:34 +0000
-Message-ID: <556378.rc3940812744@nixpkgs.nixlore.dev>
-In-Reply-To: <556378.rc3940652629@nixpkgs.nixlore.dev>
-References: <556378@nixpkgs.nixlore.dev> <556378.rc3940652629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.amazonwebservices.amazon-q-vscode: 2.4.0 -> 2.7.0
+Date: Sat, 05 Sep 2026 14:06:41 +0000
+Message-ID: <556343.merged.1788617201@nixpkgs.nixlore.dev>
+In-Reply-To: <556343@nixpkgs.nixlore.dev>
+References: <556343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556378#discussion_r3940812744
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556343
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sc/scalable-cli/package.nix b/pkgs/by-name/sc/scalable-cli/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +  versionCheckHook,
-> +}:
-> +
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "scalable-cli";
-> +  version = "1.0.0";
-> +
-> +  __structuredAttrs = true;
-
-This is the default with buildRustPackage
+Merged into master as 93d6580e7b649bad85d4f634f3e71d50cae0f656.
