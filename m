@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfr: 0.9.25 -> 0.10.0
-Date: Sat, 05 Sep 2026 08:30:40 +0000
-Message-ID: <559738.merged.1788597040@nixpkgs.nixlore.dev>
-In-Reply-To: <559738@nixpkgs.nixlore.dev>
-References: <559738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/btrfs: refactor autoScrub services
+Date: Sat, 05 Sep 2026 08:30:57 +0000
+Message-ID: <559627.rc3940016965@nixpkgs.nixlore.dev>
+In-Reply-To: <559627.rc3936188375@nixpkgs.nixlore.dev>
+References: <559627@nixpkgs.nixlore.dev> <559627.rc3936188375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559738
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559627#discussion_r3940016965
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea7aad20543079a7c97575e8b354afb2e41738d.
+> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+> @@ -149,66 +149,117 @@ in
+> [...]
+> -            };
+> -        in
+> -        listToAttrs (map scrubTimer cfgScrub.fileSystems);
+> +      systemd.services."btrfs-scrub@" = {
+> +        description = "btrfs scrub on %f";
+> +        documentation = [ "man:btrfs-scrub(8)" ];
+> +        # scrub prevents suspend2ram or proper shutdown
+> +        conflicts = [
+
+I don't have merge rights in nixpkgs
