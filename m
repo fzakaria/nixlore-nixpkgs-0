@@ -1,166 +1,58 @@
-From: "Hythera" <87016780+Hythera@users.noreply.github.com>
+From: "SandaruKasa" <sandarukasa@ya.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] pcre2: move to by-name
-Date: Sat, 05 Sep 2026 15:23:59 +0000
-Message-ID: <560233.patch.799a659feb97@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] pcre2: `finalAttrs`
+Date: Sat, 05 Sep 2026 15:24:00 +0000
+Message-ID: <560233.patch.420907f35904@nixpkgs.nixlore.dev>
 In-Reply-To: <560233@nixpkgs.nixlore.dev>
 References: <560233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560233/commits/799a659feb9798705355744dc66452f024cc959b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560233/commits/420907f359043a0c8619b4da9578d6acb7b74b4e
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8352894ea4631d22e23055012a730686ecb746be)
+does not change the eval
+
+(cherry picked from commit 08c17b3d486d591e6478bdfc35ad47fa3686e2e6)
 ---
- pkgs/by-name/pc/pcre2/package.nix            | 59 ++++++++++++++++++++
- pkgs/development/libraries/pcre2/default.nix | 59 --------------------
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 59 insertions(+), 61 deletions(-)
- create mode 100644 pkgs/by-name/pc/pcre2/package.nix
- delete mode 100644 pkgs/development/libraries/pcre2/default.nix
+ pkgs/by-name/pc/pcre2/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/pc/pcre2/package.nix b/pkgs/by-name/pc/pcre2/package.nix
-new file mode 100644
-index 000000000000..362f78bad0e3
---- /dev/null
+index 362f78bad0e3..adc39c056563 100644
+--- a/pkgs/by-name/pc/pcre2/package.nix
 +++ b/pkgs/by-name/pc/pcre2/package.nix
-@@ -0,0 +1,59 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  updateAutotoolsGnuConfigScriptsHook,
-+  # Causes consistent segfaults on ELFv1 PPC64 when trying to use Perl regex in gnugrep
-+  # https://github.com/PCRE2Project/pcre2/issues/762
-+  withJitSealloc ? !(stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv1),
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pcre2";
-+  version = "10.47";
-+
-+  src = fetchurl {
-+    url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2";
-+    hash = "sha256-R/6MmUYSUNQviebo/a66naBXhV0G63/AjZygP9CNe8c=";
-+  };
-+
-+  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
-+
-+  configureFlags = [
-+    "--enable-pcre2-16"
-+    "--enable-pcre2-32"
-+    # only enable jit on supported platforms which excludes Apple Silicon, see https://github.com/zherczeg/sljit/issues/51
-+    "--enable-jit=${if stdenv.hostPlatform.isS390x then "no" else "auto"}"
-+  ]
-+  # fix pcre jit in systemd units that set MemoryDenyWriteExecute=true like gitea
-+  ++ lib.optional withJitSealloc "--enable-jit-sealloc";
-+
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "out"
-+    "doc"
-+    "man"
-+    "devdoc"
-+  ];
-+
-+  postFixup = ''
-+    moveToOutput bin/pcre2-config "$dev"
-+  '';
-+
-+  meta = {
-+    homepage = "https://www.pcre.org/";
-+    changelog = "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-${version}";
-+    description = "Perl Compatible Regular Expressions";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ ttuegel ];
-+    platforms = lib.platforms.all;
-+    pkgConfigModules = [
-+      "libpcre2-posix"
-+      "libpcre2-8"
-+      "libpcre2-16"
-+      "libpcre2-32"
-+    ];
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pcre" version;
-+  };
-+}
-diff --git a/pkgs/development/libraries/pcre2/default.nix b/pkgs/development/libraries/pcre2/default.nix
-deleted file mode 100644
-index 362f78bad0e3..000000000000
---- a/pkgs/development/libraries/pcre2/default.nix
-+++ /dev/null
-@@ -1,59 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  updateAutotoolsGnuConfigScriptsHook,
--  # Causes consistent segfaults on ELFv1 PPC64 when trying to use Perl regex in gnugrep
--  # https://github.com/PCRE2Project/pcre2/issues/762
--  withJitSealloc ? !(stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv1),
--}:
--
--stdenv.mkDerivation rec {
--  pname = "pcre2";
--  version = "10.47";
--
--  src = fetchurl {
--    url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2";
--    hash = "sha256-R/6MmUYSUNQviebo/a66naBXhV0G63/AjZygP9CNe8c=";
--  };
--
--  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
--
--  configureFlags = [
--    "--enable-pcre2-16"
--    "--enable-pcre2-32"
--    # only enable jit on supported platforms which excludes Apple Silicon, see https://github.com/zherczeg/sljit/issues/51
--    "--enable-jit=${if stdenv.hostPlatform.isS390x then "no" else "auto"}"
--  ]
--  # fix pcre jit in systemd units that set MemoryDenyWriteExecute=true like gitea
--  ++ lib.optional withJitSealloc "--enable-jit-sealloc";
--
--  outputs = [
--    "bin"
--    "dev"
--    "out"
--    "doc"
--    "man"
--    "devdoc"
--  ];
--
--  postFixup = ''
--    moveToOutput bin/pcre2-config "$dev"
--  '';
--
--  meta = {
--    homepage = "https://www.pcre.org/";
--    changelog = "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-${version}";
--    description = "Perl Compatible Regular Expressions";
--    license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ ttuegel ];
--    platforms = lib.platforms.all;
--    pkgConfigModules = [
--      "libpcre2-posix"
--      "libpcre2-8"
--      "libpcre2-16"
--      "libpcre2-32"
--    ];
--    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pcre" version;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5a349d016453..9c582b61a55e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6830,8 +6830,6 @@ with pkgs;
-   # pcre32 seems unused
-   pcre-cpp = pcre.override { variant = "cpp"; };
+@@ -8,12 +8,12 @@
+   withJitSealloc ? !(stdenv.hostPlatform.isPower64 && stdenv.hostPlatform.isAbiElfv1),
+ }:
  
--  pcre2 = callPackage ../development/libraries/pcre2 { };
--
-   inherit
-     (callPackage ../development/libraries/physfs {
-     })
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pcre2";
+   version = "10.47";
+ 
+   src = fetchurl {
+-    url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${version}/pcre2-${version}.tar.bz2";
++    url = "https://github.com/PCRE2Project/pcre2/releases/download/pcre2-${finalAttrs.version}/pcre2-${finalAttrs.version}.tar.bz2";
+     hash = "sha256-R/6MmUYSUNQviebo/a66naBXhV0G63/AjZygP9CNe8c=";
+   };
+ 
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     homepage = "https://www.pcre.org/";
+-    changelog = "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-${version}";
++    changelog = "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-${finalAttrs.version}";
+     description = "Perl Compatible Regular Expressions";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ ttuegel ];
+@@ -54,6 +54,6 @@ stdenv.mkDerivation rec {
+       "libpcre2-16"
+       "libpcre2-32"
+     ];
+-    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pcre" version;
++    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pcre" finalAttrs.version;
+   };
+-}
++})
