@@ -1,30 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "okwilkins" <okwilkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archi: init at 5.11.0
-Date: Fri, 04 Sep 2026 22:44:02 +0000
-Message-ID: <550840.c5547283833@nixpkgs.nixlore.dev>
-In-Reply-To: <550840@nixpkgs.nixlore.dev>
-References: <550840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
+Date: Sat, 05 Sep 2026 14:46:34 +0000
+Message-ID: <550774.c5552577540@nixpkgs.nixlore.dev>
+In-Reply-To: <550774@nixpkgs.nixlore.dev>
+References: <550774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550840#issuecomment-5547283833
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#issuecomment-5552577540
+X-GitHub-Login: okwilkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
-
-Command: `nixpkgs-review pr 550840`
-Commit: [`b5bd517868a1577513167f9dd660ea0cfb30d77e`](https://github.com/NixOS/nixpkgs/commit/b5bd517868a1577513167f9dd660ea0cfb30d77e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b5bd517868a1577513167f9dd660ea0cfb30d77e..pull/550840/head))
-Merge: [`5f788facc31bf789d710d21fc4e2897311eeea32`](https://github.com/NixOS/nixpkgs/commit/5f788facc31bf789d710d21fc4e2897311eeea32)
-
-Triggered by @ilkecan (40234257)
-Logs: https://github.com/ilkecan/nixpkgs-review-gha/actions/runs/33926368373/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- archi
+@maxbrunet back from holidays! They removed the ipykernel so zeromq is no longer needed. A lot of stuff has been removed because of this.
