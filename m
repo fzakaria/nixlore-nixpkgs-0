@@ -1,31 +1,53 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/README.md: update with automatic re-invite instructions
-Date: Sat, 05 Sep 2026 18:19:42 +0000
-Message-ID: <560283.patch.9521c523801b@nixpkgs.nixlore.dev>
-In-Reply-To: <560283@nixpkgs.nixlore.dev>
-References: <560283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] audacious-plugins: 4.5.1 -> 4.6.1
+Date: Sat, 05 Sep 2026 18:20:51 +0000
+Message-ID: <560284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560283/commits/9521c523801bdcd7777a6b49e52dae458b9bc026
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560284
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/README.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Updates audacious-plugins to version 4.6.1. The audacious-plugins package no longer builds when #533251 is merged with master, because aa0d0cb777b3cc4cde2ec4fb151bd9280fb35f39 (from #517074) added patches that fail to apply on top of 4.6.1.
 
-diff --git a/maintainers/README.md b/maintainers/README.md
-index 4959e6aa5892..6dd4062e93b6 100644
---- a/maintainers/README.md
-+++ b/maintainers/README.md
-@@ -57,7 +57,7 @@ Examples: [#397273](https://github.com/NixOS/nixpkgs/pull/397273#issuecomment-27
- New maintainers will automatically get invited to join the [NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers) GitHub team.
- By joining, you will get some triaging rights in the nixpkgs repository, like the ability to close and reopen issues made by others, and managing labels.
- However, the GitHub team invite is usually only sent by email, and is only valid for one week!
--Should it expire, please ask for a re-invite in the [GitHub org owners help desk Matrix channel](https://matrix.to/#/#org_owners:nixos.org).
-+Should it expire, please request a new one by following the instructions [here](https://github.com/NixOS/rfc39-record/blob/main/README.md).
- 
- ### Unofficial maintainer tooling
- 
+Changelog:
+* https://github.com/audacious-media-player/audacious-plugins/releases/tag/audacious-plugins-4.6
+* https://github.com/audacious-media-player/audacious-plugins/releases/tag/audacious-plugins-4.6.1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] ~~Tested basic functionality of all binary files, usually in `./result/bin/`.~~ Tested several plugins through audacious 4.6.1 built with audacious-plugins 4.6.1.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560284
+base-commit: 4c048ed64d16e305bf44d020c07253731dd3fcb8
