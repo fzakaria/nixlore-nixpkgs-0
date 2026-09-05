@@ -1,67 +1,49 @@
 From: "Jacka" <111729221+Jacka10086@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] mac80211-hwsim-mgmt: init at unstable-2017-02-28
-Date: Sat, 05 Sep 2026 02:43:29 +0000
-Message-ID: <560091.patch.239df949aa22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add jacka10086
+Date: Sat, 05 Sep 2026 02:43:30 +0000
+Message-ID: <560091.patch.6df78d23f929@nixpkgs.nixlore.dev>
 In-Reply-To: <560091@nixpkgs.nixlore.dev>
 References: <560091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560091/commits/239df949aa2238474e0c52f408681a007c11f1b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560091/commits/6df78d23f929273c61dfe553fd8a1de115f5cd75
 X-GitHub-Login: Jacka10086
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ma/mac80211-hwsim-mgmt/package.nix        | 42 +++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix
+ maintainers/maintainer-list.nix                 | 5 +++++
+ pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix | 3 +++
+ 2 files changed, 8 insertions(+)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b83b28f67c9d..83bae5e63836 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -12627,6 +12627,11 @@
+     githubId = 47289484;
+     name = "Jack Avery";
+   };
++  jacka10086 = {
++    github = "Jacka10086";
++    githubId = 111729221;
++    name = "Jacka";
++  };
+   jackcres = {
+     email = "crespomerchano@gmail.com";
+     github = "omarcresp";
 diff --git a/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix b/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix
-new file mode 100644
-index 000000000000..6b3b5dbfb012
---- /dev/null
+index 6b3b5dbfb012..e6d24a081374 100644
+--- a/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix
 +++ b/pkgs/by-name/ma/mac80211-hwsim-mgmt/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libevent,
-+  libnl,
-+}:
+@@ -25,6 +25,9 @@ stdenv.mkDerivation (finalAttrs: {
+     libnl
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "mac80211-hwsim-mgmt";
-+  version = "unstable-2017-02-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "patgrosse";
-+    repo = "mac80211_hwsim_mgmt";
-+    rev = "d6a7e3bf683731805c761dbd56af11fb6d6c7e76";
-+    hash = "sha256-kVt+NtOKgep3Tnq4llkExM08Q09Nq90XEu06IOrrBMI=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    libevent
-+    libnl
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 hwsim_mgmt/hwsim_mgmt $out/bin/hwsim_mgmt
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Management tool for the mac80211_hwsim kernel module";
-+    homepage = "https://github.com/patgrosse/mac80211_hwsim_mgmt";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jacka10086 ];
-+    mainProgram = "hwsim_mgmt";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+   installPhase = ''
+     runHook preInstall
+     install -Dm755 hwsim_mgmt/hwsim_mgmt $out/bin/hwsim_mgmt
