@@ -1,19 +1,29 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] go: enable strictDeps, structuredAttrs for bootstrap, use stdenvNoCC
-Date: Sat, 05 Sep 2026 21:04:45 +0000
-Message-ID: <559867.r5123014295@nixpkgs.nixlore.dev>
-In-Reply-To: <559867@nixpkgs.nixlore.dev>
-References: <559867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cdebug: init at 0.0.19
+Date: Sat, 05 Sep 2026 21:05:39 +0000
+Message-ID: <559748.rc3942054962@nixpkgs.nixlore.dev>
+In-Reply-To: <559748.patch.5534d347db4b@nixpkgs.nixlore.dev>
+References: <559748@nixpkgs.nixlore.dev> <559748.patch.5534d347db4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559867#pullrequestreview-5123014295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559748#discussion_r3942054962
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cd/cdebug/package.nix b/pkgs/by-name/cd/cdebug/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  versionCheckHook,
+> +}:
+> +
+> +buildGoModule (finalAttrs: {
+> +  pname = "cdebug";
+> +  version = "0.0.19";
+> +  __structuredAttrs = true;
+> +  strictDeps = true;
 
-diff lgtm
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+```suggestion
+```
+nit: this is default in `buildGoModule`
