@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkmm3: 3.24.10 -> 3.24.11
-Date: Thu, 03 Sep 2026 12:27:37 +0000
-Message-ID: <533169.closed.1788438457@nixpkgs.nixlore.dev>
-In-Reply-To: <533169@nixpkgs.nixlore.dev>
-References: <533169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/etc-overlay: implement the (re)mount logic in rust in nixos-init and improve mutable state behaviour
+Date: Sat, 05 Sep 2026 03:16:33 +0000
+Message-ID: <533343.c5548986588@nixpkgs.nixlore.dev>
+In-Reply-To: <533343@nixpkgs.nixlore.dev>
+References: <533343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533169
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533343#issuecomment-5548986588
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've not tested it, but I've come across another issues where switching to resolved does not symlink `/run/systemd/resolve/stub-resolv.conf` to `/etc/resolv.conf`. My guess is that this PR would fix that as it is a similar issue.
