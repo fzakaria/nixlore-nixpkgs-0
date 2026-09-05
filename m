@@ -1,48 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 29.7.2 -> 29.8.0
+Subject: [PATCH 1/1] curlMinimal: 8.21.0 -> 8.22.0
 Date: Sat, 05 Sep 2026 18:08:23 +0000
-Message-ID: <560277.patch.11f732193b49@nixpkgs.nixlore.dev>
-In-Reply-To: <560277@nixpkgs.nixlore.dev>
-References: <560277@nixpkgs.nixlore.dev>
+Message-ID: <560278.patch.3e1a7c685d6b@nixpkgs.nixlore.dev>
+In-Reply-To: <560278@nixpkgs.nixlore.dev>
+References: <560278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560277/commits/11f732193b4933e13d3eaa690b144ab275ca72e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560278/commits/3e1a7c685d6b09c9a3d251cf39fcf1814900bf85
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/virtualization/docker/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+https://curl.se/ch/8.22.0.html
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 52b99ed04569..a402df867621 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -424,18 +424,18 @@ in
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 815ab909a9ebe484371eb68db414e03c762b168a)
+---
+ pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 41cd5bfad64d..403fbbd5ab89 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -89,7 +89,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "8.21.0";
++  version = "8.22.0";
  
-   docker_29 =
-     let
--      version = "29.7.2";
-+      version = "29.8.0";
-     in
-     callPackage dockerGen {
-       inherit version;
-       cliRev = "v${version}";
--      cliHash = "sha256-ZYXRX4IQfUbb21yk/NodO5NH5OeX/KFDL9UdFS1e5ng=";
-+      cliHash = "sha256-HV4rdWGDtPoYIaGBnHZbYNKr2D6zk6sb9sA0tNbQce4=";
-       mobyRev = "docker-v${version}";
--      mobyHash = "sha256-k28c4cwt+ASVj8FTvM8dgIOL3yqR5wbI21r3LtrVamU=";
--      runcRev = "v1.4.3";
--      runcHash = "sha256-I9DruagoSWjrEBB4n+w5rzali5wvD/q3tVQFWPDnLAI=";
--      containerdRev = "v2.3.3";
--      containerdHash = "sha256-wa9Pixaq5RRrJucWibbBe4n6s53Pdj+mr5gLoFmDgLU=";
-+      mobyHash = "sha256-V8p+MDEEMERGqQ9sWKPE/jkUw43UcO0x3Z1XZ8DWM2E=";
-+      runcRev = "v1.5.1";
-+      runcHash = "sha256-N059CtWkenSXYksVu5Uh+sGodC+JHc91R56b+VoC96k=";
-+      containerdRev = "v2.3.4";
-+      containerdHash = "sha256-IGgToUpkbqtjGJD+GtCPSeHW9ZRnSS8NMfECok9HgjU=";
-       tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
-       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
-     };
+   src = fetchurl {
+     urls = [
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+       }/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-qhtmpw6s6D3GJFCHRWRsCK5WHeUSq0A63/uTrIf8cuY=";
++    hash = "sha256-9+866KIuUh8omAP+k1Q+tkwym1iqc6niJN/ZFaKl9Pc=";
+   };
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
