@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docker-compose: 5.4.0 -> 5.5.0
-Date: Sat, 05 Sep 2026 10:31:41 +0000
-Message-ID: <553666.merged.1788604301@nixpkgs.nixlore.dev>
-In-Reply-To: <553666@nixpkgs.nixlore.dev>
-References: <553666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnatPackages.gnatcoll-*(db): update substituteInPlace
+Date: Sat, 05 Sep 2026 11:10:13 +0000
+Message-ID: <553760.r5120974033@nixpkgs.nixlore.dev>
+In-Reply-To: <553760@nixpkgs.nixlore.dev>
+References: <553760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553666
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553760#pullrequestreview-5120974033
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb7275423fc5d509d852a7b17707965c0a5147f7.
+Approved.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
