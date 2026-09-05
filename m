@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jacka10086" <Jacka10086@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] folo: 1.12.0 -> 1.13.0
-Date: Sat, 05 Sep 2026 04:55:31 +0000
-Message-ID: <560108.patch.5d70b577bae5@nixpkgs.nixlore.dev>
-In-Reply-To: <560108@nixpkgs.nixlore.dev>
-References: <560108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mac80211-hwsim-mgmt: init at unstable-2020-03-11
+Date: Sat, 05 Sep 2026 05:03:28 +0000
+Message-ID: <560109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560108/commits/5d70b577bae5bba44fe18636598d14fd8f0909d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560109
+X-GitHub-Login: Jacka10086
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fo/folo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Introduces `mac80211-hwsim-mgmt` (`hwsim_mgmt`), the management tool for the `mac80211_hwsim` kernel module: create/delete virtual radios and set per-radio properties over netlink genl. It is a dependency of Mininet-WiFi wireless SDN setups.
 
-diff --git a/pkgs/by-name/fo/folo/package.nix b/pkgs/by-name/fo/folo/package.nix
-index 376f9828eb62..8cad217db0d5 100644
---- a/pkgs/by-name/fo/folo/package.nix
-+++ b/pkgs/by-name/fo/folo/package.nix
-@@ -15,13 +15,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "folo";
- 
--  version = "1.12.0";
-+  version = "1.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "RSSNext";
-     repo = "Folo";
-     tag = "desktop/v${finalAttrs.version}";
--    hash = "sha256-Nq0EKH9Em5U+iNoWG/aZP2eiDYcJOGQGScZIlbrQvTw=";
-+    hash = "sha256-lK371YSqYcYzVjDJCfAbrl+wdAbDzmT6R4SlZXjiZLc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-HnDXcofw8xUM2W0hoFbjYbCV269XixVA/4hFjoGEVLA=";
-+    hash = "sha256-bdqcY+ylviWHnbIvPxwRZimenXWFS5bJfDeFxMtOVM0=";
-   };
- 
-   __structuredAttrs = true;
+Packages the [ramonfontes/mac80211_hwsim_mgmt](https://github.com/ramonfontes/mac80211_hwsim_mgmt) fork at the pinned commit `9d2cb21` (2020-03-11): the upstream repository (`patgrosse/mac80211_hwsim_mgmt`) is unmaintained since 2017, and the fork is the version Mininet-WiFi vendors in its installation script (`util/install.sh`). License MIT.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560109
+base-commit: de0ba0a81b0f6eed798a97fdec6f03a754b9d966
