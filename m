@@ -1,42 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yarr:_2.6_=E2=86=92_2.8?=
-Date: Sat, 05 Sep 2026 17:37:08 +0000
-Message-ID: <560264.c5553587591@nixpkgs.nixlore.dev>
-In-Reply-To: <560264@nixpkgs.nixlore.dev>
-References: <560264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] readeck: 0.23.1 -> 0.23.2
+Date: Sat, 05 Sep 2026 17:37:23 +0000
+Message-ID: <560267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560264#issuecomment-5553587591
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560267
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Changelog: https://codeberg.org/readeck/readeck/releases/tag/0.23.2
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+## Things done
 
-Command: `nixpkgs-review pr 560264`
-Commit: [`3a82a1fcc38feaade3abcd0a63c1a3475e88fa8f`](https://github.com/NixOS/nixpkgs/commit/3a82a1fcc38feaade3abcd0a63c1a3475e88fa8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3a82a1fcc38feaade3abcd0a63c1a3475e88fa8f..pull/560264/head))
-Merge: [`938a2b8e70902b68619185978594f2d23c79672d`](https://github.com/NixOS/nixpkgs/commit/938a2b8e70902b68619185978594f2d23c79672d)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/33981120252/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- yarr
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- yarr
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- yarr
+GitHub: https://github.com/NixOS/nixpkgs/pull/560267
+base-commit: a896b510a0794f7bae5640bdb7412b60b0c5e5eb
