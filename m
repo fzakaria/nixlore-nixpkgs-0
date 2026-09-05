@@ -1,74 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript_5: rename from typescript, add alias
+Subject: [PATCH 0/1] python3Packages.mizani: 0.14.4 -> 0.14.5
 Date: Sat, 05 Sep 2026 20:29:46 +0000
-Message-ID: <560311.c5554580406@nixpkgs.nixlore.dev>
-In-Reply-To: <560311@nixpkgs.nixlore.dev>
-References: <560311@nixpkgs.nixlore.dev>
+Message-ID: <560319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560311#issuecomment-5554580406
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560319
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+## Things done
 
-Command: `nixpkgs-review pr 560311 -p typescript`
-Commit: [`22c20f9747c4b2534015f4d216ff86348adbd005`](https://github.com/NixOS/nixpkgs/commit/22c20f9747c4b2534015f4d216ff86348adbd005) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22c20f9747c4b2534015f4d216ff86348adbd005..pull/560311/head))
-Merge: [`ed834336a5c013d47c3f90581524deac5a406b22`](https://github.com/NixOS/nixpkgs/commit/ed834336a5c013d47c3f90581524deac5a406b22)
+Diff: https://github.com/has2k1/mizani/compare/v0.14.4...v0.14.5
+Changelog: https://github.com/has2k1/mizani/releases/tag/v0.14.5
 
-Triggered by @wegank (9713184)
-Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/33989980470/attempts/1
+cc @samuela
 
-Download packages from cache:
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
-  ' \
-  /nix/store/07gl05y8gz97wgviccx991dxxkxy6bv7-typescript-5.9.3
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
-  ' \
-  /nix/store/1afiiscffhk1lrb96wsq9njkxy1ak1x3-typescript-5.9.3
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://wegank.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    wegank.cachix.org-1:xHignps7GtkPP/gYK5LvA/6UFyz98+sgaxBSy7qK0Vs=
-  ' \
-  /nix/store/077gmvrs7pbdyia77isb0r7i0ycalv6c-typescript-5.9.3
-```
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-- typescript
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- typescript
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- typescript
+GitHub: https://github.com/NixOS/nixpkgs/pull/560319
+base-commit: 8ef2818d76c7bacc893efce297882477b9f189e6
