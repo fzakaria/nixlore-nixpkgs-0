@@ -1,32 +1,54 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gram: disable stripped release debug info
-Date: Sat, 05 Sep 2026 02:05:09 +0000
-Message-ID: <560080.patch.3cc6a4b68df1@nixpkgs.nixlore.dev>
-In-Reply-To: <560080@nixpkgs.nixlore.dev>
-References: <560080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustfs: reduce test compilation resource usage
+Date: Sat, 05 Sep 2026 02:07:32 +0000
+Message-ID: <560081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560080/commits/3cc6a4b68df1c28a223aed16ccdd7493cc81984b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560081
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gram/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+RustFS uses Nextest because tests share global state. The test binaries inherit the optimized release profile, including thin LTO and 1 codegen unit. On Hydra this spends 74 minutes compiling tests that run for 31 seconds, so we explicitly set the checkType = debug here. Release rustfs binary unchanged.
 
-diff --git a/pkgs/by-name/gr/gram/package.nix b/pkgs/by-name/gr/gram/package.nix
-index e9923052fe87..5821ab530e9b 100644
---- a/pkgs/by-name/gr/gram/package.nix
-+++ b/pkgs/by-name/gr/gram/package.nix
-@@ -97,6 +97,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ++ lib.optionals buildExtensionCli [ "--package=extension_cli" ];
- 
-   env = {
-+    # Installed binaries are stripped during fixup, so delete.
-+    CARGO_PROFILE_RELEASE_DEBUG = "false";
-+
-     ALLOW_MISSING_LICENSES = true;
-     OPENSSL_NO_VENDOR = true;
-     LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
+On an 8-core machine:
+
+before: failed after 1h33m30s
+after: 1h19m08s
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560081
+base-commit: 7d443e1d4bb0b31802755f3731205783d406cd60
