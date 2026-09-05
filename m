@@ -1,15 +1,27 @@
-From: "majiru" <majiru@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_runelite_2.7.2_=E2=86=92_2.8.0?=
-Date: Sat, 05 Sep 2026 01:37:42 +0000
-Message-ID: <560030.c5548466981@nixpkgs.nixlore.dev>
-In-Reply-To: <560030@nixpkgs.nixlore.dev>
-References: <560030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rt: 5.0.8 -> 6.0.3
+Date: Sat, 05 Sep 2026 01:40:10 +0000
+Message-ID: <559714.rc3939026670@nixpkgs.nixlore.dev>
+In-Reply-To: <559714.patch.4cd2dc343c42@nixpkgs.nixlore.dev>
+References: <559714@nixpkgs.nixlore.dev> <559714.patch.4cd2dc343c42@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560030#issuecomment-5548466981
-X-GitHub-Login: majiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714#discussion_r3939026670
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If I recall correctly the runelite launcher was only ever packaged, not the actual client. So for using the new launcher I think it just makes sense to package that instead, the writing is on the wall that sooner or later a Jagex account would be required so I think it would probably be the best to just use that.
+> diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+> @@ -7948,6 +7968,35 @@ with self;
+> [...]
+> +
+> +    src = fetchurl {
+> +      url = "mirror://cpan/authors/id/K/KA/KAMELKEV/CSS-Inliner-${version}.tar.gz";
+> +      hash = "sha256-Gg8EvQmdctFcI0PTRcSsF/b7B7gPCeLckGtMIv4jKYo=";
+> +    };
+> +
+> +    buildInputs = with perlPackages; [
+> +      HTMLTree
+
+should be propagated: https://github.com/kamelkev/CSS-Inliner/blob/666ab2fd52f7d41cb90c7762b988ef25ac20fad8/lib/CSS/Inliner/TreeBuilder.pm#L11
