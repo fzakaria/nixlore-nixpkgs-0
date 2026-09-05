@@ -1,16 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "willfish" <willfish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popcorntime: drop package
-Date: Sat, 05 Sep 2026 14:07:56 +0000
-Message-ID: <559328.c5552355296@nixpkgs.nixlore.dev>
-In-Reply-To: <559328@nixpkgs.nixlore.dev>
-References: <559328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forte: init at 1.1.0
+Date: Sat, 05 Sep 2026 14:19:15 +0000
+Message-ID: <559180.c5552422541@nixpkgs.nixlore.dev>
+In-Reply-To: <559180@nixpkgs.nixlore.dev>
+References: <559180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559328#issuecomment-5552355296
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559180#issuecomment-5552422541
+X-GitHub-Login: willfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-got hit by this. I find the message confusing: `'popcorntime' has been removed since the upstream project has been forked`. Why dont we give the name of the fork to help users upgrade ? came here to find it but cant see it. 
-Seems like popcorntime has been "dropped for security reasons. You might want to check out the fork XXX".
+@K900, would you have time to take a look at this for merge?
