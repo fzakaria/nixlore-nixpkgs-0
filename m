@@ -1,47 +1,46 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.99.0 -> 2.100.0
-Date: Sat, 05 Sep 2026 16:16:16 +0000
-Message-ID: <560251.patch.521810131610@nixpkgs.nixlore.dev>
-In-Reply-To: <560251@nixpkgs.nixlore.dev>
-References: <560251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mo-viewer: 1.6.3 -> 1.6.7
+Date: Sat, 05 Sep 2026 16:17:55 +0000
+Message-ID: <560062.c5553122722@nixpkgs.nixlore.dev>
+In-Reply-To: <560062@nixpkgs.nixlore.dev>
+References: <560062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560251/commits/521810131610286243c1091f3dae9283717cfaae
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560062#issuecomment-5553122722
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cli/cli/compare/v2.99.0...v2.100.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/cli/cli/releases/tag/v2.100.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
+
+Command: `nixpkgs-review pr 560062`
+Commit: [`9ec21b1a38bf2676f961be576d80839d4b349ac1`](https://github.com/NixOS/nixpkgs/commit/9ec21b1a38bf2676f961be576d80839d4b349ac1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ec21b1a38bf2676f961be576d80839d4b349ac1..pull/560062/head))
+Merge: [`23d8b138de842ade5025a6b0384559c372b2f250`](https://github.com/NixOS/nixpkgs/commit/23d8b138de842ade5025a6b0384559c372b2f250)
+
+Triggered by @lucasew (15693688)
+Logs: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/33977087556/attempts/1
+
 ---
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index ec42cdf8990f..ad821918966e 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -10,7 +10,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gh";
--  version = "2.99.0";
-+  version = "2.100.0";
- 
-   __structuredAttrs = true;
- 
-@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+66P7F+UBhqV+B/ak1LqzK8X5z+z9PLN2XhIB9FJyPg=";
-+    hash = "sha256-9tnSQPSqllE+Ke6LKyNbnOF1drzdEwesEuPdmWD1X5c=";
-   };
- 
--  vendorHash = "sha256-bVc4dhDapAp1YtO06C/nSrdxllpEhVFC2iZNPmjsJkI=";
-+  vendorHash = "sha256-ZqUs2BnasF3QBX0I2Sxh2A/CnO61Vy6gRn1hkf0n9AY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+- mo-viewer
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mo-viewer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mo-viewer
