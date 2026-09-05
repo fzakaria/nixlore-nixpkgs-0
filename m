@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "LingLambda" <LingLambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] otb: fix build with gdal 3.13
-Date: Sat, 05 Sep 2026 15:03:13 +0000
-Message-ID: <557530.merged.1788620593@nixpkgs.nixlore.dev>
-In-Reply-To: <557530@nixpkgs.nixlore.dev>
-References: <557530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zcode: init at 3.10.1
+Date: Sat, 05 Sep 2026 15:43:51 +0000
+Message-ID: <557501.c5552917811@nixpkgs.nixlore.dev>
+In-Reply-To: <557501@nixpkgs.nixlore.dev>
+References: <557501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557530
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557501#issuecomment-5552917811
+X-GitHub-Login: LingLambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 055931c8eea3cf10ae3c00dadf508403ce3982e5.
+> the current build seems unable to use the GPU properly (it appears to fall back to software rendering). I'm working on making GPU acceleration available and will share updates soon.
+
+Fixed!
