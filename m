@@ -1,15 +1,17 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.1.4087.70 -> 8.1.4087.75
-Date: Sat, 05 Sep 2026 09:53:17 +0000
-Message-ID: <559330.c5551010064@nixpkgs.nixlore.dev>
-In-Reply-To: <559330@nixpkgs.nixlore.dev>
-References: <559330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.lix-required-mounts: init
+Date: Sat, 05 Sep 2026 09:55:29 +0000
+Message-ID: <559116.r5120771302@nixpkgs.nixlore.dev>
+In-Reply-To: <559116@nixpkgs.nixlore.dev>
+References: <559116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559330#issuecomment-5551010064
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559116#pullrequestreview-5120771302
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
