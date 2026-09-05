@@ -1,54 +1,44 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] arrow-cpp: fix test racing on (not) waiting for azurite
-Date: Sat, 05 Sep 2026 04:27:54 +0000
-Message-ID: <560104.patch.7b942d3aa3ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] arrow-cpp: retry failed tests twice
+Date: Sat, 05 Sep 2026 04:27:55 +0000
+Message-ID: <560104.patch.e58c87af9b2a@nixpkgs.nixlore.dev>
 In-Reply-To: <560104@nixpkgs.nixlore.dev>
 References: <560104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560104/commits/7b942d3aa3ad4393b041cd4f1ef837b55a83aa9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560104/commits/e58c87af9b2a4b3b340625510691f1757c55fc55
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This happened in Hydra on darwin 26.05:
-https://hydra.nixos.org/log/gddq769pa1lyj3x3fnm9c0m13k26qsci-arrow-cpp-23.0.0.drv
+If upstream believes it's an acceptable mitigation for flakiness, we
+should follow their lead.
 
-Upstream:
-https://github.com/apache/arrow/issues/50876
-https://github.com/apache/arrow/pull/50878
-(cherry picked from commit 07e54f9694025e0d0b6c1e016b81461bfadc3ec4)
+(cherry picked from commit b0df023f6a01a8d2bc71e20b8bd3133b2e8dc25a)
 ---
- pkgs/by-name/ar/arrow-cpp/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ pkgs/by-name/ar/arrow-cpp/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ar/arrow-cpp/package.nix b/pkgs/by-name/ar/arrow-cpp/package.nix
-index e675f1a55df8..11aa3e59b3dd 100644
+index 11aa3e59b3dd..60d04b026047 100644
 --- a/pkgs/by-name/ar/arrow-cpp/package.nix
 +++ b/pkgs/by-name/ar/arrow-cpp/package.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchurl,
-+  fetchpatch,
-   fetchFromGitHub,
-   fixDarwinDylibNames,
-   apache-orc,
-@@ -95,6 +96,16 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -327,7 +327,16 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+       runHook preInstallCheck
  
-   sourceRoot = "${finalAttrs.src.name}/cpp";
- 
-+  patches = [
-+    # Fix flaky test racing on (not) waiting for azurite
-+    # https://github.com/apache/arrow/pull/50878
-+    (fetchpatch {
-+      url = "https://github.com/apache/arrow/commit/e6a89be6c7cc537b04844796bd84ac8240942050.patch";
-+      hash = "sha256-hB2ebq6a64FPBZeg7aS+tSZZIzhFs3w9A3n2NK+/ob8=";
-+    })
-+  ];
-+  patchFlags = [ "-p2" ];
+-      ctest -L unittest --exclude-regex '^(${lib.concatStringsSep "|" disabledTests})$'
++      ctestArgs=(
++        -L unittest
++        --exclude-regex '^(${lib.concatStringsSep "|" disabledTests})$'
++      )
 +
-   # versions are all taken from
-   # https://github.com/apache/arrow/blob/apache-arrow-${version}/cpp/thirdparty/versions.txt
++      # Match ci/scripts/cpp_test.sh to fight flakiness.
++      # https://github.com/apache/arrow/issues/40121
++      ctestArgs+=(--repeat until-pass:3)
++
++      ctest "''${ctestArgs[@]}"
  
+       runHook postInstallCheck
+     '';
