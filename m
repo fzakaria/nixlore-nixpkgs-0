@@ -1,17 +1,30 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity_4: init at 4.0.0
-Date: Sat, 05 Sep 2026 17:09:44 +0000
-Message-ID: <559623.c5553423645@nixpkgs.nixlore.dev>
-In-Reply-To: <559623@nixpkgs.nixlore.dev>
-References: <559623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarqube-cli: 1.6.0.4255 -> 1.7.0.4638
+Date: Sat, 05 Sep 2026 17:16:37 +0000
+Message-ID: <560034.c5553464192@nixpkgs.nixlore.dev>
+In-Reply-To: <560034@nixpkgs.nixlore.dev>
+References: <560034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559623#issuecomment-5553423645
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560034#issuecomment-5553464192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> little question but why not making audacity 4 as `audacity` and moving audacity 3 to `audacity_3` ? Just trying to undersrand why
+@kmjayadeep wants to merge this PR.
 
-It's a good question. I don't have a good reason other than that *I'm* the one introducing the change and I don't want to change things silently for people. If that's better/recommended then I'm happy to change the PR.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kmjayadeep is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kmjayadeep is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
