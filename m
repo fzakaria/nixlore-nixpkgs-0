@@ -1,62 +1,49 @@
-From: "sh0uv1" <mirantuten@yandex.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prevail: 0.2.0 -> 0.2.6
-Date: Sat, 05 Sep 2026 22:20:33 +0000
-Message-ID: <560341.patch.07a9b5ebc4e0@nixpkgs.nixlore.dev>
-In-Reply-To: <560341@nixpkgs.nixlore.dev>
-References: <560341@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eslint: 10.9.1 -> 10.10.0
+Date: Sat, 05 Sep 2026 22:21:49 +0000
+Message-ID: <560342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560341/commits/07a9b5ebc4e02a37da018115634f37c5577b92c4
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560342
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prevail/package.nix                     | 4 ++--
- pkgs/by-name/pr/prevail/remove-fetchcontent-usage.patch | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+Changelog: https://github.com/eslint/eslint/blob/refs/tags/v10.10.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/pr/prevail/package.nix b/pkgs/by-name/pr/prevail/package.nix
-index 7246c9749cb6..90008db78ad1 100644
---- a/pkgs/by-name/pr/prevail/package.nix
-+++ b/pkgs/by-name/pr/prevail/package.nix
-@@ -13,14 +13,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prevail";
--  version = "0.2.0";
-+  version = "0.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "vbpf";
-     repo = "prevail";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-qlQSoz9GE2Z2rzmrPIj+HnIQmNxiBSgvR40FR9psuDc=";
-+    hash = "sha256-c4km7WO9K0Hb0mTOkilXLwpFC8pJ8MEIqqlpBLJoC10=";
-   };
- 
-   patches = [
-diff --git a/pkgs/by-name/pr/prevail/remove-fetchcontent-usage.patch b/pkgs/by-name/pr/prevail/remove-fetchcontent-usage.patch
-index 84827c87db01..6658e260df63 100644
---- a/pkgs/by-name/pr/prevail/remove-fetchcontent-usage.patch
-+++ b/pkgs/by-name/pr/prevail/remove-fetchcontent-usage.patch
-@@ -6,7 +6,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
-  
-  FetchContent_Declare(GSL
- -  GIT_REPOSITORY "https://github.com/microsoft/GSL"
---  GIT_TAG "v4.2.0"
-+-  GIT_TAG "v4.2.2"
- -  GIT_SHALLOW ON
- +  SOURCE_DIR "@gslSrc@"
-  )
-@@ -17,7 +17,7 @@ diff --git a/CMakeLists.txt b/CMakeLists.txt
-  if (prevail_ENABLE_TESTS)
-    FetchContent_Declare(Catch2
- -    GIT_REPOSITORY "https://github.com/catchorg/Catch2.git"
---    GIT_TAG "v3.13.0"
-+-    GIT_TAG "v3.15.3"
- -    GIT_SHALLOW ON
- +    SOURCE_DIR "@catch2Src@"
-    )
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560342
+base-commit: b4ee6e7b564690625647812566cf965391094b54
