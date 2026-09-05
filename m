@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jpexs: 24.1.0 -> 26.2.1
-Date: Sat, 05 Sep 2026 08:27:46 +0000
-Message-ID: <559176.merged.1788596866@nixpkgs.nixlore.dev>
-In-Reply-To: <559176@nixpkgs.nixlore.dev>
-References: <559176@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.httpx2: security issues < 2.12.0
+Date: Sat, 05 Sep 2026 08:56:23 +0000
+Message-ID: <559489.c5550725194@nixpkgs.nixlore.dev>
+In-Reply-To: <559489@nixpkgs.nixlore.dev>
+References: <559489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559176
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559489#issuecomment-5550725194
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5877a5c83865149fdd54e0b010a7e6c2b37060e5.
+Will be addressed with 1cedc5c5643c (currently in `python-updates`).
