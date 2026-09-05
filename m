@@ -1,62 +1,46 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libjpeg_turbo: 3.1.4.1 -> 3.2.0
-Date: Sat, 05 Sep 2026 03:47:15 +0000
-Message-ID: <560100.patch.c803c2bef42a@nixpkgs.nixlore.dev>
-In-Reply-To: <560100@nixpkgs.nixlore.dev>
-References: <560100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pond: init at 0-unstable-2025-01-03
+Date: Sat, 05 Sep 2026 03:49:58 +0000
+Message-ID: <560094.c5549153428@nixpkgs.nixlore.dev>
+In-Reply-To: <560094@nixpkgs.nixlore.dev>
+References: <560094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560100/commits/c803c2bef42a589b4418b207cc55f0e837b4f18e
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560094#issuecomment-5549153428
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/libjpeg-turbo/libjpeg-turbo/releases/tag/3.2.0
-diff: https://github.com/libjpeg-turbo/libjpeg-turbo/compare/3.1.4.1...3.2.0
----
- pkgs/by-name/li/libjpeg_turbo/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libjpeg_turbo/package.nix b/pkgs/by-name/li/libjpeg_turbo/package.nix
-index 2e909ccb9a27..0eedf4519c29 100644
---- a/pkgs/by-name/li/libjpeg_turbo/package.nix
-+++ b/pkgs/by-name/li/libjpeg_turbo/package.nix
-@@ -5,6 +5,7 @@
-   cmake,
-   nasm,
-   openjdk,
-+  jna,
-   enableJava ? false, # whether to build the java wrapper
-   enableJpeg7 ? false, # whether to build libjpeg with v7 compatibility
-   enableJpeg8 ? false, # whether to build libjpeg with v8 compatibility
-@@ -32,13 +33,13 @@ assert !(enableJpeg7 && enableJpeg8); # pick only one or none, not both
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libjpeg-turbo";
--  version = "3.1.4.1";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "libjpeg-turbo";
-     repo = "libjpeg-turbo";
-     tag = finalAttrs.version;
--    hash = "sha256-jBajigX4/j4jG11prTPeGkTVRrRzheFL/LxgnPufzb4=";
-+    hash = "sha256-SPxWCDt9hFQ8uRaaKLkpWp9oPhfcRkDBm5MarTgdmV4=";
-   };
- 
-   patches =
-@@ -66,10 +67,12 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "ENABLE_STATIC" enableStatic)
-     (lib.cmakeBool "ENABLE_SHARED" enableShared)
--    (lib.cmakeBool "WITH_JAVA" enableJava)
-     (lib.cmakeBool "WITH_JPEG7" enableJpeg7)
-     (lib.cmakeBool "WITH_JPEG8" enableJpeg8)
-   ]
-+  ++ lib.optionals enableJava [
-+    (lib.cmakeFeature "WITH_JNA" "${jna}/share/java/jna.jar")
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isRiscV [
-     # https://github.com/libjpeg-turbo/libjpeg-turbo/issues/428
-     # https://github.com/libjpeg-turbo/libjpeg-turbo/commit/88bf1d16786c74f76f2e4f6ec2873d092f577c75
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560094`
+Commit: [`94186cf7a64221e8c4c2a83ec26d6f08802bef45`](https://github.com/NixOS/nixpkgs/commit/94186cf7a64221e8c4c2a83ec26d6f08802bef45) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94186cf7a64221e8c4c2a83ec26d6f08802bef45..pull/560094/head))
+Merge: [`cbd1451b3494055c835fc9c726690b54a38dc4dd`](https://github.com/NixOS/nixpkgs/commit/cbd1451b3494055c835fc9c726690b54a38dc4dd)
+
+Triggered by @KristijanZic (10299892)
+Logs: https://github.com/KristijanZic/nixpkgs-review-gha/actions/runs/33942706355/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pond
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pond
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- pond
