@@ -1,49 +1,105 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tally: init at 1.0
-Date: Sat, 05 Sep 2026 17:06:14 +0000
-Message-ID: <560260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] luaPackages.luagobject: init at 0.10.5-1
+Date: Sat, 05 Sep 2026 17:06:15 +0000
+Message-ID: <560260.patch.b3a5c4f8f0ed@nixpkgs.nixlore.dev>
+In-Reply-To: <560260@nixpkgs.nixlore.dev>
+References: <560260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560260/commits/b3a5c4f8f0ed407f1e6720c151b7a0dc775bfa1b
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This implementation feels very criminal right now, but it works. Package itself depends on xdg-desktop-portal so some might need to set `XDG_CONFIG_HOME` for the package to work (you'll see `PANIC: unprotected error in call to Lua API (main.lua:123: attempt to concatenate a nil value (local 'cfgdir'))` if that's the case).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560260
-base-commit: 3bd1b9a1e018169eabe8a0ebc3954679b3abe76a
+ maintainers/scripts/luarocks-packages.csv     |  1 +
+ .../lua-modules/generated-packages.nix        | 41 +++++++++++++++++++
+ pkgs/development/lua-modules/overrides.nix    | 10 +++++
+ 3 files changed, 52 insertions(+)
+
+diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
+index 3c509e9e2f52..be4c0c88131f 100644
+--- a/maintainers/scripts/luarocks-packages.csv
++++ b/maintainers/scripts/luarocks-packages.csv
+@@ -92,6 +92,7 @@ luaevent,,,,,,
+ luaexpat,,,,,,arobyn flosse
+ luaffi,,,https://luarocks.org/dev,,,
+ luafilesystem,,,,,,flosse alerque
++luagobject,,,,,,hythera
+ lualdap,,,,,,aanderse
+ lualine.nvim,,,https://luarocks.org/dev,,,
+ lualogging,,,,,,
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 2760474d071f..b53f4e9c48ed 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -3470,6 +3470,47 @@ final: prev: {
+     }
+   ) { };
+ 
++  luagobject = callPackage (
++    {
++      buildLuarocksPackage,
++      fetchFromGitHub,
++      fetchurl,
++      luaOlder,
++    }:
++    buildLuarocksPackage {
++      pname = "luagobject";
++      version = "0.10.5-1";
++      knownRockspec =
++        (fetchurl {
++          url = "mirror://luarocks/luagobject-0.10.5-1.rockspec";
++          sha256 = "0iqazv1h7ymiqn21xcnzm54wkdgz3v3hzgc7brmhsjl0swzlmxq9";
++        }).outPath;
++      src = fetchFromGitHub {
++        owner = "vtrlx";
++        repo = "LuaGObject";
++        tag = "0.10.5";
++        hash = "sha256-ZqOvG8OcnpiYEbgE3lZsihsuvrkTcOvB3V9MEYKODh0=";
++      };
++
++      disabled = luaOlder "5.1";
++
++      meta = {
++        homepage = "https://github.com/vtrlx/LuaGObject";
++        maintainers = with lib.maintainers; [ hythera ];
++        license = lib.licenses.AND [
++          lib.licenses.mit
++          lib.licenses.x11
++        ];
++        description = "Use GObject libraries from Lua";
++        longDescription = ''
++          Dynamically bind to any GObject-based library which supports
++          		GObject-Introspection—such as Gtk, Adwaita, Glib, and more—allowing the
++          		use of these libraries directly from Lua.
++          	'';
++      };
++    }
++  ) { };
++
+   lualdap = callPackage (
+     {
+       buildLuarocksPackage,
+diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
+index 0bbadc0ac269..ac6cc0597923 100644
+--- a/pkgs/development/lua-modules/overrides.nix
++++ b/pkgs/development/lua-modules/overrides.nix
+@@ -657,6 +657,16 @@ in
+     };
+   });
+ 
++  luagobject = prev.luagobject.overrideAttrs (old: {
++    nativeBuildInputs = old.nativeBuildInputs ++ [
++      pkg-config
++    ];
++    buildInputs = [
++      glib
++      gobject-introspection
++    ];
++  });
++
+   lualdap = prev.lualdap.overrideAttrs (_: {
+     externalDeps = [
+       {
