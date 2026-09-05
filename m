@@ -1,15 +1,21 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: we should instantly close PRs that don't contain the automation/ai and contribution checkboxs
-Date: Sat, 05 Sep 2026 01:52:31 +0000
-Message-ID: <551976.c5548551255@nixpkgs.nixlore.dev>
+Date: Sat, 05 Sep 2026 02:39:45 +0000
+Message-ID: <551976.c5548799964@nixpkgs.nixlore.dev>
 In-Reply-To: <551976@nixpkgs.nixlore.dev>
 References: <551976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551976#issuecomment-5548551255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551976#issuecomment-5548799964
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that many PRs predate the PR template update and therefore contain no checkbox for Automation.
+> whether it is a result of the checkbox being intentionally removed or LLMs regurgitating our old PR templates somehow, I believe this is a bad-faith policy violation that concerns me as to the quality of code being submitted.
+
+@pyrox0 How are old PRs not updating the checkboxes "bad-faith policy violation"?
+
+I'm all for closing PRs that remove the Automation checkbox and taking moderation actions against the PR authors, but that must not extend to PRs that simply predate the policy.
+
+It's not uncommon for PRs to take months to merge in Nixpkgs.
