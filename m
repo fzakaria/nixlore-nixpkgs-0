@@ -1,105 +1,121 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luaPackages.luagobject: init at 0.10.5-1
-Date: Sat, 05 Sep 2026 17:06:15 +0000
-Message-ID: <560260.patch.b3a5c4f8f0ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tally: init at 1.0
+Date: Sat, 05 Sep 2026 17:06:16 +0000
+Message-ID: <560260.patch.1d54e178245b@nixpkgs.nixlore.dev>
 In-Reply-To: <560260@nixpkgs.nixlore.dev>
 References: <560260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560260/commits/b3a5c4f8f0ed407f1e6720c151b7a0dc775bfa1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560260/commits/1d54e178245b176570e189898d3e8386015eadd5
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/scripts/luarocks-packages.csv     |  1 +
- .../lua-modules/generated-packages.nix        | 41 +++++++++++++++++++
- pkgs/development/lua-modules/overrides.nix    | 10 +++++
- 3 files changed, 52 insertions(+)
+ pkgs/by-name/ta/tally/package.nix             | 72 +++++++++++++++++++
+ .../ta/tally/remove-impure-paths.patch        | 16 +++++
+ 2 files changed, 88 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tally/package.nix
+ create mode 100644 pkgs/by-name/ta/tally/remove-impure-paths.patch
 
-diff --git a/maintainers/scripts/luarocks-packages.csv b/maintainers/scripts/luarocks-packages.csv
-index 3c509e9e2f52..be4c0c88131f 100644
---- a/maintainers/scripts/luarocks-packages.csv
-+++ b/maintainers/scripts/luarocks-packages.csv
-@@ -92,6 +92,7 @@ luaevent,,,,,,
- luaexpat,,,,,,arobyn flosse
- luaffi,,,https://luarocks.org/dev,,,
- luafilesystem,,,,,,flosse alerque
-+luagobject,,,,,,hythera
- lualdap,,,,,,aanderse
- lualine.nvim,,,https://luarocks.org/dev,,,
- lualogging,,,,,,
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 2760474d071f..b53f4e9c48ed 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -3470,6 +3470,47 @@ final: prev: {
-     }
-   ) { };
- 
-+  luagobject = callPackage (
-+    {
-+      buildLuarocksPackage,
-+      fetchFromGitHub,
-+      fetchurl,
-+      luaOlder,
-+    }:
-+    buildLuarocksPackage {
-+      pname = "luagobject";
-+      version = "0.10.5-1";
-+      knownRockspec =
-+        (fetchurl {
-+          url = "mirror://luarocks/luagobject-0.10.5-1.rockspec";
-+          sha256 = "0iqazv1h7ymiqn21xcnzm54wkdgz3v3hzgc7brmhsjl0swzlmxq9";
-+        }).outPath;
-+      src = fetchFromGitHub {
-+        owner = "vtrlx";
-+        repo = "LuaGObject";
-+        tag = "0.10.5";
-+        hash = "sha256-ZqOvG8OcnpiYEbgE3lZsihsuvrkTcOvB3V9MEYKODh0=";
-+      };
+diff --git a/pkgs/by-name/ta/tally/package.nix b/pkgs/by-name/ta/tally/package.nix
+new file mode 100644
+index 000000000000..83d5dfa86b83
+--- /dev/null
++++ b/pkgs/by-name/ta/tally/package.nix
+@@ -0,0 +1,72 @@
++{
++  fetchFromCodeberg,
++  glib,
++  gobject-introspection,
++  lib,
++  libadwaita,
++  lua5_5,
++  stdenv,
++  wrapGAppsHook4,
++}:
++let
++  luaEnv = lua5_5.withPackages (
++    p: with p; [
++      luagobject
++    ]
++  );
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "tally";
++  version = "1.0";
 +
-+      disabled = luaOlder "5.1";
++  src = fetchFromCodeberg {
++    owner = "vtrlx";
++    repo = "tally";
++    tag = finalAttrs.version;
++    hash = "sha256-teHI2xCJzabO3WfNsIYO+Tk84qR2NXE2mULljtb8DDU=";
++  };
 +
-+      meta = {
-+        homepage = "https://github.com/vtrlx/LuaGObject";
-+        maintainers = with lib.maintainers; [ hythera ];
-+        license = lib.licenses.AND [
-+          lib.licenses.mit
-+          lib.licenses.x11
-+        ];
-+        description = "Use GObject libraries from Lua";
-+        longDescription = ''
-+          Dynamically bind to any GObject-based library which supports
-+          		GObject-Introspection—such as Gtk, Adwaita, Glib, and more—allowing the
-+          		use of these libraries directly from Lua.
-+          	'';
-+      };
-+    }
-+  ) { };
++  patches = [
++    ./remove-impure-paths.patch
++  ];
 +
-   lualdap = callPackage (
-     {
-       buildLuarocksPackage,
-diff --git a/pkgs/development/lua-modules/overrides.nix b/pkgs/development/lua-modules/overrides.nix
-index 0bbadc0ac269..ac6cc0597923 100644
---- a/pkgs/development/lua-modules/overrides.nix
-+++ b/pkgs/development/lua-modules/overrides.nix
-@@ -657,6 +657,16 @@ in
-     };
-   });
- 
-+  luagobject = prev.luagobject.overrideAttrs (old: {
-+    nativeBuildInputs = old.nativeBuildInputs ++ [
-+      pkg-config
-+    ];
-+    buildInputs = [
-+      glib
-+      gobject-introspection
-+    ];
-+  });
++  postPatch = ''
++    substituteInPlace main.lua \
++      --replace-fail '/app/data' '${placeholder "out"}/data'
++  '';
 +
-   lualdap = prev.lualdap.overrideAttrs (_: {
-     externalDeps = [
-       {
++  nativeBuildInputs = [
++    glib # for glib-compile-resources
++    gobject-introspection
++    luaEnv
++    wrapGAppsHook4
++  ];
++
++  buildInputs = [
++    libadwaita
++    luaEnv
++  ];
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++  ];
++
++  postInstall = ''
++    gappsWrapperArgs+=(
++      --prefix LUA_PATH ';' '${lua5_5.pkgs.luaLib.genLuaPathAbsStr luaEnv}'
++      --prefix LUA_CPATH ';' '${lua5_5.pkgs.luaLib.genLuaCPathAbsStr luaEnv}'
++    )
++  '';
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  meta = {
++    description = "Keep track of things with tally counters";
++    homepage = "https://vtrlx.ca/apps/tally.html";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "tally";
++    platforms = lib.platforms.linux;
++    teams = [ lib.teams.gnome-circle ];
++  };
++})
+diff --git a/pkgs/by-name/ta/tally/remove-impure-paths.patch b/pkgs/by-name/ta/tally/remove-impure-paths.patch
+new file mode 100644
+index 000000000000..ed6ca519ae20
+--- /dev/null
++++ b/pkgs/by-name/ta/tally/remove-impure-paths.patch
+@@ -0,0 +1,16 @@
++diff --git a/main.lua b/main.lua
++index 3ccbe76..5c5ba7c 100644
++--- a/main.lua
+++++ b/main.lua
++@@ -71,11 +71,6 @@ end
++ 
++ -- SECTION: Imports and app initialization
++ 
++-do -- Update package paths so they only use Flatpak
++-	local vernum = _VERSION:gsub("Lua ", "")
++-	package.cpath = ("/app/lib/lua/%s/?.so"):format(vernum)
++-	package.path = ("/app/share/lua/%s/?.lua;/app/share/lua/%s/?/init.lua"):format(vernum, vernum)
++-end
++ 
++ local LuaGObject = require "LuaGObject"
++ local Adw = LuaGObject.require "Adw"
