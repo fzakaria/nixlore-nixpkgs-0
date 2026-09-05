@@ -1,16 +1,27 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "Sean-Der" <Sean-Der@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Install icon and desktop entry for Cliamp
-Date: Sat, 05 Sep 2026 00:39:26 +0000
-Message-ID: <559913.c5548123704@nixpkgs.nixlore.dev>
-In-Reply-To: <559913@nixpkgs.nixlore.dev>
-References: <559913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dashlane-cli: init at 6.2636.0
+Date: Sat, 05 Sep 2026 00:39:40 +0000
+Message-ID: <560008.rc3938843795@nixpkgs.nixlore.dev>
+In-Reply-To: <560008.rc3938638321@nixpkgs.nixlore.dev>
+References: <560008@nixpkgs.nixlore.dev> <560008.rc3938638321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559913#issuecomment-5548123704
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560008#discussion_r3938843795
+X-GitHub-Login: Sean-Der
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Mrx463 thanks for the PR, please fix the linter errors and format commit message (see other commits and CONTRIBUTING.md). 
-I'll test the functionality and get back to you as soon as I get better internet.
+> diff --git a/pkgs/by-name/da/dashlane-cli/package.nix b/pkgs/by-name/da/dashlane-cli/package.nix
+> @@ -0,0 +1,109 @@
+> [...]
+> +    yarn-berry
+> +    (yarn-berry.yarnBerryConfigHook.override { nodejs = nodejs_22; })
+> +  ];
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +
+> +  env = {
+> +    COMMIT_HASH = "5c812931d8db0ff6dcc3a2b7e1f90d5dac1a527b";
+
+I’ll pull it out and check locally, thanks for the review @kashw2
