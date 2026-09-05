@@ -1,115 +1,75 @@
-From: "VykosMolt" <illjaesterhazy@gmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/olivetin: fix listen address option casing
+Subject: Bruno 3.4.2 Arbitrary File Read via Unconfined Body File Path
 Date: Sat, 05 Sep 2026 11:20:29 +0000
-Message-ID: <560174.patch.1cd4e1ad0aac@nixpkgs.nixlore.dev>
-In-Reply-To: <560174@nixpkgs.nixlore.dev>
-References: <560174@nixpkgs.nixlore.dev>
+Message-ID: <560175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560174/commits/1cd4e1ad0aac34446de4dccef6603b31474becb1
-X-GitHub-Login: VykosMolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560175
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generate the camelCase key expected by OliveTin 3k. Keep the old spelling as an alias and exclude it from the generated YAML.
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2513)
 
-Check the old option with a nondefault port in the existing VM test.
+## [CVE-2026-85665](https://nvd.nist.gov/vuln/detail/CVE-2026-85665)
 
-Fixes #553745
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-Assisted-by: Codex (GPT-6 Astra)
+**Bruno 3.4.2 Arbitrary File Read via Unconfined Body File Path**
+Bruno versions through 3.4.2 fail to validate file paths in request body declarations, allowing attackers to read arbitrary local files by using parent-directory traversal segments. When a collection is executed, attackers can craft a request with a body:file path containing ../ sequences that resolve outside the collection directory, causing the application to read and exfiltrate arbitrary files to attacker-controlled endpoints.
+
+### References
+
+- [GitHub Issue #8230](https://github.com/usebruno/bruno/issues/8230) (`issue-tracking`, `exploit`)
+- https://github.com/usebruno/bruno (`product`)
+- https://github.com/usebruno/bruno/blob/v4.1.0/packages/bruno-cli/src/runner/prepare-request.js (`technical-description`)
+- [VulnCheck Advisory: Bruno 3.4.2 Arbitrary File Read via Unconfined Body File Path](https://www.vulncheck.com/advisories/bruno-3.4.2-arbitrary-file-read-via-unconfined-body-file-path) (`third-party-advisory`)
+
+### Affected packages
+
+- `bruno` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+bruno+in%3Atitle+-%3E+in%3Atitle))
+  - 3.3.0@nixos-26.05
+  - 3.5.0@nixos-unstable
+Affected package maintainers: cc @water-sucks, @mattpolzin, @starsep, @kashw2, @gepbird
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
 ---
- nixos/modules/services/web-apps/olivetin.nix | 14 ++++++++++++--
- nixos/tests/olivetin.nix                     | 16 +++++++++-------
- 2 files changed, 21 insertions(+), 9 deletions(-)
-
-diff --git a/nixos/modules/services/web-apps/olivetin.nix b/nixos/modules/services/web-apps/olivetin.nix
-index 2709fbb885ba..148db6e2d112 100644
---- a/nixos/modules/services/web-apps/olivetin.nix
-+++ b/nixos/modules/services/web-apps/olivetin.nix
-@@ -9,6 +9,9 @@ let
-   cfg = config.services.olivetin;
- 
-   settingsFormat = pkgs.formats.yaml { };
-+  configFile = settingsFormat.generate "olivetin-config.yaml" (
-+    removeAttrs cfg.settings [ "ListenAddressSingleHTTPFrontend" ]
-+  );
- in
- 
- {
-@@ -65,8 +68,15 @@ in
-       type = lib.types.submodule {
-         freeformType = settingsFormat.type;
- 
-+        imports = [
-+          (lib.mkRenamedOptionModule
-+            [ "ListenAddressSingleHTTPFrontend" ]
-+            [ "listenAddressSingleHTTPFrontend" ]
-+          )
-+        ];
-+
-         options = {
--          ListenAddressSingleHTTPFrontend = lib.mkOption {
-+          listenAddressSingleHTTPFrontend = lib.mkOption {
-             type = lib.types.str;
-             description = ''
-               The address to listen on for the internal "microproxy" frontend.
-@@ -116,7 +126,7 @@ in
- 
-         tmp="$(mktemp)"
-         ${lib.getExe pkgs.yq-go} eval-all '. as $item ireduce ({}; . *+ $item)' \
--          ${settingsFormat.generate "olivetin-config.yaml" cfg.settings} \
-+          ${configFile} \
-           $CREDENTIALS_DIRECTORY/config-*.yaml > "$tmp"
-         chmod -w "$tmp"
- 
-diff --git a/nixos/tests/olivetin.nix b/nixos/tests/olivetin.nix
-index 552ff24ff282..d6b76f9c7c4e 100644
---- a/nixos/tests/olivetin.nix
-+++ b/nixos/tests/olivetin.nix
-@@ -8,6 +8,8 @@
-     services.olivetin = {
-       enable = true;
-       settings = {
-+        # Keep the old spelling working.
-+        ListenAddressSingleHTTPFrontend = "127.0.0.1:8001";
-         actions = [
-           {
-             id = "hello_world";
-@@ -28,13 +30,13 @@
-   };
- 
-   interactive.nodes.machine = {
--    services.olivetin.settings.ListenAddressSingleHTTPFrontend = "0.0.0.0:8000";
--    networking.firewall.allowedTCPPorts = [ 8000 ];
-+    services.olivetin.settings.listenAddressSingleHTTPFrontend = lib.mkForce "0.0.0.0:8001";
-+    networking.firewall.allowedTCPPorts = [ 8001 ];
-     virtualisation.forwardPorts = [
-       {
-         from = "host";
--        host.port = 8000;
--        guest.port = 8000;
-+        host.port = 8001;
-+        guest.port = 8001;
-       }
-     ];
-   };
-@@ -44,14 +46,14 @@
-     import shlex
- 
-     machine.wait_for_unit("olivetin.service")
--    machine.wait_for_open_port(8000)
-+    machine.wait_for_open_port(8001)
- 
-     def start_action(action):
-       if "${config.nodes.machine.services.olivetin.package.releaseSeries}" == "2k":
--        cmd = f"curl http://localhost:8000/api/StartActionByGetAndWait/{action}"
-+        cmd = f"curl http://localhost:8001/api/StartActionByGetAndWait/{action}"
-       else:
-         req = {"actionId": action}
--        cmd = f"curl -H 'Content-Type: application/json' http://localhost:8000/api/olivetin.api.v1.OliveTinApiService/StartActionAndWait -d {shlex.quote(json.dumps(req))}"
-+        cmd = f"curl -H 'Content-Type: application/json' http://localhost:8001/api/olivetin.api.v1.OliveTinApiService/StartActionAndWait -d {shlex.quote(json.dumps(req))}"
- 
-       return json.loads(machine.succeed(cmd))
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/560175
