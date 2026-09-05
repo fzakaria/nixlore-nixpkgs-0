@@ -1,40 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ryota2357" <ryota2357@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.iseo-argo-ble: init at 0.9.6
-Date: Sat, 05 Sep 2026 02:45:25 +0000
-Message-ID: <560088.c5548830591@nixpkgs.nixlore.dev>
-In-Reply-To: <560088@nixpkgs.nixlore.dev>
-References: <560088@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-html-languageserver: init at 1.136.1
+Date: Sat, 05 Sep 2026 03:05:47 +0000
+Message-ID: <560092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560088#issuecomment-5548830591
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560092
+X-GitHub-Login: ryota2357
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+HTML language server under VSCode.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+https://github.com/microsoft/vscode/tree/main/extensions/html-language-features/server
 
-Command: `nixpkgs-review pr 560088`
-Commit: [`ca6b8cf67644d8ff03acf6742139d8fe6fe9efc1`](https://github.com/NixOS/nixpkgs/commit/ca6b8cf67644d8ff03acf6742139d8fe6fe9efc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca6b8cf67644d8ff03acf6742139d8fe6fe9efc1..pull/560088/head))
-Merge: [`c4d0acf24f507456e3629c039b2541f6f18955d7`](https://github.com/NixOS/nixpkgs/commit/c4d0acf24f507456e3629c039b2541f6f18955d7)
+Supersedes #422691, updated to the latest release with cleaner packaging.
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33939575821/attempts/1
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.iseo-argo-ble
-- python314Packages.iseo-argo-ble
-- tests.home-assistant-components.iseo_argo_ble
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- python313Packages.iseo-argo-ble
-- python314Packages.iseo-argo-ble
-- tests.home-assistant-components.iseo_argo_ble
+GitHub: https://github.com/NixOS/nixpkgs/pull/560092
+base-commit: ee0cccd07bd7a4a6dc85e6163919de3df3fa659e
