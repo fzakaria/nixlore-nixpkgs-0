@@ -1,15 +1,16 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grav Admin before 2.0.20 Cross-Site Scripting via marked.js
-Date: Sat, 05 Sep 2026 21:53:02 +0000
-Message-ID: <560184.c5555032754@nixpkgs.nixlore.dev>
-In-Reply-To: <560184@nixpkgs.nixlore.dev>
-References: <560184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.99.0 -> 2.100.0
+Date: Sat, 05 Sep 2026 21:55:01 +0000
+Message-ID: <560251.c5555042598@nixpkgs.nixlore.dev>
+In-Reply-To: <560251@nixpkgs.nixlore.dev>
+References: <560251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560184#issuecomment-5555032754
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560251#issuecomment-5555042598
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#553677
+Successfully created backport PR for `release-26.05`:
+- #560336
