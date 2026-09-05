@@ -1,42 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgdog: 0.1.54 -> 0.1.57
-Date: Sat, 05 Sep 2026 06:09:49 +0000
-Message-ID: <560125.patch.760f947c24e3@nixpkgs.nixlore.dev>
-In-Reply-To: <560125@nixpkgs.nixlore.dev>
-References: <560125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-hotspring: init at 2.1.0
+Date: Sat, 05 Sep 2026 06:15:48 +0000
+Message-ID: <560124.c5549912576@nixpkgs.nixlore.dev>
+In-Reply-To: <560124@nixpkgs.nixlore.dev>
+References: <560124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560125/commits/760f947c24e3f47da0a4d58d775a41a4949a2daa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560124#issuecomment-5549912576
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgdog/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pg/pgdog/package.nix b/pkgs/by-name/pg/pgdog/package.nix
-index 98d2e69b4933..3c7066fdc20f 100644
---- a/pkgs/by-name/pg/pgdog/package.nix
-+++ b/pkgs/by-name/pg/pgdog/package.nix
-@@ -14,16 +14,16 @@ let
- in
- rustPlatform.buildRustPackage.override { inherit stdenv; } (finalAttrs: {
-   pname = "pgdog";
--  version = "0.1.54";
-+  version = "0.1.57";
- 
-   src = fetchFromGitHub {
-     owner = "pgdogdev";
-     repo = "pgdog";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4T8ttM0BYUEtldMr1sVIvPQuLDrubBnl8w8SB5qrv3g=";
-+    hash = "sha256-eqF8lfxzn+7joKy/XP3iNvMWpb2t4dvezuXvnV4YTGg=";
-   };
- 
--  cargoHash = "sha256-7Te0H90ZHamAOWtUX49wemAdQ7/vYTC6P+7ZsD0c270=";
-+  cargoHash = "sha256-Q9IL8cV06dklpTqrWFyxKTqbsgur2TbEr6Hkv5V7fYE=";
- 
-   # Hardcoded paths for C compiler and linker
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560124`
+Commit: [`feea905076ea4cee29b36db7d6d803a4d35d8c88`](https://github.com/NixOS/nixpkgs/commit/feea905076ea4cee29b36db7d6d803a4d35d8c88) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/feea905076ea4cee29b36db7d6d803a4d35d8c88..pull/560124/head))
+Merge: [`dc8010940808898cbe9149b81a77bdfb08f94e56`](https://github.com/NixOS/nixpkgs/commit/dc8010940808898cbe9149b81a77bdfb08f94e56)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/33949050751/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.python-hotspring
+- python314Packages.python-hotspring
+- tests.home-assistant-components.hotspring
+
+---
+### `aarch64-linux`
+:white_check_mark: 3 packages built:
+
+- python313Packages.python-hotspring
+- python314Packages.python-hotspring
+- tests.home-assistant-components.hotspring
