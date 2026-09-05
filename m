@@ -1,15 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_vimPlugins.slang-server-nvim:_0-unstable-2026-0?= =?utf-8?q?6-22_->_0-unstable-202=E2=80=A6?=
-Date: Sat, 05 Sep 2026 15:19:54 +0000
-Message-ID: <560128.c5552773433@nixpkgs.nixlore.dev>
-In-Reply-To: <560128@nixpkgs.nixlore.dev>
-References: <560128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] open-webui: 0.11.1 -> 0.11.3
+Date: Sat, 05 Sep 2026 15:23:07 +0000
+Message-ID: <560231.merged.1788621787@nixpkgs.nixlore.dev>
+In-Reply-To: <560231@nixpkgs.nixlore.dev>
+References: <560231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560128#issuecomment-5552773433
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560231
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging!
+Merged into release-26.05 as ca528aa18b48997f145840d1188c617394589a55.
