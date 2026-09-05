@@ -1,12 +1,12 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oklch-color-picker: add desktop entry
-Date: Sat, 05 Sep 2026 13:24:57 +0000
-Message-ID: <560203.r5121398853@nixpkgs.nixlore.dev>
-In-Reply-To: <560203@nixpkgs.nixlore.dev>
-References: <560203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickshell: 0.3.0 -> 0.3.1
+Date: Sat, 05 Sep 2026 13:25:34 +0000
+Message-ID: <560201.r5121400133@nixpkgs.nixlore.dev>
+In-Reply-To: <560201@nixpkgs.nixlore.dev>
+References: <560201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560203#pullrequestreview-5121398853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560201#pullrequestreview-5121400133
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
