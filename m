@@ -1,15 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] terraform-config-inspect: 0-unstable-2026-07-09 -> 0-unstable-2026-09-04
-Date: Sat, 05 Sep 2026 08:05:06 +0000
-Message-ID: <560019.merged.1788595506@nixpkgs.nixlore.dev>
-In-Reply-To: <560019@nixpkgs.nixlore.dev>
-References: <560019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uxplay: 1.73.6 -> 1.73.7
+Date: Sat, 05 Sep 2026 08:11:38 +0000
+Message-ID: <559995.c5550504740@nixpkgs.nixlore.dev>
+In-Reply-To: <559995@nixpkgs.nixlore.dev>
+References: <559995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560019
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559995#issuecomment-5550504740
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a23ca853445eda4f26037dff1cb3f7bb81217951.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559995`
+Commit: `46e398b2c9f638080469a9d4e9d3206cae5dc4ad`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- uxplay
