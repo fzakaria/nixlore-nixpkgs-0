@@ -1,33 +1,24 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bubblewrap: fix the license
-Date: Sat, 05 Sep 2026 18:07:35 +0000
-Message-ID: <560275.patch.70ecd27de1b2@nixpkgs.nixlore.dev>
-In-Reply-To: <560275@nixpkgs.nixlore.dev>
-References: <560275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] libde265: 1.1.1 -> 1.1.2
+Date: Sat, 05 Sep 2026 18:08:16 +0000
+Message-ID: <560276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560275/commits/70ecd27de1b288259640f25b72c762c40eb89341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560276
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/bubblewrap/commit/f74c7745a7c2ff95eca04d9e5927c01faf537a6e
-(cherry picked from commit 967629f044914376873efa81b1f353f74a8ab6fb)
----
- pkgs/by-name/bu/bubblewrap/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #559358.
 
-diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
-index 989c0c21f7d9..542cf9db780e 100644
---- a/pkgs/by-name/bu/bubblewrap/package.nix
-+++ b/pkgs/by-name/bu/bubblewrap/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/containers/bubblewrap/releases/tag/${finalAttrs.src.rev}";
-     description = "Unprivileged sandboxing tool";
-     homepage = "https://github.com/containers/bubblewrap";
--    license = lib.licenses.lgpl2Plus;
-+    license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     platforms = lib.platforms.linux;
-     mainProgram = "bwrap";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560276
+base-commit: dcc82614ef94522804ed36c2ac95fbe4679836f6
