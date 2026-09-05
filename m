@@ -1,249 +1,51 @@
 From: "Daniel Fahey" <dpf@helmcontrol.ltd>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.mcp: 1.29.0 -> 2.1.1
-Date: Sat, 05 Sep 2026 04:19:22 +0000
-Message-ID: <560102.patch.41578707a09f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.mcp-types: `inherit (mcp)`
+Date: Sat, 05 Sep 2026 04:19:23 +0000
+Message-ID: <560102.patch.9fafc1e0ddb3@nixpkgs.nixlore.dev>
 In-Reply-To: <560102@nixpkgs.nixlore.dev>
 References: <560102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560102/commits/41578707a09f1b9c9312d99c3f5fb8a8925ae60a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560102/commits/9fafc1e0ddb3def552c8de4daf22ff49521026fe
 X-GitHub-Login: jamesbrink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/modelcontextprotocol/python-sdk/compare/v1.29.0...v2.1.1
-
-Changelog: https://github.com/modelcontextprotocol/python-sdk/releases/tag/v2.1.1
 ---
- .../python-modules/mcp/default.nix            | 118 +++++++-----------
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 50 insertions(+), 70 deletions(-)
+ .../development/python-modules/mcp-types/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mcp/default.nix b/pkgs/development/python-modules/mcp/default.nix
-index f30eef8a283b..8805a300dc64 100644
---- a/pkgs/development/python-modules/mcp/default.nix
-+++ b/pkgs/development/python-modules/mcp/default.nix
-@@ -1,8 +1,8 @@
- {
+diff --git a/pkgs/development/python-modules/mcp-types/default.nix b/pkgs/development/python-modules/mcp-types/default.nix
+index 50f48a7618c1..de9c6149a975 100644
+--- a/pkgs/development/python-modules/mcp-types/default.nix
++++ b/pkgs/development/python-modules/mcp-types/default.nix
+@@ -2,6 +2,7 @@
    lib,
--  stdenv,
    buildPythonPackage,
    fetchFromGitHub,
-+  python,
++  mcp,
  
    # build-system
    hatchling,
-@@ -10,15 +10,17 @@
- 
-   # dependencies
-   anyio,
--  httpx,
--  httpx-sse,
-+  httpx2,
-   jsonschema,
-+  mcp-types,
-+  opentelemetry-api,
-   pydantic,
--  pydantic-settings,
-   pyjwt,
-   python-multipart,
-   sse-starlette,
-   starlette,
-+  typing-extensions,
-+  typing-inspection,
-   uvicorn,
- 
-   # optional-dependencies
-@@ -27,22 +29,26 @@
-   typer,
-   # rich
-   rich,
--  # ws
--  websockets,
- 
-   # tests
-+  coverage,
-   dirty-equals,
-+  griffelib,
-   inline-snapshot,
-+  logfire,
-   pytest-asyncio,
-   pytest-examples,
-   pytest-xdist,
-   pytestCheckHook,
-+  pyyaml,
-   requests,
-+  trio,
-+  zensical,
- }:
+@@ -14,19 +15,10 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "mcp";
--  version = "1.29.0";
-+  version = "2.1.1";
+   pname = "mcp-types";
+-  version = "2.1.1";
    pyproject = true;
    __structuredAttrs = true;
  
-@@ -50,36 +56,27 @@ buildPythonPackage (finalAttrs: {
-     owner = "modelcontextprotocol";
-     repo = "python-sdk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lRlj5RT/R5zrYL5XpdQR2l9t99G94WTsubN0gSQekMc=";
-+    hash = "sha256-v3qS18hgOxLjm+IEa/knkfyh0Cz2QFtyqxXTZJepevU=";
-   };
+-  src = fetchFromGitHub {
+-    owner = "modelcontextprotocol";
+-    repo = "python-sdk";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-v3qS18hgOxLjm+IEa/knkfyh0Cz2QFtyqxXTZJepevU=";
+-  };
+-
+-  # TODO: uncomment after bootstrap
+-  # inherit (mcp) version src;
++  inherit (mcp) version src;
  
--  # time.sleep(0.1) feels a bit optimistic and it has been flaky whilst
--  # testing this on macOS under load.
--  postPatch = lib.optionalString stdenv.buildPlatform.isDarwin ''
--    substituteInPlace tests/client/test_stdio.py \
--      --replace-fail "time.sleep(0.1)" "time.sleep(1)"
--  '';
--
-   build-system = [
-     hatchling
-     uv-dynamic-versioning
-   ];
+   sourceRoot = "${finalAttrs.src.name}/src/mcp-types";
  
--  pythonRelaxDeps = [
--    "pydantic-settings"
--  ];
--
-   dependencies = [
-     anyio
--    httpx
--    httpx-sse
-+    httpx2
-     jsonschema
-+    mcp-types
-+    opentelemetry-api
-     pydantic
--    pydantic-settings
-     pyjwt
-     python-multipart
-     sse-starlette
-     starlette
-+    typing-extensions
-+    typing-inspection
-     uvicorn
-   ];
- 
-@@ -91,69 +88,49 @@ buildPythonPackage (finalAttrs: {
-     rich = [
-       rich
-     ];
--    ws = [
--      websockets
--    ];
-   };
- 
-   pythonImportsCheck = [ "mcp" ];
- 
-   nativeCheckInputs = [
-+    coverage
-     dirty-equals
-+    griffelib
-     inline-snapshot
-+    logfire
-+    (buildPythonPackage {
-+      pname = "mcp-example-stories";
-+      version = "0.0.0";
-+      src = finalAttrs.src;
-+      sourceRoot = "${finalAttrs.src.name}/examples";
-+      pyproject = true;
-+      build-system = [ hatchling ];
-+      pythonRemoveDeps = [ "mcp" ];
-+    })
-     pytest-asyncio
-     pytest-examples
-     pytest-xdist
-     pytestCheckHook
-+    pyyaml
-     requests
-+    trio
-+    zensical
-   ]
-   ++ lib.flatten (builtins.attrValues finalAttrs.passthru.optional-dependencies);
- 
--  pytestFlags = [
--    "-Wignore::pytest.PytestRemovedIn10Warning"
--  ];
--
--  disabledTests = [
--    # attempts to run the package manager uv
--    "test_command_execution"
--
--    # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
--    "test_lifespan_cleanup_executed"
--
--    # AssertionError: Child process should be writing
--    "test_basic_child_process_cleanup"
--
--    # AssertionError: parent process should be writing
--    "test_nested_process_tree"
--
--    # AssertionError: Child should be writing
--    "test_early_parent_exit"
--
--    # pytest.PytestUnraisableExceptionWarning: Exception ignored in: <_io.FileIO ...
--    "test_list_tools_returns_all_tools"
--
--    # AssertionError: Server startup marker not created
--    "test_stdin_close_triggers_cleanup"
--
--    # pytest.PytestUnraisableExceptionWarning: Exception ignored in: <function St..
--    "test_resource_template_client_interaction"
--
--    # Flaky: https://github.com/modelcontextprotocol/python-sdk/pull/1171
--    "test_notification_validation_error"
--
--    # Flaky: httpx.ConnectError: All connection attempts failed
--    "test_sse_security_"
--    "test_streamable_http_"
--    "test_streamablehttp_"
--
--    # This just feels a bit optimistic...
--    #     	assert duration < 3 * _sleep_time_seconds
--    # AssertionError: assert 0.0733884589999434 < (3 * 0.01)
--    "test_messages_are_executed_concurrently"
--
--    # ExceptionGroup: unhandled errors in a TaskGroup (1 sub-exception)
--    "test_tool_progress"
--  ];
-+  # The stdio transport starts servers as subprocesses,
-+  # with only a subset (allowlist) of environment variables.
-+  # It doesn't include PYTHONPATH, so tests that spawn a child interpreter can't import mcp.
-+  # In upstream CI uv sync installs mcp into the venv's site-packages.
-+  # But it does include HOME,
-+  # and every Python process adds $HOME's user site directory to sys.path.
-+  # So we write the PYTHONPATH to a .pth file there and child interpreters will import mcp again.
-+  preCheck = ''
-+    export HOME="$(mktemp -d)"
-+    local site="$HOME/.local/lib/${python.libPrefix}/site-packages"
-+    mkdir -p "$site"
-+    tr ':' '\n' <<< "$PYTHONPATH" > "$site/nix-test-env.pth"
-+  '';
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -165,6 +142,7 @@ buildPythonPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       bryanhonof
-       josh
-+      daniel-fahey
-     ];
-   };
- })
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1fed431f963b..19c2317c5fc6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -22971,6 +22971,8 @@ self: super: with self; {
- 
-   zenoh = callPackage ../development/python-modules/zenoh { };
- 
-+  zensical = toPythonModule (pkgs.zensical.override { python3Packages = self; });
-+
-   zephyr-python-api = callPackage ../development/python-modules/zephyr-python-api { };
- 
-   zephyr-test-management = callPackage ../development/python-modules/zephyr-test-management { };
