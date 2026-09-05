@@ -1,15 +1,16 @@
-From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantor: fix dependencies
-Date: Fri, 04 Sep 2026 23:33:02 +0000
-Message-ID: <544033.c5547649306@nixpkgs.nixlore.dev>
-In-Reply-To: <544033@nixpkgs.nixlore.dev>
-References: <544033@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_vintagestory:_1.22.3_=E2=86=92_1.22.4?=
+Date: Sat, 05 Sep 2026 12:07:16 +0000
+Message-ID: <543904.c5551686190@nixpkgs.nixlore.dev>
+In-Reply-To: <543904@nixpkgs.nixlore.dev>
+References: <543904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#issuecomment-5547649306
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543904#issuecomment-5551686190
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The failed CI check seems to be GitHub's problem. Builds fast and fine on my machine.
+Successfully created backport PR for `release-26.05`:
+- #560197
