@@ -1,49 +1,64 @@
-From: "t-monaghan" <t-monaghan@users.noreply.github.com>
+From: "t-monaghan" <tomaghan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sesh: 2.28.0 -> 2.29.0
-Date: Sat, 05 Sep 2026 03:39:36 +0000
-Message-ID: <560098@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sesh: 2.28.0 -> 2.29.0
+Date: Sat, 05 Sep 2026 03:39:37 +0000
+Message-ID: <560098.patch.eb0b6a39e23a@nixpkgs.nixlore.dev>
+In-Reply-To: <560098@nixpkgs.nixlore.dev>
+References: <560098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560098/commits/eb0b6a39e23a814d98c78f4ff2b25ac3b792aa67
 X-GitHub-Login: t-monaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Sesh now builds with go 1.27. I've updated the build function used here as well as the one building mockery which resolves issues in its use here.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: pi-coding-agent (OpenAI gpt-5.6-sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560098
-base-commit: a1e0b4ab0f2f0fc59f2286fffc1c19d1e4d3e069
+ pkgs/by-name/se/sesh/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/se/sesh/package.nix b/pkgs/by-name/se/sesh/package.nix
+index 74113abdd8dc..5c51dbea3d96 100644
+--- a/pkgs/by-name/se/sesh/package.nix
++++ b/pkgs/by-name/se/sesh/package.nix
+@@ -1,18 +1,18 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  buildGoModule,
++  buildGo127Module,
+   go-mockery,
+   versionCheckHook,
+   writableTmpDirAsHomeHook,
+ }:
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "sesh";
+-  version = "2.28.0";
++  version = "2.29.0";
+   __structuredAttrs = true;
+ 
+   nativeBuildInputs = [
+-    go-mockery
++    (go-mockery.override { buildGoModule = buildGo127Module; })
+     writableTmpDirAsHomeHook
+   ];
+ 
+@@ -20,7 +20,7 @@ buildGoModule (finalAttrs: {
+     owner = "joshmedeski";
+     repo = "sesh";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-e9OZ5EX3YVT2TMMh9cb4wNAbXezU0PWqQx7A9x9rxKo=";
++    hash = "sha256-iP3D6wKqjFoWtKJ3Y9ndowvsvPfompBU+J0XQbnCeYE=";
+   };
+ 
+   # NOTE: prevent crash when getting vendor deps/hash
+@@ -32,7 +32,7 @@ buildGoModule (finalAttrs: {
+     mockery
+   '';
+ 
+-  vendorHash = "sha256-9IiDp/HaxXQAyNzuVBLiO+oIijBbdKBjssCmj8WV9V4=";
++  vendorHash = "sha256-81PNc4Gt3wzGyihRWOtJFlIiA7HieZyGh/4gpFHVlYA=";
+ 
+   ldflags = [
+     "-s"
