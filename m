@@ -1,27 +1,21 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "tbutter" <tbutter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginx: support dynamic modules
-Date: Sat, 05 Sep 2026 12:51:37 +0000
-Message-ID: <537190.rc3940679207@nixpkgs.nixlore.dev>
-In-Reply-To: <537190.rc3916887599@nixpkgs.nixlore.dev>
-References: <537190@nixpkgs.nixlore.dev> <537190.rc3916887599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] picocrypt-ng: 2.09 -> 2.18
+Date: Sat, 05 Sep 2026 20:22:48 +0000
+Message-ID: <537218.c5554542137@nixpkgs.nixlore.dev>
+In-Reply-To: <537218@nixpkgs.nixlore.dev>
+References: <537218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537190#discussion_r3940679207
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537218#issuecomment-5554542137
+X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -278,16 +298,36 @@ stdenv.mkDerivation {
-> [...]
-> +          exit 1
-> +        fi
-> +        mkdir -p "$out/etc/nginx"
-> +        : > "$out/etc/nginx/dynamic-modules.conf"
-> +        for so in "''${sofiles[@]}"; do
-> +          for src in ${lib.escapeShellArgs (map (m: m.src) dynamicModules)}; do
-> +            remove-references-to -t "$src" "$so"
-> +          done
+> is there any breaking changes to be wary of?
 
-also found that the .so files werent being stripped properly, so I will also extend `stripDebugList`.
+The is one potential breaking change in 2.15:
+
+> Open a 2.15+ volume in a PRE-2.15 build (downgrade): ⚠️ Not guaranteed for non-ASCII passwords. Older builds do not normalize, so they only open such a volume if the password is entered in exactly its NFC form. (ASCII-password volumes remain compatible both ways.)
+
+This only affect non-ascii passwords if you later downgrade to a version < 2.15
