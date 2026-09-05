@@ -1,15 +1,15 @@
-From: "Fumesover" <Fumesover@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.93.0 -> 1.95.2
-Date: Sun, 30 Aug 2026 16:51:53 +0000
-Message-ID: <534715.closed.1788108713@nixpkgs.nixlore.dev>
-In-Reply-To: <534715@nixpkgs.nixlore.dev>
-References: <534715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libass: 0.17.4 -> 0.17.5
+Date: Sat, 05 Sep 2026 03:23:27 +0000
+Message-ID: <534841.c5549021246@nixpkgs.nixlore.dev>
+In-Reply-To: <534841@nixpkgs.nixlore.dev>
+References: <534841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534715
-X-GitHub-Login: Fumesover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534841#issuecomment-5549021246
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fixes GHSA-pjjp-65r7-ppgm and GHSA-5gf7-wjfm-vmvm, among other bugs
