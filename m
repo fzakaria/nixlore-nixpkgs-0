@@ -1,59 +1,49 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "Go08er" <Go08er@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-26.05] httptoolkit: 1.26.0 -> 1.27.1, bump electron version to v42, httptoolkit-server: 1.26.1 -> 1.27.1
-Date: Sat, 05 Sep 2026 17:53:23 +0000
-Message-ID: <560265.r5122335533@nixpkgs.nixlore.dev>
-In-Reply-To: <560265@nixpkgs.nixlore.dev>
-References: <560265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxKernel.kernels.linux_zen: 7.1.10 -> 7.2.3
+Date: Sat, 05 Sep 2026 17:56:14 +0000
+Message-ID: <560274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560265#pullrequestreview-5122335533
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560274
+X-GitHub-Login: Go08er
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+another 2-line maintenance pr, bumping to the latest https://github.com/zen-kernel/zen-kernel/releases/tag/v7.2.3-zen1
 
-## :white_check_mark: `nixpkgs-review` result for [#560265](https://github.com/NixOS/nixpkgs/pull/560265)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 560265`
-Commit: [`759fcd6f037dd257352b1358317ed4a79d6287c0`](https://github.com/NixOS/nixpkgs/commit/759fcd6f037dd257352b1358317ed4a79d6287c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/759fcd6f037dd257352b1358317ed4a79d6287c0..pull/560265/head))
-Merge: [`54b1dd50d0b3f9f927478057c46b66debcdec43d`](https://github.com/NixOS/nixpkgs/commit/54b1dd50d0b3f9f927478057c46b66debcdec43d)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/33981894791/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- httptoolkit
-- httptoolkit-server
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- httptoolkit
-- httptoolkit-server
-
----
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- httptoolkit
-- httptoolkit-server
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- httptoolkit
-- httptoolkit-server
-
-Reviewed-by: ShowhyT <ShowhyT@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/560274
+base-commit: 86436ff541dd2c50dc0c5323044f98acaf456e2f
