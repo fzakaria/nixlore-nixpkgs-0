@@ -1,36 +1,57 @@
-From: "im-dillis" <dillis.himself@gmail.com>
+From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Update to 1.22.7
+Subject: [PATCH 0/1] nixos/olivetin: fix listen address option casing
 Date: Sat, 05 Sep 2026 11:20:28 +0000
-Message-ID: <560173.patch.97887c91f6c5@nixpkgs.nixlore.dev>
-In-Reply-To: <560173@nixpkgs.nixlore.dev>
-References: <560173@nixpkgs.nixlore.dev>
+Message-ID: <560174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560173/commits/97887c91f6c5b16c08884a78015d40beeb7f125f
-X-GitHub-Login: im-dillis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560174
+X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+OliveTin 3k ignores `ListenAddressSingleHTTPFrontend` because it expects `listenAddressSingleHTTPFrontend`. The generated YAML now uses the correct name, while the old option name keeps working for existing configurations.
 
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index c8828798bbbb..81f5358e683c 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -27,11 +27,11 @@ assert waylandSupport -> libxkbcommon != null;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vintagestory";
--  version = "1.22.3";
-+  version = "1.22.7";
- 
-   src = fetchurl {
-     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${finalAttrs.version}.tar.gz";
--    hash = "sha256-sa4Pj1DwT6W6LJCAYznmbyqPtMUTaLSNTkXS1imQp04=";
-+    hash = "sha256-SDzGgnpQwIxcQczQJixvEiPBBOVMpxNcRmBSeNifXeE=";
-   };
- 
-   __structuredAttrs = true;
+Fixes #553745.
+
+The existing VM test now sets a nondefault port through the old option name. `nix-build -A nixosTests.olivetin` passes on x86_64-linux with sandboxing. The default and both option spellings also produce the expected YAML.
+
+I tried the legacy OliveTin VM test too, but its build fails on the existing `olivetin-gen-2025.11.25` hash mismatch before reaching the test.
+
+Assisted by GPT-6 Astra for the issue, fix and tests, and Codex for wording.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560174
+base-commit: 95a7743efd22e82fc710d64cec818acc6a80d01b
