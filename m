@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docstrfmt: 2.2.0 -> 2.2.1
-Date: Sat, 05 Sep 2026 21:00:17 +0000
-Message-ID: <559747.merged.1788642017@nixpkgs.nixlore.dev>
-In-Reply-To: <559747@nixpkgs.nixlore.dev>
-References: <559747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] go: enable strictDeps, structuredAttrs for bootstrap, use stdenvNoCC
+Date: Sat, 05 Sep 2026 21:04:45 +0000
+Message-ID: <559867.r5123014295@nixpkgs.nixlore.dev>
+In-Reply-To: <559867@nixpkgs.nixlore.dev>
+References: <559867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559747
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559867#pullrequestreview-5123014295
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 793e4f335bcb409d4107e7daae1dedf2e93d3bde.
+Approved.
+
+diff lgtm
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
