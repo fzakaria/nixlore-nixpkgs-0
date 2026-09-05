@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Nicholas Malcolm" <bubylou@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_vintagestory:_1.22.4_?= =?utf-8?q?=E2=86=92_1.22.5?=
-Date: Sat, 05 Sep 2026 13:15:44 +0000
-Message-ID: <560205@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_vintagestory:_1.22.4_=E2=86=92_1.22.5?=
+Date: Sat, 05 Sep 2026 13:15:45 +0000
+Message-ID: <560205.patch.6486f9acdefe@nixpkgs.nixlore.dev>
+In-Reply-To: <560205@nixpkgs.nixlore.dev>
+References: <560205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560205/commits/6486f9acdefe7eb3e3342de83d85413150dbf303
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #544306.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 828854381747498c0f1f8ec8ed54cb8125c24149)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560205
-base-commit: b6eb40ca4ccdbfeef07629a93fb3bc14c14cd111
+ pkgs/by-name/vi/vintagestory/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
+index ec8b5d38fb15..8aff7773f6f1 100644
+--- a/pkgs/by-name/vi/vintagestory/package.nix
++++ b/pkgs/by-name/vi/vintagestory/package.nix
+@@ -27,11 +27,11 @@ assert waylandSupport -> libxkbcommon != null;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vintagestory";
+-  version = "1.22.4";
++  version = "1.22.5";
+ 
+   src = fetchurl {
+     url = "https://cdn.vintagestory.at/gamefiles/stable/vs_client_linux-x64_${finalAttrs.version}.tar.gz";
+-    hash = "sha256-6efnjDUXMweOzN1mnkwVyQzQjs1QlFHBss1qb62Z2o0=";
++    hash = "sha256-ozpjsnqJKFdzKeJuOSuurYN8UEvLrBw17quGZeMN8PY=";
+   };
+ 
+   __structuredAttrs = true;
