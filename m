@@ -1,27 +1,28 @@
-From: "Sean-Der" <Sean-Der@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dashlane-cli: init at 6.2636.0
-Date: Sat, 05 Sep 2026 00:39:40 +0000
-Message-ID: <560008.rc3938843795@nixpkgs.nixlore.dev>
-In-Reply-To: <560008.rc3938638321@nixpkgs.nixlore.dev>
-References: <560008@nixpkgs.nixlore.dev> <560008.rc3938638321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.caido-schema-proxy: 0.58.2 -> 0.58.3
+Date: Sat, 05 Sep 2026 00:39:51 +0000
+Message-ID: <560045.c5548126035@nixpkgs.nixlore.dev>
+In-Reply-To: <560045@nixpkgs.nixlore.dev>
+References: <560045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560008#discussion_r3938843795
-X-GitHub-Login: Sean-Der
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560045#issuecomment-5548126035
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/dashlane-cli/package.nix b/pkgs/by-name/da/dashlane-cli/package.nix
-> @@ -0,0 +1,109 @@
-> [...]
-> +    yarn-berry
-> +    (yarn-berry.yarnBerryConfigHook.override { nodejs = nodejs_22; })
-> +  ];
-> +
-> +  nativeInstallCheckInputs = [ versionCheckHook ];
-> +
-> +  env = {
-> +    COMMIT_HASH = "5c812931d8db0ff6dcc3a2b7e1f90d5dac1a527b";
+## `nixpkgs-review` result
 
-I’ll pull it out and check locally, thanks for the review @kashw2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560045`
+Commit: `cdfc8790177231c8b720735fd48488bb4c852839`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.caido-schema-proxy
+- python314Packages.caido-schema-proxy
