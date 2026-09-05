@@ -1,10 +1,12 @@
-From: "0xgsvs" <0xgsvs@users.noreply.github.com>
+From: "Venkat-Sundaraneedi" <venkat.subrahmanyam.34@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anchor: 1.1.2 -> 1.2.0
-Date: Sat, 05 Sep 2026 17:38:26 +0000
-Message-ID: <560268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anchor: 1.1.2 -> 1.2.0
+Date: Sat, 05 Sep 2026 17:38:27 +0000
+Message-ID: <560268.patch.29f0b1049cc6@nixpkgs.nixlore.dev>
+In-Reply-To: <560268@nixpkgs.nixlore.dev>
+References: <560268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560268/commits/29f0b1049cc6a2431ea87e2e05f2a8b2122cf143
 X-GitHub-Login: 0xgsvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,48 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/otter-sec/anchor/compare/v1.1.2...v1.2.0
 
 Changelog: https://github.com/otter-sec/anchor/blob/v1.2.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560268
-base-commit: a896b510a0794f7bae5640bdb7412b60b0c5e5eb
+ pkgs/by-name/an/anchor/package.nix | 18 +++---------------
+ 1 file changed, 3 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/an/anchor/package.nix b/pkgs/by-name/an/anchor/package.nix
+index bd8e0316c6da..d5f2e49ad1c1 100644
+--- a/pkgs/by-name/an/anchor/package.nix
++++ b/pkgs/by-name/an/anchor/package.nix
+@@ -2,33 +2,21 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  fetchpatch,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "anchor";
+-  version = "1.1.2";
++  version = "1.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "otter-sec";
+     repo = "anchor";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-/aDNw+Up48NZZIjEKXj4M2UIbcCt766Tv0eOlFau2gQ=";
++    hash = "sha256-lbNAMEqRYkyRojs8r9pDZI36DTBzHuyP7LSvHd5cZi8=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-oEgWfklxjP8+TxrhDKJgcTsanpqJpEiHXJyir8neYj8=";
+-
+-  # Upstream patch to fix cargo metadata discovery on macOS Nix sandboxes.
+-  # Replaces fragile subprocess-cwd approach with in-process manifest path
+-  # resolution. Remove on next version bump (included in v1.1.3+).
+-  # See: https://github.com/otter-sec/anchor/pull/4757
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/otter-sec/anchor/commit/25bf2112b67d84e5bc406d7eac2919c90d8e54ed.patch";
+-      hash = "sha256-q5OGNoUGPuCNHgaZNo9fmUxqQnFH2MhRW4ZefX+Of0Y=";
+-    })
+-  ];
++  cargoHash = "sha256-8AX5G2j9KMjq6vaby4/RGXXSDHNwJsYiEYHJsoeDJaM=";
+ 
+   # Only build the anchor-cli package
+   cargoBuildFlags = [
