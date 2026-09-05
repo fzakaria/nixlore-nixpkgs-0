@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.github.codespaces: 1.18.15 -> 1.18.16
-Date: Sat, 05 Sep 2026 14:11:29 +0000
-Message-ID: <553286.merged.1788617489@nixpkgs.nixlore.dev>
-In-Reply-To: <553286@nixpkgs.nixlore.dev>
-References: <553286@nixpkgs.nixlore.dev>
+Subject: Re: diffoscope: fails with KeyError when radare2 is in PATH
+Date: Sat, 05 Sep 2026 14:27:18 +0000
+Message-ID: <553088.c5552468311@nixpkgs.nixlore.dev>
+In-Reply-To: <553088@nixpkgs.nixlore.dev>
+References: <553088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553286
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553088#issuecomment-5552468311
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f50780ba580a3cde6fb1e26ac6b9c9f5bb46b29c.
+I reported https://salsa.debian.org/reproducible-builds/diffoscope/-/work_items/432 but fixing this with a clean test suite is not easy.
