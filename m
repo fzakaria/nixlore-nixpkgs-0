@@ -1,29 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.boschshcpy: 0.6.8 -> 0.6.10
-Date: Sat, 05 Sep 2026 00:37:47 +0000
-Message-ID: <560046.c5548113941@nixpkgs.nixlore.dev>
-In-Reply-To: <560046@nixpkgs.nixlore.dev>
-References: <560046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Install icon and desktop entry for Cliamp
+Date: Sat, 05 Sep 2026 00:39:26 +0000
+Message-ID: <559913.c5548123704@nixpkgs.nixlore.dev>
+In-Reply-To: <559913@nixpkgs.nixlore.dev>
+References: <559913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560046#issuecomment-5548113941
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559913#issuecomment-5548123704
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560046`
-Commit: `1b3af71d7c8282e315475ee5f4b5a2f2af658641`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.boschshcpy
-- python314Packages.boschshcpy
-- tests.home-assistant-components.bosch_shc
+@Mrx463 thanks for the PR, please fix the linter errors and format commit message (see other commits and CONTRIBUTING.md). 
+I'll test the functionality and get back to you as soon as I get better internet.
