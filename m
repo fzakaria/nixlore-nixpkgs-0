@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nct6687d: 0-unstable-2026-08-15 -> 0-unstable-2026-11-12
-Date: Sun, 06 Sep 2026 22:00:04 +0000
-Message-ID: <560699.patch.143fa9720c61@nixpkgs.nixlore.dev>
-In-Reply-To: <560699@nixpkgs.nixlore.dev>
-References: <560699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.54.0 -> 0.55.0
+Date: Sun, 06 Sep 2026 22:02:00 +0000
+Message-ID: <560573.c5562484437@nixpkgs.nixlore.dev>
+In-Reply-To: <560573@nixpkgs.nixlore.dev>
+References: <560573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560699/commits/143fa9720c6105585024406e2e707fbbc319a890
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560573#issuecomment-5562484437
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nct6687d/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@kivikakk wants to merge this PR.
 
-diff --git a/pkgs/os-specific/linux/nct6687d/default.nix b/pkgs/os-specific/linux/nct6687d/default.nix
-index f34fb24c82ea..14bc257841e3 100644
---- a/pkgs/os-specific/linux/nct6687d/default.nix
-+++ b/pkgs/os-specific/linux/nct6687d/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation {
-   pname = "nct6687d";
--  version = "0-unstable-2026-08-15";
-+  version = "0-unstable-2026-11-12";
- 
-   src = fetchFromGitHub {
-     owner = "Fred78290";
-     repo = "nct6687d";
--    rev = "4864fd681346119cf17417f82934a8ce05d88ff6";
--    hash = "sha256-NFoJTDAsSzamZVrx7Tqojb2OBCC73MNc5xugvkonR7w=";
-+    rev = "6c639927352c92211edd72586c966e34dffc1d1e";
-+    hash = "sha256-7yu09t5gn7Ov6iH0ERxV3v0w83fbwzz4vEIvXKM6ol0=";
-   };
- 
-   setSourceRoot = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kivikakk is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kivikakk is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
