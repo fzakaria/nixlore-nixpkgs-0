@@ -1,15 +1,15 @@
-From: "chungyinleo" <chungyinleo@users.noreply.github.com>
+From: "Cosipa" <Cosipa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nordvpn fix nix update, 5.2.0 -> 5.3.0
-Date: Sun, 06 Sep 2026 16:58:16 +0000
-Message-ID: <549793.c5560745178@nixpkgs.nixlore.dev>
-In-Reply-To: <549793@nixpkgs.nixlore.dev>
-References: <549793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: init at 2025.10.23
+Date: Sun, 06 Sep 2026 17:07:46 +0000
+Message-ID: <549881.c5560799901@nixpkgs.nixlore.dev>
+In-Reply-To: <549881@nixpkgs.nixlore.dev>
+References: <549881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549793#issuecomment-5560745178
-X-GitHub-Login: chungyinleo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549881#issuecomment-5560799901
+X-GitHub-Login: Cosipa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No internet connection after any  `nordvpn c xxx`
+Hello @D3vil0p3r, what would be the correct way to proceed in this instance?
