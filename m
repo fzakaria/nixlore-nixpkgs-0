@@ -1,27 +1,41 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/btrfs: refactor autoScrub services
-Date: Sun, 06 Sep 2026 10:19:25 +0000
-Message-ID: <559627.rc3943648168@nixpkgs.nixlore.dev>
-In-Reply-To: <559627.rc3936210679@nixpkgs.nixlore.dev>
-References: <559627@nixpkgs.nixlore.dev> <559627.rc3936210679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python3Packages.jax: fix cuda support with cuda 13
+Date: Sun, 06 Sep 2026 10:34:56 +0000
+Message-ID: <560004.c5558650868@nixpkgs.nixlore.dev>
+In-Reply-To: <560004@nixpkgs.nixlore.dev>
+References: <560004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559627#discussion_r3943648168
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004#issuecomment-5558650868
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-> @@ -149,66 +149,117 @@ in
-> [...]
-> -        listToAttrs (map scrubService cfgScrub.fileSystems);
-> +        # prevent problems with MemoryDenyWriteExecute
-> +        environment.PYTHON_JIT = "0";
-> +
-> +        unitConfig.RequiresMountsFor = "%f";
-> +
-> +        serviceConfig =
-> +          let
+## `nixpkgs-review` result
 
-Fair enough !
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560004 --package python314Packages.jax --package python3Packages.jax`
+Commit: `ed9e9604578df6345ef2204b8fdde136acd0cde8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.jax
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.jax
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- python3Packages.jax
