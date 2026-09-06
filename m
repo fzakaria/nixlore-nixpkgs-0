@@ -1,17 +1,30 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Sat, 05 Sep 2026 15:12:54 +0000
-Message-ID: <552662.rc3941040658@nixpkgs.nixlore.dev>
-In-Reply-To: <552662.rc3940838651@nixpkgs.nixlore.dev>
-References: <552662@nixpkgs.nixlore.dev> <552662.rc3940838651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openpgp-ca: 0.14.0 -> 0.14.1
+Date: Sun, 06 Sep 2026 19:16:14 +0000
+Message-ID: <552635.c5561530199@nixpkgs.nixlore.dev>
+In-Reply-To: <552635@nixpkgs.nixlore.dev>
+References: <552635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#discussion_r3941040658
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552635#issuecomment-5561530199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchurl/tests.nix b/pkgs/build-support/fetchurl/tests.nix
+@CherryKitten wants to merge this PR.
 
-Added one test for `NIX_MIRRORS_${site}`, but I need to understand the desired behaviour for unknown sites first. I don't think we should be too strict on what we allow here (in principle we could check the mirror validity even at eval time, but that blocks ad-hoc mirrors with their env variables. May be useful for private mirrors?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: CherryKitten is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: CherryKitten is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
