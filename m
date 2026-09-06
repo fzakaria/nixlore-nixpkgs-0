@@ -1,27 +1,17 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] android-mic: init at 2.2.9
-Date: Sun, 06 Sep 2026 22:10:52 +0000
-Message-ID: <560693.c5562534172@nixpkgs.nixlore.dev>
-In-Reply-To: <560693@nixpkgs.nixlore.dev>
-References: <560693@nixpkgs.nixlore.dev>
+Subject: Re: sickgear: Contains multiple ways for a MITM to perform remote code execution
+Date: Sun, 06 Sep 2026 22:11:28 +0000
+Message-ID: <560697.c5562537309@nixpkgs.nixlore.dev>
+In-Reply-To: <560697@nixpkgs.nixlore.dev>
+References: <560697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560693#issuecomment-5562534172
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560697#issuecomment-5562537309
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for the issue!
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560693`
-Commit: `38b7adb3dc3538975a0b1dabb1d41738c0bb5376`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- android-mic
+Checked the package history, we do not really have an active maintainer for the package. It's mainly maintained by the bot. This seems to be suitable for a removal.
