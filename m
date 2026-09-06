@@ -1,49 +1,39 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vesktop: update description and add comment
-Date: Sun, 06 Sep 2026 11:39:25 +0000
-Message-ID: <560501@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vesktop: update description and add comment
+Date: Sun, 06 Sep 2026 11:39:26 +0000
+Message-ID: <560501.patch.3ba830f3c0b6@nixpkgs.nixlore.dev>
+In-Reply-To: <560501@nixpkgs.nixlore.dev>
+References: <560501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560501/commits/3ba830f3c0b6fe8f9ee157c6e17ce0af41df20e5
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the description slightly to make the sentence a bit smoother but the main change is adding the comment so that we have a small description for the app launchers
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560501
-base-commit: cf4ff064d374ec0cd3bd084efe0e0905f8d8d1ac
+ pkgs/by-name/ve/vesktop/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ve/vesktop/package.nix b/pkgs/by-name/ve/vesktop/package.nix
+index ab6fb487fb25..0b4144615241 100644
+--- a/pkgs/by-name/ve/vesktop/package.nix
++++ b/pkgs/by-name/ve/vesktop/package.nix
+@@ -163,6 +163,7 @@ stdenv.mkDerivation (finalAttrs: {
+     icon = "vesktop";
+     startupWMClass = "Vesktop";
+     genericName = "Internet Messenger";
++    comment = "Alternative Discord client with Vencord built-in";
+     keywords = [
+       "discord"
+       "vencord"
+@@ -185,7 +186,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
+ 
+   meta = {
+-    description = "Alternate client for Discord with Vencord built-in";
++    description = "Alternative Discord client with Vencord built-in";
+     homepage = "https://github.com/Vencord/Vesktop";
+     changelog = "https://github.com/Vencord/Vesktop/releases/tag/${finalAttrs.src.rev}";
+     license = lib.licenses.gpl3Only;
