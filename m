@@ -1,56 +1,93 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.baselines: fix by using setuptools_80 as build-system
-Date: Sun, 06 Sep 2026 12:27:50 +0000
-Message-ID: <560522@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.baselines: cleanup
+Date: Sun, 06 Sep 2026 12:27:51 +0000
+Message-ID: <560522.patch.497c9ea35a22@nixpkgs.nixlore.dev>
+In-Reply-To: <560522@nixpkgs.nixlore.dev>
+References: <560522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560522/commits/497c9ea35a22dbc49737014a8674512732c1ee07
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-```
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-
-- **python3Packages.baselines: cleanup**
-- **python3Packages.baselines: fix by using setuptools_80 as build-system**
-
 ---
+ .../python-modules/baselines/default.nix      | 34 +++++++++----------
+ 1 file changed, 17 insertions(+), 17 deletions(-)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/560522
-base-commit: af8ad534c6dc23cac562c372e66d81f2bb487b9a
+diff --git a/pkgs/development/python-modules/baselines/default.nix b/pkgs/development/python-modules/baselines/default.nix
+index 38eb1e4b66cd..c339762dc162 100644
+--- a/pkgs/development/python-modules/baselines/default.nix
++++ b/pkgs/development/python-modules/baselines/default.nix
+@@ -2,26 +2,28 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
+   setuptools,
+-  pytest,
++
++  # dependencies
++  click,
++  cloudpickle,
++  dill,
+   gym,
+-  scipy,
+-  tqdm,
+   joblib,
+-  dill,
++  mpi4py,
+   progressbar2,
+-  cloudpickle,
+-  click,
+   pyzmq,
++  scipy,
+   tensorflow,
+-  mpi4py,
++  tqdm,
+ }:
+ 
+ buildPythonPackage {
+   pname = "baselines";
+   version = "0.1.6"; # remember to manually adjust the rev
+   pyproject = true;
+-
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+@@ -35,17 +37,17 @@ buildPythonPackage {
+   build-system = [ setuptools ];
+ 
+   dependencies = [
++    click
++    cloudpickle
++    dill
+     gym
+-    scipy
+-    tqdm
+     joblib
+-    pyzmq
+-    dill
+-    progressbar2
+     mpi4py
+-    cloudpickle
++    progressbar2
++    pyzmq
++    scipy
+     tensorflow
+-    click
++    tqdm
+   ];
+ 
+   postPatch = ''
+@@ -58,8 +60,6 @@ buildPythonPackage {
+   # fails to create a daemon, probably because of sandboxing
+   doCheck = false;
+ 
+-  nativeCheckInputs = [ pytest ];
+-
+   pythonImportsCheck = [ "baselines" ];
+ 
+   meta = {
