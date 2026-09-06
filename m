@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] steampipe: 2.3.6 -> 2.4.5
-Date: Sun, 06 Sep 2026 20:10:15 +0000
-Message-ID: <553013.merged.1788725415@nixpkgs.nixlore.dev>
-In-Reply-To: <553013@nixpkgs.nixlore.dev>
-References: <553013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchdocker: enable strictDeps, enable structuredAttrs
+Date: Sun, 06 Sep 2026 20:10:47 +0000
+Message-ID: <552766.c5561859713@nixpkgs.nixlore.dev>
+In-Reply-To: <552766@nixpkgs.nixlore.dev>
+References: <552766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553013
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552766#issuecomment-5561859713
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 689e15b921a204a185fc9283ddccd7b010da6ed4.
+I'll write some tests for this.
