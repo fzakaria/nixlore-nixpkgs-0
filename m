@@ -1,43 +1,40 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Docs: what to do with commonmark directives?
-Date: Sun, 06 Sep 2026 10:44:42 +0000
-Message-ID: <560490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pydle: 1.1.0 -> 1.2.0
+Date: Sun, 06 Sep 2026 10:45:03 +0000
+Message-ID: <560416.c5558699323@nixpkgs.nixlore.dev>
+In-Reply-To: <560416@nixpkgs.nixlore.dev>
+References: <560416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560490
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560416#issuecomment-5558699323
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-directives are specific to the Pandoc ecosystem and require preprocessing the source files to for support in the remark ecosystem.
+## :x: `nixpkgs-review` result
 
-This issue surfaced during docs.nixos.org migration. I ran into the same issue, when building https://noogle.dev.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-There are a couple of specific styles that are not compatible with neither [remark-directive](https://github.com/remarkjs/remark-directive) (unified-js) nor with the more modern [Sätteri](https://github.com/bruits/satteri) parser. 
+Command: `nixpkgs-review pr 560416`
+Commit: [`847eae0a9141fa9f76cc1984bacf22ad24a4d69c`](https://github.com/NixOS/nixpkgs/commit/847eae0a9141fa9f76cc1984bacf22ad24a4d69c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/847eae0a9141fa9f76cc1984bacf22ad24a4d69c..pull/560416/head))
+Merge: [`6e1e06e97369e8cd4c0610432b61bbc221b69782`](https://github.com/NixOS/nixpkgs/commit/6e1e06e97369e8cd4c0610432b61bbc221b69782)
 
-As the linked example shows directives are the outstanding deviation.
-nixpkgs/nixos docs uses an "anonymous" directives house-syntax. Which is not supported in either of the two markdown parser implementations. This works in nixpkgs because we hand-roll our own parser.
-But i would like to leverage the widely supported js-parsers, so we don't have to maintain the parser anymore.
-Building parser-plugins like md-ast is preferred and much more lightweight.
-
-Expected:
-
-`:::example{#ex-fetchers-update-fod-hash}` 
-
-what nixpkgs does:
-
-`:::{.example #ex-fetchers-update-fod-hash}`
-
-The problem is that the underlying markdown parsers for the javascript ecosystem do not support the Pandoc ecosystem syntax. They don't tokenize this format properly.
-So we need to find a solution.
-
-Considered:
-
-- Investigate if we can extend the Sätteri parser somehow to properly tokenize our custom format. Seems not possible, since Sätteri only exposes the parsed ast to plugins.
-- Treewide: migrate the syntax. I already have a script to do it automatically, that's easy. The risk here is the fallout in downstream option descriptions and downstream consumers of nixos-render-docs. Slow because nixos-render-docs must render both syntaxes over a deprecation window.
-- Keep the input preprocessing forever.
-- Upstream as contribution to the sätteri parser - Seems to contradict satteri remark-parity spec
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/34028081031/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/560490
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- python313Packages.pydle
+- python314Packages.pydle
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- python314Packages.pydle
+:white_check_mark: 1 package built:
+
+- python313Packages.pydle
