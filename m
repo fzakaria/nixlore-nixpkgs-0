@@ -1,13 +1,13 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] python3Packages.jax: fix cuda support with cuda 13
-Date: Sun, 06 Sep 2026 09:55:43 +0000
-Message-ID: <560004.rc3943601278@nixpkgs.nixlore.dev>
-In-Reply-To: <560004.patch.c3c18a36161b@nixpkgs.nixlore.dev>
-References: <560004@nixpkgs.nixlore.dev> <560004.patch.c3c18a36161b@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 10:16:09 +0000
+Message-ID: <560004.rc3943641473@nixpkgs.nixlore.dev>
+In-Reply-To: <560004.rc3943601278@nixpkgs.nixlore.dev>
+References: <560004@nixpkgs.nixlore.dev> <560004.rc3943601278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004#discussion_r3943601278
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004#discussion_r3943641473
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    export OUTPATH="$out/${python.sitePackages}/jax_plugins/nvidia/cuda_nvcc/bin"
 > +    export BINPATH="$OUTPATH/bin"
 
-outpath is already bin ?
+Fixed.
