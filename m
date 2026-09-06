@@ -1,77 +1,135 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pyiceberg-core: 0.9.1 -> 0.10.1
-Date: Sun, 06 Sep 2026 09:34:56 +0000
-Message-ID: <560480.patch.6efc0df68515@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.geoarrow-pyarrow: cleanup, fix
+Date: Sun, 06 Sep 2026 09:34:57 +0000
+Message-ID: <560480.patch.23bb119e6996@nixpkgs.nixlore.dev>
 In-Reply-To: <560480@nixpkgs.nixlore.dev>
 References: <560480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560480/commits/6efc0df685156ac213c2d9c21ff13fce8292a536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560480/commits/23bb119e6996ee1d64d67518d7db1acdf511198e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyiceberg-core/default.nix | 22 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ .../geoarrow-pyarrow/default.nix              | 68 +++++++++++--------
+ 1 file changed, 38 insertions(+), 30 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyiceberg-core/default.nix b/pkgs/development/python-modules/pyiceberg-core/default.nix
-index 593da5b3766c..99eeb33ac333 100644
---- a/pkgs/development/python-modules/pyiceberg-core/default.nix
-+++ b/pkgs/development/python-modules/pyiceberg-core/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyiceberg-core";
--  version = "0.9.1";
-+  version = "0.10.1";
+diff --git a/pkgs/development/python-modules/geoarrow-pyarrow/default.nix b/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
+index e3017464cafe..d77398ec5d0e 100644
+--- a/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
++++ b/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
+@@ -2,69 +2,77 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pytestCheckHook,
++
++  # build-system
++  setuptools,
++  setuptools-scm,
++
++  # dependencies
+   geoarrow-c,
++  geoarrow-types,
+   pyarrow,
+   pyarrow-hotfix,
++
++  # tests
++  geopandas,
+   numpy,
+   pandas,
+-  geoarrow-types,
+-  geopandas,
+   pyogrio,
+   pyproj,
+-  setuptools-scm,
++  pytestCheckHook,
+ }:
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "geoarrow-pyarrow";
+   version = "0.3.0";
    pyproject = true;
-   __structuredAttrs = true;
++  __structuredAttrs = true;
  
-@@ -25,10 +25,14 @@ buildPythonPackage (finalAttrs: {
-     owner = "apache";
-     repo = "iceberg-rust";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PE19tUEk3VmJ9h4JiBVYgbAVuQ3EzSngESj+CZc7ODs=";
-+    hash = "sha256-5l9pmXbQsiFCtDVop4Dq+FnAfiUBj4qFUMz7njx7/b0=";
+   src = fetchFromGitHub {
+     repo = "geoarrow-python";
+     owner = "geoarrow";
+-    tag = "geoarrow-types-${version}";
++    tag = "geoarrow-types-${finalAttrs.version}";
+     hash = "sha256-ciElwh94ukFyFdOBuQWyOUVpn4jBM1RKfxiBCcM+nmE=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/bindings/python";
-+  cargoRoot = "../..";
-+
-+  # The workspace root is outside of `sourceRoot`, hence not writable
-+  env.CARGO_TARGET_DIR = "./target";
+-  sourceRoot = "${src.name}/geoarrow-pyarrow";
+-
+-  build-system = [ setuptools-scm ];
++  sourceRoot = "${finalAttrs.src.name}/geoarrow-pyarrow";
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs)
-@@ -36,8 +40,9 @@ buildPythonPackage (finalAttrs: {
-       version
-       src
-       sourceRoot
-+      cargoRoot
-       ;
--    hash = "sha256-aEk+K9dWwgkiE7Wx2J+rF3JLQ5deTqRm2sfFSphyALY=";
-+    hash = "sha256-0ZdjkQfOotd/Clxc/g14kYgAh4bUcKaa1+YVIgGydoI=";
-   };
- 
-   nativeBuildInputs = [
-@@ -57,9 +62,16 @@ buildPythonPackage (finalAttrs: {
-   ++ pyiceberg.optional-dependencies.pyarrow
-   ++ pyiceberg.optional-dependencies.sql-sqlite;
- 
-+  disabledTestPaths = [
-+    # Segfaults: the bundled `datafusion-ffi` 53.x is ABI-incompatible with the
-+    # packaged `datafusion` 54.x
-+    # https://github.com/apache/datafusion/issues/17374
-+    "tests/test_datafusion_table_provider.py"
-+  ];
-+
-   disabledTests = [
--    # AttributeError: 'function' object has no attribute 'cache_clear'
--    "test_read_manifest_entry"
-+    # Same `datafusion-ffi` ABI mismatch as above
-+    "test_cdc_write_and_read_via_datafusion"
+-  disabledTests = [
+-    # these tests are incompatible with arrow 17
+-    "test_make_point"
+-    "test_point_with_offset"
+-    "test_linestring_with_offset"
+-    "test_polygon_with_offset"
+-    "test_multipoint_with_offset"
+-    "test_multilinestring_with_offset"
+-    "test_multipolygon_with_offset"
+-    "test_multipolygon_with_offset_nonempty_inner_lists"
+-    "test_interleaved_multipolygon_with_offset"
+-    "test_readpyogrio_table_gpkg"
+-    "test_geometry_type_basic"
++  build-system = [
++    setuptools
++    setuptools-scm
    ];
  
-   # Circular dependency on pyiceberg
+   dependencies = [
+     geoarrow-c
++    geoarrow-types
+     pyarrow
+     pyarrow-hotfix
+   ];
+ 
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  pythonImportsCheck = [ "geoarrow.pyarrow" ];
+ 
+-  checkInputs = [
+-    geoarrow-types
++  nativeCheckInputs = [
++    geopandas
+     numpy
+     pandas
+-    geopandas
+     pyogrio
+     pyproj
++    pytestCheckHook
+   ];
+ 
+-  pythonImportsCheck = [ "geoarrow.pyarrow" ];
++  disabledTests = [
++    # these tests are incompatible with arrow 17
++    "test_make_point"
++    "test_point_with_offset"
++    "test_linestring_with_offset"
++    "test_polygon_with_offset"
++    "test_multipoint_with_offset"
++    "test_multilinestring_with_offset"
++    "test_multipolygon_with_offset"
++    "test_multipolygon_with_offset_nonempty_inner_lists"
++    "test_interleaved_multipolygon_with_offset"
++    "test_readpyogrio_table_gpkg"
++    "test_geometry_type_basic"
++  ];
+ 
+   meta = {
+     description = "PyArrow implementation of geospatial data types";
+@@ -75,4 +83,4 @@ buildPythonPackage rec {
+     ];
+     teams = [ lib.teams.geospatial ];
+   };
+-}
++})
