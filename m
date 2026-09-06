@@ -1,15 +1,15 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stp: 2.3.4 -> 2.4.1
-Date: Sun, 06 Sep 2026 04:26:13 +0000
-Message-ID: <557496.closed.1788668773@nixpkgs.nixlore.dev>
-In-Reply-To: <557496@nixpkgs.nixlore.dev>
-References: <557496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] klee: fix build, llvmPackages_18 -> llvmPackages_19
+Date: Sun, 06 Sep 2026 04:30:18 +0000
+Message-ID: <557509.merged.1788669018@nixpkgs.nixlore.dev>
+In-Reply-To: <557509@nixpkgs.nixlore.dev>
+References: <557509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557509
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 3d1a5507b243812f8ab297e676a09fc8b7f2be04.
