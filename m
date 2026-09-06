@@ -1,19 +1,19 @@
-From: "parthiv-krishna" <parthiv-krishna@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.1.2 -> 2.2.0
-Date: Sun, 06 Sep 2026 16:19:43 +0000
-Message-ID: <560419.r5125918250@nixpkgs.nixlore.dev>
-In-Reply-To: <560419@nixpkgs.nixlore.dev>
-References: <560419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.tika: migrate to pyproject
+Date: Sun, 06 Sep 2026 16:21:29 +0000
+Message-ID: <560555.r5125921987@nixpkgs.nixlore.dev>
+In-Reply-To: <560555@nixpkgs.nixlore.dev>
+References: <560555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560419#pullrequestreview-5125918250
-X-GitHub-Login: parthiv-krishna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560555#pullrequestreview-5125921987
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-@NixOS/nixpkgs-merge-bot merge
+Thanks, looks good as it builds
 
-Reviewed-by: parthiv-krishna <parthiv-krishna@users.noreply.github.com>
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
