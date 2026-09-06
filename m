@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-08-23 -> 0-unstable-2026-09-04
-Date: Sun, 06 Sep 2026 13:34:39 +0000
-Message-ID: <560001.c5559568122@nixpkgs.nixlore.dev>
-In-Reply-To: <560001@nixpkgs.nixlore.dev>
-References: <560001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.melondsds: 0-unstable-2026-03-03 -> 0-unstable-2026-08-22
+Date: Sun, 06 Sep 2026 13:34:40 +0000
+Message-ID: <560018.c5559568203@nixpkgs.nixlore.dev>
+In-Reply-To: <560018@nixpkgs.nixlore.dev>
+References: <560018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560001#issuecomment-5559568122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560018#issuecomment-5559568203
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
