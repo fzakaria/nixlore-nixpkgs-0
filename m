@@ -1,15 +1,41 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] coreutils: enable the "arch" program (#555317)
-Date: Sun, 06 Sep 2026 08:51:57 +0000
-Message-ID: <560469.patch.d7ffe9b2760b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] imagemagick: 7.1.2-30 -> 7.1.2-31
+Date: Sun, 06 Sep 2026 08:51:58 +0000
+Message-ID: <560469.patch.04ade2a47a9f@nixpkgs.nixlore.dev>
 In-Reply-To: <560469@nixpkgs.nixlore.dev>
 References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/d7ffe9b2760b8f98f85e7d01b8e61fbc98e7ae0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/04ade2a47a9f5d343134a6036b97f41791a2c93f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit d7ffe9b2760b8f98f85e7d01b8e61fbc98e7ae0e is a merge and has no patch of its own.]
+Diff: https://github.com/ImageMagick/ImageMagick/compare/7.1.2-30...7.1.2-31
+
+Changelog: https://github.com/ImageMagick/Website/blob/main/docs/changelog/index.md
+---
+ pkgs/by-name/im/imagemagick/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/im/imagemagick/package.nix b/pkgs/by-name/im/imagemagick/package.nix
+index bcc57759e77b..d300440eb84f 100644
+--- a/pkgs/by-name/im/imagemagick/package.nix
++++ b/pkgs/by-name/im/imagemagick/package.nix
+@@ -69,13 +69,13 @@ assert libraqmSupport -> freetypeSupport;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "imagemagick";
+-  version = "7.1.2-30";
++  version = "7.1.2-31";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick";
+     tag = finalAttrs.version;
+-    hash = "sha256-s2MC/14rNfbuOTI7xVNqr+YN2MobZ/EMnq0hxkJVAj8=";
++    hash = "sha256-RQpvpWSEMIIGIDLk5X9BwsWgD0AKPBgJ2m9dSipq8Lc=";
+   };
+ 
+   outputs = [
