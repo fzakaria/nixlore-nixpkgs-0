@@ -1,44 +1,30 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] dwl: add patches input
-Date: Sun, 06 Sep 2026 05:27:35 +0000
-Message-ID: <560426.patch.3f458184f883@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] dwl: add ar4m1s to maintainers
+Date: Sun, 06 Sep 2026 05:27:36 +0000
+Message-ID: <560426.patch.75dcf96fe958@nixpkgs.nixlore.dev>
 In-Reply-To: <560426@nixpkgs.nixlore.dev>
 References: <560426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560426/commits/3f458184f88301189071f380260b1c8ccb9c2d58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560426/commits/75dcf96fe95862c7b4bacc775a69aebd505e09e1
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dw/dwl/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/dw/dwl/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
-index af2ab218cb93..f3e5ac5a07f3 100644
+index f3e5ac5a07f3..eb5a5256614b 100644
 --- a/pkgs/by-name/dw/dwl/package.nix
 +++ b/pkgs/by-name/dw/dwl/package.nix
-@@ -22,6 +22,7 @@
-   enableXWayland ? true,
-   # Configurable options
-   configH ? null,
-+  patches ? [ ],
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -40,6 +41,8 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-PYBOi/A9n1611XBEaZW9PolSfjwe1KWoI2VbVrS2s0Q=";
-   };
- 
-+  inherit patches;
-+
-   postPatch =
-     let
-       configFile =
-@@ -121,4 +124,3 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -119,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       evanwporter
+       miniharinn
++      ar4m1s
+     ];
+     inherit (wayland.meta) platforms;
      mainProgram = "dwl";
-   };
- })
--# TODO: custom patches from upstream website
