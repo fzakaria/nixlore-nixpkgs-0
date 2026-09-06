@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "amadejkastelic" <amadejkastelic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoist-cli: 3.3.2 -> 5.2.1
-Date: Sun, 06 Sep 2026 10:07:03 +0000
-Message-ID: <560145.merged.1788689223@nixpkgs.nixlore.dev>
-In-Reply-To: <560145@nixpkgs.nixlore.dev>
-References: <560145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folo: 1.12.0 -> 1.13.0
+Date: Sun, 06 Sep 2026 10:38:42 +0000
+Message-ID: <560108.r5125071661@nixpkgs.nixlore.dev>
+In-Reply-To: <560108@nixpkgs.nixlore.dev>
+References: <560108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560145
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560108#pullrequestreview-5125071661
+X-GitHub-Login: amadejkastelic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9133f5bbf061528a67f25a52ff337cf4552b6466.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: amadejkastelic <amadejkastelic@users.noreply.github.com>
