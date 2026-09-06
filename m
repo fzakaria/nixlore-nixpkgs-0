@@ -1,44 +1,84 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] opencolorio: fix tests with yaml-cpp 0.9.0
-Date: Sun, 06 Sep 2026 16:10:26 +0000
-Message-ID: <560590.patch.9a700d1043fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Sun, 06 Sep 2026 16:10:27 +0000
+Message-ID: <560590.patch.cc677c6fab25@nixpkgs.nixlore.dev>
 In-Reply-To: <560590@nixpkgs.nixlore.dev>
 References: <560590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590/commits/9a700d1043fbb5f5f9e90cf0748a79f4a166e3fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590/commits/cc677c6fab25e386bb8333d91435302efbbc1975
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-some of the tests produce invalid yaml, which is rejected by yaml-cpp
-0.9.0. accordingly, we replace it with some of the correct syntax for
-a multiline array.
-
-Co-authored-by: OPNA2608 <opna2608@protonmail.com>
+changelog: https://github.com/jbeder/yaml-cpp/releases/tag/yaml-cpp-0.9.0
+diff: https://github.com/jbeder/yaml-cpp/compare/0.8.0...yaml-cpp-0.9.0
 ---
- pkgs/by-name/op/opencolorio/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/ya/yaml-cpp/package.nix | 28 ++++++----------------------
+ 1 file changed, 6 insertions(+), 22 deletions(-)
 
-diff --git a/pkgs/by-name/op/opencolorio/package.nix b/pkgs/by-name/op/opencolorio/package.nix
-index a18f3a0f3843..2d745ca4cdba 100644
---- a/pkgs/by-name/op/opencolorio/package.nix
-+++ b/pkgs/by-name/op/opencolorio/package.nix
-@@ -32,7 +32,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-b4tdQ9VH9M7hAD5Uuxu4QKwwpaVwroj/Bvg+Zsy0M1M=";
+diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
+index 284372846afb..bc9fbeac2c6b 100644
+--- a/pkgs/by-name/ya/yaml-cpp/package.nix
++++ b/pkgs/by-name/ya/yaml-cpp/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   gitUpdater,
+   cmake,
+   static ? stdenv.hostPlatform.isStatic,
+@@ -10,30 +9,15 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "yaml-cpp";
+-  version = "0.8.0";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jbeder";
+     repo = "yaml-cpp";
+-    rev = finalAttrs.version;
+-    hash = "sha256-J87oS6Az1/vNdyXu3L7KmUGWzU0IAkGrGMUUha+xDXI=";
++    tag = "yaml-cpp-${finalAttrs.version}";
++    hash = "sha256-+FOsPQY44h1g9tEw3O281LkiYKXdW2jnFKw+oTRkhGw=";
    };
  
--  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+  # This test produces an invalid multi-line array in YAML, which is rejected
-+  # by yaml-cpp 0.9.0.
-+  # https://github.com/AcademySoftwareFoundation/OpenColorIO/issues/2340
-+  postPatch = ''
-+    substituteInPlace tests/cpu/Config_tests.cpp --replace-fail \
-+      'inactive_colorspaces: [cs1\t\n   \n,   \ncs2]\n' \
-+      'inactive_colorspaces: [cs1\t\n   \n  ,   \n  cs2]\n'
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     # these tests don't like being run headless on darwin. no builtin
-     # way of skipping tests so this is what we're reduced to.
-     substituteInPlace tests/cpu/Config_tests.cpp \
+-  patches = [
+-    (fetchpatch {
+-      name = "yaml-cpp-fix-cmake-4.patch";
+-      url = "https://github.com/jbeder/yaml-cpp/commit/c2680200486572baf8221ba052ef50b58ecd816e.patch";
+-      hash = "sha256-1kXRa+xrAbLEhcJxNV1oGHPmayj1RNIe6dDWXZA3mUA=";
+-    })
+-    # Fix build with gcc15
+-    # https://github.com/jbeder/yaml-cpp/pull/1310
+-    (fetchpatch {
+-      name = "yaml-cpp-add-include-cstdint-gcc15.patch";
+-      url = "https://github.com/jbeder/yaml-cpp/commit/7b469b4220f96fb3d036cf68cd7bd30bd39e61d2.patch";
+-      hash = "sha256-4Mua6cYD8UR+fJfFeu0fdYVFprsiuF89HvbaTByz9nI=";
+-    })
+-  ];
+-
+   strictDeps = true;
+ 
+   nativeBuildInputs = [
+@@ -41,14 +25,14 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   cmakeFlags = [
+-    "-DYAML_CPP_BUILD_TOOLS=false"
++    (lib.cmakeBool "YAML_CPP_BUILD_TESTS" finalAttrs.finalPackage.doCheck)
++    (lib.cmakeBool "YAML_CPP_BUILD_TOOLS" false)
+     (lib.cmakeBool "YAML_BUILD_SHARED_LIBS" (!static))
+-    "-DINSTALL_GTEST=false"
+   ];
+ 
+   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+ 
+-  passthru.updateScript = gitUpdater { };
++  passthru.updateScript = gitUpdater { rev-prefix = "yaml-cpp-"; };
+ 
+   meta = {
+     description = "YAML parser and emitter for C++";
