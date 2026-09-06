@@ -1,92 +1,49 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "juli0604" <juli0604@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ags_1: migrate to typescript 7
-Date: Sun, 06 Sep 2026 18:54:42 +0000
-Message-ID: <560643.patch.38eaafbf2905@nixpkgs.nixlore.dev>
-In-Reply-To: <560643@nixpkgs.nixlore.dev>
-References: <560643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre-web: 0.6.26-unstable-2026-03-01 -> 0.6.27
+Date: Sun, 06 Sep 2026 18:56:20 +0000
+Message-ID: <560644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560643/commits/38eaafbf2905b409a9e23eb70d8b646f187aeea1
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560644
+X-GitHub-Login: juli0604
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/ags_1/package.nix | 10 ++++++++--
- pkgs/by-name/ag/ags_1/ts7.patch   | 27 +++++++++++++++++++++++++++
- 2 files changed, 35 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/ag/ags_1/ts7.patch
+Superseeds #499182
 
-diff --git a/pkgs/by-name/ag/ags_1/package.nix b/pkgs/by-name/ag/ags_1/package.nix
-index a85aa32ad2e9..0255979c6b5d 100644
---- a/pkgs/by-name/ag/ags_1/package.nix
-+++ b/pkgs/by-name/ag/ags_1/package.nix
-@@ -14,7 +14,7 @@
-   libsoup_3,
-   networkmanager,
-   upower,
--  typescript_5,
-+  typescript_7,
-   wrapGAppsHook3,
-   linux-pam,
-   nix-update-script,
-@@ -42,7 +42,7 @@ buildNpmPackage (finalAttrs: {
-     pkg-config
-     gjs
-     gobject-introspection
--    typescript_5
-+    typescript_7
-     wrapGAppsHook3
-   ];
- 
-@@ -62,10 +62,16 @@ buildNpmPackage (finalAttrs: {
-   patches = [
-     # Workaround for TypeScript 5.9: https://github.com/Aylur/ags/issues/725#issuecomment-3070009695
-     ./ts59.patch
-+    # Workaround for TypeScript 7
-+    ./ts7.patch
-   ];
- 
-   postPatch = ''
-     chmod u+x ./post_install.sh && patchShebangs ./post_install.sh
-+
-+    # JS ERROR: TypeError: Repository.prepend_search_path is not a function
-+    substituteInPlace src/com.github.Aylur.ags.js.in \
-+      --replace-fail "Repository.prepend" "Repository.dup_default().prepend"
-   '';
- 
-   passthru.updateScript = nix-update-script { };
-diff --git a/pkgs/by-name/ag/ags_1/ts7.patch b/pkgs/by-name/ag/ags_1/ts7.patch
-new file mode 100644
-index 000000000000..37950d41e439
---- /dev/null
-+++ b/pkgs/by-name/ag/ags_1/ts7.patch
-@@ -0,0 +1,27 @@
-+diff --git a/tsconfig.json b/tsconfig.json
-+index 7f3406d..f03a43a 100644
-+--- a/tsconfig.json
-++++ b/tsconfig.json
-+@@ -9,11 +9,20 @@
-+         "checkJs": false,
-+         "outDir": "_build/tsc-out",
-+         "strict": true,
-+-        "moduleResolution": "node",
-+-        "baseUrl": ".",
-++        "rootDir": "./src",
-+         "typeRoots": [
-+             "./node_modules/@girs"
-+         ],
-++        "types": [
-++            "cairo-1.0",
-++            "dbusmenugtk3-0.4",
-++            "gjs",
-++            "gtk-3.0",
-++            "gvc-1.0",
-++            "nm-1.0",
-++            "notify-0.7",
-++            "soup-3.0"
-++        ],
-+         "skipLibCheck": true,
-+         "forceConsistentCasingInFileNames": true
-+     },
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560644
+base-commit: 2d5c532e87e6bce697d90caa98b5bb0a18a204cd
