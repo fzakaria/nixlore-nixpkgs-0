@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] node-red: 4.1.13 -> 4.1.14
-Date: Sun, 06 Sep 2026 16:14:57 +0000
-Message-ID: <560270.merged.1788711297@nixpkgs.nixlore.dev>
-In-Reply-To: <560270@nixpkgs.nixlore.dev>
-References: <560270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/32] home-assistant: 2026.9.0 -> 2026.9.1
+Date: Sun, 06 Sep 2026 16:18:25 +0000
+Message-ID: <560380.rc3944542118@nixpkgs.nixlore.dev>
+In-Reply-To: <560380.rc3944463470@nixpkgs.nixlore.dev>
+References: <560380@nixpkgs.nixlore.dev> <560380.rc3944463470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560270
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560380#discussion_r3944542118
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1d086399e50cbfadc963300157e4610d0d49ffaf.
+> diff --git a/pkgs/development/python-modules/openccu-loom-client/default.nix b/pkgs/development/python-modules/openccu-loom-client/default.nix
+> @@ -3,43 +3,45 @@
+>    aiohttp,
+>    buildPythonPackage,
+>    fetchFromGitHub,
+> +  gitMinimal,
+>    lib,
+> -  openccu-loom-types,
+
+Mind adding a commit for that?
