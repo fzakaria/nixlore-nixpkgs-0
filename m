@@ -1,47 +1,24 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] pfetch: use `finalAttrs` pattern
-Date: Sun, 06 Sep 2026 18:49:29 +0000
-Message-ID: <560636.c5561374542@nixpkgs.nixlore.dev>
-In-Reply-To: <560636@nixpkgs.nixlore.dev>
-References: <560636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kimai: 2.61.0 -> 2.62.0
+Date: Sun, 06 Sep 2026 18:50:36 +0000
+Message-ID: <560640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560636#issuecomment-5561374542
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560640
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #542449.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 560636`
-Commit: [`3e122e27ae643980b00f3aa34f3263ecf5922795`](https://github.com/NixOS/nixpkgs/commit/3e122e27ae643980b00f3aa34f3263ecf5922795) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3e122e27ae643980b00f3aa34f3263ecf5922795..pull/560636/head))
-Merge: [`a77d529337989d26b66533400e64ca8f55317e73`](https://github.com/NixOS/nixpkgs/commit/a77d529337989d26b66533400e64ca8f55317e73)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/34052665322/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pfetch
-- pfetch-rs
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pfetch
-- pfetch-rs
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- pfetch
-- pfetch-rs
+GitHub: https://github.com/NixOS/nixpkgs/pull/560640
+base-commit: ceb0250929c38373eb37a5cfd9a80521df266ce0
