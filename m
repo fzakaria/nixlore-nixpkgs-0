@@ -1,135 +1,34 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.geoarrow-pyarrow: cleanup, fix
-Date: Sun, 06 Sep 2026 09:34:57 +0000
-Message-ID: <560480.patch.23bb119e6996@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.daft: skip failing tests
+Date: Sun, 06 Sep 2026 09:34:58 +0000
+Message-ID: <560480.patch.496135e87759@nixpkgs.nixlore.dev>
 In-Reply-To: <560480@nixpkgs.nixlore.dev>
 References: <560480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560480/commits/23bb119e6996ee1d64d67518d7db1acdf511198e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560480/commits/496135e87759580699fb127ce2a979ec2e477c1b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../geoarrow-pyarrow/default.nix              | 68 +++++++++++--------
- 1 file changed, 38 insertions(+), 30 deletions(-)
+ pkgs/development/python-modules/daft/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/geoarrow-pyarrow/default.nix b/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
-index e3017464cafe..d77398ec5d0e 100644
---- a/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
-+++ b/pkgs/development/python-modules/geoarrow-pyarrow/default.nix
-@@ -2,69 +2,77 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pytestCheckHook,
+diff --git a/pkgs/development/python-modules/daft/default.nix b/pkgs/development/python-modules/daft/default.nix
+index cec8eaf178e0..4dad1111c206 100644
+--- a/pkgs/development/python-modules/daft/default.nix
++++ b/pkgs/development/python-modules/daft/default.nix
+@@ -346,6 +346,11 @@ buildPythonPackage (finalAttrs: {
+     "test_download_with_none" # None vs nan
+     "test_from_pandas_roundtrip" # Timestamp[us] vs Timestamp[ns]
+     "test_infer_from_type" # issubclass() arg 1 must be a class (numpy_ndarray_int)
 +
-+  # build-system
-+  setuptools,
-+  setuptools-scm,
-+
-+  # dependencies
-   geoarrow-c,
-+  geoarrow-types,
-   pyarrow,
-   pyarrow-hotfix,
-+
-+  # tests
-+  geopandas,
-   numpy,
-   pandas,
--  geoarrow-types,
--  geopandas,
-   pyogrio,
-   pyproj,
--  setuptools-scm,
-+  pytestCheckHook,
- }:
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "geoarrow-pyarrow";
-   version = "0.3.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     repo = "geoarrow-python";
-     owner = "geoarrow";
--    tag = "geoarrow-types-${version}";
-+    tag = "geoarrow-types-${finalAttrs.version}";
-     hash = "sha256-ciElwh94ukFyFdOBuQWyOUVpn4jBM1RKfxiBCcM+nmE=";
-   };
- 
--  sourceRoot = "${src.name}/geoarrow-pyarrow";
--
--  build-system = [ setuptools-scm ];
-+  sourceRoot = "${finalAttrs.src.name}/geoarrow-pyarrow";
- 
--  disabledTests = [
--    # these tests are incompatible with arrow 17
--    "test_make_point"
--    "test_point_with_offset"
--    "test_linestring_with_offset"
--    "test_polygon_with_offset"
--    "test_multipoint_with_offset"
--    "test_multilinestring_with_offset"
--    "test_multipolygon_with_offset"
--    "test_multipolygon_with_offset_nonempty_inner_lists"
--    "test_interleaved_multipolygon_with_offset"
--    "test_readpyogrio_table_gpkg"
--    "test_geometry_type_basic"
-+  build-system = [
-+    setuptools
-+    setuptools-scm
++    # Regression from the pyiceberg 0.12.0 bump: https://github.com/NixOS/nixpkgs/pull/560480
++    #   AssertionError: assert result is None
++    "test_type_promotion_float_to_double"
++    "test_type_promotion_int_to_long"
    ];
  
-   dependencies = [
-     geoarrow-c
-+    geoarrow-types
-     pyarrow
-     pyarrow-hotfix
-   ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ];
-+  pythonImportsCheck = [ "geoarrow.pyarrow" ];
- 
--  checkInputs = [
--    geoarrow-types
-+  nativeCheckInputs = [
-+    geopandas
-     numpy
-     pandas
--    geopandas
-     pyogrio
-     pyproj
-+    pytestCheckHook
-   ];
- 
--  pythonImportsCheck = [ "geoarrow.pyarrow" ];
-+  disabledTests = [
-+    # these tests are incompatible with arrow 17
-+    "test_make_point"
-+    "test_point_with_offset"
-+    "test_linestring_with_offset"
-+    "test_polygon_with_offset"
-+    "test_multipoint_with_offset"
-+    "test_multilinestring_with_offset"
-+    "test_multipolygon_with_offset"
-+    "test_multipolygon_with_offset_nonempty_inner_lists"
-+    "test_interleaved_multipolygon_with_offset"
-+    "test_readpyogrio_table_gpkg"
-+    "test_geometry_type_basic"
-+  ];
- 
-   meta = {
-     description = "PyArrow implementation of geospatial data types";
-@@ -75,4 +83,4 @@ buildPythonPackage rec {
-     ];
-     teams = [ lib.teams.geospatial ];
-   };
--}
-+})
+   pythonImportsCheck = [ "daft" ];
