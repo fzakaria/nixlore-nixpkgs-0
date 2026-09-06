@@ -1,123 +1,57 @@
-From: "VykosMolt" <illjaesterhazy@gmail.com>
+From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/supplicant: order handoffs from catch-all instances
-Date: Sun, 06 Sep 2026 19:53:07 +0000
-Message-ID: <560660.patch.ea9e543dbaf5@nixpkgs.nixlore.dev>
-In-Reply-To: <560660@nixpkgs.nixlore.dev>
-References: <560660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/containers: apply localMacAddress to extra veths
+Date: Sun, 06 Sep 2026 19:54:20 +0000
+Message-ID: <560661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560660/commits/ea9e543dbaf56f4a9b51c9425bbe83b30c8f304f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560661
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stop matching WLAN and LAN instances before starting a named interface
-assignment. Updating udev Wants alone leaves an existing catch-all running,
-and a shared control socket requires the old process to stop before its
-replacement starts.
+The container init script only sets the MAC address of the main interface, so `localMacAddress` on `extraVeths` was accepted but ignored and the veth kept a random address. The script now sets the address for extra veths too, before bringing the link up.
 
-Extend the existing VM test with live handoffs in both directions, shared
-control socket readiness, active-interface enablement, and replay without
-restarting an instance that is still needed.
+Fixes #531758.
 
-Assisted-by: Codex (GPT-6)
+The existing extra-veth VM test now sets `localMacAddress` on one veth and checks it inside the container. It fails on the current module and passes with the fix, on x86_64-linux with sandboxing.
+
+Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Codex for wording.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
+
 ---
- .../services/networking/supplicant.nix        | 16 ++++++++-
- nixos/tests/supplicant.nix                    | 35 +++++++++++++++++++
- 2 files changed, 50 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/supplicant.nix b/nixos/modules/services/networking/supplicant.nix
-index cdfa057fa8e1..7100e4d0f1f2 100644
---- a/nixos/modules/services/networking/supplicant.nix
-+++ b/nixos/modules/services/networking/supplicant.nix
-@@ -43,6 +43,18 @@ let
-         )
-         ++ optional (suppl.bridge != "") (subsystemDevice suppl.bridge);
- 
-+      fallbackUnits = optionals (iface != "WLAN" && iface != "LAN" && iface != "DBUS") (
-+        concatMap (
-+          interface:
-+          map (fallback: "${serviceName fallback}${utils.escapeSystemdPath interface}.service") (
-+            filter (fallback: hasAttr fallback cfg) [
-+              "WLAN"
-+              "LAN"
-+            ]
-+          )
-+        ) (splitString " " iface)
-+      );
-+
-       ifaceArg = concatStringsSep " -N " (map (i: "-i${i}") (splitString " " iface));
-       driverArg = optionalString (suppl.driver != null) "-D${suppl.driver}";
-       bridgeArg = optionalString (suppl.bridge != "") "-b${suppl.bridge}";
-@@ -67,7 +79,9 @@ let
-       wantedBy = optionals (iface != "WLAN" && iface != "LAN") ([ "multi-user.target" ] ++ deps);
-       wants = [ "network.target" ];
-       bindsTo = deps;
--      after = deps;
-+      # Stop the catch-all for each interface before a named supplicant starts.
-+      conflicts = fallbackUnits;
-+      after = deps ++ fallbackUnits;
-       before = [ "network.target" ];
- 
-       path = [ pkgs.coreutils ];
-diff --git a/nixos/tests/supplicant.nix b/nixos/tests/supplicant.nix
-index b44d20c1a6ad..ad6fade4ae1b 100644
---- a/nixos/tests/supplicant.nix
-+++ b/nixos/tests/supplicant.nix
-@@ -3,6 +3,7 @@ let
-   wired = {
-     driver = "wired";
-     extraConf = "ap_scan=0";
-+    userControlled.enable = true;
-   };
- in
- {
-@@ -11,6 +12,12 @@ in
- 
-   nodes.machine = {
-     networking.supplicant.LAN = wired;
-+    # The patched supplicant uses client sockets to check an existing control socket.
-+    systemd.tmpfiles.rules = [ "d /run/wpa_supplicant/client 0700 root root -" ];
-+    specialisation = {
-+      explicit.configuration.networking.supplicant.eth1 = wired;
-+      withoutSupplicant.configuration.networking.supplicant = lib.mkForce { };
-+    };
-   };
- 
-   nodes.predictable = {
-@@ -41,6 +48,34 @@ in
-     machine.succeed("systemctl restart supplicant-udev-trigger.service")
-     # Triggering the uevent does not wait for systemd to queue the start job.
-     machine.wait_until_succeeds("systemctl is-active supplicant-lan@eth1.service")
-+    machine.wait_until_succeeds("wpa_cli -s /tmp -p /run/wpa_supplicant -i eth1 ping | grep -Fx PONG")
-+
-+    # A new explicit assignment must retire the already running catch-all,
-+    # even though its template remains configured for the other interfaces.
-+    machine.succeed("/run/booted-system/specialisation/explicit/bin/switch-to-configuration test")
-+    machine.wait_for_unit("supplicant-eth1.service")
-+    machine.wait_until_succeeds("test $(systemctl is-active supplicant-lan@eth1.service) = inactive")
-+    machine.wait_until_succeeds("wpa_cli -s /tmp -p /run/wpa_supplicant -i eth1 ping | grep -Fx PONG")
-+    machine.succeed("udevadm info --query=property /sys/class/net/eth1 | grep '^SYSTEMD_WANTS=' | grep -F 'supplicant-eth1.service'")
-+
-+    # Removing the explicit assignment restores the catch-all instance.
-+    machine.succeed("/run/booted-system/bin/switch-to-configuration test")
-+    machine.wait_until_succeeds("systemctl is-active supplicant-lan@eth1.service")
-+    machine.fail("systemctl is-active supplicant-eth1.service")
-+    machine.wait_until_succeeds("wpa_cli -s /tmp -p /run/wpa_supplicant -i eth1 ping | grep -Fx PONG")
-+
-+    # Replaying unchanged rules must keep a still-needed instance running.
-+    main_pid = machine.succeed("systemctl show --property=MainPID --value supplicant-lan@eth1.service")
-+    machine.succeed("systemctl restart supplicant-udev-trigger.service", "udevadm settle")
-+    machine.wait_until_succeeds("systemctl is-active supplicant-lan@eth1.service")
-+    assert main_pid == machine.succeed("systemctl show --property=MainPID --value supplicant-lan@eth1.service")
-+
-+    # Enabling the catch-all after boot must also start it for an active NIC.
-+    machine.succeed("/run/booted-system/specialisation/withoutSupplicant/bin/switch-to-configuration test")
-+    machine.fail("systemctl is-active supplicant-lan@eth1.service")
-+    machine.wait_for_unit("sys-subsystem-net-devices-eth1.device")
-+    machine.succeed("/run/booted-system/bin/switch-to-configuration test")
-+    machine.wait_until_succeeds("systemctl is-active supplicant-lan@eth1.service")
- 
-     # Renamed wired interfaces must still receive their own instance.
-     predictable.wait_for_unit("multi-user.target")
+GitHub: https://github.com/NixOS/nixpkgs/pull/560661
+base-commit: c1ca1da56d3161427cbfce38da55c584b8a02c3c
