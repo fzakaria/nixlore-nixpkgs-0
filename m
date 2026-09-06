@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: 0.8.2 -> 0.9.0
-Date: Sun, 06 Sep 2026 08:31:00 +0000
-Message-ID: <560396.merged.1788683460@nixpkgs.nixlore.dev>
-In-Reply-To: <560396@nixpkgs.nixlore.dev>
-References: <560396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grpc-health-probe: 0.4.56 -> 0.4.57
+Date: Sun, 06 Sep 2026 08:32:54 +0000
+Message-ID: <560378.merged.1788683574@nixpkgs.nixlore.dev>
+In-Reply-To: <560378@nixpkgs.nixlore.dev>
+References: <560378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560396
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560378
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b793656c709c93160363c580900b23ee33d0eba6.
+Merged into master as e1c12ac379cc064ff591b813fc120b64ae87b77a.
