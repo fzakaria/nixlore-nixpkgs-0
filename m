@@ -1,30 +1,57 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.23.2 -> 0.23.4
-Date: Sun, 06 Sep 2026 20:26:34 +0000
-Message-ID: <560403.c5561950202@nixpkgs.nixlore.dev>
-In-Reply-To: <560403@nixpkgs.nixlore.dev>
-References: <560403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llama-index-embeddings-ollama: 0.9.0 -> 0.10.0
+Date: Sun, 06 Sep 2026 20:31:12 +0000
+Message-ID: <560513.c5561976806@nixpkgs.nixlore.dev>
+In-Reply-To: <560513@nixpkgs.nixlore.dev>
+References: <560513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560403#issuecomment-5561950202
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560513#issuecomment-5561976806
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JarvisCraft wants to merge this PR.
+## :x: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 560513`
+Commit: [`9612dabcad879283c5e6fdb91b23b2c450260790`](https://github.com/NixOS/nixpkgs/commit/9612dabcad879283c5e6fdb91b23b2c450260790) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9612dabcad879283c5e6fdb91b23b2c450260790..pull/560513/head))
+Merge: [`72b8b2f661702459f6532dad91e60d7c3dcfa908`](https://github.com/NixOS/nixpkgs/commit/72b8b2f661702459f6532dad91e60d7c3dcfa908)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34056613259/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- paperless-ngx
+- python313Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-ollama
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- paperless-ngx
+- python313Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-ollama
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- paperless-ngx
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.llama-index-embeddings-ollama
+- python314Packages.llama-index-embeddings-ollama
