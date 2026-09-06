@@ -1,15 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vanguards: init module
-Date: Sun, 06 Sep 2026 18:21:10 +0000
-Message-ID: <560578.closed.1788718870@nixpkgs.nixlore.dev>
-In-Reply-To: <560578@nixpkgs.nixlore.dev>
-References: <560578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Sun, 06 Sep 2026 18:22:44 +0000
+Message-ID: <560590.rc3944858462@nixpkgs.nixlore.dev>
+In-Reply-To: <560590.rc3944809794@nixpkgs.nixlore.dev>
+References: <560590@nixpkgs.nixlore.dev> <560590.rc3944809794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560578
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944858462
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
+> @@ -2,38 +2,22 @@
+> [...]
+> +  version = "0.9.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "jbeder";
+>      repo = "yaml-cpp";
+> -    rev = finalAttrs.version;
+> -    hash = "sha256-J87oS6Az1/vNdyXu3L7KmUGWzU0IAkGrGMUUha+xDXI=";
+> +    rev = "yaml-cpp-${finalAttrs.version}";
+
+Oh, thanks! :green_heart:
