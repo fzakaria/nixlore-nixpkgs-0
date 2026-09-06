@@ -1,22 +1,15 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "willfish" <willfish@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tirith: 0.3.3 -> 0.4.1
-Date: Sun, 06 Sep 2026 16:06:34 +0000
-Message-ID: <559243.c5560451037@nixpkgs.nixlore.dev>
-In-Reply-To: <559243@nixpkgs.nixlore.dev>
-References: <559243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forte: init at 1.1.0
+Date: Sun, 06 Sep 2026 17:10:14 +0000
+Message-ID: <559180.c5560813734@nixpkgs.nixlore.dev>
+In-Reply-To: <559180@nixpkgs.nixlore.dev>
+References: <559180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559243#issuecomment-5560451037
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559180#issuecomment-5560813734
+X-GitHub-Login: willfish
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The updateScript is not needed, it already updates automatically when possible, in this case it just wasnt because the build failed with the current setup. 
-
-The entire PR description looks like it was written by AI, so im not sure how much ownership you are able to claim about this PR overall. 
-It also has some bits that seem on first glance to be unneeded.
-
-Also the PR is a draft, so it cant be merged. 
-
-Im making my own PR for those reasons, its faster for me now that i have time.
+@SuperSandro2000 sorry to ping. Are you okay to have a look at this? I noticed you've been active in Wails (forte is a Wails-based radio player).
