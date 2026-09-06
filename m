@@ -1,13 +1,13 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torrserver: 143 -> 144.1
-Date: Sun, 06 Sep 2026 13:30:19 +0000
-Message-ID: <560544.c5559543255@nixpkgs.nixlore.dev>
-In-Reply-To: <560544@nixpkgs.nixlore.dev>
-References: <560544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.genesis-plus-gx: 0-unstable-2026-08-21 -> 0-unstable-2026-08-28
+Date: Sun, 06 Sep 2026 13:30:57 +0000
+Message-ID: <560424.c5559546964@nixpkgs.nixlore.dev>
+In-Reply-To: <560424@nixpkgs.nixlore.dev>
+References: <560424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560544#issuecomment-5559543255
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560424#issuecomment-5559546964
+X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
