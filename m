@@ -1,129 +1,70 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] paseo: init at 0.8.0
-Date: Sun, 06 Sep 2026 21:02:47 +0000
-Message-ID: <560691.patch.611156baf1fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] paseo-relay: init at 0-unstable-2026-08-22
+Date: Sun, 06 Sep 2026 21:02:48 +0000
+Message-ID: <560691.patch.96d88391315d@nixpkgs.nixlore.dev>
 In-Reply-To: <560691@nixpkgs.nixlore.dev>
 References: <560691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560691/commits/611156baf1fea50257bb56f3ad442fe06f37dd38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560691/commits/96d88391315de1ac42630cc859ceb297b7bb418c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pa/paseo/package.nix | 104 ++++++++++++++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/pa/paseo/package.nix
+ pkgs/by-name/pa/paseo-relay/package.nix | 45 +++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/pa/paseo-relay/package.nix
 
-diff --git a/pkgs/by-name/pa/paseo/package.nix b/pkgs/by-name/pa/paseo/package.nix
+diff --git a/pkgs/by-name/pa/paseo-relay/package.nix b/pkgs/by-name/pa/paseo-relay/package.nix
 new file mode 100644
-index 000000000000..de8ace4f86c3
+index 000000000000..3664be879be4
 --- /dev/null
-+++ b/pkgs/by-name/pa/paseo/package.nix
-@@ -0,0 +1,104 @@
++++ b/pkgs/by-name/pa/paseo-relay/package.nix
+@@ -0,0 +1,45 @@
 +{
-+  autoPatchelfHook,
-+  buildNpmPackage,
-+  fetchFromGitHub,
++  beamMinimal29Packages,
 +  lib,
-+  libuv,
-+  makeWrapper,
++  fetchFromGitHub,
 +  nix-update-script,
-+  nodejs_22,
-+  python3,
-+  stdenv,
 +}:
-+
-+buildNpmPackage (finalAttrs: {
-+  pname = "paseo";
-+  version = "0.8.0";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
++let
++  beamPackages = beamMinimal29Packages.overrideScope (
++    final: prev: {
++      elixir = final.elixir_1_20;
++    }
++  );
++in
++beamPackages.mixRelease (finalAttrs: {
++  pname = "paseo-relay";
++  version = "0-unstable-2026-08-22";
 +
 +  src = fetchFromGitHub {
 +    owner = "getpaseo";
-+    repo = "paseo";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-zYUj7CGz+i+w0elysbU+Sup+NACsBoIEqCu8WHA24PE=";
++    repo = "paseo-relay";
++    rev = "3fc41c96c8c63f3a7109e832899cc57d473c4531";
++    hash = "sha256-53r3Mz1GCv5Vozbg02YfiGABn8HTvoao5R+4CxTKj3w=";
 +  };
 +
-+  nodejs = nodejs_22;
++  mixFodDeps = beamPackages.fetchMixDeps {
++    pname = "mix-deps-${finalAttrs.pname}";
++    inherit (finalAttrs) src version;
++    hash = "sha256-3J2C4XGqjdM0TYf+Vkv5/AY59tiKLVX81Gxrs9pvKuY=";
++  };
 +
-+  npmDepsHash = "sha256-gDB48rHd0K1VOAblaQlPP4XnKGHI8cAt9S09aRxx6b4=";
-+
-+  npmRebuildFlags = [ "--ignore-scripts" ];
-+
-+  nativeBuildInputs = [
-+    python3
-+    makeWrapper
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    autoPatchelfHook
-+  ];
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-+    libuv
-+    stdenv.cc.cc.lib
-+  ];
-+
-+  dontNpmBuild = true;
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # Rebuild only node-pty (native addon for terminal emulation)
-+    npm rebuild node-pty
-+
-+    npm run build:server
-+    npm run build:daemon-web-ui
-+
-+    runHook postBuild
++  postInstall = ''
++    mv $out/bin/paseo_relay $out/bin/paseo-relay
 +  '';
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    # Compute the daemon's runtime closure by static module-graph tracing
-+    mkdir -p $out/lib/paseo
-+    node scripts/trace-daemon.mjs > daemon-files.txt
-+
-+    while IFS= read -r path; do
-+      [ -z "$path" ] && continue
-+      mkdir -p "$out/lib/paseo/$(dirname "$path")"
-+      cp -a "$path" "$out/lib/paseo/$path"
-+    done < daemon-files.txt
-+
-+    # Root package.json lets node resolve the workspace layout when the
-+    # CLI/server bin starts from $out.
-+    cp package.json $out/lib/paseo/
-+
-+    cp -r packages/server/dist/server/web-ui $out/lib/paseo/packages/server/dist/server/
-+
-+    mkdir -p $out/bin
-+
-+    makeWrapper ${finalAttrs.nodejs}/bin/node $out/bin/paseo-server \
-+      --add-flags "$out/lib/paseo/packages/server/dist/scripts/supervisor-entrypoint.js" \
-+      --set PASEO_NODE_ENV production
-+
-+    makeWrapper ${finalAttrs.nodejs}/bin/node $out/bin/paseo \
-+      --add-flags "$out/lib/paseo/packages/cli/dist/index.js" \
-+      --set NODE_PATH "$out/lib/paseo/node_modules"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
 +
 +  meta = {
-+    description = "Orchestrate multiple coding agents from desktop and mobile";
-+    homepage = "https://github.com/getpaseo/paseo";
-+    changelog = "https://github.com/getpaseo/paseo/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "A distributed, protocol-compatible relay for Paseo";
++    homepage = "https://github.com/getpaseo/paseo-relay";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ adamcstephens ];
-+    mainProgram = "paseo";
++    mainProgram = "paseo-relay";
 +    platforms = lib.platforms.linux ++ lib.platforms.darwin;
 +  };
 +})
