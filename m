@@ -1,17 +1,54 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.huggingface-hub: 1.28.0 -> 1.30.0
-Date: Sun, 06 Sep 2026 15:19:43 +0000
-Message-ID: <559957.c5560187744@nixpkgs.nixlore.dev>
-In-Reply-To: <559957@nixpkgs.nixlore.dev>
-References: <559957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.torchtitan: 0.2.2 -> 0.3.0
+Date: Sun, 06 Sep 2026 15:45:50 +0000
+Message-ID: <559753.c5560334712@nixpkgs.nixlore.dev>
+In-Reply-To: <559753@nixpkgs.nixlore.dev>
+References: <559753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559957#issuecomment-5560187744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559753#issuecomment-5560334712
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the PR. Please, when updating packages, include a link to the related changelog(s) and diffs.
-Put both in the PR description and in the commit message.
-See https://github.com/NixOS/nixpkgs/pull/559512 for an example.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559753`
+Commit: `9d84a06b458c618ad3ff7f72b1dd135e670958c1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.spmd-types
+- python313Packages.torch-checkpointing
+- python313Packages.torchtitan
+- python314Packages.spmd-types
+- python314Packages.torch-checkpointing
+- python314Packages.torchtitan
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.spmd-types
+- python313Packages.torch-checkpointing
+- python313Packages.torchtitan
+- python314Packages.spmd-types
+- python314Packages.torch-checkpointing
+- python314Packages.torchtitan
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.spmd-types
+- python313Packages.torch-checkpointing
+- python314Packages.spmd-types
+- python314Packages.torch-checkpointing
