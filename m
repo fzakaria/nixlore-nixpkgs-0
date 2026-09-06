@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] libblake3: 1.8.6 -> 1.8.7
-Date: Sun, 06 Sep 2026 08:51:36 +0000
-Message-ID: <560469.patch.2c99b85d13eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] sdl3: 3.4.14 -> 3.4.16
+Date: Sun, 06 Sep 2026 08:51:37 +0000
+Message-ID: <560469.patch.223b33cb6c48@nixpkgs.nixlore.dev>
 In-Reply-To: <560469@nixpkgs.nixlore.dev>
 References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/2c99b85d13eb4ed8cfcc920e0797bcf071ec55e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/223b33cb6c48b7878ff5770e6ac64a55bd25a88f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/libsdl-org/SDL/releases/tag/release-3.4.16
 ---
- pkgs/by-name/li/libblake3/package.nix | 4 ++--
+ pkgs/by-name/sd/sdl3/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libblake3/package.nix b/pkgs/by-name/li/libblake3/package.nix
-index 74cc4afc1445..3c0550a91723 100644
---- a/pkgs/by-name/li/libblake3/package.nix
-+++ b/pkgs/by-name/li/libblake3/package.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
+index c3c6c7af9c6f..17ff96986f99 100644
+--- a/pkgs/by-name/sd/sdl3/package.nix
++++ b/pkgs/by-name/sd/sdl3/package.nix
+@@ -70,7 +70,7 @@ assert lib.assertMsg (ibusSupport -> dbusSupport) "SDL3 requires dbus support to
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libblake3";
--  version = "1.8.6";
-+  version = "1.8.7";
+   pname = "sdl3";
+-  version = "3.4.14";
++  version = "3.4.16";
  
    outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "BLAKE3-team";
-     repo = "BLAKE3";
-     tag = finalAttrs.version;
--    hash = "sha256-dCRtXHTJnDSJQ2T5bux+ND4e+5uRIoUFn5gYXvMfZi8=";
-+    hash = "sha256-QWNdJh9wSKoc171t+rNei6OF3ANb2K4Oi+3VHEy1BiQ=";
+     "lib"
+@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libsdl-org";
+     repo = "SDL";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-HzV5Fq+PhJr/dQBCVm2WL1BdaI4GG+W+B0scttjdRuQ=";
++    hash = "sha256-zSwjDbPkYYjm0yA05bq/0Dq+RU154J/gYOw8a2YmerA=";
    };
  
-   sourceRoot = finalAttrs.src.name + "/c";
+   postPatch =
