@@ -1,41 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jrl-cmakemodules: add missing openmp checkInputs
-Date: Sun, 06 Sep 2026 09:15:01 +0000
-Message-ID: <560467.c5558265112@nixpkgs.nixlore.dev>
-In-Reply-To: <560467@nixpkgs.nixlore.dev>
-References: <560467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capacities: 1.68.2 -> 1.70.2
+Date: Sun, 06 Sep 2026 09:17:26 +0000
+Message-ID: <560402.r5124858929@nixpkgs.nixlore.dev>
+In-Reply-To: <560402@nixpkgs.nixlore.dev>
+References: <560402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560467#issuecomment-5558265112
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560402#pullrequestreview-5124858929
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 560467 --package jrl-cmakemodules`
-Commit: `7664fa84e4fcf4d13b742808239bfd69c77c8b15`
+Command: `nixpkgs-review pr 560402`
+Commit: `b7f015881638acb6f9040e8b2a960bff92c89b5a`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- jrl-cmakemodules
+- capacities
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- jrl-cmakemodules
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- jrl-cmakemodules
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
