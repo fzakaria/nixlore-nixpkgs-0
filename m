@@ -1,30 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kimai: 2.59.0 -> 2.60.0
-Date: Sun, 06 Sep 2026 17:31:33 +0000
-Message-ID: <560581.c5560934242@nixpkgs.nixlore.dev>
-In-Reply-To: <560581@nixpkgs.nixlore.dev>
-References: <560581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tirith: 0.3.3 -> 0.4.1
+Date: Sun, 06 Sep 2026 17:31:38 +0000
+Message-ID: <560609.c5560934689@nixpkgs.nixlore.dev>
+In-Reply-To: <560609@nixpkgs.nixlore.dev>
+References: <560609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560581#issuecomment-5560934242
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560609#issuecomment-5560934689
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peat-psuwit wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: peat-psuwit is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: peat-psuwit is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 560609`
+Commit: [`000fd2a902a32aedbb7c4554f09b948b4b9cb3d9`](https://github.com/NixOS/nixpkgs/commit/000fd2a902a32aedbb7c4554f09b948b4b9cb3d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/000fd2a902a32aedbb7c4554f09b948b4b9cb3d9..pull/560609/head))
+Merge: [`c35a335c231aba9594e577ee5ecd33f6b9111d77`](https://github.com/NixOS/nixpkgs/commit/c35a335c231aba9594e577ee5ecd33f6b9111d77)
+
+Logs: https://github.com/ToasterUwU/nixpkgs-review-gha/actions/runs/34048420760/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tirith
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tirith
