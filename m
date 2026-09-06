@@ -1,61 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: home-assistant: 2026.5.4 -> 2026.9.0
-Date: Sun, 06 Sep 2026 12:11:27 +0000
-Message-ID: <560514@nixpkgs.nixlore.dev>
+Subject: Re: libxml2: security issues < 2.15.4
+Date: Sun, 06 Sep 2026 12:13:44 +0000
+Message-ID: <560496.c5559135458@nixpkgs.nixlore.dev>
+In-Reply-To: <560496@nixpkgs.nixlore.dev>
+References: <560496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560514
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560496#issuecomment-5559135458
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Stable (26.05)
-
-### Package name
-
-home-assistant
-
-### Upstream version
-
-2026.9.0
-
-### Nixpkgs version
-
-2026.5.4
-
-### Changelog
-
-_No response_
-
-### Additional context
-
-https://github.com/NixOS/nixpkgs/pull/527384 was the first update that wasn't backported to nixos-26.05 while the newest version are still updated in nixos-unstable: https://github.com/NixOS/nixpkgs/pull/559280
-
-### Notify maintainers
-
-@dotlambda @mweinelt
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/560514
+2.15.4 is already on `staging` and `staging-26.05`: https://github.com/NixOS/nixpkgs/pull/560087.
