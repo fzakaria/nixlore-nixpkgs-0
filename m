@@ -1,19 +1,20 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kimai: 2.61.0 -> 2.62.0
-Date: Sun, 06 Sep 2026 19:07:04 +0000
-Message-ID: <560640.c5561475233@nixpkgs.nixlore.dev>
-In-Reply-To: <560640@nixpkgs.nixlore.dev>
-References: <560640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-tui: 1.11.3 -> 2.0.0
+Date: Sun, 06 Sep 2026 19:08:43 +0000
+Message-ID: <560649.rc3944969275@nixpkgs.nixlore.dev>
+In-Reply-To: <560649.patch.101ed991b357@nixpkgs.nixlore.dev>
+References: <560649@nixpkgs.nixlore.dev> <560649.patch.101ed991b357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560640#issuecomment-5561475233
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560649#discussion_r3944969275
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Test passes locally.
-- Contains non-breaking features and bugfixes.
-- Is part of the pathway to 2.65.0, required for security fixes (#559499).
+> diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
 
-@NixOS/nixpkgs-merge-bot merge
+```suggestion
+    homepage = "https://github.com/containers/podman-tui";
+    changelog = "https://github.com/containers/podman-tui/releases/tag/${finalAttrs.src.tag}";
+```
