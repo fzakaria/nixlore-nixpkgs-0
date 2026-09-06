@@ -1,33 +1,40 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.dask: fix riscv64-linux build
-Date: Sun, 06 Sep 2026 18:56:49 +0000
-Message-ID: <560645.patch.5baafd2d0c15@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.inline-snapshot: fix riscv64-linux build
+Date: Sun, 06 Sep 2026 18:56:50 +0000
+Message-ID: <560645.patch.302cbed51e47@nixpkgs.nixlore.dev>
 In-Reply-To: <560645@nixpkgs.nixlore.dev>
 References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645/commits/5baafd2d0c15e4bc3489c5fae87220329bb2fe0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645/commits/302cbed51e47dd5e8c96593be881a604f271b55b
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dask/default.nix | 4 ++++
+ pkgs/development/python-modules/inline-snapshot/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
-index 691504cc6a98..deff6592af9a 100644
---- a/pkgs/development/python-modules/dask/default.nix
-+++ b/pkgs/development/python-modules/dask/default.nix
-@@ -138,6 +138,10 @@ buildPythonPackage (finalAttrs: {
-     # RuntimeWarning: divide by zero encountered in det
-     "test_array_notimpl_function_dask"
-   ]
-+  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
-+    # RuntimeWarning: invalid value encountered in floor
-+    "test_pandas_timestamp_overflow_pyarrow"
+diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
+index 4997f6756729..f58eb2ae0634 100644
+--- a/pkgs/development/python-modules/inline-snapshot/default.nix
++++ b/pkgs/development/python-modules/inline-snapshot/default.nix
+@@ -16,6 +16,7 @@
+   pytest-xdist,
+   pytestCheckHook,
+   rich,
++  stdenv,
+   typing-extensions,
+ }:
+ 
+@@ -66,6 +67,9 @@ buildPythonPackage rec {
+     # Tests don't play nice with pytest-xdist
+     "tests/test_typing.py"
+     # Sensitive to formatter versions
 +  ]
-   ++ lib.optionals (pythonAtLeast "3.14") [
-     # https://github.com/dask/dask/issues/12042
-     "test_multiple_repartition_partition_size"
++  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
++    # docs formatting checks diverge from committed examples on slow hardware
+     "tests/test_docs.py"
+   ];
+ 
