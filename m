@@ -1,44 +1,47 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tui-journal: 0.17.0 -> 0.18.0
-Date: Sun, 06 Sep 2026 11:57:00 +0000
-Message-ID: <560500.c5559049518@nixpkgs.nixlore.dev>
-In-Reply-To: <560500@nixpkgs.nixlore.dev>
-References: <560500@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnomeExtensions.pop-shell: migrate to typescript 7
+Date: Sun, 06 Sep 2026 11:57:08 +0000
+Message-ID: <560511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560500#issuecomment-5559049518
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560511
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 560500`
-Commit: [`1f6ea975a408a5ede20a80c24d9820bda8095d78`](https://github.com/NixOS/nixpkgs/commit/1f6ea975a408a5ede20a80c24d9820bda8095d78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1f6ea975a408a5ede20a80c24d9820bda8095d78..pull/560500/head))
-Merge: [`cade4226db04a3eef4d821efa5c17bbf6551604c`](https://github.com/NixOS/nixpkgs/commit/cade4226db04a3eef4d821efa5c17bbf6551604c)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/34031261115/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tui-journal
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tui-journal
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- tui-journal
+GitHub: https://github.com/NixOS/nixpkgs/pull/560511
+base-commit: af8ad534c6dc23cac562c372e66d81f2bb487b9a
