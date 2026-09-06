@@ -1,45 +1,52 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/github-script/bot.js: make llm-assisted label sticky
-Date: Sun, 06 Sep 2026 15:57:13 +0000
-Message-ID: <560586.patch.0595c34a8b04@nixpkgs.nixlore.dev>
-In-Reply-To: <560586@nixpkgs.nixlore.dev>
-References: <560586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hickory-dns: 0.26.1 -> 0.26.2
+Date: Sun, 06 Sep 2026 15:57:24 +0000
+Message-ID: <560587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560586/commits/0595c34a8b041b360a405a032cc5745051c2ee8b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560587
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By popular demand, this patch lets folks manually label PRs with the
-label and make it stick, even if auto-labeler wouldn't label it itself
-(presumably because the author didn't mark their commits according to
-automation policy).
+Fixes a number of security issues. See the upstream release notes for more information:
+  https://github.com/hickory-dns/hickory-dns/releases/tag/v0.26.2
 
-Assisted-by: Codex gpt-5.6-sol medium
-(cherry picked from commit 9686621d1b8e00ecd3000e7a79165ac006f06529)
+(cherry picked from commit 36b8fda00b618569a50f2239c8ef8a8a7b422d70)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- ci/github-script/bot.js | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
-index c1fba12c00c4..e262a7082cc5 100644
---- a/ci/github-script/bot.js
-+++ b/ci/github-script/bot.js
-@@ -397,11 +397,11 @@ export default async ({ github, context, core, dry }) => {
-         per_page: 100,
-       })
- 
--      // label llm-assisted PRs accordingly
-+      // label llm-assisted PRs accordingly, retaining it if manually set
-       const assistedByPattern = /Assisted-by: (?!nix-init)/i
--      evalLabels['llm-assisted'] = prCommits.some((c) =>
--        assistedByPattern.test(c.commit.message),
--      )
-+      if (prCommits.some((c) => assistedByPattern.test(c.commit.message))) {
-+        evalLabels['llm-assisted'] = true
-+      }
- 
-       const commitSubjects = prCommits.map(
-         (c) => c.commit.message.split('\n')[0],
+GitHub: https://github.com/NixOS/nixpkgs/pull/560587
+base-commit: 932e4ef5aec28fe81c4c59e7b3fb22f6079d2704
