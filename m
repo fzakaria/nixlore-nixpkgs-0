@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] visidata: cleanup
-Date: Sun, 06 Sep 2026 20:05:01 +0000
-Message-ID: <560652.c5561824973@nixpkgs.nixlore.dev>
-In-Reply-To: <560652@nixpkgs.nixlore.dev>
-References: <560652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: 0.27.0 -> 0.36.0
+Date: Sun, 06 Sep 2026 20:05:02 +0000
+Message-ID: <560593.r5126477230@nixpkgs.nixlore.dev>
+In-Reply-To: <560593@nixpkgs.nixlore.dev>
+References: <560593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560652#issuecomment-5561824973
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560593#pullrequestreview-5126477230
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build visidata
+Approved.
+
+Approved automatically following the successful run of `nixpkgs-review`.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>
