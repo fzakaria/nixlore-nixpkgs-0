@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bigloyalty" <bigloyalty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix-tlspol: 1.13.0 -> 1.14.0
-Date: Sun, 06 Sep 2026 23:11:11 +0000
-Message-ID: <560717.merged.1788736271@nixpkgs.nixlore.dev>
-In-Reply-To: <560717@nixpkgs.nixlore.dev>
-References: <560717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.735 -> 0.737
+Date: Sun, 06 Sep 2026 23:14:02 +0000
+Message-ID: <560718.c5562882123@nixpkgs.nixlore.dev>
+In-Reply-To: <560718@nixpkgs.nixlore.dev>
+References: <560718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560717
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560718#issuecomment-5562882123
+X-GitHub-Login: bigloyalty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0585182a3519d5216aaa94fd6a2bb4d741d426be.
+Followers
