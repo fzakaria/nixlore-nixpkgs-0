@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.jax: fix cuda support with cuda 13
-Date: Sun, 06 Sep 2026 10:16:09 +0000
-Message-ID: <560004.rc3943641473@nixpkgs.nixlore.dev>
-In-Reply-To: <560004.rc3943601278@nixpkgs.nixlore.dev>
-References: <560004@nixpkgs.nixlore.dev> <560004.rc3943601278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/btrfs: refactor autoScrub services
+Date: Sun, 06 Sep 2026 10:19:25 +0000
+Message-ID: <559627.rc3943648168@nixpkgs.nixlore.dev>
+In-Reply-To: <559627.rc3936210679@nixpkgs.nixlore.dev>
+References: <559627@nixpkgs.nixlore.dev> <559627.rc3936210679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004#discussion_r3943641473
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559627#discussion_r3943648168
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jax-cuda12-pjrt/default.nix b/pkgs/development/python-modules/jax-cuda12-pjrt/default.nix
-> @@ -71,10 +71,12 @@ buildPythonPackage (finalAttrs: {
+> diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+> @@ -149,66 +149,117 @@ in
 > [...]
->    # for more info.
->    postInstall = ''
-> -    mkdir -p $out/${python.sitePackages}/jax_plugins/nvidia/cuda_nvcc/bin
-> -    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "ptxas"} $out/${python.sitePackages}/jax_plugins/nvidia/cuda_nvcc/bin/ptxas
-> -    ln -s ${lib.getExe' cudaPackages.cuda_nvcc "nvlink"} $out/${python.sitePackages}/jax_plugins/nvidia/cuda_nvcc/bin/nvlink
-> -    ln -s ${cudaPackages.cuda_nvcc}/nvvm $out/${python.sitePackages}/jax_plugins/nvidia/cuda_nvcc/nvvm
-> +    export OUTPATH="$out/${python.sitePackages}/jax_plugins/nvidia/cuda_nvcc/bin"
-> +    export BINPATH="$OUTPATH/bin"
+> -        listToAttrs (map scrubService cfgScrub.fileSystems);
+> +        # prevent problems with MemoryDenyWriteExecute
+> +        environment.PYTHON_JIT = "0";
+> +
+> +        unitConfig.RequiresMountsFor = "%f";
+> +
+> +        serviceConfig =
+> +          let
 
-Fixed.
+Fair enough !
