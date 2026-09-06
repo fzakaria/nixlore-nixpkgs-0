@@ -1,18 +1,15 @@
-From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
+From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gzdoom,uzdoom,zmusic: change dynamic linking to static
-Date: Sun, 06 Sep 2026 15:19:37 +0000
-Message-ID: <560575.c5560187182@nixpkgs.nixlore.dev>
-In-Reply-To: <560575@nixpkgs.nixlore.dev>
-References: <560575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.vba-next: 0-unstable-2026-07-21 -> 0-unstable-2026-08-31
+Date: Sun, 06 Sep 2026 15:21:07 +0000
+Message-ID: <560557.c5560195458@nixpkgs.nixlore.dev>
+In-Reply-To: <560557@nixpkgs.nixlore.dev>
+References: <560557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560575#issuecomment-5560187182
-X-GitHub-Login: r4v3n6101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560557#issuecomment-5560195458
+X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fix old bug that was present here: https://github.com/NixOS/nixpkgs/pull/506172
-But this one still needs Linux testing. 
-
-@Gliczy @keenanweaver could you guys please test it?
+@NixOS/nixpkgs-merge-bot merge
