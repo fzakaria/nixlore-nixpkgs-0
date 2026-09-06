@@ -1,173 +1,60 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "AngyySB" <AngyySB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jrl-cmakemodules: add missing openmp checkInputs
-Date: Sun, 06 Sep 2026 09:56:23 +0000
-Message-ID: <560467.c5558465160@nixpkgs.nixlore.dev>
-In-Reply-To: <560467@nixpkgs.nixlore.dev>
-References: <560467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-be-better: init at 0-unstable-2025-06-21
+Date: Sun, 06 Sep 2026 09:58:08 +0000
+Message-ID: <560486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560467#issuecomment-5558465160
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560486
+X-GitHub-Login: AngyySB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://github.com/szymonwilczek/vim-be-better
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 560467`
-Commit: `7664fa84e4fcf4d13b742808239bfd69c77c8b15`
+## Summary
+A comprehensive vim training plugin featuring game-based exercises to improve your vim skills through structured practice and challenges. It was created on top of the fork of [vim-be-good plugin](https://github.com/ThePrimeagen/vim-be-good)
 
----
-### `x86_64-linux`
+while vim-be-good provides only about 7 games, vim-be-better expands this and adds over 25 new games to get even better at using vim-commands and motions
 
-  :white_check_mark: 45 packages built:
 
-- aligator
-- casadi
-- coal
-- crocoddyl
-- eiquadprog
-- example-robot-data
-- haskellPackages.casadi-bindings-internal
-- jrl-cmakemodules
-- mim-solvers
-- ndcurves
-- pinocchio
-- proxsuite
-- python313Packages.aerosandbox
-- python313Packages.aligator
-- python313Packages.casadi
-- python313Packages.coal
-- python313Packages.crocoddyl
-- python313Packages.eigenpy
-- python313Packages.example-robot-data
-- python313Packages.mim-solvers
-- python313Packages.nanoeigenpy
-- python313Packages.ndcurves
-- python313Packages.neuralfoil
-- python313Packages.pinocchio
-- python313Packages.proxsuite
-- python313Packages.qpsolvers
-- python313Packages.tsid
-- python314Packages.aerosandbox
-- python314Packages.aligator
-- python314Packages.casadi
-- python314Packages.coal
-- python314Packages.crocoddyl
-- python314Packages.eigenpy
-- python314Packages.example-robot-data
-- python314Packages.mim-solvers
-- python314Packages.nanoeigenpy
-- python314Packages.ndcurves
-- python314Packages.neuralfoil
-- python314Packages.pinocchio
-- python314Packages.proxsuite
-- python314Packages.qpsolvers
-- python314Packages.tsid
-- qgv
-- toppra
-- tsid
+## Things done
+
+Added via `vim-plugins-updater`, verified with `nixpkgs-review` 
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 45 packages built:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- aligator
-- casadi
-- coal
-- crocoddyl
-- eiquadprog
-- example-robot-data
-- haskellPackages.casadi-bindings-internal
-- jrl-cmakemodules
-- mim-solvers
-- ndcurves
-- pinocchio
-- proxsuite
-- python313Packages.aerosandbox
-- python313Packages.aligator
-- python313Packages.casadi
-- python313Packages.coal
-- python313Packages.crocoddyl
-- python313Packages.eigenpy
-- python313Packages.example-robot-data
-- python313Packages.mim-solvers
-- python313Packages.nanoeigenpy
-- python313Packages.ndcurves
-- python313Packages.neuralfoil
-- python313Packages.pinocchio
-- python313Packages.proxsuite
-- python313Packages.qpsolvers
-- python313Packages.tsid
-- python314Packages.aerosandbox
-- python314Packages.aligator
-- python314Packages.casadi
-- python314Packages.coal
-- python314Packages.crocoddyl
-- python314Packages.eigenpy
-- python314Packages.example-robot-data
-- python314Packages.mim-solvers
-- python314Packages.nanoeigenpy
-- python314Packages.ndcurves
-- python314Packages.neuralfoil
-- python314Packages.pinocchio
-- python314Packages.proxsuite
-- python314Packages.qpsolvers
-- python314Packages.tsid
-- qgv
-- toppra
-- tsid
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 45 packages built:
-
-- aligator
-- casadi
-- coal
-- crocoddyl
-- eiquadprog
-- example-robot-data
-- haskellPackages.casadi-bindings-internal
-- jrl-cmakemodules
-- mim-solvers
-- ndcurves
-- pinocchio
-- proxsuite
-- python313Packages.aerosandbox
-- python313Packages.aligator
-- python313Packages.casadi
-- python313Packages.coal
-- python313Packages.crocoddyl
-- python313Packages.eigenpy
-- python313Packages.example-robot-data
-- python313Packages.mim-solvers
-- python313Packages.nanoeigenpy
-- python313Packages.ndcurves
-- python313Packages.neuralfoil
-- python313Packages.pinocchio
-- python313Packages.proxsuite
-- python313Packages.qpsolvers
-- python313Packages.tsid
-- python314Packages.aerosandbox
-- python314Packages.aligator
-- python314Packages.casadi
-- python314Packages.coal
-- python314Packages.crocoddyl
-- python314Packages.eigenpy
-- python314Packages.example-robot-data
-- python314Packages.mim-solvers
-- python314Packages.nanoeigenpy
-- python314Packages.ndcurves
-- python314Packages.neuralfoil
-- python314Packages.pinocchio
-- python314Packages.proxsuite
-- python314Packages.qpsolvers
-- python314Packages.tsid
-- qgv
-- toppra
-- tsid
+GitHub: https://github.com/NixOS/nixpkgs/pull/560486
+base-commit: 1b9e75ffb18615fae5a889b4fb7165ebcf423b92
