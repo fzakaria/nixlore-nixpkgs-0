@@ -1,922 +1,265 @@
-From: "musjj" <72612857+musjj@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yarnspinner-console: init at 3.2.2
-Date: Sun, 06 Sep 2026 22:12:19 +0000
-Message-ID: <560703.patch.281e1179345a@nixpkgs.nixlore.dev>
-In-Reply-To: <560703@nixpkgs.nixlore.dev>
-References: <560703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [26.05] python3Packages.nltk: 3.9.4 -> 3.10.3
+Date: Sun, 06 Sep 2026 22:13:07 +0000
+Message-ID: <560686.r5126779561@nixpkgs.nixlore.dev>
+In-Reply-To: <560686@nixpkgs.nixlore.dev>
+References: <560686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560703/commits/281e1179345a236ec03f336b7d45770a0522813c
-X-GitHub-Login: musjj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560686#pullrequestreview-5126779561
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yarnspinner-console/deps.json | 852 ++++++++++++++++++
- .../ya/yarnspinner-console/package.nix        |  37 +
- 2 files changed, 889 insertions(+)
- create mode 100644 pkgs/by-name/ya/yarnspinner-console/deps.json
- create mode 100644 pkgs/by-name/ya/yarnspinner-console/package.nix
+Changes requested.
 
-diff --git a/pkgs/by-name/ya/yarnspinner-console/deps.json b/pkgs/by-name/ya/yarnspinner-console/deps.json
-new file mode 100644
-index 000000000000..c586ec1889fe
---- /dev/null
-+++ b/pkgs/by-name/ya/yarnspinner-console/deps.json
-@@ -0,0 +1,852 @@
-+[
-+  {
-+    "pname": "Antlr4.Runtime.Standard",
-+    "version": "4.13.1",
-+    "hash": "sha256-lvqRdOTY4JRmjhK0tMKtI4zbAgDbyeBAHxTwpzDEyZE="
-+  },
-+  {
-+    "pname": "ClosedXML",
-+    "version": "0.95.4",
-+    "hash": "sha256-BYqtWg0JHRIdE9rCBX8kVzlp0LOh39hCNAel08v3ilM="
-+  },
-+  {
-+    "pname": "CsvHelper",
-+    "version": "12.2.2",
-+    "hash": "sha256-en1s0rhmkd1TtrP7hsEbOrNKkBbV/FzZTQMvHyTyBs4="
-+  },
-+  {
-+    "pname": "DocumentFormat.OpenXml",
-+    "version": "2.7.2",
-+    "hash": "sha256-G/YbC8UYbVtqKjK3/MjMW7bEFOPcDunW1gWAPt1tHGE="
-+  },
-+  {
-+    "pname": "ExcelNumberFormat",
-+    "version": "1.0.10",
-+    "hash": "sha256-qlNLrk7zhTj66VBc8A2ZbjtOVIjc/Rsf2sFT7W1jk3w="
-+  },
-+  {
-+    "pname": "Google.Protobuf",
-+    "version": "3.25.2",
-+    "hash": "sha256-Gj1zF6FpQ5c9I2TYJLYB3trEuzuboMYXL2t7auxyOZo="
-+  },
-+  {
-+    "pname": "Humanizer.Core",
-+    "version": "2.14.1",
-+    "hash": "sha256-EXvojddPu+9JKgOG9NSQgUTfWq1RpOYw7adxDPKDJ6o="
-+  },
-+  {
-+    "pname": "Microsoft.Bcl.AsyncInterfaces",
-+    "version": "9.0.0",
-+    "hash": "sha256-BsXNOWEgfFq3Yz7VTtK6m/ov4/erRqyBzieWSIpmc1U="
-+  },
-+  {
-+    "pname": "Microsoft.Build.Framework",
-+    "version": "17.11.48",
-+    "hash": "sha256-aGt5pBTpQxxPT+UYlone+8jQJQIEVAAtgy0ygifwFaw="
-+  },
-+  {
-+    "pname": "Microsoft.Build.Locator",
-+    "version": "1.4.1",
-+    "hash": "sha256-PdPdg3O6D8EwXZmLFWj7+eZhs2+dHaNYDoCoE3NOIUg="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis",
-+    "version": "5.3.0",
-+    "hash": "sha256-6oYScCaYsJFTiVs/FzKGXsLrw3UvflPbFmitK+27cgI="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Analyzers",
-+    "version": "5.3.0-2.25625.1",
-+    "hash": "sha256-W2CaLe+fpnD2/2VL6jPW/Ct17qOt4lGZKK2X8HU7MLI="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Common",
-+    "version": "5.3.0",
-+    "hash": "sha256-O5RVbqAWXL2FcCNtn+dPAVJ/5aiaxc8nQWojJSsx61w="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.CSharp",
-+    "version": "5.3.0",
-+    "hash": "sha256-A3jxlZEyfgEn9unhoQqbOsA0wd/mA8aak6dRlu5mHIU="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.CSharp.Workspaces",
-+    "version": "5.3.0",
-+    "hash": "sha256-pWjhMDZ5lDznapB2MqHRFBx7fA6+jA4/Hjuu1SMlp5c="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.VisualBasic",
-+    "version": "5.3.0",
-+    "hash": "sha256-bmIgLUGhUTeQV9Gint0RJbLnC6vxufpacxQ/cncFFUA="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.VisualBasic.Workspaces",
-+    "version": "5.3.0",
-+    "hash": "sha256-dR/T/9MAWq2cUBXVvVth0MmkbpVxVl41DUEIgRaWlfQ="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Workspaces.Common",
-+    "version": "5.3.0",
-+    "hash": "sha256-Hqfa0Di/y93X2TTeJp2YpYiAVCI2v2hxTZTA2rJzy/g="
-+  },
-+  {
-+    "pname": "Microsoft.CodeAnalysis.Workspaces.MSBuild",
-+    "version": "5.3.0",
-+    "hash": "sha256-hDb8IZ8LmbMcRyMIXGdb38QWm/iGXNUHjzp0P6d1iso="
-+  },
-+  {
-+    "pname": "Microsoft.CSharp",
-+    "version": "4.5.0",
-+    "hash": "sha256-dAhj/CgXG5VIy2dop1xplUsLje7uBPFjxasz9rdFIgY="
-+  },
-+  {
-+    "pname": "Microsoft.CSharp",
-+    "version": "4.7.0",
-+    "hash": "sha256-Enknv2RsFF68lEPdrf5M+BpV1kHoLTVRApKUwuk/pj0="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection",
-+    "version": "9.0.0",
-+    "hash": "sha256-dAH52PPlTLn7X+1aI/7npdrDzMEFPMXRv4isV1a+14k="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-CncVwkKZ5CsIG2O0+OM9qXuYXh3p6UGyueTHSLDVL+c="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.FileSystemGlobbing",
-+    "version": "8.0.0",
-+    "hash": "sha256-+Oz41JR5jdcJlCJOSpQIL5OMBNi+1Hl2d0JUHfES7sU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging",
-+    "version": "9.0.0",
-+    "hash": "sha256-kR16c+N8nQrWeYLajqnXPg7RiXjZMSFLnKLEs4VfjcM="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Logging.Abstractions",
-+    "version": "9.0.0",
-+    "hash": "sha256-iBTs9twjWXFeERt4CErkIIcoJZU1jrd1RWCI8V5j7KU="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Options",
-+    "version": "9.0.0",
-+    "hash": "sha256-DT5euAQY/ItB5LPI8WIp6Dnd0lSvBRP35vFkOXC68ck="
-+  },
-+  {
-+    "pname": "Microsoft.Extensions.Primitives",
-+    "version": "9.0.0",
-+    "hash": "sha256-ZNLusK1CRuq5BZYZMDqaz04PIKScE2Z7sS2tehU7EJs="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-+    "version": "1.1.0",
-+    "hash": "sha256-FeM40ktcObQJk4nMYShB61H/E8B7tIKfl9ObJ0IOcCM="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Platforms",
-+    "version": "2.0.0",
-+    "hash": "sha256-IEvBk6wUXSdyCnkj6tHahOJv290tVVT8tyemYcR0Yro="
-+  },
-+  {
-+    "pname": "Microsoft.NETCore.Targets",
-+    "version": "1.1.0",
-+    "hash": "sha256-0AqQ2gMS8iNlYkrD+BxtIg7cXMnr9xZHtKAuN4bjfaQ="
-+  },
-+  {
-+    "pname": "Microsoft.VisualStudio.SolutionPersistence",
-+    "version": "1.0.52",
-+    "hash": "sha256-KZGPtOXe6Hv8RrkcsgoLKTRyaCScIpQEa2NhNB3iOXw="
-+  },
-+  {
-+    "pname": "Microsoft.Win32.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-mBNDmPXNTW54XLnPAUwBRvkIORFM7/j0D0I2SyQPDEg="
-+  },
-+  {
-+    "pname": "Microsoft.Win32.SystemEvents",
-+    "version": "4.5.0",
-+    "hash": "sha256-WFqy842DMQG4W1H2ewXWflfBJ+lQf/LwP0KI4OfY0zo="
-+  },
-+  {
-+    "pname": "NETStandard.Library",
-+    "version": "1.6.1",
-+    "hash": "sha256-iNan1ix7RtncGWC9AjAZ2sk70DoxOsmEOgQ10fXm4Pw="
-+  },
-+  {
-+    "pname": "runtime.any.System.Collections",
-+    "version": "4.3.0",
-+    "hash": "sha256-4PGZqyWhZ6/HCTF2KddDsbmTTjxs2oW79YfkberDZS8="
-+  },
-+  {
-+    "pname": "runtime.any.System.Diagnostics.Tools",
-+    "version": "4.3.0",
-+    "hash": "sha256-8yLKFt2wQxkEf7fNfzB+cPUCjYn2qbqNgQ1+EeY2h/I="
-+  },
-+  {
-+    "pname": "runtime.any.System.Diagnostics.Tracing",
-+    "version": "4.3.0",
-+    "hash": "sha256-dsmTLGvt8HqRkDWP8iKVXJCS+akAzENGXKPV18W2RgI="
-+  },
-+  {
-+    "pname": "runtime.any.System.Globalization",
-+    "version": "4.3.0",
-+    "hash": "sha256-PaiITTFI2FfPylTEk7DwzfKeiA/g/aooSU1pDcdwWLU="
-+  },
-+  {
-+    "pname": "runtime.any.System.Globalization.Calendars",
-+    "version": "4.3.0",
-+    "hash": "sha256-AYh39tgXJVFu8aLi9Y/4rK8yWMaza4S4eaxjfcuEEL4="
-+  },
-+  {
-+    "pname": "runtime.any.System.IO",
-+    "version": "4.3.0",
-+    "hash": "sha256-vej7ySRhyvM3pYh/ITMdC25ivSd0WLZAaIQbYj/6HVE="
-+  },
-+  {
-+    "pname": "runtime.any.System.Reflection",
-+    "version": "4.3.0",
-+    "hash": "sha256-ns6f++lSA+bi1xXgmW1JkWFb2NaMD+w+YNTfMvyAiQk="
-+  },
-+  {
-+    "pname": "runtime.any.System.Reflection.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-Y2AnhOcJwJVYv7Rp6Jz6ma0fpITFqJW+8rsw106K2X8="
-+  },
-+  {
-+    "pname": "runtime.any.System.Reflection.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-LkPXtiDQM3BcdYkAm5uSNOiz3uF4J45qpxn5aBiqNXQ="
-+  },
-+  {
-+    "pname": "runtime.any.System.Resources.ResourceManager",
-+    "version": "4.3.0",
-+    "hash": "sha256-9EvnmZslLgLLhJ00o5MWaPuJQlbUFcUF8itGQNVkcQ4="
-+  },
-+  {
-+    "pname": "runtime.any.System.Runtime",
-+    "version": "4.3.0",
-+    "hash": "sha256-qwhNXBaJ1DtDkuRacgHwnZmOZ1u9q7N8j0cWOLYOELM="
-+  },
-+  {
-+    "pname": "runtime.any.System.Runtime.Handles",
-+    "version": "4.3.0",
-+    "hash": "sha256-PQRACwnSUuxgVySO1840KvqCC9F8iI9iTzxNW0RcBS4="
-+  },
-+  {
-+    "pname": "runtime.any.System.Runtime.InteropServices",
-+    "version": "4.3.0",
-+    "hash": "sha256-Kaw5PnLYIiqWbsoF3VKJhy7pkpoGsUwn4ZDCKscbbzA="
-+  },
-+  {
-+    "pname": "runtime.any.System.Text.Encoding",
-+    "version": "4.3.0",
-+    "hash": "sha256-Q18B9q26MkWZx68exUfQT30+0PGmpFlDgaF0TnaIGCs="
-+  },
-+  {
-+    "pname": "runtime.any.System.Text.Encoding.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-6MYj0RmLh4EVqMtO/MRqBi0HOn5iG4x9JimgCCJ+EFM="
-+  },
-+  {
-+    "pname": "runtime.any.System.Threading.Tasks",
-+    "version": "4.3.0",
-+    "hash": "sha256-agdOM0NXupfHbKAQzQT8XgbI9B8hVEh+a/2vqeHctg4="
-+  },
-+  {
-+    "pname": "runtime.any.System.Threading.Timer",
-+    "version": "4.3.0",
-+    "hash": "sha256-BgHxXCIbicVZtpgMimSXixhFC3V+p5ODqeljDjO8hCs="
-+  },
-+  {
-+    "pname": "runtime.debian.8-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-LXUPLX3DJxsU1Pd3UwjO1PO9NM2elNEDXeu2Mu/vNps="
-+  },
-+  {
-+    "pname": "runtime.fedora.23-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-qeSqaUI80+lqw5MK4vMpmO0CZaqrmYktwp6L+vQAb0I="
-+  },
-+  {
-+    "pname": "runtime.fedora.24-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-SrHqT9wrCBsxILWtaJgGKd6Odmxm8/Mh7Kh0CUkZVzA="
-+  },
-+  {
-+    "pname": "runtime.native.System",
-+    "version": "4.3.0",
-+    "hash": "sha256-ZBZaodnjvLXATWpXXakFgcy6P+gjhshFXmglrL5xD5Y="
-+  },
-+  {
-+    "pname": "runtime.native.System.IO.Compression",
-+    "version": "4.3.0",
-+    "hash": "sha256-DWnXs4vlKoU6WxxvCArTJupV6sX3iBbZh8SbqfHace8="
-+  },
-+  {
-+    "pname": "runtime.native.System.Net.Http",
-+    "version": "4.3.0",
-+    "hash": "sha256-c556PyheRwpYhweBjSfIwEyZHnAUB8jWioyKEcp/2dg="
-+  },
-+  {
-+    "pname": "runtime.native.System.Security.Cryptography.Apple",
-+    "version": "4.3.0",
-+    "hash": "sha256-2IhBv0i6pTcOyr8FFIyfPEaaCHUmJZ8DYwLUwJ+5waw="
-+  },
-+  {
-+    "pname": "runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-Jy01KhtcCl2wjMpZWH+X3fhHcVn+SyllWFY8zWlz/6I="
-+  },
-+  {
-+    "pname": "runtime.opensuse.13.2-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-wyv00gdlqf8ckxEdV7E+Ql9hJIoPcmYEuyeWb5Oz3mM="
-+  },
-+  {
-+    "pname": "runtime.opensuse.42.1-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-zi+b4sCFrA9QBiSGDD7xPV27r3iHGlV99gpyVUjRmc4="
-+  },
-+  {
-+    "pname": "runtime.osx.10.10-x64.runtime.native.System.Security.Cryptography.Apple",
-+    "version": "4.3.0",
-+    "hash": "sha256-serkd4A7F6eciPiPJtUyJyxzdAtupEcWIZQ9nptEzIM="
-+  },
-+  {
-+    "pname": "runtime.osx.10.10-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-gybQU6mPgaWV3rBG2dbH6tT3tBq8mgze3PROdsuWnX0="
-+  },
-+  {
-+    "pname": "runtime.rhel.7-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-VsP72GVveWnGUvS/vjOQLv1U80H2K8nZ4fDAmI61Hm4="
-+  },
-+  {
-+    "pname": "runtime.ubuntu.14.04-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-4yKGa/IrNCKuQ3zaDzILdNPD32bNdy6xr5gdJigyF5g="
-+  },
-+  {
-+    "pname": "runtime.ubuntu.16.04-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-HmdJhhRsiVoOOCcUvAwdjpMRiyuSwdcgEv2j9hxi+Zc="
-+  },
-+  {
-+    "pname": "runtime.ubuntu.16.10-x64.runtime.native.System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-pVFUKuPPIx0edQKjzRon3zKq8zhzHEzko/lc01V/jdw="
-+  },
-+  {
-+    "pname": "runtime.unix.Microsoft.Win32.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-LZb23lRXzr26tRS5aA0xyB08JxiblPDoA7HBvn6awXg="
-+  },
-+  {
-+    "pname": "runtime.unix.System.Console",
-+    "version": "4.3.0",
-+    "hash": "sha256-AHkdKShTRHttqfMjmi+lPpTuCrM5vd/WRy6Kbtie190="
-+  },
-+  {
-+    "pname": "runtime.unix.System.Diagnostics.Debug",
-+    "version": "4.3.0",
-+    "hash": "sha256-ReoazscfbGH+R6s6jkg5sIEHWNEvjEoHtIsMbpc7+tI="
-+  },
-+  {
-+    "pname": "runtime.unix.System.IO.FileSystem",
-+    "version": "4.3.0",
-+    "hash": "sha256-Pf4mRl6YDK2x2KMh0WdyNgv0VUNdSKVDLlHqozecy5I="
-+  },
-+  {
-+    "pname": "runtime.unix.System.Net.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-pHJ+I6i16MV6m77uhTC6GPY6jWGReE3SSP3fVB59ti0="
-+  },
-+  {
-+    "pname": "runtime.unix.System.Net.Sockets",
-+    "version": "4.3.0",
-+    "hash": "sha256-IvgOeA2JuBjKl5yAVGjPYMPDzs9phb3KANs95H9v1w4="
-+  },
-+  {
-+    "pname": "runtime.unix.System.Private.Uri",
-+    "version": "4.3.0",
-+    "hash": "sha256-c5tXWhE/fYbJVl9rXs0uHh3pTsg44YD1dJvyOA0WoMs="
-+  },
-+  {
-+    "pname": "runtime.unix.System.Runtime.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-l8S9gt6dk3qYG6HYonHtdlYtBKyPb29uQ6NDjmrt3V4="
-+  },
-+  {
-+    "pname": "System.AppContext",
-+    "version": "4.3.0",
-+    "hash": "sha256-yg95LNQOwFlA1tWxXdQkVyJqT4AnoDc+ACmrNvzGiZg="
-+  },
-+  {
-+    "pname": "System.Buffers",
-+    "version": "4.3.0",
-+    "hash": "sha256-XqZWb4Kd04960h4U9seivjKseGA/YEIpdplfHYHQ9jk="
-+  },
-+  {
-+    "pname": "System.Buffers",
-+    "version": "4.6.0",
-+    "hash": "sha256-c2QlgFB16IlfBms5YLsTCFQ/QeKoS6ph1a9mdRkq/Jc="
-+  },
-+  {
-+    "pname": "System.Collections",
-+    "version": "4.0.11",
-+    "hash": "sha256-puoFMkx4Z55C1XPxNw3np8nzNGjH+G24j43yTIsDRL0="
-+  },
-+  {
-+    "pname": "System.Collections",
-+    "version": "4.3.0",
-+    "hash": "sha256-afY7VUtD6w/5mYqrce8kQrvDIfS2GXDINDh73IjxJKc="
-+  },
-+  {
-+    "pname": "System.Collections.Concurrent",
-+    "version": "4.3.0",
-+    "hash": "sha256-KMY5DfJnDeIsa13DpqvyN8NkReZEMAFnlmNglVoFIXI="
-+  },
-+  {
-+    "pname": "System.Collections.Immutable",
-+    "version": "9.0.0",
-+    "hash": "sha256-+6q5VMeoc5bm4WFsoV6nBXA9dV5pa/O4yW+gOdi8yac="
-+  },
-+  {
-+    "pname": "System.CommandLine",
-+    "version": "2.0.2",
-+    "hash": "sha256-PK3wKHjY8FHkPV75Z4ouxKU67WcuVSiMFjAkBs+iSAo="
-+  },
-+  {
-+    "pname": "System.Composition",
-+    "version": "9.0.0",
-+    "hash": "sha256-FehOkQ2u1p8mQ0/wn3cZ+24HjhTLdck8VZYWA1CcgbM="
-+  },
-+  {
-+    "pname": "System.Composition.AttributedModel",
-+    "version": "9.0.0",
-+    "hash": "sha256-a7y7H6zj+kmYkllNHA402DoVfY9IaqC3Ooys8Vzl24M="
-+  },
-+  {
-+    "pname": "System.Composition.Convention",
-+    "version": "9.0.0",
-+    "hash": "sha256-tw4vE5JRQ60ubTZBbxoMPhtjOQCC3XoDFUH7NHO7o8U="
-+  },
-+  {
-+    "pname": "System.Composition.Hosting",
-+    "version": "9.0.0",
-+    "hash": "sha256-oOxU+DPEEfMCuNLgW6wSkZp0JY5gYt44FJNnWt+967s="
-+  },
-+  {
-+    "pname": "System.Composition.Runtime",
-+    "version": "9.0.0",
-+    "hash": "sha256-AyIe+di1TqwUBbSJ/sJ8Q8tzsnTN+VBdJw4K8xZz43s="
-+  },
-+  {
-+    "pname": "System.Composition.TypedParts",
-+    "version": "9.0.0",
-+    "hash": "sha256-F5fpTUs3Rr7yP/NyIzr+Xn5NdTXXp8rrjBnF9UBBUog="
-+  },
-+  {
-+    "pname": "System.Console",
-+    "version": "4.3.0",
-+    "hash": "sha256-Xh3PPBZr0pDbDaK8AEHbdGz7ePK6Yi1ZyRWI1JM6mbo="
-+  },
-+  {
-+    "pname": "System.Diagnostics.Debug",
-+    "version": "4.0.11",
-+    "hash": "sha256-P+rSQJVoN6M56jQbs76kZ9G3mAWFdtF27P/RijN8sj4="
-+  },
-+  {
-+    "pname": "System.Diagnostics.Debug",
-+    "version": "4.3.0",
-+    "hash": "sha256-fkA79SjPbSeiEcrbbUsb70u9B7wqbsdM9s1LnoKj0gM="
-+  },
-+  {
-+    "pname": "System.Diagnostics.DiagnosticSource",
-+    "version": "4.3.0",
-+    "hash": "sha256-OFJRb0ygep0Z3yDBLwAgM/Tkfs4JCDtsNhwDH9cd1Xw="
-+  },
-+  {
-+    "pname": "System.Diagnostics.Tools",
-+    "version": "4.3.0",
-+    "hash": "sha256-gVOv1SK6Ape0FQhCVlNOd9cvQKBvMxRX9K0JPVi8w0Y="
-+  },
-+  {
-+    "pname": "System.Diagnostics.Tracing",
-+    "version": "4.3.0",
-+    "hash": "sha256-hCETZpHHGVhPYvb4C0fh4zs+8zv4GPoixagkLZjpa9Q="
-+  },
-+  {
-+    "pname": "System.Drawing.Common",
-+    "version": "4.5.0",
-+    "hash": "sha256-DLYGJraIfSj0Zmpi2H5Am2AsZ+kP5UVGdjakqj9Q2E4="
-+  },
-+  {
-+    "pname": "System.Globalization",
-+    "version": "4.0.11",
-+    "hash": "sha256-rbSgc2PIEc2c2rN6LK3qCREAX3DqA2Nq1WcLrZYsDBw="
-+  },
-+  {
-+    "pname": "System.Globalization",
-+    "version": "4.3.0",
-+    "hash": "sha256-caL0pRmFSEsaoeZeWN5BTQtGrAtaQPwFi8YOZPZG5rI="
-+  },
-+  {
-+    "pname": "System.Globalization.Calendars",
-+    "version": "4.3.0",
-+    "hash": "sha256-uNOD0EOVFgnS2fMKvMiEtI9aOw00+Pfy/H+qucAQlPc="
-+  },
-+  {
-+    "pname": "System.Globalization.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-mmJWA27T0GRVuFP9/sj+4TrR4GJWrzNIk2PDrbr7RQk="
-+  },
-+  {
-+    "pname": "System.IO",
-+    "version": "4.1.0",
-+    "hash": "sha256-V6oyQFwWb8NvGxAwvzWnhPxy9dKOfj/XBM3tEC5aHrw="
-+  },
-+  {
-+    "pname": "System.IO",
-+    "version": "4.3.0",
-+    "hash": "sha256-ruynQHekFP5wPrDiVyhNiRIXeZ/I9NpjK5pU+HPDiRY="
-+  },
-+  {
-+    "pname": "System.IO.Compression",
-+    "version": "4.1.0",
-+    "hash": "sha256-UT4KEfJNZOk7b4X0AqLFUsqfHu6myVH/BhbRKYc+1Uc="
-+  },
-+  {
-+    "pname": "System.IO.Compression",
-+    "version": "4.3.0",
-+    "hash": "sha256-f5PrQlQgj5Xj2ZnHxXW8XiOivaBvfqDao9Sb6AVinyA="
-+  },
-+  {
-+    "pname": "System.IO.Compression.ZipFile",
-+    "version": "4.3.0",
-+    "hash": "sha256-WQl+JgWs+GaRMeiahTFUbrhlXIHapzcpTFXbRvAtvvs="
-+  },
-+  {
-+    "pname": "System.IO.FileSystem",
-+    "version": "4.0.1",
-+    "hash": "sha256-4VKXFgcGYCTWVXjAlniAVq0dO3o5s8KHylg2wg2/7k0="
-+  },
-+  {
-+    "pname": "System.IO.FileSystem",
-+    "version": "4.3.0",
-+    "hash": "sha256-vNIYnvlayuVj0WfRfYKpDrhDptlhp1pN8CYmlVd2TXw="
-+  },
-+  {
-+    "pname": "System.IO.FileSystem.Primitives",
-+    "version": "4.0.1",
-+    "hash": "sha256-IpigKMomqb6pmYWkrlf0ZdpILtRluX2cX5sOKVW0Feg="
-+  },
-+  {
-+    "pname": "System.IO.FileSystem.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-LMnfg8Vwavs9cMnq9nNH8IWtAtSfk0/Fy4s4Rt9r1kg="
-+  },
-+  {
-+    "pname": "System.IO.Packaging",
-+    "version": "4.0.0",
-+    "hash": "sha256-j5jHEDMDDBKuHlq8zH10d85G2CJwGDOpDJD34EArgfI="
-+  },
-+  {
-+    "pname": "System.IO.Pipelines",
-+    "version": "9.0.0",
-+    "hash": "sha256-vb0NrPjfEao3kfZ0tavp2J/29XnsQTJgXv3/qaAwwz0="
-+  },
-+  {
-+    "pname": "System.Linq",
-+    "version": "4.3.0",
-+    "hash": "sha256-R5uiSL3l6a3XrXSSL6jz+q/PcyVQzEAByiuXZNSqD/A="
-+  },
-+  {
-+    "pname": "System.Linq.Expressions",
-+    "version": "4.3.0",
-+    "hash": "sha256-+3pvhZY7rip8HCbfdULzjlC9FPZFpYoQxhkcuFm2wk8="
-+  },
-+  {
-+    "pname": "System.Memory",
-+    "version": "4.6.0",
-+    "hash": "sha256-OhAEKzUM6eEaH99DcGaMz2pFLG/q/N4KVWqqiBYUOFo="
-+  },
-+  {
-+    "pname": "System.Net.Http",
-+    "version": "4.3.0",
-+    "hash": "sha256-UoBB7WPDp2Bne/fwxKF0nE8grJ6FzTMXdT/jfsphj8Q="
-+  },
-+  {
-+    "pname": "System.Net.NameResolution",
-+    "version": "4.3.0",
-+    "hash": "sha256-eGZwCBExWsnirWBHyp2sSSSXp6g7I6v53qNmwPgtJ5c="
-+  },
-+  {
-+    "pname": "System.Net.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-MY7Z6vOtFMbEKaLW9nOSZeAjcWpwCtdO7/W1mkGZBzE="
-+  },
-+  {
-+    "pname": "System.Net.Sockets",
-+    "version": "4.3.0",
-+    "hash": "sha256-il7dr5VT/QWDg/0cuh+4Es2u8LY//+qqiY9BZmYxSus="
-+  },
-+  {
-+    "pname": "System.Numerics.Vectors",
-+    "version": "4.6.0",
-+    "hash": "sha256-fKS3uWQ2HmR69vNhDHqPLYNOt3qpjiWQOXZDHvRE1HU="
-+  },
-+  {
-+    "pname": "System.ObjectModel",
-+    "version": "4.3.0",
-+    "hash": "sha256-gtmRkWP2Kwr3nHtDh0yYtce38z1wrGzb6fjm4v8wN6Q="
-+  },
-+  {
-+    "pname": "System.Private.Uri",
-+    "version": "4.3.0",
-+    "hash": "sha256-fVfgcoP4AVN1E5wHZbKBIOPYZ/xBeSIdsNF+bdukIRM="
-+  },
-+  {
-+    "pname": "System.Reflection",
-+    "version": "4.3.0",
-+    "hash": "sha256-NQSZRpZLvtPWDlvmMIdGxcVuyUnw92ZURo0hXsEshXY="
-+  },
-+  {
-+    "pname": "System.Reflection.Emit",
-+    "version": "4.3.0",
-+    "hash": "sha256-5LhkDmhy2FkSxulXR+bsTtMzdU3VyyuZzsxp7/DwyIU="
-+  },
-+  {
-+    "pname": "System.Reflection.Emit.ILGeneration",
-+    "version": "4.3.0",
-+    "hash": "sha256-mKRknEHNls4gkRwrEgi39B+vSaAz/Gt3IALtS98xNnA="
-+  },
-+  {
-+    "pname": "System.Reflection.Emit.Lightweight",
-+    "version": "4.3.0",
-+    "hash": "sha256-rKx4a9yZKcajloSZHr4CKTVJ6Vjh95ni+zszPxWjh2I="
-+  },
-+  {
-+    "pname": "System.Reflection.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-mMOCYzUenjd4rWIfq7zIX9PFYk/daUyF0A8l1hbydAk="
-+  },
-+  {
-+    "pname": "System.Reflection.Metadata",
-+    "version": "9.0.0",
-+    "hash": "sha256-avEWbcCh7XgpsSesnR3/SgxWi/6C5OxjR89Jf/SfRjQ="
-+  },
-+  {
-+    "pname": "System.Reflection.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-5ogwWB4vlQTl3jjk1xjniG2ozbFIjZTL9ug0usZQuBM="
-+  },
-+  {
-+    "pname": "System.Reflection.TypeExtensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-4U4/XNQAnddgQIHIJq3P2T80hN0oPdU2uCeghsDTWng="
-+  },
-+  {
-+    "pname": "System.Reflection.TypeExtensions",
-+    "version": "4.4.0",
-+    "hash": "sha256-sGgfV4pG9Kr+PLAR/DyRGiTP09Tkvol9U/WLSwkPOVk="
-+  },
-+  {
-+    "pname": "System.Resources.ResourceManager",
-+    "version": "4.0.1",
-+    "hash": "sha256-cZ2/3/fczLjEpn6j3xkgQV9ouOVjy4Kisgw5xWw9kSw="
-+  },
-+  {
-+    "pname": "System.Resources.ResourceManager",
-+    "version": "4.3.0",
-+    "hash": "sha256-idiOD93xbbrbwwSnD4mORA9RYi/D/U48eRUsn/WnWGo="
-+  },
-+  {
-+    "pname": "System.Runtime",
-+    "version": "4.1.0",
-+    "hash": "sha256-FViNGM/4oWtlP6w0JC0vJU+k9efLKZ+yaXrnEeabDQo="
-+  },
-+  {
-+    "pname": "System.Runtime",
-+    "version": "4.3.0",
-+    "hash": "sha256-51813WXpBIsuA6fUtE5XaRQjcWdQ2/lmEokJt97u0Rg="
-+  },
-+  {
-+    "pname": "System.Runtime.CompilerServices.Unsafe",
-+    "version": "6.1.0",
-+    "hash": "sha256-NyqqpRcHumzSxpsgRDguD5SGwdUNHBbo0OOdzLTIzCU="
-+  },
-+  {
-+    "pname": "System.Runtime.Extensions",
-+    "version": "4.1.0",
-+    "hash": "sha256-X7DZ5CbPY7jHs20YZ7bmcXs9B5Mxptu/HnBUvUnNhGc="
-+  },
-+  {
-+    "pname": "System.Runtime.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-wLDHmozr84v1W2zYCWYxxj0FR0JDYHSVRaRuDm0bd/o="
-+  },
-+  {
-+    "pname": "System.Runtime.Handles",
-+    "version": "4.3.0",
-+    "hash": "sha256-KJ5aXoGpB56Y6+iepBkdpx/AfaJDAitx4vrkLqR7gms="
-+  },
-+  {
-+    "pname": "System.Runtime.InteropServices",
-+    "version": "4.3.0",
-+    "hash": "sha256-8sDH+WUJfCR+7e4nfpftj/+lstEiZixWUBueR2zmHgI="
-+  },
-+  {
-+    "pname": "System.Runtime.InteropServices.RuntimeInformation",
-+    "version": "4.3.0",
-+    "hash": "sha256-MYpl6/ZyC6hjmzWRIe+iDoldOMW1mfbwXsduAnXIKGA="
-+  },
-+  {
-+    "pname": "System.Runtime.Numerics",
-+    "version": "4.3.0",
-+    "hash": "sha256-P5jHCgMbgFMYiONvzmaKFeOqcAIDPu/U8bOVrNPYKqc="
-+  },
-+  {
-+    "pname": "System.Security.Claims",
-+    "version": "4.3.0",
-+    "hash": "sha256-Fua/rDwAqq4UByRVomAxMPmDBGd5eImRqHVQIeSxbks="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.Algorithms",
-+    "version": "4.3.0",
-+    "hash": "sha256-tAJvNSlczYBJ3Ed24Ae27a55tq/n4D3fubNQdwcKWA8="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.Cng",
-+    "version": "4.3.0",
-+    "hash": "sha256-u17vy6wNhqok91SrVLno2M1EzLHZm6VMca85xbVChsw="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.Csp",
-+    "version": "4.3.0",
-+    "hash": "sha256-oefdTU/Z2PWU9nlat8uiRDGq/PGZoSPRgkML11pmvPQ="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.Encoding",
-+    "version": "4.3.0",
-+    "hash": "sha256-Yuge89N6M+NcblcvXMeyHZ6kZDfwBv3LPMDiF8HhJss="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.OpenSsl",
-+    "version": "4.3.0",
-+    "hash": "sha256-DL+D2sc2JrQiB4oAcUggTFyD8w3aLEjJfod5JPe+Oz4="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.Primitives",
-+    "version": "4.3.0",
-+    "hash": "sha256-fnFi7B3SnVj5a+BbgXnbjnGNvWrCEU6Hp/wjsjWz318="
-+  },
-+  {
-+    "pname": "System.Security.Cryptography.X509Certificates",
-+    "version": "4.3.0",
-+    "hash": "sha256-MG3V/owDh273GCUPsGGraNwaVpcydupl3EtPXj6TVG0="
-+  },
-+  {
-+    "pname": "System.Security.Principal",
-+    "version": "4.3.0",
-+    "hash": "sha256-rjudVUHdo8pNJg2EVEn0XxxwNo5h2EaYo+QboPkXlYk="
-+  },
-+  {
-+    "pname": "System.Security.Principal.Windows",
-+    "version": "4.3.0",
-+    "hash": "sha256-mbdLVUcEwe78p3ZnB6jYsizNEqxMaCAWI3tEQNhRQAE="
-+  },
-+  {
-+    "pname": "System.Text.Encoding",
-+    "version": "4.0.11",
-+    "hash": "sha256-PEailOvG05CVgPTyKLtpAgRydlSHmtd5K0Y8GSHY2Lc="
-+  },
-+  {
-+    "pname": "System.Text.Encoding",
-+    "version": "4.3.0",
-+    "hash": "sha256-GctHVGLZAa/rqkBNhsBGnsiWdKyv6VDubYpGkuOkBLg="
-+  },
-+  {
-+    "pname": "System.Text.Encoding.CodePages",
-+    "version": "8.0.0",
-+    "hash": "sha256-fjCLQc1PRW0Ix5IZldg0XKv+J1DqPSfu9pjMyNBp7dE="
-+  },
-+  {
-+    "pname": "System.Text.Encoding.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-vufHXg8QAKxHlujPHHcrtGwAqFmsCD6HKjfDAiHyAYc="
-+  },
-+  {
-+    "pname": "System.Text.Json",
-+    "version": "8.0.5",
-+    "hash": "sha256-yKxo54w5odWT6nPruUVsaX53oPRe+gKzGvLnnxtwP68="
-+  },
-+  {
-+    "pname": "System.Text.RegularExpressions",
-+    "version": "4.3.0",
-+    "hash": "sha256-VLCk1D1kcN2wbAe3d0YQM/PqCsPHOuqlBY1yd2Yo+K0="
-+  },
-+  {
-+    "pname": "System.Threading",
-+    "version": "4.3.0",
-+    "hash": "sha256-ZDQ3dR4pzVwmaqBg4hacZaVenQ/3yAF/uV7BXZXjiWc="
-+  },
-+  {
-+    "pname": "System.Threading.Channels",
-+    "version": "8.0.0",
-+    "hash": "sha256-c5TYoLNXDLroLIPnlfyMHk7nZ70QAckc/c7V199YChg="
-+  },
-+  {
-+    "pname": "System.Threading.Tasks",
-+    "version": "4.3.0",
-+    "hash": "sha256-Z5rXfJ1EXp3G32IKZGiZ6koMjRu0n8C1NGrwpdIen4w="
-+  },
-+  {
-+    "pname": "System.Threading.Tasks.Extensions",
-+    "version": "4.3.0",
-+    "hash": "sha256-X2hQ5j+fxcmnm88Le/kSavjiGOmkcumBGTZKBLvorPc="
-+  },
-+  {
-+    "pname": "System.Threading.Tasks.Extensions",
-+    "version": "4.6.0",
-+    "hash": "sha256-OwIB0dpcdnyfvTUUj6gQfKW2XF2pWsQhykwM1HNCHqY="
-+  },
-+  {
-+    "pname": "System.Threading.ThreadPool",
-+    "version": "4.3.0",
-+    "hash": "sha256-wW0QdvssRoaOfQLazTGSnwYTurE4R8FxDx70pYkL+gg="
-+  },
-+  {
-+    "pname": "System.Threading.Timer",
-+    "version": "4.3.0",
-+    "hash": "sha256-pmhslmhQhP32TWbBzoITLZ4BoORBqYk25OWbru04p9s="
-+  },
-+  {
-+    "pname": "System.Xml.ReaderWriter",
-+    "version": "4.0.11",
-+    "hash": "sha256-haZAFFQ9Sl2DhfvEbdx2YRqKEoxNMU5STaqpMmXw0zA="
-+  },
-+  {
-+    "pname": "System.Xml.ReaderWriter",
-+    "version": "4.3.0",
-+    "hash": "sha256-QQ8KgU0lu4F5Unh+TbechO//zaAGZ4MfgvW72Cn1hzA="
-+  },
-+  {
-+    "pname": "System.Xml.XDocument",
-+    "version": "4.3.0",
-+    "hash": "sha256-rWtdcmcuElNOSzCehflyKwHkDRpiOhJJs8CeQ0l1CCI="
-+  },
-+  {
-+    "pname": "YarnSpinner",
-+    "version": "3.2.1",
-+    "hash": "sha256-4fH3XpJKRTeJk6fcfnbCxbgLdZcxDCHcUh6tsee9H+o="
-+  },
-+  {
-+    "pname": "YarnSpinner.Compiler",
-+    "version": "3.2.1",
-+    "hash": "sha256-+Uq2QcIkNbu9RA8zcSor+EZRxs7XT5SlGsEq+9wGazs="
-+  }
-+]
-diff --git a/pkgs/by-name/ya/yarnspinner-console/package.nix b/pkgs/by-name/ya/yarnspinner-console/package.nix
-new file mode 100644
-index 000000000000..fe6bb4811724
---- /dev/null
-+++ b/pkgs/by-name/ya/yarnspinner-console/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  buildDotnetModule,
-+  dotnetCorePackages,
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+}:
-+buildDotnetModule (finalAttrs: {
-+  pname = "yarnspinner-console";
-+  version = "3.2.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "YarnSpinnerTool";
-+    repo = "YarnSpinner-Console";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-2MEJAdg08wmseiXnA66oSyuZn8s6l6sE/3qxm7Zd50s=";
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  dotnet-sdk = dotnetCorePackages.sdk_9_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_9_0;
-+  projectFile = "src/YarnSpinner.Console/ysc.csproj";
-+  nugetDeps = ./deps.json;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "The command line tool for working with Yarn Spinner";
-+    homepage = "https://github.com/YarnSpinnerTool/YarnSpinner-Console";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "ysc";
-+    maintainers = with lib.maintainers; [ musjj ];
-+  };
-+})
+It looks like `paperless-ngx` will need a bump (or to be convinced this is fine)
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560686`
+Commit: `5db625a9b2ca5715f71164e9547ba8f6eda489e0`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- exo
+- python313Packages.torchrl
+
+  :x: 1 package failed to build:
+
+- paperless-ngx
+
+  :white_check_mark: 202 packages built:
+
+- aider-chat-full
+- aider-chat-with-help
+- datatrove
+- devtoolbox
+- mealie
+- newelle
+- nltk-data.abc
+- nltk-data.alpino
+- nltk-data.averaged-perceptron-tagger
+- nltk-data.averaged-perceptron-tagger-eng
+- nltk-data.averaged-perceptron-tagger-ru
+- nltk-data.averaged-perceptron-tagger-rus
+- nltk-data.basque-grammars
+- nltk-data.bcp47
+- nltk-data.biocreative-ppi
+- nltk-data.bllip-wsj-no-aux
+- nltk-data.book-grammars
+- nltk-data.brown
+- nltk-data.brown-tei
+- nltk-data.cess-cat
+- nltk-data.cess-esp
+- nltk-data.chat80
+- nltk-data.city-database
+- nltk-data.cmudict
+- nltk-data.comparative-sentences
+- nltk-data.comtrans
+- nltk-data.conll2000
+- nltk-data.conll2002
+- nltk-data.conll2007
+- nltk-data.crubadan
+- nltk-data.dependency-treebank
+- nltk-data.dolch
+- nltk-data.english_wordnet
+- nltk-data.europarl-raw
+- nltk-data.extended-omw
+- nltk-data.floresta
+- nltk-data.framenet-v15
+- nltk-data.framenet-v17
+- nltk-data.gazetteers
+- nltk-data.genesis
+- nltk-data.gutenberg
+- nltk-data.ieer
+- nltk-data.inaugural
+- nltk-data.indian
+- nltk-data.jeita
+- nltk-data.kimmo
+- nltk-data.knbc
+- nltk-data.large-grammars
+- nltk-data.lin-thesaurus
+- nltk-data.mac-morpho
+- nltk-data.machado
+- nltk-data.masc-tagged
+- nltk-data.maxent-ne-chunker
+- nltk-data.maxent-ne-chunker-tab
+- nltk-data.maxent-treebank-pos-tagger
+- nltk-data.maxent-treebank-pos-tagger-tab
+- nltk-data.mock_corpus
+- nltk-data.moses-sample
+- nltk-data.movie-reviews
+- nltk-data.mte-teip5
+- nltk-data.mwa-ppdb
+- nltk-data.names
+- nltk-data.nombank-1-0
+- nltk-data.nonbreaking-prefixes
+- nltk-data.nps-chat
+- nltk-data.omw
+- nltk-data.omw-1-4
+- nltk-data.omw-2-0
+- nltk-data.opinion-lexicon
+- nltk-data.panlex-swadesh
+- nltk-data.paradigms
+- nltk-data.pe08
+- nltk-data.perluniprops
+- nltk-data.pil
+- nltk-data.pl196x
+- nltk-data.porter-test
+- nltk-data.ppattach
+- nltk-data.problem-reports
+- nltk-data.product-reviews-1
+- nltk-data.product-reviews-2
+- nltk-data.propbank
+- nltk-data.pros-cons
+- nltk-data.ptb
+- nltk-data.punkt
+- nltk-data.punkt-tab
+- nltk-data.qc
+- nltk-data.reuters
+- nltk-data.rslp
+- nltk-data.rte
+- nltk-data.sample-grammars
+- nltk-data.semcor
+- nltk-data.senseval
+- nltk-data.sentence-polarity
+- nltk-data.sentiwordnet
+- nltk-data.shakespeare
+- nltk-data.sinica-treebank
+- nltk-data.smultron
+- nltk-data.snowball-data
+- nltk-data.spanish-grammars
+- nltk-data.state-union
+- nltk-data.stopwords
+- nltk-data.subjectivity
+- nltk-data.swadesh
+- nltk-data.switchboard
+- nltk-data.tagsets-json
+- nltk-data.timit
+- nltk-data.toolbox
+- nltk-data.treebank
+- nltk-data.twitter-samples
+- nltk-data.udhr
+- nltk-data.udhr2
+- nltk-data.unicode-samples
+- nltk-data.universal-tagset
+- nltk-data.universal-treebanks-v20
+- nltk-data.verbnet
+- nltk-data.verbnet3
+- nltk-data.webtext
+- nltk-data.wmt15-eval
+- nltk-data.word2vec-sample
+- nltk-data.wordnet
+- nltk-data.wordnet-ic
+- nltk-data.wordnet2021
+- nltk-data.wordnet2022
+- nltk-data.wordnet31
+- nltk-data.words
+- nltk-data.ycoe
+- open-webui
+- poetryPlugins.poetry-audit-plugin
+- python313Packages.cltk
+- python313Packages.clu
+- python313Packages.dataprep-ml
+- python313Packages.dm-sonnet
+- python313Packages.g2pkk
+- python313Packages.hakuin
+- python313Packages.ingredient-parser-nlp
+- python313Packages.llama-cloud
+- python313Packages.llama-index
+- python313Packages.llama-index-cli
+- python313Packages.llama-index-core
+- python313Packages.llama-index-embeddings-google-genai
+- python313Packages.llama-index-embeddings-huggingface
+- python313Packages.llama-index-embeddings-ollama
+- python313Packages.llama-index-embeddings-openai
+- python313Packages.llama-index-embeddings-openai-like
+- python313Packages.llama-index-graph-stores-neo4j
+- python313Packages.llama-index-graph-stores-neptune
+- python313Packages.llama-index-legacy
+- python313Packages.llama-index-llms-ollama
+- python313Packages.llama-index-llms-openai
+- python313Packages.llama-index-llms-openai-like
+- python313Packages.llama-index-node-parser-docling
+- python313Packages.llama-index-readers-database
+- python313Packages.llama-index-readers-file
+- python313Packages.llama-index-readers-json
+- python313Packages.llama-index-readers-s3
+- python313Packages.llama-index-readers-twitter
+- python313Packages.llama-index-readers-txtai
+- python313Packages.llama-index-readers-weather
+- python313Packages.llama-index-vector-stores-chroma
+- python313Packages.llama-index-vector-stores-faiss
+- python313Packages.llama-index-vector-stores-google
+- python313Packages.llama-index-vector-stores-milvus
+- python313Packages.llama-index-vector-stores-postgres
+- python313Packages.llama-index-vector-stores-qdrant
+- python313Packages.lm-eval
+- python313Packages.mindsdb-evaluator
+- python313Packages.mlx-lm
+- python313Packages.mlx-vlm
+- python313Packages.niaarm
+- python313Packages.nltk
+- python313Packages.rouge-score
+- safety-cli (python313Packages.safety)
+- python313Packages.tensorflow-datasets
+- python313Packages.textblob
+- python313Packages.textstat
+- python313Packages.ttstokenizer
+- python313Packages.type-infer
+- python313Packages.unstructured
+- whisperx (python313Packages.whisperx)
+- python313Packages.wiktextract
+- python314Packages.dataprep-ml
+- python314Packages.g2pkk
+- python314Packages.hakuin
+- python314Packages.ingredient-parser-nlp
+- python314Packages.lm-eval
+- python314Packages.mindsdb-evaluator
+- python314Packages.mlx-lm
+- python314Packages.mlx-vlm
+- python314Packages.niaarm
+- python314Packages.nltk
+- python314Packages.rouge-score
+- python314Packages.safety
+- python314Packages.textblob
+- python314Packages.textstat
+- python314Packages.ttstokenizer
+- python314Packages.type-infer
+- python314Packages.unstructured
+- python314Packages.whisperx
+- python314Packages.wiktextract
+- streamcontroller
+- tts
+- unstructured-api
+
+---
+
+paperless-ngx
+<pre>processing file django.po in /build/source/src/locale/xh_ZA/LC_MESSAGES
+processing file django.po in /build/source/src/locale/el_GR/LC_MESSAGES
+processing file django.po in /build/source/src/locale/vi_VN/LC_MESSAGES
+processing file django.po in /build/source/src/locale/de_DE/LC_MESSAGES
+processing file django.po in /build/source/src/locale/hr_HR/LC_MESSAGES
+processing file django.po in /build/source/src/locale/la_LA/LC_MESSAGES
+processing file django.po in /build/source/src/locale/th_TH/LC_MESSAGES
+processing file django.po in /build/source/src/locale/ja_JP/LC_MESSAGES
+processing file django.po in /build/source/src/locale/pt_BR/LC_MESSAGES
+processing file django.po in /build/source/src/locale/mk_MK/LC_MESSAGES
+/build/source/dist /build/source
+Unpacking to: unpacked/paperless_ngx-2.20.15...OK
+Repacking wheel as ./paperless_ngx-2.20.15-py3-none-any.whl...OK
+/build/source
+Finished executing pypaBuildPhase
+Running phase: pythonRuntimeDepsCheckHook
+@nix { &quot;action&quot;: &quot;setPhase&quot;, &quot;phase&quot;: &quot;pythonRuntimeDepsCheckHook&quot; }
+Executing pythonRuntimeDepsCheck
+Checking runtime dependencies for paperless_ngx-2.20.15-py3-none-any.whl
+  - nltk~=3.9.1 not satisfied by version 3.10.3</pre>
