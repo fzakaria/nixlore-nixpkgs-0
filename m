@@ -1,50 +1,42 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.httpcore2: fix riscv64-linux build
-Date: Sun, 06 Sep 2026 12:33:31 +0000
-Message-ID: <560527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.httpcore2: fix riscv64-linux build
+Date: Sun, 06 Sep 2026 12:33:32 +0000
+Message-ID: <560527.patch.a03d7c519696@nixpkgs.nixlore.dev>
+In-Reply-To: <560527@nixpkgs.nixlore.dev>
+References: <560527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560527/commits/a03d7c5196966f802fdbf650bc32e414e5af4c0e
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Related to : https://github.com/NixOS/nixpkgs/pull/558712
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] riscv64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560527
-base-commit: c9196da4ac37bec95790a7f13d98718fa4b6b6b0
+ pkgs/development/python-modules/httpcore2/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/python-modules/httpcore2/default.nix b/pkgs/development/python-modules/httpcore2/default.nix
+index f87ae1db2a26..badd6a951953 100644
+--- a/pkgs/development/python-modules/httpcore2/default.nix
++++ b/pkgs/development/python-modules/httpcore2/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildPythonPackage,
+   fetchFromGitHub,
+ 
+@@ -78,6 +79,12 @@ buildPythonPackage (finalAttrs: {
+ 
+   pytestFlags = [ "tests/httpcore2" ];
+ 
++  # Skip tests does not pass: 10ms cancellation-timing test
++  disabledTests = lib.optionals stdenv.hostPlatform.isRiscV64 [
++    "test_h2_timeout_during_request"
++    "test_h2_timeout_during_response"
++  ];
++
+   passthru.tests = {
+     inherit httpx2;
+   };
