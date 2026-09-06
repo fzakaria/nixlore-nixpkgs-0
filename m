@@ -1,41 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.jax: fix cuda support with cuda 13
-Date: Sun, 06 Sep 2026 10:34:56 +0000
-Message-ID: <560004.c5558650868@nixpkgs.nixlore.dev>
-In-Reply-To: <560004@nixpkgs.nixlore.dev>
-References: <560004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcat-unwrapped: 0.6.4 -> 0.6.5
+Date: Sun, 06 Sep 2026 10:41:59 +0000
+Message-ID: <560015.r5125079853@nixpkgs.nixlore.dev>
+In-Reply-To: <560015@nixpkgs.nixlore.dev>
+References: <560015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004#issuecomment-5558650868
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560015#pullrequestreview-5125079853
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+tested basic usage too
 
-Command: `nixpkgs-review pr 560004 --package python314Packages.jax --package python3Packages.jax`
-Commit: `ed9e9604578df6345ef2204b8fdde136acd0cde8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.jax
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.jax
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- python3Packages.jax
+Reviewed-by: louis-thevenet <louis-thevenet@users.noreply.github.com>
