@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Fumesover" <Fumesover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.tensordict: 0.13.0 -> 0.14.1
-Date: Sun, 06 Sep 2026 09:51:02 +0000
-Message-ID: <558357.merged.1788688262@nixpkgs.nixlore.dev>
-In-Reply-To: <558357@nixpkgs.nixlore.dev>
-References: <558357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libblkio: init at 1.5.0 & use with fio
+Date: Sun, 06 Sep 2026 10:50:11 +0000
+Message-ID: <558085.c5558723163@nixpkgs.nixlore.dev>
+In-Reply-To: <558085@nixpkgs.nixlore.dev>
+References: <558085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558357
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558085#issuecomment-5558723163
+X-GitHub-Login: Fumesover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46abe38280990baa90ccd63b1df62b78c258f3ad.
+Thank you @al3xtjames ! I did split the commits into 3 unique commits. Also I used this as an opportunity to rebase on master
