@@ -1,15 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] hockeypuck: 2.3.2 -> 2.3.3
-Date: Sun, 06 Sep 2026 10:00:57 +0000
-Message-ID: <560470.merged.1788688857@nixpkgs.nixlore.dev>
-In-Reply-To: <560470@nixpkgs.nixlore.dev>
-References: <560470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.iamdata: 0.1.202609051 -> 0.1.202609061
+Date: Sun, 06 Sep 2026 10:01:29 +0000
+Message-ID: <560453.merged.1788688889@nixpkgs.nixlore.dev>
+In-Reply-To: <560453@nixpkgs.nixlore.dev>
+References: <560453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560470
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560453
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5b6f1466c0e4a96c8ccdf3aad1cfccab4ef2250f.
+Merged into master as 5734f2075a6df6dd77b4be573a110bc3489fe619.
