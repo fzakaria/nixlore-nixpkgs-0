@@ -1,17 +1,15 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "bearmannl" <bearmannl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-glancer: init at 0.3.0
-Date: Sun, 06 Sep 2026 07:42:15 +0000
-Message-ID: <555434.r5124633726@nixpkgs.nixlore.dev>
-In-Reply-To: <555434@nixpkgs.nixlore.dev>
-References: <555434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.zenpower: 0.2.0 -> 0.5.0-unstable-2026-01-07, switch to yet another fork
+Date: Sun, 06 Sep 2026 10:37:50 +0000
+Message-ID: <555172.c5558665142@nixpkgs.nixlore.dev>
+In-Reply-To: <555172@nixpkgs.nixlore.dev>
+References: <555172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555434#pullrequestreview-5124633726
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555172#issuecomment-5558665142
+X-GitHub-Login: bearmannl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-[v0.2.0](https://github.com/rust-glancer/rust-glancer/releases/tag/v0.2.0) has been released
+Zenpower failing to build on Linux Kernel 7.2 in the build related to this issue? mattkeenan/zenpower5#13
