@@ -1,243 +1,49 @@
 From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xmlsec: drop unnecessary fixpoint
-Date: Sun, 06 Sep 2026 15:48:16 +0000
-Message-ID: <560583.patch.0bae42c42e4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xmlsec: enable structuredAttrs and strictDeps, remove substituteAllInPlace
+Date: Sun, 06 Sep 2026 15:48:17 +0000
+Message-ID: <560583.patch.ff03c78b82f0@nixpkgs.nixlore.dev>
 In-Reply-To: <560583@nixpkgs.nixlore.dev>
 References: <560583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560583/commits/0bae42c42e4f3e933668fb2b68f18228679dee8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560583/commits/ff03c78b82f03101f1cb38092e08f569b87f98b7
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xm/xmlsec/package.nix | 214 ++++++++++++++---------------
- 1 file changed, 105 insertions(+), 109 deletions(-)
+ pkgs/by-name/xm/xmlsec/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/xm/xmlsec/package.nix b/pkgs/by-name/xm/xmlsec/package.nix
-index abf6cf39530e..9e9e1a4ddd5a 100644
+index 9e9e1a4ddd5a..ad0723c6bb8b 100644
 --- a/pkgs/by-name/xm/xmlsec/package.nix
 +++ b/pkgs/by-name/xm/xmlsec/package.nix
-@@ -14,115 +14,111 @@
-   runCommandCC,
-   writeText,
- }:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xmlsec";
-+  version = "1.3.7";
+@@ -18,6 +18,8 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "xmlsec";
+   version = "1.3.7";
  
--lib.fix (
--  self:
--  stdenv.mkDerivation (finalAttrs: {
--    pname = "xmlsec";
--    version = "1.3.7";
--
--    src = fetchurl {
--      urls = [
--        "https://www.aleksey.com/xmlsec/download/xmlsec1-${finalAttrs.version}.tar.gz"
--
--        # for when the ${finalAttrs.version} gets older than the last two
--        "https://www.aleksey.com/xmlsec/download/older-releases/xmlsec1-${finalAttrs.version}.tar.gz"
--      ];
--      hash = "sha256-2C6TtpuKogWmFrYpF6JpMiv2Oj6q+zd1AU5hdSsgE+o=";
--    };
--
--    patches = [
--      ./lt_dladdsearchdir.patch
--      ./remove_bsd_base64_decode_flag.patch
--      (fetchpatch {
--        # xmlDoc.encoding is no longer const in libxml 2.15, so fetch the fix
--        url = "https://github.com/lsh123/xmlsec/commit/ef0e3b5cac04db13ce070b1e5bcad7dd7b0eb49b.patch?full_index=1";
--        hash = "sha256-Hv8PaJXkXLq++NuCAJ4IvsYBPj8wkN7dBTniYucq18o=";
--      })
--    ];
--
--    postPatch = ''
--      substituteAllInPlace src/dl.c
--    '';
--
--    outputs = [
--      "out"
--      "dev"
--    ];
-+  src = fetchurl {
-+    urls = [
-+      "https://www.aleksey.com/xmlsec/download/xmlsec1-${finalAttrs.version}.tar.gz"
++  __structuredAttrs = true;
++
+   src = fetchurl {
+     urls = [
+       "https://www.aleksey.com/xmlsec/download/xmlsec1-${finalAttrs.version}.tar.gz"
+@@ -39,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
  
--    nativeBuildInputs = [ pkg-config ];
--
--    buildInputs = [
--      libxml2
--      gnutls
--      libgcrypt
--      libtool
--      openssl
--      nss
--    ];
--
--    propagatedBuildInputs = [
--      # required by xmlsec/transforms.h
--      libxslt
-+      # for when the ${finalAttrs.version} gets older than the last two
-+      "https://www.aleksey.com/xmlsec/download/older-releases/xmlsec1-${finalAttrs.version}.tar.gz"
-     ];
--
--    enableParallelBuilding = true;
--    doCheck = true;
--    nativeCheckInputs = [ nss.tools ];
--    preCheck = ''
--      export TMPFOLDER=$(mktemp -d)
--      substituteInPlace tests/testrun.sh --replace 'timestamp=`date +%Y%m%d_%H%M%S`' 'timestamp=19700101_000000'
--    '';
--
--    # enable deprecated soap headers required by lasso
--    # https://dev.entrouvert.org/issues/18771
--    configureFlags = [ "--enable-soap" ];
--
--    # otherwise libxmlsec1-gnutls.so won't find libgcrypt.so, after #909
--    env.NIX_LDFLAGS = "-lgcrypt";
--
--    postInstall = ''
--      moveToOutput "bin/xmlsec1-config" "$dev"
--      moveToOutput "lib/xmlsec1Conf.sh" "$dev"
--    '';
--
--    passthru.tests.libxmlsec1-crypto =
--      runCommandCC "libxmlsec1-crypto-test"
--        {
--          nativeBuildInputs = [ pkg-config ];
--          buildInputs = [
--            self
--            libxml2
--            libxslt
--            libtool
--          ];
--        }
--        ''
--          $CC $(pkg-config --cflags --libs xmlsec1) -o crypto-test ${writeText "crypto-test.c" ''
--            #include <xmlsec/xmlsec.h>
--            #include <xmlsec/crypto.h>
--
--            int main(int argc, char **argv) {
--              return xmlSecInit() ||
--                xmlSecCryptoDLLoadLibrary(argc > 1 ? argv[1] : 0) ||
--                xmlSecCryptoInit();
--            }
--          ''}
--
--          for crypto in "" gcrypt gnutls nss openssl; do
--            ./crypto-test $crypto
--          done
--          touch $out
--        '';
--
--    meta = {
--      description = "XML Security Library in C based on libxml2";
--      homepage = "https://www.aleksey.com/xmlsec/";
--      downloadPage = "https://www.aleksey.com/xmlsec/download.html";
--      license = lib.licenses.mit;
--      mainProgram = "xmlsec1";
--      maintainers = [ ];
--      platforms = with lib.platforms; linux ++ darwin;
--    };
--  })
--)
-+    hash = "sha256-2C6TtpuKogWmFrYpF6JpMiv2Oj6q+zd1AU5hdSsgE+o=";
-+  };
+   postPatch = ''
+-    substituteAllInPlace src/dl.c
++    substituteInPlace src/dl.c --replace-fail "@out@" "$out"
+   '';
+ 
+   outputs = [
+@@ -47,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
+     "dev"
+   ];
+ 
++  strictDeps = true;
 +
-+  patches = [
-+    ./lt_dladdsearchdir.patch
-+    ./remove_bsd_base64_decode_flag.patch
-+    (fetchpatch {
-+      # xmlDoc.encoding is no longer const in libxml 2.15, so fetch the fix
-+      url = "https://github.com/lsh123/xmlsec/commit/ef0e3b5cac04db13ce070b1e5bcad7dd7b0eb49b.patch?full_index=1";
-+      hash = "sha256-Hv8PaJXkXLq++NuCAJ4IvsYBPj8wkN7dBTniYucq18o=";
-+    })
-+  ];
-+
-+  postPatch = ''
-+    substituteAllInPlace src/dl.c
-+  '';
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    libxml2
-+    gnutls
-+    libgcrypt
-+    libtool
-+    openssl
-+    nss
-+  ];
-+
-+  propagatedBuildInputs = [
-+    # required by xmlsec/transforms.h
-+    libxslt
-+  ];
-+
-+  enableParallelBuilding = true;
-+  doCheck = true;
-+  nativeCheckInputs = [ nss.tools ];
-+  preCheck = ''
-+    export TMPFOLDER=$(mktemp -d)
-+    substituteInPlace tests/testrun.sh --replace 'timestamp=`date +%Y%m%d_%H%M%S`' 'timestamp=19700101_000000'
-+  '';
-+
-+  # enable deprecated soap headers required by lasso
-+  # https://dev.entrouvert.org/issues/18771
-+  configureFlags = [ "--enable-soap" ];
-+
-+  # otherwise libxmlsec1-gnutls.so won't find libgcrypt.so, after #909
-+  env.NIX_LDFLAGS = "-lgcrypt";
-+
-+  postInstall = ''
-+    moveToOutput "bin/xmlsec1-config" "$dev"
-+    moveToOutput "lib/xmlsec1Conf.sh" "$dev"
-+  '';
-+
-+  passthru.tests.libxmlsec1-crypto =
-+    runCommandCC "libxmlsec1-crypto-test"
-+      {
-+        nativeBuildInputs = [ pkg-config ];
-+        buildInputs = [
-+          finalAttrs.finalPackage
-+          libxml2
-+          libxslt
-+          libtool
-+        ];
-+      }
-+      ''
-+        $CC $(pkg-config --cflags --libs xmlsec1) -o crypto-test ${writeText "crypto-test.c" ''
-+          #include <xmlsec/xmlsec.h>
-+          #include <xmlsec/crypto.h>
-+
-+          int main(int argc, char **argv) {
-+            return xmlSecInit() ||
-+              xmlSecCryptoDLLoadLibrary(argc > 1 ? argv[1] : 0) ||
-+              xmlSecCryptoInit();
-+          }
-+        ''}
-+
-+        for crypto in "" gcrypt gnutls nss openssl; do
-+          ./crypto-test $crypto
-+        done
-+        touch $out
-+      '';
-+
-+  meta = {
-+    description = "XML Security Library in C based on libxml2";
-+    homepage = "https://www.aleksey.com/xmlsec/";
-+    downloadPage = "https://www.aleksey.com/xmlsec/download.html";
-+    license = lib.licenses.mit;
-+    mainProgram = "xmlsec1";
-+    maintainers = [ ];
-+    platforms = with lib.platforms; linux ++ darwin;
-+  };
-+})
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [
