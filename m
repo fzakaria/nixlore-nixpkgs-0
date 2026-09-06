@@ -1,13 +1,13 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/wireless: add pkcs11 option for smartcard/TPM EAP-TLS
-Date: Sun, 06 Sep 2026 11:53:41 +0000
-Message-ID: <550650.rc3943850524@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 12:30:37 +0000
+Message-ID: <550650.rc3943932461@nixpkgs.nixlore.dev>
 In-Reply-To: <550650.rc3942942070@nixpkgs.nixlore.dev>
 References: <550650@nixpkgs.nixlore.dev> <550650.rc3942942070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650#discussion_r3943850524
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550650#discussion_r3943932461
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                  # https://github.com/OpenSC/libp11/issues/672
 > +                  version = "0.4.21-unstable-2026-08-19";
 
-I am not forgetting this, since I need that patch to finally make all this work :)
-I was planning to make a PR as soon as libp11 with a fix is released.
+If it's a patch that applies cleanly and it's unreleased and already merged upstream it's usually fine
 
-I can make a separate PR now, but I just thought it would be rejected since that would be an unreleased version.
+If it requires an entirely new commit then yeah it'll get rejected
