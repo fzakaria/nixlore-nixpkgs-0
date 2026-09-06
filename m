@@ -1,30 +1,15 @@
-From: "whoomee" <git@miglix.eu>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] curl: add maintainer tmarkus
-Date: Sun, 06 Sep 2026 08:51:27 +0000
-Message-ID: <560469.patch.43651799b4ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] python3Packages.sphinx: fix build (#559102)
+Date: Sun, 06 Sep 2026 08:51:28 +0000
+Message-ID: <560469.patch.0649a8892041@nixpkgs.nixlore.dev>
 In-Reply-To: <560469@nixpkgs.nixlore.dev>
 References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/43651799b4ef5e8527ae61599fbc34dd23f8572c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/0649a88920415b6afecd80a38a332d7c0176c0be
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/curlMinimal/package.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index 1dc9eb4a7d5d..368507448e01 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -331,6 +331,7 @@ stdenv.mkDerivation (finalAttrs: {
-     license = lib.licenses.curl;
-     maintainers = with lib.maintainers; [
-       Scrumplex
-+      tmarkus
-     ];
-     teams = [ lib.teams.security-review ];
-     platforms = lib.platforms.all;
+[nixlore: commit 0649a88920415b6afecd80a38a332d7c0176c0be is a merge and has no patch of its own.]
