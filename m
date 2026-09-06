@@ -1,45 +1,53 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "joschi" <joschi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] garage_2: 2.3.0 -> 2.4.1
-Date: Sun, 06 Sep 2026 20:08:49 +0000
-Message-ID: <560668.patch.778409072a5e@nixpkgs.nixlore.dev>
-In-Reply-To: <560668@nixpkgs.nixlore.dev>
-References: <560668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omniwm: 0.6.3 -> 0.6.7
+Date: Sun, 06 Sep 2026 20:09:06 +0000
+Message-ID: <560669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560668/commits/778409072a5edcc5009e6a0bb27323e2ed304d01
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560669
+X-GitHub-Login: joschi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelogs:
-- https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v2.4.0
-- https://git.deuxfleurs.fr/Deuxfleurs/garage/releases/tag/v2.4.1
----
- pkgs/tools/filesystems/garage/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+Bump OmniWM from v0.6.3 to v0.6.7.
 
-diff --git a/pkgs/tools/filesystems/garage/default.nix b/pkgs/tools/filesystems/garage/default.nix
-index 12ce3e3c5353..9440190740ca 100644
---- a/pkgs/tools/filesystems/garage/default.nix
-+++ b/pkgs/tools/filesystems/garage/default.nix
-@@ -113,16 +113,9 @@ rec {
-   };
- 
-   garage_2 = generic {
--    version = "2.3.0";
--    hash = "sha256-CqHcaVGgXL/jjqq7XN+kzEp6xoNgwBfGpMKYbTd78Ys=";
--    cargoHash = "sha256-ANh97G/2/KtCMN4gldteq6ROduk1AQJkI5zS9n97OJY=";
--    cargoPatches = [
--      (fetchpatch2 {
--        # fix: prevent depending on aws-lc via reqwest
--        url = "https://git.deuxfleurs.fr/Deuxfleurs/garage/commit/7c18abb664d891cdb696b478058b7506e3d53f44.patch";
--        hash = "sha256-f/+vDOC+kcmJVLtx1Y6OepoJBZhX30DULwSLnyQN5aI=";
--      })
--    ];
-+    version = "2.4.1";
-+    hash = "sha256-+3w4R0IGxc7GCVW3t7Izt6Y5PVUjxHsdLrr74ckR9Mg=";
-+    cargoHash = "sha256-G928EsavtEgxugLzpBGSbo2RMHLzu9PZf9r3GqU5J3E=";
-   };
- 
-   garage = garage_1;
+https://github.com/BarutSRB/OmniWM/releases/tag/v0.6.7
+
+CC: @mmfallacy @samiser
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560669
+base-commit: 608bdd334b73ae434ccb06045cf5a9960e0c4c7b
