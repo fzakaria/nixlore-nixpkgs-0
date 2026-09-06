@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnissa-horizon-client: 2605 -> 2606
-Date: Sun, 06 Sep 2026 00:38:18 +0000
-Message-ID: <559544.c5555837646@nixpkgs.nixlore.dev>
-In-Reply-To: <559544@nixpkgs.nixlore.dev>
-References: <559544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reolink-aio: 0.21.9 -> 0.21.14
+Date: Sun, 06 Sep 2026 01:19:42 +0000
+Message-ID: <559438.closed.1788657582@nixpkgs.nixlore.dev>
+In-Reply-To: <559438@nixpkgs.nixlore.dev>
+References: <559438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559544#issuecomment-5555837646
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559438
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560367
+Closed without merging.
