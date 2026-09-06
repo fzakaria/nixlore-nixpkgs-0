@@ -1,81 +1,27 @@
-From: "Jacka" <111729221+Jacka10086@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] wmediumd: init at unstable-2026-07-23
-Date: Sun, 06 Sep 2026 03:12:30 +0000
-Message-ID: <560400.patch.5ee945bfa045@nixpkgs.nixlore.dev>
-In-Reply-To: <560400@nixpkgs.nixlore.dev>
-References: <560400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
+Date: Sun, 06 Sep 2026 03:14:59 +0000
+Message-ID: <560397.rc3942806060@nixpkgs.nixlore.dev>
+In-Reply-To: <560397.patch.93460530d812@nixpkgs.nixlore.dev>
+References: <560397@nixpkgs.nixlore.dev> <560397.patch.93460530d812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560400/commits/5ee945bfa045699367e1aaf15d5b0546a8d4c6e1
-X-GitHub-Login: Jacka10086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r3942806060
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wm/wmediumd/package.nix | 56 ++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/wm/wmediumd/package.nix
+> diff --git a/nixos/tests/suwayomi-server.nix b/nixos/tests/suwayomi-server.nix
+> @@ -24,7 +23,14 @@ in
+> [...]
+> +
+> +        # We have to wait since suwayomi-webui tries
+> +        # to download it's webui even if it's bundled.
+> +        # That process runs parallel to the actual
+> +        # startup and therefore the bundled webui
+> +        # won't get extracted and served until it
+> +        # failed to download 3 times.
+> +        machine.wait_until_succeeds("curl --fail http://127.0.0.1:1234/", 15)
 
-diff --git a/pkgs/by-name/wm/wmediumd/package.nix b/pkgs/by-name/wm/wmediumd/package.nix
-new file mode 100644
-index 000000000000..2d6a8afdb44c
---- /dev/null
-+++ b/pkgs/by-name/wm/wmediumd/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  pkg-config,
-+  libconfig,
-+  libevent,
-+  libnl,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "wmediumd";
-+  version = "unstable-2026-07-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "ramonfontes";
-+    repo = "wmediumd";
-+    rev = "ebfdc7c600c003885c0e5a5c7dfd2d0b2ae70229";
-+    hash = "sha256-w8xA8/8RuXqE0gQdaWBqFCDbgeC/SBYfKjBqmASN8nU=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs = [
-+    libconfig
-+    libevent
-+    libnl
-+  ];
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # Only build the wmediumd binary; the root Makefile would also build tests/.
-+  buildPhase = ''
-+    runHook preBuild
-+    make -C wmediumd
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 wmediumd/wmediumd $out/bin/wmediumd
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Wireless medium simulator for the mac80211_hwsim kernel module (Mininet-WiFi fork)";
-+    homepage = "https://github.com/ramonfontes/wmediumd";
-+    # The repository has no LICENSE file; upstream source headers state
-+    # "Copyright (c) 2011 cozybit Inc." and GPL-2.0-or-later.
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ jacka10086 ];
-+    mainProgram = "wmediumd";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+I always thought this to be a silly workaround. I don't know how to improve this, so if you feel like it and have the time you might want to look into ways to solve this
