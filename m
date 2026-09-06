@@ -1,12 +1,12 @@
 From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.atari800: 0-unstable-2026-08-15 -> 0-unstable-2026-09-01
-Date: Sun, 06 Sep 2026 13:30:32 +0000
-Message-ID: <559949.c5559544563@nixpkgs.nixlore.dev>
-In-Reply-To: <559949@nixpkgs.nixlore.dev>
-References: <559949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-08-23 -> 0-unstable-2026-09-04
+Date: Sun, 06 Sep 2026 13:30:39 +0000
+Message-ID: <560001.c5559545229@nixpkgs.nixlore.dev>
+In-Reply-To: <560001@nixpkgs.nixlore.dev>
+References: <560001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559949#issuecomment-5559544563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560001#issuecomment-5559545229
 X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
