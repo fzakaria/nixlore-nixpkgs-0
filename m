@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-explorer: 0-unstable-2026-08-28 -> 0-unstable-2026-09-03
-Date: Sun, 06 Sep 2026 13:44:24 +0000
-Message-ID: <560550.patch.18739ac34f51@nixpkgs.nixlore.dev>
-In-Reply-To: <560550@nixpkgs.nixlore.dev>
-References: <560550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libre-bodoni: use installFonts
+Date: Sun, 06 Sep 2026 13:44:35 +0000
+Message-ID: <560352.c5559624511@nixpkgs.nixlore.dev>
+In-Reply-To: <560352@nixpkgs.nixlore.dev>
+References: <560352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560550/commits/18739ac34f519073ad7f76af23eff54ea42e7bea
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560352#issuecomment-5559624511
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/radicle-explorer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ra/radicle-explorer/package.nix b/pkgs/by-name/ra/radicle-explorer/package.nix
-index 6119e25766b0..ee5db482ec2d 100644
---- a/pkgs/by-name/ra/radicle-explorer/package.nix
-+++ b/pkgs/by-name/ra/radicle-explorer/package.nix
-@@ -10,13 +10,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "radicle-explorer";
--  version = "0-unstable-2026-08-28";
-+  version = "0-unstable-2026-09-03";
- 
-   src = fetchFromRadicle {
-     seed = "seed.radicle.dev";
-     repo = "z4V1sjrXqjvFdnCUbxPFqd5p4DtH5";
--    rev = "60fd9a12880c35b4feda9e25528e9822e2a35829";
--    hash = "sha256-R8rnVh/NVdt1AB6SXKsYYtVPqV4AgRqiEtP4Ti2xwXY=";
-+    rev = "fb11e4d9c2c758468b9dca5c615f2392fb011c6e";
-+    hash = "sha256-X8YRmyK8VyhmRMnKEiIhbiNyQ/fy4U9FgcIARDz+MfI=";
-   };
- 
-   npmDepsHash = "sha256-m+md3XIjn4SpZ3vp5STDFAKU3QSs0maFUm3Ll5DLghc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560352`
+Commit: [`21b02f72ff52be7285a1bd379ac4f190770b8ffd`](https://github.com/NixOS/nixpkgs/commit/21b02f72ff52be7285a1bd379ac4f190770b8ffd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21b02f72ff52be7285a1bd379ac4f190770b8ffd..pull/560352/head))
+Merge: [`5ba4e754abb997d257267363fcc3be4766c64262`](https://github.com/NixOS/nixpkgs/commit/5ba4e754abb997d257267363fcc3be4766c64262)
+
+Triggered by @KristijanZic (10299892)
+Logs: https://github.com/KristijanZic/nixpkgs-review-gha/actions/runs/34036826091/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- libre-bodoni
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- libre-bodoni
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- libre-bodoni
