@@ -1,38 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "rudenkornk" <rudenkornk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.deepmerge: 3.0 -> 3.0.1
-Date: Sun, 06 Sep 2026 23:54:45 +0000
-Message-ID: <560725.patch.0abd9e658914@nixpkgs.nixlore.dev>
-In-Reply-To: <560725@nixpkgs.nixlore.dev>
-References: <560725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libp11: 0.4.18 -> 0.4.21
+Date: Sun, 06 Sep 2026 23:56:09 +0000
+Message-ID: <560647.c5563170126@nixpkgs.nixlore.dev>
+In-Reply-To: <560647@nixpkgs.nixlore.dev>
+References: <560647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560725/commits/0abd9e65891446d8d986d2f3f115d364f101fbca
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560647#issuecomment-5563170126
+X-GitHub-Login: rudenkornk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/toumorokoshi/deepmerge/releases/tag/v3.0.1
----
- pkgs/development/python-modules/deepmerge/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/deepmerge/default.nix b/pkgs/development/python-modules/deepmerge/default.nix
-index 5e37b7acade0..d1d2abf73210 100644
---- a/pkgs/development/python-modules/deepmerge/default.nix
-+++ b/pkgs/development/python-modules/deepmerge/default.nix
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "deepmerge";
--  version = "3.0";
-+  version = "3.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-FO1p8GPeZLd0OYXHMsz/XWw0/0VglG5/v9mQhrhTuc4=";
-+    hash = "sha256-NbOaTLks8yjW7KYcu/ZfaKN8LOswhfD4U8uy5SpZ/CM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560647 --additional-package libp11.tests.default-pkcs11-module`
+Commit: `914810bca39c6ef581232e59875faebc9d756b62`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- immersed
+- libp11
+- libp11.tests.default-pkcs11-module
+- nextcloud-client
+- pam_p11
+- rng-tools
