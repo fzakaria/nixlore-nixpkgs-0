@@ -1,41 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/32] home-assistant-custom-components.tibber_local: 2026.9.0 -> 2026.9.1
-Date: Sun, 06 Sep 2026 01:29:00 +0000
-Message-ID: <560380.patch.6bb3f34884e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/32] python3Packages.homeassistant-stubs: 2026.9.0 -> 2026.9.1
+Date: Sun, 06 Sep 2026 01:29:01 +0000
+Message-ID: <560380.patch.3589a9407d0f@nixpkgs.nixlore.dev>
 In-Reply-To: <560380@nixpkgs.nixlore.dev>
 References: <560380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560380/commits/6bb3f34884e8b8f8fe792b1daf6e7ee2d0764b12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560380/commits/3589a9407d0fa1941fba79fb4fe71106a040ca36
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/marq24/ha-tibber-pulse-local/compare/2026.9.0...2026.9.1
+Diff: https://github.com/KapJI/homeassistant-stubs/compare/2026.9.0...2026.9.1
 
-Changelog: https://github.com/marq24/ha-tibber-pulse-local/releases/tag/2026.9.1
+Changelog: https://github.com/KapJI/homeassistant-stubs/releases/tag/2026.9.1
 ---
- .../home-assistant/custom-components/tibber_local/package.nix | 4 ++--
+ pkgs/servers/home-assistant/stubs.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-index 0aef2b804f7a..32dc7534ad61 100644
---- a/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tibber_local/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "marq24";
-   domain = "tibber_local";
+diff --git a/pkgs/servers/home-assistant/stubs.nix b/pkgs/servers/home-assistant/stubs.nix
+index 03a130d266b0..d9996218ef58 100644
+--- a/pkgs/servers/home-assistant/stubs.nix
++++ b/pkgs/servers/home-assistant/stubs.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "homeassistant-stubs";
 -  version = "2026.9.0";
 +  version = "2026.9.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     inherit owner;
-     repo = "ha-tibber-pulse-local";
+   disabled = python.version != home-assistant.python3Packages.python.version;
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "KapJI";
+     repo = "homeassistant-stubs";
      tag = version;
--    hash = "sha256-FE5UjmOP5OzyDEHDcT2I5PTCiWRw4VDLJ5ZiMU11WZc=";
-+    hash = "sha256-60umYYWt2LwEJeKoKYb6+nXThNs6aUTwwzXXZvWho2M=";
+-    hash = "sha256-NHrp3j/vPVFrZVx72QU12DFGOU7G5+nmrMaK2Pg02dI=";
++    hash = "sha256-PAlj4zScClRRn6AbSyurF4Rb8njItAmjbLLP4fLcha0=";
    };
  
-   dependencies = [
+   build-system = [
