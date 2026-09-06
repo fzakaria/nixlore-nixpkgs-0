@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.vba-next: 0-unstable-2026-07-21 -> 0-unstable-2026-08-31
-Date: Sun, 06 Sep 2026 15:36:51 +0000
-Message-ID: <560557.merged.1788709011@nixpkgs.nixlore.dev>
-In-Reply-To: <560557@nixpkgs.nixlore.dev>
-References: <560557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eggdrop: 1.10.1 -> 1.10.2
+Date: Sun, 06 Sep 2026 15:39:47 +0000
+Message-ID: <560579.c5560300893@nixpkgs.nixlore.dev>
+In-Reply-To: <560579@nixpkgs.nixlore.dev>
+References: <560579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560557
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560579#issuecomment-5560300893
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66e668b266d5c291737f13ff6c3f8f050452a1d4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560579`
+Commit: `9e4da38625d812a1ee0b3c5bac9beb01a47a7104`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- eggdrop
