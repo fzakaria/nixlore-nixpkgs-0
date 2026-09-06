@@ -1,49 +1,47 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pgschema: build in sandbox
-Date: Sun, 06 Sep 2026 20:42:24 +0000
-Message-ID: <560683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgschema: skip tests on darwin
+Date: Sun, 06 Sep 2026 20:42:25 +0000
+Message-ID: <560683.patch.a44863928ae3@nixpkgs.nixlore.dev>
+In-Reply-To: <560683@nixpkgs.nixlore.dev>
+References: <560683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560683/commits/a44863928ae35247b635c5f2ef83d74a7a9c8a41
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests require shmget, which Darwins sandbox forbids
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Using `__darwinAllowLocalNetworking` allows binding to port 0, but
+darwin's sandbox blocks a required syscall
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560683
-base-commit: cdb2b853c4dfa86388bd2933cea4773ce89fe0b0
+ pkgs/by-name/pg/pgschema/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
+index 28ce5114e442..385ed6419dce 100644
+--- a/pkgs/by-name/pg/pgschema/package.nix
++++ b/pkgs/by-name/pg/pgschema/package.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+@@ -33,11 +34,15 @@ buildGoModule (finalAttrs: {
+     "github.com/pgplex/pgschema/internal/postgres.binariesPath=${postgresql}"
+   ];
+ 
++  # Tests fail in sandbox on darwin, with:
++  # Could not create shared memory segment: Cannot allocate memory
++  # Failed system call was shmget(key=18446744072262306125, size=56, 03600)
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  versionCheckProgramArg = "--help"; # there is no -v/--version
+ 
+   passthru.updateScript = nix-update-script { };
+ 
