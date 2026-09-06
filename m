@@ -1,38 +1,30 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] autobrr: drop unused typescript
-Date: Sun, 06 Sep 2026 12:43:13 +0000
-Message-ID: <560532.patch.e2384126739c@nixpkgs.nixlore.dev>
-In-Reply-To: <560532@nixpkgs.nixlore.dev>
-References: <560532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] folia-major: 0.7.0 -> 0.7.3
+Date: Sun, 06 Sep 2026 12:47:17 +0000
+Message-ID: <560515.c5559312742@nixpkgs.nixlore.dev>
+In-Reply-To: <560515@nixpkgs.nixlore.dev>
+References: <560515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560532/commits/e2384126739c5eb0d1dfab2554ee8277433754d7
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560515#issuecomment-5559312742
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/autobrr/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+@chillcicada wants to merge this PR.
 
-diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
-index a03653c87d65..408fc6f02273 100644
---- a/pkgs/by-name/au/autobrr/package.nix
-+++ b/pkgs/by-name/au/autobrr/package.nix
-@@ -10,7 +10,6 @@
-   pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
--  typescript_5,
-   versionCheckHook,
- }:
- 
-@@ -32,7 +31,6 @@ let
-       nodejs
-       pnpmConfigHook
-       pnpm_11
--      typescript_5
-     ];
- 
-     sourceRoot = "${src.name}/web";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chillcicada is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chillcicada is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
