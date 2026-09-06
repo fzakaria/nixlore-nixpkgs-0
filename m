@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.visualjj.visualjj: 0.33.6 -> 0.35.0
-Date: Sun, 06 Sep 2026 19:26:53 +0000
-Message-ID: <560556.merged.1788722813@nixpkgs.nixlore.dev>
-In-Reply-To: <560556@nixpkgs.nixlore.dev>
-References: <560556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-dumper: 1.0.8 -> 1.0.9
+Date: Sun, 06 Sep 2026 19:27:35 +0000
+Message-ID: <560648.merged.1788722855@nixpkgs.nixlore.dev>
+In-Reply-To: <560648@nixpkgs.nixlore.dev>
+References: <560648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560556
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560648
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5633b3304736336f38ba9141dc69c1864cf9abb.
+Merged into master as fc229e420f0537e14fcb465a042b4310a8add070.
