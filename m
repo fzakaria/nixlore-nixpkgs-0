@@ -1,33 +1,105 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <niklas@benaco.com>
+From: "benaryorg" <binary@benary.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] rl: Mention recommended Ceph vulnerability key rotation
-Date: Sun, 06 Sep 2026 15:19:08 +0000
-Message-ID: <560576.patch.23fb8b42d467@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] ceph.tests: latest linux kernel
+Date: Sun, 06 Sep 2026 15:19:09 +0000
+Message-ID: <560576.patch.2888c1ab837d@nixpkgs.nixlore.dev>
 In-Reply-To: <560576@nixpkgs.nixlore.dev>
 References: <560576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560576/commits/23fb8b42d4677d3dc849e7f80e4d2516f5cad084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560576/commits/2888c1ab837dcc3cd35a4054772ea3c4f5b559f1
 X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2611.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+This is required for the tests to pass since the `aes256k` cipher (the secure one) is only available since version 7.0.
 
-diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
-index 51c0a4e2ccb7..e5ee3715fb7c 100644
---- a/doc/release-notes/rl-2611.section.md
-+++ b/doc/release-notes/rl-2611.section.md
-@@ -184,6 +184,10 @@
-   To prevent loading the `early-default` library,
-   set `inhibit-early-default-init` in `early-init.el`.
+Signed-off-by: benaryorg <binary@benary.org>
+---
+ nixos/tests/ceph-multi-node-bluestore.nix             | 5 +++++
+ nixos/tests/ceph-multi-node-deprecated-filestore.nix  | 5 +++++
+ nixos/tests/ceph-single-node-bluestore-dmcrypt.nix    | 5 +++++
+ nixos/tests/ceph-single-node-bluestore.nix            | 5 +++++
+ nixos/tests/ceph-single-node-deprecated-filestore.nix | 5 +++++
+ 5 files changed, 25 insertions(+)
+
+diff --git a/nixos/tests/ceph-multi-node-bluestore.nix b/nixos/tests/ceph-multi-node-bluestore.nix
+index 96fefca78230..a4e7b8fd047a 100644
+--- a/nixos/tests/ceph-multi-node-bluestore.nix
++++ b/nixos/tests/ceph-multi-node-bluestore.nix
+@@ -209,6 +209,11 @@ let
+         vlans = [ 1 ];
+       };
  
-+- Ceph has a vulnerability in old generated CephX keys.
-+  The project recommends to rotate old keys.
-+  This is a manual process, see https://ceph.io/en/news/blog/2026/v20-2-4-v19-2-6-combo-released
++      # Ceph 20.2.4 introduced the aes256k cipher for authentication.
++      # Linux started supporting these in kernel version 7.0.
++      # Remove this line at the earliest convenience (i.e. when tests are run by 7.0 or higher by default).
++      boot.kernelPackages = pkgs.linuxPackages_latest;
 +
- - `services.ceph` enabled the generation of Ceph log files at `/var/log/ceph/`.
-   They were missing before because Ceph omitted logs when this directory was missing.
-   Ceph logs can grow large, so you may want to configure rotation of these logs.
+       networking = networkConfig;
+ 
+       environment.systemPackages = with pkgs; [
+diff --git a/nixos/tests/ceph-multi-node-deprecated-filestore.nix b/nixos/tests/ceph-multi-node-deprecated-filestore.nix
+index 992a74f72972..f0705dece1ae 100644
+--- a/nixos/tests/ceph-multi-node-deprecated-filestore.nix
++++ b/nixos/tests/ceph-multi-node-deprecated-filestore.nix
+@@ -47,6 +47,11 @@ let
+         vlans = [ 1 ];
+       };
+ 
++      # Ceph 20.2.4 introduced the aes256k cipher for authentication.
++      # Linux started supporting these in kernel version 7.0.
++      # Remove this line at the earliest convenience (i.e. when tests are run by 7.0 or higher by default).
++      boot.kernelPackages = pkgs.linuxPackages_latest;
++
+       networking = networkConfig;
+ 
+       environment.systemPackages = with pkgs; [
+diff --git a/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix b/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix
+index 8ab8cbba3a62..a5782abbc7c8 100644
+--- a/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix
++++ b/nixos/tests/ceph-single-node-bluestore-dmcrypt.nix
+@@ -34,6 +34,11 @@ in
+         20480
+       ];
+ 
++      # Ceph 20.2.4 introduced the aes256k cipher for authentication.
++      # Linux started supporting these in kernel version 7.0.
++      # Remove this line at the earliest convenience (i.e. when tests are run by 7.0 or higher by default).
++      boot.kernelPackages = pkgs.linuxPackages_latest;
++
+       # networking setup (no external connectivity required, only local IPv6)
+       networking.useDHCP = false;
+       systemd.network = {
+diff --git a/nixos/tests/ceph-single-node-bluestore.nix b/nixos/tests/ceph-single-node-bluestore.nix
+index e6629d59b397..192f6de94a84 100644
+--- a/nixos/tests/ceph-single-node-bluestore.nix
++++ b/nixos/tests/ceph-single-node-bluestore.nix
+@@ -48,6 +48,11 @@ let
+         vlans = [ 1 ];
+       };
+ 
++      # Ceph 20.2.4 introduced the aes256k cipher for authentication.
++      # Linux started supporting these in kernel version 7.0.
++      # Remove this line at the earliest convenience (i.e. when tests are run by 7.0 or higher by default).
++      boot.kernelPackages = pkgs.linuxPackages_latest;
++
+       networking = networkConfig;
+ 
+       environment.systemPackages = with pkgs; [
+diff --git a/nixos/tests/ceph-single-node-deprecated-filestore.nix b/nixos/tests/ceph-single-node-deprecated-filestore.nix
+index 715f7bed9da6..dd8e09f3e1cf 100644
+--- a/nixos/tests/ceph-single-node-deprecated-filestore.nix
++++ b/nixos/tests/ceph-single-node-deprecated-filestore.nix
+@@ -52,6 +52,11 @@ let
+         vlans = [ 1 ];
+       };
+ 
++      # Ceph 20.2.4 introduced the aes256k cipher for authentication.
++      # Linux started supporting these in kernel version 7.0.
++      # Remove this line at the earliest convenience (i.e. when tests are run by 7.0 or higher by default).
++      boot.kernelPackages = pkgs.linuxPackages_latest;
++
+       networking = networkConfig;
+ 
+       environment.systemPackages = with pkgs; [
