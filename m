@@ -1,49 +1,34 @@
-From: "mattmart3" <mattmart3@users.noreply.github.com>
+From: "Matteo Martelli" <matteomartelli3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc: add note about LUKS in installation chapter
-Date: Sun, 06 Sep 2026 13:10:05 +0000
-Message-ID: <560542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc: add note about LUKS in installation chapter
+Date: Sun, 06 Sep 2026 13:10:06 +0000
+Message-ID: <560542.patch.8f89c5f5c8a8@nixpkgs.nixlore.dev>
+In-Reply-To: <560542@nixpkgs.nixlore.dev>
+References: <560542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560542/commits/8f89c5f5c8a8f423471620be7f6242a990c917c8
 X-GitHub-Login: mattmart3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a note to check how to configure nixos for LUKS installation before formatting the root partition. Without this the users might end up setting it up later on after the initial setup and they would need to start back since LUKS creation erases the root partition data.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560542
-base-commit: c523609e001708650cb5de99b762efef61ee922b
+ nixos/doc/manual/installation/installing.chapter.md | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/nixos/doc/manual/installation/installing.chapter.md b/nixos/doc/manual/installation/installing.chapter.md
+index 402c285d4456..a5445f8b62c6 100644
+--- a/nixos/doc/manual/installation/installing.chapter.md
++++ b/nixos/doc/manual/installation/installing.chapter.md
+@@ -285,6 +285,11 @@ Once complete, you can follow with
+ #### Formatting {#sec-installation-manual-partitioning-formatting}
+ []{#sec-installation-partitioning-formatting} <!-- legacy anchor -->
+ 
++::: {.note}
++If you want to setup an encrypted file system for your main *root* partition,
++see [](#sec-luks-file-systems) before formatting it.
++:::
++
+ Use the following commands:
+ 
+ -   For initialising Ext4 partitions: `mkfs.ext4`. It is recommended
