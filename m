@@ -1,30 +1,78 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capacities: 1.68.2 -> 1.70.2
-Date: Sun, 06 Sep 2026 09:21:45 +0000
-Message-ID: <560402.c5558298400@nixpkgs.nixlore.dev>
-In-Reply-To: <560402@nixpkgs.nixlore.dev>
-References: <560402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] scs: 3.3.0 -> 3.3.1
+Date: Sun, 06 Sep 2026 09:24:34 +0000
+Message-ID: <560323.c5558312344@nixpkgs.nixlore.dev>
+In-Reply-To: <560323@nixpkgs.nixlore.dev>
+References: <560323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560402#issuecomment-5558298400
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560323#issuecomment-5558312344
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@keysmashes wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: keysmashes is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: keysmashes is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 560323`
+Commit: `cd942b98975299e8ecb684480e9ef64b7193de18`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- python313Packages.brax
+- python313Packages.cvxpy
+- python313Packages.jaxopt
+- python313Packages.pepit
+- python313Packages.qpsolvers
+- python313Packages.qutip
+- python313Packages.scs
+- python314Packages.cvxpy
+- python314Packages.jaxopt
+- python314Packages.pepit
+- python314Packages.qpsolvers
+- python314Packages.qutip
+- python314Packages.scs
+- scs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 12 packages built:
+
+- python313Packages.brax
+- python313Packages.cvxpy
+- python313Packages.jaxopt
+- python313Packages.pepit
+- python313Packages.qpsolvers
+- python313Packages.scs
+- python314Packages.cvxpy
+- python314Packages.jaxopt
+- python314Packages.pepit
+- python314Packages.qpsolvers
+- python314Packages.scs
+- scs
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.qpsolvers
+- python314Packages.qpsolvers
+
+  :white_check_mark: 9 packages built:
+
+- python313Packages.cvxpy
+- python313Packages.jaxopt
+- python313Packages.pepit
+- python313Packages.scs
+- python314Packages.cvxpy
+- python314Packages.jaxopt
+- python314Packages.pepit
+- python314Packages.scs
+- scs
