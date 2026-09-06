@@ -1,62 +1,243 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] brave: 1.94.117 -> 1.94.121, new update script
-Date: Sun, 06 Sep 2026 07:19:39 +0000
-Message-ID: <560450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] brave: replace update script
+Date: Sun, 06 Sep 2026 07:19:40 +0000
+Message-ID: <560450.patch.a7a5d19b463f@nixpkgs.nixlore.dev>
+In-Reply-To: <560450@nixpkgs.nixlore.dev>
+References: <560450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560450/commits/a7a5d19b463fa41cddc87d58237fa1ac40695734
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1, I replaced the update script.
-
-The previously-used update URL looked good at the time we added it, however it seems to be subject to multiple days of delay before new versions show up there. That's not a good thing for a browser.
-I started updating the bash script with some new logic, but after playing with the bash / py versions a bit, python is what I'd rather maintain in this case.
-Running the update script also no longer requires downloading every brave binary to acquire hashes. We can just fetch hash values from their CDN.
-
+The old update URL always seems delayed getting new versions listed.
+I rewrote the update script to pull updates from a different path.
+The script was complicated enough that I chose to move to python.
 ---
+ .../networking/browsers/brave/make-brave.nix  |   4 +-
+ .../networking/browsers/brave/update.py       |  84 +++++++++++++++
+ .../networking/browsers/brave/update.sh       | 100 ------------------
+ 3 files changed, 86 insertions(+), 102 deletions(-)
+ create mode 100755 pkgs/applications/networking/browsers/brave/update.py
+ delete mode 100755 pkgs/applications/networking/browsers/brave/update.sh
 
-2, Simple version bump, using the new script: 1.94.117 -> 1.94.121
-https://community.brave.app/t/release-channel-1-94-121/657778
-
----
-
-Currently testing on nixos-unstable, everything looks good so far.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/560450
-base-commit: 08f887892c4fd53e797b7f788de90fbf61607f36
+diff --git a/pkgs/applications/networking/browsers/brave/make-brave.nix b/pkgs/applications/networking/browsers/brave/make-brave.nix
+index 1ef2be0c045c..c5a20e6242cf 100644
+--- a/pkgs/applications/networking/browsers/brave/make-brave.nix
++++ b/pkgs/applications/networking/browsers/brave/make-brave.nix
+@@ -2,7 +2,7 @@
+   pname,
+   version,
+   # Map from Nix system strings ("x86_64-linux", "aarch64-darwin", ...) to
+-  # the corresponding upstream `{ url, hash }` record. Encoding the per-system
++  # the corresponding upstream `{ url, sha256 }` record. Encoding the per-system
+   # sources as data rather than positional arguments lets channel-specific
+   # package.nix files drop platforms that upstream hasn't published yet.
+   archives,
+@@ -189,7 +189,7 @@ stdenv.mkDerivation {
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+-  src = fetchurl { inherit (archive) url hash; };
++  src = fetchurl { inherit (archive) url sha256; };
+ 
+   dontConfigure = true;
+   dontBuild = true;
+diff --git a/pkgs/applications/networking/browsers/brave/update.py b/pkgs/applications/networking/browsers/brave/update.py
+new file mode 100755
+index 000000000000..2dbb66c9eca1
+--- /dev/null
++++ b/pkgs/applications/networking/browsers/brave/update.py
+@@ -0,0 +1,84 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i python3 -p python3
++
++import os
++import urllib.request
++
++download_urls = {
++    "brave": {
++        "aarch64-linux": "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb",
++        "x86_64-linux": "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb",
++        "aarch64-darwin": "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip",
++    },
++    "brave-origin": {
++        "aarch64-linux": "https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin_${version}_arm64.deb",
++        "x86_64-linux": "https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin_${version}_amd64.deb",
++        "aarch64-darwin": "https://github.com/brave/brave-browser/releases/download/v${version}/brave-origin-v${version}-darwin-arm64.zip",
++    },
++}
++
++
++def wget(url):
++    res = urllib.request.urlopen(url)
++    assert res.code == 200
++    return res.read().decode("ascii")
++
++
++def get_version(base_url):
++    # Grab version strings for each system, and make sure they all match.
++    versions = set(
++        wget(f"{base_url}{channel_platform}.version")
++        for channel_platform in [
++            "release-linux-arm64",
++            "release-linux-x64",
++            "release-macos-arm64",
++        ]
++    )
++    assert len(versions) == 1
++    return versions.pop()
++
++
++def write_package(flavor, version):
++    with open(f"packages/{flavor}.nix", "wt") as f:
++
++        print("# Expression generated by update.py; do not edit it by hand!", file=f)
++        print("rec {", file=f)
++        print(f'  pname = "{flavor}";', file=f)
++        print(f'  version = "{version}";', file=f)
++
++        if flavor == "brave-origin":
++            print('  flavor = "origin";', file=f)
++
++        print("\n  archives = {", file=f)
++
++        for arch in download_urls[flavor].keys():
++            url = download_urls[flavor][arch]
++            hashurl = url.replace("${version}", version) + ".sha256"
++            hash = wget(hashurl).split(" ")[0]
++
++            print(f"    {arch} = {{", file=f)
++            print(f'      url = "{url}";', file=f)
++            print(f'      sha256 = "{hash}";', file=f)
++            print(f"    }};", file=f)
++
++        print("  };", file=f)
++        print("}", file=f)
++
++
++def main():
++    os.chdir(os.path.dirname(__file__))
++
++    brave_version = get_version(f"https://versions.brave.com/latest/")
++    origin_version = get_version(f"https://versions.brave.com/latest/origin-")
++
++    print(f"brave ver  -> {brave_version}")
++    print(f"origin ver -> {origin_version}")
++
++    write_package("brave", brave_version)
++    write_package("brave-origin", origin_version)
++
++    print("Successfully updated!")
++
++
++if __name__ == "__main__":
++    main()
+diff --git a/pkgs/applications/networking/browsers/brave/update.sh b/pkgs/applications/networking/browsers/brave/update.sh
+deleted file mode 100755
+index dabc718a7429..000000000000
+--- a/pkgs/applications/networking/browsers/brave/update.sh
++++ /dev/null
+@@ -1,100 +0,0 @@
+-#!/usr/bin/env nix-shell
+-#!nix-shell -i bash -p curl nix jq
+-set -euo pipefail
+-
+-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" &>/dev/null && pwd)"
+-VERSIONS_URL="https://versions.brave.com/latest/brave-versions.json"
+-
+-sri_hash() {
+-  nix-hash --to-sri --type sha256 "$(nix-prefetch-url --type sha256 "$1")"
+-}
+-
+-find_release_with_asset() {
+-  local versionsJson="$1" channel="$2" template="$3"
+-  local match
+-  match="$(
+-    jq -c --arg channel "$channel" --arg tmpl "$template" '
+-      [.[]
+-      | select(.channel == $channel)
+-      | . as $r
+-      | select(
+-          $r.github.assets
+-          | map(.name)
+-          | any(. == ($tmpl | gsub("\\$\\{version\\}"; $r.name)))
+-        )
+-      ]
+-      | sort_by(.published)
+-      | last
+-    ' <<<"$versionsJson"
+-  )"
+-  if [[ "$match" != "null" ]]; then
+-    printf '%s' "$match"
+-    return 0
+-  fi
+-  echo "update.sh: no ${channel} release with asset matching '${template}' found" >&2
+-  return 1
+-}
+-
+-emit_archive_entry() {
+-  local releaseJson="$1" version="$2" template="$3" platform="$4"
+-  local name="${template//\$\{version\}/$version}"
+-  local url
+-  url="$(
+-    jq -r --arg n "$name" '
+-      .github.assets[]
+-      | select(.name == $n)
+-      | .download_url
+-    ' <<<"$releaseJson"
+-  )"
+-  if [[ -z "$url" ]]; then
+-    return 0
+-  fi
+-  local hash
+-  hash="$(sri_hash "$url")"
+-  local nixUrl="${url//${version}/\$\{version\}}"
+-  cat <<EOF
+-    ${platform} = {
+-      url = "${nixUrl}";
+-      hash = "${hash}";
+-    };
+-EOF
+-}
+-
+-write_package_nix() {
+-  local pname="$1" releaseJson="$2" debStem="$3" darwinStem="$4"
+-  local version
+-  version="$(jq -r '.name' <<<"$releaseJson")"
+-  echo "=> ${pname}: ${version}" >&2
+-  local flavorLine=""
+-  if [[ "$pname" == brave-origin || "$pname" == brave-origin-* ]]; then
+-    flavorLine='  flavor = "origin";'
+-  fi
+-  local outFile="${SCRIPT_DIR}/packages/${pname}.nix"
+-  {
+-    echo '# Expression generated by update.sh; do not edit it by hand!'
+-    echo 'rec {'
+-    echo "  pname = \"${pname}\";"
+-    echo "  version = \"${version}\";"
+-    [[ -n "$flavorLine" ]] && echo "$flavorLine"
+-    echo ''
+-    echo '  archives = {'
+-    emit_archive_entry "$releaseJson" "$version" "${debStem}_\${version}_arm64.deb"      "aarch64-linux"
+-    emit_archive_entry "$releaseJson" "$version" "${debStem}_\${version}_amd64.deb"      "x86_64-linux"
+-    emit_archive_entry "$releaseJson" "$version" "${darwinStem}-v\${version}-darwin-arm64.zip" "aarch64-darwin"
+-    echo '  };'
+-    echo '}'
+-  } > "$outFile"
+-}
+-
+-versionsJson="$(curl --fail -s "$VERSIONS_URL")"
+-
+-entries=(
+-  "brave                brave-browser         brave"
+-  "brave-origin         brave-origin          brave-origin"
+-)
+-
+-for entry in "${entries[@]}"; do
+-  read -r pname debStem darwinStem <<<"$entry"
+-  releaseJson="$(find_release_with_asset "$versionsJson" "release" "${debStem}_\${version}_amd64.deb")"
+-  write_package_nix "$pname" "$releaseJson" "$debStem" "$darwinStem"
+-done
