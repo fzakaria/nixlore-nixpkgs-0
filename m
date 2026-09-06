@@ -1,17 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosmee: 0.31.0 -> 0.32.0
-Date: Sun, 06 Sep 2026 14:53:19 +0000
-Message-ID: <555947.r5125697038@nixpkgs.nixlore.dev>
-In-Reply-To: <555947@nixpkgs.nixlore.dev>
-References: <555947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
+Date: Sun, 06 Sep 2026 14:56:22 +0000
+Message-ID: <555729.closed.1788706582@nixpkgs.nixlore.dev>
+In-Reply-To: <555729@nixpkgs.nixlore.dev>
+References: <555729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555947#pullrequestreview-5125697038
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Closed without merging.
