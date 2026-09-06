@@ -1,27 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
-Date: Sun, 06 Sep 2026 18:09:02 +0000
-Message-ID: <560590.rc3944825323@nixpkgs.nixlore.dev>
-In-Reply-To: <560590.rc3944809794@nixpkgs.nixlore.dev>
-References: <560590@nixpkgs.nixlore.dev> <560590.rc3944809794@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 18:09:19 +0000
+Message-ID: <560590.rc3944826002@nixpkgs.nixlore.dev>
+In-Reply-To: <560590.rc3944813463@nixpkgs.nixlore.dev>
+References: <560590@nixpkgs.nixlore.dev> <560590.rc3944813463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944825323
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944826002
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
-> @@ -2,38 +2,22 @@
-> [...]
-> +  version = "0.9.0";
+> @@ -48,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
 >  
->    src = fetchFromGitHub {
->      owner = "jbeder";
->      repo = "yaml-cpp";
-> -    rev = finalAttrs.version;
-> -    hash = "sha256-J87oS6Az1/vNdyXu3L7KmUGWzU0IAkGrGMUUha+xDXI=";
-> +    rev = "yaml-cpp-${finalAttrs.version}";
+>    doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+>  
+> -  passthru.updateScript = gitUpdater { };
+> +  passthru.updateScript = gitUpdater { rev-prefix = "yaml-cpp-"; };
 
-(Not a blocking to me, I'd be fine with leaving it as-is and doing a follow-up myself. The `cmakeFlags` could also use some `lib.strings.cmakeBool` touch-ups…)
+I have no clue which one is better to use actually. I have the feeling that `nix-update-script` is more popular, but I may be wrong. Mind explaining why `gitUpdater` is preferred here ?
