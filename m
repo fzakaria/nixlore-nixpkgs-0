@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.8.1 -> 4.9.2
-Date: Sun, 06 Sep 2026 17:09:33 +0000
-Message-ID: <559616.c5560810009@nixpkgs.nixlore.dev>
-In-Reply-To: <559616@nixpkgs.nixlore.dev>
-References: <559616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.anndata: 0.13.2 -> 0.13.3.post0
+Date: Sun, 06 Sep 2026 20:15:02 +0000
+Message-ID: <559682.c5561884093@nixpkgs.nixlore.dev>
+In-Reply-To: <559682@nixpkgs.nixlore.dev>
+References: <559682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559616#issuecomment-5560810009
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559682#issuecomment-5561884093
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not too concerned about these failures, so let's move forward.
+closing, failing test and does not appear to be a proper semver release
