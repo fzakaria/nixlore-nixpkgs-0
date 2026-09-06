@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fetchgx: enable strictDeps, enable structuredAttrs
-Date: Sun, 06 Sep 2026 17:17:56 +0000
-Message-ID: <552762.c5560858208@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 19:50:52 +0000
+Message-ID: <552762.c5561741933@nixpkgs.nixlore.dev>
 In-Reply-To: <552762@nixpkgs.nixlore.dev>
 References: <552762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552762#issuecomment-5560858208
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552762#issuecomment-5561741933
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, it looks like `gx` relies on a deprecated IPFS endpoint which doesn't even work anymore. We can't reasonably make it work unless we patch gx. It seems unlikely there are any consumers. I'm in favor of just dropping.
+The only reason I touched this is that I was updating fetchers and figured I might as well do them all, so dropping it is fine with me.
+
+If you know things about IPFS, I have another untestable PR https://github.com/NixOS/nixpkgs/pull/552759 >.>
