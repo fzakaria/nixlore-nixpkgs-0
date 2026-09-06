@@ -1,30 +1,24 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weather-icons: use installFonts
-Date: Sun, 06 Sep 2026 19:46:06 +0000
-Message-ID: <560637.rc3945066660@nixpkgs.nixlore.dev>
-In-Reply-To: <560637.patch.41092cbebb4f@nixpkgs.nixlore.dev>
-References: <560637@nixpkgs.nixlore.dev> <560637.patch.41092cbebb4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kimai: 2.62.0 -> 2.65.0
+Date: Sun, 06 Sep 2026 19:48:09 +0000
+Message-ID: <560658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560637#discussion_r3945066660
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560658
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weather-icons/package.nix b/pkgs/by-name/we/weather-icons/package.nix
-> @@ -13,13 +14,11 @@ stdenvNoCC.mkDerivation rec {
-> [...]
-> +    installFonts
-> +  ];
->  
-> -    install -Dm644 _docs/font-source/weathericons-regular.otf -t $out/share/fonts/opentype
-> -
-> -    runHook postInstall
-> -  '';
-> +  preInstall = "cd ./_docs/font-source";
+Bot-based backport to `release-26.05`, triggered by a label in #551712.
 
-We have a specific attribute for changing the source dir, would recommend using that instead
-```suggestion
-  sourceRoot = "${src.name}/_docs/font-source";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560658
+base-commit: f8f14d6c199cf93c16c67faa573e0a3d150994f4
