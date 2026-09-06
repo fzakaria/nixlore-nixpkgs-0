@@ -1,30 +1,17 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/nordvpn: make more secure and robust
-Date: Sun, 06 Sep 2026 14:31:03 +0000
-Message-ID: <547437.c5559900770@nixpkgs.nixlore.dev>
-In-Reply-To: <547437@nixpkgs.nixlore.dev>
-References: <547437@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 18:12:44 +0000
+Message-ID: <547437.rc3944833928@nixpkgs.nixlore.dev>
+In-Reply-To: <547437.patch.c1fd43f10723@nixpkgs.nixlore.dev>
+References: <547437@nixpkgs.nixlore.dev> <547437.patch.c1fd43f10723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547437#issuecomment-5559900770
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547437#discussion_r3944833928
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Built a VM from this PR and verified the sandboxing lands and doesn't break anything:
-> 
->     * All the new directives are active on `nordvpnd` (`ProtectSystem=strict`, `RestrictAddressFamilies`, `RestrictNamespaces`, `ProtectControlGroups`, `DeviceAllow=/dev/net/tun`, `NoNewPrivileges`, `ReadWritePaths=/tmp`, `WorkingDirectory=/var/lib/nordvpn`).
-> 
->     * Capabilities locked to exactly `CAP_NET_ADMIN` (`CapEff`/`CapBnd`/`CapPrm`/`CapAmb`/`CapInh` all `0x1000`).
-> 
->     * `tun` + `wireguard` kernel modules auto-loaded.
-> 
->     * `norduserd` starts as a user service via `default.target` (no graphical session needed).
-> 
->     * A real `nordvpn connect` establishes a tunnel under the sandbox*(connected through a NordVPN server, got an exit IP) and `disconnect` works. no sandbox violations during the connection.
-> 
-> 
-> Looks good from my side
+> diff --git a/nixos/modules/services/networking/nordvpn.md b/nixos/modules/services/networking/nordvpn.md
 
-Is this an approval for merging?
+We can remove line 16 now since `networking.firewall.checkReversePath` now defaults to `loose` (see https://github.com/NixOS/nixpkgs/pull/550306) . This also means that the comment below (L20) can also be removed.
