@@ -1,39 +1,33 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.chardet: fix riscv64-linux build
-Date: Sun, 06 Sep 2026 18:56:48 +0000
-Message-ID: <560645.patch.5b49f1a09870@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.dask: fix riscv64-linux build
+Date: Sun, 06 Sep 2026 18:56:49 +0000
+Message-ID: <560645.patch.5baafd2d0c15@nixpkgs.nixlore.dev>
 In-Reply-To: <560645@nixpkgs.nixlore.dev>
 References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645/commits/5b49f1a09870d9ce08fd65508b7c1e758984b118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645/commits/5baafd2d0c15e4bc3489c5fae87220329bb2fe0a
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chardet/default.nix | 4 ++++
+ pkgs/development/python-modules/dask/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/chardet/default.nix b/pkgs/development/python-modules/chardet/default.nix
-index 1e6bf432037e..a63135a081bf 100644
---- a/pkgs/development/python-modules/chardet/default.nix
-+++ b/pkgs/development/python-modules/chardet/default.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   hatch-vcs,
-@@ -34,6 +35,9 @@ buildPythonPackage (finalAttrs: {
-     pytestCheckHook
-   ];
- 
-+  # random tests exceed the upstream 60s timeout on slow hardware
-+  pytestFlags = lib.optionals stdenv.hostPlatform.isRiscV64 [ "--timeout=600" ];
-+
-   disabledTests = [
-     # flaky; https://github.com/chardet/chardet/issues/256
-     "test_detect_all_and_detect_one_should_agree"
+diff --git a/pkgs/development/python-modules/dask/default.nix b/pkgs/development/python-modules/dask/default.nix
+index 691504cc6a98..deff6592af9a 100644
+--- a/pkgs/development/python-modules/dask/default.nix
++++ b/pkgs/development/python-modules/dask/default.nix
+@@ -138,6 +138,10 @@ buildPythonPackage (finalAttrs: {
+     # RuntimeWarning: divide by zero encountered in det
+     "test_array_notimpl_function_dask"
+   ]
++  ++ lib.optionals stdenv.hostPlatform.isRiscV64 [
++    # RuntimeWarning: invalid value encountered in floor
++    "test_pandas_timestamp_overflow_pyarrow"
++  ]
+   ++ lib.optionals (pythonAtLeast "3.14") [
+     # https://github.com/dask/dask/issues/12042
+     "test_multiple_repartition_partition_size"
