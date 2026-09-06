@@ -1,19 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "idkdontaskm3" <idkdontaskm3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lazygit: 0.64.1 -> 0.65.0
-Date: Sun, 06 Sep 2026 19:29:09 +0000
-Message-ID: <560354.r5126367408@nixpkgs.nixlore.dev>
-In-Reply-To: <560354@nixpkgs.nixlore.dev>
-References: <560354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediaharbor: migrate to typescript 7
+Date: Sun, 06 Sep 2026 19:29:29 +0000
+Message-ID: <560537.c5561611100@nixpkgs.nixlore.dev>
+In-Reply-To: <560537@nixpkgs.nixlore.dev>
+References: <560537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560354#pullrequestreview-5126367408
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560537#issuecomment-5561611100
+X-GitHub-Login: idkdontaskm3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 560537`
+Commit: `0af243e497f8d05e0a44ceb8350865892e40097a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mediaharbor
