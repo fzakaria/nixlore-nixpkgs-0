@@ -1,15 +1,41 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk_6_0: move to pkgs/by-name
-Date: Sun, 06 Sep 2026 03:28:33 +0000
-Message-ID: <554742.merged.1788665313@nixpkgs.nixlore.dev>
-In-Reply-To: <554742@nixpkgs.nixlore.dev>
-References: <554742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoat-desktop: 1.4.2 -> 1.5.3
+Date: Sun, 06 Sep 2026 12:51:05 +0000
+Message-ID: <554689.c5559332529@nixpkgs.nixlore.dev>
+In-Reply-To: <554689@nixpkgs.nixlore.dev>
+References: <554689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554742
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554689#issuecomment-5559332529
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94aa2762715b736cea911d96d6a2f3b448f0b296.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554689`
+Commit: `ca12328fb9b31517cf97582045a68e954fd006f3`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- stoat-desktop
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- stoat-desktop
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- stoat-desktop
