@@ -1,24 +1,15 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "Videl" <Videl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
-Date: Sun, 06 Sep 2026 23:04:47 +0000
-Message-ID: <560397.rc3945541963@nixpkgs.nixlore.dev>
-In-Reply-To: <560397.rc3942801150@nixpkgs.nixlore.dev>
-References: <560397@nixpkgs.nixlore.dev> <560397.rc3942801150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oklch-color-picker: add X11 runtime dependencies
+Date: Sun, 06 Sep 2026 23:47:37 +0000
+Message-ID: <560343.c5563125267@nixpkgs.nixlore.dev>
+In-Reply-To: <560343@nixpkgs.nixlore.dev>
+References: <560343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r3945541963
-X-GitHub-Login: RatCornu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560343#issuecomment-5563125267
+X-GitHub-Login: Videl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -259,6 +259,10 @@
->  
->  - NixOS VM tests now prefer to express durations and timeouts as `datetime.timedelta` values instead of bare numbers. Methods such as `machine.wait_until_succeeds`, `machine.sleep`, `retry`, and `polling_condition` now accept a `timedelta` (e.g., `machine.wait_for_unit("sshd.service", timeout=datetime.timedelta(minutes=1))`). Passing an `int`/`float` as seconds still works but now emits a deprecation warning. Argument names that explicitly defined units were preserved but have had `timedelta` equivalents introduced (`timeout_seconds` → `timeout`, `secs` → `duration`, `seconds_interval` → `interval`).
->  
-> +- `services.suwayomi-server.dataDir` has changed to store data at the specified path rather than `${dataDir}/.local/share/Tachidesk`, as of 26.05.
-> +  To migrate to the 26.05 and above behaviour, see the [Migrating the data directory](https://nixos.org/manual/nixos/unstable#module-services-suwayomi-migrating-data-directory)
-> +  section of the NixOS manual.
-
-I added an other sentence to indicate it
+@eero-lehtinen I also have the reflex to delete the binaries fetched by Mason and do a symbolic link of the binary built by Nix. I just do it again every once in a while when I make an update of my nvim files. That's what I did here.
