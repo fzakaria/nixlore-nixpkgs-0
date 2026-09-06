@@ -1,28 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-frdp: 0-unstable-2026-04-24 -> 0-unstable-2026-07-24
-Date: Sun, 06 Sep 2026 17:34:05 +0000
-Message-ID: <560602.c5560948298@nixpkgs.nixlore.dev>
-In-Reply-To: <560602@nixpkgs.nixlore.dev>
-References: <560602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "unixodbcDrivers.mariadb: 3.2.6 -> 3.2.8, adopt"
+Date: Sun, 06 Sep 2026 17:34:47 +0000
+Message-ID: <560612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560602#issuecomment-5560948298
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560612
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560602`
-Commit: `0133f9be10ae70595f80e82370b102c5f569f85e`
+Reverts NixOS/nixpkgs#508355
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gnome-connections
-- gtk-frdp
+GitHub: https://github.com/NixOS/nixpkgs/pull/560612
+base-commit: dcaa8f43706ca58ff53d8b9a655b4d86ba6bb1b4
