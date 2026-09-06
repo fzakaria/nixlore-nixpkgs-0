@@ -2,14 +2,14 @@ From: "mattmart3" <mattmart3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: add note about LUKS in installation chapter
 Date: Sun, 06 Sep 2026 13:46:47 +0000
-Message-ID: <560542.c5559639156@nixpkgs.nixlore.dev>
+Message-ID: <560542.closed.1788702407@nixpkgs.nixlore.dev>
 In-Reply-To: <560542@nixpkgs.nixlore.dev>
 References: <560542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560542#issuecomment-5559639156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560542
 X-GitHub-Login: mattmart3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recreated PR with a more meaningful branch name https://github.com/NixOS/nixpkgs/pull/560551. Closing this.
+Closed without merging.
