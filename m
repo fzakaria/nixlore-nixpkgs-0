@@ -1,41 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/32] home-assistant-custom-components.blueprints-updater: 2.14.4 -> 2.14.5
-Date: Sun, 06 Sep 2026 01:28:50 +0000
-Message-ID: <560380.patch.92b54316469e@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/32] home-assistant-custom-components.daikin_onecta: 4.6.18 -> 4.6.19
+Date: Sun, 06 Sep 2026 01:28:51 +0000
+Message-ID: <560380.patch.67c6ff27a88b@nixpkgs.nixlore.dev>
 In-Reply-To: <560380@nixpkgs.nixlore.dev>
 References: <560380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560380/commits/92b54316469eae1dde6c58e274dff64ea8fc7217
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560380/commits/67c6ff27a88b389717599849e91da580944bae04
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/luuquangvu/blueprints-updater/compare/2.14.4...2.14.5
+Diff: https://github.com/jwillemsen/daikin_onecta/compare/v4.6.18...v4.6.19
 
-Changelog: https://github.com/luuquangvu/blueprints-updater/releases/tag/2.14.5
+Changelog: https://github.com/jwillemsen/daikin_onecta/releases/tag/v4.6.19
 ---
- .../custom-components/blueprints-updater/package.nix          | 4 ++--
+ .../custom-components/daikin_onecta/package.nix               | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix b/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-index 7fc64c6af02c..85f729580706 100644
---- a/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/blueprints-updater/package.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+index f65d6f02acee..296784895ec5 100644
+--- a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
+@@ -7,13 +7,13 @@
  buildHomeAssistantComponent rec {
-   owner = "luuquangvu";
-   domain = "blueprints_updater";
--  version = "2.14.4";
-+  version = "2.14.5";
+   owner = "jwillemsen";
+   domain = "daikin_onecta";
+-  version = "4.6.18";
++  version = "4.6.19";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "blueprints-updater";
-     tag = version;
--    hash = "sha256-YRY+LHqOiIbWySu8cDxskoJramsDsmI+WDEMMFicwMU=";
-+    hash = "sha256-aU7oyFMeQkaVAHQcMvMn28Kx0KZ7zanI3ZLNJtM1mu4=";
+     owner = "jwillemsen";
+     repo = "daikin_onecta";
+     tag = "v${version}";
+-    hash = "sha256-C+6xchxwNh0zXd+6ATCs8m20DvxEn5kygSe9r9yXPDs=";
++    hash = "sha256-8VEURHJk3A449Y0HeUF+1cSsXlfZJHFFK3cg2Ero/Ec=";
    };
  
-   patches = [
+   meta = {
