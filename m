@@ -1,34 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.yara-x: 1.19.0 -> 1.20.0
-Date: Sun, 06 Sep 2026 22:00:46 +0000
-Message-ID: <558205.r5126754560@nixpkgs.nixlore.dev>
-In-Reply-To: <558205@nixpkgs.nixlore.dev>
-References: <558205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] n8n: 2.34.6 -> 2.36.7
+Date: Sun, 06 Sep 2026 22:01:51 +0000
+Message-ID: <558369.c5562483665@nixpkgs.nixlore.dev>
+In-Reply-To: <558369@nixpkgs.nixlore.dev>
+References: <558369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558205#pullrequestreview-5126754560
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558369#issuecomment-5562483665
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Looks good.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 558205`
-Commit: `5823dd9878a149bd2ca1a0c646158a544d768f46`
+Command: `nixpkgs-review pr 558369 --package nixosTests.n8n`
+Commit: `da88b2cd0b1da1c63058d9b31a3d03c73e67882a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 test built:
 
-- python313Packages.yara-x
-- python314Packages.yara-x
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+- nixosTests.n8n
