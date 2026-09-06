@@ -1,19 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.torchinfo: migrate to pyproject
-Date: Sun, 06 Sep 2026 20:09:24 +0000
-Message-ID: <560552.r5126487082@nixpkgs.nixlore.dev>
-In-Reply-To: <560552@nixpkgs.nixlore.dev>
-References: <560552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.23.2 -> 0.23.4
+Date: Sun, 06 Sep 2026 20:16:24 +0000
+Message-ID: <560403.c5561891937@nixpkgs.nixlore.dev>
+In-Reply-To: <560403@nixpkgs.nixlore.dev>
+References: <560403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560552#pullrequestreview-5126487082
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560403#issuecomment-5561891937
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
