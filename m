@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.61.0 -> 2.62.0
-Date: Sun, 06 Sep 2026 18:50:37 +0000
-Message-ID: <542449.c5561380876@nixpkgs.nixlore.dev>
-In-Reply-To: <542449@nixpkgs.nixlore.dev>
-References: <542449@nixpkgs.nixlore.dev>
+Subject: Re: snipe-it: security issues < 8.6.2
+Date: Sun, 06 Sep 2026 20:05:43 +0000
+Message-ID: <542109.closed.1788725143@nixpkgs.nixlore.dev>
+In-Reply-To: <542109@nixpkgs.nixlore.dev>
+References: <542109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542449#issuecomment-5561380876
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/542109
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560640
+Closed.
