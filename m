@@ -1,87 +1,43 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] spirv-tools: Enable & run tests
-Date: Sun, 06 Sep 2026 08:51:33 +0000
-Message-ID: <560469.patch.5b0ee6636443@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] curlMinimal: 8.21.0 -> 8.22.0
+Date: Sun, 06 Sep 2026 08:51:34 +0000
+Message-ID: <560469.patch.815ab909a9eb@nixpkgs.nixlore.dev>
 In-Reply-To: <560469@nixpkgs.nixlore.dev>
 References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/5b0ee66364437e855acd3f6bdf6ab0586b18f392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/815ab909a9ebe484371eb68db414e03c762b168a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spirv-tools/package.nix | 34 +++++++++++++++++++++++++
- 1 file changed, 34 insertions(+)
+https://curl.se/ch/8.22.0.html
 
-diff --git a/pkgs/by-name/sp/spirv-tools/package.nix b/pkgs/by-name/sp/spirv-tools/package.nix
-index 241551253cc3..9752e21df8c2 100644
---- a/pkgs/by-name/sp/spirv-tools/package.nix
-+++ b/pkgs/by-name/sp/spirv-tools/package.nix
-@@ -2,11 +2,23 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  abseil-cpp,
-   cmake,
-+  ctestCheckHook,
-+  gtest,
-   python3,
-+  re2,
-   spirv-headers,
- }:
- 
-+let
-+  effcee-src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "effcee";
-+    rev = "910ed15722d5d05c9d71ecf36c1a22243cb79b02";
-+    hash = "sha256-l6MbPrPHqpeov4QSO/rmIuPcFqnlLJ5kTusNqZM5mFM=";
-+  };
-+in
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+---
+ pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index 1593781a0481..298eafbf0c04 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -89,7 +89,7 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "spirv-tools";
-   version = "1.4.357.0";
-@@ -27,6 +39,11 @@ stdenv.mkDerivation (finalAttrs: {
-   # description
-   ++ lib.optional stdenv.hostPlatform.isStatic ./no-shared-libs.patch;
+   pname = "curl";
+-  version = "8.21.0";
++  version = "8.22.0";
  
-+  # Can't pass this location via flags
-+  postPatch = lib.optionalString finalAttrs.finalPackage.doCheck ''
-+    ln -vs ${effcee-src} external/effcee
-+  '';
-+
-   outputs = [
-     "out"
-     "lib"
-@@ -38,11 +55,28 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-   ];
+   src = fetchurl {
+     urls = [
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+       }/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-qhtmpw6s6D3GJFCHRWRsCK5WHeUSq0A63/uTrIf8cuY=";
++    hash = "sha256-9+866KIuUh8omAP+k1Q+tkwym1iqc6niJN/ZFaKl9Pc=";
+   };
  
-+  nativeCheckInputs = [
-+    ctestCheckHook
-+  ];
-+
-   cmakeFlags = [
-     "-DSPIRV-Headers_SOURCE_DIR=${spirv-headers}"
-     # Avoid blanket -Werror to evade build failures on less
-     # tested compilers.
-     "-DSPIRV_WERROR=OFF"
-+    (lib.cmakeBool "SPIRV_SKIP_TESTS" (!finalAttrs.finalPackage.doCheck))
-+  ]
-+  ++ lib.optionals finalAttrs.finalPackage.doCheck [
-+    (lib.cmakeFeature "absl_SOURCE_DIR" "${abseil-cpp.src}")
-+    (lib.cmakeFeature "GMOCK_DIR" "${gtest.src}")
-+    (lib.cmakeFeature "RE2_SOURCE_DIR" "${re2.src}")
-+  ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  disabledTests = lib.optionals (!stdenv.hostPlatform.isLittleEndian) [
-+    # Likely fixed by https://github.com/KhronosGroup/SPIRV-Tools/pull/5302
-+    "spirv-tools-test_spirv_unit_test_tools_objdump"
-   ];
- 
-   meta = {
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
