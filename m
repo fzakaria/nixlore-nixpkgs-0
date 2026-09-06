@@ -1,60 +1,57 @@
-From: "AngyySB" <AngyySB@users.noreply.github.com>
+From: "AngyySB" <johe261@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-be-better: init at 0-unstable-2025-06-21
-Date: Sun, 06 Sep 2026 09:58:08 +0000
-Message-ID: <560486@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-be-better: init at 0-unstable-2025-06-21
+Date: Sun, 06 Sep 2026 09:58:09 +0000
+Message-ID: <560486.patch.ba755b3e6bc9@nixpkgs.nixlore.dev>
+In-Reply-To: <560486@nixpkgs.nixlore.dev>
+References: <560486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560486/commits/ba755b3e6bc93fd9c7342eeaf5021017189b662f
 X-GitHub-Login: AngyySB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/szymonwilczek/vim-be-better
-
-
-## Summary
-A comprehensive vim training plugin featuring game-based exercises to improve your vim skills through structured practice and challenges. It was created on top of the fork of [vim-be-good plugin](https://github.com/ThePrimeagen/vim-be-good)
-
-while vim-be-good provides only about 7 games, vim-be-better expands this and adds over 25 new games to get even better at using vim-commands and motions
-
-
-## Things done
-
-Added via `vim-plugins-updater`, verified with `nixpkgs-review` 
-
 ---
+ .../applications/editors/vim/plugins/generated.nix | 14 ++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names           |  1 +
+ 2 files changed, 15 insertions(+)
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/560486
-base-commit: 1b9e75ffb18615fae5a889b4fb7165ebcf423b92
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index a88913521d94..061506e170f6 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -19792,6 +19792,20 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  vim-be-better = buildVimPlugin {
++    pname = "vim-be-better";
++    version = "0-unstable-2025-06-21";
++    src = fetchFromGitHub {
++      owner = "szymonwilczek";
++      repo = "vim-be-better";
++      rev = "60e0214598d9d0bac8253e8b53a72eace4af92d3";
++      hash = "sha256-bbIhh5A1135UVMdQxUVMEHlqf1tCSbDP8QYQGg/OMa0=";
++    };
++    meta.homepage = "https://github.com/szymonwilczek/vim-be-better/";
++    meta.license = unfree;
++    meta.hydraPlatforms = [ ];
++  };
++
+   vim-be-good = buildVimPlugin {
+     pname = "vim-be-good";
+     version = "0-unstable-2024-12-05";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 21811735b7b7..92f1696b4f7d 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1411,6 +1411,7 @@ https://github.com/jenterkin/vim-autosource/,,
+ https://github.com/gioele/vim-autoswap/,,
+ https://github.com/bazelbuild/vim-bazel/,,
+ https://github.com/moll/vim-bbye/,,
++https://github.com/szymonwilczek/vim-be-better/,,
+ https://github.com/ThePrimeagen/vim-be-good/,,
+ https://github.com/nathangrigg/vim-beancount/,,
+ https://github.com/sheoak/vim-bepoptimist/,,
