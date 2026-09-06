@@ -1,24 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-server-{filesystem,memory,sequential-thinking}: migrate to typescript 7
-Date: Sun, 06 Sep 2026 17:58:56 +0000
-Message-ID: <560526.rc3944788440@nixpkgs.nixlore.dev>
-In-Reply-To: <560526.rc3944775294@nixpkgs.nixlore.dev>
-References: <560526@nixpkgs.nixlore.dev> <560526.rc3944775294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ironcalc: migrate to typescript 7
+Date: Sun, 06 Sep 2026 18:01:33 +0000
+Message-ID: <560525.c5561099147@nixpkgs.nixlore.dev>
+In-Reply-To: <560525@nixpkgs.nixlore.dev>
+References: <560525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560526#discussion_r3944788440
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560525#issuecomment-5561099147
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcp-server-filesystem/package.nix b/pkgs/by-name/mc/mcp-server-filesystem/package.nix
-> @@ -16,8 +17,14 @@ buildNpmPackage (finalAttrs: {
->      hash = "sha256-tRx/ZCyHnDP3BmK/xOgVKtjlKCyKUfIll8y1sSDgzV8=";
->    };
->  
-> +  postPatch = ''
-> +    jq '.compilerOptions.types = [ "node" ]' tsconfig.json > tsconfig.json.new
-> +    mv tsconfig.json.new tsconfig.json
+@phanirithvij wants to merge this PR.
 
-Yes it works on my machine.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
