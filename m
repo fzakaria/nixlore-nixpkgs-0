@@ -1,76 +1,237 @@
-From: "yyovil" <yyovil@users.noreply.github.com>
+From: "yyovil" <itsyyovil@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: add PURLs to common-path packages
-Date: Sun, 06 Sep 2026 20:42:32 +0000
-Message-ID: <560684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: add PURLs to common-path packages
+Date: Sun, 06 Sep 2026 20:42:33 +0000
+Message-ID: <560684.patch.1eb1424ad2d0@nixpkgs.nixlore.dev>
+In-Reply-To: <560684@nixpkgs.nixlore.dev>
+References: <560684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560684/commits/1eb1424ad2d030148ac2ce5831604e32a639df7e
 X-GitHub-Login: yyovil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
+Populate explicit identifiers for the 14 fetchurl-based packages in
+stdenv's common PATH, using each package definition's version.
 
-As part of my GSoC work with @RossComputerGuy, I'm filling missing Package URLs in the packages used by `stdenv`'s common PATH so SBOM tools can use declared identifiers instead of reconstructing them from package names. We started with this bounded set to improve the `stdenv` SBOM; this is not coverage of its entire dependency closure or all of nixpkgs.
+Adapt the additions to the current package locations and finalAttrs
+scoping when rebasing onto master.
 
-[#454333](https://github.com/NixOS/nixpkgs/pull/454333) introduced the PURL metadata infrastructure and support in several fetchers. All 14 package definitions here use `fetchurl` for their main source, which does not currently derive PURLs. This addresses the [explicitly identified follow-up of maintaining metadata for `fetchurl` packages](https://github.com/NixOS/nixpkgs/pull/454333#issuecomment-4289007810), using the existing interface rather than adding new fetcher behavior.
-
-This adds `meta.identifiers.purlParts` to 14 package definitions: coreutils, findutils, diffutils, gnused, gnugrep, gawk, gnutar, gzip, bzip2, gnumake, bash, patch, xz, and file. For example, coreutils now evaluates to `pkg:nix/nixpkgs/coreutils@9.11`. Versions come from each package definition; no build instructions or dependencies are changed.
-
-The companion [sbomnix PR #320](https://github.com/tiiuae/sbomnix/pull/320) consumes these identifiers when experimental [Nix #16285](https://github.com/NixOS/nix/pull/16285) and [nixpkgs #466932](https://github.com/NixOS/nixpkgs/pull/466932) expose them in derivation JSON. Those transport changes are **not included** here and are not needed to evaluate `meta.identifiers.purl`.
-
-## Verification and draft scope
-
-- Evaluated all 14 common-PATH PURLs on `aarch64-darwin` from this branch; all are populated.
-- `nix build` succeeded for all 14 common-PATH packages on `aarch64-darwin`, using binary-cache substitutes (not local source compilation). One main executable per package passed a version/help startup check; native executables were confirmed as arm64.
-- `nixfmt --check` on the 14 changed files and `git diff HEAD^ HEAD --check` pass.
-- Earlier end-to-end experiment with the experimental transport and patched sbomnix: exact metadata matches increased from 0/14 to 14/14; SPDX package and dependency counts remained 495 and 2,483. This demonstrates metadata transport, not independent verification of package identity.
-- Local sandboxed source builds: gzip `makecheck` passed all 30 tests. Guile-enabled make built, but its regression harness silently skipped tests without Perl. A local rerun supplying Perl failed 24 tests across 8 categories (the 8 Guile-specific tests passed). Removing make's PURL metadata produces the identical failing test derivation. These failures remain unresolved.
-- Draft for review of the `pkg:nix/nixpkgs/<name>@<version>` convention and package/variant naming. `nixpkgs-review` has not been performed. CI passes and reports zero rebuilds on Linux and Darwin.
-
-Reproduce the metadata evaluation from the checkout:
-```sh
-nix eval --impure --json --expr '
-  let pkgs = import ./. { system = "aarch64-darwin"; };
-  in map (p: {
-    inherit (p) name;
-    purl = p.meta.identifiers.purl or null;
-  }) (import ./pkgs/stdenv/generic/common-path.nix { inherit pkgs; })
-' --option allow-import-from-derivation false
-```
-## Things done
-
-Checks for commit `1eb1424ad2d0` ([CI run](https://github.com/NixOS/nixpkgs/actions/runs/34059560090)):
-
-- [x] Evaluated all 14 common-PATH PURLs locally on `aarch64-darwin`.
-- [x] Local formatting and whitespace checks.
-- [x] Local `ci/github-script` typecheck and all 29 tests pass.
-- [x] CI lint checks: treefmt, parse, nixpkgs-vet, and commits.
-- [x] CI package-set evaluation on the current supported-system matrix: x86_64-linux, aarch64-linux, and aarch64-darwin.
-- [x] CI github-script and evaluation comparison checks; zero Linux or Darwin rebuilds.
-
-The platform check below records the local `nix build` result, not the CI shell/docs builds. It used cached binaries; source compilation was not forced.
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin (`nix build` succeeded for all 14 common-PATH packages using binary-cache substitutes; main-executable startup checks passed).
-- Tested, as applicable:
-  - [ ] NixOS tests (not run; require Linux).
-  - [ ] Package tests at `passthru.tests` (partial: bzip2, xz, and file `pkg-config` checks and gzip `makecheck` passed; make's regression rerun with Perl failed as noted above. Static variants were not run; Bash `withChecks` is marked broken on Darwin).
-  - [x] Core evaluation tests: `nix-instantiate --eval --strict lib/tests/{misc,systems,fetchers}.nix`, run separately; all returned `[ ]`. Other core suites were not run locally.
-- [ ] Ran `nixpkgs-review`.
-- [ ] Tested basic functionality of all binary files.
-- Nixpkgs Release Notes
-  - [ ] Package update: major or breaking change (not applicable).
-- NixOS Release Notes
-  - [ ] Module addition (not applicable).
-  - [ ] Significant module update (not applicable).
-- [ ] Full self-review against contribution standards before marking ready.
-
-AI assistance: Codex helped prepare the metadata changes and verification tooling; the commit records the earlier assistance in its `Assisted-by:` trailer. This PR description and the latest verification were prepared with Codex using GPT-6 Astra (reasoning effort: high). Full self-review remains pending under the [draft contribution exemption](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#exemptions).
-
+Assisted-by: Codex (GPT-5 and GPT-6)
+Assisted-by: Codex (GPT-6 Astra; reasoning effort: high)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560684
-base-commit: 2be4c3dc5341596c2f2e5bba9b0c486db98a195a
+ pkgs/by-name/co/coreutils/package.nix    | 4 ++++
+ pkgs/by-name/di/diffutils/package.nix    | 4 ++++
+ pkgs/by-name/gn/gnugrep/package.nix      | 4 ++++
+ pkgs/by-name/gn/gnumake/package.nix      | 4 ++++
+ pkgs/by-name/gn/gnupatch/package.nix     | 4 ++++
+ pkgs/by-name/gn/gnutar/package.nix       | 4 ++++
+ pkgs/by-name/xz/xz/package.nix           | 4 ++++
+ pkgs/shells/bash/5.nix                   | 4 ++++
+ pkgs/tools/compression/bzip2/default.nix | 4 ++++
+ pkgs/tools/compression/gzip/default.nix  | 4 ++++
+ pkgs/tools/misc/file/default.nix         | 4 ++++
+ pkgs/tools/misc/findutils/default.nix    | 4 ++++
+ pkgs/tools/text/gawk/default.nix         | 4 ++++
+ pkgs/tools/text/gnused/default.nix       | 4 ++++
+ 14 files changed, 56 insertions(+)
+
+diff --git a/pkgs/by-name/co/coreutils/package.nix b/pkgs/by-name/co/coreutils/package.nix
+index 696a0844475e..23ed30d8b183 100644
+--- a/pkgs/by-name/co/coreutils/package.nix
++++ b/pkgs/by-name/co/coreutils/package.nix
+@@ -292,5 +292,9 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = with lib.platforms; unix ++ windows;
+     priority = 10;
+     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnu" finalAttrs.version;
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/coreutils@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/by-name/di/diffutils/package.nix b/pkgs/by-name/di/diffutils/package.nix
+index ad36dd91eed9..02ef530bb9ba 100644
+--- a/pkgs/by-name/di/diffutils/package.nix
++++ b/pkgs/by-name/di/diffutils/package.nix
+@@ -91,5 +91,9 @@ stdenv.mkDerivation (finalAttrs: {
+       das_j
+       helsinki-Jo
+     ];
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/diffutils@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/by-name/gn/gnugrep/package.nix b/pkgs/by-name/gn/gnugrep/package.nix
+index 03b965b7268b..51860511e067 100644
+--- a/pkgs/by-name/gn/gnugrep/package.nix
++++ b/pkgs/by-name/gn/gnugrep/package.nix
+@@ -115,6 +115,10 @@ stdenv.mkDerivation (finalAttrs: {
+     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnu" finalAttrs.version // {
+       product = "grep";
+     };
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/gnugrep@${finalAttrs.version}";
++    };
+   };
+ 
+   passthru = {
+diff --git a/pkgs/by-name/gn/gnumake/package.nix b/pkgs/by-name/gn/gnumake/package.nix
+index bde1af39133b..fcfecc271d62 100644
+--- a/pkgs/by-name/gn/gnumake/package.nix
++++ b/pkgs/by-name/gn/gnumake/package.nix
+@@ -102,5 +102,9 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "make";
+     maintainers = with lib.maintainers; [ mdaniels5757 ];
+     platforms = lib.platforms.all;
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/gnumake@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/by-name/gn/gnupatch/package.nix b/pkgs/by-name/gn/gnupatch/package.nix
+index 361365accfb3..a87bf7ee0290 100644
+--- a/pkgs/by-name/gn/gnupatch/package.nix
++++ b/pkgs/by-name/gn/gnupatch/package.nix
+@@ -47,5 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ mdaniels5757 ];
+     platforms = lib.platforms.all;
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/patch@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/by-name/gn/gnutar/package.nix b/pkgs/by-name/gn/gnutar/package.nix
+index c7b072b71d10..6ac5380df107 100644
+--- a/pkgs/by-name/gn/gnutar/package.nix
++++ b/pkgs/by-name/gn/gnutar/package.nix
+@@ -93,5 +93,9 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = with lib.maintainers; [ RossComputerGuy ];
+     platforms = lib.platforms.all;
+     priority = 10;
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/gnutar@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/by-name/xz/xz/package.nix b/pkgs/by-name/xz/xz/package.nix
+index 1313bc1779a2..571e7d40f204 100644
+--- a/pkgs/by-name/xz/xz/package.nix
++++ b/pkgs/by-name/xz/xz/package.nix
+@@ -104,5 +104,9 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = lib.platforms.all;
+     pkgConfigModules = [ "liblzma" ];
+     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "tukaani" finalAttrs.version;
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/xz@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index 07726320556e..a51ecce5bc84 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -295,5 +295,9 @@ lib.warnIf (withDocs != null)
+           version = lib.elemAt versionSplit 0;
+           update = lib.elemAt versionSplit 2;
+         };
++      identifiers.purlParts = {
++        type = "nix";
++        spec = "nixpkgs/bash@${fa.version}";
++      };
+     };
+   })
+diff --git a/pkgs/tools/compression/bzip2/default.nix b/pkgs/tools/compression/bzip2/default.nix
+index 11d964fd2f06..a6da0aa1a64d 100644
+--- a/pkgs/tools/compression/bzip2/default.nix
++++ b/pkgs/tools/compression/bzip2/default.nix
+@@ -82,6 +82,10 @@ stdenv.mkDerivation (
+       pkgConfigModules = [ "bzip2" ];
+       platforms = lib.platforms.all;
+       maintainers = with lib.maintainers; [ mic92 ];
++      identifiers.purlParts = {
++        type = "nix";
++        spec = "nixpkgs/bzip2@${finalAttrs.version}";
++      };
+     };
+   }
+ )
+diff --git a/pkgs/tools/compression/gzip/default.nix b/pkgs/tools/compression/gzip/default.nix
+index 707a46ad6efe..42025eca6028 100644
+--- a/pkgs/tools/compression/gzip/default.nix
++++ b/pkgs/tools/compression/gzip/default.nix
+@@ -109,5 +109,9 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "gzip";
+     maintainers = [ lib.maintainers.mdaniels5757 ];
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/gzip@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
+index 99786b8e4dd7..705a3063f036 100644
+--- a/pkgs/tools/misc/file/default.nix
++++ b/pkgs/tools/misc/file/default.nix
+@@ -68,5 +68,9 @@ stdenv.mkDerivation (finalAttrs: {
+     pkgConfigModules = [ "libmagic" ];
+     platforms = lib.platforms.all;
+     mainProgram = "file";
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/file@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/tools/misc/findutils/default.nix b/pkgs/tools/misc/findutils/default.nix
+index 7540239528f0..626393a1529d 100644
+--- a/pkgs/tools/misc/findutils/default.nix
++++ b/pkgs/tools/misc/findutils/default.nix
+@@ -110,5 +110,9 @@ stdenv.mkDerivation (finalAttrs: {
+     maintainers = [ lib.maintainers.mdaniels5757 ];
+     teams = [ lib.teams.security-review ];
+     identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "gnu" finalAttrs.version;
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/findutils@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/tools/text/gawk/default.nix b/pkgs/tools/text/gawk/default.nix
+index 955c6b8d892f..bc021d1c3dd2 100644
+--- a/pkgs/tools/text/gawk/default.nix
++++ b/pkgs/tools/text/gawk/default.nix
+@@ -129,5 +129,9 @@ stdenv.mkDerivation (finalAttrs: {
+       helsinki-Jo
+     ];
+     mainProgram = "gawk";
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/gawk@${finalAttrs.version}";
++    };
+   };
+ })
+diff --git a/pkgs/tools/text/gnused/default.nix b/pkgs/tools/text/gnused/default.nix
+index ba45205c1359..93f90f97d05b 100644
+--- a/pkgs/tools/text/gnused/default.nix
++++ b/pkgs/tools/text/gnused/default.nix
+@@ -53,5 +53,9 @@ stdenv.mkDerivation (finalAttrs: {
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ mic92 ];
+     mainProgram = "sed";
++    identifiers.purlParts = {
++      type = "nix";
++      spec = "nixpkgs/gnused@${finalAttrs.version}";
++    };
+   };
+ })
