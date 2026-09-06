@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ryanccn" <ryanccn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] typora: 1.13.6 -> 1.14.9
-Date: Sun, 06 Sep 2026 16:48:49 +0000
-Message-ID: <560477.c5560693456@nixpkgs.nixlore.dev>
-In-Reply-To: <560477@nixpkgs.nixlore.dev>
-References: <560477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cascadia-code: use installFonts, add webfont output
+Date: Sun, 06 Sep 2026 17:06:17 +0000
+Message-ID: <560463.rc3944656435@nixpkgs.nixlore.dev>
+In-Reply-To: <560463.patch.404290c92a9d@nixpkgs.nixlore.dev>
+References: <560463@nixpkgs.nixlore.dev> <560463.patch.404290c92a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560477#issuecomment-5560693456
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560463#discussion_r3944656435
+X-GitHub-Login: ryanccn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ca/cascadia-code/package.nix b/pkgs/by-name/ca/cascadia-code/package.nix
+> @@ -15,23 +16,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+> [...]
+> -    runHook postInstall
+> -  '';
+> +  outputs = [
+> +    "out"
+> +    "webfont"
+> +  ];
+> +  rootDir = if useVariableFont then "ttf" else ".";
+> +  excludeFonts = if useVariableFont then [ "static/*" ] else [ "ttf/*.ttf" ];
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3302
+I'm afraid Gemini is terribly misguided and you apparently have not fully tested the changes that you've made. These options do not exist and therefore `useVariableFont` has no effect on the built package whatsoever.
