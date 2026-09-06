@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.69.0 -> 1.69.5
-Date: Sun, 06 Sep 2026 09:14:27 +0000
-Message-ID: <560472.c5558262213@nixpkgs.nixlore.dev>
-In-Reply-To: <560472@nixpkgs.nixlore.dev>
-References: <560472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jrl-cmakemodules: add missing openmp checkInputs
+Date: Sun, 06 Sep 2026 09:15:01 +0000
+Message-ID: <560467.c5558265112@nixpkgs.nixlore.dev>
+In-Reply-To: <560467@nixpkgs.nixlore.dev>
+References: <560467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560472#issuecomment-5558262213
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560467#issuecomment-5558265112
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 560472`
-Commit: `778bbf397e499d4bccecaa420b5562d1fa81b0de`
+Command: `nixpkgs-review pr 560467 --package jrl-cmakemodules`
+Commit: `7664fa84e4fcf4d13b742808239bfd69c77c8b15`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- nerva
+- jrl-cmakemodules
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jrl-cmakemodules
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- jrl-cmakemodules
