@@ -1,177 +1,71 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "VykosMolt" <VykosMolt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maple-font: use installFonts
-Date: Sun, 06 Sep 2026 19:52:23 +0000
-Message-ID: <560629.c5561750481@nixpkgs.nixlore.dev>
-In-Reply-To: <560629@nixpkgs.nixlore.dev>
-References: <560629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixos/supplicant: start LAN instances for wired interfaces
+Date: Sun, 06 Sep 2026 19:53:03 +0000
+Message-ID: <560660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560629#issuecomment-5561750481
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560660
+X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+The `LAN` udev rule matches `DEVTYPE=="lan"`, which udev never sets, so no `supplicant-lan@` instance starts for wired interfaces. The rule now matches physical Ethernet devices by type `1`, an absent `DEVTYPE` and a `device` link.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+The `WLAN` and `LAN` templates were also wanted by `multi-user.target`, which creates a `supplicant-lan@multi-user` instance that waits five minutes for a nonexistent device. Removing that `wantedBy` setting leaves udev to start the instances for real interfaces.
 
-Command: `nixpkgs-review pr 560629`
-Commit: [`98ac6058edbf2ea793459cfb3d76e843595fa4c5`](https://github.com/NixOS/nixpkgs/commit/98ac6058edbf2ea793459cfb3d76e843595fa4c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98ac6058edbf2ea793459cfb3d76e843595fa4c5..pull/560629/head))
-Merge: [`5fb849ec6ddea03ea0f3a1fca5db9f54e5a077ea`](https://github.com/NixOS/nixpkgs/commit/5fb849ec6ddea03ea0f3a1fca5db9f54e5a077ea)
+Fixes #559964.
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34055892722/attempts/1
+Added a VM test with `networking.supplicant.LAN` on the wired driver. Against the current module, boot is delayed by the bogus instance and `supplicant-lan@eth1.service` never starts; with the fix the eth1 instance is active and the `multi-user.target.wants` link is gone. Passes on x86_64-linux with sandboxing.
 
----
-### `x86_64-linux`
+Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Codex for wording.
 
-  :x: 44 packages failed to build:
+Follow-up validation: the expanded `nixosTests.supplicant` passes on x86_64-linux (three VMs; 45.67s test script). It checks wired virtio NICs using systemd's predictable names (`enp0s2` and `enp0s8`), their `SYSTEMD_WANTS` properties, recovery after stopping and re-triggering instances, and explicit-interface precedence over the LAN catch-all. Recovery assertions now wait for the asynchronous udev event to start the service.
 
-- maple-mono.CN
-- maple-mono.CN-unhinted
-- maple-mono.NF
-- maple-mono.NF-CN
-- maple-mono.NF-CN-unhinted
-- maple-mono.NF-unhinted
-- maple-mono.NL-CN
-- maple-mono.NL-CN-unhinted
-- maple-mono.NL-NF
-- maple-mono.NL-NF-CN
-- maple-mono.NL-NF-CN-unhinted
-- maple-mono.NL-NF-unhinted
-- maple-mono.NL-OTF
-- maple-mono.NL-TTF
-- maple-mono.NL-TTF-AutoHint
-- maple-mono.NL-Variable
-- maple-mono.NL-Woff2
-- maple-mono.Normal-CN
-- maple-mono.Normal-CN-unhinted
-- maple-mono.Normal-NF
-- maple-mono.Normal-NF-CN
-- maple-mono.Normal-NF-CN-unhinted
-- maple-mono.Normal-NF-unhinted
-- maple-mono.Normal-OTF
-- maple-mono.Normal-TTF
-- maple-mono.Normal-TTF-AutoHint
-- maple-mono.Normal-Variable
-- maple-mono.Normal-Woff2
-- maple-mono.NormalNL-CN
-- maple-mono.NormalNL-CN-unhinted
-- maple-mono.NormalNL-NF
-- maple-mono.NormalNL-NF-CN
-- maple-mono.NormalNL-NF-CN-unhinted
-- maple-mono.NormalNL-NF-unhinted
-- maple-mono.NormalNL-OTF
-- maple-mono.NormalNL-TTF
-- maple-mono.NormalNL-TTF-AutoHint
-- maple-mono.NormalNL-Variable
-- maple-mono.NormalNL-Woff2
-- maple-mono.opentype
-- maple-mono.truetype
-- maple-mono.truetype-autohint
-- maple-mono.variable
-- maple-mono.woff2
+Maintenance and additional test coverage assisted by Codex (GPT-6).
+
+Live-handoff follow-up, October 20: named interface assignments now conflict with and start after their matching configured WLAN/LAN catch-all instances. This stops the old daemon before the replacement can use the same control socket, while preserving template/DBUS behavior and grouped-interface escaping.
+
+The extended existing three-VM test passes on the PR's systemd 261.2 runtime (60.58s test script). It exercises catch-all-to-explicit and reverse handoff with a live shared control socket, control-interface PONG readiness, unchanged-rule replay without restarting a needed instance, enabling LAN after the NIC is active, and the existing predictable-name/cold-boot checks. With the identical strengthened fixture and the original module, the explicit switch fails with a real control-socket-in-use error. Formatting and independent adversarial review passed.
+
+This virtual-machine evidence does not replace the still-requested diagnostics from the original physical-hardware reporter.
+
+The handoff revision, tests, independent automated verification and this description were assisted by Codex (GPT-6).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
 
 ---
-### `aarch64-linux`
-
-  :x: 44 packages failed to build:
-
-- maple-mono.CN
-- maple-mono.CN-unhinted
-- maple-mono.NF
-- maple-mono.NF-CN
-- maple-mono.NF-CN-unhinted
-- maple-mono.NF-unhinted
-- maple-mono.NL-CN
-- maple-mono.NL-CN-unhinted
-- maple-mono.NL-NF
-- maple-mono.NL-NF-CN
-- maple-mono.NL-NF-CN-unhinted
-- maple-mono.NL-NF-unhinted
-- maple-mono.NL-OTF
-- maple-mono.NL-TTF
-- maple-mono.NL-TTF-AutoHint
-- maple-mono.NL-Variable
-- maple-mono.NL-Woff2
-- maple-mono.Normal-CN
-- maple-mono.Normal-CN-unhinted
-- maple-mono.Normal-NF
-- maple-mono.Normal-NF-CN
-- maple-mono.Normal-NF-CN-unhinted
-- maple-mono.Normal-NF-unhinted
-- maple-mono.Normal-OTF
-- maple-mono.Normal-TTF
-- maple-mono.Normal-TTF-AutoHint
-- maple-mono.Normal-Variable
-- maple-mono.Normal-Woff2
-- maple-mono.NormalNL-CN
-- maple-mono.NormalNL-CN-unhinted
-- maple-mono.NormalNL-NF
-- maple-mono.NormalNL-NF-CN
-- maple-mono.NormalNL-NF-CN-unhinted
-- maple-mono.NormalNL-NF-unhinted
-- maple-mono.NormalNL-OTF
-- maple-mono.NormalNL-TTF
-- maple-mono.NormalNL-TTF-AutoHint
-- maple-mono.NormalNL-Variable
-- maple-mono.NormalNL-Woff2
-- maple-mono.opentype
-- maple-mono.truetype
-- maple-mono.truetype-autohint
-- maple-mono.variable
-- maple-mono.woff2
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 44 packages failed to build:
-
-- maple-mono.CN
-- maple-mono.CN-unhinted
-- maple-mono.NF
-- maple-mono.NF-CN
-- maple-mono.NF-CN-unhinted
-- maple-mono.NF-unhinted
-- maple-mono.NL-CN
-- maple-mono.NL-CN-unhinted
-- maple-mono.NL-NF
-- maple-mono.NL-NF-CN
-- maple-mono.NL-NF-CN-unhinted
-- maple-mono.NL-NF-unhinted
-- maple-mono.NL-OTF
-- maple-mono.NL-TTF
-- maple-mono.NL-TTF-AutoHint
-- maple-mono.NL-Variable
-- maple-mono.NL-Woff2
-- maple-mono.Normal-CN
-- maple-mono.Normal-CN-unhinted
-- maple-mono.Normal-NF
-- maple-mono.Normal-NF-CN
-- maple-mono.Normal-NF-CN-unhinted
-- maple-mono.Normal-NF-unhinted
-- maple-mono.Normal-OTF
-- maple-mono.Normal-TTF
-- maple-mono.Normal-TTF-AutoHint
-- maple-mono.Normal-Variable
-- maple-mono.Normal-Woff2
-- maple-mono.NormalNL-CN
-- maple-mono.NormalNL-CN-unhinted
-- maple-mono.NormalNL-NF
-- maple-mono.NormalNL-NF-CN
-- maple-mono.NormalNL-NF-CN-unhinted
-- maple-mono.NormalNL-NF-unhinted
-- maple-mono.NormalNL-OTF
-- maple-mono.NormalNL-TTF
-- maple-mono.NormalNL-TTF-AutoHint
-- maple-mono.NormalNL-Variable
-- maple-mono.NormalNL-Woff2
-- maple-mono.opentype
-- maple-mono.truetype
-- maple-mono.truetype-autohint
-- maple-mono.variable
-- maple-mono.woff2
+GitHub: https://github.com/NixOS/nixpkgs/pull/560660
+base-commit: 0bb96917c7a6f4df4a572dab6e584c67394a7f65
