@@ -1,12 +1,12 @@
 From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pronounscc: init at 0-unstable-2026-06-05
-Date: Sun, 06 Sep 2026 05:58:36 +0000
-Message-ID: <560434.patch.3a3cda3d421c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/pronounscc: init
+Date: Sun, 06 Sep 2026 05:58:37 +0000
+Message-ID: <560434.patch.34d7aadae4a4@nixpkgs.nixlore.dev>
 In-Reply-To: <560434@nixpkgs.nixlore.dev>
 References: <560434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560434/commits/3a3cda3d421c7c01cb051b41327d8e4a0cb8b201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560434/commits/34d7aadae4a41cb4a37c90eb9e466a694034a048
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,164 +14,296 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (gpt-6-luna)
 ---
- pkgs/by-name/pr/pronounscc/package.nix | 151 +++++++++++++++++++++++++
- 1 file changed, 151 insertions(+)
- create mode 100644 pkgs/by-name/pr/pronounscc/package.nix
+ .../manual/release-notes/rl-2611.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../modules/services/web-apps/pronounscc.nix  | 183 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |   1 +
+ nixos/tests/pronounscc.nix                    |  52 +++++
+ 5 files changed, 239 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/pronounscc.nix
+ create mode 100644 nixos/tests/pronounscc.nix
 
-diff --git a/pkgs/by-name/pr/pronounscc/package.nix b/pkgs/by-name/pr/pronounscc/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index 284de5d3e13c..dd7f6a3d28bc 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -96,6 +96,8 @@
+ 
+ - [Koito](https://koito.io/), a modern, themeable scrobbler that you can use with any program that scrobbles to a custom ListenBrainz URL. Available as [services.koito](#opt-services.koito.enable).
+ 
++- [pronouns.cc](https://pronouns.cc/), a website for sharing names and pronouns. Available as [services.pronounscc](#opt-services.pronounscc.enable).
++
+ - [Zapret2](https://github.com/bol-van/zapret2), an extensible DPI bypass program. Available as [services.zapret2](#opt-services.zapret2.enable).
+ 
+ - [Solaar](https://github.com/pwr-Solaar/Solaar), a program to control logitech devices.
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index df184e2caec5..007289f86385 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1841,6 +1841,7 @@
+   ./services/web-apps/pretalx.nix
+   ./services/web-apps/pretix.nix
+   ./services/web-apps/privatebin.nix
++  ./services/web-apps/pronounscc.nix
+   ./services/web-apps/readeck.nix
+   ./services/web-apps/remark42.nix
+   ./services/web-apps/reposilite.nix
+diff --git a/nixos/modules/services/web-apps/pronounscc.nix b/nixos/modules/services/web-apps/pronounscc.nix
 new file mode 100644
-index 000000000000..cc4cea55b73d
+index 000000000000..71a7b0e56e0e
 --- /dev/null
-+++ b/pkgs/by-name/pr/pronounscc/package.nix
-@@ -0,0 +1,151 @@
++++ b/nixos/modules/services/web-apps/pronounscc.nix
+@@ -0,0 +1,183 @@
 +{
++  config,
 +  lib,
-+  buildGoModule,
-+  fetchFromCodeberg,
-+  fetchPnpmDeps,
-+  makeWrapper,
-+  nixosTests,
-+  nix-update-script,
-+  nodejs,
-+  pkg-config,
-+  pnpm_10,
-+  pnpmConfigHook,
-+  testers,
-+  vips,
++  pkgs,
++  ...
 +}:
 +
-+buildGoModule (finalAttrs: {
-+  pname = "pronounscc";
-+  version = "0-unstable-2026-06-05";
++let
++  cfg = config.services.pronounscc;
 +
-+  __structuredAttrs = true;
-+  strictDeps = true;
++  environment = lib.mapAttrs (
++    _: value: if lib.isBool value then lib.boolToString value else toString value
++  ) cfg.settings;
 +
-+  # pnpmConfigHook is needed for the frontend build, but must not run while
-+  # buildGoModule is creating its separate Go vendor derivation.
-+  overrideModAttrs = _: {
-+    dontPnpmConfigure = true;
-+    preBuild = "";
-+  };
-+
-+  outputs = [
-+    "out"
-+    "doc"
++  dependencies = [
++    "postgresql.service"
++    "redis.service"
 +  ];
 +
-+  # Latest tag is v0.6.4 (2025-09); main is ahead, so track commit on main branch.
-+  src = fetchFromCodeberg {
-+    owner = "pronounscc";
-+    repo = "pronouns.cc";
-+    rev = "e4a83a8534abf160d6c280b1706ef770a62670bb";
-+    hash = "sha256-qAorGWCUNRATtLgHw7EjDAP7DtNwLqAfev0K+Ncy8M8=";
++  serviceConfig = {
++    DynamicUser = true;
++    CapabilityBoundingSet = "";
++    NoNewPrivileges = true;
++    PrivateDevices = true;
++    PrivateTmp = true;
++    ProtectHome = true;
++    ProtectSystem = "strict";
++    RestartSec = 2;
 +  };
 +
-+  vendorHash = "sha256-trnua0ZdHgLEGhPAh8nqeLF9uGJDZvQsC/YaB4ByPM0=";
-+  proxyVendor = true;
-+
-+  pnpmWorkspaces = [ "pronouns-fe" ];
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    pnpmWorkspaces = [ "pronouns-fe" ];
-+    pnpm = pnpm_10;
-+    fetcherVersion = 3;
-+    hash = "sha256-y+r5kzAPg1MFmRWF7ZlLsrE2lK8zDW5c6RtSEJvqdnY=";
++  backendServiceConfig = serviceConfig // {
++    EnvironmentFile = cfg.environmentFiles;
 +  };
++in
++{
++  options.services.pronounscc = {
++    enable = lib.mkEnableOption "pronouns.cc";
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+    nodejs
-+    pkg-config
-+    pnpm_10
-+    pnpmConfigHook
-+  ];
-+  buildInputs = [ vips ];
++    package = lib.mkPackageOption pkgs "pronounscc" { };
 +
-+  env = {
-+    CGO_ENABLED = 1;
-+    NODE_ENV = "production";
-+    # SvelteKit build-time public/private env stubs.  Public values are
-+    # compiled into the frontend; empty values intentionally make API/media
-+    # URLs same-origin
-+    PUBLIC_BASE_URL = "";
-+    PUBLIC_HCAPTCHA_SITEKEY = "";
-+    PUBLIC_MEDIA_URL = "";
-+    PUBLIC_SHORT_BASE = "";
-+    PRIVATE_ASSETS_PREFIX = "";
-+    PRIVATE_SENTRY_DSN = "";
-+  };
++    settings = lib.mkOption {
++      type = lib.types.submodule {
++        freeformType =
++          with lib.types;
++          attrsOf (oneOf [
++            bool
++            int
++            str
++          ]);
 +
-+  postPatch = ''
-+    substituteInPlace frontend/svelte.config.js \
-+      --replace-fail 'child_process.execSync("git describe --tags --long --always").toString().trim()' '"${finalAttrs.version}"'
++        options = {
++          PORT = lib.mkOption {
++            type = lib.types.port;
++            default = 8080;
++            description = "Port on which the API listens.";
++          };
 +
-+    substituteInPlace frontend/src/lib/api/fetch.ts \
-+      --replace-fail 'import { userStore } from "$lib/store";' $'import { userStore } from "$lib/store";\n\nconst API_ROOT =\n  import.meta.env.SSR &&\n  typeof process !== "undefined" &&\n  process.env.PRONOUNSCC_INTERNAL_API_URL\n    ? process.env.PRONOUNSCC_INTERNAL_API_URL\n    : `''${PUBLIC_BASE_URL}/api`;'
-+
-+    substituteInPlace frontend/src/lib/api/fetch.ts \
-+      --replace-fail '`''${PUBLIC_BASE_URL}/api/v''${version || 1}''${path}`' '`''${API_ROOT}/v''${version || 1}''${path}`'
-+
-+    substituteInPlace scripts/{cleandb,migrate,seeddb,snowflakes}/main.go \
-+      --replace-fail $'err := godotenv.Load()\n\tif err != nil {' \
-+                     $'err := godotenv.Load()\n\tif err != nil && !os.IsNotExist(err) {'
-+  '';
-+
-+  preBuild = ''
-+    go generate ./...
-+    pnpm --dir frontend build
-+  '';
-+
-+  subPackages = [ "." ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X codeberg.org/pronounscc/pronouns.cc/backend/server.Revision=${
-+      lib.substring 0 7 finalAttrs.src.rev
-+    }"
-+    "-X codeberg.org/pronounscc/pronouns.cc/backend/server.Tag=${finalAttrs.version}"
-+  ];
-+
-+  postInstall = ''
-+    pnpm --filter pronouns-fe --prod deploy --offline \
-+      --config.inject-workspace-packages=true frontend-deploy
-+
-+    install -d "$out/share/pronounscc/frontend"
-+    cp -r frontend-deploy/{build,node_modules,package.json} \
-+      "$out/share/pronounscc/frontend/"
-+    makeWrapper ${lib.getExe nodejs} $out/bin/pronounscc-frontend \
-+      --add-flags "$out/share/pronounscc/frontend/build/index.js" \
-+      --chdir "$out/share/pronounscc/frontend" \
-+      --set NODE_ENV production
-+
-+    install -Dm644 LICENSE $out/share/licenses/pronounscc/LICENSE
-+    install -Dm644 README.md docs/self-hosting.md -t $doc/share/doc/pronounscc
-+    install -Dm644 docs/config-examples/* -t $doc/share/doc/pronounscc/config-examples
-+  '';
-+
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) pronounscc;
-+      version = testers.testVersion { package = finalAttrs.finalPackage; };
++          EXPORTER_PORT = lib.mkOption {
++            type = lib.types.port;
++            default = 9090;
++            description = "Port on which the data exporter listens.";
++          };
++        };
++      };
++      default = { };
++      example = {
++        BASE_URL = "https://pronouns.example.com";
++        DATABASE_URL = "postgresql:///pronounscc?host=/run/postgresql";
++        REDIS = "127.0.0.1:6379";
++        MINIO_ENDPOINT = "s3.example.com";
++        MINIO_BUCKET = "pronounscc";
++      };
++      description = ''
++        Environment variables for pronouns.cc. See
++        <https://codeberg.org/pronounscc/pronouns.cc/src/branch/main/docs/self-hosting.md#backend-keys>.
++      '';
 +    };
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--version=branch=main" ];
++
++    environmentFiles = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      default = [ ];
++      example = [ "/run/secrets/pronounscc" ];
++      description = "Files containing environment variables, including secrets.";
++    };
++
++    enableFrontend = lib.mkEnableOption "the pronouns.cc frontend" // {
++      default = true;
++    };
++
++    frontendPort = lib.mkOption {
++      type = lib.types.port;
++      default = 3000;
++      description = "Port on which the frontend listens.";
++    };
++
++    enableExporter = lib.mkEnableOption "the pronouns.cc data exporter" // {
++      default = true;
++    };
++
++    enableDatabaseCleaning = lib.mkEnableOption "daily pronouns.cc database cleaning" // {
++      default = true;
++    };
++
++    openFirewall = lib.mkEnableOption "opening the configured TCP ports";
++  };
++
++  config = lib.mkIf cfg.enable {
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall (
++      [ cfg.settings.PORT ]
++      ++ lib.optional cfg.enableFrontend cfg.frontendPort
++      ++ lib.optional cfg.enableExporter cfg.settings.EXPORTER_PORT
++    );
++
++    systemd.services = {
++      pronounscc = {
++        description = "pronouns.cc API";
++        after = [ "network-online.target" ] ++ dependencies;
++        wants = [ "network-online.target" ];
++        wantedBy = [ "multi-user.target" ];
++        inherit environment;
++
++        serviceConfig = backendServiceConfig // {
++          ExecStartPre = "${lib.getExe cfg.package} database migrate";
++          ExecStart = "${lib.getExe cfg.package} web";
++          Restart = "on-failure";
++        };
++      };
++
++      pronounscc-frontend = lib.mkIf cfg.enableFrontend {
++        description = "pronouns.cc frontend";
++        after = [ "pronounscc.service" ];
++        requires = [ "pronounscc.service" ];
++        wantedBy = [ "multi-user.target" ];
++        environment = {
++          PORT = toString cfg.frontendPort;
++          PRONOUNSCC_INTERNAL_API_URL = "http://127.0.0.1:${toString cfg.settings.PORT}";
++        };
++
++        serviceConfig = serviceConfig // {
++          ExecStart = lib.getExe' cfg.package "pronounscc-frontend";
++          WorkingDirectory = "${cfg.package}/share/pronounscc/frontend";
++          Restart = "on-failure";
++        };
++      };
++
++      pronounscc-exporter = lib.mkIf cfg.enableExporter {
++        description = "pronouns.cc data exporter";
++        after = [ "network-online.target" ] ++ dependencies;
++        wants = [ "network-online.target" ];
++        wantedBy = [ "multi-user.target" ];
++        inherit environment;
++
++        serviceConfig = backendServiceConfig // {
++          ExecStart = "${lib.getExe cfg.package} exporter";
++          Restart = "on-failure";
++        };
++      };
++
++      pronounscc-clean = lib.mkIf cfg.enableDatabaseCleaning {
++        description = "Clean the pronouns.cc database";
++        after = [ "network-online.target" ] ++ dependencies;
++        wants = [ "network-online.target" ];
++        inherit environment;
++
++        serviceConfig = backendServiceConfig // {
++          Type = "oneshot";
++          ExecStart = "${lib.getExe cfg.package} database clean";
++        };
++      };
++    };
++
++    systemd.timers.pronounscc-clean = lib.mkIf cfg.enableDatabaseCleaning {
++      description = "Daily pronouns.cc database cleaning";
++      wantedBy = [ "timers.target" ];
++      timerConfig = {
++        OnCalendar = "daily";
++        Persistent = true;
++      };
 +    };
 +  };
 +
-+  meta = {
-+    description = "Website for sharing names and pronouns";
-+    longDescription = ''
-+      pronouns.cc lets users create shareable pages listing their names,
-+      pronouns, and related preferences. This package builds the Go backend
-+      and SvelteKit frontend together.
-+    '';
-+    homepage = "https://codeberg.org/pronounscc/pronouns.cc";
-+    changelog = "https://codeberg.org/pronounscc/pronouns.cc/commits/branch/main";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ philocalyst ];
-+    mainProgram = "pronouns.cc";
-+    platforms = lib.platforms.linux;
++  meta.maintainers = with lib.maintainers; [ philocalyst ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 782908e3a6b5..3da837ec8775 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1579,6 +1579,7 @@ in
+   prometheus-exporters = import ./prometheus-exporters.nix {
+     inherit lib runTest;
+   };
++  pronounscc = runTest ./pronounscc.nix;
+   prosody = runTest ./xmpp/prosody.nix;
+   prosody-mysql = handleTest ./xmpp/prosody-mysql.nix { };
+   prowlarr = runTest ./prowlarr.nix;
+diff --git a/nixos/tests/pronounscc.nix b/nixos/tests/pronounscc.nix
+new file mode 100644
+index 000000000000..112913a0e240
+--- /dev/null
++++ b/nixos/tests/pronounscc.nix
+@@ -0,0 +1,52 @@
++{ lib, ... }:
++{
++  name = "pronounscc";
++  meta.maintainers = with lib.maintainers; [ philocalyst ];
++
++  nodes.machine = {
++    services.pronounscc = {
++      enable = true;
++      settings = {
++        HMAC_KEY = "dGVzdA==";
++        DATABASE_URL = "postgresql://pronounscc@127.0.0.1/pronounscc?sslmode=disable";
++        REDIS = "127.0.0.1:6379";
++        BASE_URL = "http://localhost:3000";
++        MINIO_ENDPOINT = "example.com";
++        MINIO_BUCKET = "test";
++      };
++    };
++
++    services.postgresql = {
++      enable = true;
++      authentication = lib.mkOverride 10 ''
++        local all all trust
++        host all all 127.0.0.1/32 trust
++        host all all ::1/128 trust
++      '';
++      ensureDatabases = [ "pronounscc" ];
++      ensureUsers = [
++        {
++          name = "pronounscc";
++          ensureDBOwnership = true;
++        }
++      ];
++    };
++
++    services.redis.servers."".enable = true;
 +  };
-+})
++
++  testScript = ''
++    start_all()
++
++    machine.wait_for_unit("pronounscc.service")
++    machine.wait_for_unit("pronounscc-frontend.service")
++    machine.wait_for_unit("pronounscc-exporter.service")
++    machine.wait_for_unit("pronounscc-clean.timer")
++    machine.wait_for_open_port(8080)
++    machine.wait_for_open_port(3000)
++    machine.wait_for_open_port(9090)
++
++    machine.succeed("curl --fail --silent http://127.0.0.1:8080/v1/meta | grep -q git_commit")
++    machine.succeed("curl --fail --silent http://127.0.0.1:3000/ | grep -qi '<html'")
++  '';
++}
