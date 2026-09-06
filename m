@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ananicy-rules-cachyos: 0-unstable-2026-08-24 -> 0-unstable-2026-08-31
-Date: Sun, 06 Sep 2026 08:57:59 +0000
-Message-ID: <560473.patch.a2b316b5b599@nixpkgs.nixlore.dev>
-In-Reply-To: <560473@nixpkgs.nixlore.dev>
-References: <560473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] hockeypuck: add NGI team
+Date: Sun, 06 Sep 2026 08:59:43 +0000
+Message-ID: <560474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560473/commits/a2b316b5b599a1b5821e7d96b956c4bf1c5c9277
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560474
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ananicy-rules-cachyos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #485003.
 
-diff --git a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-index a4a1b733d27f..e21e66f465fe 100644
---- a/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-+++ b/pkgs/by-name/an/ananicy-rules-cachyos/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "ananicy-rules-cachyos";
--  version = "0-unstable-2026-08-24";
-+  version = "0-unstable-2026-08-31";
- 
-   src = fetchFromGitHub {
-     owner = "CachyOS";
-     repo = "ananicy-rules";
--    rev = "0502a45a0eb7bf5ddf2689cba63bfff8673da4bc";
--    hash = "sha256-7V0StPvWmbx/GKdxQ1+5rnulo9hQzQEiKoaSVstBwz0=";
-+    rev = "7870e04fb5b1dfc57dc3ed4e576459246f826149";
-+    hash = "sha256-06sKcoJQoYvfGDKkAmlBhDiApg8IDXn8BUmihZsWr/4=";
-   };
- 
-   dontConfigure = true;
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560474
+base-commit: 56629939fc1802c76fd54c02756ecf286a23ac53
