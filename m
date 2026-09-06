@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "christo-auer" <christo-auer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pymap3d: init at 3.2.0
-Date: Sun, 06 Sep 2026 15:42:35 +0000
-Message-ID: <560335.rc3944451127@nixpkgs.nixlore.dev>
-In-Reply-To: <560335.patch.679283fd1bf0@nixpkgs.nixlore.dev>
-References: <560335@nixpkgs.nixlore.dev> <560335.patch.679283fd1bf0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eilmeldung: 1.7.3 -> 1.8.1
+Date: Sun, 06 Sep 2026 15:43:15 +0000
+Message-ID: <560547.r5125831273@nixpkgs.nixlore.dev>
+In-Reply-To: <560547@nixpkgs.nixlore.dev>
+References: <560547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560335#discussion_r3944451127
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560547#pullrequestreview-5125831273
+X-GitHub-Login: christo-auer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymap3d/default.nix b/pkgs/development/python-modules/pymap3d/default.nix
-> @@ -0,0 +1,65 @@
-> [...]
-> +      xarray
-> +    ];
-> +    proj = [ pyproj ];
-> +  };
-> +  pymap3d = buildPythonPackage {
-> +    pname = "pymap3d";
-> +    inherit version;
-> +    pyproject = true;
+Approved.
 
-```suggestion
-    pyproject = true;
-    __structuredAttrs = true;
-```
+Reviewed-by: christo-auer <christo-auer@users.noreply.github.com>
