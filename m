@@ -1,8 +1,8 @@
 From: "ASGPIPO" <ASGPIPO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] zcode: init at 3.11.2
-Date: Sun, 06 Sep 2026 01:59:40 +0000
-Message-ID: <560391.closed.1788659980@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 02:00:10 +0000
+Message-ID: <560391.reopened.1788660010@nixpkgs.nixlore.dev>
 In-Reply-To: <560391@nixpkgs.nixlore.dev>
 References: <560391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
