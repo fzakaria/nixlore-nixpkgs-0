@@ -1,15 +1,15 @@
-From: "nartsisss" <nartsisss@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tabularis: 0.21.0 -> 0.22.0
-Date: Sun, 06 Sep 2026 08:09:06 +0000
-Message-ID: <560445.c5557936548@nixpkgs.nixlore.dev>
-In-Reply-To: <560445@nixpkgs.nixlore.dev>
-References: <560445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggml: 0.22.0 -> 0.23.0
+Date: Sun, 06 Sep 2026 08:09:29 +0000
+Message-ID: <560437.merged.1788682169@nixpkgs.nixlore.dev>
+In-Reply-To: <560437@nixpkgs.nixlore.dev>
+References: <560437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560445#issuecomment-5557936548
-X-GitHub-Login: nartsisss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560437
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 1f56662938937e105f803c276400eb0fa53096d9.
