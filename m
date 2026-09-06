@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] boost: boost189 -> boost191 (#525607)
+Subject: [PATCH 0/1] [Backport staging-26.05] libsoup_3: fix several CVEs
 Date: Sun, 06 Sep 2026 08:51:19 +0000
-Message-ID: <560469.patch.475c414e753b@nixpkgs.nixlore.dev>
-In-Reply-To: <560469@nixpkgs.nixlore.dev>
-References: <560469@nixpkgs.nixlore.dev>
+Message-ID: <560471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/475c414e753b639c12a2adcd41c6becc17c01ca6
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560471
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 475c414e753b639c12a2adcd41c6becc17c01ca6 is a merge and has no patch of its own.]
+Bot-based backport to `staging-26.05`, triggered by a label in #560358.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560471
+base-commit: b76d5c359c2215e946a9f774d2c15f61b1c349f1
