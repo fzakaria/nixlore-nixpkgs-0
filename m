@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poetry: 2.4.1 -> 2.4.3
-Date: Sun, 06 Sep 2026 03:21:50 +0000
-Message-ID: <560401.patch.c7dadf7f7e2c@nixpkgs.nixlore.dev>
-In-Reply-To: <560401@nixpkgs.nixlore.dev>
-References: <560401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.trailbase: 0.7.2 -> 0.7.3
+Date: Sun, 06 Sep 2026 03:25:37 +0000
+Message-ID: <560351.c5556616014@nixpkgs.nixlore.dev>
+In-Reply-To: <560351@nixpkgs.nixlore.dev>
+References: <560351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560401/commits/c7dadf7f7e2cd8932f88c0735243b9e85ba31a14
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560351#issuecomment-5556616014
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/poetry/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@lucasew wants to merge this PR.
 
-diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
-index 3a24fc4c7099..178fe5a4efe2 100644
---- a/pkgs/by-name/po/poetry/unwrapped.nix
-+++ b/pkgs/by-name/po/poetry/unwrapped.nix
-@@ -36,14 +36,14 @@
- 
- buildPythonPackage rec {
-   pname = "poetry";
--  version = "2.4.1";
-+  version = "2.4.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-poetry";
-     repo = "poetry";
-     tag = version;
--    hash = "sha256-Mb1etVmBm542q7FrcMU6pzXdMUDQSpI8DFg/gbOiG4U=";
-+    hash = "sha256-ZYOnjWmcmswyugay8RuO/adkKo8/P9Xj9ADmEt4IHCE=";
-   };
- 
-   patches = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: lucasew is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
