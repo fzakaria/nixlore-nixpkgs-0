@@ -1,28 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] python3Packages.jax: fix cuda support with cuda 13
-Date: Sun, 06 Sep 2026 10:50:32 +0000
-Message-ID: <560004.c5558724788@nixpkgs.nixlore.dev>
-In-Reply-To: <560004@nixpkgs.nixlore.dev>
-References: <560004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dora-ssr: init at 1.9.2
+Date: Sun, 06 Sep 2026 10:53:59 +0000
+Message-ID: <559941.rc3943721982@nixpkgs.nixlore.dev>
+In-Reply-To: <559941.patch.4c3f836e1cdd@nixpkgs.nixlore.dev>
+References: <559941@nixpkgs.nixlore.dev> <559941.patch.4c3f836e1cdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560004#issuecomment-5558724788
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559941#discussion_r3943721982
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/dora-ssr/package.nix b/pkgs/by-name/do/dora-ssr/package.nix
+> @@ -0,0 +1,219 @@
+> [...]
+> +    else
+> +      throw "dora-ssr: unsupported host architecture";
+> +
+> +  bgfxArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "x86_64";
+> +  waGoArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
+> +  waLibArch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "amd64";
+> +  rustTarget =
+> +    if stdenv.hostPlatform.isAarch64 then "aarch64-unknown-linux-gnu" else "x86_64-unknown-linux-gnu";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560004 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package cudaPackages_12.pkgs.python313Packages.jax --package cudaPackages_13.pkgs.python314Packages.jax`
-Commit: `ed9e9604578df6345ef2204b8fdde136acd0cde8`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cudaPackages_12.pkgs.python313Packages.jax
-- cudaPackages_13.pkgs.python314Packages.jax
+```suggestion
+    "${bgfxArch}-unknown-linux-gnu";
+```
