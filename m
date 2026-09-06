@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "ashsystems" <ashsystems@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beads: 1.0.3 -> 1.2.2
-Date: Sun, 06 Sep 2026 10:46:33 +0000
-Message-ID: <556633.merged.1788691593@nixpkgs.nixlore.dev>
-In-Reply-To: <556633@nixpkgs.nixlore.dev>
-References: <556633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 2026.7.1 -> 2026.8.0
+Date: Sun, 06 Sep 2026 14:34:43 +0000
+Message-ID: <556752.c5559922190@nixpkgs.nixlore.dev>
+In-Reply-To: <556752@nixpkgs.nixlore.dev>
+References: <556752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556633
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556752#issuecomment-5559922190
+X-GitHub-Login: ashsystems
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4ec6cebdc6e3fcf327b1035a15c92f3a471abe0.
+There are some problems that I've found (avatar uploads not working, the fronted is using the s3-related file endpoints when local storage is configured in the backend) that I'm currently working on debugging, will update once they are fixed.
