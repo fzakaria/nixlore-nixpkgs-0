@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 2.1.2 -> 2.2.0
-Date: Sun, 06 Sep 2026 16:44:13 +0000
-Message-ID: <560419.merged.1788713053@nixpkgs.nixlore.dev>
-In-Reply-To: <560419@nixpkgs.nixlore.dev>
-References: <560419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] typora: 1.13.6 -> 1.14.9
+Date: Sun, 06 Sep 2026 16:48:49 +0000
+Message-ID: <560477.c5560693456@nixpkgs.nixlore.dev>
+In-Reply-To: <560477@nixpkgs.nixlore.dev>
+References: <560477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560419
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560477#issuecomment-5560693456
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a990b08b205bb66c0876b718098afd212a7a9874.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3302
