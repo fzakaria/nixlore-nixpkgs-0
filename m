@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.08.24.03 -> 26.09.06.01
-Date: Sun, 06 Sep 2026 17:28:39 +0000
-Message-ID: <560568.c5560918182@nixpkgs.nixlore.dev>
-In-Reply-To: <560568@nixpkgs.nixlore.dev>
-References: <560568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convertx: migrate to typescript 7
+Date: Sun, 06 Sep 2026 17:30:23 +0000
+Message-ID: <560599.merged.1788715823@nixpkgs.nixlore.dev>
+In-Reply-To: <560599@nixpkgs.nixlore.dev>
+References: <560599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560568#issuecomment-5560918182
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560599
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 70336e2980e9064c6c4cd66d75232345a7af51e7.
