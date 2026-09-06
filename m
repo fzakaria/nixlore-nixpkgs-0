@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] Merge staging-next into staging
+Subject: [PATCH 0/1] [Backport release-26.05] hockeypuck: 2.3.2 -> 2.3.3
 Date: Sun, 06 Sep 2026 08:50:59 +0000
-Message-ID: <560469.patch.30e7e7eaac92@nixpkgs.nixlore.dev>
-In-Reply-To: <560469@nixpkgs.nixlore.dev>
-References: <560469@nixpkgs.nixlore.dev>
+Message-ID: <560470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/30e7e7eaac922430b9d63950bae06222ba576d63
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560470
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 30e7e7eaac922430b9d63950bae06222ba576d63 is a merge and has no patch of its own.]
+Bot-based backport to `release-26.05`, triggered by a label in #514284.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560470
+base-commit: 56629939fc1802c76fd54c02756ecf286a23ac53
