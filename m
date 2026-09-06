@@ -1,58 +1,49 @@
-From: "VykosMolt" <illjaesterhazy@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snapraid: use the smartmontools store path for smartctl
-Date: Sun, 06 Sep 2026 19:38:33 +0000
-Message-ID: <560654.patch.4fded6d5b53d@nixpkgs.nixlore.dev>
-In-Reply-To: <560654@nixpkgs.nixlore.dev>
-References: <560654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_23.lldb: update gnu-install-dirs.patch to fix build
+Date: Sun, 06 Sep 2026 19:40:54 +0000
+Message-ID: <560655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560654/commits/4fded6d5b53df06b00361c05a67c01ca28778ec6
-X-GitHub-Login: VykosMolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560655
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Configure the Linux smartctl path using the option added in SnapRAID 15.0.
-The PATH wrapper does not affect SnapRAID's fixed-path tool lookup.
+https://github.com/llvm/llvm-project/commit/ba34cbad4132148447d5593127bbafec7b6f13b1 moved the location of the handling for _lldb.so in the python bindings, which we delete in gnu-install-dirs.patch. to allow the patch to apply to lldb 23, we make the patch version dependent and move the deletion to the new location in the source for the llvm 23 version.
 
-Fixes #556499
+## Things done
 
-Assisted-by: Codex (GPT-6)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/sn/snapraid/package.nix | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/by-name/sn/snapraid/package.nix b/pkgs/by-name/sn/snapraid/package.nix
-index 4d38ec53b050..01fadac838d4 100644
---- a/pkgs/by-name/sn/snapraid/package.nix
-+++ b/pkgs/by-name/sn/snapraid/package.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   autoreconfHook,
-   smartmontools,
--  makeWrapper,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -22,16 +21,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   doCheck = true;
- 
--  nativeBuildInputs = [
--    autoreconfHook
--    makeWrapper
--  ];
-+  nativeBuildInputs = [ autoreconfHook ];
- 
--  # SMART is only supported on Linux and requires the smartmontools package
--  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
--    wrapProgram $out/bin/snapraid \
--     --prefix PATH : ${lib.makeBinPath [ smartmontools ]}
--  '';
-+  # SMART is only supported on Linux; smartctl is not discovered through PATH.
-+  configureFlags = lib.optionals stdenv.hostPlatform.isLinux [
-+    "--with-smartctl=${lib.getExe' smartmontools "smartctl"}"
-+  ];
- 
-   meta = {
-     homepage = "http://www.snapraid.it/";
+GitHub: https://github.com/NixOS/nixpkgs/pull/560655
+base-commit: c9853439b2cf45b02ba88d790b760e730c6a1ef7
