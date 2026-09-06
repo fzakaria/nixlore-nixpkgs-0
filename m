@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giflib: patch CVE-2026-23868 and CVE-2026-26740
-Date: Sun, 06 Sep 2026 03:22:25 +0000
-Message-ID: <547909.merged.1788664945@nixpkgs.nixlore.dev>
-In-Reply-To: <547909@nixpkgs.nixlore.dev>
-References: <547909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm_12: init at 12.3.4
+Date: Sun, 06 Sep 2026 21:09:59 +0000
+Message-ID: <547612.rc3945274645@nixpkgs.nixlore.dev>
+In-Reply-To: <547612.rc3938215403@nixpkgs.nixlore.dev>
+References: <547612@nixpkgs.nixlore.dev> <547612.rc3938215403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547909
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547612#discussion_r3945274645
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as e45057a03b74c9f7daa7a5443c6e10905b82fc85.
+> diff --git a/pkgs/development/tools/pnpm/generic-rust.nix b/pkgs/development/tools/pnpm/generic-rust.nix
+> @@ -0,0 +1,99 @@
+> [...]
+> +
+> +    updateScript = writeScript "pnpm-update-script" ''
+> +      #!/usr/bin/env nix-shell
+> +      #!nix-shell -i bash -p curl jq common-updater-scripts
+> +      set -eou pipefail
+> +
+> +      curl_github() {
+> +          curl -L ''${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "$@"
+
+You're right, but this was copied from the existing pnpm derivation. Will change there as well.
