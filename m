@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 3.12.3 -> 3.12.4
+Subject: Re: [PATCH 0/1] nest-cli: 11.0.18 -> 12.0.0
 Date: Sun, 06 Sep 2026 08:52:35 +0000
-Message-ID: <560355.merged.1788684755@nixpkgs.nixlore.dev>
-In-Reply-To: <560355@nixpkgs.nixlore.dev>
-References: <560355@nixpkgs.nixlore.dev>
+Message-ID: <560394.c5558152133@nixpkgs.nixlore.dev>
+In-Reply-To: <560394@nixpkgs.nixlore.dev>
+References: <560394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560355
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560394#issuecomment-5558152133
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3119b77ae74dc56b31ce67e4e40a1d32add5b35.
+@NixOS/nixpkgs-merge-bot merge
