@@ -1,24 +1,45 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Timo Gottszky" <timogottszky+git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] libsoup_3: fix several CVEs
-Date: Sun, 06 Sep 2026 08:51:19 +0000
-Message-ID: <560471@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.sphinx: fix build
+Date: Sun, 06 Sep 2026 08:51:20 +0000
+Message-ID: <560469.patch.d142b4956e47@nixpkgs.nixlore.dev>
+In-Reply-To: <560469@nixpkgs.nixlore.dev>
+References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560471
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/d142b4956e47518407e434e17ad9ef032c8591a9
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #560358.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560471
-base-commit: b76d5c359c2215e946a9f774d2c15f61b1c349f1
+ pkgs/development/python-modules/sphinx/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sphinx/default.nix b/pkgs/development/python-modules/sphinx/default.nix
+index bd67cc2959d4..d0822e641783 100644
+--- a/pkgs/development/python-modules/sphinx/default.nix
++++ b/pkgs/development/python-modules/sphinx/default.nix
+@@ -4,6 +4,7 @@
+   pythonAtLeast,
+   pythonOlder,
+   fetchFromGitHub,
++  fetchpatch2,
+   isPyPy,
+ 
+   # build-system
+@@ -60,6 +61,14 @@ buildPythonPackage rec {
+     hash = "sha256-PgqjCeyHOhWtZjyzSZyvsPT0Q7yRyNDiW3x1fQq0K+8=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      name = "fix-test-stemmer.patch";
++      url = "https://github.com/sphinx-doc/sphinx/commit/c01b0eb640bbc3dbd8141f3ea08df9edaa78ab2c.patch?full_index=1";
++      hash = "sha256-Zi2WoYMSRg2xvbocj9XhEmXPAEebBokl9XyuSEpDaF0=";
++    })
++  ];
++
+   build-system = [ flit-core ];
+ 
+   dependencies = [
