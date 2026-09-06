@@ -1,46 +1,18 @@
-From: "benaryorg" <binary@benary.org>
+From: "r4v3n6101" <r4v3n6101@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] ceph.tests: comprehensive output
-Date: Sun, 06 Sep 2026 15:19:14 +0000
-Message-ID: <560576.patch.08eff661f245@nixpkgs.nixlore.dev>
-In-Reply-To: <560576@nixpkgs.nixlore.dev>
-References: <560576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gzdoom,uzdoom,zmusic: change dynamic linking to static
+Date: Sun, 06 Sep 2026 15:19:37 +0000
+Message-ID: <560575.c5560187182@nixpkgs.nixlore.dev>
+In-Reply-To: <560575@nixpkgs.nixlore.dev>
+References: <560575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560576/commits/08eff661f245e0b315bc338e2e236cfe8864c3e0
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560575#issuecomment-5560187182
+X-GitHub-Login: r4v3n6101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will make the output much more verbose, but also show the actual errors in the test output if there are any.
+I fix old bug that was present here: https://github.com/NixOS/nixpkgs/pull/506172
+But this one still needs Linux testing. 
 
-Signed-off-by: benaryorg <binary@benary.org>
----
- nixos/tests/ceph-multi-node-bluestore.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/tests/ceph-multi-node-bluestore.nix b/nixos/tests/ceph-multi-node-bluestore.nix
-index 19e0d0d5e4ac..9f61df41ee35 100644
---- a/nixos/tests/ceph-multi-node-bluestore.nix
-+++ b/nixos/tests/ceph-multi-node-bluestore.nix
-@@ -56,6 +56,11 @@ let
-         monInitialMembers = cfg.monA.name;
-       };
-       extraConfig = {
-+        log_to_syslog = "false";
-+        log_to_file = "false";
-+        log_to_stderr = "true";
-+        debug_rocksdb = "1/5";
-+        debug_mgr = "1/5";
-         mon_host = "v2:${cfg.monA.ip}:3300 v1:${cfg.monA.ip}:6789";
-       };
-     }
-@@ -442,7 +447,7 @@ let
-     dashboard = "http://${cfg.monA.ip}:8080"
- 
-     monA.wait_for_open_port(8080, addr="${cfg.monA.ip}")
--    monA.wait_until_succeeds(f"curl -q --fail {dashboard}")
-+    monA.wait_until_succeeds(f"curl -s --fail {dashboard}")
-     monA.wait_until_succeeds("ceph -s | grep 'HEALTH_OK'")
- 
-     # Initialize dashboard creds.
+@Gliczy @keenanweaver could you guys please test it?
