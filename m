@@ -1,12 +1,12 @@
 From: "uuxyz" <uuxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dora-ssr: init at 1.9.2
-Date: Sun, 06 Sep 2026 14:59:30 +0000
-Message-ID: <559941.rc3944342556@nixpkgs.nixlore.dev>
-In-Reply-To: <559941.rc3943721982@nixpkgs.nixlore.dev>
-References: <559941@nixpkgs.nixlore.dev> <559941.rc3943721982@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 14:59:35 +0000
+Message-ID: <559941.rc3944342738@nixpkgs.nixlore.dev>
+In-Reply-To: <559941.rc3943724547@nixpkgs.nixlore.dev>
+References: <559941@nixpkgs.nixlore.dev> <559941.rc3943724547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559941#discussion_r3944342556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559941#discussion_r3944342738
 X-GitHub-Login: uuxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,21 +15,28 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/do/dora-ssr/package.nix b/pkgs/by-name/do/dora-ssr/package.nix
 > @@ -0,0 +1,219 @@
 > [...]
-> +    else
-> +      throw "dora-ssr: unsupported host architecture";
+> +  src = fetchFromGitHub {
+> +    owner = "IppClub";
+> +    repo = "Dora-SSR";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-b9M/OZmDeEOpMdJWSLwmk1bO1fhHYy/5ypKf/Jxb4YQ=";
+> +  };
 > +
-> +  bgfxArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "x86_64";
-> +  waGoArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
-> +  waLibArch = if stdenv.hostPlatform.isAarch64 then "aarch64" else "amd64";
-> +  rustTarget =
-> +    if stdenv.hostPlatform.isAarch64 then "aarch64-unknown-linux-gnu" else "x86_64-unknown-linux-gnu";
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
 
-Thanks. I simplified this using the Rust target provided by the Nixpkgs platform abstraction:
+I checked the current [Nixpkgs Rust documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#compiling-non-rust-packages-that-include-rust-code).
+
+This package uses `stdenv.mkDerivation` and includes a Rust subproject as part of a mixed CMake/xmake/Go/Rust build, so I followed the documented `fetchCargoVendor` + `cargoSetupHook` pattern.
+
+The documentation specifically notes that when the crate is outside the source root, `cargoRoot` also needs to be passed to `fetchCargoVendor`. The current code follows that pattern:
 
 ```nix
-rustTarget = stdenv.hostPlatform.rust.rustcTargetSpec;
+cargoDeps = rustPlatform.fetchCargoVendor {
+  inherit (finalAttrs) src cargoRoot;
+  hash = "...";
+};
 ```
 
-The [Nixpkgs Rust documentation](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rust.section.md#cross-compilation) documents deriving the Rust target from `stdenv.hostPlatform`, including adjustments for Rust's naming conventions.
+`cargoHash` is the higher-level attribute used by `buildRustPackage`; `cargoDepsHash` does not apply to this direct `fetchCargoVendor` setup.
 
-This also avoids using `bgfxArch` here: bgfx uses `arm64`, while the corresponding Rust target uses `aarch64`.
+Unless I am overlooking another helper you had in mind, I think the current form is appropriate here.
