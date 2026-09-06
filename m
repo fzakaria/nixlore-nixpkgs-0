@@ -1,32 +1,15 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libp11: 0.4.18 -> 0.4.21
-Date: Sun, 06 Sep 2026 23:56:09 +0000
-Message-ID: <560647.c5563170126@nixpkgs.nixlore.dev>
-In-Reply-To: <560647@nixpkgs.nixlore.dev>
-References: <560647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.griffelib: 2.2.0 -> 2.3.0
+Date: Sun, 06 Sep 2026 23:58:19 +0000
+Message-ID: <560722.merged.1788739099@nixpkgs.nixlore.dev>
+In-Reply-To: <560722@nixpkgs.nixlore.dev>
+References: <560722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560647#issuecomment-5563170126
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560722
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560647 --additional-package libp11.tests.default-pkcs11-module`
-Commit: `914810bca39c6ef581232e59875faebc9d756b62`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- immersed
-- libp11
-- libp11.tests.default-pkcs11-module
-- nextcloud-client
-- pam_p11
-- rng-tools
+Merged into master as 75d62f006807ec9e84a5ac2b497b40d60f9236e4.
