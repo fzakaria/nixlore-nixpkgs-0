@@ -1,15 +1,17 @@
-From: "KristijanZic" <KristijanZic@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dhs: init at 1.6.0
-Date: Sat, 05 Sep 2026 23:44:05 +0000
-Message-ID: <551218.closed.1788651845@nixpkgs.nixlore.dev>
-In-Reply-To: <551218@nixpkgs.nixlore.dev>
-References: <551218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.rasterio: 1.5.0 -> 1.5.1
+Date: Sun, 06 Sep 2026 06:38:51 +0000
+Message-ID: <551153.r5124468731@nixpkgs.nixlore.dev>
+In-Reply-To: <551153@nixpkgs.nixlore.dev>
+References: <551153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551218
-X-GitHub-Login: KristijanZic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551153#pullrequestreview-5124468731
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>
