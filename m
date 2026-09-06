@@ -1,23 +1,24 @@
-From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/vanguards: init module
-Date: Sun, 06 Sep 2026 15:34:59 +0000
-Message-ID: <560578.c5560273609@nixpkgs.nixlore.dev>
-In-Reply-To: <560578@nixpkgs.nixlore.dev>
-References: <560578@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] kimai: 2.59.0 -> 2.60.0
+Date: Sun, 06 Sep 2026 15:36:28 +0000
+Message-ID: <560581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560578#issuecomment-5560273609
-X-GitHub-Login: EnovaMaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560581
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ju1m - opened this because you're the listed maintainer for `services.tor` and this module
-is a thin companion to it. GitHub didn't let me request your review directly (I'm not a member
-of the org), so tagging you here instead.
+Bot-based backport to `release-26.05`, triggered by a label in #533443.
 
-The PR description leads with the bad news about upstream's state, in case that's useful
-context before the diff.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Disclosure: this comment was drafted with LLM assistance (Claude Sonnet 5, via Claude Code),
-in a session I directed and reviewed.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560581
+base-commit: 932e4ef5aec28fe81c4c59e7b3fb22f6079d2704
