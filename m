@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.buildstream-plugins: 2.7.0 -> 2.8.0
-Date: Sun, 06 Sep 2026 22:30:12 +0000
-Message-ID: <560713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.buildstream-plugins: 2.7.0 -> 2.8.0
+Date: Sun, 06 Sep 2026 22:30:13 +0000
+Message-ID: <560713.patch.31e953d5ae5f@nixpkgs.nixlore.dev>
+In-Reply-To: <560713@nixpkgs.nixlore.dev>
+References: <560713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560713/commits/31e953d5ae5f98434f2bb69be172fb2bb736eda1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #559380.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 339623a5fa83e305d8adcd5b37ecc839a0dd160b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560713
-base-commit: 55092005eb5de576200c071f674a334a9eb3306d
+ .../python-modules/buildstream-plugins/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/buildstream-plugins/default.nix b/pkgs/development/python-modules/buildstream-plugins/default.nix
+index 8aafc17dbb01..526590569560 100644
+--- a/pkgs/development/python-modules/buildstream-plugins/default.nix
++++ b/pkgs/development/python-modules/buildstream-plugins/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "buildstream-plugins";
+-  version = "2.7.0";
++  version = "2.8.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "buildstream-plugins";
+     tag = version;
+-    hash = "sha256-vbHfceMdaedAg0fVt8pBF+S7yPYhfQlgEYvb48ym+4I=";
++    hash = "sha256-9FlSgGOSXhSAyVwVIRzd+rc1PytxKmrss36dxaswKvs=";
+   };
+ 
+   build-system = [
