@@ -1,147 +1,49 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-confinement: fix with PrivateTmp=disconnected
-Date: Sun, 06 Sep 2026 17:36:53 +0000
-Message-ID: <560614.patch.601b5f603eaf@nixpkgs.nixlore.dev>
-In-Reply-To: <560614@nixpkgs.nixlore.dev>
-References: <560614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.18.28 -> 1.18.29
+Date: Sun, 06 Sep 2026 17:37:07 +0000
+Message-ID: <560598.c5560964942@nixpkgs.nixlore.dev>
+In-Reply-To: <560598@nixpkgs.nixlore.dev>
+References: <560598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560614/commits/601b5f603eaf5a7688ef0eb00a7387d507941b5f
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560598#issuecomment-5560964942
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modules/security/systemd-confinement.nix  |  3 +-
- nixos/tests/systemd-confinement/default.nix   | 41 ++++++++++++-------
- 2 files changed, 28 insertions(+), 16 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/modules/security/systemd-confinement.nix b/nixos/modules/security/systemd-confinement.nix
-index 89f96a2fbb59..b52356670069 100644
---- a/nixos/modules/security/systemd-confinement.nix
-+++ b/nixos/modules/security/systemd-confinement.nix
-@@ -236,7 +236,8 @@ in
- 
-               # If DynamicUser= is enabled, PrivateTmp=true is implied (and cannot be turned off).
-               # so disable them unless PrivateTmp=true is explicitely set.
--              ${lib.optionalString (!cfg.serviceConfig.PrivateTmp) ''
-+              # We're explicitely comparing to `false` here, because PrivateTmp can also be "disconnected".
-+              ${lib.optionalString (cfg.serviceConfig.PrivateTmp == false) ''
-                 echo "InaccessiblePaths=-+/tmp" >> "$serviceFile"
-                 echo "InaccessiblePaths=-+/var/tmp" >> "$serviceFile"
-               ''}
-diff --git a/nixos/tests/systemd-confinement/default.nix b/nixos/tests/systemd-confinement/default.nix
-index 0f8a0a326e7d..7ecb87eafa87 100644
---- a/nixos/tests/systemd-confinement/default.nix
-+++ b/nixos/tests/systemd-confinement/default.nix
-@@ -94,7 +94,17 @@ import ../make-test-python.nix {
-           (
-             { user, privateTmp }:
-             let
--              withTmp = if privateTmp then "with PrivateTmp" else "without PrivateTmp";
-+              isPrivateTmp = lib.elem privateTmp [
-+                true
-+                "disconnected"
-+              ];
-+              withTmp =
-+                if privateTmp == true then
-+                  "with PrivateTmp=true"
-+                else if privateTmp == "disconnected" then
-+                  "with PrivateTmp=disconnected"
-+                else
-+                  "without PrivateTmp";
- 
-               serviceConfig =
-                 if user == "static-user" then
-@@ -118,7 +128,7 @@ import ../make-test-python.nix {
-                   # Only set if privateTmp is true to ensure that the default is false.
-                   serviceConfig =
-                     serviceConfig
--                    // lib.optionalAttrs privateTmp {
-+                    // lib.optionalAttrs isPrivateTmp {
-                       PrivateTmp = true;
-                     };
-                 };
-@@ -132,9 +142,9 @@ import ../make-test-python.nix {
-                         'bin': Accessibility.READABLE,
-                         'nix': Accessibility.READABLE,
-                         'run': Accessibility.READABLE,
--                        ${lib.optionalString privateTmp "'tmp': Accessibility.STICKY,"}
--                        ${lib.optionalString privateTmp "'var': Accessibility.READABLE,"}
--                        ${lib.optionalString privateTmp "'var/tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'var': Accessibility.READABLE,"}
-+                        ${lib.optionalString isPrivateTmp "'var/tmp': Accessibility.STICKY,"}
-                       })
-                     ''
-                   else
-@@ -146,9 +156,9 @@ import ../make-test-python.nix {
-                         'bin': Accessibility.READABLE,
-                         'nix': Accessibility.READABLE,
-                         'run': Accessibility.READABLE,
--                        ${lib.optionalString privateTmp "'tmp': Accessibility.STICKY,"}
--                        ${lib.optionalString privateTmp "'var': Accessibility.READABLE,"}
--                        ${lib.optionalString privateTmp "'var/tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'var': Accessibility.READABLE,"}
-+                        ${lib.optionalString isPrivateTmp "'var/tmp': Accessibility.STICKY,"}
-                       })
-                     '';
-               }
-@@ -158,7 +168,7 @@ import ../make-test-python.nix {
-                   # Only set if privateTmp is false to ensure that the default is true.
-                   serviceConfig =
-                     serviceConfig
--                    // lib.optionalAttrs (!privateTmp) {
-+                    // lib.optionalAttrs (!isPrivateTmp) {
-                       PrivateTmp = false;
-                     };
-                 };
-@@ -171,15 +181,15 @@ import ../make-test-python.nix {
-                       assert_permissions({
-                         'bin': Accessibility.READABLE,
-                         'nix': Accessibility.READABLE,
--                        ${lib.optionalString privateTmp "'tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'tmp': Accessibility.STICKY,"}
-                         'run': Accessibility.WRITABLE,
- 
-                         'proc': Accessibility.SPECIAL,
-                         'sys': Accessibility.SPECIAL,
-                         'dev': Accessibility.WRITABLE,
- 
--                        ${lib.optionalString privateTmp "'var': Accessibility.READABLE,"}
--                        ${lib.optionalString privateTmp "'var/tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'var': Accessibility.READABLE,"}
-+                        ${lib.optionalString isPrivateTmp "'var/tmp': Accessibility.STICKY,"}
-                       })
-                     ''
-                   else
-@@ -190,7 +200,7 @@ import ../make-test-python.nix {
-                       assert_permissions({
-                         'bin': Accessibility.READABLE,
-                         'nix': Accessibility.READABLE,
--                        ${lib.optionalString privateTmp "'tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'tmp': Accessibility.STICKY,"}
-                         'run': Accessibility.STICKY,
- 
-                         'proc': Accessibility.SPECIAL,
-@@ -199,8 +209,8 @@ import ../make-test-python.nix {
-                         'dev/shm': Accessibility.STICKY,
-                         'dev/mqueue': Accessibility.STICKY,
- 
--                        ${lib.optionalString privateTmp "'var': Accessibility.READABLE,"}
--                        ${lib.optionalString privateTmp "'var/tmp': Accessibility.STICKY,"}
-+                        ${lib.optionalString isPrivateTmp "'var': Accessibility.READABLE,"}
-+                        ${lib.optionalString isPrivateTmp "'var/tmp': Accessibility.STICKY,"}
-                       })
-                     '';
-               }
-@@ -216,6 +226,7 @@ import ../make-test-python.nix {
-               privateTmp = [
-                 true
-                 false
-+                "disconnected"
-               ];
-             }
-           );
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560598`
+Commit: [`d91a239ca0118ff10ee22ba54f48929c38ab8114`](https://github.com/NixOS/nixpkgs/commit/d91a239ca0118ff10ee22ba54f48929c38ab8114) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d91a239ca0118ff10ee22ba54f48929c38ab8114..pull/560598/head))
+Merge: [`efdd5fa5a34293e768b64624523ca9c9be086b9e`](https://github.com/NixOS/nixpkgs/commit/efdd5fa5a34293e768b64624523ca9c9be086b9e)
+
+Triggered by @delafthi (50531499)
+Logs: https://github.com/delafthi/nixpkgs-review-gha/actions/runs/34048481867/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- opencode
+- opencode-desktop
