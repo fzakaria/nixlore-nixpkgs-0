@@ -1,33 +1,24 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "flippette" <flippette@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evolution{,WithPlugins}: move to pkgs/by-name
-Date: Sun, 06 Sep 2026 12:41:55 +0000
-Message-ID: <556534.rc3943958150@nixpkgs.nixlore.dev>
-In-Reply-To: <556534.rc3942826009@nixpkgs.nixlore.dev>
-References: <556534@nixpkgs.nixlore.dev> <556534.rc3942826009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bs-manager: 1.5.6 -> 1.6.0
+Date: Sun, 06 Sep 2026 14:55:51 +0000
+Message-ID: <556190.c5560050208@nixpkgs.nixlore.dev>
+In-Reply-To: <556190@nixpkgs.nixlore.dev>
+References: <556190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556534#discussion_r3943958150
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556190#issuecomment-5560050208
+X-GitHub-Login: flippette
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ev/evolution/with-plugins.nix b/pkgs/by-name/ev/evolution/with-plugins.nix
-> @@ -2,8 +2,13 @@
-> [...]
->    makeWrapper,
->    symlinkJoin,
-> +  evolution,
->    evolution-data-server,
-> -  plugins,
-> +  evolution-ews,
-> +  plugins ? [
-> +    evolution
+building this package fails for me from a hash mismatch on `nixos-unstable-small` since this patch:
 
-It does seem somewhat required, at least if you expect it to provide an `evolution` binary. Without `evolution`, you don't get an `evolution` binary.
-
-I thought the interface might have been designed that way to allow disabling the default evolution plugins via `programs.evolution.plugins`, but even there, we override with `plugins = [ pkgs.evolution ] ++ config.programs.evolution.plugins;`.
-
-I'm not entirely sure I understand the design choices made here. Maybe @symphorien or @jtojnar can help (due to your contributions in https://github.com/NixOS/nixpkgs/pull/103135)?
-
-But I guess this also shouldn't block the move to `pkgs/by-name`.
+```
+error: hash mismatch in fixed-output derivation '/nix/store/1r9w9yw51nw1mk6arylrcl2b9j5fgyi5-bs-manager-1.6.0-extra-npm-deps.drv':
+           likely URL: (unknown)
+            specified: sha256-jw7vhYF3//GWIpjlvK+iJakzy2c84Xyx0e6XsBJjAlg=
+                  got: sha256-jE/M22QQzuTS0zgcB+tLEL8Ey61HE8MP7H1MTX060gY=
+        expected path: /nix/store/7vrg1jn0cjfv0z4lhlji01x9b3c5p58b-bs-manager-1.6.0-extra-npm-deps
+             got path: /nix/store/63lkpr255zx68hb8wm9iqjriw81hpaqc-bs-manager-1.6.0-extra-npm-deps
+```
