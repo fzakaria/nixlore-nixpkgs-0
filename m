@@ -1,53 +1,243 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] xmlsec: 1.3.7 -> 1.3.12, cleanup
-Date: Sun, 06 Sep 2026 15:48:15 +0000
-Message-ID: <560583@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] xmlsec: drop unnecessary fixpoint
+Date: Sun, 06 Sep 2026 15:48:16 +0000
+Message-ID: <560583.patch.0bae42c42e4f@nixpkgs.nixlore.dev>
+In-Reply-To: <560583@nixpkgs.nixlore.dev>
+References: <560583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560583/commits/0bae42c42e4f3e933668fb2b68f18228679dee8e
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://www.aleksey.com/xmlsec/news.html
-
-see the individual commits; each is relatively straightforward. the whitespace changes in the first commit fuck up a diff unless you have an ast-aware diff tool (e.g. difftastic), so it's probably best viewed commit-by-commit.
-
-the reverse closure has far too many hefty deps to run a nixpkgs-review, but i did build a few assorted dependencies out of the eval summary just fine on x86_64-linux: `python3Packages.xmlsec`, `pretix`, `authentik`, `mailmanPackages.hyperkitty`, `mailmanPackages.postorius`, `mailmanPackages.web`, `netbox`, `openscap`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560583
-base-commit: 519def733b1547d70d971abffa1dbd3d969c07d0
+ pkgs/by-name/xm/xmlsec/package.nix | 214 ++++++++++++++---------------
+ 1 file changed, 105 insertions(+), 109 deletions(-)
+
+diff --git a/pkgs/by-name/xm/xmlsec/package.nix b/pkgs/by-name/xm/xmlsec/package.nix
+index abf6cf39530e..9e9e1a4ddd5a 100644
+--- a/pkgs/by-name/xm/xmlsec/package.nix
++++ b/pkgs/by-name/xm/xmlsec/package.nix
+@@ -14,115 +14,111 @@
+   runCommandCC,
+   writeText,
+ }:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "xmlsec";
++  version = "1.3.7";
+ 
+-lib.fix (
+-  self:
+-  stdenv.mkDerivation (finalAttrs: {
+-    pname = "xmlsec";
+-    version = "1.3.7";
+-
+-    src = fetchurl {
+-      urls = [
+-        "https://www.aleksey.com/xmlsec/download/xmlsec1-${finalAttrs.version}.tar.gz"
+-
+-        # for when the ${finalAttrs.version} gets older than the last two
+-        "https://www.aleksey.com/xmlsec/download/older-releases/xmlsec1-${finalAttrs.version}.tar.gz"
+-      ];
+-      hash = "sha256-2C6TtpuKogWmFrYpF6JpMiv2Oj6q+zd1AU5hdSsgE+o=";
+-    };
+-
+-    patches = [
+-      ./lt_dladdsearchdir.patch
+-      ./remove_bsd_base64_decode_flag.patch
+-      (fetchpatch {
+-        # xmlDoc.encoding is no longer const in libxml 2.15, so fetch the fix
+-        url = "https://github.com/lsh123/xmlsec/commit/ef0e3b5cac04db13ce070b1e5bcad7dd7b0eb49b.patch?full_index=1";
+-        hash = "sha256-Hv8PaJXkXLq++NuCAJ4IvsYBPj8wkN7dBTniYucq18o=";
+-      })
+-    ];
+-
+-    postPatch = ''
+-      substituteAllInPlace src/dl.c
+-    '';
+-
+-    outputs = [
+-      "out"
+-      "dev"
+-    ];
++  src = fetchurl {
++    urls = [
++      "https://www.aleksey.com/xmlsec/download/xmlsec1-${finalAttrs.version}.tar.gz"
+ 
+-    nativeBuildInputs = [ pkg-config ];
+-
+-    buildInputs = [
+-      libxml2
+-      gnutls
+-      libgcrypt
+-      libtool
+-      openssl
+-      nss
+-    ];
+-
+-    propagatedBuildInputs = [
+-      # required by xmlsec/transforms.h
+-      libxslt
++      # for when the ${finalAttrs.version} gets older than the last two
++      "https://www.aleksey.com/xmlsec/download/older-releases/xmlsec1-${finalAttrs.version}.tar.gz"
+     ];
+-
+-    enableParallelBuilding = true;
+-    doCheck = true;
+-    nativeCheckInputs = [ nss.tools ];
+-    preCheck = ''
+-      export TMPFOLDER=$(mktemp -d)
+-      substituteInPlace tests/testrun.sh --replace 'timestamp=`date +%Y%m%d_%H%M%S`' 'timestamp=19700101_000000'
+-    '';
+-
+-    # enable deprecated soap headers required by lasso
+-    # https://dev.entrouvert.org/issues/18771
+-    configureFlags = [ "--enable-soap" ];
+-
+-    # otherwise libxmlsec1-gnutls.so won't find libgcrypt.so, after #909
+-    env.NIX_LDFLAGS = "-lgcrypt";
+-
+-    postInstall = ''
+-      moveToOutput "bin/xmlsec1-config" "$dev"
+-      moveToOutput "lib/xmlsec1Conf.sh" "$dev"
+-    '';
+-
+-    passthru.tests.libxmlsec1-crypto =
+-      runCommandCC "libxmlsec1-crypto-test"
+-        {
+-          nativeBuildInputs = [ pkg-config ];
+-          buildInputs = [
+-            self
+-            libxml2
+-            libxslt
+-            libtool
+-          ];
+-        }
+-        ''
+-          $CC $(pkg-config --cflags --libs xmlsec1) -o crypto-test ${writeText "crypto-test.c" ''
+-            #include <xmlsec/xmlsec.h>
+-            #include <xmlsec/crypto.h>
+-
+-            int main(int argc, char **argv) {
+-              return xmlSecInit() ||
+-                xmlSecCryptoDLLoadLibrary(argc > 1 ? argv[1] : 0) ||
+-                xmlSecCryptoInit();
+-            }
+-          ''}
+-
+-          for crypto in "" gcrypt gnutls nss openssl; do
+-            ./crypto-test $crypto
+-          done
+-          touch $out
+-        '';
+-
+-    meta = {
+-      description = "XML Security Library in C based on libxml2";
+-      homepage = "https://www.aleksey.com/xmlsec/";
+-      downloadPage = "https://www.aleksey.com/xmlsec/download.html";
+-      license = lib.licenses.mit;
+-      mainProgram = "xmlsec1";
+-      maintainers = [ ];
+-      platforms = with lib.platforms; linux ++ darwin;
+-    };
+-  })
+-)
++    hash = "sha256-2C6TtpuKogWmFrYpF6JpMiv2Oj6q+zd1AU5hdSsgE+o=";
++  };
++
++  patches = [
++    ./lt_dladdsearchdir.patch
++    ./remove_bsd_base64_decode_flag.patch
++    (fetchpatch {
++      # xmlDoc.encoding is no longer const in libxml 2.15, so fetch the fix
++      url = "https://github.com/lsh123/xmlsec/commit/ef0e3b5cac04db13ce070b1e5bcad7dd7b0eb49b.patch?full_index=1";
++      hash = "sha256-Hv8PaJXkXLq++NuCAJ4IvsYBPj8wkN7dBTniYucq18o=";
++    })
++  ];
++
++  postPatch = ''
++    substituteAllInPlace src/dl.c
++  '';
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    libxml2
++    gnutls
++    libgcrypt
++    libtool
++    openssl
++    nss
++  ];
++
++  propagatedBuildInputs = [
++    # required by xmlsec/transforms.h
++    libxslt
++  ];
++
++  enableParallelBuilding = true;
++  doCheck = true;
++  nativeCheckInputs = [ nss.tools ];
++  preCheck = ''
++    export TMPFOLDER=$(mktemp -d)
++    substituteInPlace tests/testrun.sh --replace 'timestamp=`date +%Y%m%d_%H%M%S`' 'timestamp=19700101_000000'
++  '';
++
++  # enable deprecated soap headers required by lasso
++  # https://dev.entrouvert.org/issues/18771
++  configureFlags = [ "--enable-soap" ];
++
++  # otherwise libxmlsec1-gnutls.so won't find libgcrypt.so, after #909
++  env.NIX_LDFLAGS = "-lgcrypt";
++
++  postInstall = ''
++    moveToOutput "bin/xmlsec1-config" "$dev"
++    moveToOutput "lib/xmlsec1Conf.sh" "$dev"
++  '';
++
++  passthru.tests.libxmlsec1-crypto =
++    runCommandCC "libxmlsec1-crypto-test"
++      {
++        nativeBuildInputs = [ pkg-config ];
++        buildInputs = [
++          finalAttrs.finalPackage
++          libxml2
++          libxslt
++          libtool
++        ];
++      }
++      ''
++        $CC $(pkg-config --cflags --libs xmlsec1) -o crypto-test ${writeText "crypto-test.c" ''
++          #include <xmlsec/xmlsec.h>
++          #include <xmlsec/crypto.h>
++
++          int main(int argc, char **argv) {
++            return xmlSecInit() ||
++              xmlSecCryptoDLLoadLibrary(argc > 1 ? argv[1] : 0) ||
++              xmlSecCryptoInit();
++          }
++        ''}
++
++        for crypto in "" gcrypt gnutls nss openssl; do
++          ./crypto-test $crypto
++        done
++        touch $out
++      '';
++
++  meta = {
++    description = "XML Security Library in C based on libxml2";
++    homepage = "https://www.aleksey.com/xmlsec/";
++    downloadPage = "https://www.aleksey.com/xmlsec/download.html";
++    license = lib.licenses.mit;
++    mainProgram = "xmlsec1";
++    maintainers = [ ];
++    platforms = with lib.platforms; linux ++ darwin;
++  };
++})
