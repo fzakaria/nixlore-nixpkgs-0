@@ -1,15 +1,34 @@
-From: "Thomasdezeeuw" <Thomasdezeeuw@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: immich < 3.0.3 Shared Album Editor Ownership Takeover via updateUser
-Date: Sun, 06 Sep 2026 09:34:08 +0000
-Message-ID: <544172.c5558358224@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 09:43:48 +0000
+Message-ID: <544172.c5558405243@nixpkgs.nixlore.dev>
 In-Reply-To: <544172@nixpkgs.nixlore.dev>
 References: <544172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544172#issuecomment-5558358224
-X-GitHub-Login: Thomasdezeeuw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544172#issuecomment-5558405243
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just got the message about the known vulnerabilities on 26.05, but now I'm a bit stuck as 26.05 doesn't have Immich v3, even as an option to opt into. I would be nice if v3 can also be offered on 26.05 so that users can opt into it and make it the default on 26.11. In the mean that users are stuck between choosing to run Immich v2 or unstable everything, which isn't a great choice.
+@Thomasdezeeuw you can choose to run just Immich from the unstable channel.
+Depending on how your configuration is set up there are multiple ways.
+
+This is how you would do it for a Flake-based setup:
+
+1. Add `github:NixOS/nixpkgs/nixos-unstable` as a new input (I'll assume it's called `nixpkgs-unstable`)
+2. Somehow pass this input to your NixOS configuration (most people pass all flake inputs using specialArgs)
+3. Set the unstable package
+   ```nix
+   { inputs, pkgs, ... }: {
+     services.immich.package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.immich;
+   }
+   ```
+5. (optional) Use Immich module from unstable as well (at the time of writing, they are almost identical)
+   ```nix
+   { inputs, ... }: {
+     disabledModules = [ "services/web-apps/immich.nix" ];
+     imports = [ "${inputs.nixpkgs-unstable}/nixos/modules/services/web-apps/immich.nix" ];
+   }
+   ```
