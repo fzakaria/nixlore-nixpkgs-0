@@ -1,27 +1,30 @@
-From: "nyakase" <nyakase@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] raycast: 2.0.5.0 -> 2.2.0.0
-Date: Sun, 06 Sep 2026 12:29:51 +0000
-Message-ID: <560520.c5559221416@nixpkgs.nixlore.dev>
-In-Reply-To: <560520@nixpkgs.nixlore.dev>
-References: <560520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tui-journal: 0.17.0 -> 0.18.0
+Date: Sun, 06 Sep 2026 12:29:54 +0000
+Message-ID: <560500.c5559221666@nixpkgs.nixlore.dev>
+In-Reply-To: <560500@nixpkgs.nixlore.dev>
+References: <560500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560520#issuecomment-5559221416
-X-GitHub-Login: nyakase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560500#issuecomment-5559221666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@phanirithvij wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 560520`
-Commit: `907f00fdfce2382ebbed76b304465a266ca20b52`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- raycast
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
