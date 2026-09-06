@@ -1,27 +1,23 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
-Date: Sun, 06 Sep 2026 18:03:30 +0000
-Message-ID: <560590.rc3944809794@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 18:04:09 +0000
+Message-ID: <560590.rc3944813463@nixpkgs.nixlore.dev>
 In-Reply-To: <560590.patch.cc677c6fab25@nixpkgs.nixlore.dev>
 References: <560590@nixpkgs.nixlore.dev> <560590.patch.cc677c6fab25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944809794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944813463
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
-> @@ -2,38 +2,22 @@
-> [...]
-> +  version = "0.9.0";
+> @@ -48,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
 >  
->    src = fetchFromGitHub {
->      owner = "jbeder";
->      repo = "yaml-cpp";
-> -    rev = finalAttrs.version;
-> -    hash = "sha256-J87oS6Az1/vNdyXu3L7KmUGWzU0IAkGrGMUUha+xDXI=";
-> +    rev = "yaml-cpp-${finalAttrs.version}";
+>    doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+>  
+> -  passthru.updateScript = gitUpdater { };
+> +  passthru.updateScript = gitUpdater { rev-prefix = "yaml-cpp-"; };
 
-Can we use `tag` please ?
+is it better to use `nix-update-script` here ?
