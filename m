@@ -1,52 +1,51 @@
-From: "Sergei Volkov" <taranarmo@gmail.com>
+From: "baptiste0928" <baptiste0928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] apache-airflow: fix working against release-26.05 branch
-Date: Sun, 06 Sep 2026 16:16:48 +0000
-Message-ID: <560592.patch.1b9506a2a25d@nixpkgs.nixlore.dev>
-In-Reply-To: <560592@nixpkgs.nixlore.dev>
-References: <560592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] agent-browser: 0.27.0 -> 0.36.0
+Date: Sun, 06 Sep 2026 16:17:03 +0000
+Message-ID: <560593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560592/commits/1b9506a2a25d8a8b997551c86d5e9d92290633ff
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560593
+X-GitHub-Login: baptiste0928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apache-airflow/package.nix        | 9 +++++++++
- pkgs/by-name/ap/apache-airflow/python-package.nix | 2 ++
- 2 files changed, 11 insertions(+)
+Changelog: https://github.com/vercel-labs/agent-browser/blob/v0.36.0/CHANGELOG.md
 
-diff --git a/pkgs/by-name/ap/apache-airflow/package.nix b/pkgs/by-name/ap/apache-airflow/package.nix
-index 4d840f43eedd..8c496661cbbc 100644
---- a/pkgs/by-name/ap/apache-airflow/package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/package.nix
-@@ -12,6 +12,15 @@ let
-   python = python3.override {
-     self = python;
-     packageOverrides = pySelf: pySuper: {
-+      structlog = pySuper.structlog.overridePythonAttrs (old: rec {
-+        version = "26.1.0";
-+        src = fetchFromGitHub {
-+          owner = "hynek";
-+          repo = "structlog";
-+          tag = version;
-+          hash = "sha256-Q31eqeRYAbwn6Cj3hkXfy3udeBHHglEk5/qTjKbBbL8=";
-+        };
-+      });
-       apache-airflow = pySelf.callPackage ./python-package.nix { inherit enabledProviders; };
-     };
-   };
-diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
-index 514d76940a84..262ad2b9789d 100644
---- a/pkgs/by-name/ap/apache-airflow/python-package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
-@@ -272,6 +272,8 @@ buildPythonPackage (
-         sed -i -E 's/"trove-classifiers==[^"]+"/"trove-classifiers"/' pyproject.toml
-         sed -i -E 's/"smmap==[^"]+"/"smmap"/' pyproject.toml
-         sed -i -E 's/"pathspec==[^"]+"/"pathspec"/' pyproject.toml
-+        sed -i -E 's/"croniter>=[^"]+"/"croniter"/' pyproject.toml
-+        sed -i -E 's/"sqlalchemy\[asyncio\]>=[^"]+"/"sqlalchemy[asyncio]"/' pyproject.toml
- 
-         # Copy built UI assets
-         cp -r ${airflowUi}/share/airflow/ui/dist src/airflow/ui/
+Updated to pnpm 11 with `fetcherVersion = 4`. I needed to skip a flaky test for the package to build.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ x Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560593
+base-commit: 9ca02c965d7be1ab84ca371dfccf5725efebdeed
