@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "ungeskriptet" <ungeskriptet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cairomm*: add explicit version suffix to attr, enable structuredAttrs and strictDeps
-Date: Sun, 06 Sep 2026 15:45:36 +0000
-Message-ID: <557479.merged.1788709536@nixpkgs.nixlore.dev>
-In-Reply-To: <557479@nixpkgs.nixlore.dev>
-References: <557479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] drasl: 3.4.4 -> 4.0.2
+Date: Sun, 06 Sep 2026 16:28:45 +0000
+Message-ID: <557231.r5125937509@nixpkgs.nixlore.dev>
+In-Reply-To: <557231@nixpkgs.nixlore.dev>
+References: <557231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557479
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557231#pullrequestreview-5125937509
+X-GitHub-Login: ungeskriptet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5cdd51eec67ebb049215403bb875205310729e57.
+Approved.
+
+Reviewed-by: ungeskriptet <ungeskriptet@users.noreply.github.com>
