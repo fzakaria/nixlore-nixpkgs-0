@@ -1,15 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "thevar1able" <thevar1able@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tui-journal: 0.17.0 -> 0.18.0
-Date: Sun, 06 Sep 2026 13:20:34 +0000
-Message-ID: <560529.c5559490964@nixpkgs.nixlore.dev>
-In-Reply-To: <560529@nixpkgs.nixlore.dev>
-References: <560529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickhouse-lts: 26.3.17.110-lts -> 26.8.2.7-lts
+Date: Sun, 06 Sep 2026 13:21:35 +0000
+Message-ID: <560339.r5125427011@nixpkgs.nixlore.dev>
+In-Reply-To: <560339@nixpkgs.nixlore.dev>
+References: <560339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560529#issuecomment-5559490964
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560339#pullrequestreview-5125427011
+X-GitHub-Login: thevar1able
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: thevar1able <thevar1able@users.noreply.github.com>
