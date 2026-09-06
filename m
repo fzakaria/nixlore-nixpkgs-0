@@ -1,47 +1,51 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "thbemme" <thbemme@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] formats/java-properties: expose as `format`
-Date: Sun, 06 Sep 2026 11:10:22 +0000
-Message-ID: <560493.patch.1d076f1a803a@nixpkgs.nixlore.dev>
-In-Reply-To: <560493@nixpkgs.nixlore.dev>
-References: <560493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librewolf-unwrapped: 155.0-1 -> 155.0.1-1
+Date: Sun, 06 Sep 2026 11:11:42 +0000
+Message-ID: <560494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560493/commits/1d076f1a803a32429644cf6c37fab386cd34f422
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560494
+X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/pkgs-lib/formats.nix                         | 4 +---
- pkgs/pkgs-lib/formats/java-properties/default.nix | 2 +-
- 2 files changed, 2 insertions(+), 4 deletions(-)
+## Things done
+Update librewolf to 155.0.1-1
 
-diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
-index 7d32e16b00b1..7320f4863ec2 100644
---- a/pkgs/pkgs-lib/formats.nix
-+++ b/pkgs/pkgs-lib/formats.nix
-@@ -100,9 +100,7 @@ optionalAttrs allowAliases aliases
-   iniWithGlobalSection =
-     (import ./formats/ini-with-global-section/default.nix { inherit lib pkgs; }).format;
- 
--  inherit (import ./formats/java-properties/default.nix { inherit lib pkgs; })
--    javaProperties
--    ;
-+  javaProperties = (import ./formats/java-properties/default.nix { inherit lib pkgs; }).format;
- 
-   json = (import ./formats/json/default.nix { inherit lib pkgs; }).format;
- 
-diff --git a/pkgs/pkgs-lib/formats/java-properties/default.nix b/pkgs/pkgs-lib/formats/java-properties/default.nix
-index 27ecdfec0dfe..7debd7954986 100644
---- a/pkgs/pkgs-lib/formats/java-properties/default.nix
-+++ b/pkgs/pkgs-lib/formats/java-properties/default.nix
-@@ -13,7 +13,7 @@ let
-     ;
- in
- {
--  javaProperties =
-+  format =
-     {
-       comment ? "Generated with Nix",
-       boolToString ? lib.boolToString,
+[diff](https://librewolf.dev/librewolf/source/compare/155.0-1...155.0.1-1)
+[Firefox release notes](https://www.firefox.com/en-US/firefox/155.0.1/releasenotes/)
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560494
+base-commit: 39b26bc0165d1af48cdd440937f7a13070333131
