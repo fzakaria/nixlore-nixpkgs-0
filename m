@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] folo: 1.12.0 -> 1.13.0
-Date: Sun, 06 Sep 2026 10:47:09 +0000
-Message-ID: <560108.merged.1788691629@nixpkgs.nixlore.dev>
-In-Reply-To: <560108@nixpkgs.nixlore.dev>
-References: <560108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: warn when both `services.dnsmasq` and `cfg.dns` are set
+Date: Sun, 06 Sep 2026 13:05:19 +0000
+Message-ID: <560221.c5559408046@nixpkgs.nixlore.dev>
+In-Reply-To: <560221@nixpkgs.nixlore.dev>
+References: <560221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560108
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560221#issuecomment-5559408046
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fbf3c0e4848662cc6743d28f03c427ee7d95905.
+> can be use cases
+
+Can you give an example please? I don't see any
