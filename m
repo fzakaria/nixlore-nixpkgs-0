@@ -1,48 +1,64 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scala: 3.3.8 -> 3.9.0
-Date: Sun, 06 Sep 2026 20:42:09 +0000
-Message-ID: <560682@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scala: 3.3.8 -> 3.9.0
+Date: Sun, 06 Sep 2026 20:42:10 +0000
+Message-ID: <560682.patch.9d28cb9cc555@nixpkgs.nixlore.dev>
+In-Reply-To: <560682@nixpkgs.nixlore.dev>
+References: <560682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560682/commits/9d28cb9cc5558cd26791ab9c7d3a55ab79e03379
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Required updating since the paths we have are stale.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560682
-base-commit: 0e13ee71726b526fb8e01f6a6a70c60bfb3cefff
+ pkgs/by-name/is/isabelle/package.nix         | 2 +-
+ pkgs/development/compilers/scala/bare.nix    | 4 ++--
+ pkgs/development/compilers/scala/default.nix | 1 -
+ 3 files changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/is/isabelle/package.nix b/pkgs/by-name/is/isabelle/package.nix
+index 1a5f04256fab..48cb33b840f8 100644
+--- a/pkgs/by-name/is/isabelle/package.nix
++++ b/pkgs/by-name/is/isabelle/package.nix
+@@ -296,7 +296,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ARGS["''${#ARGS[@]}"]="src/Tools/Setup/$SRC"
+     done
+     echo "Building isabelle setup"
+-    javac -d "$TARGET_DIR" -classpath "${scala_3.bare}/lib/scala3-interfaces-${scala_3.version}.jar:${scala_3.bare}/lib/scala3-compiler_3-${scala_3.version}.jar:./contrib/flatlaf-3.6.2/lib/flatlaf-3.6.2-no-natives.jar" "''${ARGS[@]}"
++    javac -d "$TARGET_DIR" -classpath "${scala_3.bare}/maven2/org/scala-lang/scala3-interfaces/${scala_3.version}/scala3-interfaces-${scala_3.version}.jar:${scala_3.bare}/maven2/org/scala-lang/scala3-compiler_3/${scala_3.version}/scala3-compiler_3-${scala_3.version}.jar:./contrib/flatlaf-3.6.2/lib/flatlaf-3.6.2-no-natives.jar" "''${ARGS[@]}"
+     jar -c -f "$TARGET_DIR/isabelle_setup.jar" -e "isabelle.setup.Setup" -C "$TARGET_DIR" isabelle
+     rm -rf "$TARGET_DIR/isabelle"
+ 
+diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
+index c0810baf0959..13e5d0bdb064 100644
+--- a/pkgs/development/compilers/scala/bare.nix
++++ b/pkgs/development/compilers/scala/bare.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "3.3.8";
++  version = "3.9.0";
+   pname = "scala-bare";
+ 
+   src = fetchurl {
+     url = "https://github.com/scala/scala3/releases/download/${finalAttrs.version}/scala3-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-F6A92cKnkLQjCn0Dt0HN7cplFAluUOcYm8Xi0pnbJQo=";
++    hash = "sha256-js3e4z7NpiAlbkt0S5KNOtbeZGU71B5LajCJkrO2uzE=";
+   };
+ 
+   propagatedBuildInputs = [
+diff --git a/pkgs/development/compilers/scala/default.nix b/pkgs/development/compilers/scala/default.nix
+index ab8fa942952e..8879134be4da 100644
+--- a/pkgs/development/compilers/scala/default.nix
++++ b/pkgs/development/compilers/scala/default.nix
+@@ -28,7 +28,6 @@ stdenv.mkDerivation {
+     ln -s ${bare}/bin/scalac $out/bin/scalac
+     ln -s ${bare}/bin/scaladoc $out/bin/scaladoc
+     ln -s ${bare}/bin/scala $out/bin/scala
+-    ln -s ${bare}/bin/common $out/bin/common
+   '';
+ 
+   inherit (bare) meta;
