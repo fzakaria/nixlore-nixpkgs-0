@@ -1,17 +1,27 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maple-font: use installFonts
-Date: Sun, 06 Sep 2026 18:33:58 +0000
-Message-ID: <560629.r5126239358@nixpkgs.nixlore.dev>
-In-Reply-To: <560629@nixpkgs.nixlore.dev>
-References: <560629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] kimai: 2.60.0 -> 2.61.0
+Date: Sun, 06 Sep 2026 18:34:16 +0000
+Message-ID: <560615.c5561286709@nixpkgs.nixlore.dev>
+In-Reply-To: <560615@nixpkgs.nixlore.dev>
+References: <560615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560629#pullrequestreview-5126239358
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560615#issuecomment-5561286709
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: oluceps <oluceps@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560615`
+Commit: `5b763ff7f50eec23cbabbbb36549c159c3ae49f8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kimai
