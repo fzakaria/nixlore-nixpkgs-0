@@ -1,19 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "elisaado" <elisaado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emerge: 2.8.2 -> 2.8.9
-Date: Sun, 06 Sep 2026 10:25:48 +0000
-Message-ID: <558853.r5125045760@nixpkgs.nixlore.dev>
-In-Reply-To: <558853@nixpkgs.nixlore.dev>
-References: <558853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutter: remove aapt when unavailable
+Date: Sun, 06 Sep 2026 10:38:48 +0000
+Message-ID: <558879.r5125071875@nixpkgs.nixlore.dev>
+In-Reply-To: <558879@nixpkgs.nixlore.dev>
+References: <558879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558853#pullrequestreview-5125045760
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558879#pullrequestreview-5125071875
+X-GitHub-Login: elisaado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, failing tests is known to be broken.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Reviewed-by: elisaado <elisaado@users.noreply.github.com>
