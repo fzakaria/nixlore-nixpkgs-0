@@ -1,27 +1,19 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "chillcicada" <chillcicada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] got: 0.127 -> 0.128
-Date: Sun, 06 Sep 2026 11:12:40 +0000
-Message-ID: <560491.c5558831849@nixpkgs.nixlore.dev>
-In-Reply-To: <560491@nixpkgs.nixlore.dev>
-References: <560491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] typora: 1.13.6 -> 1.14.9
+Date: Sun, 06 Sep 2026 11:17:01 +0000
+Message-ID: <560477.c5558853611@nixpkgs.nixlore.dev>
+In-Reply-To: <560477@nixpkgs.nixlore.dev>
+References: <560477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560491#issuecomment-5558831849
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560477#issuecomment-5558853611
+X-GitHub-Login: chillcicada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+thanks for your contribution, can your format the pull request title as `[Backport release-26.05] typora : 1.13.6 -> 1.14.9`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Do you mind picking both [2f0c605](https://github.com/NixOS/nixpkgs/commit/2f0c605e44ca7712169e28861ec8d10418866915) and [c303ba3](https://github.com/NixOS/nixpkgs/commit/c303ba319bea664a969ca900989fb361eff49958) in sequence?
 
-Command: `nixpkgs-review pr 560491`
-Commit: `628c59913149d2b6e22acfaa6c24c77892d94489`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- got
+Picking the two commits in sequence is necessary to ensure the order of commit history.
