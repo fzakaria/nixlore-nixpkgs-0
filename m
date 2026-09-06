@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions.ms-python.vscode-python-envs: switch to platform specific binaries
-Date: Sat, 05 Sep 2026 14:05:49 +0000
-Message-ID: <527062.r5121511234@nixpkgs.nixlore.dev>
-In-Reply-To: <527062@nixpkgs.nixlore.dev>
-References: <527062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zsh: use absolute path to hostname binary
+Date: Sun, 06 Sep 2026 13:29:28 +0000
+Message-ID: <527145.c5559538496@nixpkgs.nixlore.dev>
+In-Reply-To: <527145@nixpkgs.nixlore.dev>
+References: <527145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527062#pullrequestreview-5121511234
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527145#issuecomment-5559538496
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7519
