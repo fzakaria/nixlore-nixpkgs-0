@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "CardboardTurkey" <CardboardTurkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libiberty: enable strictDeps, enable structuredAttrs
-Date: Sun, 06 Sep 2026 16:35:28 +0000
-Message-ID: <560597.reopened.1788712528@nixpkgs.nixlore.dev>
-In-Reply-To: <560597@nixpkgs.nixlore.dev>
-References: <560597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linearicons-free: use installFonts
+Date: Sun, 06 Sep 2026 16:38:28 +0000
+Message-ID: <560595.r5125959803@nixpkgs.nixlore.dev>
+In-Reply-To: <560595@nixpkgs.nixlore.dev>
+References: <560595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560597
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560595#pullrequestreview-5125959803
+X-GitHub-Login: CardboardTurkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: CardboardTurkey <CardboardTurkey@users.noreply.github.com>
