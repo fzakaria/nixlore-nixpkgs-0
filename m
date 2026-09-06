@@ -1,16 +1,15 @@
-From: "spydragon" <spydragon@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_superfile_1.3.3_=E2=86=92_1.6.0?=
-Date: Sun, 06 Sep 2026 22:44:13 +0000
-Message-ID: <560710.c5562705746@nixpkgs.nixlore.dev>
-In-Reply-To: <560710@nixpkgs.nixlore.dev>
-References: <560710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikit-survival: fix tests.full eval error
+Date: Sun, 06 Sep 2026 22:48:02 +0000
+Message-ID: <560673.merged.1788734882@nixpkgs.nixlore.dev>
+In-Reply-To: <560673@nixpkgs.nixlore.dev>
+References: <560673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560710#issuecomment-5562705746
-X-GitHub-Login: spydragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560673
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found this directly after making the post. Sorry for wasting your time.
-https://github.com/NixOS/nixpkgs/pull/546443
+Merged into master as 25dd58c1e58999dce551ea14287047bf624bd6c1.
