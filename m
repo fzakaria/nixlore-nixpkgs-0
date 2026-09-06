@@ -1,48 +1,46 @@
-From: "onelocked" <180497738+onelocked@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] andika: use installFonts
-Date: Sun, 06 Sep 2026 22:03:14 +0000
-Message-ID: <560702.patch.8d49fd649988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andika: use installFonts
+Date: Sun, 06 Sep 2026 22:09:09 +0000
+Message-ID: <560702.c5562524931@nixpkgs.nixlore.dev>
 In-Reply-To: <560702@nixpkgs.nixlore.dev>
 References: <560702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560702/commits/8d49fd649988d4b1f5eec3cf6a8fab972df15178
-X-GitHub-Login: onelocked
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560702#issuecomment-5562524931
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/andika/package.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/andika/package.nix b/pkgs/by-name/an/andika/package.nix
-index b71bafa3408d..4abb65f8ac45 100644
---- a/pkgs/by-name/an/andika/package.nix
-+++ b/pkgs/by-name/an/andika/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenvNoCC,
-   fetchzip,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -13,10 +14,16 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-46kbzFxNEpSuqyUwpScnxxgZi1dJlwK+AUkdULcinok=";
-   };
- 
-+  nativeBuildInputs = [ installFonts ];
-+
-+  outputs = [
-+    "out"
-+    "webfont"
-+  ];
-+
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dm644 *.ttf -t $out/share/fonts/truetype
-     install -Dm644 OFL.txt OFL-FAQ.txt README.txt FONTLOG.txt -t $out/share/doc/andika-${finalAttrs.version}
- 
-     runHook postInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560702`
+Commit: [`9542e030ffa30ced0e8221ada45e40aab06c5986`](https://github.com/NixOS/nixpkgs/commit/9542e030ffa30ced0e8221ada45e40aab06c5986) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9542e030ffa30ced0e8221ada45e40aab06c5986..pull/560702/head))
+Merge: [`c044cee89b51b406cb38de2467a83bb0af31ff1f`](https://github.com/NixOS/nixpkgs/commit/c044cee89b51b406cb38de2467a83bb0af31ff1f)
+
+Triggered by @onelocked (180497738)
+Logs: https://github.com/onelocked/nixpkgs-review-gha/actions/runs/34062918645/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- andika
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- andika
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- andika
