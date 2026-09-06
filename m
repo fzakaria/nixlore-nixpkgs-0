@@ -1,56 +1,45 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtk-frdp: 0-unstable-2026-04-24 -> 0-unstable-2026-07-24
-Date: Sun, 06 Sep 2026 16:49:54 +0000
-Message-ID: <560602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtk-frdp: 0-unstable-2026-04-24 -> 0-unstable-2026-07-24
+Date: Sun, 06 Sep 2026 16:49:55 +0000
+Message-ID: <560602.patch.0133f9be10ae@nixpkgs.nixlore.dev>
+In-Reply-To: <560602@nixpkgs.nixlore.dev>
+References: <560602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560602/commits/0133f9be10ae70595f80e82370b102c5f569f85e
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Things done
-
-Update to latest. Tested gnome-connections on this branch and backported to
-release-26.05.
 
 This fixes a crash[1] that makes gnome-connections unusable for RDP
 connections.
 
 [1] Moving the cursor over the remote window causes
 fatal error "double free or corruption (out)".
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560602
-base-commit: a990b08b205bb66c0876b718098afd212a7a9874
+ pkgs/by-name/gt/gtk-frdp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gt/gtk-frdp/package.nix b/pkgs/by-name/gt/gtk-frdp/package.nix
+index d9e2cd2c4e81..8933060a32bd 100644
+--- a/pkgs/by-name/gt/gtk-frdp/package.nix
++++ b/pkgs/by-name/gt/gtk-frdp/package.nix
+@@ -16,14 +16,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "gtk-frdp";
+-  version = "0-unstable-2026-04-24";
++  version = "0-unstable-2026-07-24";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "gtk-frdp";
+-    rev = "05919e9958b655252a0e5572c215fc9aee0aa863";
+-    hash = "sha256-SGSHsuv/XOLfjESRk9B2GV64zvrG8xGoaBoHO6EeAZw=";
++    rev = "83854a24e31d1c07519f6e4393fe280d3b59e080";
++    hash = "sha256-6f0irRBkpmOYrhXkeSR6ni55SJiltOfYRiwZy5V/VrE=";
+   };
+ 
+   nativeBuildInputs = [
