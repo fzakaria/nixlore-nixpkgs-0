@@ -1,17 +1,17 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starfox64recomp: fix building with gcc16
-Date: Sun, 06 Sep 2026 11:29:57 +0000
-Message-ID: <553200.rc3943797989@nixpkgs.nixlore.dev>
-In-Reply-To: <553200.rc3943779913@nixpkgs.nixlore.dev>
-References: <553200@nixpkgs.nixlore.dev> <553200.rc3943779913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder{-gtk}: add `keenanweaver` to maintainers
+Date: Sun, 06 Sep 2026 11:38:09 +0000
+Message-ID: <553302.r5125192570@nixpkgs.nixlore.dev>
+In-Reply-To: <553302@nixpkgs.nixlore.dev>
+References: <553302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553200#discussion_r3943797989
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553302#pullrequestreview-5125192570
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/starfox64recomp/package.nix b/pkgs/by-name/st/starfox64recomp/package.nix
+Approved.
 
-thanks
+Reviewed-by: js6pak <js6pak@users.noreply.github.com>
