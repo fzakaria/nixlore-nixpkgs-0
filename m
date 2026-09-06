@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eilmeldung: 1.7.3 -> 1.8.1
-Date: Sun, 06 Sep 2026 13:28:47 +0000
-Message-ID: <560547.patch.4206baec133e@nixpkgs.nixlore.dev>
-In-Reply-To: <560547@nixpkgs.nixlore.dev>
-References: <560547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tui-journal: 0.17.0 -> 0.18.0
+Date: Sun, 06 Sep 2026 13:29:20 +0000
+Message-ID: <560529.merged.1788701360@nixpkgs.nixlore.dev>
+In-Reply-To: <560529@nixpkgs.nixlore.dev>
+References: <560529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560547/commits/4206baec133ef2883ae9cd190c978ad70b4c83d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eilmeldung/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ei/eilmeldung/package.nix b/pkgs/by-name/ei/eilmeldung/package.nix
-index 892be6250998..0029b97024b2 100644
---- a/pkgs/by-name/ei/eilmeldung/package.nix
-+++ b/pkgs/by-name/ei/eilmeldung/package.nix
-@@ -15,7 +15,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "eilmeldung";
--  version = "1.7.3";
-+  version = "1.8.1";
- 
-   __structuredAttrs = true;
- 
-@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "christo-auer";
-     repo = "eilmeldung";
-     tag = finalAttrs.version;
--    hash = "sha256-gwkb2CZxaZaKpI2TafFyyfmerjdOjE0rYLu72SLhmI0=";
-+    hash = "sha256-uU79OhQAGDEv+DWhQxOvYHRMBqG7CQ2Sor1cl6q/H30=";
-   };
- 
--  cargoHash = "sha256-8UfVvSoWfN30G6GN2s3QMAG1pDEgIVTyL/l+ickiU5s=";
-+  cargoHash = "sha256-cv09uVsADTdnuTF5ZVPwNtwNIh2nM9QxfOilq1a7b7A=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Merged into release-26.05 as 3fc6e8ab3317db86cca29b6636def1a061fc6df8.
