@@ -1,13 +1,13 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] various: fix deprecated `lgpl2` license
-Date: Sun, 06 Sep 2026 16:17:15 +0000
-Message-ID: <560078.rc3944539426@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 16:22:04 +0000
+Message-ID: <560078.rc3944550533@nixpkgs.nixlore.dev>
 In-Reply-To: <560078.rc3944185016@nixpkgs.nixlore.dev>
 References: <560078@nixpkgs.nixlore.dev> <560078.rc3944185016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560078#discussion_r3944539426
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560078#discussion_r3944550533
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Upstream's license statement is confusing but this is the text of the license
 > +    license = lib.licenses.lgpl21Only;
 
-They do have COPYING.GPL at the root, though!
+Okay, I give up. Dropped the commit touching that package.
