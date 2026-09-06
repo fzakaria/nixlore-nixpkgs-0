@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2026-08-14 -> 0-unstable-2026-08-21
-Date: Sun, 06 Sep 2026 18:58:56 +0000
-Message-ID: <560618.merged.1788721136@nixpkgs.nixlore.dev>
-In-Reply-To: <560618@nixpkgs.nixlore.dev>
-References: <560618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Sun, 06 Sep 2026 18:59:37 +0000
+Message-ID: <560590.rc3944947974@nixpkgs.nixlore.dev>
+In-Reply-To: <560590.rc3944944312@nixpkgs.nixlore.dev>
+References: <560590@nixpkgs.nixlore.dev> <560590.rc3944944312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560618
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944947974
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac455798adf6b1acf60e1820716ba910d84c0924.
+> diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
+> @@ -2,53 +2,36 @@
+> [...]
+>      cmake
+>    ];
+>  
+>    cmakeFlags = [
+> -    "-DYAML_CPP_BUILD_TOOLS=false"
+> +    (lib.cmakeBool "YAML_CPP_BUILD_TOOLS" false)
+>      (lib.cmakeBool "YAML_BUILD_SHARED_LIBS" (!static))
+> -    "-DINSTALL_GTEST=false"
+
+Yes, see https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944852743.
