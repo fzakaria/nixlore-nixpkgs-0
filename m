@@ -1,30 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nest-cli: 11.0.18 -> 12.0.0
-Date: Sun, 06 Sep 2026 09:00:53 +0000
-Message-ID: <560394.c5558192459@nixpkgs.nixlore.dev>
-In-Reply-To: <560394@nixpkgs.nixlore.dev>
-References: <560394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hockeypuck: 2.3.2 -> 2.3.3
+Date: Sun, 06 Sep 2026 09:01:37 +0000
+Message-ID: <560470.c5558196244@nixpkgs.nixlore.dev>
+In-Reply-To: <560470@nixpkgs.nixlore.dev>
+References: <560470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560394#issuecomment-5558192459
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560470#issuecomment-5558196244
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phanirithvij wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 560470 -a hockeypuck.passthru.tests`
+Commit: [`e02d0efa69fe61041c3c25d094344f070c543ac1`](https://github.com/NixOS/nixpkgs/commit/e02d0efa69fe61041c3c25d094344f070c543ac1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e02d0efa69fe61041c3c25d094344f070c543ac1..pull/560470/head))
+Merge: [`0c2caa820970c9690eb35a293a3cde3302ffcdfa`](https://github.com/NixOS/nixpkgs/commit/0c2caa820970c9690eb35a293a3cde3302ffcdfa)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/34023051332/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hockeypuck
+- hockeypuck-web
+- hockeypuck.passthru.tests
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- hockeypuck
+- hockeypuck-web
+- hockeypuck.passthru.tests
