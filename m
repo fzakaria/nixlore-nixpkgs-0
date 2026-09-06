@@ -1,41 +1,24 @@
-From: "VykosMolt" <illjaesterhazy@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwmblocks: fix build with a custom conf
-Date: Sun, 06 Sep 2026 20:05:39 +0000
-Message-ID: <560665.patch.1947e077af83@nixpkgs.nixlore.dev>
-In-Reply-To: <560665@nixpkgs.nixlore.dev>
-References: <560665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] snipe-it: 8.4.1 -> 8.7.2
+Date: Sun, 06 Sep 2026 20:06:23 +0000
+Message-ID: <560666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560665/commits/1947e077af832031462b0c4b958157bef0e39073
-X-GitHub-Login: VykosMolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560666
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cp command and the following comment ended up on one line, so
-the comment became a cp argument.
+Bot-based backport to `release-26.05`, triggered by a label in #556767.
 
-Fixes #526258
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/dw/dwmblocks/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/dw/dwmblocks/package.nix b/pkgs/by-name/dw/dwmblocks/package.nix
-index 3e9d6c92fd58..7079bb58ff21 100644
---- a/pkgs/by-name/dw/dwmblocks/package.nix
-+++ b/pkgs/by-name/dw/dwmblocks/package.nix
-@@ -28,7 +28,9 @@ stdenv.mkDerivation {
-       configFile =
-         if lib.isDerivation conf || builtins.isPath conf then conf else writeText "blocks.def.h" conf;
-     in
--    lib.optionalString (conf != null) "cp ${configFile} blocks.def.h"
-+    lib.optionalString (conf != null) ''
-+      cp ${configFile} blocks.def.h
-+    ''
-     + ''
-       # gcc15
-       substituteInPlace dwmblocks.c \
+GitHub: https://github.com/NixOS/nixpkgs/pull/560666
+base-commit: b5bd39f6afbc8ebe531c2a8ab0f61553b72543e9
