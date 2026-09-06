@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curlMinimal: 8.21.0 -> 8.22.0
-Date: Sun, 06 Sep 2026 11:17:45 +0000
-Message-ID: <559234.c5558857425@nixpkgs.nixlore.dev>
-In-Reply-To: <559234@nixpkgs.nixlore.dev>
-References: <559234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.1
+Date: Sun, 06 Sep 2026 11:19:24 +0000
+Message-ID: <559539.c5558865518@nixpkgs.nixlore.dev>
+In-Reply-To: <559539@nixpkgs.nixlore.dev>
+References: <559539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559234#issuecomment-5558857425
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559539#issuecomment-5558865518
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I completely forgot about that patch. I'll take a look and see what we can do
+@konradmalik I don't have any macOS machines, so I've just used a GitHub runner to trigger a macOS build to check the errors and it now builds fine after skipping the tests that depend on sandox-exec. Could you trigger another build? Thanks.
