@@ -1,42 +1,23 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "EnovaMaker" <EnovaMaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeipmi: 1.6.18 -> 1.6.19
-Date: Sun, 06 Sep 2026 15:34:05 +0000
-Message-ID: <560580.patch.b640d49fdac8@nixpkgs.nixlore.dev>
-In-Reply-To: <560580@nixpkgs.nixlore.dev>
-References: <560580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/vanguards: init module
+Date: Sun, 06 Sep 2026 15:34:59 +0000
+Message-ID: <560578.c5560273609@nixpkgs.nixlore.dev>
+In-Reply-To: <560578@nixpkgs.nixlore.dev>
+References: <560578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560580/commits/b640d49fdac8015a42351d1e7b4565f3efd68631
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560578#issuecomment-5560273609
+X-GitHub-Login: EnovaMaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2026/08/28/5
+@ju1m - opened this because you're the listed maintainer for `services.tor` and this module
+is a thin companion to it. GitHub didn't let me request your review directly (I'm not a member
+of the org), so tagging you here instead.
 
-(cherry picked from commit 58ce81ca2d8eeb2864ced2bdf59c7787aaba055c)
+The PR description leads with the bad news about upstream's state, in case that's useful
+context before the diff.
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
----
- pkgs/by-name/fr/freeipmi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fr/freeipmi/package.nix b/pkgs/by-name/fr/freeipmi/package.nix
-index 90131d86d1ca..590fa84be642 100644
---- a/pkgs/by-name/fr/freeipmi/package.nix
-+++ b/pkgs/by-name/fr/freeipmi/package.nix
-@@ -10,12 +10,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.6.18";
-+  version = "1.6.19";
-   pname = "freeipmi";
- 
-   src = fetchurl {
-     url = "mirror://gnu/freeipmi/freeipmi-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-gJiyOCADitCqOavw+aAS4kaD04TZ+R52CssqaLRl4P4=";
-+    sha256 = "sha256-+Vwrc3l8SgNBpCp7PEPvtglUxBMNCCrTSP1A2lVLToU=";
-   };
- 
-   postPatch = lib.optionalString stdenv.cc.isClang ''
+Disclosure: this comment was drafted with LLM assistance (Claude Sonnet 5, via Claude Code),
+in a session I directed and reviewed.
