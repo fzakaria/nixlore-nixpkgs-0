@@ -1,15 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] n98-magerun2: 10.0.1 -> 10.0.2
-Date: Sun, 06 Sep 2026 21:29:14 +0000
-Message-ID: <560528.c5562300345@nixpkgs.nixlore.dev>
-In-Reply-To: <560528@nixpkgs.nixlore.dev>
-References: <560528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymap3d: init at 3.2.0
+Date: Sun, 06 Sep 2026 21:31:07 +0000
+Message-ID: <560335.c5562311880@nixpkgs.nixlore.dev>
+In-Reply-To: <560335@nixpkgs.nixlore.dev>
+References: <560335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560528#issuecomment-5562300345
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560335#issuecomment-5562311880
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Any time. I appreciate the review. I'm still pretty new to fixed point evaluation, but this helped me notice the error in https://github.com/NixOS/nixpkgs/pull/560673, so some of it is getting through.
