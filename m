@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RatCornu" <RatCornu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] serie: 0.8.2 -> 0.9.0
-Date: Sun, 06 Sep 2026 02:38:28 +0000
-Message-ID: <560396.patch.77fc06e4a214@nixpkgs.nixlore.dev>
-In-Reply-To: <560396@nixpkgs.nixlore.dev>
-References: <560396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
+Date: Sun, 06 Sep 2026 02:46:03 +0000
+Message-ID: <560397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560396/commits/77fc06e4a21486e3cadc59d392bc90ff057d22df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397
+X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/se/serie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This builds the package from source instead of pulling the jar from the release binaries.
 
-diff --git a/pkgs/by-name/se/serie/package.nix b/pkgs/by-name/se/serie/package.nix
-index 84b6d2d63334..16d08de2ebaa 100644
---- a/pkgs/by-name/se/serie/package.nix
-+++ b/pkgs/by-name/se/serie/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "serie";
--  version = "0.8.2";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "lusingander";
-     repo = "serie";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-FD4GIDaPnd44xgT+NsDuhRuL7CnPZFVX96ATWlUGrHo=";
-+    hash = "sha256-V1EC9moM8vXLf7YxiVaJG/EOmGCiXNz58vT/JSr9uXc=";
-   };
- 
--  cargoHash = "sha256-NQxjqe1kzEIxr6G5Iac9DQVIG26lox77AumgKLtYQ48=";
-+  cargoHash = "sha256-p1vseh8vv2UFVhL11gxkc231iZKSmsuk+zAZYZpjXz4=";
- 
-   nativeCheckInputs = [ gitMinimal ];
- 
+Supersedes #404187, #461794, #539813 and #547514. Credits for @nanoyaki and @mr-bo-jangles for the initial work, this PR is a synthesis of #404187, #461794 and #547514 to merge every effort in the same PR.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560397
+base-commit: 5272ebb951424004f5913b2b1de66084aa44c02b
