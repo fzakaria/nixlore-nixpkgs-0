@@ -1,49 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nerva: 1.69.0 -> 1.69.5
-Date: Sun, 06 Sep 2026 08:54:18 +0000
-Message-ID: <560472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nerva: 1.69.0 -> 1.69.5
+Date: Sun, 06 Sep 2026 08:54:19 +0000
+Message-ID: <560472.patch.778bbf397e49@nixpkgs.nixlore.dev>
+In-Reply-To: <560472@nixpkgs.nixlore.dev>
+References: <560472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560472/commits/778bbf397e499d4bccecaa420b5562d1fa81b0de
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/praetorian-inc/nerva/blob/v1.69.5/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560472
-base-commit: c3119b77ae74dc56b31ce67e4e40a1d32add5b35
+ pkgs/by-name/ne/nerva/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nerva/package.nix b/pkgs/by-name/ne/nerva/package.nix
+index 5b68d60e681c..1e8ba3d2c075 100644
+--- a/pkgs/by-name/ne/nerva/package.nix
++++ b/pkgs/by-name/ne/nerva/package.nix
+@@ -1,25 +1,24 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "nerva";
+-  version = "1.69.0";
++  version = "1.69.5";
+ 
+   src = fetchFromGitHub {
+     owner = "praetorian-inc";
+     repo = "nerva";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5KdaNlvJkwNMIkURemq1KO5FRVWtZUc5i2zDRTJE4NU=";
++    hash = "sha256-WYALn0wf9djDjOT2w94OEj5lTjD42BhnIe3DzmCfbik=";
+   };
+ 
+-  vendorHash = "sha256-Z0MSD+1/1VzrJ+pz5x0JvxrCxtJe59ckaTqHK/+TVN8=";
++  vendorHash = "sha256-0Io4otRsVndfpF+lV+siLDZLf6rsxsczngSYz3exmxM=";
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+     "-X=main.version=${finalAttrs.version}"
+     "-X=main.commit=${finalAttrs.src.rev}"
+     "-X=main.date=1970-01-01T00:00:00Z"
