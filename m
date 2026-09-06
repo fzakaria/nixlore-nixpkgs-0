@@ -1,175 +1,86 @@
 From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] doujinshi-dl: rename from nhentai
-Date: Sun, 06 Sep 2026 17:47:08 +0000
-Message-ID: <560622.patch.683086a0463d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.doujinshi-dl-nhentai: init at 1.2.1
+Date: Sun, 06 Sep 2026 17:47:09 +0000
+Message-ID: <560622.patch.fdc59d815b43@nixpkgs.nixlore.dev>
 In-Reply-To: <560622@nixpkgs.nixlore.dev>
 References: <560622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560622/commits/683086a0463df05299092bfaf7be9af43005a11c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560622/commits/fdc59d815b439c937a728e8353cf0c88cb413fa3
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/doujinshi-dl/package.nix | 71 ++++++++++++++++++++++++
- pkgs/by-name/nh/nhentai/package.nix      | 71 ------------------------
- 2 files changed, 71 insertions(+), 71 deletions(-)
- create mode 100644 pkgs/by-name/do/doujinshi-dl/package.nix
- delete mode 100644 pkgs/by-name/nh/nhentai/package.nix
+ .../doujinshi-dl-nhentai/default.nix          | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/doujinshi-dl-nhentai/default.nix
 
-diff --git a/pkgs/by-name/do/doujinshi-dl/package.nix b/pkgs/by-name/do/doujinshi-dl/package.nix
+diff --git a/pkgs/development/python-modules/doujinshi-dl-nhentai/default.nix b/pkgs/development/python-modules/doujinshi-dl-nhentai/default.nix
 new file mode 100644
-index 000000000000..ec210a22ef5a
+index 000000000000..c097e24bb5e7
 --- /dev/null
-+++ b/pkgs/by-name/do/doujinshi-dl/package.nix
-@@ -0,0 +1,71 @@
++++ b/pkgs/development/python-modules/doujinshi-dl-nhentai/default.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
-+  python3,
++  buildPythonPackage,
 +  fetchFromGitHub,
-+  fetchPypi,
++  poetry-core,
++  requests,
++  beautifulsoup4,
++  tabulate,
++  iso8601,
++  httpx,
 +}:
 +
-+let
-+  python =
-+    let
-+      packageOverrides = self: super: {
-+        iso8601 = super.iso8601.overridePythonAttrs (old: rec {
-+          version = "1.1.0";
-+          src = fetchPypi {
-+            pname = "iso8601";
-+            inherit version;
-+            hash = "sha256-MoEee4He7iBj6m0ulPiBmobR84EeSdI2I6QfqDK+8D8=";
-+          };
-+        });
-+      };
-+    in
-+    python3.override {
-+      inherit packageOverrides;
-+      self = python;
-+    };
-+
-+in
-+python.pkgs.buildPythonApplication rec {
-+  pname = "nhentai";
-+  version = "0.5.25";
++buildPythonPackage rec {
++  pname = "doujinshi-dl-nhentai";
++  version = "1.2.1";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "RicterZ";
-+    repo = "doujinshi-dl";
-+    rev = version;
-+    hash = "sha256-KwcaCeeGeR6qSfraSYyf4VEims9YWB6j3HmpT8XSePo=";
++    repo = "doujinshi-dl-nhentai";
++    tag = "v${version}";
++    hash = "sha256-PNUbl7ovl9VLAnasWG1Us6Ur68HOxLRgaWzKRzuyz3k=";
 +  };
 +
-+  # tests require a network connection
-+  doCheck = false;
++  build-system = [ poetry-core ];
 +
-+  pyproject = true;
-+
-+  build-system = with python.pkgs; [
-+    poetry-core
-+  ];
-+
-+  dependencies = with python.pkgs; [
++  dependencies = [
 +    requests
-+    soupsieve
 +    beautifulsoup4
 +    tabulate
 +    iso8601
-+    urllib3
 +    httpx
-+    chardet
 +  ];
 +
-+  pythonRelaxDeps = [
-+    "tabulate"
-+    "urllib3"
++  pythonRemoveDeps = [
++    "doujinshi-dl"
 +  ];
++
++  doCheck = false;
 +
 +  meta = {
-+    homepage = "https://github.com/RicterZ/doujinshi-dl";
-+    description = "CLI tool for downloading doujinshi from adult site(s)";
++    description = "nhentai plugin for doujinshi-dl";
++    homepage = "https://github.com/RicterZ/doujinshi-dl-nhentai";
 +    license = lib.licenses.mit;
 +    maintainers = [ ];
-+    mainProgram = "nhentai";
 +  };
 +}
-diff --git a/pkgs/by-name/nh/nhentai/package.nix b/pkgs/by-name/nh/nhentai/package.nix
-deleted file mode 100644
-index ec210a22ef5a..000000000000
---- a/pkgs/by-name/nh/nhentai/package.nix
-+++ /dev/null
-@@ -1,71 +0,0 @@
--{
--  lib,
--  python3,
--  fetchFromGitHub,
--  fetchPypi,
--}:
--
--let
--  python =
--    let
--      packageOverrides = self: super: {
--        iso8601 = super.iso8601.overridePythonAttrs (old: rec {
--          version = "1.1.0";
--          src = fetchPypi {
--            pname = "iso8601";
--            inherit version;
--            hash = "sha256-MoEee4He7iBj6m0ulPiBmobR84EeSdI2I6QfqDK+8D8=";
--          };
--        });
--      };
--    in
--    python3.override {
--      inherit packageOverrides;
--      self = python;
--    };
--
--in
--python.pkgs.buildPythonApplication rec {
--  pname = "nhentai";
--  version = "0.5.25";
--
--  src = fetchFromGitHub {
--    owner = "RicterZ";
--    repo = "doujinshi-dl";
--    rev = version;
--    hash = "sha256-KwcaCeeGeR6qSfraSYyf4VEims9YWB6j3HmpT8XSePo=";
--  };
--
--  # tests require a network connection
--  doCheck = false;
--
--  pyproject = true;
--
--  build-system = with python.pkgs; [
--    poetry-core
--  ];
--
--  dependencies = with python.pkgs; [
--    requests
--    soupsieve
--    beautifulsoup4
--    tabulate
--    iso8601
--    urllib3
--    httpx
--    chardet
--  ];
--
--  pythonRelaxDeps = [
--    "tabulate"
--    "urllib3"
--  ];
--
--  meta = {
--    homepage = "https://github.com/RicterZ/doujinshi-dl";
--    description = "CLI tool for downloading doujinshi from adult site(s)";
--    license = lib.licenses.mit;
--    maintainers = [ ];
--    mainProgram = "nhentai";
--  };
--}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7903bf483d65..653c179121f7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5142,6 +5142,8 @@ self: super: with self; {
+ 
+   doubles = callPackage ../development/python-modules/doubles { };
+ 
++  doujinshi-dl-nhentai = callPackage ../development/python-modules/doujinshi-dl-nhentai { };
++
+   dowhen = callPackage ../development/python-modules/dowhen { };
+ 
+   downloader-cli = callPackage ../development/python-modules/downloader-cli { };
