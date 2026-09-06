@@ -1,46 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bcal: modernize
-Date: Sun, 06 Sep 2026 03:35:43 +0000
-Message-ID: <560388.c5556660093@nixpkgs.nixlore.dev>
-In-Reply-To: <560388@nixpkgs.nixlore.dev>
-References: <560388@nixpkgs.nixlore.dev>
+Date: Sun, 06 Sep 2026 03:36:12 +0000
+Message-ID: <560388.rc3942841576@nixpkgs.nixlore.dev>
+In-Reply-To: <560388.rc3942832094@nixpkgs.nixlore.dev>
+References: <560388@nixpkgs.nixlore.dev> <560388.rc3942832094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560388#issuecomment-5556660093
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560388#discussion_r3942841576
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bc/bcal/package.nix b/pkgs/by-name/bc/bcal/package.nix
+> @@ -29,6 +33,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      python3Packages.pytestCheckHook
+>    ];
+>  
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
+> +
+>    enabledTestPaths = [ "test.py" ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`3e99927`](https://github.com/Defelo/nixpkgs-review-gha/commit/3e999274c00361af1c97924d1451b9daf75a7350))
-
-Command: `nixpkgs-review pr 560388`
-Commit: [`8dea5bc2c8a18afd601b19799b0bdd7d9687e71a`](https://github.com/NixOS/nixpkgs/commit/8dea5bc2c8a18afd601b19799b0bdd7d9687e71a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8dea5bc2c8a18afd601b19799b0bdd7d9687e71a..pull/560388/head))
-Merge: [`93bfcca18e094cf48df5d389c37ba00707cce97a`](https://github.com/NixOS/nixpkgs/commit/93bfcca18e094cf48df5d389c37ba00707cce97a)
-
-Triggered by @lucasew (15693688)
-Logs: https://github.com/lucasew/nixpkgs-review-gha/actions/runs/34009222679/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- bcal
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- bcal
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- bcal
+No. nixpkgs-update handles packages from github automatically. no need to add updateScript
