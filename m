@@ -1,39 +1,177 @@
-From: "VykosMolt" <illjaesterhazy@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tuned: accept extra keys in ppdSettings.main
-Date: Sun, 06 Sep 2026 19:52:17 +0000
-Message-ID: <560659.patch.b6a4ae9d063d@nixpkgs.nixlore.dev>
-In-Reply-To: <560659@nixpkgs.nixlore.dev>
-References: <560659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maple-font: use installFonts
+Date: Sun, 06 Sep 2026 19:52:23 +0000
+Message-ID: <560629.c5561750481@nixpkgs.nixlore.dev>
+In-Reply-To: <560629@nixpkgs.nixlore.dev>
+References: <560629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560659/commits/b6a4ae9d063daf982757e35680f4d9577b2daba7
-X-GitHub-Login: VykosMolt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560629#issuecomment-5561750481
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main section is a plain submodule without a freeform type, so
-upstream keys such as sysfs_acpi_monitor were rejected.
+## :x: `nixpkgs-review` result
 
-Fixes #521416
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-Assisted-by: Claude Code (Claude Fable 5.1)
-Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
-Claude-Session: https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
+Command: `nixpkgs-review pr 560629`
+Commit: [`98ac6058edbf2ea793459cfb3d76e843595fa4c5`](https://github.com/NixOS/nixpkgs/commit/98ac6058edbf2ea793459cfb3d76e843595fa4c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/98ac6058edbf2ea793459cfb3d76e843595fa4c5..pull/560629/head))
+Merge: [`5fb849ec6ddea03ea0f3a1fca5db9f54e5a077ea`](https://github.com/NixOS/nixpkgs/commit/5fb849ec6ddea03ea0f3a1fca5db9f54e5a077ea)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34055892722/attempts/1
+
 ---
- nixos/modules/services/hardware/tuned.nix | 2 ++
- 1 file changed, 2 insertions(+)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/services/hardware/tuned.nix b/nixos/modules/services/hardware/tuned.nix
-index f399dc55c306..c373c707deed 100644
---- a/nixos/modules/services/hardware/tuned.nix
-+++ b/nixos/modules/services/hardware/tuned.nix
-@@ -20,6 +20,8 @@ let
-     options = {
-       main = lib.mkOption {
-         type = lib.types.submodule {
-+          freeformType = lib.types.attrsOf ppdSettingsFormat.lib.types.atom;
-+
-           options = {
-             default = lib.mkOption {
-               type = lib.types.str;
+  :x: 44 packages failed to build:
+
+- maple-mono.CN
+- maple-mono.CN-unhinted
+- maple-mono.NF
+- maple-mono.NF-CN
+- maple-mono.NF-CN-unhinted
+- maple-mono.NF-unhinted
+- maple-mono.NL-CN
+- maple-mono.NL-CN-unhinted
+- maple-mono.NL-NF
+- maple-mono.NL-NF-CN
+- maple-mono.NL-NF-CN-unhinted
+- maple-mono.NL-NF-unhinted
+- maple-mono.NL-OTF
+- maple-mono.NL-TTF
+- maple-mono.NL-TTF-AutoHint
+- maple-mono.NL-Variable
+- maple-mono.NL-Woff2
+- maple-mono.Normal-CN
+- maple-mono.Normal-CN-unhinted
+- maple-mono.Normal-NF
+- maple-mono.Normal-NF-CN
+- maple-mono.Normal-NF-CN-unhinted
+- maple-mono.Normal-NF-unhinted
+- maple-mono.Normal-OTF
+- maple-mono.Normal-TTF
+- maple-mono.Normal-TTF-AutoHint
+- maple-mono.Normal-Variable
+- maple-mono.Normal-Woff2
+- maple-mono.NormalNL-CN
+- maple-mono.NormalNL-CN-unhinted
+- maple-mono.NormalNL-NF
+- maple-mono.NormalNL-NF-CN
+- maple-mono.NormalNL-NF-CN-unhinted
+- maple-mono.NormalNL-NF-unhinted
+- maple-mono.NormalNL-OTF
+- maple-mono.NormalNL-TTF
+- maple-mono.NormalNL-TTF-AutoHint
+- maple-mono.NormalNL-Variable
+- maple-mono.NormalNL-Woff2
+- maple-mono.opentype
+- maple-mono.truetype
+- maple-mono.truetype-autohint
+- maple-mono.variable
+- maple-mono.woff2
+
+---
+### `aarch64-linux`
+
+  :x: 44 packages failed to build:
+
+- maple-mono.CN
+- maple-mono.CN-unhinted
+- maple-mono.NF
+- maple-mono.NF-CN
+- maple-mono.NF-CN-unhinted
+- maple-mono.NF-unhinted
+- maple-mono.NL-CN
+- maple-mono.NL-CN-unhinted
+- maple-mono.NL-NF
+- maple-mono.NL-NF-CN
+- maple-mono.NL-NF-CN-unhinted
+- maple-mono.NL-NF-unhinted
+- maple-mono.NL-OTF
+- maple-mono.NL-TTF
+- maple-mono.NL-TTF-AutoHint
+- maple-mono.NL-Variable
+- maple-mono.NL-Woff2
+- maple-mono.Normal-CN
+- maple-mono.Normal-CN-unhinted
+- maple-mono.Normal-NF
+- maple-mono.Normal-NF-CN
+- maple-mono.Normal-NF-CN-unhinted
+- maple-mono.Normal-NF-unhinted
+- maple-mono.Normal-OTF
+- maple-mono.Normal-TTF
+- maple-mono.Normal-TTF-AutoHint
+- maple-mono.Normal-Variable
+- maple-mono.Normal-Woff2
+- maple-mono.NormalNL-CN
+- maple-mono.NormalNL-CN-unhinted
+- maple-mono.NormalNL-NF
+- maple-mono.NormalNL-NF-CN
+- maple-mono.NormalNL-NF-CN-unhinted
+- maple-mono.NormalNL-NF-unhinted
+- maple-mono.NormalNL-OTF
+- maple-mono.NormalNL-TTF
+- maple-mono.NormalNL-TTF-AutoHint
+- maple-mono.NormalNL-Variable
+- maple-mono.NormalNL-Woff2
+- maple-mono.opentype
+- maple-mono.truetype
+- maple-mono.truetype-autohint
+- maple-mono.variable
+- maple-mono.woff2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 44 packages failed to build:
+
+- maple-mono.CN
+- maple-mono.CN-unhinted
+- maple-mono.NF
+- maple-mono.NF-CN
+- maple-mono.NF-CN-unhinted
+- maple-mono.NF-unhinted
+- maple-mono.NL-CN
+- maple-mono.NL-CN-unhinted
+- maple-mono.NL-NF
+- maple-mono.NL-NF-CN
+- maple-mono.NL-NF-CN-unhinted
+- maple-mono.NL-NF-unhinted
+- maple-mono.NL-OTF
+- maple-mono.NL-TTF
+- maple-mono.NL-TTF-AutoHint
+- maple-mono.NL-Variable
+- maple-mono.NL-Woff2
+- maple-mono.Normal-CN
+- maple-mono.Normal-CN-unhinted
+- maple-mono.Normal-NF
+- maple-mono.Normal-NF-CN
+- maple-mono.Normal-NF-CN-unhinted
+- maple-mono.Normal-NF-unhinted
+- maple-mono.Normal-OTF
+- maple-mono.Normal-TTF
+- maple-mono.Normal-TTF-AutoHint
+- maple-mono.Normal-Variable
+- maple-mono.Normal-Woff2
+- maple-mono.NormalNL-CN
+- maple-mono.NormalNL-CN-unhinted
+- maple-mono.NormalNL-NF
+- maple-mono.NormalNL-NF-CN
+- maple-mono.NormalNL-NF-CN-unhinted
+- maple-mono.NormalNL-NF-unhinted
+- maple-mono.NormalNL-OTF
+- maple-mono.NormalNL-TTF
+- maple-mono.NormalNL-TTF-AutoHint
+- maple-mono.NormalNL-Variable
+- maple-mono.NormalNL-Woff2
+- maple-mono.opentype
+- maple-mono.truetype
+- maple-mono.truetype-autohint
+- maple-mono.variable
+- maple-mono.woff2
