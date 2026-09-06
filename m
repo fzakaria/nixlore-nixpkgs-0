@@ -1,19 +1,57 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.trailbase: 0.7.2 -> 0.7.3
-Date: Sun, 06 Sep 2026 03:07:24 +0000
-Message-ID: <560351.c5556535861@nixpkgs.nixlore.dev>
-In-Reply-To: <560351@nixpkgs.nixlore.dev>
-References: <560351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
+Date: Sun, 06 Sep 2026 03:11:16 +0000
+Message-ID: <560397.rc3942799360@nixpkgs.nixlore.dev>
+In-Reply-To: <560397.patch.c2ff3d5d2b00@nixpkgs.nixlore.dev>
+References: <560397@nixpkgs.nixlore.dev> <560397.patch.c2ff3d5d2b00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560351#issuecomment-5556535861
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r3942799360
+X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/su/suwayomi-webui/package.nix b/pkgs/by-name/su/suwayomi-webui/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    cp -a build $out
+> +
+> +    runHook postInstall
+> +  '';
 
-> Em 5 de set. de 2026, à(s) 20:17, R. RyanTM ***@***.***> escreveu:
-> 
-> @NixOS/nixpkgs-merge-bot merge
+In my personal package, i use the following phases:
+
+```nix
+  postPatch = ''
+    substituteInPlace package.json \
+      --replace-fail "project" "suwayomi-webui"
+
+    patchShebangs node_modules/vite/bin/vite.js
+  '';
+
+  preBuild = ''
+    pnpm setup-env-files
+  '';
+
+  postBuild = ''
+    echo "r${finalAttrs.revision}" > build/revision
+    pnpm build-md5
+  '';
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out/share/suwayomi-server
+    cp -a build $out/share/suwayomi-webui
+    mv buildZip/md5sum $out/share/suwayomi-server
+
+    runHook postInstall
+  '';
+```
+
+I don't know whether the vite patch is necessary, but i am pretty sure that suwayomi-server checks the build checksum and revision and such. Might have chaged, let me know if this doesn't hold up anymore!
