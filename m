@@ -1,44 +1,55 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "RohanHart" <RohanHart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wormhole: init at 1.0.2
-Date: Sun, 06 Sep 2026 05:07:35 +0000
-Message-ID: <558446.c5557100434@nixpkgs.nixlore.dev>
-In-Reply-To: <558446@nixpkgs.nixlore.dev>
-References: <558446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-workspaces: 2025.1.5526-1 -> 2026.0.5677-1
+Date: Sun, 06 Sep 2026 08:13:36 +0000
+Message-ID: <558407.c5557958401@nixpkgs.nixlore.dev>
+In-Reply-To: <558407@nixpkgs.nixlore.dev>
+References: <558407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558446#issuecomment-5557100434
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558407#issuecomment-5557958401
+X-GitHub-Login: RohanHart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Drop this into an empty directory
+``` nix
+# flake.nix
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/f727d834373d17a090c5bcc16b0eff71660973b7";
+  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+  outputs =
+    { self, nixpkgs }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
 
-Command: `nixpkgs-review pr 558446`
-Commit: [`e519b74802aa5bb5e6dbfab7c803c9bb95e2a2fb`](https://github.com/NixOS/nixpkgs/commit/e519b74802aa5bb5e6dbfab7c803c9bb95e2a2fb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e519b74802aa5bb5e6dbfab7c803c9bb95e2a2fb..pull/558446/head))
-Merge: [`7a63733a1447f8b6d0990b212a884203315b1eb9`](https://github.com/NixOS/nixpkgs/commit/7a63733a1447f8b6d0990b212a884203315b1eb9)
+      # Override FHS executable. Pick your favourite shell
+      aws-workspaces = pkgs.buildFHSEnv (pkgs.aws-workspaces.args // { runScript = "bash"; });
+    in
+    {
+      # NIXPKGS_ALLOW_UNFREE=1 nix develop --impure .
+      devShells.${system}.default = aws-workspaces.env;
+    };
+}
+```
 
-Triggered by @rachalaraj (124191100)
-Logs: https://github.com/rachalaraj/nixpkgs-review-gha/actions/runs/34012937514/attempts/1
+In this particular case I've selected a commit just before the fixes. Generally that nixpkgs reference would be `github:NixOS/nixpkgs/nixos-unstable`.
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+Then `NIXPKGS_ALLOW_UNFREE=1 nix develop --impure .` and you're inside the FHS.
 
-- xdg-desktop-portal-wormhole
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- xdg-desktop-portal-wormhole
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+`ldd /bin/workspacesclient` gives
+```
+	linux-vdso.so.1 (0x00007ffff7fc2000)
+	libc.so.6 => /nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib/libc.so.6 (0x00007ffff7dac000)
+	/nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib/ld-linux-x86-64.so.2 => /nix/store/n51dhmdbik1kfrsm62j5knavmigwrl1a-glibc-2.42-84/lib64/ld-linux-x86-64.so.2 (0x00007ffff7fc4000)
+```
+But `ldd /lib64/x86_64-linux-gnu/workspacesclient/libdcv.so | fgrep 'not found'` shows
+```
+	libpcsclite.so.1 => not found
+	libfido2.so.1 => not found
+	liblz4.so.1 => not found
+```
+The only other vendored library is `/lib64/x86_64-linux-gnu/workspacesclient/gio/modules/libgioopenssl.so` so that's another to check.
