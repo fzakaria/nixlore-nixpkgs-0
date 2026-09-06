@@ -1,49 +1,59 @@
-From: "caveman210" <caveman210@users.noreply.github.com>
+From: "George Sandeep" <illustrio7077@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] overpass: use installFonts hook
-Date: Sun, 06 Sep 2026 18:32:13 +0000
-Message-ID: <560632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] overpass: use installFonts hook
+Date: Sun, 06 Sep 2026 18:32:14 +0000
+Message-ID: <560632.patch.393df32fa7f8@nixpkgs.nixlore.dev>
+In-Reply-To: <560632@nixpkgs.nixlore.dev>
+References: <560632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560632/commits/393df32fa7f8699af6b6469a77ad43fa863f6204
 X-GitHub-Login: caveman210
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #495640
+Fixed formatting as per nix fmt
 
-## Things done
+Update pkgs/by-name/ov/overpass/package.nix
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+Added suggestion from drupol's suggestion to remove unnecessary bindings.
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560632
-base-commit: ddca38da9295caa27ef0aa30b163bdddfcd659ac
+ pkgs/by-name/ov/overpass/package.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ov/overpass/package.nix b/pkgs/by-name/ov/overpass/package.nix
+index cb7eae774d0c..85d87b8a7a32 100644
+--- a/pkgs/by-name/ov/overpass/package.nix
++++ b/pkgs/by-name/ov/overpass/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation rec {
+@@ -13,14 +14,15 @@ stdenvNoCC.mkDerivation rec {
+     hash = "sha256-8AWT0/DELfNWXtZOejC90DbUSOtyGt9tSkcSuO7HP2o=";
+   };
+ 
+-  installPhase = ''
+-    runHook preInstall
++  outputs = [
++    "out"
++    "webfont"
++  ];
+ 
+-    install -Dm644 */*/*.otf -t $out/share/fonts/opentype
+-    install -Dm644 */*/*.ttf -t $out/share/fonts/truetype
+-    install -Dm644 *.md  -t $out/share/doc/${pname}-${version}
++  nativeBuildInputs = [ installFonts ];
+ 
+-    runHook postInstall
++  postInstall = ''
++    install -Dm644 *.md  -t $out/share/doc/overpass-${version}
+   '';
+ 
+   meta = {
