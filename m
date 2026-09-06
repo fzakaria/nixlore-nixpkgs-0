@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: 5.050 -> 5.052
+Subject: [PATCH 060/100] libblake3: 1.8.6 -> 1.8.7 (#559261)
 Date: Sun, 06 Sep 2026 08:51:46 +0000
-Message-ID: <560377.c5558148224@nixpkgs.nixlore.dev>
-In-Reply-To: <560377@nixpkgs.nixlore.dev>
-References: <560377@nixpkgs.nixlore.dev>
+Message-ID: <560469.patch.5bf2cd94f29a@nixpkgs.nixlore.dev>
+In-Reply-To: <560469@nixpkgs.nixlore.dev>
+References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560377#issuecomment-5558148224
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469/commits/5bf2cd94f29a25f9b907e6f559475dae61d2f700
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@carlossless wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: carlossless is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: carlossless is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+[nixlore: commit 5bf2cd94f29a25f9b907e6f559475dae61d2f700 is a merge and has no patch of its own.]
