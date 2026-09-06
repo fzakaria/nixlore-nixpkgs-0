@@ -1,32 +1,19 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libp11: 0.4.18 -> 0.4.21
-Date: Sun, 06 Sep 2026 19:10:30 +0000
-Message-ID: <560647.c5561495224@nixpkgs.nixlore.dev>
-In-Reply-To: <560647@nixpkgs.nixlore.dev>
-References: <560647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman-tui: 1.11.3 -> 2.0.0
+Date: Sun, 06 Sep 2026 19:10:48 +0000
+Message-ID: <560649.rc3944974429@nixpkgs.nixlore.dev>
+In-Reply-To: <560649.patch.101ed991b357@nixpkgs.nixlore.dev>
+References: <560649@nixpkgs.nixlore.dev> <560649.patch.101ed991b357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560647#issuecomment-5561495224
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560649#discussion_r3944974429
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/po/podman-tui/package.nix b/pkgs/by-name/po/podman-tui/package.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560647 --additional-package libp11.tests.default-pkcs11-module`
-Commit: `95d41da037ca1d1567551d5818dd8e43925247ed`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- immersed
-- libp11
-- libp11.tests.default-pkcs11-module
-- nextcloud-client
-- pam_p11
-- rng-tools
+```suggestion
+```
+`-w` is implied by `-s` https://tip.golang.org/doc/go1.22#linker
