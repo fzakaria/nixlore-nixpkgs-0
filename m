@@ -1,17 +1,34 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity_4: init at 4.0.0
-Date: Sun, 06 Sep 2026 01:25:23 +0000
-Message-ID: <559623.c5556059794@nixpkgs.nixlore.dev>
-In-Reply-To: <559623@nixpkgs.nixlore.dev>
-References: <559623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] rt: 5.0.8 -> 6.0.3
+Date: Sun, 06 Sep 2026 02:38:20 +0000
+Message-ID: <559714.c5556397549@nixpkgs.nixlore.dev>
+In-Reply-To: <559714@nixpkgs.nixlore.dev>
+References: <559714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559623#issuecomment-5556059794
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559714#issuecomment-5556397549
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Well personally as a user I'd expect the regular audacity package to be the latest one while still having `audicity_3` if i really want the old version. But that's just my opinion obviously if u don't like it or if other maintainers prefer ur way then yea having `audacity_4` is fine too
+## `nixpkgs-review` result
 
-Take a look at the recent changes, if you get the chance. Basically, `.#audacity_3` resolves to `.#audacity` as it stands before this PR lands. `.#audacity` is now an alias to `.#audacity_4`. And, so, of course, we also introduce `.#audacity_4`, now, too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559714`
+Commit: `6fc9f6b0ece4e8189d8ad9813532c96cf6ee053d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 8 packages built:
+
+- dirvish
+- perlPackages.Badger (perl5Packages.Badger)
+- perlPackages.CSSInliner (perl5Packages.CSSInliner)
+- perlPackages.DBIxSearchBuilder (perl5Packages.DBIxSearchBuilder)
+- perlPackages.HTMLQuery (perl5Packages.HTMLQuery)
+- perlPackages.HashMergeExtra (perl5Packages.HashMergeExtra)
+- perlPackages.TimeParseDate (perl5Packages.TimeParseDate)
+- rt
