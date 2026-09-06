@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Metabase before 0.63.1 Missing Function-Level Authorization on the Glossary Management API
-Date: Sun, 06 Sep 2026 22:15:39 +0000
-Message-ID: <560704@nixpkgs.nixlore.dev>
+Subject: gonic before 0.22.0 Missing Administrator Check on the Subsonic startScan Endpoint
+Date: Sun, 06 Sep 2026 22:15:40 +0000
+Message-ID: <560705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560705
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2527)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2528)
 
-## [CVE-2026-86116](https://nvd.nist.gov/vuln/detail/CVE-2026-86116)
+## [CVE-2026-86118](https://nvd.nist.gov/vuln/detail/CVE-2026-86118)
 
-**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -22,8 +22,8 @@ Content-Transfer-Encoding: 8bit
 - Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -33,8 +33,8 @@ Content-Transfer-Encoding: 8bit
 - Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,28 +49,28 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Metabase before 0.63.1 Missing Function-Level Authorization on the Glossary Management API**
-Metabase versions before 0.63.1 fail to enforce data analyst permission checks on glossary API endpoints, allowing any authenticated user to create, modify, and delete glossary entries. Attackers can submit requests to POST, PUT, and DELETE glossary endpoints to tamper with instance-wide business glossary data without proper authorization.
+**gonic before 0.22.0 Missing Administrator Check on the Subsonic startScan Endpoint**
+gonic versions before 0.22.0 fail to validate administrator privileges in the startScan endpoint, allowing any authenticated user to trigger media library rescans. Attackers can repeatedly call the startScan endpoint to force CPU and I/O-intensive filesystem operations, causing denial of service on multi-user instances.
 
 ### References
 
-- [Researcher write-up](https://github.com/geo-chen/oss/blob/main/metabase.md) (`technical-description`)
-- [Glossary POST/PUT/DELETE with no authorization check](https://github.com/metabase/metabase/blob/v0.62.1/src/metabase/glossary/api.clj) (`technical-description`)
-- [Restrict glossary permissions (#76275)](https://github.com/metabase/metabase/commit/0a0589299cfd) (`patch`)
-- [metabase v0.63.1 Release Notes](https://github.com/metabase/metabase/releases/tag/v0.63.1) (`release-notes`)
-- https://github.com/metabase/metabase (`product`)
-- [VulnCheck Advisory: Metabase before 0.63.1 Missing Function-Level Authorization on the Glossary Management API](https://www.vulncheck.com/advisories/metabase-before-0.63.1-missing-function-level-authorization-on-the-glossary-management-api) (`third-party-advisory`)
+- [GitHub Security Advisory (GHSA-453r-pgfw-h3pq)](https://github.com/sentriz/gonic/security/advisories/GHSA-453r-pgfw-h3pq) (`vendor-advisory`)
+- [ServeStartScan without an admin check](https://github.com/sentriz/gonic/blob/v0.21.0/server/ctrlsubsonic/handlers_common.go) (`technical-description`)
+- [/startScan registered on the plain auth chain](https://github.com/sentriz/gonic/blob/v0.21.0/server/ctrlsubsonic/ctrl.go) (`technical-description`)
+- [gonic v0.22.0 Release Notes](https://github.com/sentriz/gonic/releases/tag/v0.22.0) (`release-notes`)
+- https://github.com/sentriz/gonic (`product`)
+- [VulnCheck Advisory: gonic before 0.22.0 Missing Administrator Check on the Subsonic startScan Endpoint](https://www.vulncheck.com/advisories/gonic-before-0.22.0-missing-administrator-check-on-the-subsonic-startscan-endpoint) (`third-party-advisory`)
 
 ### Affected packages
 
-- `metabase` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+metabase+in%3Atitle+-%3E+in%3Atitle))
-  - 0.59.2@nixos-26.05
-  - 0.59.2@nixos-unstable
-Affected package maintainers: cc @thoughtpolice, @mmahut
+- `gonic` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+gonic+in%3Atitle+-%3E+in%3Atitle))
+  - 0.21.0@nixos-26.05
+  - 0.22.0@nixos-unstable
+Affected package maintainers: cc @autrimpo
 
 ### Additional comment
 ```
-Needs a backport
+Needs a backport.
 ```
 # Next steps
 
@@ -78,4 +78,4 @@ Needs a backport
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/560704
+GitHub: https://github.com/NixOS/nixpkgs/issues/560705
