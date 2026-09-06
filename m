@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-zigbuild: 0.23.2 -> 0.23.4
-Date: Sun, 06 Sep 2026 20:32:49 +0000
-Message-ID: <560403.c5561986365@nixpkgs.nixlore.dev>
-In-Reply-To: <560403@nixpkgs.nixlore.dev>
-References: <560403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymap3d: init at 3.2.0
+Date: Sun, 06 Sep 2026 20:45:38 +0000
+Message-ID: <560335.rc3945219391@nixpkgs.nixlore.dev>
+In-Reply-To: <560335.rc3945129107@nixpkgs.nixlore.dev>
+References: <560335@nixpkgs.nixlore.dev> <560335.rc3945129107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560403#issuecomment-5561986365
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560335#discussion_r3945219391
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560676
+> diff --git a/pkgs/development/python-modules/pymap3d/default.nix b/pkgs/development/python-modules/pymap3d/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    ];
+> +    full = [
+> +      astropy
+> +      xarray
+> +    ];
+> +    proj = [ pyproj ];
+> +  };
+> +in
+
+Still relevant, unless I missed something.
