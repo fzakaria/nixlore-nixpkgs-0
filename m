@@ -1,30 +1,27 @@
-From: "liberodark" <liberodark@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/tests/ceph: enable single-node-bluestore on riscv64-linux
-Date: Sun, 06 Sep 2026 18:56:51 +0000
-Message-ID: <560645.patch.df98bba1cd3a@nixpkgs.nixlore.dev>
-In-Reply-To: <560645@nixpkgs.nixlore.dev>
-References: <560645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Sun, 06 Sep 2026 18:58:07 +0000
+Message-ID: <560590.rc3944944312@nixpkgs.nixlore.dev>
+In-Reply-To: <560590.patch.cc677c6fab25@nixpkgs.nixlore.dev>
+References: <560590@nixpkgs.nixlore.dev> <560590.patch.cc677c6fab25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645/commits/df98bba1cd3ac24bf85473d72881c4789d2c019e
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944944312
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
+> @@ -2,53 +2,36 @@
+> [...]
+>      cmake
+>    ];
+>  
+>    cmakeFlags = [
+> -    "-DYAML_CPP_BUILD_TOOLS=false"
+> +    (lib.cmakeBool "YAML_CPP_BUILD_TOOLS" false)
+>      (lib.cmakeBool "YAML_BUILD_SHARED_LIBS" (!static))
+> -    "-DINSTALL_GTEST=false"
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 1f75fd890eb5..e20d50a8a59d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -407,6 +407,7 @@ in
-   );
-   ceph-single-node-bluestore = runTestOn [
-     "aarch64-linux"
-+    "riscv64-linux"
-     "x86_64-linux"
-   ] ./ceph-single-node-bluestore.nix;
-   certmgr = import ./certmgr.nix { inherit pkgs runTest; };
+I see this line has been removed, is this intentional ?
