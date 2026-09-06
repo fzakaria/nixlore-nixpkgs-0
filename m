@@ -1,17 +1,17 @@
-From: "flippette" <flippette@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bs-manager: 1.5.6 -> 1.6.0
-Date: Sun, 06 Sep 2026 17:29:16 +0000
-Message-ID: <556190.c5560921530@nixpkgs.nixlore.dev>
-In-Reply-To: <556190@nixpkgs.nixlore.dev>
-References: <556190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] switch-to-configuration: restart units that see a stale /etc when using etc-overlay
+Date: Sun, 06 Sep 2026 18:18:57 +0000
+Message-ID: <556436.r5126206219@nixpkgs.nixlore.dev>
+In-Reply-To: <556436@nixpkgs.nixlore.dev>
+References: <556436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556190#issuecomment-5560921530
-X-GitHub-Login: flippette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556436#pullrequestreview-5126206219
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i'm also on x86_64-linux.
+Approved.
 
-fwiw, `flake.lock` says nixpkgs is at rev `de0ba0a81b0f6eed798a97fdec6f03a754b9d966`
+Reviewed-by: RossSmyth <RossSmyth@users.noreply.github.com>
