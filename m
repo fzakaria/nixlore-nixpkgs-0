@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] claude-agent-acp: 0.70.0 -> 0.75.1
-Date: Sun, 06 Sep 2026 18:05:59 +0000
-Message-ID: <560624.patch.feaf0d3263ad@nixpkgs.nixlore.dev>
-In-Reply-To: <560624@nixpkgs.nixlore.dev>
-References: <560624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Sun, 06 Sep 2026 18:06:41 +0000
+Message-ID: <560590.rc3944819735@nixpkgs.nixlore.dev>
+In-Reply-To: <560590.rc3944813463@nixpkgs.nixlore.dev>
+References: <560590@nixpkgs.nixlore.dev> <560590.rc3944813463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560624/commits/feaf0d3263ade548fb9b02f2f7542b858773f40b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944819735
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/claude-agent-acp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
+> @@ -48,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+>  
+> -  passthru.updateScript = gitUpdater { };
+> +  passthru.updateScript = gitUpdater { rev-prefix = "yaml-cpp-"; };
 
-diff --git a/pkgs/by-name/cl/claude-agent-acp/package.nix b/pkgs/by-name/cl/claude-agent-acp/package.nix
-index e06ef98eb175..e1888698ce14 100644
---- a/pkgs/by-name/cl/claude-agent-acp/package.nix
-+++ b/pkgs/by-name/cl/claude-agent-acp/package.nix
-@@ -8,16 +8,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "claude-agent-acp";
--  version = "0.70.0";
-+  version = "0.75.1";
- 
-   src = fetchFromGitHub {
-     owner = "agentclientprotocol";
-     repo = "claude-agent-acp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g7yg+rg1OzIg+8drikA8JoraOzrF/F4kD4dJfXAqlWY=";
-+    hash = "sha256-LEubm7Ck22olYsP+l9tis9Qcw77fpy7gBT42P/Aj+KY=";
-   };
- 
--  npmDepsHash = "sha256-cgRQM/G/zGoanY73E6pQxpCN6IyIidGh8nR3KMITdfY=";
-+  npmDepsHash = "sha256-78vx17sJlklHPq98gZxgQFB6BFGp0uGrcpj7tv978qg=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+Not a fan of `nix-update`, so I'd prefer to stick with `gitUpdater`.
