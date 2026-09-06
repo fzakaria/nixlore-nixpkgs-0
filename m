@@ -1,15 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] brave: 1.94.117 -> 1.94.121
-Date: Sun, 06 Sep 2026 21:04:12 +0000
-Message-ID: <560451.merged.1788728652@nixpkgs.nixlore.dev>
-In-Reply-To: <560451@nixpkgs.nixlore.dev>
-References: <560451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pymap3d: init at 3.2.0
+Date: Sun, 06 Sep 2026 21:05:23 +0000
+Message-ID: <560335.rc3945264198@nixpkgs.nixlore.dev>
+In-Reply-To: <560335.rc3945129107@nixpkgs.nixlore.dev>
+References: <560335@nixpkgs.nixlore.dev> <560335.rc3945129107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560451
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560335#discussion_r3945264198
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ccd1c596b9858d063ae18e717eca82afc8fc687b.
+> diff --git a/pkgs/development/python-modules/pymap3d/default.nix b/pkgs/development/python-modules/pymap3d/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    ];
+> +    full = [
+> +      astropy
+> +      xarray
+> +    ];
+> +    proj = [ pyproj ];
+> +  };
+> +in
+
+My bad. I got rid of one thing and forgot to follow up.
