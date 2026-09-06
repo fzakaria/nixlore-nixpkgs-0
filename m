@@ -1,27 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
-Date: Sun, 06 Sep 2026 18:22:44 +0000
-Message-ID: <560590.rc3944858462@nixpkgs.nixlore.dev>
-In-Reply-To: <560590.rc3944809794@nixpkgs.nixlore.dev>
-References: <560590@nixpkgs.nixlore.dev> <560590.rc3944809794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libp11: 0.4.18 -> 0.4.20-unstable-2026-09-03
+Date: Sun, 06 Sep 2026 18:23:30 +0000
+Message-ID: <560585.c5561226358@nixpkgs.nixlore.dev>
+In-Reply-To: <560585@nixpkgs.nixlore.dev>
+References: <560585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#discussion_r3944858462
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560585#issuecomment-5561226358
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yaml-cpp/package.nix b/pkgs/by-name/ya/yaml-cpp/package.nix
-> @@ -2,38 +2,22 @@
-> [...]
-> +  version = "0.9.0";
->  
->    src = fetchFromGitHub {
->      owner = "jbeder";
->      repo = "yaml-cpp";
-> -    rev = finalAttrs.version;
-> -    hash = "sha256-J87oS6Az1/vNdyXu3L7KmUGWzU0IAkGrGMUUha+xDXI=";
-> +    rev = "yaml-cpp-${finalAttrs.version}";
-
-Oh, thanks! :green_heart:
+Please don't modify the PR template. You obviously did not read the PR guidelines since you are fragrantly not following them. Please reapply the PR template, actually properly review the guidelines, then reopen the PR. Thanks.
