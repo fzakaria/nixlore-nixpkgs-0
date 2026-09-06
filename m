@@ -1,57 +1,39 @@
-From: "VykosMolt" <VykosMolt@users.noreply.github.com>
+From: "VykosMolt" <illjaesterhazy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tuned: accept extra keys in ppdSettings.main
-Date: Sun, 06 Sep 2026 19:52:16 +0000
-Message-ID: <560659@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tuned: accept extra keys in ppdSettings.main
+Date: Sun, 06 Sep 2026 19:52:17 +0000
+Message-ID: <560659.patch.b6a4ae9d063d@nixpkgs.nixlore.dev>
+In-Reply-To: <560659@nixpkgs.nixlore.dev>
+References: <560659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560659
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560659/commits/b6a4ae9d063daf982757e35680f4d9577b2daba7
 X-GitHub-Login: VykosMolt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`services.tuned.ppdSettings.main` is a plain submodule without a freeform type, so upstream keys such as `sysfs_acpi_monitor` are rejected even though the other sections accept arbitrary INI keys. It now uses the same INI atom freeform type as those sections.
+The main section is a plain submodule without a freeform type, so
+upstream keys such as sysfs_acpi_monitor were rejected.
 
-Fixes #521416.
+Fixes #521416
 
-Checked by evaluating the configuration from the issue: it fails with "option does not exist" before and generates `ppd.conf` with `sysfs_acpi_monitor=true` after. The existing keys render unchanged.
-
-Assisted by Claude Code (Claude Fable 5.1) for the issue, fix and tests, and Codex for wording.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
-
+Assisted-by: Claude Code (Claude Fable 5.1)
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017BRSfkVqsVtFHCs43Yo2KF
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560659
-base-commit: c1ca1da56d3161427cbfce38da55c584b8a02c3c
+ nixos/modules/services/hardware/tuned.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/hardware/tuned.nix b/nixos/modules/services/hardware/tuned.nix
+index f399dc55c306..c373c707deed 100644
+--- a/nixos/modules/services/hardware/tuned.nix
++++ b/nixos/modules/services/hardware/tuned.nix
+@@ -20,6 +20,8 @@ let
+     options = {
+       main = lib.mkOption {
+         type = lib.types.submodule {
++          freeformType = lib.types.attrsOf ppdSettingsFormat.lib.types.atom;
++
+           options = {
+             default = lib.mkOption {
+               type = lib.types.str;
