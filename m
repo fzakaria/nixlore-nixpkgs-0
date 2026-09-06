@@ -1,49 +1,49 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] elfutils: 0.195 -> 0.196
-Date: Sun, 06 Sep 2026 01:27:19 +0000
-Message-ID: <560379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] elfutils: 0.195 -> 0.196
+Date: Sun, 06 Sep 2026 01:27:20 +0000
+Message-ID: <560379.patch.8d26d91e5f27@nixpkgs.nixlore.dev>
+In-Reply-To: <560379@nixpkgs.nixlore.dev>
+References: <560379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560379/commits/8d26d91e5f270996fe9cf8b82a7eeea785055459
 X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://sourceware.org/pipermail/elfutils-devel/2026q3/009601.html
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560379
-base-commit: 05473b9ce05069c3cc6f46e426d4ca03c8e225fa
+ pkgs/by-name/el/elfutils/package.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/by-name/el/elfutils/package.nix b/pkgs/by-name/el/elfutils/package.nix
+index b0124617be22..9376fe1dd98e 100644
+--- a/pkgs/by-name/el/elfutils/package.nix
++++ b/pkgs/by-name/el/elfutils/package.nix
+@@ -28,11 +28,11 @@
+ # TODO: Look at the hardcoded paths to kernel, modules etc.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "elfutils";
+-  version = "0.195";
++  version = "0.196";
+ 
+   src = fetchurl {
+     url = "https://sourceware.org/elfutils/ftp/${finalAttrs.version}/elfutils-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-N2Kf338fPcKBjhOPyiuAlBd9bC0PcB07tlClYSGNwCY=";
++    hash = "sha256-/VzGt3rWdzysk8s/QV+TGKw7NFXuz4Afa0p0LE9scgk=";
+   };
+ 
+   patches = [
+@@ -57,11 +57,6 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://git.alpinelinux.org/aports/plain/main/elfutils/musl-strndupa.patch?id=2e3d4976eeffb4704cf83e2cc3306293b7c7b2e9";
+       sha256 = "sha256-7daehJj1t0wPtQzTv+/Rpuqqs5Ng/EYnZzrcf2o/Lb0=";
+     })
+-    (fetchpatch {
+-      name = "fix-i386_tlsdesc_relocation.patch";
+-      url = "https://sourceware.org/git/?p=elfutils.git;a=patch;h=bfd519cc58e190544a6785d3f0a27fcfaf7d8da3";
+-      hash = "sha256-N7DL2FG1AWLc+hcnxGMbUl5TuieoAc9OD6gc0sbsiGI=";
+-    })
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isMusl [ ./musl-error_h.patch ];
+ 
