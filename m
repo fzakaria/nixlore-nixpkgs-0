@@ -1,49 +1,49 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.cson: migrate to pyproject
-Date: Mon, 07 Sep 2026 12:11:48 +0000
-Message-ID: <560872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cson: migrate to pyproject
+Date: Mon, 07 Sep 2026 12:11:49 +0000
+Message-ID: <560872.patch.8b78d47c1791@nixpkgs.nixlore.dev>
+In-Reply-To: <560872@nixpkgs.nixlore.dev>
+References: <560872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560872/commits/8b78d47c1791eafd177fe2884275a312f4ada6f1
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of #515974
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560872
-base-commit: db5580b10d91fb53b6d167e6160ede9fda315a73
+ pkgs/development/python-modules/cson/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cson/default.nix b/pkgs/development/python-modules/cson/default.nix
+index dec4d63c3035..b5d906256199 100644
+--- a/pkgs/development/python-modules/cson/default.nix
++++ b/pkgs/development/python-modules/cson/default.nix
+@@ -2,20 +2,23 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   speg,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cson";
+   version = "0.8";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-7owBZvzR9ReJiHGX4+g1Sse++jlvwpcGvOta8l7cngE=";
+   };
+ 
+-  propagatedBuildInputs = [ speg ];
++  build-system = [ setuptools ];
++
++  dependencies = [ speg ];
+ 
+   pythonImportsCheck = [ "cson" ];
+ 
