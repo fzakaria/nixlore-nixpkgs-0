@@ -1,27 +1,116 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ubeF" <ubeF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] finufft: init at 2.5.1
-Date: Mon, 07 Sep 2026 15:01:52 +0000
-Message-ID: <560821.rc3950886041@nixpkgs.nixlore.dev>
-In-Reply-To: <560821.patch.99c744aca48e@nixpkgs.nixlore.dev>
-References: <560821@nixpkgs.nixlore.dev> <560821.patch.99c744aca48e@nixpkgs.nixlore.dev>
+Subject: nixos/gitea-actions-runner: fails to register runner
+Date: Mon, 07 Sep 2026 15:01:53 +0000
+Message-ID: <560912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560821#discussion_r3950886041
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560912
+X-GitHub-Login: ubeF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fi/finufft/package.nix b/pkgs/by-name/fi/finufft/package.nix
-> @@ -0,0 +1,148 @@
-> [...]
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = {
-> +    description = "Non-uniform fast Fourier transform library of types 1, 2, 3 in dimensions 1, 2, 3 on the CPU or GPU";
-> +    homepage = "https://finufft.readthedocs.io/en/latest/index.html";
-> +    downloadPage = "https://github.com/flatironinstitute/finufft";
-> +    changelog = "https://github.com/flatironinstitute/finufft/blob/${finalAttrs.src.rev}/CHANGELOG";
+### Nixpkgs version
 
-Maybe `src.tag` would be preferred? I'm not sure.
+- Stable (26.05)
+
+### Describe the bug
+
+The runner cant register on my forgejo server. When it starts up it logs the following error in the system journal `Failed to register runner: invalid_argument: runner registration token not found`
+
+I checked the systemd service definition on the running system and it looks like the token is correctly written to an environment variable via `Environment="TOKEN=<cleartex token>"`
+
+But for some reason the `forgejo-runner register` call in ExecStartPre fails. So i tried to manually register it by hardcoding the token instead:
+```sh
+  /nix/store/drd7d89drdzpgl441av314qfi8d76y52-forgejo-runner-12.13.2/bin/forgejo-runner register --no-interactive \
+    --instance <forgejo instance> \
+    --token <token> \
+    --name self-hosted \
+    --labels docker:docker://code.forgejo.org/oci/alpine:3.24 \
+    --config /nix/store/qihagnqzj7d30i9h8nq99ggblkjgylrl-config.yaml
+```But it failed with the same error. It also says `register has been deprecated; declare connections in the runner`
+
+I retried multiple times with new tokens, so it shouldn't be an issue with the token itself.
+
+### Steps to reproduce
+
+1. Generate runner on forgejo server
+2. On a separate machine create a forgejo-runner by specifying the token:
+```nix
+  services.gitea-actions-runner = {
+    package = pkgs.forgejo-runner;
+    instances.default = {
+      enable = true;
+      name = "self-hosted";
+      url = "<forgejo instance>";
+      token = "<cleartext token>";
+      labels = [
+        "docker:docker://code.forgejo.org/oci/alpine:3.24"
+      ];
+    };
+  };
+```
+### Expected behaviour
+
+The runner uses the token to register with the forgejo server
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+# Runner
+Sep 07 14:22:05 runner systemd[1]: Starting Gitea Actions Runner...
+Sep 07 14:22:05 runner 7wln1c6gannz29w87x8ajcy735hj4h8l-gitea-register-runner-default[1278]: rm: cannot remove '/var/lib/gitea-runner/default/.runner': No such file or directory
+Sep 07 14:22:05 runner 7wln1c6gannz29w87x8ajcy735hj4h8l-gitea-register-runner-default[1279]: level=warning msg="`register` has been deprecated; declare connections in the runner configuration instead"
+Sep 07 14:22:05 runner 7wln1c6gannz29w87x8ajcy735hj4h8l-gitea-register-runner-default[1279]: level=info msg="Registering runner, arch=amd64, os=linux, version=v12.13.2."
+Sep 07 14:22:05 runner 7wln1c6gannz29w87x8ajcy735hj4h8l-gitea-register-runner-default[1279]: level=warning msg="Runner in user-mode."
+Sep 07 14:22:05 runner 7wln1c6gannz29w87x8ajcy735hj4h8l-gitea-register-runner-default[1279]: level=debug msg="Successfully pinged the Forgejo instance server"
+Sep 07 14:22:05 runner 7wln1c6gannz29w87x8ajcy735hj4h8l-gitea-register-runner-default[1279]: level=error msg="poller: cannot register new runner" error="invalid_argument: runner registration token not found"
+Sep 07 14:22:05 runner 7wln1c6gannz29w87x8ajcy735hj4h8l-gitea-register-runner-default[1279]: Error: Failed to register runner: invalid_argument: runner registration token not found
+Sep 07 14:22:05 runner systemd[1]: Started Gitea Actions Runner.
+Sep 07 14:22:05 runner forgejo-runner[1289]: time="2026-09-07T14:22:05Z" level=info msg="Starting runner daemon"
+Sep 07 14:22:05 runner forgejo-runner[1289]: Error: runner: 0 server connections configured, terminating
+Sep 07 14:22:05 runner systemd[1]: gitea-runner-default.service: Main process exited, code=exited, status=1/FAILURE
+Sep 07 14:22:05 runner systemd[1]: gitea-runner-default.service: Failed with result 'exit-code'.
+Sep 07 14:22:07 runner systemd[1]: gitea-runner-default.service: Scheduled restart job, restart counter is at 22.
+
+#Server Logs
+completed POST /api/actions/runner.v1.RunnerService/Register for 172.16.0.3:60376, 400 Bad Request in 0.2ms @ <autogenerated>:1(http.Handler.ServeHTTP-fm)
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.0.12-1-pve, NixOS, 26.05 (Yarara), 26.05.20260807.ee48b14`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `not found`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/560912
