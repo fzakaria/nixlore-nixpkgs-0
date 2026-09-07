@@ -1,44 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] civicrm: 6.17.3 -> 6.18.0
-Date: Mon, 07 Sep 2026 08:35:09 +0000
-Message-ID: <560804.patch.e08bba838a3b@nixpkgs.nixlore.dev>
-In-Reply-To: <560804@nixpkgs.nixlore.dev>
-References: <560804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/stage-2: add x-initrd.mount to nixStoreMountOpts
+Date: Mon, 07 Sep 2026 08:39:04 +0000
+Message-ID: <560805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560804/commits/e08bba838a3b42538f627da81888be825099e4e8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560805
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/civicrm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Adding the x-initrd.mount flag here ensures that systemd keeps this
+mount around until the very end of the shutdown procedure and thus
+avoids the error message that it was unable to unmount the Nix Store.
 
-diff --git a/pkgs/by-name/ci/civicrm/package.nix b/pkgs/by-name/ci/civicrm/package.nix
-index 7b3bb6cf9eff..0eba8c79ada7 100644
---- a/pkgs/by-name/ci/civicrm/package.nix
-+++ b/pkgs/by-name/ci/civicrm/package.nix
-@@ -5,7 +5,7 @@
- }:
- php.buildComposerProject2 (finalAttrs: {
-   pname = "civicrm-core";
--  version = "6.17.3";
-+  version = "6.18.0";
-   __structuredAttrs = true;
-   strictDeps = true;
-   dontUnpack = false;
-@@ -14,10 +14,10 @@ php.buildComposerProject2 (finalAttrs: {
-     owner = "civicrm";
-     repo = "civicrm-core";
-     tag = finalAttrs.version;
--    hash = "sha256-9BZ/xjJGvZO0V8QJV8yuZj5uRmWbS68/KF1q7Xrz5/8=";
-+    hash = "sha256-qVTkwiP3FAl9b1AqHMbTG9Fp8UPaatjIvJQkROHY2t4=";
-   };
- 
--  vendorHash = "sha256-40i9jTbY7NgfHvjL1/COyRpteRfveBGkHMnv00gdem8=";
-+  vendorHash = "sha256-Yp+pWbsFytydBZtxR1HIJVohWq3O//3SbVyysrQKIxc=";
- 
-   installPhase = ''
-     runHook preInstall
+This was first reported here: https://github.com/NixOS/nixos/issues/126
+
+We always carried a patch to systemd to avoid this message.
+The patch 0001-Don-t-try-to-unmount-nix-or-nix-store.patch becomes
+unnecessary with this commit and can be removed.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560805
+base-commit: 47ca90b74cbb669362330472fcdb89a71397277f
