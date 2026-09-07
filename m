@@ -1,39 +1,30 @@
-From: "onelocked" <onelocked@users.noreply.github.com>
+From: "pix3l-p33p3r" <pix3l-p33p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weather-icons: use installFonts
-Date: Mon, 07 Sep 2026 00:10:29 +0000
-Message-ID: <560637.c5563252557@nixpkgs.nixlore.dev>
-In-Reply-To: <560637@nixpkgs.nixlore.dev>
-References: <560637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add pix3l-p33p3r
+Date: Mon, 07 Sep 2026 00:10:47 +0000
+Message-ID: <560727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560637#issuecomment-5563252557
-X-GitHub-Login: onelocked
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560727
+X-GitHub-Login: pix3l-p33p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-switched `rec` to `finalAttrs`. 
+Adds my maintainer entry. I use and will help maintain:
 
-I have also decided to include webfonts, thanks to @pancaek for bringing that up in #560702. 
+- `grok-bot` (desktop agent; offering to co-maintain on #558990)
+- `grok-build` (xAI CLI; I run 1.0.13 daily)
+- `code-cursor` (Cursor IDE)
 
-I had to do a postPatch to remove the `_docs/gh-pages` directory that had duplicated fonts and additionally it had FontAwesome there for some reason. 
+This PR is only the `maintainers/maintainer-list.nix` addition, as a first-time contribution.
 
-So now the tree looks like this
-```
-result
-└── share
-    └── fonts
-        ├── opentype
-        │   └── weathericons-regular.otf
-        └── truetype
-            └── weathericons-regular-webfont.ttf
-```
-```
-result-webfont
-└── share
-    └── fonts
-        ├── woff
-        │   └── weathericons-regular-webfont.woff
-        └── woff2
-            └── weathericons-regular-webfont.woff2
-```
+###### Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md), [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md).
+- [x] Follows the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560727
+base-commit: 75d62f006807ec9e84a5ac2b497b40d60f9236e4
