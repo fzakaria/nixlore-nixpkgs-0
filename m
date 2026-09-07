@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/cassandra: use structuredAttrs instead of passAsFile
-Date: Mon, 07 Sep 2026 12:12:22 +0000
-Message-ID: <553349.c5570444172@nixpkgs.nixlore.dev>
-In-Reply-To: <553349@nixpkgs.nixlore.dev>
-References: <553349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] vscode-extensions.ocamlpro.superbol: init at 1.0.0
+Date: Mon, 07 Sep 2026 15:27:07 +0000
+Message-ID: <553241.c5572790628@nixpkgs.nixlore.dev>
+In-Reply-To: <553241@nixpkgs.nixlore.dev>
+References: <553241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553349#issuecomment-5570444172
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553241#issuecomment-5572790628
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LeSuisse It's been some time but you are the person who last touched this module in a serious manner - could you please take a quick look? I think the change is fairly trivial, but I'd ideally like some eyes from someone who may know pitfalls.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-ngi-superbol-studio-packaged-for-ngi-forge/79970/1
