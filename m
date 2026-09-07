@@ -1,43 +1,55 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mizani: 0.14.5 -> 0.14.6
-Date: Mon, 07 Sep 2026 20:57:17 +0000
-Message-ID: <561030.patch.18ce8a2d5d5b@nixpkgs.nixlore.dev>
-In-Reply-To: <561030@nixpkgs.nixlore.dev>
-References: <561030@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/netfoil: fix systemd socket
+Date: Mon, 07 Sep 2026 21:03:04 +0000
+Message-ID: <561031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561030/commits/18ce8a2d5d5bda5a5317ecf3025e03748a362aca
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561031
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/has2k1/mizani/compare/v0.14.5...v0.14.6
+In the v0.6.0, [the software expected the systemd socket to pass both a tcp and a udp listener](https://github.com/tinfoil-factory/netfoil/blob/c214e2963ade0396574a80075744f29fd4c326ac/cmd/netfoil/main.go#L298-L315). [The package update](https://github.com/NixOS/nixpkgs/pull/536537) caused the module to silently break.
 
-Changelog: https://github.com/has2k1/mizani/releases/tag/v0.14.6
+This PR adds a TCP listener on the same IP + port pair as the UDP listener was registered on up until now, matching the upstream suggested socket unit.
+
+The NixOS test is now passing again.
+
+Also registered the test in the package's passthru field, so it hopefully doesn't break as silently next time.
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/mizani/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-index 797697dbd2f4..f577be157085 100644
---- a/pkgs/development/python-modules/mizani/default.nix
-+++ b/pkgs/development/python-modules/mizani/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mizani";
--  version = "0.14.5";
-+  version = "0.14.6";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "has2k1";
-     repo = "mizani";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dKBj8hAYg+2CKYa2f0YRbbllrSacwFcejwnxvcw7F2k=";
-+    hash = "sha256-YbBHgfcyyK5hCjeILgvl03+uWsOJwLF55UKecd8g4Y0=";
-   };
- 
-   build-system = [ setuptools-scm ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/561031
+base-commit: 40a6fb10bfd613294cda7a30a9655de5d2385c4b
