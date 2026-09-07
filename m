@@ -1,27 +1,17 @@
-From: "semi710" <semi710@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.minimal-tmux-status: 2025-06-04 -> 2026-09-07
-Date: Mon, 07 Sep 2026 10:59:00 +0000
-Message-ID: <560824.c5569600655@nixpkgs.nixlore.dev>
-In-Reply-To: <560824@nixpkgs.nixlore.dev>
-References: <560824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildNpmPackage: propagate default npmPruneFlags
+Date: Mon, 07 Sep 2026 11:00:31 +0000
+Message-ID: <560838.r5131176476@nixpkgs.nixlore.dev>
+In-Reply-To: <560838@nixpkgs.nixlore.dev>
+References: <560838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560824#issuecomment-5569600655
-X-GitHub-Login: semi710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560838#pullrequestreview-5131176476
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560824`
-Commit: `3d3e2f6477121e58a068552944cfed3d14743755`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tmuxPlugins.minimal-tmux-status
+The PR's base branch is set to `master`, but this PR causes 14337 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
