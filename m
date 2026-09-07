@@ -1,39 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Richienb" <Richienb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.fbalpha2012: 0-unstable-2026-04-20 -> 0-unstable-2026-07-28
+Subject: =?utf-8?q?Update_Request:_t3code_0.0.38_=E2=86=92_0.0.39?=
 Date: Mon, 07 Sep 2026 22:36:38 +0000
-Message-ID: <561063.patch.6910807137b7@nixpkgs.nixlore.dev>
-In-Reply-To: <561063@nixpkgs.nixlore.dev>
-References: <561063@nixpkgs.nixlore.dev>
+Message-ID: <561064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561063/commits/6910807137b7411138a7540426ee6469bc81503f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561064
+X-GitHub-Login: Richienb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix b/pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix
-index 4720c7a6e062..6cfe1c49b323 100644
---- a/pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/fbalpha2012.nix
-@@ -7,13 +7,13 @@
- }:
- mkLibretroCore rec {
-   core = "fbalpha2012";
--  version = "0-unstable-2026-04-20";
-+  version = "0-unstable-2026-07-28";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "fbalpha2012";
--    rev = "95fa35582b1ca7ce68de3313615794c8c9d8d7c0";
--    hash = "sha256-9F970HETDJsttoQOlqg2dFMzff/drR7G8MxXaSlWTHI=";
-+    rev = "0ce31536bef3162fe7e69ff5f555334ec4913cef";
-+    hash = "sha256-b5pCf5gn/mHoh8+/mIQPxVq1kl5UlDURp4SB5nNsGBI=";
-   };
- 
-   sourceRoot = "${src.name}/svn-current/trunk";
+- Unstable (26.11)
+
+### Package name
+
+t3code
+
+### Upstream version
+
+0.0.39
+
+### Nixpkgs version
+
+0.0.38
+
+### Changelog
+
+https://github.com/pingdotgg/t3code/releases/tag/v0.0.39
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@iamanaws @qweered
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/561064
