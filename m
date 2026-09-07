@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syshud: 0-unstable-2026-05-28 -> 0-unstable-2026-09-07
-Date: Mon, 07 Sep 2026 17:57:38 +0000
-Message-ID: <560970.patch.987f40430ca3@nixpkgs.nixlore.dev>
-In-Reply-To: <560970@nixpkgs.nixlore.dev>
-References: <560970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave{,-origin}: switch to dmg; don't strip on darwin
+Date: Mon, 07 Sep 2026 17:58:00 +0000
+Message-ID: <560971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560970/commits/987f40430ca389d78287c24299cc865fedc2556d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560971
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/syshud/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+On MacOS 27, only Brave apps with original Team ID signatures will be
+allowed to access their default datadir.
 
-diff --git a/pkgs/by-name/sy/syshud/package.nix b/pkgs/by-name/sy/syshud/package.nix
-index 270ea691bc23..0e3b3b852e0e 100644
---- a/pkgs/by-name/sy/syshud/package.nix
-+++ b/pkgs/by-name/sy/syshud/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "syshud";
--  version = "0-unstable-2026-05-28";
-+  version = "0-unstable-2026-09-07";
- 
-   src = fetchFromGitHub {
-     owner = "System64fumo";
-     repo = "syshud";
--    rev = "4d0c4775fe38a14bd68fc654f8cc4ad624eed92a";
--    hash = "sha256-3DqBg3RUaEJCG5o/pt2B/+m/8X+Ifu9uHLJpjzLo9t8=";
-+    rev = "ef3fb52ea37f57170a5e91b266ed9a449de9d2e9";
-+    hash = "sha256-tTY4DP9F3Mi5fylnaAPsipnOhMj/9MBbg4/+qZ+AGFo=";
-   };
- 
-   postPatch = ''
+ZIP archives don't have proper signatures, so we switch to dmg here.
+Plus disable stripping - it was actually nearly useless anyway, saving
+~0.5MB in package size (~0.12%).
+
+Fixes #541861
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560971
+base-commit: d2bb9335dd5f20f8922a17a4c8d4d3088a6f4b27
