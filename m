@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zerobyte: init at 0.42.0 and add module
-Date: Mon, 07 Sep 2026 10:30:43 +0000
-Message-ID: <557765.rc3948832998@nixpkgs.nixlore.dev>
-In-Reply-To: <557765.patch.70d2c16dcc3b@nixpkgs.nixlore.dev>
-References: <557765@nixpkgs.nixlore.dev> <557765.patch.70d2c16dcc3b@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 11:39:28 +0000
+Message-ID: <557765.rc3949358830@nixpkgs.nixlore.dev>
+In-Reply-To: <557765.rc3948832998@nixpkgs.nixlore.dev>
+References: <557765@nixpkgs.nixlore.dev> <557765.rc3948832998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557765#discussion_r3948832998
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557765#discussion_r3949358830
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      # The generated web server binds to all interfaces and port 3000 when
 > +      # these are unset. Use loopback and match upstream's production container.
 
-`loopback` is not a beginner friendly terminology. Call it `127.0.0.1`. Maybe write something like `use port 4096 like upstream`, and add a link to upstream's docker file or alike.
+Agreed. I changed the comment to name `127.0.0.1` directly, say that port `4096` matches upstream, and link to the upstream Dockerfile.
