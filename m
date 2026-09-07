@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libheif: 1.23.2 -> 1.23.3
-Date: Mon, 07 Sep 2026 03:19:02 +0000
-Message-ID: <560408.c5564547985@nixpkgs.nixlore.dev>
-In-Reply-To: <560408@nixpkgs.nixlore.dev>
-References: <560408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ananicy-rules-cachyos: 0-unstable-2026-08-24 -> 0-unstable-2026-08-31
+Date: Mon, 07 Sep 2026 04:29:09 +0000
+Message-ID: <560473.merged.1788755349@nixpkgs.nixlore.dev>
+In-Reply-To: <560473@nixpkgs.nixlore.dev>
+References: <560473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560408#issuecomment-5564547985
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560473
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Coincidence with starting a `staging-next` iteration.  It seemed better in this case than letting it sit into the next one (in about two weeks).
+Merged into master as 66e75dd2e13a01729b42645650b02175edf6bae2.
