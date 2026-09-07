@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ddgs: 9.14.2 -> 9.16.0
-Date: Mon, 07 Sep 2026 02:16:38 +0000
-Message-ID: <540028.merged.1788747398@nixpkgs.nixlore.dev>
-In-Reply-To: <540028@nixpkgs.nixlore.dev>
-References: <540028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] immich: 2.7.5 -> 3.0.1
+Date: Mon, 07 Sep 2026 06:01:39 +0000
+Message-ID: <539560.c5565775923@nixpkgs.nixlore.dev>
+In-Reply-To: <539560@nixpkgs.nixlore.dev>
+References: <539560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540028
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539560#issuecomment-5565775923
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b7e5f5c1cc1a8128a778953633da2d67f6318b7c.
+The immich 2.7.5 that's in 26.05 currently is now marked insecure ( https://github.com/NixOS/nixpkgs/pull/559289), so backporting v3 won't break things more than they currently are. It might be nicer to put it under a different attribute to require user opt-in, but that would complicate further backporting.
