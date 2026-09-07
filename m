@@ -1,17 +1,41 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typesetter: 0.13.5 -> 0.15.2
-Date: Mon, 07 Sep 2026 17:20:53 +0000
-Message-ID: <560888.r5134280227@nixpkgs.nixlore.dev>
-In-Reply-To: <560888@nixpkgs.nixlore.dev>
-References: <560888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.boolean-toggle-nvim: init at 0.5.0-1
+Date: Mon, 07 Sep 2026 17:21:51 +0000
+Message-ID: <560955.c5573896252@nixpkgs.nixlore.dev>
+In-Reply-To: <560955@nixpkgs.nixlore.dev>
+References: <560955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560888#pullrequestreview-5134280227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560955#issuecomment-5573896252
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560955 --package vimPlugins.boolean-toggle-nvim`
+Commit: `de0f2fff2565f704fb25c72a105b92db74fb04ea`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.boolean-toggle-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.boolean-toggle-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.boolean-toggle-nvim
