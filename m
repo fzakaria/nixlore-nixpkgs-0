@@ -1,15 +1,15 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.8.6 -> 2026.9.0
-Date: Mon, 07 Sep 2026 08:53:40 +0000
-Message-ID: <559811.c5568012660@nixpkgs.nixlore.dev>
-In-Reply-To: <559811@nixpkgs.nixlore.dev>
-References: <559811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peergos: 1.32.0 -> 1.33.0
+Date: Mon, 07 Sep 2026 08:57:28 +0000
+Message-ID: <559772.merged.1788771448@nixpkgs.nixlore.dev>
+In-Reply-To: <559772@nixpkgs.nixlore.dev>
+References: <559772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559811#issuecomment-5568012660
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559772
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 47ee14ca974b4ebe2a3dd56887911b54cb7ed739.
