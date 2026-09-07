@@ -1,31 +1,58 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libmad: enable structuredAttrs
-Date: Mon, 07 Sep 2026 22:50:13 +0000
-Message-ID: <561069.patch.437e4699e0c4@nixpkgs.nixlore.dev>
-In-Reply-To: <561069@nixpkgs.nixlore.dev>
-References: <561069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] simdutf: split in multiple outputs
+Date: Mon, 07 Sep 2026 22:52:57 +0000
+Message-ID: <561070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561069/commits/437e4699e0c4f437e9897c8c9902778ef534407d
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561070
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libmad/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Before:
+```console
+$ du -sh $(nix-build -A simdutf.all) 
+1.3M    /nix/store/hk9aw84nqwcw0nla1nqbs71i998bpzls-simdutf-9.1.0
+```
+After:
+```console
+$ du -sh $(nix-build -A simdutf.all)
+608K    /nix/store/1dl1qkz2i78gbpzgmp50mxyg7jlklix5-simdutf-9.1.0
+680K    /nix/store/lzqbwvl8rbmak4bvddvzzrwsnjygnh5i-simdutf-9.1.0-dev
+```
+## Things done
 
-diff --git a/pkgs/by-name/li/libmad/package.nix b/pkgs/by-name/li/libmad/package.nix
-index 5daac1a367f8..e2054f281db0 100644
---- a/pkgs/by-name/li/libmad/package.nix
-+++ b/pkgs/by-name/li/libmad/package.nix
-@@ -85,6 +85,8 @@ stdenv.mkDerivation (finalAttrs: {
-     ocaml-mad = ocamlPackages.mad;
-   };
- 
-+  __structuredAttrs = true;
-+
-   meta = {
-     homepage = "https://sourceforge.net/projects/mad/";
-     description = "High-quality, fixed-point MPEG audio decoder supporting MPEG-1 and MPEG-2";
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561070
+base-commit: 561e33fa9a13ec65bed55a22e05ec8250d95d94f
