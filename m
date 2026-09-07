@@ -1,55 +1,43 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] librewolf-bin-unwrapped: 152.0.5-1 -> 155.0.1-1
-Date: Mon, 07 Sep 2026 10:26:16 +0000
-Message-ID: <560828@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] librewolf-bin-unwrapped: 152.0.5-1 -> 153.0.4-1
+Date: Mon, 07 Sep 2026 10:26:17 +0000
+Message-ID: <560828.patch.b1ef3096576d@nixpkgs.nixlore.dev>
+In-Reply-To: <560828@nixpkgs.nixlore.dev>
+References: <560828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560828/commits/b1ef3096576de192ad575f7607b0ca25f84a9fb1
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-cherry-picks following PRs:
-
-* #552791
-* #555076
-* #556670
-* #560736
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 68f4bdea45dc1c97da125b92a0720af406a9778b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560828
-base-commit: dfbb480fdd97d6a9c27153fcc05e8d5493e81117
+ pkgs/by-name/li/librewolf-bin-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+index efd707669374..4878e0bdac0e 100644
+--- a/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
++++ b/pkgs/by-name/li/librewolf-bin-unwrapped/package.nix
+@@ -36,7 +36,7 @@ let
+ 
+   pname = "librewolf-bin-unwrapped";
+ 
+-  version = "152.0.5-1";
++  version = "153.0.4-1";
+ in
+ 
+ stdenv.mkDerivation {
+@@ -46,8 +46,8 @@ stdenv.mkDerivation {
+     url = "https://codeberg.org/api/packages/librewolf/generic/librewolf/${version}/librewolf-${version}-${arch}-package.tar.xz";
+     hash =
+       {
+-        x86_64-linux = "sha256-9Y0n3UHRK9WgKhKFIMB3CLmh1Gp5aHoIiKxlKNKe5gc=";
+-        aarch64-linux = "sha256-x9vUXaEtjnY6+mOLbLiXmBr5c7ZmEYRTJK9fDIpfgVs=";
++        x86_64-linux = "sha256-KPv44+F1ofq7L2Ja6XM4AtIutICSfJz6R7XvkvlH5Y0=";
++        aarch64-linux = "sha256-OVR4ivYSdCKIGKYf80FL9WKSFIB6eHura/rMv9Z6asE=";
+       }
+       .${stdenv.hostPlatform.system} or throwSystem;
+   };
