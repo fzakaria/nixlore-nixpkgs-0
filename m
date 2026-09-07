@@ -1,30 +1,51 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.idea: overriding vmopts no longer works
-Date: Mon, 07 Sep 2026 17:27:49 +0000
-Message-ID: <560819.c5573944816@nixpkgs.nixlore.dev>
-In-Reply-To: <560819@nixpkgs.nixlore.dev>
-References: <560819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypdf: 6.16.2 -> 6.18.0
+Date: Mon, 07 Sep 2026 17:28:51 +0000
+Message-ID: <560960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560819#issuecomment-5573944816
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560960
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm honestly very surprised that even worked, and am kinda confused how.
+Diff: https://github.com/py-pdf/pypdf/compare/6.16.2...6.18.0
 
-The intended way to set this was (and currently still is) `nixpkgs.config.jetbrains.vmopts`. So this currently works:
+Changelog: https://github.com/py-pdf/pypdf/blob/6.18.0/CHANGELOG.md
 
-```sh
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build --expr 'with import ./. { config.jetbrains.vmopts = "-Dfoo"; }; jetbrains.idea'
-…
-$ grep IDEA_VM_OPTIONS result/bin/idea
-export IDEA_VM_OPTIONS=${IDEA_VM_OPTIONS-'/nix/store/pykyirqmkllf1v6idakp2hhr47kgfjjl-idea64.vmoptions'}
-```
+## Things done
 
-I think doing it like you are trying to do *is* better, we shouldn't use `config` for something like this, I wanted to eventually refactor it to allow overriding exactly like you used it.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-I haven't really changed anything about how `vmopts` is passed down (from what I can tell).
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-@MattSturgeon Do you have an idea?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560960
+base-commit: 63146b667b67f57c0e3cc8ac81154f4b2a32dfd7
