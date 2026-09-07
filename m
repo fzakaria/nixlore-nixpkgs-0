@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "mjm" <mjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/consul: avoid generating an empty /etc/consul-addrs.json file
-Date: Mon, 07 Sep 2026 14:31:13 +0000
-Message-ID: <550841.rc3950658872@nixpkgs.nixlore.dev>
-In-Reply-To: <550841.patch.1ea64279c93c@nixpkgs.nixlore.dev>
-References: <550841@nixpkgs.nixlore.dev> <550841.patch.1ea64279c93c@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 14:37:23 +0000
+Message-ID: <550841.rc3950703328@nixpkgs.nixlore.dev>
+In-Reply-To: <550841.rc3950658872@nixpkgs.nixlore.dev>
+References: <550841@nixpkgs.nixlore.dev> <550841.rc3950658872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550841#discussion_r3950658872
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550841#discussion_r3950703328
+X-GitHub-Login: mjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                    ADDR="$(getAddrOnce $1)"
 > +                  done
 
-I believe there's some missing code between these two lines.
+You're right, I messed up resolving the conflict and didn't notice on my own machines since I'm not using this code anymore. I'll fix it.
