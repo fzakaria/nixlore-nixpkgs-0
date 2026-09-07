@@ -1,29 +1,29 @@
 From: "nanoyaki" <nanoyaki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] suwayomi-server: refactor + 2.1.1867 -> 2.4.2373; suwayomi-webui: init at 20260929.01
-Date: Mon, 07 Sep 2026 01:13:44 +0000
-Message-ID: <560397.rc3945895949@nixpkgs.nixlore.dev>
-In-Reply-To: <560397.patch.c2ff3d5d2b00@nixpkgs.nixlore.dev>
-References: <560397@nixpkgs.nixlore.dev> <560397.patch.c2ff3d5d2b00@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 01:17:47 +0000
+Message-ID: <560397.rc3945906705@nixpkgs.nixlore.dev>
+In-Reply-To: <560397.patch.93460530d812@nixpkgs.nixlore.dev>
+References: <560397@nixpkgs.nixlore.dev> <560397.patch.93460530d812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r3945895949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560397#discussion_r3945906705
 X-GitHub-Login: nanoyaki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/su/suwayomi-webui/package.nix b/pkgs/by-name/su/suwayomi-webui/package.nix
-> @@ -0,0 +1,92 @@
+> diff --git a/pkgs/by-name/su/suwayomi-server/package.nix b/pkgs/by-name/su/suwayomi-server/package.nix
+> @@ -1,43 +1,140 @@
 > [...]
-> +    (nix-update-script { })
-> +    {
-> +      command = [
-> +        ./update-rev.sh
-> +        finalAttrs.src.rev
-> +      ];
-> +    }
-> +  ];
+> +  patches = [
+> +    ./disable-download.patch
+>    ];
+>  
+> -  dontUnpack = true;
+> +  postPatch = ''
+> +    substituteInPlace buildSrc/src/main/kotlin/Constants.kt \
+> +      --replace-fail "getCommitCount()" "${lib.versions.patch finalAttrs.version}"
 
 ```suggestion
-  passthru.updateScript = nix-update-script { };
+      --replace-fail "''${getCommitCount()}" "${lib.versions.patch finalAttrs.version}"
 ```
