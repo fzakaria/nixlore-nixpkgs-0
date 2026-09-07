@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex-security: init at 0.1.31
-Date: Sat, 05 Sep 2026 20:40:17 +0000
-Message-ID: <548525.c5554639576@nixpkgs.nixlore.dev>
-In-Reply-To: <548525@nixpkgs.nixlore.dev>
-References: <548525@nixpkgs.nixlore.dev>
+Subject: Re: whisper-cpp: ROCm/HIP GPU never used at runtime
+Date: Mon, 07 Sep 2026 05:50:51 +0000
+Message-ID: <548188.closed.1788760251@nixpkgs.nixlore.dev>
+In-Reply-To: <548188@nixpkgs.nixlore.dev>
+References: <548188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548525#issuecomment-5554639576
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/548188
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7516
+Closed.
