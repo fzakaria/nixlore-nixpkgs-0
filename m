@@ -1,59 +1,51 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
-Date: Mon, 07 Sep 2026 13:58:59 +0000
-Message-ID: <560590.c5571723277@nixpkgs.nixlore.dev>
-In-Reply-To: <560590@nixpkgs.nixlore.dev>
-References: <560590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] devenv: 2.2.2 -> 2.3.0
+Date: Mon, 07 Sep 2026 13:59:08 +0000
+Message-ID: <560896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#issuecomment-5571723277
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560896
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like tests also stopped being built in 0.8.0 because their `cmake_dependent_option(YAML_CPP_BUILD_TESTS ...)` requires `BUILD_TESTING` to be explicitly passed in as true, while we default to only passing `-DBUILD_TESTING:BOOL=OFF` when `!doCheck`. Could you also add `(lib.cmakeBool "YAML_CPP_BUILD_TESTS" finalAttrs.finalPackage.doCheck)` to `cmakeFlags`?
+Also bumps the bundled Nix fork from 2.34 to 2.35 and adds cmake, needed by the bundled zlib-ng build.
+
+https://github.com/cachix/devenv/releases/tag/v2.3
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-
-Other than the above two issues, my spot testing of various packages I maintain / that looked important indicates this might be good.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560590 --package mir --package calamares --package lomiri.lomiri-session --package lomiri.lomiri-system-settings-unwrapped --package mir_2_15 --package lomiri.hfd-service --package yaml-cpp --package miriway --package lomiri-qt6.deviceinfo --package openmw --package lomiri.qtmir --package qtcreator --package mongodb --package lomiri.lomiri-system-settings --package blender --package lomiri.deviceinfo --package krita --package lomiri.lomiri --package freecad --package starship-sf64 --package miracle-wm --package vtk`
-Commit: `da2fd809c1aaf04040a1a0c87e98ef32687f74b7`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- blender
-- krita
-
-  :white_check_mark: 20 packages built:
-
-- calamares
-- freecad
-- lomiri-qt6.deviceinfo
-- lomiri.deviceinfo
-- lomiri.hfd-service
-- lomiri.lomiri
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.qtmir
-- mir
-- mir_2_15
-- miracle-wm
-- miriway
-- mongodb
-- openmw
-- qtcreator
-- starship-sf64
-- vtk
-- yaml-cpp
-
-`blender` and `krita` both depend on `opencolorio`. Ran `.passthru.tests` for all successfully built packages.
+GitHub: https://github.com/NixOS/nixpkgs/pull/560896
+base-commit: 25d7a7f657be3e55c04ee64047eaff6eaf68e683
