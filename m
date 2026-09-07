@@ -1,107 +1,49 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.django-pglocks: migrate to pyproject
-Date: Mon, 07 Sep 2026 12:03:33 +0000
-Message-ID: <560857.c5570333888@nixpkgs.nixlore.dev>
-In-Reply-To: <560857@nixpkgs.nixlore.dev>
-References: <560857@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.dbus-python-client-gen: migrate to pyproject
+Date: Mon, 07 Sep 2026 12:04:10 +0000
+Message-ID: <560866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560857#issuecomment-5570333888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560866
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+As part of #515974
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+## Things done
 
-Command: `nixpkgs-review pr 560857`
-Commit: [`fc1e7e3ce1695d11d3257306bf6cb88c526a685c`](https://github.com/NixOS/nixpkgs/commit/fc1e7e3ce1695d11d3257306bf6cb88c526a685c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc1e7e3ce1695d11d3257306bf6cb88c526a685c..pull/560857/head))
-Merge: [`bfe0a1927f377344e9b2a1bf9fe97e562b2c2603`](https://github.com/NixOS/nixpkgs/commit/bfe0a1927f377344e9b2a1bf9fe97e562b2c2603)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34118679963/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 23 packages built:
-
-- netbox (netbox_4_6)
-- netboxPlugins.netbox-attachments
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-interface-synchronization
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-qrcode
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views
-- python313Packages.django-pglocks
-- python314Packages.django-pglocks
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 23 packages built:
-
-- netbox (netbox_4_6)
-- netboxPlugins.netbox-attachments
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-config-backup
-- netboxPlugins.netbox-contract
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-interface-synchronization
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-napalm-plugin
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-qrcode
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- netboxPlugins.netbox-topology-views
-- python313Packages.django-pglocks
-- python314Packages.django-pglocks
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 16 packages built:
-
-- netbox (netbox_4_6)
-- netboxPlugins.netbox-bgp
-- netboxPlugins.netbox-custom-objects
-- netboxPlugins.netbox-data-flows
-- netboxPlugins.netbox-documents
-- netboxPlugins.netbox-floorplan-plugin
-- netboxPlugins.netbox-inventory
-- netboxPlugins.netbox-lifecycle
-- netboxPlugins.netbox-lists
-- netboxPlugins.netbox-plugin-prometheus-sd
-- netboxPlugins.netbox-reorder-rack
-- netboxPlugins.netbox-routing
-- netboxPlugins.netbox-secrets
-- netboxPlugins.netbox-security
-- python313Packages.django-pglocks
-- python314Packages.django-pglocks
+GitHub: https://github.com/NixOS/nixpkgs/pull/560866
+base-commit: db5580b10d91fb53b6d167e6160ede9fda315a73
