@@ -1,41 +1,27 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Mon, 07 Sep 2026 22:07:29 +0000
-Message-ID: <557896.rc3952820721@nixpkgs.nixlore.dev>
-In-Reply-To: <557896.patch.aadf094af612@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev> <557896.patch.aadf094af612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsStatic.xclip: fix build
+Date: Mon, 07 Sep 2026 22:21:40 +0000
+Message-ID: <557759.c5576173968@nixpkgs.nixlore.dev>
+In-Reply-To: <557759@nixpkgs.nixlore.dev>
+References: <557759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r3952820721
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557759#issuecomment-5576173968
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-driver/patches/0003-Search-PATH-for-subcommands.patch b/pkgs/development/compilers/swift/by-name/sw/swift-driver/patches/0003-Search-PATH-for-subcommands.patch
-> @@ -0,0 +1,57 @@
-> [...]
-> + import var TSCBasic.localFileSystem
-> +@@ -121,14 +123,21 @@ do {
-> +   if case .subcommand(let subcommand) = mode {
-> +     // We are running as a subcommand, try to find the subcommand adjacent to the executable we are running as.
-> +     // If we didn't find the tool there, let the OS search for it.
-> +-    let subcommandPath: AbsolutePath?
-> +-    if let executablePath = Process.findExecutable(CommandLine.arguments[0]) {
-> ++    let executablePath = try Process.findExecutable(subcommand).map {
+## `nixpkgs-review` result
 
-Found another bug:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```
-runCommand "swift-test-subcommand" { } ''
-  ${swift}/bin/swift help > "$out"
-''
-```
+Command: `nixpkgs-review pr 557759 --package xclip`
+Commit: `32641a078ffb368d726227363b0cbc933212d2fc`
 
-fails with:
+---
+### `x86_64-linux`
 
-```
-error: unknown or missing subcommand 'swift-help'
-```
+  :white_check_mark: 1 package built:
 
-I think there's a bug here: it looks for the subcommand in PATH, but `${swift}/bin` is not necessarily in the PATH.
+- xclip
