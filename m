@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "poach3r" <poach3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity_4: init at 4.0.0
-Date: Mon, 07 Sep 2026 15:48:21 +0000
-Message-ID: <559623.c5573016040@nixpkgs.nixlore.dev>
-In-Reply-To: <559623@nixpkgs.nixlore.dev>
-References: <559623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] me3: fix game launches failing to exec steam-run
+Date: Mon, 07 Sep 2026 16:36:34 +0000
+Message-ID: <559621.c5573498716@nixpkgs.nixlore.dev>
+In-Reply-To: <559621@nixpkgs.nixlore.dev>
+References: <559621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559623#issuecomment-5573016040
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559621#issuecomment-5573498716
+X-GitHub-Login: poach3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay. So let's go back to bundling, do the `wrapQtApp` thing, and then ship it? #557920 has already been merged.
+I'll look into it, but for now I think we should just merge this and then later we can remove it if it gets upstreamed.
