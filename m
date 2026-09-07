@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.nameparser: 1.1.3 -> 2.1.0
-Date: Mon, 07 Sep 2026 21:32:59 +0000
-Message-ID: <557078.merged.1788816779@nixpkgs.nixlore.dev>
-In-Reply-To: <557078@nixpkgs.nixlore.dev>
-References: <557078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] pgschema: init at 1.12.3
+Date: Mon, 07 Sep 2026 21:58:36 +0000
+Message-ID: <557064.c5576003804@nixpkgs.nixlore.dev>
+In-Reply-To: <557064@nixpkgs.nixlore.dev>
+References: <557064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557078
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557064#issuecomment-5576003804
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7b9cfa2243c6dcb4199acdbc52519275acf28e6f.
+@SuperSandro2000 can i borrow you for a merge?
