@@ -1,43 +1,30 @@
-From: "alvv-z" <alvv-z@users.noreply.github.com>
+From: "alvv-z" <77728785+alvv-z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nicotine-plus: set meta.mainProgram
-Date: Mon, 07 Sep 2026 20:23:27 +0000
-Message-ID: <561015@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nicotine-plus: set meta.mainProgram
+Date: Mon, 07 Sep 2026 20:23:28 +0000
+Message-ID: <561015.patch.5eb59af3411a@nixpkgs.nixlore.dev>
+In-Reply-To: <561015@nixpkgs.nixlore.dev>
+References: <561015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561015/commits/5eb59af3411a82476f79f524ab9ec22a6421f160
 X-GitHub-Login: alvv-z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Set `meta.mainProgram = "nicotine"`.
-
-`lib.getExe nicotine-plus` currently only resolves via the deprecated pname-fallback, which happens to work because of the `nicotine-plus -> nicotine` compat symlink created in postInstall. `nicotine` is the canonical binary (see `nicotine.1`); this makes it explicit and silences the getExe eval warning.
-
-Tested on x86_64-linux: `nix build -f . nicotine-plus`, `result/bin/nicotine` runs.
-
-CC @klntsky @amadaluzia
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561015
-base-commit: 5e76f4bc7acca935e87849451c0f777fa20dcf6f
+ pkgs/by-name/ni/nicotine-plus/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/ni/nicotine-plus/package.nix b/pkgs/by-name/ni/nicotine-plus/package.nix
+index 0537bf623b92..85748cd40eb8 100644
+--- a/pkgs/by-name/ni/nicotine-plus/package.nix
++++ b/pkgs/by-name/ni/nicotine-plus/package.nix
+@@ -58,6 +58,7 @@ python3Packages.buildPythonApplication {
+   doCheck = false;
+   meta = {
+     description = "Graphical client for the SoulSeek peer-to-peer system";
++    mainProgram = "nicotine";
+     longDescription = ''
+       Nicotine+ aims to be a pleasant, free and open source (FOSS) alternative
+       to the official Soulseek client, providing additional functionality while
