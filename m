@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.62.0 -> 2.65.0
-Date: Sun, 06 Sep 2026 19:48:10 +0000
-Message-ID: <551712.c5561726527@nixpkgs.nixlore.dev>
-In-Reply-To: <551712@nixpkgs.nixlore.dev>
-References: <551712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-acp: 0.13.0 -> 1.10.0
+Date: Mon, 07 Sep 2026 09:32:29 +0000
+Message-ID: <551944.rc3948398126@nixpkgs.nixlore.dev>
+In-Reply-To: <551944.patch.1ccbd9922117@nixpkgs.nixlore.dev>
+References: <551944@nixpkgs.nixlore.dev> <551944.patch.1ccbd9922117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551712#issuecomment-5561726527
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551944#discussion_r3948398126
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560658
+> diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
+> @@ -1,74 +1,59 @@
+> [...]
+> -  };
+> -in
+> -rustPlatform.buildRustPackage (finalAttrs: {
+> +
+> +buildNpmPackage (finalAttrs: {
+>    pname = "codex-acp";
+> -  version = "0.13.0";
+> +  version = "1.7.0";
+
+The latest is already 1.10.0, let's bump it to that directly
