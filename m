@@ -1,36 +1,37 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule.goModules: enable strictDeps, __structuredAttrs
-Date: Sun, 06 Sep 2026 20:20:49 +0000
-Message-ID: <555294.c5561917073@nixpkgs.nixlore.dev>
-In-Reply-To: <555294@nixpkgs.nixlore.dev>
-References: <555294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio-server: 3.6.3 -> 3.7.0
+Date: Mon, 07 Sep 2026 02:59:25 +0000
+Message-ID: <555500.c5564413126@nixpkgs.nixlore.dev>
+In-Reply-To: <555500@nixpkgs.nixlore.dev>
+References: <555500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555294#issuecomment-5561917073
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555500#issuecomment-5564413126
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.0) · 006f36e005b2940bafbe81acd9daa6a5aaa916d9 → 61d84bfb97ce5751c1903bdfd9448d252ddbdf8a
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Expand this for a reproducible command.
+```sh
+npb --base 006f36e005b2940bafbe81acd9daa6a5aaa916d9 --head cfe9882e343806298ee667400b3ad2f95a06d614 --patch cfe9882e343806298ee667400b3ad2f95a06d614...61d84bfb97ce5751c1903bdfd9448d252ddbdf8a -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
 
-Command: `nixpkgs-review pr 555294`
-Commit: `765758113f52767d5b68023ede857faed65e1413`
+### `x86_64-linux`
 
----
-### `aarch64-darwin`
+✅ → ✅ · 1 package
+- `wealthfolio-server`
 
-  :white_check_mark: 10 packages built:
+### `aarch64-linux`
 
-- tests.fetchFromHuggingFace.rootDir
-- tests.fetchFromHuggingFace.simple
-- tests.fetchgit.prefetch-git-no-add-path
-- tests.go.goModules.cloudquery-modRoot
-- tests.go.goModules.mailhog-deleteVendor
-- tests.go.goModules.obs-cli-proxyVendor
-- tests.go.goModules.rdpgw-patch-go-sum
-- tests.go.goModules.scotty-modPostBuild
-- tests.go.goModules.snitch-env
-- tests.go.goModules.talosctl-overrideModAttrs
+✅ → ✅ · 1 package
+- `wealthfolio-server`
