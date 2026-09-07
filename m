@@ -1,10 +1,12 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] comaps: 2026.08.07-3 -> 2026.08.31-14
-Date: Mon, 07 Sep 2026 09:41:33 +0000
-Message-ID: <560818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] comaps: 2026.08.07-3 -> 2026.08.31-14
+Date: Mon, 07 Sep 2026 09:41:34 +0000
+Message-ID: <560818.patch.c028d391bd5f@nixpkgs.nixlore.dev>
+In-Reply-To: <560818@nixpkgs.nixlore.dev>
+References: <560818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560818/commits/c028d391bd5f061f7c3eb7ceae0ad97d11e6452a
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,51 @@ Content-Transfer-Encoding: 8bit
 
 https://codeberg.org/comaps/comaps/releases/tag/v2026.08.31-14
 Diff: https://codeberg.org/comaps/comaps/compare/v2026.08.07-3...v2026.08.31-14
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560818
-base-commit: 496ad958a0a2f2c1e55edff7a8a4e597da49e029
+ pkgs/by-name/co/comaps/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/co/comaps/package.nix b/pkgs/by-name/co/comaps/package.nix
+index c9f84ff47d06..151d30630f3e 100644
+--- a/pkgs/by-name/co/comaps/package.nix
++++ b/pkgs/by-name/co/comaps/package.nix
+@@ -38,18 +38,18 @@ let
+ 
+   # Update mapRev based on v field and mapSeries near the top in https://codeberg.org/comaps/comaps/src/branch/main/data/countries.txt
+   mapSeries = "2026.06.28";
+-  mapRev = 260714;
++  mapRev = 260830;
+ 
+   worldMap = fetchurl {
+     name = "World-${mapSeries}-${toString mapRev}.mwm";
+     url = "https://mapgen-fi-1.comaps.app/maps/${mapSeries}/${toString mapRev}/World.mwm";
+-    hash = "sha256-+EttNsix+9bB0/eOsPaxtZEfPDqQrj8qfZg2qDaLFVc=";
++    hash = "sha256-TcaGJK8xAkceA7wFsCrYt6euOnts0w7LZCKLFPnU3wM=";
+   };
+ 
+   worldCoasts = fetchurl {
+     name = "WorldCoasts-${mapSeries}-${toString mapRev}.mwm";
+     url = "https://mapgen-fi-1.comaps.app/maps/${mapSeries}/${toString mapRev}/WorldCoasts.mwm";
+-    hash = "sha256-MsXFqnoyQQTTJR1f8ihiqzCYuuRAVbRpoXfPPkVFa1E=";
++    hash = "sha256-pNb0cLGRN6YkliraL+DZyAPh+JJSM6vTzoejeKvi/oc=";
+   };
+ 
+   pythonEnv = python3.withPackages (
+@@ -60,7 +60,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "comaps";
+-  version = "2026.08.07-3";
++  version = "2026.08.31-14";
+ 
+   strictDeps = true;
+   __structuredAttrs = true;
+@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "comaps";
+     repo = "comaps";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ft7VYIMdg8IOl4gfm7Zg5EQjli0YDGuepwP1X9w2Sos=";
++    hash = "sha256-mnLvDuXCi7guw0vU3TnqmvvgB1l7mN/AKwtF/79LGd4=";
+     fetchSubmodules = true;
+   };
+ 
