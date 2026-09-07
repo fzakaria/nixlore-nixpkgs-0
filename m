@@ -1,31 +1,60 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/freshrss: fix assertion
-Date: Mon, 07 Sep 2026 17:53:48 +0000
-Message-ID: <560968.patch.b9ecb1d91aac@nixpkgs.nixlore.dev>
-In-Reply-To: <560968@nixpkgs.nixlore.dev>
-References: <560968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mediaharbor: drop unused typescript_7 from nativeBuildInputs
+Date: Mon, 07 Sep 2026 17:56:49 +0000
+Message-ID: <560969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560968/commits/b9ecb1d91aac229a357d2d8837a4cb3700df066c
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560969
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `<title>` content no longer includes a dot.
----
- nixos/tests/freshrss/none-auth.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+The `tsc` command runs through `npm run build:react`:
+https://github.com/MediaHarbor/mediaharbor/blob/v2.1.0/package.json#L7
 
-diff --git a/nixos/tests/freshrss/none-auth.nix b/nixos/tests/freshrss/none-auth.nix
-index b87da4522538..9dee23e90aa6 100644
---- a/nixos/tests/freshrss/none-auth.nix
-+++ b/nixos/tests/freshrss/none-auth.nix
-@@ -15,6 +15,6 @@
-     machine.wait_for_unit("multi-user.target")
-     machine.wait_for_open_port(80)
-     response = machine.succeed("curl --fail-with-body --silent http://localhost:80/i/")
--    assert '<title> · FreshRSS</title>' in response, "FreshRSS stream page didn't load successfully"
-+    assert '<title>FreshRSS</title>' in response, "FreshRSS stream page didn't load successfully"
-   '';
- }
+https://github.com/NixOS/nixpkgs/blob/d89242dbcdb5f94ae2d1bfdb43bc0c198c99e771/pkgs/by-name/me/mediaharbor/package.nix#L88-L90
+
+The dashboard opens even after this change.
+```bash
+> nix run .#mediaharbor
+```
+https://github.com/user-attachments/assets/06836cc5-2345-4c88-b675-fdb0e05e3985
+
+cc: @idkdontaskm3 @wegank
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux # See https://github.com/NixOS/nixpkgs/pull/560951
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560969
+base-commit: d2bb9335dd5f20f8922a17a4c8d4d3088a6f4b27
