@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eilmeldung: 1.7.3 -> 1.8.1
-Date: Mon, 07 Sep 2026 11:13:31 +0000
-Message-ID: <560547.merged.1788779611@nixpkgs.nixlore.dev>
-In-Reply-To: <560547@nixpkgs.nixlore.dev>
-References: <560547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stump: 0.1.6 -> 0.1.7
+Date: Mon, 07 Sep 2026 11:45:05 +0000
+Message-ID: <560307.c5570129595@nixpkgs.nixlore.dev>
+In-Reply-To: <560307@nixpkgs.nixlore.dev>
+References: <560307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560547
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560307#issuecomment-5570129595
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b8588b3c107bb7797c00c99779804d7d8b1b553e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560307 --package stump.tests`
+Commit: `7fa8acd2815477d4ad25c85c6b1526645753743f`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- stump.tests
