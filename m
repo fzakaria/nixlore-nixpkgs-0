@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomad_1_{9,10,11}: use buildGo126Module
-Date: Mon, 07 Sep 2026 20:30:52 +0000
-Message-ID: <558842.merged.1788813052@nixpkgs.nixlore.dev>
-In-Reply-To: <558842@nixpkgs.nixlore.dev>
-References: <558842@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: NixOS hwdb.bin
+Date: Mon, 07 Sep 2026 20:46:03 +0000
+Message-ID: <558933.c5575489033@nixpkgs.nixlore.dev>
+In-Reply-To: <558933@nixpkgs.nixlore.dev>
+References: <558933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558842
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558933#issuecomment-5575489033
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cf49eba8f1a69ce94c48d497181136a927c4e67.
+Closed by https://github.com/NixOS/nixpkgs/pull/558350
