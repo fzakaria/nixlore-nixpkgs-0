@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] edhm-ui: 3.0.70 -> 3.0.71
-Date: Mon, 07 Sep 2026 21:56:44 +0000
-Message-ID: <561052@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] edhm-ui: 3.0.70 -> 3.0.71
+Date: Mon, 07 Sep 2026 21:56:45 +0000
+Message-ID: <561052.patch.cbde58987a53@nixpkgs.nixlore.dev>
+In-Reply-To: <561052@nixpkgs.nixlore.dev>
+References: <561052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561052
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561052/commits/cbde58987a5309ea93183e0908313a22f0e087e1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #561037.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b50c7ee5dfa331135dacad4cbacfaba8830adefe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561052
-base-commit: 93108a538f079596c9a16c72cf03e9322782b6dd
+ pkgs/by-name/ed/edhm-ui/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
+index cfd0561164b6..3cdf18a1c09f 100644
+--- a/pkgs/by-name/ed/edhm-ui/package.nix
++++ b/pkgs/by-name/ed/edhm-ui/package.nix
+@@ -28,13 +28,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "edhm-ui";
+-  version = "3.0.70";
++  version = "3.0.71";
+ 
+   strictDeps = true;
+ 
+   src = fetchzip {
+     url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${finalAttrs.version}/edhm-ui-v3-linux-x64.zip";
+-    hash = "sha256-jAvUWrjQl8dmXxd99ONYqgdnPkzDQwdSEf8ar2nLEds=";
++    hash = "sha256-wMsP2VeSbo78II/tT5nBAvOIQc3lCBqy+l0F2r3ulEM=";
+   };
+ 
+   nativeBuildInputs = [
