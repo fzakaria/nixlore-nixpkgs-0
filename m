@@ -1,41 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libheif: 1.23.3 -> 1.23.4
-Date: Mon, 07 Sep 2026 21:57:11 +0000
-Message-ID: <561053.patch.be981eb01865@nixpkgs.nixlore.dev>
-In-Reply-To: <561053@nixpkgs.nixlore.dev>
-References: <561053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport staging-nixos-26.05] kernel updates for 2026-09-07
+Date: Mon, 07 Sep 2026 21:59:22 +0000
+Message-ID: <561047.merged.1788818362@nixpkgs.nixlore.dev>
+In-Reply-To: <561047@nixpkgs.nixlore.dev>
+References: <561047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561053/commits/be981eb0186597fd2d52f4d53925439768d8e1fc
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561047
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/strukturag/libheif/releases/tag/v1.23.4
----
- pkgs/by-name/li/libheif/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index edee50ffcab4..e8febed52bae 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libheif";
--  version = "1.23.3";
-+  version = "1.23.4";
- 
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cFEEauwgMekd4/xUpyPGqpJh82W4LRyl6PdMvOFWoLA=";
-+    hash = "sha256-bxN3YB/nKjrsHa/dM3sTAnWR+wOHk5a6ku6NF+8moQ0=";
-   };
- 
-   nativeBuildInputs = [
+Merged into staging-nixos-26.05 as fad547a605b42c22f097115e9e2e53ad1b771261.
