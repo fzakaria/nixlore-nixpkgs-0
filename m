@@ -1,37 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clojure: 1.12.5.1664 -> 1.12.6.1673
-Date: Mon, 07 Sep 2026 05:41:07 +0000
-Message-ID: <560771.patch.20b780754817@nixpkgs.nixlore.dev>
-In-Reply-To: <560771@nixpkgs.nixlore.dev>
-References: <560771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] claude-code: 2.1.260 -> 2.1.263
+Date: Mon, 07 Sep 2026 05:43:43 +0000
+Message-ID: <560772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560771/commits/20b780754817306a6d2eab68bb110184abdea397
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560772
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clojure/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Prepared with the assistance of Claude Code (Claude Opus 5). Version and hash bumps were produced by the standard maintainers/scripts/update.nix script.
 
-diff --git a/pkgs/by-name/cl/clojure/package.nix b/pkgs/by-name/cl/clojure/package.nix
-index b5d03bf08e1d..77df2719d057 100644
---- a/pkgs/by-name/cl/clojure/package.nix
-+++ b/pkgs/by-name/cl/clojure/package.nix
-@@ -15,12 +15,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "clojure";
--  version = "1.12.5.1664";
-+  version = "1.12.6.1673";
- 
-   src = fetchurl {
-     # https://github.com/clojure/brew-install/releases
-     url = "https://github.com/clojure/brew-install/releases/download/${finalAttrs.version}/clojure-tools-${finalAttrs.version}.tar.gz";
--    hash = "sha256-d91oaJSAdK3Mk+g6eW+OjxWhqSvLG5AC1xX9IhDkdvM=";
-+    hash = "sha256-/pGUhY511a8TwuKv+S1xBnTVvFEF8rQvkKfZTYLsAjw=";
-   };
- 
-   nativeBuildInputs = [
+Updates `claude-code` and the `anthropic.claude-code` VS Code extension from 2.1.260 to 2.1.263. All three extension architecture hashes were refreshed by the updater.
+
+Changelog: https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+https://claude.ai/code/session_015nfXNQUMoz9ZTy9zaQp6hW
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560772
+base-commit: 8a08ddab64a0db2d9c08961f2e474e5da22b843f
