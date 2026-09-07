@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookorbit: 2.8.1 -> 2.9.0
-Date: Mon, 07 Sep 2026 19:49:21 +0000
-Message-ID: <560883.merged.1788810561@nixpkgs.nixlore.dev>
-In-Reply-To: <560883@nixpkgs.nixlore.dev>
-References: <560883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker-sbx: 0.39.0 -> 0.42.0
+Date: Mon, 07 Sep 2026 19:49:38 +0000
+Message-ID: <561002.r5134913928@nixpkgs.nixlore.dev>
+In-Reply-To: <561002@nixpkgs.nixlore.dev>
+References: <561002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560883
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561002#pullrequestreview-5134913928
+X-GitHub-Login: Skyb0rg007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5d31019dd5b901613a16d051d943e0f42f74049.
+Changes requested.
+
+docker-sbx 0.42.0 released 11 hours ago; r-ryantm runs every 7 days and will pick this up on the 11th, which will give more time for everyone to make sure it works properly.
