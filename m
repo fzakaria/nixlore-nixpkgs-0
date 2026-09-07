@@ -1,23 +1,35 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sshwifty: 0.4.8-beta-release -> 0.4.10-beta-release
-Date: Mon, 07 Sep 2026 23:01:47 +0000
-Message-ID: <559841.rc3953015977@nixpkgs.nixlore.dev>
-In-Reply-To: <559841.patch.43cf524ec987@nixpkgs.nixlore.dev>
-References: <559841@nixpkgs.nixlore.dev> <559841.patch.43cf524ec987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] but: init at 0.22.3
+Date: Mon, 07 Sep 2026 23:53:18 +0000
+Message-ID: <559701.rc3953223928@nixpkgs.nixlore.dev>
+In-Reply-To: <559701.patch.d1cbcea1d619@nixpkgs.nixlore.dev>
+References: <559701@nixpkgs.nixlore.dev> <559701.patch.d1cbcea1d619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559841#discussion_r3953015977
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559701#discussion_r3953223928
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ss/sshwifty/package.nix b/pkgs/by-name/ss/sshwifty/package.nix
-> @@ -9,15 +9,15 @@
->    nixosTests,
->    nix-update-script,
->  }:
-> -buildGoModule (finalAttrs: {
-> +buildGoLatestModule (finalAttrs: {
+> diff --git a/pkgs/by-name/bu/but/package.nix b/pkgs/by-name/bu/but/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +    ];
+> +  };
+> +
+> +  meta = {
+> +    description = "GitButler CLI for virtual branches and stacked diffs";
+> +    homepage = "https://gitbutler.com";
+> +    changelog = "https://github.com/gitbutlerapp/gitbutler/releases/tag/release/${finalAttrs.version}";
+> +    license = lib.licenses.fsl11Mit;
 
-TIL, but it seems use of it in nixpkgs requires a justification https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/go/README.md#go-toolchainbuilder-upgrade-policy
+```suggestion
+    license = 
+      with lib.licenses;
+      OR [
+        fsl11Mit
+        mit
+      ];
+```
+Correct if I'm wrong, but it looks like this project has been out for 2+ years, so it can be distributed under the MIT license ([source](https://spdx.github.io/license-list-data/FSL-1.1-MIT.html)), which is important in this case because the FSL-1.1-MIT license is considered unfree, but MIT is free.
