@@ -1,42 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop: 8.25.0 -> 8.26.0
-Date: Mon, 07 Sep 2026 23:46:45 +0000
-Message-ID: <561024.c5576880091@nixpkgs.nixlore.dev>
-In-Reply-To: <561024@nixpkgs.nixlore.dev>
-References: <561024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] imagemagick: 7.1.2-30 -> 7.1.2-31
+Date: Mon, 07 Sep 2026 23:48:01 +0000
+Message-ID: <560913.merged.1788824881@nixpkgs.nixlore.dev>
+In-Reply-To: <560913@nixpkgs.nixlore.dev>
+References: <560913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561024#issuecomment-5576880091
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560913
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
-
-Command: `nixpkgs-review pr 561024`
-Commit: [`d48ffd518ad0c6798359cead0fc72cb40e77b75b`](https://github.com/NixOS/nixpkgs/commit/d48ffd518ad0c6798359cead0fc72cb40e77b75b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d48ffd518ad0c6798359cead0fc72cb40e77b75b..pull/561024/head))
-Merge: [`9cdf675aafba5952f853948e2853654d952f425c`](https://github.com/NixOS/nixpkgs/commit/9cdf675aafba5952f853948e2853654d952f425c)
-
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/34168778218/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- signal-desktop
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- signal-desktop
+Merged into staging-26.05 as ea2d53308f620ab0212dab56a25f4ee35b7b34db.
