@@ -1,15 +1,17 @@
-From: "code-instable" <code-instable@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-08-28
-Date: Mon, 07 Sep 2026 11:00:50 +0000
-Message-ID: <557342.c5569621347@nixpkgs.nixlore.dev>
-In-Reply-To: <557342@nixpkgs.nixlore.dev>
-References: <557342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
+Date: Mon, 07 Sep 2026 14:25:38 +0000
+Message-ID: <557438.r5133076935@nixpkgs.nixlore.dev>
+In-Reply-To: <557438@nixpkgs.nixlore.dev>
+References: <557438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557342#issuecomment-5569621347
-X-GitHub-Login: code-instable
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#pullrequestreview-5133076935
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-anything blocking approval ?
+Approved.
+
+Reviewed-by: undefined-landmark <undefined-landmark@users.noreply.github.com>
