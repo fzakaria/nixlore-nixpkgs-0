@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.8.6 -> 2026.9.0
-Date: Mon, 07 Sep 2026 09:01:10 +0000
-Message-ID: <559811.c5568116176@nixpkgs.nixlore.dev>
-In-Reply-To: <559811@nixpkgs.nixlore.dev>
-References: <559811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2026.8.0 -> 2026.9.0
+Date: Mon, 07 Sep 2026 09:01:11 +0000
+Message-ID: <559989.c5568116362@nixpkgs.nixlore.dev>
+In-Reply-To: <559989@nixpkgs.nixlore.dev>
+References: <559989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559811#issuecomment-5568116176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559989#issuecomment-5568116362
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
