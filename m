@@ -1,55 +1,60 @@
 From: "Xesxen" <wouter@xesxen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] perlPackages.ZonemasterCLI: 8.0.1 -> 8.0.2
-Date: Mon, 07 Sep 2026 15:51:54 +0000
-Message-ID: <560923.patch.136723a25209@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] perlPackages.ZonemasterEngine: 8.1.1 -> 9.0.0
+Date: Mon, 07 Sep 2026 15:51:55 +0000
+Message-ID: <560923.patch.523e0b60a950@nixpkgs.nixlore.dev>
 In-Reply-To: <560923@nixpkgs.nixlore.dev>
 References: <560923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560923/commits/136723a252098508138cbdf4d1f67bcf0ea3b41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560923/commits/523e0b60a950aa663f3f5da26a303c326d83051f
 X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0677fbc79dff..272f155044e7 100644
+index 272f155044e7..7867bf80b696 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -39639,11 +39639,18 @@ with self;
+@@ -39680,10 +39680,10 @@ with self;
  
-   ZonemasterCLI = buildPerlPackage {
-     pname = "Zonemaster-CLI";
--    version = "8.0.1";
-+    version = "8.0.2";
+   ZonemasterEngine = buildPerlPackage {
+     pname = "Zonemaster-Engine";
+-    version = "8.1.1";
++    version = "9.0.0";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-CLI-v8.0.1.tar.gz";
--      hash = "sha256-QLUza9M72r/q1W+uhG5pn6YWz7dDJQ0rIq3NyDVUtjU=";
-+      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-CLI-v8.0.2.tar.gz";
-+      hash = "sha256-Y9XorsQS7NFjaxv+/maPQM3hlPdo7ODDZWkQZJkgxgU=";
+-      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-Engine-v8.1.1.tar.gz";
+-      hash = "sha256-QlQQ+saL++8A1MW9dqMRzDNH6cydyQl9HB3cXanudGI=";
++      url = "mirror://cpan/authors/id/Z/ZN/ZNMSTR/Zonemaster-Engine-v9.0.0.tar.gz";
++      hash = "sha256-9J07VHNQF3AQA/9VeaVjcIZbZyB3wu/yoDDUT0HJgFU=";
      };
-+    postPatch = ''
-+      # 8.0.2 removed the fixture packets in t/usage.normal.data. This breaks in Nix's isolated environment.
-+      substituteInPlace t/usage.t \
-+        --replace-fail \
-+          'qr{NOTICE .* WARNING .* ERROR}msx' \
-+          'qr{NOTICE .* WARNING}msx'
-+    '';
      buildInputs = [
-       JSONValidator
-       TestDifferences
-@@ -39652,9 +39659,8 @@ with self;
+       LocalePO
+@@ -39696,6 +39696,7 @@ with self;
+       TestPod
      ];
      propagatedBuildInputs = [
-       JSONXS
--      MooseXGetopt
++      CBORXS
+       ClassAccessor
+       Clone
+       EmailValid
+@@ -39711,13 +39712,12 @@ with self;
        NetIPXS
--      TextReflow
-+      Readonly
-       TryTiny
-       ZonemasterEngine
-       ZonemasterLDNS
+       Readonly
+       TextCSV
+-      ZonemasterLDNS
+       YAMLLibYAML
++      ZonemasterLDNS
+       libintl-perl
+     ];
+-
+     meta = {
+-      description = "Tool to check the quality of a DNS zone";
++      description = "A tool to check the quality of a DNS zone";
+       license = lib.licenses.bsd3;
+     };
+   };
