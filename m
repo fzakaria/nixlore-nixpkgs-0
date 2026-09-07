@@ -1,75 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] esptool: 5.3.1 -> 5.4.0
-Date: Mon, 07 Sep 2026 20:01:26 +0000
-Message-ID: <561006.patch.266625e650c0@nixpkgs.nixlore.dev>
-In-Reply-To: <561006@nixpkgs.nixlore.dev>
-References: <561006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotenvx: 2.22.0 -> 2.23.0
+Date: Mon, 07 Sep 2026 20:03:25 +0000
+Message-ID: <560692.c5575166645@nixpkgs.nixlore.dev>
+In-Reply-To: <560692@nixpkgs.nixlore.dev>
+References: <560692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561006/commits/266625e650c04ade0b615736d598e2fbf0c1220d
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560692#issuecomment-5575166645
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/espressif/esptool/compare/v5.3.1...v5.4.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/espressif/esptool/blob/v5.4.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 560692`
+Commit: [`530958c60125981035cf99d77a9925eff7932e68`](https://github.com/NixOS/nixpkgs/commit/530958c60125981035cf99d77a9925eff7932e68) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/530958c60125981035cf99d77a9925eff7932e68..pull/560692/head))
+Merge: [`dd581e9f371634ef095212fcb71733456d153128`](https://github.com/NixOS/nixpkgs/commit/dd581e9f371634ef095212fcb71733456d153128)
+
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/34157637617/attempts/1
+
 ---
- pkgs/by-name/es/esptool/package.nix | 30 +++++++++++++++++------------
- 1 file changed, 18 insertions(+), 12 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/es/esptool/package.nix b/pkgs/by-name/es/esptool/package.nix
-index a431be78c64f..c060967da07d 100644
---- a/pkgs/by-name/es/esptool/package.nix
-+++ b/pkgs/by-name/es/esptool/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "esptool";
--  version = "5.3.1";
-+  version = "5.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "espressif";
-     repo = "esptool";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oHQ6rkMnzvjtP/dg+tyc7Dw+D/WuWDqRwqePKBBnjCw=";
-+    hash = "sha256-oQdRwPQvIqK9m5h1Tah+1ltSHD4KQ4xf1rTXDhxv2+o=";
-   };
- 
-   postPatch = ''
-@@ -30,16 +30,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     setuptools
-   ];
- 
--  dependencies = with python3Packages; [
--    bitstring
--    click
--    cryptography
--    intelhex
--    pyserial
--    pyyaml
--    reedsolo
--    rich-click
--  ];
-+  dependencies =
-+    with python3Packages;
-+    [
-+      bitstring
-+      click
-+      cryptography
-+      esp-pylib
-+      intelhex
-+      pyserial
-+      pyyaml
-+      reedsolo
-+      rich-click
-+    ]
-+    ++ esp-pylib.optional-dependencies.cli
-+    ++ esp-pylib.optional-dependencies.ide
-+    ++ esp-pylib.optional-dependencies.serial;
- 
-   optional-dependencies = with python3Packages; {
-     hsm = [ python-pkcs11 ];
+- dotenvx
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- dotenvx
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- dotenvx
