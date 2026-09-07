@@ -1,93 +1,107 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] metabase: 0.59.2 -> 0.63.5
-Date: Mon, 07 Sep 2026 14:39:04 +0000
-Message-ID: <560904.c5572232341@nixpkgs.nixlore.dev>
-In-Reply-To: <560904@nixpkgs.nixlore.dev>
-References: <560904@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsCuda.ceres-solver
+Date: Mon, 07 Sep 2026 14:42:55 +0000
+Message-ID: <560909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560904#issuecomment-5572232341
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560909
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#560904](https://github.com/NixOS/nixpkgs/pull/560904)
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 560904`
-Commit: [`fc65fcdf491b6411abbfe5b8f2aec5d84ba3a399`](https://github.com/NixOS/nixpkgs/commit/fc65fcdf491b6411abbfe5b8f2aec5d84ba3a399) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc65fcdf491b6411abbfe5b8f2aec5d84ba3a399..pull/560904/head))
-Merge: [`f97a47c1229f279af4c778e30e22e936c824b0cb`](https://github.com/NixOS/nixpkgs/commit/f97a47c1229f279af4c778e30e22e936c824b0cb)
+### Steps to reproduce
 
-Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/34133458511/attempts/1
+`nix-build -A pkgsCuda.ceres-solver`
 
-Download packages from cache:
+### Can Hydra reproduce this build failure?
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/w8rkap6r35hlb1332k3kcb4wz5irfby3-metabase-0.63.5
+Hydra doesn’t try to build the package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+In file included from /nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/SuiteSparseQR.hpp:23,
+                 from /build/ceres-solver-2.2.0/internal/ceres/suitesparse.h:46,
+                 from /build/ceres-solver-2.2.0/internal/ceres/dynamic_sparse_normal_cholesky_solver.cc:45:
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:937:39: error: 'cublasHandle_t' does not name a type
+  937 |         #define CHOLMOD_CUBLAS_HANDLE cublasHandle_t
+      |                                       ^~~~~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:947:5: note: in expansion of macro 'CHOLMOD_CUBLAS_HANDLE'
+  947 |     CHOLMOD_CUBLAS_HANDLE cublasHandle ;
+      |     ^~~~~~~~~~~~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:938:39: error: 'cudaStream_t' does not name a type
+  938 |         #define CHOLMOD_CUDASTREAM    cudaStream_t
+      |                                       ^~~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:950:5: note: in expansion of macro 'CHOLMOD_CUDASTREAM'
+  950 |     CHOLMOD_CUDASTREAM  gpuStream [CHOLMOD_HOST_SUPERNODE_BUFFERS] ;
+      |     ^~~~~~~~~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:939:39: error: 'cudaEvent_t' does not name a type
+  939 |         #define CHOLMOD_CUDAEVENT     cudaEvent_t
+      |                                       ^~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:952:5: note: in expansion of macro 'CHOLMOD_CUDAEVENT'
+  952 |     CHOLMOD_CUDAEVENT   cublasEventPotrf [3] ;
+      |     ^~~~~~~~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:939:39: error: 'cudaEvent_t' does not name a type
+  939 |         #define CHOLMOD_CUDAEVENT     cudaEvent_t
+      |                                       ^~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:953:5: note: in expansion of macro 'CHOLMOD_CUDAEVENT'
+  953 |     CHOLMOD_CUDAEVENT   updateCKernelsComplete ;
+      |     ^~~~~~~~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:939:39: error: 'cudaEvent_t' does not name a type
+  939 |         #define CHOLMOD_CUDAEVENT     cudaEvent_t
+      |                                       ^~~~~~~~~~~
+/nix/store/l1r4n70gjd26f7chxcc4xybg4jqh7r2k-suitesparse-7.10.0-dev/include/suitesparse/cholmod.h:954:5: note: in expansion of macro 'CHOLMOD_CUDAEVENT'
+  954 |     CHOLMOD_CUDAEVENT   updateCBuffersFree [CHOLMOD_HOST_SUPERNODE_BUFFERS] ;
+      |     ^~~~~~~~~~~~~~~~~
+make[2]: *** [internal/ceres/CMakeFiles/ceres_internal.dir/build.make:1241: internal/ceres/CMakeFiles/ceres_internal.dir/dynamic_sparse_normal_cholesky_solver.cc.o] Error 1
+make[2]: *** [internal/ceres/CMakeFiles/ceres_internal.dir/build.make:1031: internal/ceres/CMakeFiles/ceres_internal.dir/covariance_impl.cc.o] Error 1
+make[1]: *** [CMakeFiles/Makefile2:324: internal/ceres/CMakeFiles/ceres_internal.dir/all] Error 2
+make: *** [Makefile:146: all] Error 2
 ```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/5cgb8d9fpfs5n0xf9hqc1qhih05kv7v2-metabase-0.63.5
-```
-- `x86_64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/d0g4sim9khz0nr3ayp93519pr0cw8cgz-metabase-0.63.5
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://builds.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    builds.cachix.org-1:628RFN/JZH6b09pwud65gIAvYg9oGIEGIqNPy8cDRU4=
-  ' \
-  /nix/store/sgrbawj7q0xsg56j2vpjz1nx89iwxc42-metabase-0.63.5
-```
----
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+### Additional context
 
-- metabase
+Seems to be broken by https://github.com/NixOS/nixpkgs/pull/503891
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.48, NixOS, 26.11 (Zokor), 26.11.20260826.9fbb54b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+
+### Notify maintainers
+
+@giogadi 
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- metabase
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- metabase
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- metabase
+GitHub: https://github.com/NixOS/nixpkgs/issues/560909
