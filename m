@@ -1,15 +1,15 @@
-From: "joschi" <joschi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.39.0 -> 0.42.0
-Date: Mon, 07 Sep 2026 19:50:57 +0000
-Message-ID: <561002.closed.1788810657@nixpkgs.nixlore.dev>
-In-Reply-To: <561002@nixpkgs.nixlore.dev>
-References: <561002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-maps-routing: 0.11.0 -> 0.11.1
+Date: Mon, 07 Sep 2026 19:51:09 +0000
+Message-ID: <560998.merged.1788810669@nixpkgs.nixlore.dev>
+In-Reply-To: <560998@nixpkgs.nixlore.dev>
+References: <560998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561002
-X-GitHub-Login: joschi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560998
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as e4ef921eee473730f6b0a4c346b3d5d5b8d5d75a.
