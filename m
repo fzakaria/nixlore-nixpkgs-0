@@ -1,38 +1,38 @@
 From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_12/18]_yaziPlugins.piper:_0-unstable-2026-08-18_?= =?utf-8?q?=E2=86=92_0-unstable-2026-09-01?=
-Date: Mon, 07 Sep 2026 08:14:29 +0000
-Message-ID: <560797.patch.ea238a605279@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_13/18]_yaziPlugins.smart-enter:_0-unstable-2025-06-18_?= =?utf-8?q?=E2=86=92_0-unstable-2026-09-01?=
+Date: Mon, 07 Sep 2026 08:14:30 +0000
+Message-ID: <560797.patch.f25e6af294ab@nixpkgs.nixlore.dev>
 In-Reply-To: <560797@nixpkgs.nixlore.dev>
 References: <560797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560797/commits/ea238a60527930388bb4f0aa94fc9e124920e922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560797/commits/f25e6af294ab5cad3f1e03017ab82c4d56a2613b
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/yazi-rs/plugins/compare/6af9bf23be808db4a86e89d2fc32d488dcafdd34...4dc7f1b6458c2578f4494f10d468c68c1082214f
+Compare: https://github.com/yazi-rs/plugins/compare/86d28e4fb4f25f36cc501b8cb0badb37a6b14263...4dc7f1b6458c2578f4494f10d468c68c1082214f
 ---
- pkgs/by-name/ya/yazi/plugins/piper/default.nix | 6 +++---
+ pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/piper/default.nix b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
-index d626e6af9309..aa449ab9b80f 100644
---- a/pkgs/by-name/ya/yazi/plugins/piper/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/piper/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix b/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
+index 5ed0a25ff33e..f5ba9f98b149 100644
+--- a/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
 @@ -5,13 +5,13 @@
  }:
  mkYaziPlugin {
-   pname = "piper.yazi";
--  version = "0-unstable-2026-08-18";
+   pname = "smart-enter.yazi";
+-  version = "0-unstable-2025-06-18";
 +  version = "0-unstable-2026-09-01";
  
    src = fetchFromGitHub {
      owner = "yazi-rs";
      repo = "plugins";
--    rev = "6af9bf23be808db4a86e89d2fc32d488dcafdd34";
--    hash = "sha256-LzIM/X2+/KLo/TO7XhFEBtgkzP7g5O98haOUb1wUCdU=";
+-    rev = "86d28e4fb4f25f36cc501b8cb0badb37a6b14263";
+-    hash = "sha256-m/gJTDm0cVkIdcQ1ZJliPqBhNKoCW1FciLkuq7D1mxo=";
 +    rev = "4dc7f1b6458c2578f4494f10d468c68c1082214f";
 +    hash = "sha256-BSAOkL4H4LVMbTRFv4kzGGRpLgtKkfNTEsDH2EQ219Q=";
    };
