@@ -1,53 +1,49 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.dbus-python-client-gen: modernize
-Date: Mon, 07 Sep 2026 12:04:12 +0000
-Message-ID: <560866.patch.2726b502e6fd@nixpkgs.nixlore.dev>
-In-Reply-To: <560866@nixpkgs.nixlore.dev>
-References: <560866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.daemonocle: migrate to pyproject
+Date: Mon, 07 Sep 2026 12:05:18 +0000
+Message-ID: <560867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560866/commits/2726b502e6fdaaa018b5d5f4521ac97adbd98792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560867
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dbus-python-client-gen/default.nix  | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+As part of #515974
 
-diff --git a/pkgs/development/python-modules/dbus-python-client-gen/default.nix b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-index 413c5bab8324..7cba9920bc4c 100644
---- a/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-+++ b/pkgs/development/python-modules/dbus-python-client-gen/default.nix
-@@ -8,15 +8,17 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "dbus-python-client-gen";
-   version = "0.8.4";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "stratis-storage";
-     repo = "dbus-python-client-gen";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-nmF6fdUgr7ACK7Pvy3ikc0Xjzfh6iTYNLc+rAf9I9Mg=";
-   };
- 
-@@ -34,8 +36,8 @@ buildPythonPackage rec {
-   meta = {
-     description = "Python library for generating dbus-python client code";
-     homepage = "https://github.com/stratis-storage/dbus-python-client-gen";
--    changelog = "https://github.com/stratis-storage/dbus-python-client-gen/blob/v${version}/CHANGES.txt";
-+    changelog = "https://github.com/stratis-storage/dbus-python-client-gen/blob/v${finalAttrs.version}/CHANGES.txt";
-     license = lib.licenses.mpl20;
-     maintainers = with lib.maintainers; [ nickcao ];
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560867
+base-commit: db5580b10d91fb53b6d167e6160ede9fda315a73
