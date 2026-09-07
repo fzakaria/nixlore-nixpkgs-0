@@ -1,15 +1,38 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "Arthur-Ficial" <Arthur-Ficial@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-proxy: 1.0.2 -> 1.0.3
-Date: Mon, 07 Sep 2026 16:02:42 +0000
-Message-ID: <560716.c5573162893@nixpkgs.nixlore.dev>
-In-Reply-To: <560716@nixpkgs.nixlore.dev>
-References: <560716@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfel-llm: 1.9.1 -> 1.10.0
+Date: Mon, 07 Sep 2026 16:04:06 +0000
+Message-ID: <560928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560716#issuecomment-5573162893
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560928
+X-GitHub-Login: Arthur-Ficial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bumps apfel-llm `1.9.1` -> `1.10.0`.
+
+Release notes: https://github.com/Arthur-Ficial/apfel/releases/tag/v1.10.0
+
+Opened by the package maintainer (I maintain apfel-llm). r-ryantm cannot auto-update this package: it is `meta.platforms = [ "aarch64-darwin" ]` only, so the bot's x86_64-linux worker refuses to evaluate it and never opens a PR (its log: https://nixpkgs-update-logs.nix-community.org/apfel-llm/ - "Refusing to evaluate ... hostPlatform.system = x86_64-linux"). The merge bot's "opened by r-ryantm or a committer" precondition is therefore unsatisfiable here, so a committer merge is appreciated whenever one has a moment. Only `pkgs/by-name` is touched.
+
+## Things done
+
+- Built on platform:
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (`./result/bin/apfel --version` -> `apfel v1.10.0`, via `versionCheckHook`)
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy] (disclosure below).
+
+## Automation/AI disclosure
+
+The version + SRI-hash bump is produced by a deterministic update script equivalent to this package's `passthru.updateScript` (`nix-update-script`) and yields the identical diff - exempt as standard update-script automation. It was build-verified on aarch64-darwin before opening (`nix-build -A apfel-llm`). This PR was opened by the apfel project's release automation and the PR summary was assisted by an AI agent (Claude Code, Claude Opus 4.8); the package maintainer is the responsible person in the loop and is accountable for this change.
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560928
+base-commit: 93b565316f437a98480dcd0d1e9e986cb554100e
