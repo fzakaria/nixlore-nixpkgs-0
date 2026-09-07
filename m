@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstPackages: sync with Typst Universe as of 2026-08-28
-Date: Mon, 07 Sep 2026 22:06:03 +0000
-Message-ID: <557342.merged.1788818763@nixpkgs.nixlore.dev>
-In-Reply-To: <557342@nixpkgs.nixlore.dev>
-References: <557342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] pgschema: init at 1.12.3
+Date: Mon, 07 Sep 2026 22:22:39 +0000
+Message-ID: <557064.r5135527142@nixpkgs.nixlore.dev>
+In-Reply-To: <557064@nixpkgs.nixlore.dev>
+References: <557064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557342
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557064#pullrequestreview-5135527142
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25d7a7f657be3e55c04ee64047eaff6eaf68e683.
+Approved.
+
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
