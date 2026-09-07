@@ -1,47 +1,167 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] staging-nixos-26.05 merge for 2026-09-07
-Date: Mon, 07 Sep 2026 21:09:21 +0000
-Message-ID: <561036@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/49] nixos/tests/containers-nested: test with and without nix
+Date: Mon, 07 Sep 2026 21:09:22 +0000
+Message-ID: <561035.patch.2ee9543838a7@nixpkgs.nixlore.dev>
+In-Reply-To: <561035@nixpkgs.nixlore.dev>
+References: <561035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561035/commits/2ee9543838a7d7fcd0a074eeb7f90875958f30ec
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+By disabling nix in the other test cases, we'd lose coverage of the
+with-nix configuration.
+As most tests don't need nix anyway, I've picked this one to parameterize,
+because it seems to be the most interesting one for it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561036
-base-commit: 93108a538f079596c9a16c72cf03e9322782b6dd
+ nixos/tests/all-tests.nix         |  4 ++
+ nixos/tests/containers-nested.nix | 98 ++++++++++++++++++++++++++++---
+ 2 files changed, 95 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 86c05598be91..0b7ae4933790 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -442,6 +442,10 @@ in
+   containers-macvlans = runTest ./containers-macvlans.nix;
+   containers-names = runTest ./containers-names.nix;
+   containers-nested = runTest ./containers-nested.nix;
++  containers-nested-nix = runTest {
++    imports = [ ./containers-nested.nix ];
++    params.nix = true;
++  };
+   containers-physical_interfaces = runTest ./containers-physical_interfaces.nix;
+   containers-portforward = runTest ./containers-portforward.nix;
+   containers-reloadable = runTest ./containers-reloadable.nix;
+diff --git a/nixos/tests/containers-nested.nix b/nixos/tests/containers-nested.nix
+index 363332dc5853..b359a6bb365c 100644
+--- a/nixos/tests/containers-nested.nix
++++ b/nixos/tests/containers-nested.nix
+@@ -1,27 +1,54 @@
+ # Test for NixOS' container nesting.
+ 
+-{ pkgs, ... }:
+ {
+-  name = "nested";
++  lib,
++  pkgs,
++  config,
++  ...
++}:
++let
++  system = config.nodes.machine.nixpkgs.hostPlatform.system;
++in
++{
++  options = {
++    params.nix = lib.mkOption {
++      description = "Whether to enable nix on host and containers - we test both variants";
++      type = lib.types.bool;
++      default = false; # In line with all-tests.nix / tag(no-nix-by-default)
++    };
++  };
++  config.name = "nested";
+ 
+-  meta = with pkgs.lib.maintainers; {
++  config.meta = with pkgs.lib.maintainers; {
+     maintainers = [ sorki ];
+   };
+ 
+-  nodes.machine =
++  config.nodes.machine =
+     { lib, ... }:
+     let
+       makeNested = subConf: {
++        # NOTE: outer container is also called "nested"!
+         containers.nested = {
+           autoStart = true;
+           privateNetwork = true;
+-          config = subConf;
++          config = {
++            imports = [ subConf ];
++            nix.enable = config.params.nix;
++            nix.settings.substitute = false;
++          };
+         };
++        # host or level 1
++        nix.enable = config.params.nix;
+       };
+     in
+-    makeNested (makeNested { });
++    {
++      imports = [
++        (makeNested (makeNested { }))
++      ];
++      nix.settings.substitute = false;
++    };
+ 
+-  testScript = ''
++  config.testScript = ''
+     machine.start()
+     machine.wait_for_unit("container@nested.service")
+     machine.succeed("systemd-run --pty --machine=nested -- machinectl list | grep nested")
+@@ -30,5 +57,62 @@
+             "systemd-run --pty --machine=nested -- systemd-run --pty --machine=nested -- systemctl status"
+         )
+     )
++
++    ${lib.optionalString config.params.nix ''
++      def check_path(path):
++          # result is available on host
++          machine.succeed(f"""
++            stat {path}
++          """)
++          # result is available on container
++          # invocation by absolute path because systemd-run is quite minimal
++          machine.succeed(f"""
++            systemd-run --machine=nested --pipe --wait -- /run/current-system/sw/bin/stat {path}
++          """)
++          # result is available on nested container
++          machine.succeed(f"""
++            systemd-run --machine=nested --pipe --wait  -- systemd-run --machine=nested --pipe --wait -- /run/current-system/sw/bin/stat {path}
++          """)
++
++      with subtest("nix store sharing"):
++          with subtest("built on host"):
++              build = machine.succeed("""
++                nix-build --expr 'derivation {
++                  name = "buildprobe-0";
++                  system = "${system}";
++                  builder = "/bin/sh";
++                  args = [ "-c" "echo ok 0 >$out" ];
++                }'
++              """)
++              check_path(build)
++
++          with subtest("built on container layer 1"):
++              build = machine.succeed("""
++                systemd-run --machine=nested --pipe --wait -- \
++                  /bin/sh -l -c 'exec $0 "$@"' \
++                  /run/current-system/sw/bin/nix-build --expr 'derivation {
++                    name = "buildprobe-1";
++                    system = "${system}";
++                    builder = "/bin/sh";
++                    args = [ "-c" "echo ok 1 >$out" ];
++                  }'
++              """)
++              check_path(build)
++
++          with subtest("built on container layer 2"):
++              build = machine.succeed("""
++                systemd-run --machine=nested --pipe --wait -- \
++                  systemd-run --machine=nested --pipe --wait -- \
++                  /bin/sh -l -c 'exec $0 "$@"' \
++                  /run/current-system/sw/bin/nix-build --expr 'derivation {
++                    name = "buildprobe-2";
++                    system = "${system}";
++                    builder = "/bin/sh";
++                    args = [ "-c" "echo ok 2 >$out" ];
++                  }'
++              """)
++              check_path(build)
++
++    ''}
+   '';
+ }
