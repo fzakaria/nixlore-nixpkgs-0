@@ -1,17 +1,15 @@
-From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upbrr: init at 0.4.0
-Date: Mon, 07 Sep 2026 14:25:38 +0000
-Message-ID: <557438.r5133076935@nixpkgs.nixlore.dev>
-In-Reply-To: <557438@nixpkgs.nixlore.dev>
-References: <557438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] camunda-modeler: 5.50.1 -> 5.51.0
+Date: Mon, 07 Sep 2026 15:24:20 +0000
+Message-ID: <557434.c5572760184@nixpkgs.nixlore.dev>
+In-Reply-To: <557434@nixpkgs.nixlore.dev>
+References: <557434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557438#pullrequestreview-5133076935
-X-GitHub-Login: undefined-landmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557434#issuecomment-5572760184
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: undefined-landmark <undefined-landmark@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
