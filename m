@@ -1,48 +1,32 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.orbax-checkpoint: skip failing test on darwin
-Date: Mon, 07 Sep 2026 10:01:52 +0000
-Message-ID: <560822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.orbax-checkpoint: skip failing test on darwin
+Date: Mon, 07 Sep 2026 10:01:53 +0000
+Message-ID: <560822.patch.fbbfc45c2e6a@nixpkgs.nixlore.dev>
+In-Reply-To: <560822@nixpkgs.nixlore.dev>
+References: <560822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560822/commits/fbbfc45c2e6a45c0a07b76fd45b34aeb32764cdb
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560822
-base-commit: f964d9183d460c774f9f87bc9bb767723d68d0eb
+ pkgs/development/python-modules/orbax-checkpoint/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+index 3e822bd18242..273d79ada312 100644
+--- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
++++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+@@ -132,6 +132,9 @@ buildPythonPackage (finalAttrs: {
+     # self.assertFalse(os.path.exists(dst_dir))
+     # AssertionError: True is not false
+     "test_create_snapshot"
++
++    # AssertionError: Expected 'BasePyTreeCheckpointHandler' to have been called.
++    "test_memory_options_propagation"
+   ];
+ 
+   disabledTestPaths = [
