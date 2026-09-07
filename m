@@ -1,15 +1,24 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ant: 1.10.17 -> 1.10.18
-Date: Mon, 07 Sep 2026 15:49:46 +0000
-Message-ID: <560919.merged.1788796186@nixpkgs.nixlore.dev>
-In-Reply-To: <560919@nixpkgs.nixlore.dev>
-References: <560919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ant: 1.10.17 -> 1.10.18
+Date: Mon, 07 Sep 2026 15:50:17 +0000
+Message-ID: <560922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560919
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 93b565316f437a98480dcd0d1e9e986cb554100e.
+Bot-based backport to `release-26.05`, triggered by a label in #560919.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560922
+base-commit: f5d038c6b4dff14e2a4de4ea479e84ddd7511b7f
