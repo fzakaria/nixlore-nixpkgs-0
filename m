@@ -1,38 +1,54 @@
-From: "alex" <alexandermathe1992@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fuzzel: 1.14.1 -> 1.15.0
-Date: Mon, 07 Sep 2026 12:22:52 +0000
-Message-ID: <560875.patch.5bb562cf91f2@nixpkgs.nixlore.dev>
-In-Reply-To: <560875@nixpkgs.nixlore.dev>
-References: <560875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dbus-client-gen: migrate to pyproject
+Date: Mon, 07 Sep 2026 12:22:53 +0000
+Message-ID: <560865.c5570570993@nixpkgs.nixlore.dev>
+In-Reply-To: <560865@nixpkgs.nixlore.dev>
+References: <560865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560875/commits/5bb562cf91f2a88f28e815f5e8954b83f8276850
-X-GitHub-Login: Mrx436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560865#issuecomment-5570570993
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fuzzel/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
-index 5daea3dd9a1c..9572f617521a 100644
---- a/pkgs/by-name/fu/fuzzel/package.nix
-+++ b/pkgs/by-name/fu/fuzzel/package.nix
-@@ -28,13 +28,13 @@ assert (svgSupport && svgBackend == "nanosvg") -> enableCairo;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fuzzel";
--  version = "1.14.1";
-+  version = "1.15.0";
- 
-   src = fetchFromCodeberg {
-     owner = "dnkl";
-     repo = "fuzzel";
-     rev = finalAttrs.version;
--    hash = "sha256-VhUYNi0/NTrx84KxBgPP1bE2sN1HXqtayg4oY7BLZK4=";
-+    hash = "sha256-krlBdIu/WhIep5YyhkGiq0csb/Z2bf6sQWTxqOP1j14=";
-   };
- 
-   depsBuildBuild = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 560865`
+Commit: [`6a680ebec254b6b0578e29fe8d48770f55d14ad3`](https://github.com/NixOS/nixpkgs/commit/6a680ebec254b6b0578e29fe8d48770f55d14ad3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a680ebec254b6b0578e29fe8d48770f55d14ad3..pull/560865/head))
+Merge: [`3c71958d2c117f8a752b87cba412446a64527f8c`](https://github.com/NixOS/nixpkgs/commit/3c71958d2c117f8a752b87cba412446a64527f8c)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34119797307/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.dbus-client-gen
+- python314Packages.dbus-client-gen
+- stratis-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.dbus-client-gen
+- python314Packages.dbus-client-gen
+- stratis-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.dbus-client-gen
+- python314Packages.dbus-client-gen
+- stratis-cli
