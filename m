@@ -1,62 +1,33 @@
 From: "Jack Boykin" <jtboykin.jb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux/common-config: update for 7.3-rc1
-Date: Mon, 07 Sep 2026 00:37:00 +0000
-Message-ID: <560730.patch.e5b83166a39c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_testing: 7.2-rc7 -> 7.3-rc1
+Date: Mon, 07 Sep 2026 00:37:01 +0000
+Message-ID: <560730.patch.8ef7b67bf17e@nixpkgs.nixlore.dev>
 In-Reply-To: <560730@nixpkgs.nixlore.dev>
 References: <560730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560730/commits/e5b83166a39c96eff4ee419268cde523e4ee3932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560730/commits/8ef7b67bf17e76661f1506b7e2586706ae59b8cd
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- enable NTFS_FS_WOF_COMPRESSION, BINFMT_MISC_BPF and PCIE_CADENCE_DEBUGFS
-- enable the DINGHAI gate so autoModules picks up DINGHAI_PF
-
-Assisted-by: Claude Code (Claude Fable 5)
-(cherry picked from commit 9b61dc290cfef723d60e2b3cbaf2694d231d1f14)
+(cherry picked from commit 08884974d8d4ed39a18bfd72c1f81ba0f692dac4)
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 92bb741c7e02..168ce9176aa3 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -404,6 +404,9 @@ let
-       # HAM radio
-       HAMRADIO = whenOlder "7.1" yes;
-       AX25 = whenOlder "7.1" module;
-+
-+      # Gate for the DINGHAI_PF module
-+      DINGHAI = whenAtLeast "7.3" yes;
-     }
-     // lib.optionalAttrs (stdenv.hostPlatform.system == "aarch64-linux") {
-       # Not enabled by default, hides modules behind it
-@@ -708,6 +711,7 @@ let
- 
-       NTFS_FS = whenBetween "5.15" "6.9" no;
-       NTFS_FS_POSIX_ACL = whenAtLeast "7.1" yes;
-+      NTFS_FS_WOF_COMPRESSION = whenAtLeast "7.3" yes;
-       NTFS3_LZX_XPRESS = whenAtLeast "5.15" yes;
-       NTFS3_FS_POSIX_ACL = whenAtLeast "5.15" yes;
- 
-@@ -1360,6 +1364,7 @@ let
-         BINFMT_SCRIPT = yes;
-         # For systemd-binfmt
-         BINFMT_MISC = option yes;
-+        BINFMT_MISC_BPF = whenAtLeast "7.3" (whenPlatformHasEBPFJit (option yes));
- 
-         # Required for EDID overriding
-         FW_LOADER = yes;
-@@ -1375,6 +1380,8 @@ let
-         # Allos PCIe devices report errors with Advanced Error Reporting (AER).
-         PCIEAER = yes;
-         ACPI_APEI_PCIEAER = yes;
-+        # PCIe link training status, e.g. on Cix P1
-+        PCIE_CADENCE_DEBUGFS = whenAtLeast "7.3" (option yes);
- 
-         # Enable all available thermal governors
-         THERMAL_GOV_BANG_BANG = yes;
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 30da775bd7ba..84c349595f0a 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "7.2-rc7",
+-        "hash": "sha256:1qr0k903z5v5w9zm5xsmmzcgxmxgx9vwz32g6zhs14s4sn5s0dgw",
++        "version": "7.3-rc1",
++        "hash": "sha256:1wwg9m0fg3pibm3fvsf6jc31c4xd5wpisxpr0ycxn2sfizql94ff",
+         "lts": false
+     },
+     "6.1": {
