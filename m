@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatpak-builder-tools: 0-unstable-2026-06-09 -> 0-unstable-2026-08-30
-Date: Mon, 07 Sep 2026 04:32:53 +0000
-Message-ID: <560755.merged.1788755573@nixpkgs.nixlore.dev>
-In-Reply-To: <560755@nixpkgs.nixlore.dev>
-References: <560755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snort: 3.10.0.0 -> 3.12.2.0
+Date: Mon, 07 Sep 2026 04:32:54 +0000
+Message-ID: <560679.merged.1788755574@nixpkgs.nixlore.dev>
+In-Reply-To: <560679@nixpkgs.nixlore.dev>
+References: <560679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560755
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560679
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 651b30b6b14f4e23d7f394554f3ad71522ffe07c.
+Merged into master as 0ca3ee3e278e00340dae8dacc03f93e6670b03af.
