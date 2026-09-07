@@ -1,15 +1,17 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "an1nf" <an1nf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Snipe-IT before 8.6.2 Authorization Bypass via Checkout-Acceptance
-Date: Mon, 07 Sep 2026 07:48:43 +0000
-Message-ID: <560172.closed.1788767323@nixpkgs.nixlore.dev>
-In-Reply-To: <560172@nixpkgs.nixlore.dev>
-References: <560172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] libtorrent-rasterbar: 2_0_x -> 2_1_x
+Date: Mon, 07 Sep 2026 08:16:41 +0000
+Message-ID: <560248.r5129591448@nixpkgs.nixlore.dev>
+In-Reply-To: <560248@nixpkgs.nixlore.dev>
+References: <560248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560172
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560248#pullrequestreview-5129591448
+X-GitHub-Login: an1nf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: an1nf <an1nf@users.noreply.github.com>
