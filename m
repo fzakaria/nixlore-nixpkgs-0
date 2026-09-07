@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nethsm: 2.1.1 -> 3.0.0, add panicgh as maintainer
-Date: Mon, 07 Sep 2026 14:36:49 +0000
-Message-ID: <559476.merged.1788791809@nixpkgs.nixlore.dev>
-In-Reply-To: <559476@nixpkgs.nixlore.dev>
-References: <559476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.1
+Date: Mon, 07 Sep 2026 14:40:31 +0000
+Message-ID: <559539.r5133221759@nixpkgs.nixlore.dev>
+In-Reply-To: <559539@nixpkgs.nixlore.dev>
+References: <559539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559476
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559539#pullrequestreview-5133221759
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 379c504e3a648fa7a89bb0a4e3fcc4789c7de26c.
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
