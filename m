@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha: 2.3.7 -> 2.3.8
-Date: Mon, 07 Sep 2026 07:28:41 +0000
-Message-ID: <560789.c5566823921@nixpkgs.nixlore.dev>
-In-Reply-To: <560789@nixpkgs.nixlore.dev>
-References: <560789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libnvidia-container: 1.17.8 -> 1.20.0
+Date: Mon, 07 Sep 2026 07:28:59 +0000
+Message-ID: <560681.merged.1788766139@nixpkgs.nixlore.dev>
+In-Reply-To: <560681@nixpkgs.nixlore.dev>
+References: <560681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560789#issuecomment-5566823921
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560681
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 50a637dcc02c7c01230ee20b36152259d4c60431.
