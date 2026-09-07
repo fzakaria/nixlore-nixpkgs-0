@@ -1,18 +1,19 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.django-pglocks: migrate to pyproject
+Subject: [PATCH 0/2] goose-cli, goose-desktop: 1.47.0 -> 1.49.0
 Date: Mon, 07 Sep 2026 11:50:07 +0000
-Message-ID: <560857@nixpkgs.nixlore.dev>
+Message-ID: <560858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560857
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560858
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of #515974
+- **goose-cli: 1.47.0 -> 1.49.0**
+- **goose-desktop: 1.47.0 -> 1.49.0**
 
-Also reordered attrs, because what in the world is this??? eww.
+Assisted-by: OpenCode + minimax-m3
 
 ## Things done
 
@@ -25,7 +26,7 @@ Also reordered attrs, because what in the world is this??? eww.
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -47,5 +48,5 @@ Also reordered attrs, because what in the world is this??? eww.
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560857
-base-commit: 0c8f7c013d3b34862e2e47047bb0031b8aab264a
+GitHub: https://github.com/NixOS/nixpkgs/pull/560858
+base-commit: 21d2d5b8984f93fbdbe688f53d724c42db0d9853
