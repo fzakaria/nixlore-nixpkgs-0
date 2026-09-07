@@ -1,30 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snort: 3.10.0.0 -> 3.12.2.0
-Date: Mon, 07 Sep 2026 04:27:03 +0000
-Message-ID: <560679.c5565023129@nixpkgs.nixlore.dev>
-In-Reply-To: <560679@nixpkgs.nixlore.dev>
-References: <560679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windscribe: init at 2.24.13
+Date: Mon, 07 Sep 2026 04:27:32 +0000
+Message-ID: <560735.rc3946548366@nixpkgs.nixlore.dev>
+In-Reply-To: <560735.patch.0d1eda764b28@nixpkgs.nixlore.dev>
+References: <560735@nixpkgs.nixlore.dev> <560735.patch.0d1eda764b28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560679#issuecomment-5565023129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560735#discussion_r3946548366
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@brianmcgillion wants to merge this PR.
+> diff --git a/pkgs/by-name/wi/windscribe/package.nix b/pkgs/by-name/wi/windscribe/package.nix
+> @@ -0,0 +1,434 @@
+> [...]
+> +    description = "Windscribe Desktop VPN Client and Helper Suite";
+> +    homepage = "https://windscribe.com";
+> +    license = lib.licenses.gpl2Only;
+> +    maintainers = with lib.maintainers; [ aliheidary1381 ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ]; # To future contributors: darwin is possible, but needs more patches. You're on your own.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: brianmcgillion is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: brianmcgillion is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```suggestion
+    platforms = with lib.platforms; linux ++ darwin ++ windows;
+    broken = stdenv.hostPlatform.isDarwin;
+```
