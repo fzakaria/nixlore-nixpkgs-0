@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Mon, 07 Sep 2026 16:47:04 +0000
-Message-ID: <557896.c5573594921@nixpkgs.nixlore.dev>
-In-Reply-To: <557896@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmputil: 1.1.0 -> 1.2.0
+Date: Mon, 07 Sep 2026 18:04:49 +0000
+Message-ID: <557637.merged.1788804289@nixpkgs.nixlore.dev>
+In-Reply-To: <557637@nixpkgs.nixlore.dev>
+References: <557637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#issuecomment-5573594921
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557637
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also pinging the current Swift team members for awareness/review since there isn’t a GitHub team set up for them.
-
-@dduan @Samasaur1 @stephank
+Merged into master as 6d23318049e1963a9c3a8697eccd122b193330db.
