@@ -1,51 +1,156 @@
-From: "hesiod" <hesiod@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] common-updater-scripts: add latest-github-release
-Date: Mon, 07 Sep 2026 13:35:54 +0000
-Message-ID: <560889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] common-updater-scripts: refactor package and add checkPhase
+Date: Mon, 07 Sep 2026 13:35:55 +0000
+Message-ID: <560889.patch.660d1a72f00d@nixpkgs.nixlore.dev>
+In-Reply-To: <560889@nixpkgs.nixlore.dev>
+References: <560889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560889/commits/660d1a72f00d9f62018204c8906e5199247d6904
 X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on top of #560016.
-Still a draft while I'm bikeshedding some implementation details, but please feel free to offer any thoughts and comments already.
-I'll add another PR shortly that showcases some cases where latest-github-release can replace a zoo of random curl calls in the wild.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560889
-base-commit: a5dd4c9738b611d9f8e369c41645d0989ee5db03
+ pkgs/common-updater/scripts.nix | 104 ++++++++++++++++++++++++--------
+ 1 file changed, 78 insertions(+), 26 deletions(-)
+
+diff --git a/pkgs/common-updater/scripts.nix b/pkgs/common-updater/scripts.nix
+index c84eced0a007..b2be117262f1 100644
+--- a/pkgs/common-updater/scripts.nix
++++ b/pkgs/common-updater/scripts.nix
+@@ -1,7 +1,11 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
++  shellcheck,
++  installShellFiles,
+   makeWrapper,
++  runtimeShellPackage,
++
+   coreutils,
+   diffutils,
+   git,
+@@ -9,15 +13,30 @@
+   gnused,
+   jq,
+   nix,
++  curl,
++  python3,
+   python3Packages,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   name = "common-updater-scripts";
+ 
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  dontConfigure = true;
++  dontBuild = true;
++  dontUpdateAutotoolsGnuConfigScripts = true;
++
+   nativeBuildInputs = [
+     makeWrapper
+     python3Packages.wrapPython
++    installShellFiles
++  ];
++
++  buildInputs = [
++    python3
++    runtimeShellPackage
+   ];
+ 
+   pythonPath = [
+@@ -25,31 +44,64 @@ stdenv.mkDerivation {
+     python3Packages.requests
+   ];
+ 
+-  dontUnpack = true;
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp ${./scripts}/* $out/bin
+-
+-    # wrap non python scripts
+-    for f in $out/bin/*; do
+-      if ! (head -n1 "$f" | grep -q '#!.*/env.*\(python\|pypy\)'); then
+-        wrapProgram $f --prefix PATH : ${
+-          lib.makeBinPath [
+-            coreutils
+-            diffutils
+-            git
+-            gnugrep
+-            gnused
+-            jq
+-            nix
+-          ]
+-        }
+-      fi
++  pythonScripts = [
++    "list-directory-versions"
++  ];
++
++  bashScripts = [
++    "list-archive-two-levels-versions"
++    "list-git-tags"
++    "mark-broken"
++    "update-source-version"
++  ];
++
++  src = ./scripts;
++
++  installPhase =
++    let
++      bashScriptInputs = [
++        coreutils
++        diffutils
++        git
++        gnugrep
++        gnused
++        jq
++        nix
++        curl
++      ];
++    in
++    ''
++      runHook preInstall
++
++      installBin "''${bashScripts[@]}" "''${pythonScripts[@]}"
++
++      # wrap non python scripts
++      for f in ''${bashScripts[@]}; do
++        wrapProgram $out/bin/$f --prefix PATH : "${lib.makeBinPath bashScriptInputs}"
++      done
++
++      # wrap python scripts
++      buildPythonPath "''${pythonPath[*]}"
++      for f in ''${pythonScripts[@]}; do
++        patchPythonScript $out/bin/$f
++        wrapProgram $out/bin/$f --prefix PATH : "${lib.makeBinPath [ nix ]}"
++      done
++
++      runHook postInstall
++    '';
++
++  # TODO: fix ShellCheck bugs and enable
++  doCheck = false;
++  nativeCheckInputs = [ shellcheck ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    for file in ''${bashScripts[@]}; do
++      printf "checking '%s' with shellcheck...\n" "$file"
++      shellcheck "$file"
+     done
+ 
+-    # wrap python scripts
+-    makeWrapperArgs+=( --prefix PATH : "${lib.makeBinPath [ nix ]}" )
+-    wrapPythonPrograms
++    runHook postCheck
+   '';
+ }
