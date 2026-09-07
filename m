@@ -1,98 +1,75 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.esp-pylib: init at 1.1.4
-Date: Mon, 07 Sep 2026 20:01:25 +0000
-Message-ID: <561006.patch.2c61e4f800ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] esptool: 5.3.1 -> 5.4.0
+Date: Mon, 07 Sep 2026 20:01:26 +0000
+Message-ID: <561006.patch.266625e650c0@nixpkgs.nixlore.dev>
 In-Reply-To: <561006@nixpkgs.nixlore.dev>
 References: <561006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561006/commits/2c61e4f800abf79e5443b2405474b4889bd03860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561006/commits/266625e650c04ade0b615736d598e2fbf0c1220d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/esp-pylib/default.nix      | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/esp-pylib/default.nix
+Diff: https://github.com/espressif/esptool/compare/v5.3.1...v5.4.0
 
-diff --git a/pkgs/development/python-modules/esp-pylib/default.nix b/pkgs/development/python-modules/esp-pylib/default.nix
-new file mode 100644
-index 000000000000..10e68bfda25b
---- /dev/null
-+++ b/pkgs/development/python-modules/esp-pylib/default.nix
-@@ -0,0 +1,59 @@
-+{
-+  buildPythonPackage,
-+  click,
-+  fetchFromGitHub,
-+  lib,
-+  pyserial,
-+  pytestCheckHook,
-+  rich,
-+  rich-click,
-+  setuptools,
-+  websockets,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "esp-pylib";
-+  version = "1.1.4";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "espressif";
-+    repo = "esp-pylib";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-anos6sLybT6HQXslFpmRl6+0gF1OjrQqe3UAPbgcTYI=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    rich
-+  ];
-+
-+  optional-dependencies = {
-+    cli = [
+Changelog: https://github.com/espressif/esptool/blob/v5.4.0/CHANGELOG.md
+---
+ pkgs/by-name/es/esptool/package.nix | 30 +++++++++++++++++------------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/es/esptool/package.nix b/pkgs/by-name/es/esptool/package.nix
+index a431be78c64f..c060967da07d 100644
+--- a/pkgs/by-name/es/esptool/package.nix
++++ b/pkgs/by-name/es/esptool/package.nix
+@@ -9,14 +9,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "esptool";
+-  version = "5.3.1";
++  version = "5.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "espressif";
+     repo = "esptool";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-oHQ6rkMnzvjtP/dg+tyc7Dw+D/WuWDqRwqePKBBnjCw=";
++    hash = "sha256-oQdRwPQvIqK9m5h1Tah+1ltSHD4KQ4xf1rTXDhxv2+o=";
+   };
+ 
+   postPatch = ''
+@@ -30,16 +30,22 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     setuptools
+   ];
+ 
+-  dependencies = with python3Packages; [
+-    bitstring
+-    click
+-    cryptography
+-    intelhex
+-    pyserial
+-    pyyaml
+-    reedsolo
+-    rich-click
+-  ];
++  dependencies =
++    with python3Packages;
++    [
++      bitstring
 +      click
-+      rich-click
-+    ];
-+    ide = [
-+      websockets
-+    ];
-+    serial = [
++      cryptography
++      esp-pylib
++      intelhex
 +      pyserial
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "esp_pylib" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
-+
-+  meta = {
-+    changelog = "https://github.com/espressif/esp-pylib/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-+    description = "Python library for logging, utils and constants for Espressif Systems' Python projects";
-+    homepage = "https://github.com/espressif/esp-pylib";
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.dotlambda ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 571ac8bf8356..ebd7b661ecb6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5609,6 +5609,8 @@ self: super: with self; {
++      pyyaml
++      reedsolo
++      rich-click
++    ]
++    ++ esp-pylib.optional-dependencies.cli
++    ++ esp-pylib.optional-dependencies.ide
++    ++ esp-pylib.optional-dependencies.serial;
  
-   esp-idf-size = callPackage ../development/python-modules/esp-idf-size { };
- 
-+  esp-pylib = callPackage ../development/python-modules/esp-pylib { };
-+
-   espeak-phonemizer = callPackage ../development/python-modules/espeak-phonemizer { };
- 
-   esper = callPackage ../development/python-modules/esper { };
+   optional-dependencies = with python3Packages; {
+     hsm = [ python-pkcs11 ];
