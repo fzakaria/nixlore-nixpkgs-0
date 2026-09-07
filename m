@@ -1,45 +1,81 @@
-From: "Dr. Jonathan Berrisch" <Jonathan@Berrisch.biz>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/49] nixos/firewall: change networking.firewall.checkReversePath to "loose"
+Subject: [PATCH 20/21] linux_7_1: remove
 Date: Mon, 07 Sep 2026 21:09:41 +0000
-Message-ID: <561035.patch.fa581aaa6be2@nixpkgs.nixlore.dev>
-In-Reply-To: <561035@nixpkgs.nixlore.dev>
-References: <561035@nixpkgs.nixlore.dev>
+Message-ID: <561036.patch.d0dc76f0308c@nixpkgs.nixlore.dev>
+In-Reply-To: <561036@nixpkgs.nixlore.dev>
+References: <561036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561035/commits/fa581aaa6be2b3124456905ac6bdc99d45ee9107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561036/commits/d0dc76f0308cabb75186c14241c27c887d889028
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current default strict is neither the default of the linux kernel
-nor the default of systemd. Furthermore strict can break valid setups
-involving split DNS where the DNS resolver is not in the same broadcast
-domain as the client.
+EOL
 
-Systemd changed the default value in November 2018 from strict to loose
-so this PR aligns the module with upstream (see systemd/systemd#10971).
-
-The Kernel default is 0:
-https://sysctl-explorer.net/net/ipv4/rp_filter/
-
-Note that such an option does not exist for IPV6.
+(cherry picked from commit 488a7a7ebbb3e4f00b6ddd306811a6a7118694ad)
 ---
- nixos/modules/services/networking/firewall.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json |  5 -----
+ pkgs/top-level/linux-kernels.nix               | 11 ++---------
+ 2 files changed, 2 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
-index 2e3d1250ef2c..4226e005c2fe 100644
---- a/nixos/modules/services/networking/firewall.nix
-+++ b/nixos/modules/services/networking/firewall.nix
-@@ -205,8 +205,8 @@ in
-             "loose"
-           ]
-         );
--        default = true;
--        defaultText = lib.literalMD "`true` except if the iptables based firewall is in use and the kernel lacks rpfilter support";
-+        default = "loose";
-+        defaultText = "loose";
-         example = "loose";
-         description = ''
-           Performs a reverse path filter test on a packet.  If a reply
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index a153c68508c6..69cce4b923a2 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -34,11 +34,6 @@
+         "hash": "sha256:0q842zpaqb5vi749g2lawa62p9gsb3h3p99vbrjdj4afmcfh9z6j",
+         "lts": true
+     },
+-    "7.1": {
+-        "version": "7.1.13",
+-        "hash": "sha256:1mqshj3ldn0md1c0am35skznnq5vmz3fvrr0cqmwwp6bzpx9akb1",
+-        "lts": false
+-    },
+     "7.2": {
+         "version": "7.2.4",
+         "hash": "sha256:1p98bi0zzk3al2d0i28ms4h8vq2ps3n2prdsy69c9nip2zh0ww81",
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 114b4cc8d7ad..579183abfbee 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -92,14 +92,6 @@ in
+           ];
+         };
+ 
+-        linux_7_1 = callPackage ../os-specific/linux/kernel/mainline.nix {
+-          branch = "7.1";
+-          kernelPatches = [
+-            kernelPatches.bridge_stp_helper
+-            kernelPatches.request_key_helper
+-          ];
+-        };
+-
+         linux_7_2 = callPackage ../os-specific/linux/kernel/mainline.nix {
+           branch = "7.2";
+           kernelPatches = [
+@@ -176,6 +168,7 @@ in
+         linux_6_17 = throw "linux 6.17 was removed because it has reached its end of life upstream";
+         linux_6_19 = throw "linux 6.19 was removed because it has reached its end of life upstream";
+         linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream";
++        linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream";
+ 
+         linux_5_10_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+         linux_5_15_hardened = throw "linux_hardened on nixpkgs only contains latest stable and latest LTS";
+@@ -675,7 +668,6 @@ in
+     linux_6_6 = recurseIntoAttrs (packagesFor kernels.linux_6_6);
+     linux_6_12 = recurseIntoAttrs (packagesFor kernels.linux_6_12);
+     linux_6_18 = recurseIntoAttrs (packagesFor kernels.linux_6_18);
+-    linux_7_1 = recurseIntoAttrs (packagesFor kernels.linux_7_1);
+     linux_7_2 = recurseIntoAttrs (packagesFor kernels.linux_7_2);
+   }
+   // lib.optionalAttrs config.allowAliases {
+@@ -691,6 +683,7 @@ in
+     linux_6_17 = throw "linux 6.17 was removed because it reached its end of life upstream"; # Added 2025-12-22
+     linux_6_19 = throw "linux 6.19 was removed because it reached its end of life upstream"; # Added 2026-04-23
+     linux_7_0 = throw "linux 7.0 was removed because it has reached its end of life upstream"; # Added 2026-06-27
++    linux_7_1 = throw "linux 7.1 was removed because it has reached its end of life upstream"; # Added 2026-09-02
+   };
+ 
+   rpiPackages = {
