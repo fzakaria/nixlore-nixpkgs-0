@@ -1,138 +1,55 @@
-From: "Yiyu Zhou" <yiyu@yiyuzhou.io>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 8.25.0 -> 8.26.0
-Date: Mon, 07 Sep 2026 20:47:09 +0000
-Message-ID: <561024.patch.d48ffd518ad0@nixpkgs.nixlore.dev>
-In-Reply-To: <561024@nixpkgs.nixlore.dev>
-References: <561024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dockerTools: fix overriding
+Date: Mon, 07 Sep 2026 20:47:12 +0000
+Message-ID: <561025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561024/commits/d48ffd518ad0c6798359cead0fc72cb40e77b75b
-X-GitHub-Login: yzhou216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561025
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-desktop/package.nix          | 10 +++++-----
- pkgs/by-name/si/signal-desktop/ringrtc.nix          |  6 +++---
- pkgs/by-name/si/signal-desktop/signal-sqlcipher.nix |  6 +++---
- pkgs/by-name/si/signal-desktop/webrtc-sources.json  |  4 ++--
- 4 files changed, 13 insertions(+), 13 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/si/signal-desktop/package.nix b/pkgs/by-name/si/signal-desktop/package.nix
-index 6b9bb6501819..32dbb5f4ae6a 100644
---- a/pkgs/by-name/si/signal-desktop/package.nix
-+++ b/pkgs/by-name/si/signal-desktop/package.nix
-@@ -45,13 +45,13 @@ let
-   webrtc = callPackage ./webrtc.nix { };
-   ringrtc = callPackage ./ringrtc.nix { inherit webrtc; };
- 
--  version = "8.25.0";
-+  version = "8.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "Signal-Desktop";
-     tag = "v${version}";
--    hash = "sha256-eP6EsTUnKgSh1QcAged/rr0Y/9I2P2fJnSQ1666Ddic=";
-+    hash = "sha256-GgNFy7ZNft4rwTmS+OGp4eis6izlc7RGubnmSc8OeKc=";
-     # Emoji font files will be added in `postFetch` if `withAppleEmojis` is enabled. They
-     # are fetched separately below.
-     postFetch = ''
-@@ -84,7 +84,7 @@ let
-         pnpm config set fetch-timeout 300000
-       '';
-       fetcherVersion = 4;
--      hash = "sha256-y3OVpWiWIUsq4mfjZqar88LCEzu0d2isTT+9DowzTFY=";
-+      hash = "sha256-9LC62SFDnP4GMDqsP8NcSiACUA+BkPwnbdmNnvJ8gKg=";
-     };
- 
-     strictDeps = true;
-@@ -191,7 +191,7 @@ stdenv.mkDerivation (finalAttrs: {
-       pnpm config set fetch-timeout 300000
-     '';
-     fetcherVersion = 4;
--    hash = "sha256-y3OVpWiWIUsq4mfjZqar88LCEzu0d2isTT+9DowzTFY=";
-+    hash = "sha256-9LC62SFDnP4GMDqsP8NcSiACUA+BkPwnbdmNnvJ8gKg=";
-   };
- 
-   env = {
-@@ -199,7 +199,7 @@ stdenv.mkDerivation (finalAttrs: {
-     SIGNAL_ENV = "production";
-     # Signal enforces that builds expire 90 days after the last source code change to disallow sending messages from older versions.
-     # We set the source-changed date to match the corresponding upstream release date.
--    SOURCE_DATE_EPOCH = 1787765339;
-+    SOURCE_DATE_EPOCH = 1788454304;
-   };
- 
-   preBuild = ''
-diff --git a/pkgs/by-name/si/signal-desktop/ringrtc.nix b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-index 82f3ba2712d4..6ed3a4e08334 100644
---- a/pkgs/by-name/si/signal-desktop/ringrtc.nix
-+++ b/pkgs/by-name/si/signal-desktop/ringrtc.nix
-@@ -19,16 +19,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ringrtc";
--  version = "2.70.2";
-+  version = "2.71.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "ringrtc";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mHve5E7i9uwx4cZbgRWm8J7+zJbgB6KIw2JqAhjxgoE=";
-+    hash = "sha256-MIDdQ23W+IozPoQpycI1xaBwgugCbRtP3HTZMdxUjBU=";
-   };
- 
--  cargoHash = "sha256-Yz8CXMvKunM8u940vWK1M7X6DrPXCGWV9gQ+cv/81LY=";
-+  cargoHash = "sha256-VqBm9szPsO6uIpjMSvjV5sWL+amF+lGdDLkOieT7diQ=";
- 
-   preConfigure = ''
-     # Check for matching webrtc version
-diff --git a/pkgs/by-name/si/signal-desktop/signal-sqlcipher.nix b/pkgs/by-name/si/signal-desktop/signal-sqlcipher.nix
-index 4655703dc765..c74013431468 100644
---- a/pkgs/by-name/si/signal-desktop/signal-sqlcipher.nix
-+++ b/pkgs/by-name/si/signal-desktop/signal-sqlcipher.nix
-@@ -16,13 +16,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "node-sqlcipher";
--  version = "4.0.5";
-+  version = "4.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "signalapp";
-     repo = "node-sqlcipher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-V+f6cNBHZLBKzrcDg5jMEjcs1TjpoG8mQRG2rG+aT3E=";
-+    hash = "sha256-llNSPeZG3gpajxdu+RAyoNhMQThhl9qPFdS9SfipYHs=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     name = "sqlcipher-signal-exentsion";
-     inherit (finalAttrs) src cargoRoot;
--    hash = "sha256-RF+SHIobW5UAz0MM6c50Ewp9XignCBs6U7IhyZJixbk=";
-+    hash = "sha256-81IYGJ85pNcWDzbTUlq6rQPrOtetXo2Na4rMOPxoECY=";
-   };
- 
-   strictDeps = true;
-diff --git a/pkgs/by-name/si/signal-desktop/webrtc-sources.json b/pkgs/by-name/si/signal-desktop/webrtc-sources.json
-index 330db897c916..0c2bc8f670f2 100644
---- a/pkgs/by-name/si/signal-desktop/webrtc-sources.json
-+++ b/pkgs/by-name/si/signal-desktop/webrtc-sources.json
-@@ -1,10 +1,10 @@
- {
-     "src": {
-         "args": {
--            "hash": "sha256-UbMIbMpzNmZ1VsCjyGD1SRuBJQEH56peH1GhivHZroM=",
-+            "hash": "sha256-nWgSnz6M0+SUGSd2mUnp43enRIVJ5EzmCBdQ0xFGn1k=",
-             "owner": "signalapp",
-             "repo": "webrtc",
--            "tag": "7871e"
-+            "tag": "7871f"
-         },
-         "fetcher": "fetchFromGitHub"
-     },
+A bit of cleanup and a niche fix.
+
+1. arrange `dockerTools` public attributes into an attrset
+2. pass it to `examples` and make it nice
+
+This makes `(dockerTools.override { nix = abort "nix!"; }).examples.nixLayered` from #561007 description behave as expected out of the box.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+    - straight and cross variants
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561025
+base-commit: d534422c36a02bbad52ce63633cefe04368e5165
