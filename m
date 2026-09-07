@@ -1,27 +1,29 @@
-From: "rwxae" <rwxae@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zellijPlugins.room: init at 1.2.1
-Date: Mon, 07 Sep 2026 00:58:44 +0000
-Message-ID: <560732.rc3945858239@nixpkgs.nixlore.dev>
-In-Reply-To: <560732.rc3945832343@nixpkgs.nixlore.dev>
-References: <560732@nixpkgs.nixlore.dev> <560732.rc3945832343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tomlrt: 2.2.5 -> 2.2.7
+Date: Mon, 07 Sep 2026 01:00:40 +0000
+Message-ID: <560571.c5563563026@nixpkgs.nixlore.dev>
+In-Reply-To: <560571@nixpkgs.nixlore.dev>
+References: <560571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560732#discussion_r3945858239
-X-GitHub-Login: rwxae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560571#issuecomment-5563563026
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/room.nix b/pkgs/by-name/ze/zellij/plugins/rust/room.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-CtaMzE72YV/DPPhjxL6LCvA03J8MneSOnMdy4mkyXvE=";
-> +
-> +  meta = {
-> +    description = "A Zellij plugin for quickly searching and switching between tabs";
-> +    homepage = "https://github.com/rvcas/room";
-> +    changelog = "https://github.com/rvcas/room/releases/tag/v${finalAttrs.src.tag}";
+@aaronjheng wants to merge this PR.
 
-My bad, thanks for pointing out!
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
