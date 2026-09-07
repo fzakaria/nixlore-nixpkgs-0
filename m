@@ -1,128 +1,30 @@
 From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] tomlplusplus: only run checks on GNU platforms
-Date: Mon, 07 Sep 2026 04:29:49 +0000
-Message-ID: <556833.c5565044527@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 04:49:00 +0000
+Message-ID: <556833.c5565189530@nixpkgs.nixlore.dev>
 In-Reply-To: <556833@nixpkgs.nixlore.dev>
 References: <556833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556833#issuecomment-5565044527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556833#issuecomment-5565189530
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.0) · 590d72952b052366ecf4060c8bf711d7f2b0d249 → ee4d864e38ca534caec26e27e7dba0784aa947ab
+## :white_check_mark: `nixpkgs-review` result
 
-Expand this for a reproducible command.
-```sh
-npb --base 590d72952b052366ecf4060c8bf711d7f2b0d249 --head ca3bd05783881d8351562b17e105eeeda6d22f4d --patch ca3bd05783881d8351562b17e105eeeda6d22f4d...ee4d864e38ca534caec26e27e7dba0784aa947ab -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1426eb0`](https://github.com/Defelo/nixpkgs-review-gha/commit/1426eb0f2432c16ca2c139c349835d0584dfdcf8))
 
-### `x86_64-linux`
+Command: `nixpkgs-review pr 556833 -p noctalia`
+Commit: [`ee4d864e38ca534caec26e27e7dba0784aa947ab`](https://github.com/NixOS/nixpkgs/commit/ee4d864e38ca534caec26e27e7dba0784aa947ab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ee4d864e38ca534caec26e27e7dba0784aa947ab..pull/556833/head))
+Merge: [`252b919715b0547e0090f07b9b87063776482c90`](https://github.com/NixOS/nixpkgs/commit/252b919715b0547e0090f07b9b87063776482c90)
 
-❌ → ❌ · 4 packages
-- `hyprlandPlugins.hyprgrass`
-- `hyprlandPlugins.hyprspace`
-- `hyprlandPlugins.hyprsplit`
-- `hyprlandPlugins.imgborders`
+Logs: https://github.com/mdaniels5757/nixpkgs-review-gha/actions/runs/34083393463/attempts/1
 
-✅ → ✅ · 35 packages
-- `buildbox`
-- `buildstream`
-- `caelestia-shell`
-- `goldendict-ng`
-- `grimblast`
-- `hdrop`
-- `hyprcursor`
-- `hyprlandPlugins.borders-plus-plus`
-- `hyprlandPlugins.csgo-vulkan-fix`
-- `hyprlandPlugins.hy3`
-- `hyprlandPlugins.hypr-darkwindow`
-- `hyprlandPlugins.hypr-dynamic-cursors`
-- `hyprlandPlugins.hyprbars`
-- `hyprlandPlugins.hyprfocus`
-- `hyprland`
-- `hyprmoncfg`
-- `hyprshade`
-- `hyprshell`
-- `hyprshot`
-- `in-formant`
-- `noctalia-greeter`
-- `noctalia`
-- `nwg-panel`
-- `prismlauncher-unwrapped`
-- `prismlauncher`
-- `slang-server`
-- `spaghettikart`
-- `tomlplusplus.tests.pkg-config`
-- `tomlplusplus`
-- `umbriel`
-- `vacask`
-- `vimPlugins.slang-server-nvim`
-- `xdg-desktop-portal-hyprland`
-- `xdg-desktop-portal-umbriel`
-- `xemu`
-
+---
 ### `aarch64-linux`
 
-✅ → ❌ · 1 package
-- `noctalia`
+  :white_check_mark: 1 package built:
 
-❌ → ❌ · 4 packages
-- `hyprlandPlugins.hyprgrass`
-- `hyprlandPlugins.hyprspace`
-- `hyprlandPlugins.hyprsplit`
-- `hyprlandPlugins.imgborders`
-
-✅ → ✅ · 32 packages
-- `buildbox`
-- `buildstream`
-- `caelestia-shell`
-- `goldendict-ng`
-- `grimblast`
-- `hdrop`
-- `hyprcursor`
-- `hyprlandPlugins.borders-plus-plus`
-- `hyprlandPlugins.csgo-vulkan-fix`
-- `hyprlandPlugins.hy3`
-- `hyprlandPlugins.hypr-darkwindow`
-- `hyprlandPlugins.hypr-dynamic-cursors`
-- `hyprlandPlugins.hyprbars`
-- `hyprlandPlugins.hyprfocus`
-- `hyprland`
-- `hyprmoncfg`
-- `hyprshade`
-- `hyprshell`
-- `hyprshot`
-- `noctalia-greeter`
-- `nwg-panel`
-- `prismlauncher-unwrapped`
-- `prismlauncher`
-- `slang-server`
-- `tomlplusplus.tests.pkg-config`
-- `tomlplusplus`
-- `umbriel`
-- `vacask`
-- `vimPlugins.slang-server-nvim`
-- `xdg-desktop-portal-hyprland`
-- `xdg-desktop-portal-umbriel`
-- `xemu`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 7 packages
-- `prismlauncher-unwrapped`
-- `prismlauncher`
-- `slang-server`
-- `tomlplusplus.tests.pkg-config`
-- `tomlplusplus`
-- `vimPlugins.slang-server-nvim`
-- `xemu`
+- noctalia
