@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxKernel.kernels.linux_zen: 7.1.10 -> 7.2.3
-Date: Mon, 07 Sep 2026 02:36:25 +0000
-Message-ID: <560274.c5564259403@nixpkgs.nixlore.dev>
-In-Reply-To: <560274@nixpkgs.nixlore.dev>
-References: <560274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.23.2 -> 1.23.3
+Date: Mon, 07 Sep 2026 03:19:02 +0000
+Message-ID: <560408.c5564547985@nixpkgs.nixlore.dev>
+In-Reply-To: <560408@nixpkgs.nixlore.dev>
+References: <560408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560274#issuecomment-5564259403
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560408#issuecomment-5564547985
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560751
+Coincidence with starting a `staging-next` iteration.  It seemed better in this case than letting it sit into the next one (in about two weeks).
