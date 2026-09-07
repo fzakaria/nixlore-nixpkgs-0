@@ -1,48 +1,34 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.redisvl: 0.26.0 -> 0.27.1
-Date: Mon, 07 Sep 2026 18:48:07 +0000
-Message-ID: <560986.patch.a18f5739dd3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.redis-om: relax more-itertools, redis
+Date: Mon, 07 Sep 2026 18:48:08 +0000
+Message-ID: <560986.patch.5d9d67cc8291@nixpkgs.nixlore.dev>
 In-Reply-To: <560986@nixpkgs.nixlore.dev>
 References: <560986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560986/commits/a18f5739dd3de509ca6fb0f18318ae46e0895f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560986/commits/5d9d67cc82917aadc4d36261ebdc3057b1534a39
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/redis/redis-vl-python/releases/tag/v0.27.1
-
-diff: https://github.com/redis/redis-vl-python/compare/v0.26.0...v0.27.1
 ---
- pkgs/development/python-modules/redisvl/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/redis-om/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/redisvl/default.nix b/pkgs/development/python-modules/redisvl/default.nix
-index b91bf868305c..7fd96ae498d6 100644
---- a/pkgs/development/python-modules/redisvl/default.nix
-+++ b/pkgs/development/python-modules/redisvl/default.nix
-@@ -15,20 +15,18 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "redisvl";
--  version = "0.26.0";
-+  version = "0.27.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "redis";
-     repo = "redis-vl-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-za3ZFvB8/BiQrzjEC2iF33tpAI/l5ghZzoVpN5ISUco=";
-+    hash = "sha256-0jrSr3fhYt/ofqNBzFl6DM6fY8BaN7fsrCwwVGmlO0A=";
+diff --git a/pkgs/development/python-modules/redis-om/default.nix b/pkgs/development/python-modules/redis-om/default.nix
+index b02d77f80ab9..70c1d2d5334e 100644
+--- a/pkgs/development/python-modules/redis-om/default.nix
++++ b/pkgs/development/python-modules/redis-om/default.nix
+@@ -32,6 +32,11 @@ buildPythonPackage rec {
+     hash = "sha256-qjGrhEINW9p2Rd3O5WI4QKYcj8tn/FI3pjnhI1k3mmc=";
    };
  
-   build-system = [ hatchling ];
- 
--  pythonRelaxDeps = [ "redis" ];
--
-   dependencies = [
-     numpy
-     pyyaml
++  pythonRelaxDeps = [
++    "more-itertools"
++    "redis"
++  ];
++
+   build-system = [
+     hatchling
+     unasync
