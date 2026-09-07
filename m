@@ -1,21 +1,24 @@
-From: "endgame" <endgame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultimate-oldschool-pc-font-pack: use installFonts
-Date: Mon, 07 Sep 2026 22:56:58 +0000
-Message-ID: <561061.r5135642403@nixpkgs.nixlore.dev>
-In-Reply-To: <561061@nixpkgs.nixlore.dev>
-References: <561061@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] eggdrop: 1.10.1 -> 1.10.2
+Date: Mon, 07 Sep 2026 22:58:22 +0000
+Message-ID: <561071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561061#pullrequestreview-5135642403
-X-GitHub-Login: endgame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561071
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #560579.
 
-I diffed the trees produced before and after your change: `*.ttf` files are in the same place but you've also installed `*.otb` to `share/fonts/misc` which I'd previously overlooked. Thank you for this.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Approved (but I don't have commit rights).
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: endgame <endgame@users.noreply.github.com>
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561071
+base-commit: 6ab4ffa630a32ef9a7c5404ff6019a17a325b18c
