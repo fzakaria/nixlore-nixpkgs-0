@@ -1,13 +1,13 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "RensOliemans" <RensOliemans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: explain persistentTimer option in borgbackups
-Date: Mon, 07 Sep 2026 09:41:19 +0000
-Message-ID: <482993.rc3948461196@nixpkgs.nixlore.dev>
-In-Reply-To: <482993.patch.473b779e5431@nixpkgs.nixlore.dev>
-References: <482993@nixpkgs.nixlore.dev> <482993.patch.473b779e5431@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 18:15:12 +0000
+Message-ID: <482993.rc3951918476@nixpkgs.nixlore.dev>
+In-Reply-To: <482993.rc3948461196@nixpkgs.nixlore.dev>
+References: <482993@nixpkgs.nixlore.dev> <482993.rc3948461196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482993#discussion_r3948461196
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482993#discussion_r3951918476
+X-GitHub-Login: RensOliemans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    option is recommended for remote backups since this instructs the
 > +    backup timer to wait before the network is online.
 
-I could be wrong, but this explanation and reasoning contradicts my previous understanding of the persistent timer.
+Right, but the `network-online.target` dep is only listed in `After=` and `Wanted=` if `cfg.persistentTimer`, no?
 
-The persistent timer will save the last timestamp to disk, so that if the machine has been off for a while, the machine will recognize that it has missed its deadline on bootup, and will immediately try to start the unit (after unit deps listed in directives like `After=` and `Requires=`). I don't think waiting until the network is online is relevant here, that should be guaranteed by putting things like `network-online.target` in the ordering directives.
+See [borgbackup.nix#L199](https://github.com/NixOS/nixpkgs/blob/nixos-25.11/nixos/modules/services/backup/borgbackup.nix#L199) - or am I misunderstanding it?
