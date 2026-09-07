@@ -1,56 +1,43 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "alvv-z" <alvv-z@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.159.0 -> 1.160.0
-Date: Mon, 07 Sep 2026 20:18:24 +0000
-Message-ID: <561012.patch.b5e6f9576d54@nixpkgs.nixlore.dev>
-In-Reply-To: <561012@nixpkgs.nixlore.dev>
-References: <561012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] claws-mail: enable ayatana appindicator backend in the notification plugin
+Date: Mon, 07 Sep 2026 20:19:00 +0000
+Message-ID: <561013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561012/commits/b5e6f9576d5477ca10d87d8dd408297f3e140469
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561013
+X-GitHub-Login: alvv-z
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/element-hq/synapse/releases/tag/v1.160.0
-(cherry picked from commit e03ad2d81236dec35b2f7b57faf75c6e85d098a8)
----
- pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Add `libayatana-appindicator` to the notification plugin's deps.
 
-diff --git a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-index e1fd4924c6dd..b839ad5de1b5 100644
---- a/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-+++ b/pkgs/by-name/ma/matrix-synapse-unwrapped/package.nix
-@@ -14,19 +14,19 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.159.0";
-+  version = "1.160.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-Fdbr+uMKFTZl1ETyaDavsSCpJYwS5+eLqifMlLGtDeA=";
-+    hash = "sha256-sf7YS3AKPnhQySGZD1uvHvpVdUWIV/hrzBLvmbvS3bA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-9VmEej1AKvGMMgbdyvm0DFZJ9sLP2WcV29+xVtOLV4g=";
-+    hash = "sha256-154xfJLCCcPbjxknbm5HanJyMGnAJCTZKH8BYvMCvpo=";
-   };
- 
-   build-system =
-@@ -165,7 +165,7 @@ python3Packages.buildPythonApplication rec {
- 
-   meta = {
-     homepage = "https://matrix.org";
--    changelog = "https://github.com/element-hq/synapse/releases/tag/v${version}";
-+    changelog = "https://github.com/element-hq/synapse/blob/v${version}/CHANGES.md";
-     description = "Matrix reference homeserver";
-     license = lib.licenses.agpl3Plus;
-     maintainers = with lib.maintainers; [ sumnerevans ];
+The plugin's only StatusNotifierItem tray backend is compiled in when configure finds `ayatana-appindicator3-0.1`; without it, the backend is silently disabled, while the built-in trayicon uses GtkStatusIcon, which cannot embed on Wayland so claws-mail has no tray icon on Wayland at all. The backend is opt-in at runtime (Notification plugin preferences), so existing setups are unaffected.
+
+Tested on x86_64-linux (Wayland): `ldd` on `notification.so` now links `libayatana-appindicator3`, and the indicator registers as `org.kde.StatusNotifierItem-<pid>` in an SNI tray.
+
+CC @fpletz @ajs124
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561013
+base-commit: cf4a43b3ebc687ca7eed2b4cbb26ab597791e434
