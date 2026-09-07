@@ -1,15 +1,18 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nilfs-utils: 2.2.12 -> 2.3.1
-Date: Mon, 07 Sep 2026 00:30:18 +0000
-Message-ID: <560688.merged.1788741018@nixpkgs.nixlore.dev>
-In-Reply-To: <560688@nixpkgs.nixlore.dev>
-References: <560688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.psycopg: 3.3.4 -> 3.3.5
+Date: Mon, 07 Sep 2026 00:30:57 +0000
+Message-ID: <560729.r5127166078@nixpkgs.nixlore.dev>
+In-Reply-To: <560729@nixpkgs.nixlore.dev>
+References: <560729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560688
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560729#pullrequestreview-5127166078
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f864954a748862b7e5e33e92193ced5b00856b6.
+The PR's base branch is set to `master`, and this PR causes 918 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
