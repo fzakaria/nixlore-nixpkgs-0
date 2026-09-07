@@ -1,30 +1,19 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "chocoblocko9" <chocoblocko9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: adjust desktop entry
-Date: Mon, 07 Sep 2026 22:59:07 +0000
-Message-ID: <560506.c5576440175@nixpkgs.nixlore.dev>
-In-Reply-To: <560506@nixpkgs.nixlore.dev>
-References: <560506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: fix build on musl
+Date: Mon, 07 Sep 2026 22:59:53 +0000
+Message-ID: <560357.c5576446103@nixpkgs.nixlore.dev>
+In-Reply-To: <560357@nixpkgs.nixlore.dev>
+References: <560357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560506#issuecomment-5576440175
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560357#issuecomment-5576446103
+X-GitHub-Login: chocoblocko9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> how did you test this?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I have a musl system where i set my triple to x86_64-unknown-linux-musl with `localSystem.config`, pretty sure pkgsMusl is equivalent to that as well though ^^
 
-Command: `nixpkgs-review pr 560506`
-Commit: `ca75742496ade81a53998c2b46fde31d460b7dd2`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+that tests dynamically linked musl, not static (which appears to be broken because of libglvnd)
