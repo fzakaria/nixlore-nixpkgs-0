@@ -1,27 +1,23 @@
 From: "c2fc2f" <c2fc2f@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stoat-desktop: 1.4.2 -> 1.5.3
-Date: Mon, 07 Sep 2026 06:21:50 +0000
-Message-ID: <554689.c5565969768@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 06:23:53 +0000
+Message-ID: <554689.c5565991103@nixpkgs.nixlore.dev>
 In-Reply-To: <554689@nixpkgs.nixlore.dev>
 References: <554689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554689#issuecomment-5565969768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554689#issuecomment-5565991103
 X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> So I guess it's on your end.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I think that means it's definitely on your end
 
-Command: `nixpkgs-review pr 554689`
-Commit: `ca12328fb9b31517cf97582045a68e954fd006f3`
 
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- stoat-desktop
+```
+specified: sha256-4h0aTRMY2Y9+cl2WA+zc7I38bh8yr7fIwj6wDxxfGto=
+  got:    sha256-uiKTkXU0THzW46FiAfftqMWfrnFPCfgS/30ZuWmpHMI=
+```
