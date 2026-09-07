@@ -1,15 +1,19 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sc-controller: 0.6.6 -> 0.7.2
-Date: Mon, 07 Sep 2026 05:28:43 +0000
-Message-ID: <557005.merged.1788758923@nixpkgs.nixlore.dev>
-In-Reply-To: <557005@nixpkgs.nixlore.dev>
-References: <557005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qaseprite: init at 1.0.3; tiled: add qaseprite plugin
+Date: Mon, 07 Sep 2026 05:43:12 +0000
+Message-ID: <556893.r5128417339@nixpkgs.nixlore.dev>
+In-Reply-To: <556893@nixpkgs.nixlore.dev>
+References: <556893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557005
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556893#pullrequestreview-5128417339
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17b0bfc9691b60253fd0ea096253d6bcc3ab50ec.
+Approved.
+
+Thank you!
+
+Reviewed-by: dywedir <dywedir@users.noreply.github.com>
