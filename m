@@ -1,27 +1,24 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgrep: init at 1.0.4
-Date: Mon, 07 Sep 2026 08:43:34 +0000
-Message-ID: <560800.c5567879650@nixpkgs.nixlore.dev>
-In-Reply-To: <560800@nixpkgs.nixlore.dev>
-References: <560800@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] recon: 0.12.1-beta -> 0.12.2-beta, add desktop item
+Date: Mon, 07 Sep 2026 08:44:37 +0000
+Message-ID: <560807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560800#issuecomment-5567879650
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560807
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #558820.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 560800`
-Commit: `9d392b6a54d190b5dc65a61d488a8c0822a04c8b`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tgrep
+GitHub: https://github.com/NixOS/nixpkgs/pull/560807
+base-commit: bc36814e1b83a2d3a75da85fde2a202a6942a414
