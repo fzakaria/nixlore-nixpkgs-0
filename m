@@ -1,49 +1,31 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/portunus: fix flakiness
-Date: Mon, 07 Sep 2026 21:55:26 +0000
-Message-ID: <561051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/portunus: fix flakiness
+Date: Mon, 07 Sep 2026 21:55:27 +0000
+Message-ID: <561051.patch.4e7d83c10a0f@nixpkgs.nixlore.dev>
+In-Reply-To: <561051@nixpkgs.nixlore.dev>
+References: <561051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561051/commits/4e7d83c10a0fdd8a5c8fb5a4118bc6d2d23cc2f2
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This would fail a bit on and off: https://hydra.nixos.org/job/nixos/unstable/nixos.tests.portunus.x86_64-linux
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561051
-base-commit: b85b405d668937b19d9f6c0bcef57523d57710e2
+ nixos/tests/portunus.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/portunus.nix b/nixos/tests/portunus.nix
+index 5562c7f5ac8a..d5eba1cd3fdd 100644
+--- a/nixos/tests/portunus.nix
++++ b/nixos/tests/portunus.nix
+@@ -13,6 +13,7 @@
+ 
+   testScript = ''
+     machine.wait_for_unit("portunus.service")
+-    machine.succeed("curl --fail -vvv http://localhost:8080/")
++    machine.wait_for_open_port(8080)
++    machine.wait_until_succeeds("curl --fail -vvv http://localhost:8080/")
+   '';
+ }
