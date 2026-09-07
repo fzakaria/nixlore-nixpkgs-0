@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netatalk: 4.5.1 -> 4.5.2
-Date: Mon, 07 Sep 2026 02:24:07 +0000
-Message-ID: <560747.patch.9481ee1006ce@nixpkgs.nixlore.dev>
-In-Reply-To: <560747@nixpkgs.nixlore.dev>
-References: <560747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luau: 0.735 -> 0.737
+Date: Mon, 07 Sep 2026 02:24:19 +0000
+Message-ID: <560718.c5564177606@nixpkgs.nixlore.dev>
+In-Reply-To: <560718@nixpkgs.nixlore.dev>
+References: <560718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560747/commits/9481ee1006cef617017d7c6557c737a399fd5ff2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560718#issuecomment-5564177606
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/netatalk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
-index 1afd577178aa..900be2d101ca 100644
---- a/pkgs/by-name/ne/netatalk/package.nix
-+++ b/pkgs/by-name/ne/netatalk/package.nix
-@@ -39,11 +39,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "netatalk";
--  version = "4.5.1";
-+  version = "4.5.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/netatalk/netatalk/netatalk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-8JHeELDECZbr99ZQLPlHz9h9/hp+YvnZYBMiVXOThSQ=";
-+    hash = "sha256-LN/VQg6Okchcgt2mapLc3Vl07vB2/rFpsnnGABM/OLI=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 560718`
+Commit: [`b3d920119946a5e0987206ee359313ffe60a8ed0`](https://github.com/NixOS/nixpkgs/commit/b3d920119946a5e0987206ee359313ffe60a8ed0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3d920119946a5e0987206ee359313ffe60a8ed0..pull/560718/head))
+Merge: [`fd804ac70e56e66d5da98e2df3a3d25212bebdad`](https://github.com/NixOS/nixpkgs/commit/fd804ac70e56e66d5da98e2df3a3d25212bebdad)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/34075572572/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- luau
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- luau
