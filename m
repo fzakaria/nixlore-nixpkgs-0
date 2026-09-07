@@ -1,53 +1,60 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustfetch: 0.2.0 -> 0.3.0
-Date: Mon, 07 Sep 2026 05:55:21 +0000
-Message-ID: <560775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustfetch: 0.2.0 -> 0.3.0
+Date: Mon, 07 Sep 2026 05:55:22 +0000
+Message-ID: <560775.patch.2e6256bcacdf@nixpkgs.nixlore.dev>
+In-Reply-To: <560775@nixpkgs.nixlore.dev>
+References: <560775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560775/commits/2e6256bcacdf550323a33ac2104f0f39536143d7
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump `rustfetch` from 0.2.0 to 0.3.0
-
 Added `buildInputs` to add needed package `libxcb` for linux platforms
 Added `checkFlags` to skip test that requires os calls
 Added `versionCheckHook`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560775
-base-commit: 82d3979605a9d8fd1b7a4dee2f33e4d7d2ee8435
+ pkgs/by-name/ru/rustfetch/package.nix | 19 ++++++++++++++++---
+ 1 file changed, 16 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ru/rustfetch/package.nix b/pkgs/by-name/ru/rustfetch/package.nix
+index a79134cb102e..797597906063 100644
+--- a/pkgs/by-name/ru/rustfetch/package.nix
++++ b/pkgs/by-name/ru/rustfetch/package.nix
+@@ -2,18 +2,31 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  libxcb,
++  stdenv,
++  versionCheckHook,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "rustfetch";
+-  version = "0.2.0";
++  version = "0.3.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lemuray";
+     repo = "rustfetch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-iGcxDKl36kbEi+OiH4gB2+HxP37bpqAMZguIXDzq3Jw=";
++    hash = "sha256-7+25SYYpOwbJM3UofTjk8hAuDVQ33tUge+2k1oSRvvY=";
+   };
+-  cargoHash = "sha256-87wfFczmgCft4ke/RQKi54wvqFKGRJMtqhkwQgDCedg=";
++  cargoHash = "sha256-/D6y6h86V7qUfJqXW6XXTHAyiqwNJAfSQOLHxNfajv8=";
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libxcb ];
++
++  checkFlags = [
++    # requires os calls which will error out to "Permission denied" in the sandbox
++    "--skip=test_no_pretty_name"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "CLI tool designed to fetch system information in the fastest and safest way possible";
