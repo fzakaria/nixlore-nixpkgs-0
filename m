@@ -1,19 +1,29 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] it87: unstable-2025-12-26 -> unstable-2026-08-25
-Date: Mon, 07 Sep 2026 22:58:01 +0000
-Message-ID: <557115.c5576431989@nixpkgs.nixlore.dev>
-In-Reply-To: <557115@nixpkgs.nixlore.dev>
-References: <557115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piliplus: 2.1.0 -> 2.1.6.2
+Date: Mon, 07 Sep 2026 23:23:10 +0000
+Message-ID: <557448.rc3953102491@nixpkgs.nixlore.dev>
+In-Reply-To: <557448.patch.f817e32dfee4@nixpkgs.nixlore.dev>
+References: <557448@nixpkgs.nixlore.dev> <557448.patch.f817e32dfee4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557115#issuecomment-5576431989
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557448#discussion_r3953102491
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems two of the builds break compared to hydra 
-* https://hydra.nixos.org/build/344260014
-* https://hydra.nixos.org/build/344260232
+> diff --git a/pkgs/by-name/pi/piliplus/package.nix b/pkgs/by-name/pi/piliplus/package.nix
+> @@ -12,11 +14,12 @@
+> [...]
+> +  flutter = flutter347;
+>    srcInfo = lib.importJSON ./src-info.json;
+>    description = "Third-party Bilibili client developed in Flutter";
+> -  version = "2.1.0";
+> +  version = "2.1.2.1";
+>  in
+> -flutter344.buildFlutterApplication {
+> +flutter347.buildFlutterApplication {
 
-is this expected?
+```suggestion
+flutter.buildFlutterApplication {
+```
