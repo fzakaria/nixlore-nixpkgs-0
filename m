@@ -1,30 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Mon, 07 Sep 2026 23:23:00 +0000
-Message-ID: <557896.c5576640135@nixpkgs.nixlore.dev>
-In-Reply-To: <557896@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windows.sdk: fix 'fetchWinSdk' by adding the package 'cacert' to nativeBuildInputs
+Date: Mon, 07 Sep 2026 23:40:04 +0000
+Message-ID: <557668.merged.1788824404@nixpkgs.nixlore.dev>
+In-Reply-To: <557668@nixpkgs.nixlore.dev>
+References: <557668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#issuecomment-5576640135
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557668
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is that the only missing one?
-
-```
->  plutil
-plutil: error while loading shared libraries: libFoundationEssentials.so: cannot open shared object file: No such file or directory
-
->  ldd $(command -v plutil) | grep 'not found'
-	libFoundationEssentials.so => not found
-	libFoundationInternationalization.so => not found
-	libswiftDispatch.so => not found
-	libFoundationEssentials.so => not found
-	libFoundationInternationalization.so => not found
-	libswiftDispatch.so => not found
-```
-
-Apart from this binary, on Linux everything seems fine. (Except the subcommand issue, see inline.)
+Merged into master as 296968d8f512bf009533a99e25ccaabb0b5cdc16.
