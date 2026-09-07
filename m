@@ -1,50 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vintagestory: use installFonts
-Date: Mon, 07 Sep 2026 21:43:15 +0000
-Message-ID: <561045.patch.64b1fce5db5e@nixpkgs.nixlore.dev>
-In-Reply-To: <561045@nixpkgs.nixlore.dev>
-References: <561045@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] roundcube: 1.7.3 -> 1.7.4
+Date: Mon, 07 Sep 2026 21:43:57 +0000
+Message-ID: <561046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561045/commits/64b1fce5db5ef01b6cb958c675f6a078de29ba2b
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vintagestory/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #560492.
 
-diff --git a/pkgs/by-name/vi/vintagestory/package.nix b/pkgs/by-name/vi/vintagestory/package.nix
-index 81f5358e683c..ee371fa11dcc 100644
---- a/pkgs/by-name/vi/vintagestory/package.nix
-+++ b/pkgs/by-name/vi/vintagestory/package.nix
-@@ -6,6 +6,7 @@
-   makeDesktopItem,
-   copyDesktopItems,
-   versionCheckHook,
-+  installFonts,
-   cairo,
-   libGLU,
-   libglvnd,
-@@ -39,6 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     makeWrapper
-     copyDesktopItems
-+    installFonts
-   ];
- 
-   desktopItems = [
-@@ -65,10 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/share/vintagestory $out/bin $out/share/icons/hicolor/512x512/apps $out/share/fonts/truetype
-+    mkdir -p $out/share/vintagestory $out/bin $out/share/icons/hicolor/512x512/apps
-     cp -r * $out/share/vintagestory
-     install -Dm444 $out/share/vintagestory/assets/gameicon.png $out/share/icons/hicolor/512x512/apps/vintagestory.png
--    cp $out/share/vintagestory/assets/game/fonts/*.ttf $out/share/fonts/truetype
- 
-     rm -rvf $out/share/vintagestory/{install,run,server}.sh
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561046
+base-commit: 93108a538f079596c9a16c72cf03e9322782b6dd
