@@ -1,29 +1,24 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zellijPlugins.room: init at 1.2.1
-Date: Mon, 07 Sep 2026 15:02:04 +0000
-Message-ID: <560732.rc3950887232@nixpkgs.nixlore.dev>
-In-Reply-To: <560732.patch.9a880b38c72e@nixpkgs.nixlore.dev>
-References: <560732@nixpkgs.nixlore.dev> <560732.patch.9a880b38c72e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] imagemagick: 7.1.2-30 -> 7.1.2-31
+Date: Mon, 07 Sep 2026 15:02:06 +0000
+Message-ID: <560913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560732#discussion_r3950887232
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560913
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ze/zellij/plugins/rust/room.nix b/pkgs/by-name/ze/zellij/plugins/rust/room.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-KHCt4U0uqK/qkTGq2/Jf5bqBBhVDqAgFh80RPpU/KY0=";
-> +  };
-> +
-> +  cargoHash = "sha256-CtaMzE72YV/DPPhjxL6LCvA03J8MneSOnMdy4mkyXvE=";
-> +
-> +  meta = {
-> +    description = "A Zellij plugin for quickly searching and switching between tabs";
+Bot-based backport to `staging-26.05`, triggered by a label in #559677.
 
-```suggestion
-    description = "Quickly search and switch between tabs";
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560913
+base-commit: 2a174cc4841d924705b2b4444fa1d113ea191d55
