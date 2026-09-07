@@ -1,69 +1,15 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/49] bcachefs-tools: 1.39.2 -> 1.39.4
+Subject: =?utf-8?q?[PATCH_16/21]_[Backport_staging-nixos-26.05]_bcachefs-tools:_1.?= =?utf-8?q?39.2_->_1.39.4,_linu=E2=80=A6?=
 Date: Mon, 07 Sep 2026 21:09:37 +0000
-Message-ID: <561035.patch.cbd0c0f1e724@nixpkgs.nixlore.dev>
-In-Reply-To: <561035@nixpkgs.nixlore.dev>
-References: <561035@nixpkgs.nixlore.dev>
+Message-ID: <561036.patch.e5a43f6bdee1@nixpkgs.nixlore.dev>
+In-Reply-To: <561036@nixpkgs.nixlore.dev>
+References: <561036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561035/commits/cbd0c0f1e7240ba5ec26aca017434141b914bb40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561036/commits/e5a43f6bdee1479599176a92444e8ee5b3b59fdf
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://evilpiepirate.org/git/bcachefs-tools.git/tree/Changelog.mdwn
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 52e251d162d7..6a0cf473f056 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -20,6 +20,7 @@
-   rustc,
-   rustPlatform,
-   rust-bindgen,
-+  jq,
-   makeWrapper,
-   nix-update-script,
-   versionCheckHook,
-@@ -31,18 +32,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.39.2";
-+  version = "1.39.4";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1ilzebplgFVaqiSzpTeGRgnSqYfo9W8G7xj/6KlX990=";
-+    hash = "sha256-cnSlmUH+1odSO1knyrXrWUf7EjY9U4n2IlxVKMczB3Y=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-g3r99wa4S0ZVUvTSYo4PTzOswjsOn83hkocoziHcn2A=";
-+    hash = "sha256-Jpl4SBSX9M45zFHpckNHMdZGA5y00YfhrPwmZabWj3Q=";
-   };
- 
-   postPatch = ''
-@@ -60,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     rustPlatform.cargoSetupHook
-     rustPlatform.bindgenHook
-     rust-bindgen
-+    jq
-     makeWrapper
-     installShellFiles
-   ];
-@@ -101,6 +103,7 @@ stdenv.mkDerivation (finalAttrs: {
-   env = {
-     CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.rustcTargetSpec;
-     "CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_LINKER" = "${stdenv.cc.targetPrefix}cc";
-+    PKG_CONFIG_SYSTEMD_SYSTEMDSYSTEMGENERATORDIR = "${placeholder "out"}/lib/systemd/system-generators";
-   };
- 
-   # Workaround for RISCV cross-compilation issue
+[nixlore: commit e5a43f6bdee1479599176a92444e8ee5b3b59fdf is a merge and has no patch of its own.]
