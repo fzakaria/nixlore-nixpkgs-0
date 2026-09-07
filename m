@@ -1,27 +1,49 @@
-From: "Irgendeinwer" <Irgendeinwer@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] [26.05] rush-lyrics: init at 7.2.0
-Date: Mon, 07 Sep 2026 11:59:13 +0000
-Message-ID: <560856.c5570284456@nixpkgs.nixlore.dev>
-In-Reply-To: <560856@nixpkgs.nixlore.dev>
-References: <560856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.deeptoolsintervals: migrate to pyproject
+Date: Mon, 07 Sep 2026 11:59:35 +0000
+Message-ID: <560863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560856#issuecomment-5570284456
-X-GitHub-Login: Irgendeinwer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560863
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+As part of #515974
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 560856`
-Commit: `0c44a5f0baab7bc53fc7ad4989e73a3e30ee979c`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rush-lyrics
+GitHub: https://github.com/NixOS/nixpkgs/pull/560863
+base-commit: db5580b10d91fb53b6d167e6160ede9fda315a73
