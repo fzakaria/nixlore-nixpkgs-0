@@ -1,46 +1,51 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.deezer-py: modernize
-Date: Mon, 07 Sep 2026 11:55:57 +0000
-Message-ID: <560861.patch.26c8ca6789e1@nixpkgs.nixlore.dev>
-In-Reply-To: <560861@nixpkgs.nixlore.dev>
-References: <560861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.django-paintstore: migrate to pyproject
+Date: Mon, 07 Sep 2026 11:56:28 +0000
+Message-ID: <560854.c5570255092@nixpkgs.nixlore.dev>
+In-Reply-To: <560854@nixpkgs.nixlore.dev>
+References: <560854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560861/commits/26c8ca6789e1cb34b6a4f9d0760d01ddf469e12f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560854#issuecomment-5570255092
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/deezer-py/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/deezer-py/default.nix b/pkgs/development/python-modules/deezer-py/default.nix
-index 97d7c109d2d2..762d090c4083 100644
---- a/pkgs/development/python-modules/deezer-py/default.nix
-+++ b/pkgs/development/python-modules/deezer-py/default.nix
-@@ -6,13 +6,15 @@
-   requests,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "deezer-py";
-   version = "1.3.7";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-saMy+IeAy6H9SgS8XHnZ9klFerGyr+vQqhuCtimgbEo=";
-   };
- 
-@@ -30,4 +32,4 @@ buildPythonPackage rec {
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ natto1784 ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 560854`
+Commit: [`2b00d7f8b0a71a550895cde9106143fab5273bd8`](https://github.com/NixOS/nixpkgs/commit/2b00d7f8b0a71a550895cde9106143fab5273bd8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2b00d7f8b0a71a550895cde9106143fab5273bd8..pull/560854/head))
+Merge: [`ae8586b3f9a9c4b144a1ab18c7bb7685ec20e308`](https://github.com/NixOS/nixpkgs/commit/ae8586b3f9a9c4b144a1ab18c7bb7685ec20e308)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34118373464/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.django-paintstore
+- python314Packages.django-paintstore
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.django-paintstore
+- python314Packages.django-paintstore
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.django-paintstore
+- python314Packages.django-paintstore
