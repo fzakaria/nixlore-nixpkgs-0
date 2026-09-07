@@ -1,27 +1,32 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfetch: 0.2.0 -> 0.3.0
-Date: Mon, 07 Sep 2026 22:13:52 +0000
-Message-ID: <560775.c5576120785@nixpkgs.nixlore.dev>
-In-Reply-To: <560775@nixpkgs.nixlore.dev>
-References: <560775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.4.10 -> 2.4.20
+Date: Mon, 07 Sep 2026 22:18:58 +0000
+Message-ID: <560918.r5135516164@nixpkgs.nixlore.dev>
+In-Reply-To: <560918@nixpkgs.nixlore.dev>
+References: <560918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560775#issuecomment-5576120785
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560918#pullrequestreview-5135516164
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 560775`
-Commit: `2e6256bcacdf550323a33ac2104f0f39536143d7`
+Command: `nixpkgs-review pr 560918`
+Commit: `15fc454a908133ca80821523d6358ce01ac12f48`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- rustfetch
+- kotlin
+- pkl
+
+Reviewed-by: SubhrajyotiSen <SubhrajyotiSen@users.noreply.github.com>
