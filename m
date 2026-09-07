@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: fix driver output path
-Date: Mon, 07 Sep 2026 08:10:55 +0000
-Message-ID: <560627.r5129539511@nixpkgs.nixlore.dev>
-In-Reply-To: <560627@nixpkgs.nixlore.dev>
-References: <560627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zellijPlugins.room: init at 1.2.1
+Date: Mon, 07 Sep 2026 08:12:03 +0000
+Message-ID: <560732.c5567484136@nixpkgs.nixlore.dev>
+In-Reply-To: <560732@nixpkgs.nixlore.dev>
+References: <560732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560627#pullrequestreview-5129539511
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560732#issuecomment-5567484136
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What is then left in the driver's output?
+> Squash the last two commits and we're good to go I think.
+
+Wait for me please
