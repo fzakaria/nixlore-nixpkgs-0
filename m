@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
-Date: Mon, 07 Sep 2026 14:04:48 +0000
-Message-ID: <555729.merged.1788789888@nixpkgs.nixlore.dev>
-In-Reply-To: <555729@nixpkgs.nixlore.dev>
-References: <555729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gplates: 2.5.0-dev3 -> 2.6.0-unstable-2026-08-18
+Date: Mon, 07 Sep 2026 19:41:43 +0000
+Message-ID: <555754.rc3952268146@nixpkgs.nixlore.dev>
+In-Reply-To: <555754.rc3937583865@nixpkgs.nixlore.dev>
+References: <555754@nixpkgs.nixlore.dev> <555754.rc3937583865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555754#discussion_r3952268146
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6aec222ae91e0477f33779df36960b6805d09324.
+> diff --git a/pkgs/by-name/gp/gplates/package.nix b/pkgs/by-name/gp/gplates/package.nix
+> @@ -35,20 +37,25 @@ let
+> [...]
+>  
+>    nativeBuildInputs = [
+>      cmake
+>      doxygen
+>      graphviz
+> -    libsForQt5.wrapQtAppsHook
+> +    python
+> +    wrapGAppsHook3
+
+thank you, fixed!
