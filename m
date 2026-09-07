@@ -1,35 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/49] nixos/tests/nextcloud: avoid nix dependency
+Subject: [PATCH 03/21] Merge release-26.05 into staging-nixos-26.05
 Date: Mon, 07 Sep 2026 21:09:24 +0000
-Message-ID: <561035.patch.88525bfa11de@nixpkgs.nixlore.dev>
-In-Reply-To: <561035@nixpkgs.nixlore.dev>
-References: <561035@nixpkgs.nixlore.dev>
+Message-ID: <561036.patch.a71fc3190a08@nixpkgs.nixlore.dev>
+In-Reply-To: <561036@nixpkgs.nixlore.dev>
+References: <561036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561035/commits/88525bfa11def71537a2152d726ff069294f0ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561036/commits/a71fc3190a0841cd9bfe1a810e4d03d02b0d1ec9
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're removing nix from the default configuration for in-tree tests,
-because most tests don't need it and it avoids unnecessary mass-retests.
----
- nixos/tests/nextcloud/basic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/nextcloud/basic.nix b/nixos/tests/nextcloud/basic.nix
-index 6062e198269c..523678971643 100644
---- a/nixos/tests/nextcloud/basic.nix
-+++ b/nixos/tests/nextcloud/basic.nix
-@@ -116,8 +116,8 @@ runTest (
-             )
- 
-             # Verify the local and remote copies of the file are identical.
--            client_hash = client.succeed("nix-hash testfile.bin").strip()
--            nextcloud_hash = nextcloud.succeed("nix-hash /var/lib/nextcloud-data/data/root/files/testfile.bin").strip()
-+            client_hash = client.succeed("sha256sum <testfile.bin").strip()
-+            nextcloud_hash = nextcloud.succeed("sha256sum </var/lib/nextcloud-data/data/root/files/testfile.bin").strip()
-             t.assertEqual(client_hash, nextcloud_hash)
- 
-         with subtest("secrets"):
+[nixlore: commit a71fc3190a0841cd9bfe1a810e4d03d02b0d1ec9 is a merge and has no patch of its own.]
