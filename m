@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vgmplay-libvgm: 0.52.0-unstable-2026-06-07 -> 0.52.0-unstable-2026-08-24
-Date: Mon, 07 Sep 2026 22:27:17 +0000
-Message-ID: <561062.patch.abf76008d4e6@nixpkgs.nixlore.dev>
-In-Reply-To: <561062@nixpkgs.nixlore.dev>
-References: <561062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultimate-oldschool-pc-font-pack: use installFonts
+Date: Mon, 07 Sep 2026 22:29:34 +0000
+Message-ID: <561061.c5576226248@nixpkgs.nixlore.dev>
+In-Reply-To: <561061@nixpkgs.nixlore.dev>
+References: <561061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561062/commits/abf76008d4e6b9f9f03320655f73a8570ad45fb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561061#issuecomment-5576226248
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vg/vgmplay-libvgm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vg/vgmplay-libvgm/package.nix b/pkgs/by-name/vg/vgmplay-libvgm/package.nix
-index 9401b106c985..7a8f0766d287 100644
---- a/pkgs/by-name/vg/vgmplay-libvgm/package.nix
-+++ b/pkgs/by-name/vg/vgmplay-libvgm/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation {
-   pname = "vgmplay-libvgm";
--  version = "0.52.0-unstable-2026-06-07";
-+  version = "0.52.0-unstable-2026-08-24";
- 
-   src = fetchFromGitHub {
-     owner = "ValleyBell";
-     repo = "vgmplay-libvgm";
--    rev = "01f8136fd5602a0041504d8e2ea15d46fc71b4ba";
--    hash = "sha256-1fQgRgJC8wxON3ir8ru5wxVkcIIjMSMftYksHbRxln8=";
-+    rev = "4208caf6b48a323db660f23f920c09dd4fff8957";
-+    hash = "sha256-0imOV2Yb16V/BOM+Ajj3q8S3Lun3V7MRU1dREbEOEnY=";
-   };
- 
-   # We don't want text files in bindir
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561061`
+Commit: [`7e3fd871ba2e239cf7e4f8e0b9831e38ea3e1e09`](https://github.com/NixOS/nixpkgs/commit/7e3fd871ba2e239cf7e4f8e0b9831e38ea3e1e09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7e3fd871ba2e239cf7e4f8e0b9831e38ea3e1e09..pull/561061/head))
+Merge: [`a9f9f7c79b9f75534c809ea8662e42ed2c578902`](https://github.com/NixOS/nixpkgs/commit/a9f9f7c79b9f75534c809ea8662e42ed2c578902)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34166575885/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ultimate-oldschool-pc-font-pack
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ultimate-oldschool-pc-font-pack
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- ultimate-oldschool-pc-font-pack
