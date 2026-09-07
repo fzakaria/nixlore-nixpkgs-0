@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/update.nix: add team argument
-Date: Sun, 06 Sep 2026 01:37:24 +0000
-Message-ID: <531248.merged.1788658644@nixpkgs.nixlore.dev>
-In-Reply-To: <531248@nixpkgs.nixlore.dev>
-References: <531248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox: 4.5.9 -> 4.6.4
+Date: Mon, 07 Sep 2026 15:45:29 +0000
+Message-ID: <531511.c5572985442@nixpkgs.nixlore.dev>
+In-Reply-To: <531511@nixpkgs.nixlore.dev>
+References: <531511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531248
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531511#issuecomment-5572985442
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 275a7e6fdfcf72b582c553fd1660b483676f50a3.
+This ought to be closed, shouldn't it?
