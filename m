@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.google-play-scraper: init at 1.2.7, python3Packages.shelljob: init at 0.6.3, python3Packages.apksigtool: init at 0.1.0, python3Packages.httptools: init at 5.0.0, python3Packages.libsast: init at 3.1.8, mobsf: init at 4.5.2
-Date: Mon, 07 Sep 2026 18:35:52 +0000
-Message-ID: <435936.rc3952005802@nixpkgs.nixlore.dev>
-In-Reply-To: <435936.patch.33c96ecd6082@nixpkgs.nixlore.dev>
-References: <435936@nixpkgs.nixlore.dev> <435936.patch.33c96ecd6082@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 19:16:47 +0000
+Message-ID: <435936.rc3952166287@nixpkgs.nixlore.dev>
+In-Reply-To: <435936.rc3951805199@nixpkgs.nixlore.dev>
+References: <435936@nixpkgs.nixlore.dev> <435936.rc3951805199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435936#discussion_r3952005802
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435936#discussion_r3952166287
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mobsf/package.nix b/pkgs/by-name/mo/mobsf/package.nix
-> @@ -0,0 +1,161 @@
+> diff --git a/pkgs/development/python-modules/google-play-scraper/default.nix b/pkgs/development/python-modules/google-play-scraper/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +  python3,
-> +  apkid,
-> +  frida-tools,
-> +  jadx,
-> +  jdk_headless,
-> +}:
-> +let
-> +  inherit (python3.pkgs)
+> +    "test_continuation_token_preserves_argument_info"
+> +    "test_reply_data"
+> +    "test_score_filter"
+> +    "test_sort_by_most_relevant"
+> +    "test_sort_by_newest"
+> +    "test_request_multiple_times"
+> +    "test_request_once"
+> +  ];
 
-Please just use a with python3Packages
+Disabling the e2e test path would currently disable all tests, some of them work, I just removed the once requiring internet (google play)
