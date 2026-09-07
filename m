@@ -1,17 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "XYenon" <XYenon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bookorbit: 2.8.1 -> 2.9.0
-Date: Mon, 07 Sep 2026 16:14:05 +0000
-Message-ID: <560883.c5573281071@nixpkgs.nixlore.dev>
-In-Reply-To: <560883@nixpkgs.nixlore.dev>
-References: <560883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] yaziPlugins: detect updates by directory; update
+Date: Mon, 07 Sep 2026 16:15:23 +0000
+Message-ID: <560797.c5573294859@nixpkgs.nixlore.dev>
+In-Reply-To: <560797@nixpkgs.nixlore.dev>
+References: <560797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560883#issuecomment-5573281071
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560797#issuecomment-5573294859
+X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have honestly not checked but the changelog looked innocent enough.
+> Actually, I just realized it's bumping all of `yazi-rs/plugins` to the same date/revision regardless of changes in that plugin. These are unique plugins with their own code. I wrote it before to not update a plugin if it contained no actual code changes so the revisions reflected the latest for that actual plugin.
 
-@dstengele do you have time to have a look?
+Actually, that’s not the case; they all appear to have been updated to the same revision because the `LICENSE` file in each plugin was updated in the same—and currently latest—commit.
