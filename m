@@ -1,19 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage_2: 2.3.0 -> 2.4.1
-Date: Mon, 07 Sep 2026 00:28:00 +0000
-Message-ID: <560668.c5563371294@nixpkgs.nixlore.dev>
-In-Reply-To: <560668@nixpkgs.nixlore.dev>
-References: <560668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nilfs-utils: 2.2.12 -> 2.3.1
+Date: Mon, 07 Sep 2026 00:30:18 +0000
+Message-ID: <560688.merged.1788741018@nixpkgs.nixlore.dev>
+In-Reply-To: <560688@nixpkgs.nixlore.dev>
+References: <560688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560668#issuecomment-5563371294
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560688
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There appears to be an issue causing garage 2.4.0 to crash if the consul discovery is used:
-
-https://git.deuxfleurs.fr/Deuxfleurs/garage/issues/1416
-
-That hoewer is apparently related to the patch we backported on top of 2.3.0 already so there probably is no further regression here since it's already broken with our 2.3.0 :melting_face:
+Merged into master as 6f864954a748862b7e5e33e92193ced5b00856b6.
