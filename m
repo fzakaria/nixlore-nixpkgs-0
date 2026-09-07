@@ -1,31 +1,27 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayvr: Fix OpenVR compatibility
-Date: Mon, 07 Sep 2026 15:46:45 +0000
-Message-ID: <560690.rc3951175656@nixpkgs.nixlore.dev>
-In-Reply-To: <560690.rc3947358206@nixpkgs.nixlore.dev>
-References: <560690@nixpkgs.nixlore.dev> <560690.rc3947358206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windscribe: init at 2.24.13
+Date: Mon, 07 Sep 2026 15:46:55 +0000
+Message-ID: <560735.rc3951176790@nixpkgs.nixlore.dev>
+In-Reply-To: <560735.rc3946486999@nixpkgs.nixlore.dev>
+References: <560735@nixpkgs.nixlore.dev> <560735.rc3946486999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560690#discussion_r3951175656
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560735#discussion_r3951176790
+X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
-> @@ -78,12 +82,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> diff --git a/nixos/modules/services/networking/windscribe.nix b/nixos/modules/services/networking/windscribe.nix
+> @@ -0,0 +1,94 @@
 > [...]
-> +    libuuid
-> +  ];
->  
->    env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
->  
->    postPatch = ''
-> -    substituteAllInPlace dash-frontend/src/util/pactl_wrapper.rs \
-> +    substituteInPlace dash-frontend/src/util/pactl_wrapper.rs \
+> +      createHome = true;
+> +    };
+> +
+> +    systemd.tmpfiles.rules = [
+> +      "d /var/run/windscribe 0775 root windscribe -"
+> +      "d /var/log/windscribe 0775 root windscribe -"
+> +      "d /var/lib/windscribe 0775 root windscribe -"
+> +      "d /etc/windscribe 0755 root root -"
 
-I am not fully sure as to why but `substituteAllInPlace` was not working.
-
-stracing wayvr i saw it attempting `execve("/run/wrappers/bin/pactl", ...)` rather than `execve("/nix/store/...-pulseaudio/bin/pactl" ...)`, replacing `substituteAllInPlace` with `substituteInPlace` fixed this though
-
-(I sent you a message on matrix with some screenshots showing the behavior before)
+Thx!
