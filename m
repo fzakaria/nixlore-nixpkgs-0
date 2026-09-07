@@ -1,15 +1,15 @@
-From: "LazyStability" <LazyStability@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Passage: Add plugin passthru
-Date: Sun, 06 Sep 2026 15:34:39 +0000
-Message-ID: <524417.c5560271752@nixpkgs.nixlore.dev>
-In-Reply-To: <524417@nixpkgs.nixlore.dev>
-References: <524417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mplayer: migrate to by-name
+Date: Mon, 07 Sep 2026 14:04:42 +0000
+Message-ID: <524261.closed.1788789882@nixpkgs.nixlore.dev>
+In-Reply-To: <524261@nixpkgs.nixlore.dev>
+References: <524261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524417#issuecomment-5560271752
-X-GitHub-Login: LazyStability
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524261
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fpletz @ryan4yin can either of you two take a look at this pr?
+Closed without merging.
