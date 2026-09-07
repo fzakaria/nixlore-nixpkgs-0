@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "WitteShadovv" <WitteShadovv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-153-unwrapped: 153.1.0esr -> 153.1.1esr
-Date: Mon, 07 Sep 2026 07:19:29 +0000
-Message-ID: <559038.merged.1788765569@nixpkgs.nixlore.dev>
-In-Reply-To: <559038@nixpkgs.nixlore.dev>
-References: <559038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] portmaster: 2.2.1 -> 2.2.3
+Date: Mon, 07 Sep 2026 08:48:17 +0000
+Message-ID: <559003.c5567942300@nixpkgs.nixlore.dev>
+In-Reply-To: <559003@nixpkgs.nixlore.dev>
+References: <559003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559038
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559003#issuecomment-5567942300
+X-GitHub-Login: WitteShadovv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e142cac90842c46a3a13c9b028c6102134c3abed.
+Holding this as v2.2.3 is a pre-release upstream, with /releases/latest still on 2.2.1. The tag has already moved once (published 08-14, now pointing at beafc82 from 08-21) so a further patch would reuse the same tag and break our pinned hash. I'll take this once it's stable as I had problems with Portmasters pre release getting moved which breaks the pinned hash.
