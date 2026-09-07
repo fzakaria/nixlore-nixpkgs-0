@@ -1,27 +1,28 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wayvr: Fix OpenVR compatibility
-Date: Mon, 07 Sep 2026 07:13:29 +0000
-Message-ID: <560690.rc3947358206@nixpkgs.nixlore.dev>
-In-Reply-To: <560690.patch.99d9a4d6cd0a@nixpkgs.nixlore.dev>
-References: <560690@nixpkgs.nixlore.dev> <560690.patch.99d9a4d6cd0a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.42 -> 0.3.43
+Date: Mon, 07 Sep 2026 07:14:00 +0000
+Message-ID: <560788.c5566575850@nixpkgs.nixlore.dev>
+In-Reply-To: <560788@nixpkgs.nixlore.dev>
+References: <560788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560690#discussion_r3947358206
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560788#issuecomment-5566575850
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wa/wayvr/package.nix b/pkgs/by-name/wa/wayvr/package.nix
-> @@ -78,12 +82,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +    libuuid
-> +  ];
->  
->    env.SHADERC_LIB_DIR = "${lib.getLib shaderc}/lib";
->  
->    postPatch = ''
-> -    substituteAllInPlace dash-frontend/src/util/pactl_wrapper.rs \
-> +    substituteInPlace dash-frontend/src/util/pactl_wrapper.rs \
+## `nixpkgs-review` result
 
-If you take a look at the source code, there are many `std::process::Command::new` invocations in that file using `"pactl"`. That's why it should be `substituteAllInPlace`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560788`
+Commit: `f44dad14ac1c0df4b96c3c8a7f87fca6ef4940ac`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyexploitdb
+- python314Packages.pyexploitdb
