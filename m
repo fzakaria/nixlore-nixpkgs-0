@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: session-desktop
-Date: Sat, 05 Sep 2026 19:48:20 +0000
-Message-ID: <537728.closed.1788637700@nixpkgs.nixlore.dev>
-In-Reply-To: <537728@nixpkgs.nixlore.dev>
-References: <537728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/softether: fix ExecStart failing on read-only /nix/store
+Date: Mon, 07 Sep 2026 13:54:35 +0000
+Message-ID: <537675.c5571671745@nixpkgs.nixlore.dev>
+In-Reply-To: <537675@nixpkgs.nixlore.dev>
+References: <537675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537728
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537675#issuecomment-5571671745
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7523
