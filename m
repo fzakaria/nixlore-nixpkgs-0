@@ -1,19 +1,31 @@
-From: "JonasFranke" <JonasFranke@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] norgolith: 1.3.1 -> 1.4.0, norgolith-mcp: 1.1.0 -> 1.2.0, norgolith-plugin-sdk: 1.1.1 -> 1.2.0
-Date: Mon, 07 Sep 2026 16:42:06 +0000
-Message-ID: <559893.r5134061453@nixpkgs.nixlore.dev>
-In-Reply-To: <559893@nixpkgs.nixlore.dev>
-References: <559893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skggm: init at 0.2.8-unstable-2025-06-14
+Date: Mon, 07 Sep 2026 16:43:44 +0000
+Message-ID: <559907.rc3951485858@nixpkgs.nixlore.dev>
+In-Reply-To: <559907.patch.354437665531@nixpkgs.nixlore.dev>
+References: <559907@nixpkgs.nixlore.dev> <559907.patch.354437665531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559893#pullrequestreview-5134061453
-X-GitHub-Login: JonasFranke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559907#discussion_r3951485858
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/skggm/default.nix b/pkgs/development/python-modules/skggm/default.nix
+> @@ -0,0 +1,138 @@
+> [...]
+> +  tabulate,
+> +  nix-update-script,
+> +  pytestCheckHook,
+> +}:
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "skggm";
+> +  version = "0.2.8-unstable-2025-06-14";
 
-lgtm
-
-Reviewed-by: JonasFranke <JonasFranke@users.noreply.github.com>
+```suggestion
+  # ...
+  version = "0.2.8-unstable-2025-06-14";
+```
+Can you add a comment explaining why we're reaching for a detached commit please?
