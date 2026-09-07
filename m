@@ -1,15 +1,17 @@
-From: "jherland" <jherland@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-learn: backport fix for HTML repr performance
-Date: Mon, 07 Sep 2026 08:32:39 +0000
-Message-ID: <559933.c5567745699@nixpkgs.nixlore.dev>
-In-Reply-To: <559933@nixpkgs.nixlore.dev>
-References: <559933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rush-lyrics: add playerctl runtime dependency
+Date: Mon, 07 Sep 2026 08:35:19 +0000
+Message-ID: <559857.r5129752808@nixpkgs.nixlore.dev>
+In-Reply-To: <559857@nixpkgs.nixlore.dev>
+References: <559857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559933#issuecomment-5567745699
-X-GitHub-Login: jherland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559857#pullrequestreview-5129752808
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated hash, and rebased to target `staging`, due to the collateral rebuild damage.
+Approved.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
