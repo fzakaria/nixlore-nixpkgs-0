@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "johnhamelink" <johnhamelink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchRepoProject: enble strictDeps, enable structuredAttrs
-Date: Mon, 07 Sep 2026 17:38:28 +0000
-Message-ID: <552754.c5574030468@nixpkgs.nixlore.dev>
-In-Reply-To: <552754@nixpkgs.nixlore.dev>
-References: <552754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacsPackages.nix3: init at 0-unstable-2025-03-15
+Date: Mon, 07 Sep 2026 18:09:17 +0000
+Message-ID: <552973.rc3951893820@nixpkgs.nixlore.dev>
+In-Reply-To: <552973.rc3792742084@nixpkgs.nixlore.dev>
+References: <552973@nixpkgs.nixlore.dev> <552973.rc3792742084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552754#issuecomment-5574030468
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552973#discussion_r3951893820
+X-GitHub-Login: johnhamelink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-above tests pass with this commit cherry-picked on top
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nix3/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/nix3/package.nix
+
+Thank you!
