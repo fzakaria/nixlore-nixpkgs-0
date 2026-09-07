@@ -1,35 +1,68 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] python3Packages.google-play-scraper: init at 1.2.7, python3Packages.shelljob: init at 0.6.3, python3Packages.apksigtool: init at 0.1.0, python3Packages.httptools: init at 5.0.0, python3Packages.libsast: init at 3.1.8, mobsf: init at 4.5.2
-Date: Sun, 06 Sep 2026 20:12:06 +0000
-Message-ID: <435936.c5561867214@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 10:31:38 +0000
+Message-ID: <435936.c5569288868@nixpkgs.nixlore.dev>
 In-Reply-To: <435936@nixpkgs.nixlore.dev>
 References: <435936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435936#issuecomment-5561867214
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/435936#issuecomment-5569288868
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still some errors, but basic functionality is given.
+## :white_check_mark: `nixpkgs-review` result
 
-> [ERROR] 06/Sep/2026 20:06:07 - [ERROR] Trackers DB Update
->  File "/nix/store/wszy95xbv76v2frjwwahh8srnb8ijvwv-mobsf-4.5.2/lib/python3.14/site-packages/mobsf/MalwareAnalyzer/views/Trackers.py", line 69, in _update_tracker_db
-> > with open(self.tracker_db, 'wb') as wfp:
->
-> PermissionError: [Errno 13] Permission denied: '/home/worker/.MobSF/signatures/exodus_trackers'
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
 
+Command: `nixpkgs-review pr 435936`
+Commit: [`43edc16c7b97cc11e626cdadb3199e491bd4a61a`](https://github.com/NixOS/nixpkgs/commit/43edc16c7b97cc11e626cdadb3199e491bd4a61a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/43edc16c7b97cc11e626cdadb3199e491bd4a61a..pull/435936/head))
+Merge: [`bd8c42c15146820263f092734b7c88c3efad49ae`](https://github.com/NixOS/nixpkgs/commit/bd8c42c15146820263f092734b7c88c3efad49ae)
 
-> [ERROR] 06/Sep/2026 20:06:08 - Decompiling with JADX failed
->  File "/nix/store/wszy95xbv76v2frjwwahh8srnb8ijvwv-mobsf-4.5.2/lib/python3.14/site-packages/mobsf/StaticAnalyzer/views/android/converter.py", line 101, in apk_2_java
-> > os.chmod(str(jadx), stat.S_IEXEC)
->
-> FileNotFoundError: [Errno 2] No such file or directory: '/home/worker/.MobSF/tools/jadx/jadx-1.5.0/bin/jadx'
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/34111431839/attempts/1
 
+---
+### `x86_64-linux`
+:white_check_mark: 17 packages built:
 
-Feel free to test it using: 
-```sh
-nix -L build -f . mobsf
-MOBSF_DISABLE_AUTHENTICATION=1 ./result/bin/mobsf
-```
+- apksigcopier
+- diffoscope
+- mobsf
+- python313Packages.apksigcopier
+- python313Packages.apksigtool
+- python313Packages.google-play-scraper
+- python313Packages.http-tools
+- python313Packages.ip2location
+- python313Packages.libsast
+- python313Packages.shelljob
+- python314Packages.apksigcopier
+- python314Packages.apksigtool
+- python314Packages.google-play-scraper
+- python314Packages.http-tools
+- python314Packages.ip2location
+- python314Packages.libsast
+- python314Packages.shelljob
+
+---
+### `aarch64-linux`
+:white_check_mark: 17 packages built:
+
+- apksigcopier
+- diffoscope
+- mobsf
+- python313Packages.apksigcopier
+- python313Packages.apksigtool
+- python313Packages.google-play-scraper
+- python313Packages.http-tools
+- python313Packages.ip2location
+- python313Packages.libsast
+- python313Packages.shelljob
+- python314Packages.apksigcopier
+- python314Packages.apksigtool
+- python314Packages.google-play-scraper
+- python314Packages.http-tools
+- python314Packages.ip2location
+- python314Packages.libsast
+- python314Packages.shelljob
