@@ -1,15 +1,17 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.daemonize: migrate to pyproject
-Date: Mon, 07 Sep 2026 13:11:13 +0000
-Message-ID: <560871.c5571140511@nixpkgs.nixlore.dev>
-In-Reply-To: <560871@nixpkgs.nixlore.dev>
-References: <560871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime: fix driver output path
+Date: Mon, 07 Sep 2026 13:13:16 +0000
+Message-ID: <560627.c5571166447@nixpkgs.nixlore.dev>
+In-Reply-To: <560627@nixpkgs.nixlore.dev>
+References: <560627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560871#issuecomment-5571140511
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560627#issuecomment-5571166447
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`errbot` seems to have flaky tests, cannot reproduce the failure locally.
+I don't know, maybe something from past times. 
+
+So we can drop the driver output altogether, right?
