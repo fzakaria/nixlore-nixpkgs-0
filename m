@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stump: 0.1.6 -> 0.1.7
-Date: Mon, 07 Sep 2026 19:46:45 +0000
-Message-ID: <560307.merged.1788810405@nixpkgs.nixlore.dev>
-In-Reply-To: <560307@nixpkgs.nixlore.dev>
-References: <560307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tabiew: 0.14.2 -> 0.15.0
+Date: Mon, 07 Sep 2026 20:15:31 +0000
+Message-ID: <560505.r5135039049@nixpkgs.nixlore.dev>
+In-Reply-To: <560505@nixpkgs.nixlore.dev>
+References: <560505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560307
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560505#pullrequestreview-5135039049
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 312cfd5d7687b61866c347f1baf43db981dd403b.
+Approved.
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: 0x61nas <0x61nas@users.noreply.github.com>
