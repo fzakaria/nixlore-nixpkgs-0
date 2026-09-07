@@ -1,33 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] installAgentSkills: init hook and convert various
-Date: Mon, 07 Sep 2026 21:32:25 +0000
-Message-ID: <558216.c5575822533@nixpkgs.nixlore.dev>
-In-Reply-To: <558216@nixpkgs.nixlore.dev>
-References: <558216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] metadata: 0.1.12 -> 0.1.13; metadata: adopt package as maintainer
+Date: Mon, 07 Sep 2026 22:32:40 +0000
+Message-ID: <558239.merged.1788820360@nixpkgs.nixlore.dev>
+In-Reply-To: <558239@nixpkgs.nixlore.dev>
+References: <558239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558216#issuecomment-5575822533
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558239
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558216`
-Commit: `172f42efb7c3caf21c60da30a94b002d20026398`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- gh-stack
-- herdr
-- hunk
-- installAgentSkills
-- nixpkgs-manual
-- nu_scripts
-- worktrunk
+Merged into master as 59ec5b47b1f1037a323c3984a3c8f148588e5af7.
