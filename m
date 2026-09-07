@@ -1,52 +1,53 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scikit-build: fix tests with recent cmake
-Date: Mon, 07 Sep 2026 18:24:44 +0000
-Message-ID: <560979.patch.d9077781acbb@nixpkgs.nixlore.dev>
-In-Reply-To: <560979@nixpkgs.nixlore.dev>
-References: <560979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] strongswan{NM,TNC,TPM}: disable auto-updates
+Date: Mon, 07 Sep 2026 18:25:58 +0000
+Message-ID: <560980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560979/commits/d9077781acbbbf25bd51e1a8109cecb2f22854e2
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560980
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recent CMake versions normalize some paths, leading to failures in tests
-which assumed unnormalized paths. We fetch the patch which fixed this
-upstream by normalizing the output before matching on it.
----
- .../python-modules/scikit-build/default.nix         | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+Won't actually work until https://github.com/nix-community/nixpkgs-update/issues/558 is resolved, but useful for whenever that eventually happens.
 
-diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
-index 79285c935de3..7870ba1a7951 100644
---- a/pkgs/development/python-modules/scikit-build/default.nix
-+++ b/pkgs/development/python-modules/scikit-build/default.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  fetchpatch2,
-+  fetchpatch,
-   hatch-fancy-pypi-readme,
-   hatch-vcs,
-   hatchling,
-@@ -31,6 +31,17 @@ buildPythonPackage rec {
-     hash = "sha256-uajQf8otXRDZMiC8V6aFFh1yrx/HYoXVXFZN2qhi5YQ=";
-   };
- 
-+  patches = [
-+    # Recent CMake versions normalize paths, changing some /./foo.txt to
-+    # /foo.txt in some tests.
-+    # https://github.com/scikit-build/scikit-build/pull/1205
-+    (fetchpatch {
-+      name = "test-cmake4-install-path-normalization.patch";
-+      url = "https://github.com/scikit-build/scikit-build/commit/c73be45c664349554fcbc5ab3919b74b33c3bc1e.patch";
-+      hash = "sha256-ekuOVj6dfPYkNRCFnvLJqW1WL7KnbCVBBmq0+zlH7YY=";
-+    })
-+  ];
-+
-   # This line in the filterwarnings section of the pytest configuration leads to this error:
-   #  E   UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
-   postPatch = ''
+Closes #560926.
+Closes #560925.
+Closes #560891.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560980
+base-commit: b58f9caee9c7bdd5a675b7b611ec30faf5cf0d46
