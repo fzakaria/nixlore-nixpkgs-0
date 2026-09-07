@@ -1,40 +1,27 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "semi710" <semi710@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildNpmPackage: propagate default npmPruneFlags
-Date: Mon, 07 Sep 2026 10:55:13 +0000
-Message-ID: <560838.patch.9bf7f777b4bd@nixpkgs.nixlore.dev>
-In-Reply-To: <560838@nixpkgs.nixlore.dev>
-References: <560838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.minimal-tmux-status: 2025-06-04 -> 2026-09-07
+Date: Mon, 07 Sep 2026 10:59:00 +0000
+Message-ID: <560824.c5569600655@nixpkgs.nixlore.dev>
+In-Reply-To: <560824@nixpkgs.nixlore.dev>
+References: <560824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560838/commits/9bf7f777b4bd33e1d03d300bc121639e3ccf37cf
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560824#issuecomment-5569600655
+X-GitHub-Login: semi710
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Function argument defaults are not added to the attribute set captured by
-@args. As a result, npmPruneFlags did not reach the derivation when it
-defaulted to npmInstallFlags, allowing npm prune to reinstall dependencies
-that npm ci had omitted.
+## `nixpkgs-review` result
 
-Explicitly propagate npmPruneFlags so the prune hook receives the declared
-default.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Assisted-by: Pi coding agent (gpt-5.6-sol)
+Command: `nixpkgs-review pr 560824`
+Commit: `3d3e2f6477121e58a068552944cfed3d14743755`
+
 ---
- pkgs/build-support/node/build-npm-package/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
-index 1e316d1be9c6..ad0958f7c525 100644
---- a/pkgs/build-support/node/build-npm-package/default.nix
-+++ b/pkgs/build-support/node/build-npm-package/default.nix
-@@ -87,7 +87,7 @@ lib.extendMkDerivation {
-       };
-     in
-     {
--      inherit npmDeps npmBuildScript;
-+      inherit npmDeps npmBuildScript npmPruneFlags;
- 
-       env = (args.env or { }) // {
-         NIX_NPM_FETCHER_VERSION = npmDepsFetcherVersion;
+  :white_check_mark: 1 package built:
+
+- tmuxPlugins.minimal-tmux-status
