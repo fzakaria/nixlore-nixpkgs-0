@@ -1,54 +1,29 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dbus-client-gen: migrate to pyproject
-Date: Mon, 07 Sep 2026 12:22:53 +0000
-Message-ID: <560865.c5570570993@nixpkgs.nixlore.dev>
-In-Reply-To: <560865@nixpkgs.nixlore.dev>
-References: <560865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhuffle: init at 0.4.0
+Date: Mon, 07 Sep 2026 12:24:14 +0000
+Message-ID: <560825.rc3949687035@nixpkgs.nixlore.dev>
+In-Reply-To: <560825.patch.f66bdc8516ff@nixpkgs.nixlore.dev>
+References: <560825@nixpkgs.nixlore.dev> <560825.patch.f66bdc8516ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560865#issuecomment-5570570993
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560825#discussion_r3949687035
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/rh/rhuffle/package.nix b/pkgs/by-name/rh/rhuffle/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  };
+> +
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/ctylim/rhuffle/commit/2d750a5a6b372bd4c1f138e4879f200ac1a9cc09.patch";
+> +      hash = "sha256-6AVfjtomT47+0DEGdiCb7wVpeRN37slRqzJ2geQx/hI=";
+> +    })
+> +  ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+Are you sure this is the patch you intended to pull? It seems like it's doing a bunch of work on the github pipeline, which I imagine is irrelevant to building the package.
 
-Command: `nixpkgs-review pr 560865`
-Commit: [`6a680ebec254b6b0578e29fe8d48770f55d14ad3`](https://github.com/NixOS/nixpkgs/commit/6a680ebec254b6b0578e29fe8d48770f55d14ad3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a680ebec254b6b0578e29fe8d48770f55d14ad3..pull/560865/head))
-Merge: [`3c71958d2c117f8a752b87cba412446a64527f8c`](https://github.com/NixOS/nixpkgs/commit/3c71958d2c117f8a752b87cba412446a64527f8c)
-
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34119797307/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.dbus-client-gen
-- python314Packages.dbus-client-gen
-- stratis-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.dbus-client-gen
-- python314Packages.dbus-client-gen
-- stratis-cli
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.dbus-client-gen
-- python314Packages.dbus-client-gen
-- stratis-cli
+If you're trying to pull the one open PR, maybe it would be better to vendor it until it's been merged and leave a comment as to why the patch is useful?
