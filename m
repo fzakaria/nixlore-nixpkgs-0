@@ -1,19 +1,46 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-cli: 3000.6.2 -> 3000.6.14
-Date: Mon, 07 Sep 2026 16:59:35 +0000
-Message-ID: <560948.r5134161705@nixpkgs.nixlore.dev>
-In-Reply-To: <560948@nixpkgs.nixlore.dev>
-References: <560948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgrep: init at 1.0.4
+Date: Mon, 07 Sep 2026 16:59:56 +0000
+Message-ID: <560800.c5573706319@nixpkgs.nixlore.dev>
+In-Reply-To: <560800@nixpkgs.nixlore.dev>
+References: <560800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560948#pullrequestreview-5134161705
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560800#issuecomment-5573706319
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Command: `nixpkgs-review pr 560800`
+Commit: [`9d392b6a54d190b5dc65a61d488a8c0822a04c8b`](https://github.com/NixOS/nixpkgs/commit/9d392b6a54d190b5dc65a61d488a8c0822a04c8b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9d392b6a54d190b5dc65a61d488a8c0822a04c8b..pull/560800/head))
+Merge: [`981df6a913d6c25d963a6364be34f61826eb17f0`](https://github.com/NixOS/nixpkgs/commit/981df6a913d6c25d963a6364be34f61826eb17f0)
+
+Triggered by @sheeeng (305414)
+Logs: https://github.com/sheeeng/defelo-nixpkgs-review-gha/actions/runs/34145187433/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tgrep
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tgrep
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- tgrep
