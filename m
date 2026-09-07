@@ -1,31 +1,59 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "John Rinehart" <johnrichardrinehart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: respect the Darwin deployment target
-Date: Mon, 07 Sep 2026 12:26:10 +0000
-Message-ID: <560876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: respect the Darwin deployment target
+Date: Mon, 07 Sep 2026 12:26:11 +0000
+Message-ID: <560876.patch.ce5befeac5a1@nixpkgs.nixlore.dev>
+In-Reply-To: <560876@nixpkgs.nixlore.dev>
+References: <560876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560876/commits/ce5befeac5a188bf2b84ca4545708030838c6266
 X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Fetch the upstream deployment override fix and pass stdenv.hostPlatform.darwinMinVersion explicitly, keeping CMake and linker minimums consistent with the compiler wrapper. Preserve the separate upstream SDK-version rendering workaround.
 
-Apply https://github.com/audacity/audacity/pull/12022 using commit-pinned `fetchpatch2` and pass `stdenv.hostPlatform.darwinMinVersion` explicitly. This keeps CMake and explicit linker minimums consistent with the compiler wrapper. Current nixpkgs defaults to macOS 14.0; overrides remain respected.
+Upstream: https://github.com/audacity/audacity/pull/12022
 
-The upstream fix synchronizes normal and cached CMake targets and enforces the Apple Silicon minimum of macOS 11.0. The separate upstream SDK-version rendering workaround is preserved.
-
-This remains separate from the Audacity 4 upgrade in #559623.
-
-## Verification
-
-Fetched patch applied to Audacity 3.7.9. Actual package flags selected 14.0 by default and 15.0 with an override for both architecture branches. Default/environment/explicit precedence and ARM64 minimum checks passed, including normal/cache consistency. Package evaluation and formatting passed. Native Darwin build/runtime verification remains outstanding.
-
-## Automation disclosure
-
-OpenAI Codex / GPT-6-astra assisted with investigation, implementation, upstream submission, validation, and PR text. Draft pending native verification and human review.
-
+Assisted-by: OpenAI Codex / GPT-6-astra
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560876
-base-commit: aa88e342b757ea13a06cb6f7fc8c00a8e1d2bb64
+ pkgs/by-name/au/audacity/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/au/audacity/package.nix b/pkgs/by-name/au/audacity/package.nix
+index 9b096104c63d..5e9afe5266f7 100644
+--- a/pkgs/by-name/au/audacity/package.nix
++++ b/pkgs/by-name/au/audacity/package.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitHub,
++  fetchpatch2,
+   cmake,
+   makeWrapper,
+   wrapGAppsHook3,
+@@ -72,6 +73,13 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     # Introduced by https://github.com/Tencent/rapidjson/commit/b1c0c2843fcb2aca9ecc650fc035c57ffc13697c#diff-2f1bcf2729ff7c408adb0c2cc2cfa01602bd5646b05b3e4bc7e46b606035d249R21
+     ./rapidjson.patch
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    # https://github.com/audacity/audacity/pull/12022
++    (fetchpatch2 {
++      url = "https://github.com/audacity/audacity/commit/255515c2201527960e3175444ef17700f4f48df4.patch";
++      hash = "sha256-V1mjpw/A8rNdGAiEHoT4RDC9dS7ZN1nIhEG878T2xuY=";
++    })
+   ];
+ 
+   postPatch = ''
+@@ -162,6 +170,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     # Fix duplicate store paths
+     "-DCMAKE_INSTALL_LIBDIR=lib"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    (lib.cmakeFeature "CMAKE_OSX_DEPLOYMENT_TARGET" stdenv.hostPlatform.darwinMinVersion)
+   ];
+ 
+   # [ 57%] Generating LightThemeAsCeeCode.h...
