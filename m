@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dirty-equals: fix tests, modernize
-Date: Mon, 07 Sep 2026 11:56:53 +0000
-Message-ID: <545428.merged.1788782213@nixpkgs.nixlore.dev>
-In-Reply-To: <545428@nixpkgs.nixlore.dev>
-References: <545428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] matrix-commander-rs: 1.0.1 -> 0.11.0, enable __structuredAttrs, add ilkecan to maintainers
+Date: Mon, 07 Sep 2026 23:45:24 +0000
+Message-ID: <545177.merged.1788824724@nixpkgs.nixlore.dev>
+In-Reply-To: <545177@nixpkgs.nixlore.dev>
+References: <545177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545428
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545177
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 97b6bd89d6545c983f473661a815e84ffda94714.
+Merged into master as 148a5baa26d893cd214c8f0840170989b33bca96.
