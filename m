@@ -1,43 +1,40 @@
 From: "Yureka" <yuka@yuka.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libirecovery: 1.3.1 -> 1.3.1-unstable-2026-08-23
-Date: Mon, 07 Sep 2026 14:35:40 +0000
-Message-ID: <560906.patch.5bae6ae944fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] idevicerestore: 1.0.0-unstable-2026-07-26 -> 1.0.0-unstable-2026-09-07
+Date: Mon, 07 Sep 2026 14:35:41 +0000
+Message-ID: <560906.patch.4e8bc8a00f0c@nixpkgs.nixlore.dev>
 In-Reply-To: <560906@nixpkgs.nixlore.dev>
 References: <560906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560906/commits/5bae6ae944fa8990f6280e7215a7572d2bfd2a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560906/commits/4e8bc8a00f0c2c543cc155d9334218abdcbbab03
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds M5 Macs and MacBook Neo
+Fixes restore of devices with the Apple WiFi chip
 ---
- pkgs/by-name/li/libirecovery/package.nix | 6 +++---
+ pkgs/by-name/id/idevicerestore/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libirecovery/package.nix b/pkgs/by-name/li/libirecovery/package.nix
-index ff82099b8e3e..b6c25dd9e95e 100644
---- a/pkgs/by-name/li/libirecovery/package.nix
-+++ b/pkgs/by-name/li/libirecovery/package.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/id/idevicerestore/package.nix b/pkgs/by-name/id/idevicerestore/package.nix
+index 63a5154bfd86..c902a77b9b51 100644
+--- a/pkgs/by-name/id/idevicerestore/package.nix
++++ b/pkgs/by-name/id/idevicerestore/package.nix
+@@ -13,13 +13,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libirecovery";
--  version = "1.3.1";
-+  version = "1.3.1-unstable-2026-08-23";
+   pname = "idevicerestore";
+-  version = "1.0.0-unstable-2026-07-26";
++  version = "1.0.0-unstable-2026-09-07";
  
-   outputs = [
-     "out"
-@@ -21,8 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
    src = fetchFromGitHub {
      owner = "libimobiledevice";
-     repo = "libirecovery";
--    rev = finalAttrs.version;
--    hash = "sha256-CSDG8mOLvKAIpxmZnNLMKY1HvQIqk66/rkjmzq7F8vY=";
-+    rev = "95dec3aa25b1e30654ca107eb971971f6a216520";
-+    hash = "sha256-k8aHdfqqMBDOnzyp+4SBTIbXiro2DhDywFAu4o6VhaY=";
+     repo = "idevicerestore";
+-    rev = "45145e9fdc8458022c61a4b87bd029b866d5bcdc";
+-    hash = "sha256-0W0DEnO8eZx2G3JKjp7SilLH8vmpfkiJxrwkudyf5rM=";
++    rev = "60192e97f87d1bbab5c493684e0a245b0966363f";
++    hash = "sha256-RLXyjEBO1RzDQGLI9c9wyD/MSIgMVfaPsfQ+NVaXzCI=";
    };
  
    nativeBuildInputs = [
