@@ -1,23 +1,19 @@
 From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] auto-patchelf & patchelf: add options to generate relative RPATHs ($ORIGIN)
-Date: Mon, 07 Sep 2026 10:55:10 +0000
-Message-ID: <534339.rc3949018191@nixpkgs.nixlore.dev>
-In-Reply-To: <534339.patch.4e50dd1ce882@nixpkgs.nixlore.dev>
-References: <534339@nixpkgs.nixlore.dev> <534339.patch.4e50dd1ce882@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 10:56:34 +0000
+Message-ID: <534339.r5131079654@nixpkgs.nixlore.dev>
+In-Reply-To: <534339@nixpkgs.nixlore.dev>
+References: <534339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#discussion_r3949018191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534339#pullrequestreview-5131079654
 X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/patchelf/setup-hook.sh b/pkgs/development/tools/misc/patchelf/setup-hook.sh
-> @@ -16,5 +16,39 @@ patchELF() {
->          if ! isELF "$i"; then continue; fi
->          echo "shrinking $i"
->          patchelf --shrink-rpath "$i" || true
-> +
-> +        if [[ -n "${patchelfRelativeRpaths-}" ]]; then
+Approved.
 
-suggestion: take this function in into its own function `patchRelativeRPaths` would make easier to reason about.
+cool stuff: Have not look at the test yet. A few suggestions.
+
+Reviewed-by: gabyx <gabyx@users.noreply.github.com>
