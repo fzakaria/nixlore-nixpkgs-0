@@ -1,17 +1,15 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] proton-cli: 2.2.3 -> 3.4.0
-Date: Mon, 07 Sep 2026 20:43:53 +0000
-Message-ID: <553470.r5135151831@nixpkgs.nixlore.dev>
-In-Reply-To: <553470@nixpkgs.nixlore.dev>
-References: <553470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder{-gtk}: add `keenanweaver` to maintainers
+Date: Mon, 07 Sep 2026 22:03:34 +0000
+Message-ID: <553302.merged.1788818614@nixpkgs.nixlore.dev>
+In-Reply-To: <553302@nixpkgs.nixlore.dev>
+References: <553302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553470#pullrequestreview-5135151831
-X-GitHub-Login: Patryk27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553302
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
+Merged into master as 4d134c318ff6dd3d2fb66f4089c5c8337d46065d.
