@@ -1,43 +1,30 @@
-From: "Sebastian Kowalak" <contact+nix@skowalak.de>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] go-c8y-cli: 2.55.0 -> 2.56.0
-Date: Mon, 07 Sep 2026 13:04:17 +0000
-Message-ID: <560884.patch.8a8caca6b617@nixpkgs.nixlore.dev>
-In-Reply-To: <560884@nixpkgs.nixlore.dev>
-References: <560884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: support services.displayManager.defaultSession
+Date: Mon, 07 Sep 2026 13:08:08 +0000
+Message-ID: <560749.rc3950019859@nixpkgs.nixlore.dev>
+In-Reply-To: <560749.patch.ad0260f38909@nixpkgs.nixlore.dev>
+References: <560749@nixpkgs.nixlore.dev> <560749.patch.ad0260f38909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560884/commits/8a8caca6b6174925d4a1583e1b64b9fcc35dbd66
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560749#discussion_r3950019859
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-c8y-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/display-managers/noctalia-greeter.nix b/nixos/modules/services/display-managers/noctalia-greeter.nix
+> @@ -93,9 +93,15 @@ in
+> [...]
+>  
+> -      services.displayManager.noctalia-greeter.settings.cursor = mkIf (cfg.cursorTheme.package != null) {
+> -        theme = mkDefault cfg.cursorTheme.name;
+> -        path = mkDefault "${cfg.cursorTheme.package}/share/icons";
+> +      services.displayManager.noctalia-greeter.settings = {
+> +        session.default = mkIf (
+> +          config.services.displayManager.defaultSession != null
+> +        ) config.services.displayManager.defaultSession;
 
-diff --git a/pkgs/by-name/go/go-c8y-cli/package.nix b/pkgs/by-name/go/go-c8y-cli/package.nix
-index 69987ba63289..65fd197e7211 100644
---- a/pkgs/by-name/go/go-c8y-cli/package.nix
-+++ b/pkgs/by-name/go/go-c8y-cli/package.nix
-@@ -11,17 +11,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "go-c8y-cli";
--  version = "2.55.0";
-+  version = "2.56.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "reubenmiller";
-     repo = "go-c8y-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-swD2mFVn/N38HhdU8SCbmqcefyzWl4k/ARHkktYo2mQ=";
-+    hash = "sha256-IQjPN5vkl+JK0XMpX9ILjHg8Crf5vq+caJHXMJP8UKA=";
-   };
- 
--  vendorHash = "sha256-1h4kdtdYUPqyCIhEDFRP2guduc2aXvvbolDIIFqrES0=";
-+  vendorHash = "sha256-k9TWPmrt7dFLjuOtUMXXzEMztQo5kLjgd2RdjPPlmKM=";
- 
-   # subPackage cmd/gen-docs is only built here to generate man pages in
-   # postInstall and is removed again in postInstall.
+i think this should be mkDefault, same as cursor
+```suggestion
+        ) (mkDefault config.services.displayManager.defaultSession);
+```
