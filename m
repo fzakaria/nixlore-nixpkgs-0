@@ -1,45 +1,54 @@
-From: "Jairo Llopis" <jairo@moduon.team>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] goose-desktop: 1.47.0 -> 1.49.0
-Date: Mon, 07 Sep 2026 11:50:09 +0000
-Message-ID: <560858.patch.42bf24e887ed@nixpkgs.nixlore.dev>
-In-Reply-To: <560858@nixpkgs.nixlore.dev>
-References: <560858@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.django-pglocks: reorder attributes
+Date: Mon, 07 Sep 2026 11:50:10 +0000
+Message-ID: <560857.patch.fc1e7e3ce169@nixpkgs.nixlore.dev>
+In-Reply-To: <560857@nixpkgs.nixlore.dev>
+References: <560857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560858/commits/42bf24e887ed623db3f6391898b5a081c8c94310
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560857/commits/fc1e7e3ce1695d11d3257306bf6cb88c526a685c
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Depends on goose-cli update to 1.49.0 (pnpmDeps hash bumped for new deps).
-
-https://github.com/aaif-goose/goose/releases/tag/v1.49.0
-
-Assisted-by: OpenCode + GLM 5.3 Flash
 ---
- pkgs/by-name/go/goose-desktop/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/django-pglocks/default.nix       | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/go/goose-desktop/package.nix b/pkgs/by-name/go/goose-desktop/package.nix
-index d43dad10bd1d..01680a6f7579 100644
---- a/pkgs/by-name/go/goose-desktop/package.nix
-+++ b/pkgs/by-name/go/goose-desktop/package.nix
-@@ -65,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-suVaAsK8bzsb2nNbvlhb/lMjs3Q2fiKRo3TSpome6tI=";
-+    hash = "sha256-FpnWCJsytxJ5w9yqWayU2ZNDCm7RgubU34ouIeNWqfA=";
-   };
+diff --git a/pkgs/development/python-modules/django-pglocks/default.nix b/pkgs/development/python-modules/django-pglocks/default.nix
+index 230b3449b57c..7a672fd965a1 100644
+--- a/pkgs/development/python-modules/django-pglocks/default.nix
++++ b/pkgs/development/python-modules/django-pglocks/default.nix
+@@ -14,12 +14,6 @@ buildPythonPackage (finalAttrs: {
  
-   strictDeps = true;
-@@ -187,7 +187,7 @@ stdenv.mkDerivation (finalAttrs: {
-       exec = "goose-desktop %U";
-       icon = "goose-desktop";
-       categories = [ "Development" ];
--      startupWMClass = "Goose";
-+      startupWMClass = "goose";
-       mimeTypes = [ "x-scheme-handler/goose" ];
-     })
-   ];
+   __structuredAttrs = true;
+ 
+-  meta = {
+-    description = "PostgreSQL locking context managers and functions for Django";
+-    homepage = "https://github.com/Xof/django-pglocks";
+-    license = lib.licenses.mit;
+-  };
+-
+   src = fetchPypi {
+     inherit (finalAttrs) pname version;
+     hash = "sha256-PEfGb7+9Jo70YmlnOgUWoDlTmwlyuO0uyc/uRMS2VSM=";
+@@ -28,6 +22,7 @@ buildPythonPackage (finalAttrs: {
+   build-system = [ setuptools ];
+ 
+   buildInputs = [ django ];
++
+   dependencies = [
+     django
+     six
+@@ -37,4 +32,10 @@ buildPythonPackage (finalAttrs: {
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "django_pglocks" ];
++
++  meta = {
++    description = "PostgreSQL locking context managers and functions for Django";
++    homepage = "https://github.com/Xof/django-pglocks";
++    license = lib.licenses.mit;
++  };
+ })
