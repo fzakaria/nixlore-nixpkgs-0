@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "goober" <149829787+Go08er@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] linuxKernel.kernels.linux_zen: 7.1.10 -> 7.2.3
-Date: Mon, 07 Sep 2026 02:36:23 +0000
-Message-ID: <560751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_zen: 7.1.10 -> 7.2.3
+Date: Mon, 07 Sep 2026 02:36:24 +0000
+Message-ID: <560751.patch.97fb98622ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <560751@nixpkgs.nixlore.dev>
+References: <560751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560751/commits/97fb98622ad4e6e096ea24764e3b1587d470dcfb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #560274.
+idk if the bot is broken, it seems likely.  NixOS has gotten way behind in zen kernel updates. the last 7.1.10 commit wasn't automated either.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b6c9cb05370a7c05ad2930b9006b6923c5d385bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560751
-base-commit: bfeaa9eca0e6f19fff8e88d2c41672416200fd61
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+index 0d8d5919790a..351eb6d8235c 100644
+--- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
+@@ -18,7 +18,7 @@ in
+ buildLinux (
+   args
+   // rec {
+-    version = "7.1.10";
++    version = "7.2.3";
+     pname = "linux-zen";
+     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
+     isZen = true;
+@@ -27,7 +27,7 @@ buildLinux (
+       owner = "zen-kernel";
+       repo = "zen-kernel";
+       rev = "v${version}-${suffix}";
+-      sha256 = "0c01cnamvl3mdc1rm7pjpcy5s6s9yamfkg413zn7k2xwkjig8b08";
++      sha256 = "033njpi0wrgq1619xncsz5ixzy1m2arqwdfnq11hng0j2qnxiw4h";
+     };
+ 
+     # This is based on the following source:
