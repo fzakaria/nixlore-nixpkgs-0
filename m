@@ -1,72 +1,15 @@
-From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] avd-fw: init at 0.1
-Date: Mon, 07 Sep 2026 05:26:37 +0000
-Message-ID: <560770.patch.d4bb58b6a6f2@nixpkgs.nixlore.dev>
-In-Reply-To: <560770@nixpkgs.nixlore.dev>
-References: <560770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stoolap: 0.4.0 -> 0.4.1
+Date: Mon, 07 Sep 2026 05:28:43 +0000
+Message-ID: <560761.merged.1788758923@nixpkgs.nixlore.dev>
+In-Reply-To: <560761@nixpkgs.nixlore.dev>
+References: <560761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560770/commits/d4bb58b6a6f2752a5944209428356057ce05a8b8
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Yureka "yureka@cyberchaos.dev"
----
- pkgs/by-name/av/avd-fw/package.nix | 46 ++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/av/avd-fw/package.nix
-
-diff --git a/pkgs/by-name/av/avd-fw/package.nix b/pkgs/by-name/av/avd-fw/package.nix
-new file mode 100644
-index 000000000000..98bcc545c6ec
---- /dev/null
-+++ b/pkgs/by-name/av/avd-fw/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  pkgsCross,
-+  meson,
-+  ninja,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "avd-fw";
-+  version = "0.1";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "AsahiLinux";
-+    repo = "avd-fw";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-cq/gOgmbCg5IX0GSiS7Z5lBhpursB1Num8LSANw5fpI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkgsCross.arm-embedded.stdenv.cc
-+    ninja
-+    meson
-+  ];
-+
-+  mesonFlags = [
-+    "--cross-file=arm-none-eabi-gcc.ini"
-+    "--buildtype"
-+    "release"
-+  ];
-+
-+  meta = {
-+    description = "Firmware for the Apple Video Decoder, found on M-Series Apple Silicon Devices";
-+    homepage = "https://github.com/AsahiLinux/avd-fw";
-+    license = lib.licenses.mit;
-+    platforms = [ "aarch64-linux" ];
-+    maintainers = with lib.maintainers; [
-+      sempiternal-aurora
-+      yuka
-+    ];
-+  };
-+})
+Merged into master as 62c75b17b99da15b4aa43ce4711e11fd8046a6f9.
