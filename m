@@ -1,53 +1,40 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildNpmPackage: propagate default npmPruneFlags
-Date: Mon, 07 Sep 2026 10:55:12 +0000
-Message-ID: <560838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildNpmPackage: propagate default npmPruneFlags
+Date: Mon, 07 Sep 2026 10:55:13 +0000
+Message-ID: <560838.patch.9bf7f777b4bd@nixpkgs.nixlore.dev>
+In-Reply-To: <560838@nixpkgs.nixlore.dev>
+References: <560838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560838/commits/9bf7f777b4bd33e1d03d300bc121639e3ccf37cf
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Function argument defaults are not added to the attribute set captured by @args. As a result, npmPruneFlags did not reach the derivation when it defaulted to npmInstallFlags, allowing npm prune to reinstall dependencies that npm ci had omitted.
+Function argument defaults are not added to the attribute set captured by
+@args. As a result, npmPruneFlags did not reach the derivation when it
+defaulted to npmInstallFlags, allowing npm prune to reinstall dependencies
+that npm ci had omitted.
 
-Explicitly propagate npmPruneFlags so the prune hook receives the declared default.
+Explicitly propagate npmPruneFlags so the prune hook receives the declared
+default.
 
 Assisted-by: Pi coding agent (gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560838
-base-commit: d825874f5264f3599c621b6aae2d388cc8418387
+ pkgs/build-support/node/build-npm-package/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index 1e316d1be9c6..ad0958f7c525 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -87,7 +87,7 @@ lib.extendMkDerivation {
+       };
+     in
+     {
+-      inherit npmDeps npmBuildScript;
++      inherit npmDeps npmBuildScript npmPruneFlags;
+ 
+       env = (args.env or { }) // {
+         NIX_NPM_FETCHER_VERSION = npmDepsFetcherVersion;
