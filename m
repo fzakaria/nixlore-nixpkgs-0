@@ -1,19 +1,75 @@
-From: "autrimpo" <autrimpo@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] gonic: 0.21.0 -> 0.22.0
-Date: Mon, 07 Sep 2026 12:38:20 +0000
-Message-ID: <560799.r5132078291@nixpkgs.nixlore.dev>
-In-Reply-To: <560799@nixpkgs.nixlore.dev>
-References: <560799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.daff: migrate to pyproject
+Date: Mon, 07 Sep 2026 12:38:50 +0000
+Message-ID: <560868.c5570757465@nixpkgs.nixlore.dev>
+In-Reply-To: <560868@nixpkgs.nixlore.dev>
+References: <560868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560799#pullrequestreview-5132078291
-X-GitHub-Login: autrimpo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560868#issuecomment-5570757465
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :x: `nixpkgs-review` result
 
-Was the use of AI to bump the version and update a hash really necessary, especially when a backport of the original PR could be created by simply adding a label?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Anyway, if we're going to be backporting 0.22, #530789 should also be included with it.
+Command: `nixpkgs-review pr 560868`
+Commit: [`c17a8b3102d477e48f50cc0debdc2f71a53bf350`](https://github.com/NixOS/nixpkgs/commit/c17a8b3102d477e48f50cc0debdc2f71a53bf350) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c17a8b3102d477e48f50cc0debdc2f71a53bf350..pull/560868/head))
+Merge: [`44321a175b1128c7a48c6027302e4cfdf776cc7f`](https://github.com/NixOS/nixpkgs/commit/44321a175b1128c7a48c6027302e4cfdf776cc7f)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34120079183/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 5 packages failed to build:
+
+- python313Packages.dbt-bigquery
+- python313Packages.dbt-core
+- python313Packages.dbt-postgres
+- python313Packages.dbt-redshift
+- python313Packages.dbt-snowflake
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.daff
+- python314Packages.daff
+
+---
+### `aarch64-linux`
+
+  :x: 5 packages failed to build:
+
+- python313Packages.dbt-bigquery
+- python313Packages.dbt-core
+- python313Packages.dbt-postgres
+- python313Packages.dbt-redshift
+- python313Packages.dbt-snowflake
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.daff
+- python314Packages.daff
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 5 packages failed to build:
+
+- python313Packages.dbt-bigquery
+- python313Packages.dbt-core
+- python313Packages.dbt-postgres
+- python313Packages.dbt-redshift
+- python313Packages.dbt-snowflake
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.daff
+- python314Packages.daff
