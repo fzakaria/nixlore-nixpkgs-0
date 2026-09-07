@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] edhm-ui: 3.0.70 -> 3.0.71
-Date: Mon, 07 Sep 2026 21:16:46 +0000
-Message-ID: <561037.patch.b50c7ee5dfa3@nixpkgs.nixlore.dev>
-In-Reply-To: <561037@nixpkgs.nixlore.dev>
-References: <561037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 7.1.4-3 -> 8.1.2-4
+Date: Mon, 07 Sep 2026 21:17:08 +0000
+Message-ID: <560953.c5575710204@nixpkgs.nixlore.dev>
+In-Reply-To: <560953@nixpkgs.nixlore.dev>
+References: <560953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561037/commits/b50c7ee5dfa331135dacad4cbacfaba8830adefe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560953#issuecomment-5575710204
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ed/edhm-ui/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ed/edhm-ui/package.nix b/pkgs/by-name/ed/edhm-ui/package.nix
-index cfd0561164b6..3cdf18a1c09f 100644
---- a/pkgs/by-name/ed/edhm-ui/package.nix
-+++ b/pkgs/by-name/ed/edhm-ui/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "edhm-ui";
--  version = "3.0.70";
-+  version = "3.0.71";
- 
-   strictDeps = true;
- 
-   src = fetchzip {
-     url = "https://github.com/BlueMystical/EDHM_UI/releases/download/v${finalAttrs.version}/edhm-ui-v3-linux-x64.zip";
--    hash = "sha256-jAvUWrjQl8dmXxd99ONYqgdnPkzDQwdSEf8ar2nLEds=";
-+    hash = "sha256-wMsP2VeSbo78II/tT5nBAvOIQc3lCBqy+l0F2r3ulEM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560953`
+Commit: `61046336284c91de64b2d2d531fac2f25180b77a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- immich
+- jellyfin
+- jellyfin-ffmpeg
+- stremio-service
+- tdarr
+- tdarr-node
+- tdarr-server
