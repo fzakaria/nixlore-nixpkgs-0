@@ -1,48 +1,74 @@
-From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdk-pixbuf-cache-builder: fix darwin .dylib handling
-Date: Mon, 07 Sep 2026 16:16:03 +0000
-Message-ID: <560931.patch.7b25a60b7216@nixpkgs.nixlore.dev>
-In-Reply-To: <560931@nixpkgs.nixlore.dev>
-References: <560931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokei: 14.0.0 -> 15.0.0
+Date: Mon, 07 Sep 2026 16:16:38 +0000
+Message-ID: <560885.c5573307130@nixpkgs.nixlore.dev>
+In-Reply-To: <560885@nixpkgs.nixlore.dev>
+References: <560885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560931/commits/7b25a60b721641811d1c0f6d762883b031ca1bcc
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560885#issuecomment-5573307130
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Darwin gdk-pixbuf only scans .so modules, but some loaders ship
-as .dylib. Query explicit paths and set DYLD_LIBRARY_PATH so both
-suffixes work.
----
- pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix b/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix
-index 6ad349d664dc..89013abe52d7 100644
---- a/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix
-+++ b/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix
-@@ -32,8 +32,20 @@ runCommand "gdk-pixbuf-loaders.cache"
-           echo "Error: gdkPixbufCacheBuilder: Passed package “''${package}” does not contain GdkPixbuf loaders in “${gdk-pixbuf.moduleDir}”." 1>&2
-           exit 1
-         fi
--        GDK_PIXBUF_MODULEDIR="$module_dir" \
--          ${stdenv.hostPlatform.emulator buildPackages} ${gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders
-+        if [[ "${lib.boolToString stdenv.hostPlatform.isDarwin}" == true ]]; then
-+          # gdk-pixbuf's Darwin scanner only considers .so modules, while
-+          # some third-party loaders are shipped as .dylib. Query explicit
-+          # module paths so both suffixes work.
-+          loaders=()
-+          for loader in "$module_dir"/loaders/*.so "$module_dir"/loaders/*.dylib "$module_dir"/*.so "$module_dir"/*.dylib; do
-+            [[ -f "$loader" ]] && loaders+=("$loader")
-+          done
-+          DYLD_LIBRARY_PATH=${lib.makeLibraryPath loaderPackages} \
-+            ${stdenv.hostPlatform.emulator buildPackages} ${gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders "''${loaders[@]}"
-+        else
-+          GDK_PIXBUF_MODULEDIR="$module_dir" \
-+            ${stdenv.hostPlatform.emulator buildPackages} ${gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders
-+        fi
-       done
-     ) > "$out"
-   ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`1acf00f`](https://github.com/Defelo/nixpkgs-review-gha/commit/1acf00fad45157765695c7fbdeb5f7151ae42b92))
+
+Command: `nixpkgs-review pr 560885`
+Commit: [`852322495769b20e3b8eac076d2bfbb130b0cf03`](https://github.com/NixOS/nixpkgs/commit/852322495769b20e3b8eac076d2bfbb130b0cf03) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/852322495769b20e3b8eac076d2bfbb130b0cf03..pull/560885/head))
+Merge: [`5b07df02182087d9ad55c6617ab19c33986f4291`](https://github.com/NixOS/nixpkgs/commit/5b07df02182087d9ad55c6617ab19c33986f4291)
+
+Triggered by @Defelo (41747605)
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/34141710786/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vkwyx6nrxaqsid3x4z6b3wk47g5c6lz8-tokei-15.0.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/vgng6p30gzl5n5ak4jv28pl8r901azrd-tokei-15.0.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/z7d0j9mq63z032kx0f3nz29hr3dc4ihh-tokei-15.0.0
+```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- tokei
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- tokei
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- tokei
