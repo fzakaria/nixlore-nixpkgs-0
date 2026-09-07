@@ -1,53 +1,154 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "XYenon" <i@xyenon.bid>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] yaziPlugins: detect updates by directory; update
-Date: Mon, 07 Sep 2026 08:14:17 +0000
-Message-ID: <560797@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] yaziPlugins: detect official plugin updates by directory
+Date: Mon, 07 Sep 2026 08:14:18 +0000
+Message-ID: <560797.patch.6c5d28148f4b@nixpkgs.nixlore.dev>
+In-Reply-To: <560797@nixpkgs.nixlore.dev>
+References: <560797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560797/commits/6c5d28148f4bd749af06de6b1428b227c985e167
 X-GitHub-Login: XYenon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since [Yazi v25.12.29](https://github.com/sxyazi/yazi/blob/main/CHANGELOG.md#v251229), the plugin system supports multiple entry points besides `main.lua` (https://github.com/sxyazi/yazi/pull/3154). Official plugins can now ship extra Lua files.
+Track commits under the plugin directory instead of only main.lua, and
+take the highest @since requirement across top-level Lua files.
 
-The updater still only watched `{plugin}/main.lua` and read `@since` from that file's first line. That missed `mime-ext.yazi` (https://github.com/yazi-rs/plugins/tree/main/mime-ext.yazi): after the multi-entry split, `main.lua` is just a deprecated wrapper, while the real changes and `@since` live in `local.lua` / `remote.lua`.
-
-This changes official commit detection to the plugin directory, and takes the highest `@since` across top-level `*.lua` files.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Grok Build (Grok 4.6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560797
-base-commit: 8c4af1f1a8af86ba1fec0c2c4ee2c5bae0c55d6e
+ pkgs/by-name/ya/yazi/plugins/update.py | 96 +++++++++++++++++++++-----
+ 1 file changed, 79 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yazi/plugins/update.py b/pkgs/by-name/ya/yazi/plugins/update.py
+index 27b55a4038ad..1ac06c58952c 100755
+--- a/pkgs/by-name/ya/yazi/plugins/update.py
++++ b/pkgs/by-name/ya/yazi/plugins/update.py
+@@ -103,31 +103,93 @@ def github_get(
+         raise RuntimeError(f"Error fetching {api_url}: {e}")
+ 
+ 
+-def fetch_plugin_content(
++def plugin_source_dirs(owner: str, plugin_pname: str) -> list[str]:
++    """Directories that may contain a plugin's source files."""
++    if owner == "yazi-rs":
++        return [plugin_pname, "."]
++    return [".", plugin_pname]
++
++
++def contents_api_path(dir_path: str) -> str:
++    """Map a repository directory to a GitHub contents API path."""
++    if dir_path in ("", "."):
++        return "contents"
++    return f"contents/{dir_path}"
++
++
++def decode_github_file(content_data: dict) -> str | None:
++    """Decode a GitHub contents API file payload."""
++    if "content" not in content_data:
++        return None
++    return base64.b64decode(content_data["content"]).decode("utf-8")
++
++
++def list_plugin_lua_paths(
+     owner: str,
+     repo: str,
+     plugin_pname: str,
+     ref: str,
+     headers: dict[str, str],
+-) -> str:
+-    """Fetch the plugin's main.lua content from GitHub"""
+-    paths = [f"{plugin_pname}/main.lua", "main.lua"] if owner == "yazi-rs" else [
+-        "main.lua",
+-        f"{plugin_pname}/main.lua",
+-    ]
++) -> list[str]:
++    """List top-level *.lua files for a plugin at a given ref."""
++    for dir_path in plugin_source_dirs(owner, plugin_pname):
++        listing = github_get(owner, repo, contents_api_path(dir_path), headers, {"ref": ref}, allow_404=True)
++        if not isinstance(listing, list):
++            continue
++
++        lua_paths = [
++            item["path"]
++            for item in listing
++            if item.get("type") == "file" and str(item.get("name", "")).endswith(".lua")
++        ]
++        if lua_paths:
++            return sorted(lua_paths)
+ 
+-    for path in paths:
++    return []
++
++
++def fetch_plugin_lua_contents(
++    owner: str,
++    repo: str,
++    plugin_pname: str,
++    ref: str,
++    headers: dict[str, str],
++) -> list[str]:
++    """Fetch a plugin's *.lua files from GitHub."""
++    lua_paths = list_plugin_lua_paths(owner, repo, plugin_pname, ref, headers)
++    if not lua_paths:
++        raise RuntimeError(f"Could not find *.lua at {ref}")
++
++    contents = []
++    for path in lua_paths:
+         content_data = github_get(owner, repo, f"contents/{path}", headers, {"ref": ref}, allow_404=True)
+-        if isinstance(content_data, dict) and "content" in content_data:
+-            return base64.b64decode(content_data["content"]).decode("utf-8")
++        if isinstance(content_data, dict):
++            decoded = decode_github_file(content_data)
++            if decoded is not None:
++                contents.append(decoded)
++
++    if not contents:
++        raise RuntimeError(f"Could not fetch *.lua at {ref}")
++
++    return contents
+ 
+-    raise RuntimeError(f"Could not fetch main.lua at {ref}")
+ 
++def required_version_from_lua(plugin_content: str) -> str | None:
++    """Read a Yazi @since requirement from the first line of a Lua file."""
++    first_line = plugin_content.split("\n", 1)[0]
++    required_version_match = re.search(r"since ([0-9.]+)", first_line)
++    return required_version_match.group(1) if required_version_match else None
+ 
+-def check_version_compatibility(plugin_content: str, plugin_name: str, yazi_version: str) -> str:
++
++def check_version_compatibility(plugin_contents: list[str], plugin_name: str, yazi_version: str) -> str:
+     """Check if the plugin is compatible with the current Yazi version"""
+-    required_version_match = re.search(r"since ([0-9.]+)", plugin_content.split("\n")[0])
+-    required_version = required_version_match.group(1) if required_version_match else "0"
++    required_version = "0"
++    for plugin_content in plugin_contents:
++        file_required_version = required_version_from_lua(plugin_content)
++        if file_required_version is None:
++            continue
++        if required_version == "0" or version.parse(file_required_version) > version.parse(required_version):
++            required_version = file_required_version
+ 
+     if required_version == "0":
+         print(f"No version requirement found for {plugin_name}, assuming compatible with any Yazi version")
+@@ -191,7 +253,7 @@ def get_commit_candidates(owner: str, repo: str, plugin_pname: str, headers: dic
+             repo,
+             "commits",
+             headers,
+-            {"path": f"{plugin_pname}/main.lua", "per_page": 100},
++            {"path": plugin_pname, "per_page": 100},
+         )
+         if not isinstance(commits_data, list) or not commits_data:
+             raise RuntimeError(f"Could not get recent commits for {plugin_pname}")
+@@ -310,8 +372,8 @@ def is_yazi_compatible(
+ ) -> bool:
+     """Check if a candidate supports nixpkgs' Yazi version."""
+     try:
+-        plugin_content = fetch_plugin_content(owner, repo, plugin_pname, candidate.rev, headers)
+-        check_version_compatibility(plugin_content, plugin_name, yazi_version)
++        plugin_contents = fetch_plugin_lua_contents(owner, repo, plugin_pname, candidate.rev, headers)
++        check_version_compatibility(plugin_contents, plugin_name, yazi_version)
+         return True
+     except RuntimeError as e:
+         print(f"Skipping {candidate.rev}: {e}")
