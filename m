@@ -1,8 +1,8 @@
 From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unreproducible Package: NixOS hwdb.bin
-Date: Mon, 07 Sep 2026 12:49:29 +0000
-Message-ID: <558933.closed.1788785369@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 13:05:53 +0000
+Message-ID: <558933.reopened.1788786353@nixpkgs.nixlore.dev>
 In-Reply-To: <558933@nixpkgs.nixlore.dev>
 References: <558933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
