@@ -1,34 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "Dr. Jonathan Berrisch" <Jonathan@Berrisch.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/21] linux_6_12: 6.12.108 -> 6.12.109
-Date: Mon, 07 Sep 2026 21:09:40 +0000
-Message-ID: <561036.patch.0a93637388ad@nixpkgs.nixlore.dev>
-In-Reply-To: <561036@nixpkgs.nixlore.dev>
-References: <561036@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/49] nixos/firewall: change networking.firewall.checkReversePath to "loose"
+Date: Mon, 07 Sep 2026 21:09:41 +0000
+Message-ID: <561035.patch.fa581aaa6be2@nixpkgs.nixlore.dev>
+In-Reply-To: <561035@nixpkgs.nixlore.dev>
+References: <561035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561036/commits/0a93637388adbaeed82e91096d034f4ffbf32428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561035/commits/fa581aaa6be2b3124456905ac6bdc99d45ee9107
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ac63aaa40bea925946d719a839684f5e84ce6661)
+The current default strict is neither the default of the linux kernel
+nor the default of systemd. Furthermore strict can break valid setups
+involving split DNS where the DNS resolver is not in the same broadcast
+domain as the client.
+
+Systemd changed the default value in November 2018 from strict to loose
+so this PR aligns the module with upstream (see systemd/systemd#10971).
+
+The Kernel default is 0:
+https://sysctl-explorer.net/net/ipv4/rp_filter/
+
+Note that such an option does not exist for IPV6.
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ nixos/modules/services/networking/firewall.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 09510087d61f..a153c68508c6 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -25,8 +25,8 @@
-         "lts": true
-     },
-     "6.12": {
--        "version": "6.12.108",
--        "hash": "sha256:1bxsykj1w8slrn837z05ax8r9d5kkgk5kbjzbngmrm921lhfmlg1",
-+        "version": "6.12.109",
-+        "hash": "sha256:1yp370f2y5czvq24xqply8f6a14gnpjqkfmfyhcm1q9lld9fb12l",
-         "lts": true
-     },
-     "6.18": {
+diff --git a/nixos/modules/services/networking/firewall.nix b/nixos/modules/services/networking/firewall.nix
+index 2e3d1250ef2c..4226e005c2fe 100644
+--- a/nixos/modules/services/networking/firewall.nix
++++ b/nixos/modules/services/networking/firewall.nix
+@@ -205,8 +205,8 @@ in
+             "loose"
+           ]
+         );
+-        default = true;
+-        defaultText = lib.literalMD "`true` except if the iptables based firewall is in use and the kernel lacks rpfilter support";
++        default = "loose";
++        defaultText = "loose";
+         example = "loose";
+         description = ''
+           Performs a reverse path filter test on a packet.  If a reply
