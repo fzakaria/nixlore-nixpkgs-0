@@ -1,21 +1,53 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.idea: overriding vmopts no longer works
-Date: Mon, 07 Sep 2026 20:10:40 +0000
-Message-ID: <560819.c5575223025@nixpkgs.nixlore.dev>
-In-Reply-To: <560819@nixpkgs.nixlore.dev>
-References: <560819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poetry: 2.4.2 -> 2.4.3
+Date: Mon, 07 Sep 2026 20:10:51 +0000
+Message-ID: <561009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560819#issuecomment-5575223025
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561009
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I haven't looked at the exact codepath, but IIRC `.override` is implemented by the last `callPackage`, `callPackages`, or `makeOverridable` to be applied to the derivation.
+Diff: https://github.com/python-poetry/poetry/compare/2.4.2...2.4.3
 
-It's likely that in cleaning up how packages are called, we changed which implementation of `override` makes it into the final package set. Hopefully we're now overriding the actual package args, rather than the args passed to the entire package set or a specific build helper.
+Changelog: https://github.com/python-poetry/poetry/blob/2.4.3/CHANGELOG.md
 
-If so, and we want this to be an override argument on each package, then we need to explicitly add a `vmopts` set-pattern attribute to each packages' args and then wire that down to whatever helper uses it.
+closes #560401
 
-Alternatively, maybe it makes sense to make `vmopts` overridable as a drv-attr (via `overrideAttrs` and `finalAttrs`), if it isn't already?
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561009
+base-commit: 7b427b598848461485a19d9805d6ac804506b5cd
