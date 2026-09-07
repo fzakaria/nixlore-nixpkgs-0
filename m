@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/throttled: restart service when configuration changes
-Date: Mon, 07 Sep 2026 06:58:35 +0000
-Message-ID: <560031.merged.1788764315@nixpkgs.nixlore.dev>
-In-Reply-To: <560031@nixpkgs.nixlore.dev>
-References: <560031@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_beszel_0.18.7_=E2=86=92_0.19.0?=
+Date: Mon, 07 Sep 2026 07:38:00 +0000
+Message-ID: <559919.c5566985491@nixpkgs.nixlore.dev>
+In-Reply-To: <559919@nixpkgs.nixlore.dev>
+References: <559919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560031
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559919#issuecomment-5566985491
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e890cf081c6f8febf94e72e838c4f465472746e.
+> There's breaking change regarding agent verifying hub CA, I'm not sure if 0.19 can be backported to 26.05.
+
+Yes I don't think it's a good idea to backport, but it can still be updated on unstable
