@@ -1,15 +1,15 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] metabase: 0.59.2 -> 0.63.5
-Date: Mon, 07 Sep 2026 14:30:07 +0000
-Message-ID: <560904.c5572113475@nixpkgs.nixlore.dev>
-In-Reply-To: <560904@nixpkgs.nixlore.dev>
-References: <560904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libwacom: 2.19.1 -> 2.20.0
+Date: Mon, 07 Sep 2026 14:30:59 +0000
+Message-ID: <560874.merged.1788791459@nixpkgs.nixlore.dev>
+In-Reply-To: <560874@nixpkgs.nixlore.dev>
+References: <560874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560904#issuecomment-5572113475
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560874
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#560704
+Merged into master as 26859feeb223f9396395ac07b3dc74676fab12c9.
