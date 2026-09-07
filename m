@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.9.5 -> 2.9.6
-Date: Mon, 07 Sep 2026 11:57:12 +0000
-Message-ID: <557692.merged.1788782232@nixpkgs.nixlore.dev>
-In-Reply-To: <557692@nixpkgs.nixlore.dev>
-References: <557692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobject-introspection: don't abort builds when g-ir-scanner is absent
+Date: Mon, 07 Sep 2026 13:11:30 +0000
+Message-ID: <557920.c5571144336@nixpkgs.nixlore.dev>
+In-Reply-To: <557920@nixpkgs.nixlore.dev>
+References: <557920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557692
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557920#issuecomment-5571144336
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db5580b10d91fb53b6d167e6160ede9fda315a73.
+> I think there's a simpler one-line fix:
+> 
+> https://github.com/NixOS/nixpkgs/blob/58973d74f1893afe13f5902919803a0e99da0ca4/pkgs/build-support/cc-wrapper/setup-hook.sh#L57-L61
+
+Thanks @wegank. That is indeed cleaner
