@@ -1,52 +1,44 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python314Packages.python-debian: 1.1.0 -> 1.1.1
-Date: Mon, 07 Sep 2026 23:14:35 +0000
-Message-ID: <561081.patch.a84b86ce1966@nixpkgs.nixlore.dev>
-In-Reply-To: <561081@nixpkgs.nixlore.dev>
-References: <561081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder{-gtk}: modernize
+Date: Mon, 07 Sep 2026 23:20:13 +0000
+Message-ID: <561080.c5576612471@nixpkgs.nixlore.dev>
+In-Reply-To: <561080@nixpkgs.nixlore.dev>
+References: <561080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561081/commits/a84b86ce1966ea306f230adac5371812784e1c3c
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561080#issuecomment-5576612471
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://salsa.debian.org/python-debian-team/python-debian/-/compare/1.1.0...1.1.1
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://salsa.debian.org/python-debian-team/python-debian/-/blob/master/debian/changelog
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 561080`
+Commit: [`afb1ab0d1dff5d17c707b56d7765a25430d965c3`](https://github.com/NixOS/nixpkgs/commit/afb1ab0d1dff5d17c707b56d7765a25430d965c3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/afb1ab0d1dff5d17c707b56d7765a25430d965c3..pull/561080/head))
+Merge: [`04b9e7c95ba26efd10829b8cc6e79d515ad72ee1`](https://github.com/NixOS/nixpkgs/commit/04b9e7c95ba26efd10829b8cc6e79d515ad72ee1)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/34169309864/attempts/1
+
 ---
- pkgs/development/python-modules/python-debian/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
 
-diff --git a/pkgs/development/python-modules/python-debian/default.nix b/pkgs/development/python-modules/python-debian/default.nix
-index c359e4631dfa..c0e10c740f8c 100644
---- a/pkgs/development/python-modules/python-debian/default.nix
-+++ b/pkgs/development/python-modules/python-debian/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-debian";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-@@ -19,7 +19,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "python-debian-team";
-     repo = "python-debian";
-     tag = finalAttrs.version;
--    hash = "sha256-v2b9xobxCrSz0tOEBo6awmQuTyykyJlsryPBMRU9EmM=";
-+    hash = "sha256-K5i0zDZXeAgoAdblqp+f5QX9FIZYVpJ4wWk29hwVjfM=";
-   };
- 
-   build-system = [
-@@ -27,7 +27,7 @@ buildPythonPackage (finalAttrs: {
-     setuptools-scm
-   ];
- 
--  dependencies = [
-+  optional-dependencies.encodings = [
-     charset-normalizer
-   ];
- 
+- caelestia-cli
+- caelestia-shell
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-ui
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- caelestia-cli
+- caelestia-shell
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+- gpu-screen-recorder-ui
