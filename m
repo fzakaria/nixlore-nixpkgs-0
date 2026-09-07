@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "rollf" <rollf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildNpmPackage: propagate default npmPruneFlags
-Date: Mon, 07 Sep 2026 11:00:31 +0000
-Message-ID: <560838.r5131176476@nixpkgs.nixlore.dev>
-In-Reply-To: <560838@nixpkgs.nixlore.dev>
-References: <560838@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cloudflare-warp: "Could not update firewall rules"
+Date: Mon, 07 Sep 2026 11:03:53 +0000
+Message-ID: <560833.c5569655193@nixpkgs.nixlore.dev>
+In-Reply-To: <560833@nixpkgs.nixlore.dev>
+References: <560833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560838#pullrequestreview-5131176476
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560833#issuecomment-5569655193
+X-GitHub-Login: rollf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 14337 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Rolling back to `2026.3.846.0` fixes the problem.
