@@ -1,15 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python315: 3.15.0rc1 -> 3.15.0rc2
-Date: Mon, 07 Sep 2026 14:09:03 +0000
-Message-ID: <560895.merged.1788790143@nixpkgs.nixlore.dev>
-In-Reply-To: <560895@nixpkgs.nixlore.dev>
-References: <560895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octavePackages.image: 2.20.0 -> 2.20.1
+Date: Mon, 07 Sep 2026 14:11:39 +0000
+Message-ID: <560841.r5132917692@nixpkgs.nixlore.dev>
+In-Reply-To: <560841@nixpkgs.nixlore.dev>
+References: <560841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560895
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560841#pullrequestreview-5132917692
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8d78b421375464d592b0a62e9b6f4a0848fe87b1.
+Approved.
+
+```
+Summary:
+
+  PASS                             2806
+  FAIL                                0
+  XFAIL (expected failure)           35
+
+See the file fntests.log for additional details.
+
+XFAIL items are known bugs or expected failures.
+Bug report numbers may be found in the log file:
+fntests.log
+Please help improve Octave by contributing fixes for them.
+
+43 (of 201) .m files have no tests.
+```
+
+CI says it failed because #500186 has not been merged.
+
+Reviewed-by: ravenjoad <ravenjoad@users.noreply.github.com>
