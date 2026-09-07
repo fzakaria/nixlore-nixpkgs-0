@@ -1,37 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbek-bot" <pbek-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.7.3 -> 1.7.4
-Date: Mon, 07 Sep 2026 21:43:58 +0000
-Message-ID: <561046.patch.1d00aebf0510@nixpkgs.nixlore.dev>
-In-Reply-To: <561046@nixpkgs.nixlore.dev>
-References: <561046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devenv: 2.2.2 -> 2.3.0
+Date: Mon, 07 Sep 2026 21:44:46 +0000
+Message-ID: <560896.c5575907475@nixpkgs.nixlore.dev>
+In-Reply-To: <560896@nixpkgs.nixlore.dev>
+References: <560896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561046/commits/1d00aebf05100222b7a41a36055596ab7913fbf5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560896#issuecomment-5575907475
+X-GitHub-Login: pbek-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3b767b520f84298fcd8348fc55028731e2233524)
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index 8ca94ed55d71..fbb272d1e38e 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.7.3";
-+  version = "1.7.4";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-RDzeLqA7hAzkcB/iPCc/AeaHAvF20oLmAkgja7tfX4U=";
-+    sha256 = "sha256-LGyHjwCT8b9/tghngdLdkmnWUsAWuGk5wVfF8XKROaI=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 560896`
+Commit: [`08baf4d2eec808207a4f2d2cd18b0a9e0906169a`](https://github.com/NixOS/nixpkgs/commit/08baf4d2eec808207a4f2d2cd18b0a9e0906169a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08baf4d2eec808207a4f2d2cd18b0a9e0906169a..pull/560896/head))
+Merge: [`b8458547b40f262af480218a88c2b28b9dee7c5d`](https://github.com/NixOS/nixpkgs/commit/b8458547b40f262af480218a88c2b28b9dee7c5d)
+
+Logs: https://github.com/pbek/nixpkgs-review-gha/actions/runs/34158719337/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- devenv
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- devenv
