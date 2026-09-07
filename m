@@ -1,19 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-learn: backport fix for HTML repr performance
-Date: Mon, 07 Sep 2026 13:43:02 +0000
-Message-ID: <559933.r5132628882@nixpkgs.nixlore.dev>
-In-Reply-To: <559933@nixpkgs.nixlore.dev>
-References: <559933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity_4: init at 4.0.0
+Date: Mon, 07 Sep 2026 13:44:56 +0000
+Message-ID: <559623.c5571555121@nixpkgs.nixlore.dev>
+In-Reply-To: <559623@nixpkgs.nixlore.dev>
+References: <559623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559933#pullrequestreview-5132628882
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559623#issuecomment-5571555121
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Here's the latest [error.log](https://github.com/user-attachments/files/31915886/error.log). The build almost finishes except for some macdeployqt issues during installPhase. Maybe it suffices to drop the macdeployqt bits and do something like this?
 
-Thanks!
+```nix
+  preFixup = lib.optionalString stdenv.hostPlatform.isDarwin ''
+    wrapQtApp "$out/audacity.app/Contents/MacOS/audacity"
+  '';
+```
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Also, `$out/audacity.app` needs to be moved to `$out/Applications/`, as in `audacity_3`.
