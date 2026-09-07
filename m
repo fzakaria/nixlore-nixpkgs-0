@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pokego: 0.5.2 -> 0.5.6
-Date: Mon, 07 Sep 2026 21:30:06 +0000
-Message-ID: <556709.merged.1788816606@nixpkgs.nixlore.dev>
-In-Reply-To: <556709@nixpkgs.nixlore.dev>
-References: <556709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wheelwizard: 2.4.11 -> 2.5.1
+Date: Mon, 07 Sep 2026 22:38:07 +0000
+Message-ID: <557011.merged.1788820687@nixpkgs.nixlore.dev>
+In-Reply-To: <557011@nixpkgs.nixlore.dev>
+References: <557011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557011
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3cf36dc1dbfd4b64df84461e5f84481d3db8be9a.
+Merged into master as 3e240786dd4bd5a247ff8d52763ce20d496a4faf.
