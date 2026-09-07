@@ -1,48 +1,67 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flake-du: modernize
-Date: Mon, 07 Sep 2026 03:36:01 +0000
-Message-ID: <560759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flake-du: modernize
+Date: Mon, 07 Sep 2026 03:36:02 +0000
+Message-ID: <560759.patch.283d2a3b8f95@nixpkgs.nixlore.dev>
+In-Reply-To: <560759@nixpkgs.nixlore.dev>
+References: <560759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560759/commits/283d2a3b8f9594835a58f898c17db6566e9ac013
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560759
-base-commit: 73ae653f80634cead0142c5aeef4385d8aac2c94
+ pkgs/by-name/fl/flake-du/package.nix | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/fl/flake-du/package.nix b/pkgs/by-name/fl/flake-du/package.nix
+index 6fb96f9ca1c9..8a3854ccc2b4 100644
+--- a/pkgs/by-name/fl/flake-du/package.nix
++++ b/pkgs/by-name/fl/flake-du/package.nix
+@@ -1,24 +1,27 @@
+ {
+   lib,
+   rustPlatform,
+-  fetchgit,
++  fetchFromGitHub,
++  versionCheckHook,
+ }:
+-let
+-  version = "0.2.0";
+-in
+-rustPlatform.buildRustPackage {
++
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "flake-du";
+-  inherit version;
++  version = "0.2.0";
+ 
+-  src = fetchgit {
+-    url = "https://github.com/kmein/flake-du";
+-    rev = "v${version}";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "kmein";
++    repo = "flake-du";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-mwSZvAEs4RKzIKErnxPhK7J7yhqo1ibDRy0FXoKlsHY=";
+   };
+ 
+   cargoHash = "sha256-DYVT9jM9WcgoVSOnoUIWWR9EmNywR1f4xZOAzkbNkCk=";
+ 
+-  __structuredAttrs = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
+ 
+   meta = {
+     description = "Tool for managing flake inputs with disk usage insights";
+@@ -26,4 +29,4 @@ rustPlatform.buildRustPackage {
+     homepage = "https://github.com/kmein/flake-du";
+     maintainers = [ lib.maintainers.kmein ];
+   };
+-}
++})
