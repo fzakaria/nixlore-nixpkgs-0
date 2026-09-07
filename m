@@ -1,27 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stump: 0.1.6 -> 0.1.7
-Date: Mon, 07 Sep 2026 11:45:05 +0000
-Message-ID: <560307.c5570129595@nixpkgs.nixlore.dev>
-In-Reply-To: <560307@nixpkgs.nixlore.dev>
-References: <560307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] easycrypt: 2026.07 -> 2026.09
+Date: Mon, 07 Sep 2026 12:11:59 +0000
+Message-ID: <560298.merged.1788783119@nixpkgs.nixlore.dev>
+In-Reply-To: <560298@nixpkgs.nixlore.dev>
+References: <560298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560307#issuecomment-5570129595
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560298
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 560307 --package stump.tests`
-Commit: `7fa8acd2815477d4ad25c85c6b1526645753743f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- stump.tests
+Merged into master as a950d59a4078e4b7af3f03f36454ab296846d252.
