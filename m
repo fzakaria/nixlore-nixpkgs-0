@@ -1,41 +1,24 @@
-From: "Lin Xianyi" <iynaix@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/noctalia-greeter: support services.displayManager.defaultSession
-Date: Mon, 07 Sep 2026 02:33:24 +0000
-Message-ID: <560749.patch.ad0260f38909@nixpkgs.nixlore.dev>
-In-Reply-To: <560749@nixpkgs.nixlore.dev>
-References: <560749@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.openrazer: 3.12.3 -> 3.12.4
+Date: Mon, 07 Sep 2026 02:35:47 +0000
+Message-ID: <560750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560749/commits/ad0260f3890976460e317f352b97a3ed98c7a59d
-X-GitHub-Login: iynaix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560750
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../services/display-managers/noctalia-greeter.nix   | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #539234.
 
-diff --git a/nixos/modules/services/display-managers/noctalia-greeter.nix b/nixos/modules/services/display-managers/noctalia-greeter.nix
-index dd188ee866f4..e3af52a6486a 100644
---- a/nixos/modules/services/display-managers/noctalia-greeter.nix
-+++ b/nixos/modules/services/display-managers/noctalia-greeter.nix
-@@ -93,9 +93,15 @@ in
-         }
-       ];
- 
--      services.displayManager.noctalia-greeter.settings.cursor = mkIf (cfg.cursorTheme.package != null) {
--        theme = mkDefault cfg.cursorTheme.name;
--        path = mkDefault "${cfg.cursorTheme.package}/share/icons";
-+      services.displayManager.noctalia-greeter.settings = {
-+        session.default = mkIf (config.services.displayManager.defaultSession != null) (
-+          mkDefault config.services.displayManager.defaultSession
-+        );
-+
-+        cursor = mkIf (cfg.cursorTheme.package != null) {
-+          theme = mkDefault cfg.cursorTheme.name;
-+          path = mkDefault "${cfg.cursorTheme.package}/share/icons";
-+        };
-       };
- 
-       environment.systemPackages = [ cfg.package ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560750
+base-commit: bfeaa9eca0e6f19fff8e88d2c41672416200fd61
