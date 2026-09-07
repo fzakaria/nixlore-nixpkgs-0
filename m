@@ -1,17 +1,15 @@
-From: "xmnlz" <xmnlz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] bun: 1.3.13 -> 1.4.2 with resolution of downstream package failures
-Date: Mon, 07 Sep 2026 12:34:28 +0000
-Message-ID: <556047.r5132046845@nixpkgs.nixlore.dev>
-In-Reply-To: <556047@nixpkgs.nixlore.dev>
-References: <556047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yarn-berry: 4.14.1 -> 4.18.0
+Date: Mon, 07 Sep 2026 14:04:48 +0000
+Message-ID: <555729.merged.1788789888@nixpkgs.nixlore.dev>
+In-Reply-To: <555729@nixpkgs.nixlore.dev>
+References: <555729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047#pullrequestreview-5132046845
-X-GitHub-Login: xmnlz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555729
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: xmnlz <xmnlz@users.noreply.github.com>
+Merged into staging as 6aec222ae91e0477f33779df36960b6805d09324.
