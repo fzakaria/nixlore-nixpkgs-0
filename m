@@ -1,55 +1,81 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dockerTools: fix overriding
-Date: Mon, 07 Sep 2026 20:47:12 +0000
-Message-ID: <561025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dockerTools: use lib-style public attrset
+Date: Mon, 07 Sep 2026 20:47:13 +0000
+Message-ID: <561025.patch.8bc7183610ad@nixpkgs.nixlore.dev>
+In-Reply-To: <561025@nixpkgs.nixlore.dev>
+References: <561025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561025/commits/8bc7183610ad26248f4fbd0f1fd65bc243ac86cc
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Some sub-libraries of lib do this too. With a pattern like this, you
+can define helpers that sit between the public functions - less scrolling
+needed, and we'll have fewer diffs that just move stuff from internal to
+public or vice versa.
 
-A bit of cleanup and a niche fix.
-
-1. arrange `dockerTools` public attributes into an attrset
-2. pass it to `examples` and make it nice
-
-This makes `(dockerTools.override { nix = abort "nix!"; }).examples.nixLayered` from #561007 description behave as expected out of the box.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-    - straight and cross variants
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+It also makes dockerTools a first class value in dockerTools, which is
+useful in the next commit...
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561025
-base-commit: d534422c36a02bbad52ce63633cefe04368e5165
+ pkgs/build-support/docker/default.nix | 41 +++++++++++++++++++++++++--
+ 1 file changed, 38 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 8efa2aedc601..e3d0902a3335 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -114,8 +114,6 @@ let
+     compressors.${compressor}
+       or (throw "in docker image ${imageName}: compressor must be one of: [${toString (builtins.attrNames compressors)}]");
+ 
+-in
+-rec {
+   examples = callPackage ./examples.nix {
+     inherit
+       buildImage
+@@ -1449,4 +1447,41 @@ rec {
+       passthru = { inherit (stream) imageTag; };
+       nativeBuildInputs = compress.nativeInputs;
+     } "${stream} | ${compress.compress} > $out";
+-}
++
++  /**
++    The returned dockerTools attrset.
++    Can be used for self-references, e.g. makes `.examples` after `.override`
++    coherent.
++  */
++  dockerTools = {
++    inherit
++      binSh
++      buildImage
++      buildImageWithNixDb
++      buildLayeredImage
++      buildLayeredImageWithNixDb
++      buildNixShellImage
++      caCertificates
++      examples
++      exportImage
++      fakeNss
++      mergeDrvs
++      mergeImages
++      # `mkPureLayer` was grandfathered in. Might be ok to deprecate as public interface?
++      mkPureLayer
++      # `mkRootLayer` was grandfathered in. Might be ok to deprecate as public interface?
++      mkRootLayer
++      pullImage
++      # `runWithOverlay` was grandfathered in. Might be ok to deprecate as public interface?
++      runWithOverlay
++      shadowSetup
++      shellScript
++      streamLayeredImage
++      streamNixShellImage
++      tarsum
++      tests
++      usrBinEnv
++      ;
++  };
++in
++dockerTools
