@@ -1,17 +1,60 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "xesxen" <xesxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] typescript_7: remove $out/bin/tsgo
-Date: Mon, 07 Sep 2026 15:51:25 +0000
-Message-ID: <560917.c5573048122@nixpkgs.nixlore.dev>
-In-Reply-To: <560917@nixpkgs.nixlore.dev>
-References: <560917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Bump perlPackages.Zonemaster*, add perlPackages.CBORXS
+Date: Mon, 07 Sep 2026 15:51:52 +0000
+Message-ID: <560923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560917#issuecomment-5573048122
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560923
+X-GitHub-Login: xesxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the warning for `typescript-go` is too weak if we make this change. Perhaps replace it with `throw`?
+Bumped Zonemaster::CLI and its own direct dependencies to the latest version. This introduces a new perlPackage CBORXS as a dependency of Zonemaster::Engine.
 
-https://github.com/NixOS/nixpkgs/blob/d73a2a4aa360308f9fe773efa46dcb4e71bbe7a9/pkgs/top-level/aliases.nix#L2557
+perlPackages.CBORXS: 1.87
+perlPackages.ZonemasterCLI: 8.0.1 -> 8.0.2
+perlPackages.ZonemasterEngine: 8.1.1 -> 9.0.0
+perlPackages.ZonemasterLDNS: 5.0.2 -> 5.1.0
+
+Changelogs:
+
+- [Zonemaster::CLI](https://github.com/zonemaster/zonemaster-cli/blob/master/Changes)
+- [Zonemaster::Engine](https://github.com/zonemaster/zonemaster-engine/blob/master/Changes)
+- [Zonemaster::LDNS](https://github.com/zonemaster/zonemaster-ldns/blob/master/Changes)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/560923
+base-commit: 93b565316f437a98480dcd0d1e9e986cb554100e
