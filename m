@@ -1,43 +1,74 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Authen::SASL::Perl::DIGEST_MD5 versions before 2.2100 for Perl accept replayed authentication responses via unverified nonce in server_step
-Date: Mon, 07 Sep 2026 10:43:15 +0000
-Message-ID: <560835@nixpkgs.nixlore.dev>
+Subject: valkey-io valkey kvstore.c kvstoreGetHashtable out-of-bounds
+Date: Mon, 07 Sep 2026 10:43:54 +0000
+Message-ID: <560836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560836
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2533)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2534)
 
-## [CVE-2026-86219](https://nvd.nist.gov/vuln/detail/CVE-2026-86219)
+## [CVE-2026-86227](https://nvd.nist.gov/vuln/detail/CVE-2026-86227)
 
-**Authen::SASL::Perl::DIGEST_MD5 versions before 2.2100 for Perl accept replayed authentication responses via unverified nonce in server_step**
-Authen::SASL::Perl::DIGEST_MD5 versions before 2.2100 for Perl accept replayed authentication responses via unverified nonce in server_step.
+**1.3 LOW** | CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): Low (L)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Exploit Maturity (E): POC (P)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
 
-server_start generates a fresh nonce and sends it in the challenge, and nothing later compares that value against the nonce the client returns. server_step derives the expected digest from the client's own parameters, so a response verifies whenever its digest matches the nonce it carries. The count table it also checks is keyed on the client-supplied nonce and starts empty in each new server object, so a captured first response, carrying `nc=00000001`, passes that too. RFC 2831 defines the nonce in the response as the value the server sent in the preceding challenge.
-
-An attacker who observes one successful `qop=auth` exchange can replay the captured response against a later session for the same service, host, realm and user, and authenticate as that user without knowing the password.
+**valkey-io valkey kvstore.c kvstoreGetHashtable out-of-bounds**
+A weakness has been identified in valkey-io valkey up to 9.0.5/9.1.1. This affects the function kvstoreGetHashtable of the file src/kvstore.c. This manipulation of the argument didx causes out-of-bounds read. It is possible to initiate the attack remotely. The attack is considered to have high complexity. It is indicated that the exploitability is difficult. The exploit has been made available to the public and could be used for attacks. Patch name: 4691888e7fab3df128f0bde5750c9fde2ae552fa. To fix this issue, it is recommended to deploy a patch. Exploitation requires cluster mode plus attacker-controlled dump.rdb at startup (data-dir write access, replication feed, or a stored crafted RDB) - an attacker-position DoS at boot, not network pre-auth. The issue report was closed stating it "is worth fixing for the sake of memory safety… but I don't think it meets our bar for a security disclosure."
 
 ### References
 
-- https://metacpan.org/release/EHUELS/Authen-SASL-2.2000/source/lib/Authen/SASL/Perl/DIGEST_MD5.pm#L203-222
-- https://metacpan.org/release/EHUELS/Authen-SASL-2.2000/source/lib/Authen/SASL/Perl/DIGEST_MD5.pm#L410-414
-- https://datatracker.ietf.org/doc/html/rfc2831#section-2.1.2
-- https://github.com/perl-authen-sasl/perl-authen-sasl/commit/94337367030612842924f697cead29964a96448d.patch (`patch`)
-- https://metacpan.org/release/EHUELS/Authen-SASL-2.2100/changes (`release-notes`)
-- https://www.cve.org/CVERecord?id=CVE-2025-40918 (`related`)
+- [VDB-399380 | valkey-io valkey kvstore.c kvstoreGetHashtable out-of-bounds](https://vuldb.com/vuln/399380) (`technical-description`, `vdb-entry`)
+- [VDB-399380 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/399380/cti) (`permissions-required`, `signature`)
+- [CVE-2026-86227 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-86227) (`third-party-advisory`)
+- [Submit #897659 | Valkey Project Valkey 9.1.0 Out-of-Bounds Read](https://vuldb.com/submit/897659) (`third-party-advisory`)
+- https://github.com/valkey-io/valkey/issues/4222 (`issue-tracking`)
+- https://github.com/valkey-io/valkey/pull/4229 (`issue-tracking`, `patch`)
+- https://github.com/user-attachments/files/30195539/RDB.zip (`exploit`)
+- https://github.com/valkey-io/valkey/commit/4691888e7fab3df128f0bde5750c9fde2ae552fa (`patch`)
 
 ### Affected packages
 
-- `perlPackages.AuthenSASL` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.AuthenSASL+in%3Atitle+-%3E+in%3Atitle))
-  - 2.1900@nixos-26.05
-  - 2.1900@nixos-unstable
-- `perl5Packages.AuthenSASL` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.AuthenSASL+in%3Atitle+-%3E+in%3Atitle))
-  - 2.1900@nixos-26.05
-  - 2.1900@nixos-unstable
+- `valkey` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+valkey+in%3Atitle+-%3E+in%3Atitle))
+  - 9.1.0@nixos-26.05
+  - 9.1.0@nixos-unstable
+Affected package maintainers: cc @debtquity, @Hythera, @kybe236, @MiniHarinn
 
 # Next steps
 
@@ -45,4 +76,4 @@ An attacker who observes one successful `qop=auth` exchange can replay the captu
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/560835
+GitHub: https://github.com/NixOS/nixpkgs/issues/560836
