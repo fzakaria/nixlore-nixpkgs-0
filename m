@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.datadog_datadog: 4.19.0 -> 4.20.0
-Date: Mon, 07 Sep 2026 21:21:57 +0000
-Message-ID: <560937.merged.1788816117@nixpkgs.nixlore.dev>
-In-Reply-To: <560937@nixpkgs.nixlore.dev>
-References: <560937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceres-solver: cleanup, fix cuda build
+Date: Mon, 07 Sep 2026 21:22:11 +0000
+Message-ID: <561033.r5135297427@nixpkgs.nixlore.dev>
+In-Reply-To: <561033@nixpkgs.nixlore.dev>
+References: <561033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560937
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561033#pullrequestreview-5135297427
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd7b6379fbd742dcac8b218c8a0eb993129299c0.
+Closes #560909
