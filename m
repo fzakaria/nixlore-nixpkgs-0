@@ -1,12 +1,12 @@
 From: "jherland" <jherland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.skggm: init at 0.2.8-unstable-2025-06-14
-Date: Mon, 07 Sep 2026 09:10:32 +0000
-Message-ID: <559907.rc3948217154@nixpkgs.nixlore.dev>
-In-Reply-To: <559907.rc3937684505@nixpkgs.nixlore.dev>
-References: <559907@nixpkgs.nixlore.dev> <559907.rc3937684505@nixpkgs.nixlore.dev>
+Date: Mon, 07 Sep 2026 09:24:20 +0000
+Message-ID: <559907.rc3948336661@nixpkgs.nixlore.dev>
+In-Reply-To: <559907.rc3937683583@nixpkgs.nixlore.dev>
+References: <559907@nixpkgs.nixlore.dev> <559907.rc3937683583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559907#discussion_r3948217154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559907#discussion_r3948336661
 X-GitHub-Login: jherland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,126 @@
 > [...]
 > +
-> +    export PYTHONPATH="$testRoot:$PYTHONPATH"
-> +    cd "$testRoot"
-> +  '';
-> +
-> +  enabledTests = [
-> +    "tests"
-> +    "profiling-tests"
+> +  disabledTestPaths = [
+> +    "tests/quic_graph_lasso_test.py"
+> +    "tests/adaptive_graph_lasso_test.py"
+> +    "tests/common_test.py"
+> +    "tests/model_average_test.py"
+> +    "profiling-tests/monte_carlo_profile_test.py"
+> +  ];
 
-I don't think the tests use too much CPU, the whole test suite completes in about 1s now:
-```
-python3.14-skggm> ============================= test session starts ==============================
-python3.14-skggm> platform linux -- Python 3.14.7, pytest-9.1.1, pluggy-1.6.0
-python3.14-skggm> rootdir: /build/test-root
-python3.14-skggm> collected 34 items / 3 deselected / 31 selected                                
-python3.14-skggm> 
-python3.14-skggm> profiling-tests/graphs_test.py ..........                                [ 32%]
-python3.14-skggm> profiling-tests/metrics_test.py ..................                       [ 90%]
-python3.14-skggm> tests/rank_correlation_test.py ...                                       [100%]
-python3.14-skggm> 
-python3.14-skggm> ======================= 31 passed, 3 deselected in 1.13s =======================
-```
+Added in the latest push/rebase.
