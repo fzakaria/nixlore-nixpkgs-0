@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "KeyZox71" <KeyZox71@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radicle-ci-broker: 0.31.0 -> 0.32.1
-Date: Mon, 07 Sep 2026 18:41:18 +0000
-Message-ID: <560933.c5574531325@nixpkgs.nixlore.dev>
-In-Reply-To: <560933@nixpkgs.nixlore.dev>
-References: <560933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windscribe: init at 2.24.13
+Date: Mon, 07 Sep 2026 18:42:28 +0000
+Message-ID: <560735.r5134647709@nixpkgs.nixlore.dev>
+In-Reply-To: <560735@nixpkgs.nixlore.dev>
+References: <560735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560933#issuecomment-5574531325
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560735#pullrequestreview-5134647709
+X-GitHub-Login: KeyZox71
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #560984
+Approved.
+
+Reviewed-by: KeyZox71 <KeyZox71@users.noreply.github.com>
