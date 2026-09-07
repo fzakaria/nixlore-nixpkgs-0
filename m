@@ -1,37 +1,33 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] typescript_7: remove $out/bin/tsgo
-Date: Mon, 07 Sep 2026 15:22:13 +0000
-Message-ID: <560917.patch.0ff529a1df64@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] typescript-go: throw error for symlink deletion
+Date: Mon, 07 Sep 2026 15:22:14 +0000
+Message-ID: <560917.patch.0d7d82b7c93e@nixpkgs.nixlore.dev>
 In-Reply-To: <560917@nixpkgs.nixlore.dev>
 References: <560917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560917/commits/0ff529a1df644c578db31c089ff314dc09083f01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560917/commits/0d7d82b7c93e4f89b8cbbcddc799c7af2360457f
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tsgo symlink was kept for backward compatibility when the package was
-named typescript-go.
-Since it was renamed to typescript_7, we can remove this symlink.
-
-Follow-up:
-* 37cee940fb6189f93930800d9cddfe0ef75c72f8
-* fb0d03977c62a27dd4259ff55e7ab66045094c43
+Removing a symlink is a critical issue rather than a warning,
+so throw an error to notify the user.
 ---
- pkgs/by-name/ty/typescript_7/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/top-level/aliases.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ty/typescript_7/package.nix b/pkgs/by-name/ty/typescript_7/package.nix
-index 40e88778c44d..00bdbc982e6d 100644
---- a/pkgs/by-name/ty/typescript_7/package.nix
-+++ b/pkgs/by-name/ty/typescript_7/package.nix
-@@ -58,7 +58,6 @@ buildGoModule (finalAttrs: {
-     mv "$out/bin/tsgo" "$lib_dir/tsc"
- 
-     ln -s "$lib_dir/tsc" "$out/bin/tsc"
--    ln -s "$lib_dir/tsc" "$out/bin/tsgo"
-   '';
- 
-   nativeInstallCheckInputs = [
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 779a47b910db..417bbf67e2d8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -2554,7 +2554,7 @@ mapAliases {
+   trust-dns = throw "'trust-dns' has been renamed to/replaced by 'hickory-dns'"; # Converted to throw 2025-10-27
+   tvbrowser-bin = throw "'tvbrowser-bin' has been renamed to/replaced by 'tvbrowser'"; # Converted to throw 2025-10-27
+   twitterBootstrap = warnAlias "'twitterBootstrap' has been renamed to 'twitter-bootstrap'"; # Added 2026-02-12
+-  typescript-go = lib.warnOnInstantiate "'typescript-go' has been renamed to 'typescript'" typescript; # Added 2026-09-02
++  typescript-go = throw "'typescript-go' has been renamed to/replaced by 'typescript'"; # Added 2026-09-08
+   typodermic-free-fonts = throw "'typodermic-free-fonts' has been removed as it is unmaintained in nixpkgs, and the src is prone to breakage."; # Added 2026-05-07
+   typodermic-public-domain = throw "'typodermic-public-domain' has been removed as it is unmaintained in nixpkgs, and the src is prone to breakage."; # Added 2026-05-07
+   typst-fmt = throw "'typst-fmt' has been renamed to/replaced by 'typstfmt'"; # Converted to throw 2025-10-27
