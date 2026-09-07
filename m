@@ -1,17 +1,30 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity_4: init at 4.0.0
-Date: Mon, 07 Sep 2026 14:27:10 +0000
-Message-ID: <559623.c5572071279@nixpkgs.nixlore.dev>
-In-Reply-To: <559623@nixpkgs.nixlore.dev>
-References: <559623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igir: 5.4.0 -> 5.4.1
+Date: Mon, 07 Sep 2026 14:36:10 +0000
+Message-ID: <559638.c5572192924@nixpkgs.nixlore.dev>
+In-Reply-To: <559638@nixpkgs.nixlore.dev>
+References: <559638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559623#issuecomment-5572071279
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559638#issuecomment-5572192924
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I submitted [audacity/audacity#12026](https://github.com/audacity/audacity/pull/12026) to restore the switch. This PR consumes the commit with `fetchpatch2` and disables bundling on Darwin. Nix keeps Qt dependencies in the store and wraps the application.
+@mjm wants to merge this PR.
 
-I don't think disable bundling is a good idea, as most users wouldn't expect to open Audacity from the terminal, but rather from Spotlight. Could you check if it's possible to keep the bundling?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: mjm is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: mjm is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
