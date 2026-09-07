@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "3541" <3541@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsoup_3: 3.6.6 -> 3.7.1
-Date: Sun, 06 Sep 2026 09:02:39 +0000
-Message-ID: <541570.c5558201551@nixpkgs.nixlore.dev>
-In-Reply-To: <541570@nixpkgs.nixlore.dev>
-References: <541570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_9: 9.1.1 -> 9.2.0
+Date: Mon, 07 Sep 2026 04:53:49 +0000
+Message-ID: <541610.c5565222535@nixpkgs.nixlore.dev>
+In-Reply-To: <541610@nixpkgs.nixlore.dev>
+References: <541610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541570#issuecomment-5558201551
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541610#issuecomment-5565222535
+X-GitHub-Login: 3541
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if they actually release on GNOME's schedule. I guess we'll see. At least the last stable release happened around that time.
+I guess these autobumps will always fail the tests, since they have no way to regenerate the FOD hashes.
