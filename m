@@ -1,31 +1,30 @@
 From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ada: enable `structuredAttrs`
-Date: Mon, 07 Sep 2026 22:12:26 +0000
-Message-ID: <561058.patch.b76aeb3d38de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] ada: enable `strictDeps`
+Date: Mon, 07 Sep 2026 22:12:27 +0000
+Message-ID: <561058.patch.1b3d9fa3af81@nixpkgs.nixlore.dev>
 In-Reply-To: <561058@nixpkgs.nixlore.dev>
 References: <561058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561058/commits/b76aeb3d38deba3dfbfd79e4f078045dabad89ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561058/commits/1b3d9fa3af81b0c27d56077fcf2a5ea346e606e0
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/ada/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/ad/ada/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/ad/ada/package.nix b/pkgs/by-name/ad/ada/package.nix
-index 4afbdecb59de..afe87ef939df 100644
+index afe87ef939df..1c1b459b94ed 100644
 --- a/pkgs/by-name/ad/ada/package.nix
 +++ b/pkgs/by-name/ad/ada/package.nix
-@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
-     };
+@@ -23,6 +23,7 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-TvjoLUKO2+YgS1mlyglLb+rBLTO/SWSBVA2S34Z6kMI=";
    };
  
-+  __structuredAttrs = true;
-+
-   meta = {
-     description = "WHATWG-compliant and fast URL parser written in modern C";
-     homepage = "https://github.com/ada-url/ada";
++  strictDeps = true;
+   nativeBuildInputs = [
+     cmake
+     validatePkgConfig
