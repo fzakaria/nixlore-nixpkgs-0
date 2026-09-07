@@ -1,15 +1,15 @@
-From: "ryota2357" <ryota2357@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mo-viewer: 1.6.7 -> 1.6.8
-Date: Mon, 07 Sep 2026 20:21:54 +0000
-Message-ID: <560996.c5575307820@nixpkgs.nixlore.dev>
-In-Reply-To: <560996@nixpkgs.nixlore.dev>
-References: <560996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ralphex: 1.6.1 -> 1.7.0
+Date: Mon, 07 Sep 2026 20:22:03 +0000
+Message-ID: <560995.merged.1788812523@nixpkgs.nixlore.dev>
+In-Reply-To: <560995@nixpkgs.nixlore.dev>
+References: <560995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560996#issuecomment-5575307820
-X-GitHub-Login: ryota2357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560995
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5e76f4bc7acca935e87849451c0f777fa20dcf6f.
