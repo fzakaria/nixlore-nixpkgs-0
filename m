@@ -1,53 +1,57 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: =?utf-8?q?=F0=9D=91=B7=F0=9D=92=89=F0=9D=92=8A=F0=9D=92=8D=F0=9D=92=90?= =?utf-8?q?=F0=9D=92=84=F0=9D=92=82=F0=9D=92=8D=F0=9D=92=9A=F0=9D=92=94?= =?utf-8?q?=F0=9D=92=95?= <regime_skylark.0y@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pioneers: update to 15.7-unstable-2021-07-07 and add Darwin support
-Date: Mon, 07 Sep 2026 16:17:31 +0000
-Message-ID: <560932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gdk-pixbuf-cache-builder: fix darwin .dylib handling
+Date: Mon, 07 Sep 2026 16:17:32 +0000
+Message-ID: <560932.patch.ec5e0adfcd6b@nixpkgs.nixlore.dev>
+In-Reply-To: <560932@nixpkgs.nixlore.dev>
+References: <560932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560932/commits/ec5e0adfcd6b1e431e12233ea2569ec75b11e25f
 X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds on #560433 with the Pioneers update and Darwin support.
+Darwin's scanner misses .dylib loaders, so query each discovered .so/.dylib explicitly and keep GDK_PIXBUF_MODULEDIR scoped to each package. Let Mach-O dependencies resolve from their absolute Nix store install names; do not set a global DYLD_LIBRARY_PATH during cache generation.
 
-- Updated Pioneers to use the upstream SVN revision, which is a LITTLE ahead of the old release tarball.
-- Enabled all supported network/audio features.
-- Made available on Darwin
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (gpt-6-luna)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/560932
-base-commit: f7f0dc263a07359325f567d6e7e7be294a78dd48
+ .../gnome/gdk-pixbuf-cache-builder.nix         | 18 ++++++++++++++++--
+ 1 file changed, 16 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix b/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix
+index 6ad349d664dc..08aa4099e956 100644
+--- a/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix
++++ b/pkgs/desktops/gnome/gdk-pixbuf-cache-builder.nix
+@@ -16,6 +16,7 @@ let
+     gdk-pixbuf
+   ]
+   ++ extraLoaders;
++  darwinLoaderArgs = lib.optionalString stdenv.hostPlatform.isDarwin (" \"" + "$" + "{loaders[@]}\"");
+ in
+ 
+ # Generate the cache file by running gdk-pixbuf-query-loaders for each
+@@ -32,8 +33,21 @@ runCommand "gdk-pixbuf-loaders.cache"
+           echo "Error: gdkPixbufCacheBuilder: Passed package “''${package}” does not contain GdkPixbuf loaders in “${gdk-pixbuf.moduleDir}”." 1>&2
+           exit 1
+         fi
+-        GDK_PIXBUF_MODULEDIR="$module_dir" \
+-          ${stdenv.hostPlatform.emulator buildPackages} ${gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders
++        ${
++          lib.optionalString stdenv.hostPlatform.isDarwin (
++            ''
++              # gdk-pixbuf's Darwin scanner only considers .so modules, while
++              # some third-party loaders are shipped as .dylib. Query explicit
++              # module paths so both suffixes work.
++              loaders=()
++              for loader in "$module_dir"/loaders/*.so "$module_dir"/loaders/*.dylib "$module_dir"/*.so "$module_dir"/*.dylib; do
++                [[ -f "$loader" ]] && loaders+=("$loader")
++              done
++            ''
++            + "        "
++          )
++        }GDK_PIXBUF_MODULEDIR="$module_dir" \
++          ${stdenv.hostPlatform.emulator buildPackages} ${gdk-pixbuf.dev}/bin/gdk-pixbuf-query-loaders${darwinLoaderArgs}
+       done
+     ) > "$out"
+   ''
