@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.colorzero: migrate to pyproject
-Date: Mon, 07 Sep 2026 11:51:27 +0000
-Message-ID: <560851.c5570199841@nixpkgs.nixlore.dev>
-In-Reply-To: <560851@nixpkgs.nixlore.dev>
-References: <560851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.static3: migrate to pyproject
+Date: Mon, 07 Sep 2026 11:52:24 +0000
+Message-ID: <560853.c5570210031@nixpkgs.nixlore.dev>
+In-Reply-To: <560853@nixpkgs.nixlore.dev>
+References: <560853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560851#issuecomment-5570199841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560853#issuecomment-5570210031
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,57 +16,31 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Command: `nixpkgs-review pr 560851`
-Commit: [`6a828683f07f4b71c2bcf186709d370ca96604c7`](https://github.com/NixOS/nixpkgs/commit/6a828683f07f4b71c2bcf186709d370ca96604c7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a828683f07f4b71c2bcf186709d370ca96604c7..pull/560851/head))
-Merge: [`c5ac8a67a2c80646ccf83174e278ffe709566ded`](https://github.com/NixOS/nixpkgs/commit/c5ac8a67a2c80646ccf83174e278ffe709566ded)
+Command: `nixpkgs-review pr 560853`
+Commit: [`ab24880e06d9982066544c111b01ca452e9d3a4d`](https://github.com/NixOS/nixpkgs/commit/ab24880e06d9982066544c111b01ca452e9d3a4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ab24880e06d9982066544c111b01ca452e9d3a4d..pull/560853/head))
+Merge: [`2dcd6bdaf37f97a70322df6231b97c641083e530`](https://github.com/NixOS/nixpkgs/commit/2dcd6bdaf37f97a70322df6231b97c641083e530)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34117874727/attempts/1
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34118260777/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 17 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.colorzero
-- python313Packages.gpiozero
-- python313Packages.zha
-- python313Packages.zha-quirks
-- python313Packages.zigpy-zigate
-- python314Packages.colorzero
-- python314Packages.gpiozero
-- python314Packages.zha
-- python314Packages.zha-quirks
-- python314Packages.zigpy-zigate
-- tests.home-assistant-components.homeassistant_connect_zbt2
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.homeassistant_sky_connect
-- tests.home-assistant-components.homeassistant_yellow
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.zha
-- zigpy-cli
+- python313Packages.dj-static
+- python313Packages.static3
+- python314Packages.dj-static
+- python314Packages.static3
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 17 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.colorzero
-- python313Packages.gpiozero
-- python313Packages.zha
-- python313Packages.zha-quirks
-- python313Packages.zigpy-zigate
-- python314Packages.colorzero
-- python314Packages.gpiozero
-- python314Packages.zha
-- python314Packages.zha-quirks
-- python314Packages.zigpy-zigate
-- tests.home-assistant-components.homeassistant_connect_zbt2
-- tests.home-assistant-components.homeassistant_hardware
-- tests.home-assistant-components.homeassistant_sky_connect
-- tests.home-assistant-components.homeassistant_yellow
-- tests.home-assistant-components.otbr
-- tests.home-assistant-components.zha
-- zigpy-cli
+- python313Packages.dj-static
+- python313Packages.static3
+- python314Packages.dj-static
+- python314Packages.static3
 
 ---
 ### `x86_64-darwin`
@@ -75,7 +49,9 @@ Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34117874727/
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 4 packages built:
 
-- python313Packages.colorzero
-- python314Packages.colorzero
+- python313Packages.dj-static
+- python313Packages.static3
+- python314Packages.dj-static
+- python314Packages.static3
