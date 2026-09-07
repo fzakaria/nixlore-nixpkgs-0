@@ -1,68 +1,45 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "27Aaron" <27Aaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qt6Packages.qxlsx: 1.5.0 -> 1.5.1.1
-Date: Mon, 07 Sep 2026 23:34:33 +0000
-Message-ID: <561086.patch.bc5062d4f194@nixpkgs.nixlore.dev>
-In-Reply-To: <561086@nixpkgs.nixlore.dev>
-References: <561086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kotonoha: 0.2.1 -> 0.2.3
+Date: Mon, 07 Sep 2026 23:36:52 +0000
+Message-ID: <561087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561086/commits/bc5062d4f19421edaffa15571269dbcc85213d25
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561087
+X-GitHub-Login: 27Aaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/QtExcel/QXlsx/compare/v1.5.0...v1.5.1.1
----
- pkgs/development/libraries/qxlsx/default.nix | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+Update kotonoha from 0.2.1 to 0.2.3. Move the version and source hash into `hashes.json` and add `passthru.updateScript` to fetch the latest GitHub release and refresh both values. The script skips versions that are not newer and only replaces the JSON after fetching and hashing the source successfully.
 
-diff --git a/pkgs/development/libraries/qxlsx/default.nix b/pkgs/development/libraries/qxlsx/default.nix
-index ada190623d39..9671b342e4e7 100644
---- a/pkgs/development/libraries/qxlsx/default.nix
-+++ b/pkgs/development/libraries/qxlsx/default.nix
-@@ -2,37 +2,33 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  fetchpatch,
-   cmake,
-   qtbase,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "qxlsx";
--  version = "1.5.0";
-+  version = "1.5.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "QtExcel";
-     repo = "QXlsx";
-     rev = "v${version}";
--    hash = "sha256-twOlAiLE0v7+9nWo/Gd+oiKT1umL3UnG1Xa0zDG7u7s=";
-+    hash = "sha256-jhTRI/6bBNc8cai9AUe9B2PDXwIpTGP4Csa3nZfmLts=";
-   };
- 
--  patches = [
--    # Fix for Qt 6.10, can likely be removed when version bump passes v1.5.0.
--    (fetchpatch {
--      url = "https://github.com/QtExcel/QXlsx/commit/90d762625750c6b2c73f6cd96b633e9158aed72e.patch";
--      hash = "sha256-/0xLrkjuJGZRocK1EyBhuaUmg0usueQz2F340DkQhb0=";
--    })
--  ];
--
-   nativeBuildInputs = [ cmake ];
-+
-   buildInputs = [ qtbase ];
- 
-   preConfigure = ''
-     cd QXlsx
-   '';
- 
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+  ];
-+
-   dontWrapQtApps = true;
- 
-   meta = {
+Release notes: [v0.2.2](https://github.com/locez/kotonoha/releases/tag/v0.2.2), [v0.2.3](https://github.com/locez/kotonoha/releases/tag/v0.2.3).
+
+Validation: built with `nix-build -A kotonoha --no-out-link --option sandbox false` in an OrbStack aarch64-linux Nix container. The build runs runtime dependency checks, Python imports, desktop-file validation, checks for the installed launcher and native library, and `kotonoha --help`. ShellCheck, nixfmt, and the updater's 0.2.1-to-0.2.3 and already-current paths also passed.
+
+The PR author also manually tested kotonoha on a physical x86_64-linux machine and reported that it worked without issues.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [x] Tested basic functionality of all binary files (manually tested by the PR author on a physical x86_64-linux machine).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [x] Follows the automation/AI policy.
+
+Automation disclosure: OpenAI Codex (GPT-6) assisted with the code, update script, commit message, PR description, and validation commands. Validation used Nix, ShellCheck, nixfmt, and an OrbStack container.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561087
+base-commit: 15721fe9a43a1548816cd235ae287eca32608452
