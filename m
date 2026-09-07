@@ -1,54 +1,60 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs: 0.102.1 -> 0.115.0; remove ia32 & add arm64 target
-Date: Mon, 07 Sep 2026 11:38:29 +0000
-Message-ID: <560847.c5570057258@nixpkgs.nixlore.dev>
-In-Reply-To: <560847@nixpkgs.nixlore.dev>
-References: <560847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dbfread: migrate to pyproject
+Date: Mon, 07 Sep 2026 11:39:24 +0000
+Message-ID: <560849.c5570067283@nixpkgs.nixlore.dev>
+In-Reply-To: <560849@nixpkgs.nixlore.dev>
+References: <560849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560847#issuecomment-5570057258
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560849#issuecomment-5570067283
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#560847](https://github.com/NixOS/nixpkgs/pull/560847)
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Command: `nixpkgs-review pr 560847`
-Commit: [`2873565d79a1cf9fd29eae955ff5ba3e1c87b430`](https://github.com/NixOS/nixpkgs/commit/2873565d79a1cf9fd29eae955ff5ba3e1c87b430) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2873565d79a1cf9fd29eae955ff5ba3e1c87b430..pull/560847/head))
-Merge: [`f55f178e899d7e669996fce4e107fa51bb4a1d3f`](https://github.com/NixOS/nixpkgs/commit/f55f178e899d7e669996fce4e107fa51bb4a1d3f)
+Command: `nixpkgs-review pr 560849`
+Commit: [`3d9c5eac379c633df35de66cd34793f127d47f06`](https://github.com/NixOS/nixpkgs/commit/3d9c5eac379c633df35de66cd34793f127d47f06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3d9c5eac379c633df35de66cd34793f127d47f06..pull/560849/head))
+Merge: [`524de3456df366d46732af2bc50c0e39562b2c7a`](https://github.com/NixOS/nixpkgs/commit/524de3456df366d46732af2bc50c0e39562b2c7a)
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/34117002083
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34116992667/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 11 packages built:
+  :white_check_mark: 5 packages built:
 
-- betaflight-configurator
-- deezer-enhanced
-- emuflight-configurator
-- gridtracker
-- icestudio
-- nwjs
-- nwjs-sdk
-- onlykey
-- pinegrow
-- pinegrow6
-- piskel
+- csvkit
+- python313Packages.agate-dbf
+- python313Packages.dbfread
+- python314Packages.agate-dbf
+- python314Packages.dbfread
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 8 packages built:
+  :white_check_mark: 5 packages built:
 
-- betaflight-configurator
-- emuflight-configurator
-- gridtracker
-- icestudio
-- nwjs
-- nwjs-sdk
-- onlykey
-- piskel
+- csvkit
+- python313Packages.agate-dbf
+- python313Packages.dbfread
+- python314Packages.agate-dbf
+- python314Packages.dbfread
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- csvkit
+- python313Packages.agate-dbf
+- python313Packages.dbfread
+- python314Packages.agate-dbf
+- python314Packages.dbfread
