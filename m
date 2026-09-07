@@ -1,38 +1,70 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541: 1.4.17 -> 1.4.20
-Date: Mon, 07 Sep 2026 12:47:38 +0000
-Message-ID: <560881.patch.9944ce4ced02@nixpkgs.nixlore.dev>
-In-Reply-To: <560881@nixpkgs.nixlore.dev>
-References: <560881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.daemonize: migrate to pyproject
+Date: Mon, 07 Sep 2026 12:47:47 +0000
+Message-ID: <560871.c5570864110@nixpkgs.nixlore.dev>
+In-Reply-To: <560871@nixpkgs.nixlore.dev>
+References: <560871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560881/commits/9944ce4ced02dd54f3aec6fb3c5b0e5e64c73952
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560871#issuecomment-5570864110
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/open62541/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index 838318ed3521..cb93a55a8484 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -33,13 +33,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.17";
-+  version = "1.4.20";
- 
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-EUQ/wXv1dON7MzOKmnyNUY0mTC64qUEF1++YzPC2xIo=";
-+    hash = "sha256-61NhpyI03gtNh0U/RbZvm9jYA79b20+2NLt1E9oU4fc=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 560871`
+Commit: [`6fe63d162a12421cc803856a052f3de8a26a0b49`](https://github.com/NixOS/nixpkgs/commit/6fe63d162a12421cc803856a052f3de8a26a0b49) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fe63d162a12421cc803856a052f3de8a26a0b49..pull/560871/head))
+Merge: [`40233da707d492e1a85f9182969ac92ecd37a8bd`](https://github.com/NixOS/nixpkgs/commit/40233da707d492e1a85f9182969ac92ecd37a8bd)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34120492830/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- errbot
+- openrazer-daemon
+- polychromatic
+- python313Packages.daemonize
+- python313Packages.openrazer
+- python313Packages.openrazer-daemon
+- python314Packages.daemonize
+- python314Packages.openrazer
+- python314Packages.openrazer-daemon
+- razer-cli
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- errbot
+
+  :white_check_mark: 9 packages built:
+
+- openrazer-daemon
+- polychromatic
+- python313Packages.daemonize
+- python313Packages.openrazer
+- python313Packages.openrazer-daemon
+- python314Packages.daemonize
+- python314Packages.openrazer
+- python314Packages.openrazer-daemon
+- razer-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.daemonize
+- python314Packages.daemonize
