@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.griffelib: 2.2.0 -> 2.3.0
-Date: Sun, 06 Sep 2026 23:58:19 +0000
-Message-ID: <560722.merged.1788739099@nixpkgs.nixlore.dev>
-In-Reply-To: <560722@nixpkgs.nixlore.dev>
-References: <560722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tomlrt: 2.2.5 -> 2.2.7
+Date: Mon, 07 Sep 2026 00:07:04 +0000
+Message-ID: <560571.c5563230884@nixpkgs.nixlore.dev>
+In-Reply-To: <560571@nixpkgs.nixlore.dev>
+References: <560571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560722
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560571#issuecomment-5563230884
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75d62f006807ec9e84a5ac2b497b40d60f9236e4.
+@NixOS/nixpkgs-merge-bot merge
