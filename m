@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] strongswanNM: 6.0.7 -> 6.1.0
-Date: Mon, 07 Sep 2026 15:57:26 +0000
-Message-ID: <560926.patch.6bb1a687f376@nixpkgs.nixlore.dev>
-In-Reply-To: <560926@nixpkgs.nixlore.dev>
-References: <560926@nixpkgs.nixlore.dev>
+Subject: Re: Authen::SASL::Perl::DIGEST_MD5 versions before 2.2100 for Perl accept replayed authentication responses via unverified nonce in server_step
+Date: Mon, 07 Sep 2026 15:57:31 +0000
+Message-ID: <560835.c5573110315@nixpkgs.nixlore.dev>
+In-Reply-To: <560835@nixpkgs.nixlore.dev>
+References: <560835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560926/commits/6bb1a687f37679fd34caf786f296a9f431b40154
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560835#issuecomment-5573110315
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/strongswan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/st/strongswan/package.nix b/pkgs/by-name/st/strongswan/package.nix
-index f0bd7aed2c00..721d482f1904 100644
---- a/pkgs/by-name/st/strongswan/package.nix
-+++ b/pkgs/by-name/st/strongswan/package.nix
-@@ -122,13 +122,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "strongswan";
--  version = "6.0.7"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
-+  version = "6.1.0"; # Make sure to also update <nixpkgs/nixos/modules/services/networking/strongswan-swanctl/swanctl-params.nix> when upgrading!
- 
-   src = fetchFromGitHub {
-     owner = "strongswan";
-     repo = "strongswan";
-     tag = finalAttrs.version;
--    hash = "sha256-OgLvCrAwFJA2t78pu+p+3DrsD53QizVotQqTiNoY1dk=";
-+    hash = "sha256-Uqyyju7mi/ERQLo4oAAxX2FzpHzulyrManX8NN4ESAo=";
-   };
- 
-   patches = [
+#560920
