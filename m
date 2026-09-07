@@ -1,19 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davis: 5.4.3 -> 5.4.4
-Date: Mon, 07 Sep 2026 10:53:12 +0000
-Message-ID: <560832.r5131116318@nixpkgs.nixlore.dev>
-In-Reply-To: <560832@nixpkgs.nixlore.dev>
-References: <560832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.6.7 -> 0.6.8
+Date: Mon, 07 Sep 2026 10:53:17 +0000
+Message-ID: <560831.r5131117099@nixpkgs.nixlore.dev>
+In-Reply-To: <560831@nixpkgs.nixlore.dev>
+References: <560831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560832#pullrequestreview-5131116318
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560831#pullrequestreview-5131117099
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Reviewed-by: samiser <samiser@users.noreply.github.com>
