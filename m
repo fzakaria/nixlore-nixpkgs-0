@@ -1,52 +1,70 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus-engines.cangjie: fix version, modernize, switch upstream
-Date: Tue, 08 Sep 2026 00:52:31 +0000
-Message-ID: <561108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus-engines.cangjie: fix version, modernize, switch upstream
+Date: Tue, 08 Sep 2026 00:52:32 +0000
+Message-ID: <561108.patch.76ce80ce9666@nixpkgs.nixlore.dev>
+In-Reply-To: <561108@nixpkgs.nixlore.dev>
+References: <561108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561108/commits/76ce80ce966690d51779a42b4070e5058b4223a4
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a message on the [source repo](https://github.com/Cangjians/ibus-cangjie) saying that the project was moved.
-- #541820
-  - [pinned commit](https://gitlab.freedesktop.org/cangjie/ibus-cangjie/-/commit/46c36f578047bb3cb2ce777217abf528649bc58d)
-  - [tags](https://gitlab.freedesktop.org/cangjie/ibus-cangjie/-/tags)
-    - this package could use an update, but that was slightly more annoying than I wanted to deal with
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561108
-base-commit: 7d2334836dbddf978af7a92d12624b290d473302
+ .../ibus-engines/ibus-cangjie/default.nix       | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix b/pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix
+index c4c9196784a7..d90690304126 100644
+--- a/pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix
++++ b/pkgs/tools/inputmethods/ibus-engines/ibus-cangjie/default.nix
+@@ -1,7 +1,7 @@
+ {
+   stdenv,
+   lib,
+-  fetchFromGitHub,
++  fetchFromGitLab,
+   gettext,
+   pkg-config,
+   wrapGAppsHook3,
+@@ -29,13 +29,17 @@ let
+ in
+ stdenv.mkDerivation {
+   pname = "ibus-cangjie";
+-  version = "unstable-2023-07-25";
++  version = "2.4-unstable-2023-07-24";
+ 
+-  src = fetchFromGitHub {
+-    owner = "Cangjians";
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitLab {
++    domain = "gitlab.freedesktop.org";
++    owner = "Cangjie";
+     repo = "ibus-cangjie";
+     rev = "46c36f578047bb3cb2ce777217abf528649bc58d";
+-    sha256 = "sha256-msVqWougc40bVXIonJA6K/VgurnDeR2TdtGKfd9rzwM=";
++    hash = "sha256-msVqWougc40bVXIonJA6K/VgurnDeR2TdtGKfd9rzwM=";
+   };
+ 
+   buildInputs = [
+@@ -52,6 +56,7 @@ stdenv.mkDerivation {
+     gettext
+     gobject-introspection
+     pkg-config
++    python3
+     wrapGAppsHook3
+   ];
+ 
+@@ -69,7 +74,7 @@ stdenv.mkDerivation {
+     isIbusEngine = true;
+     description = "IBus engine for users of the Cangjie and Quick input methods";
+     mainProgram = "ibus-setup-cangjie";
+-    homepage = "https://github.com/Cangjians/ibus-cangjie";
++    homepage = "https://gitlab.freedesktop.org/cangjie/ibus-cangjie";
+     license = lib.licenses.gpl3Plus;
+     platforms = lib.platforms.linux;
+     maintainers = [ ];
