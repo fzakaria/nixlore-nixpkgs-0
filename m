@@ -1,40 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus-engines.cangjie: fix version, modernize, switch upstream
-Date: Tue, 08 Sep 2026 00:58:22 +0000
-Message-ID: <561108.c5577450686@nixpkgs.nixlore.dev>
-In-Reply-To: <561108@nixpkgs.nixlore.dev>
-References: <561108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] in-formant: fix version; enable strictDeps, structuredAttrs
+Date: Tue, 08 Sep 2026 00:59:27 +0000
+Message-ID: <561111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561108#issuecomment-5577450686
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561111
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- #541820
+  - [pinned commit](https://github.com/in-formant/in-formant/commit/e0606feecff70f0fd4226ff8f116e46817dd7462)
+  - [tags](https://github.com/in-formant/in-formant/tags)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 561108`
-Commit: [`0ffa9433244fb666dd97fdb7a8e0abcf8a4f6885`](https://github.com/NixOS/nixpkgs/commit/0ffa9433244fb666dd97fdb7a8e0abcf8a4f6885) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ffa9433244fb666dd97fdb7a8e0abcf8a4f6885..pull/561108/head))
-Merge: [`ab9598de9a6a77cf5d7e80265bebb595d51a1ec0`](https://github.com/NixOS/nixpkgs/commit/ab9598de9a6a77cf5d7e80265bebb595d51a1ec0)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/34174757613/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- ibus-engines.cangjie
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- ibus-engines.cangjie
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/561111
+base-commit: 061f805b4194597a46ae87859c277207193d273f
