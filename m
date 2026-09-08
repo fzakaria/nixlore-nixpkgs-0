@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wappalyzergo: 0.2.95 -> 0.3.0
-Date: Tue, 08 Sep 2026 07:29:49 +0000
-Message-ID: <560944.r5138658004@nixpkgs.nixlore.dev>
-In-Reply-To: <560944@nixpkgs.nixlore.dev>
-References: <560944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripwire: init at 0.5.0
+Date: Tue, 08 Sep 2026 07:32:08 +0000
+Message-ID: <560859.c5581095878@nixpkgs.nixlore.dev>
+In-Reply-To: <560859@nixpkgs.nixlore.dev>
+References: <560859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560944#pullrequestreview-5138658004
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560859#issuecomment-5581095878
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+@ethancedwards8 Can I request your help on this one too ?
