@@ -1,39 +1,36 @@
 From: "Vonfry" <dev@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] qt6Packages.fcitx5-qt: 5.1.14 -> 5.1.15
-Date: Tue, 08 Sep 2026 13:06:01 +0000
-Message-ID: <561256.patch.e1e14878a194@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] fcitx5-rime: 5.1.14 -> 5.1.16
+Date: Tue, 08 Sep 2026 13:06:02 +0000
+Message-ID: <561256.patch.d25839525dce@nixpkgs.nixlore.dev>
 In-Reply-To: <561256@nixpkgs.nixlore.dev>
 References: <561256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561256/commits/e1e14878a194946b0a7fd9c66dd621846e32afd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561256/commits/d25839525dceffe7aebf33781e40723cbb70ff3f
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-qt/compare/5.1.14...5.1.15
 ---
- pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix | 4 ++--
+ pkgs/by-name/fc/fcitx5-rime/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-index 9b503d054571..0171a5006b69 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-qt.nix
-@@ -16,13 +16,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "fcitx5-qt${majorVersion}";
--  version = "5.1.14";
-+  version = "5.1.15";
+diff --git a/pkgs/by-name/fc/fcitx5-rime/package.nix b/pkgs/by-name/fc/fcitx5-rime/package.nix
+index 88a22ff45168..f0955e23c4a1 100644
+--- a/pkgs/by-name/fc/fcitx5-rime/package.nix
++++ b/pkgs/by-name/fc/fcitx5-rime/package.nix
+@@ -16,11 +16,11 @@
  
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "fcitx5-qt";
-     rev = version;
--    hash = "sha256-fyqejCb6c6VuPb44UPQDLrdZ93mHTxlX29jCN6KcZ5I=";
-+    hash = "sha256-xmtFiWjjknDNN0RdI45GwiuBojRCRZiSGxP9asE5OeY=";
+ stdenv.mkDerivation rec {
+   pname = "fcitx5-rime";
+-  version = "5.1.14";
++  version = "5.1.16";
+ 
+   src = fetchurl {
+     url = "https://download.fcitx-im.org/fcitx5/${pname}/${pname}-${version}.tar.zst";
+-    hash = "sha256-dHiBH74dTnzabm23TrDAXV/oHSGMqdyBtrf0uyuwjWI=";
++    hash = "sha256-MlGoRCHE8ou69BZU108jgKUt4O3RuoAt5ZQMK/O/ps8=";
    };
  
-   postPatch = ''
+   cmakeFlags = [
