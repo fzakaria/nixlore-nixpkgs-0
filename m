@@ -1,17 +1,24 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pystiebeleltron: 0.7.0 -> 0.7.1
-Date: Tue, 08 Sep 2026 22:52:37 +0000
-Message-ID: <561436.r5147827658@nixpkgs.nixlore.dev>
-In-Reply-To: <561436@nixpkgs.nixlore.dev>
-References: <561436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] modules/image/repart: fix Format=empty
+Date: Tue, 08 Sep 2026 22:52:57 +0000
+Message-ID: <561452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561436#pullrequestreview-5147827658
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561452
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #561424.
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561452
+base-commit: b87cb98f7d62b7f1bb36c55fd7f85bc2a6205d75
