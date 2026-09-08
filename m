@@ -1,33 +1,45 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] dnsvizor: init at 0-unstable-2026-09-12
-Date: Tue, 08 Sep 2026 15:46:04 +0000
-Message-ID: <559923.rc3959711450@nixpkgs.nixlore.dev>
-In-Reply-To: <559923.rc3958765887@nixpkgs.nixlore.dev>
-References: <559923@nixpkgs.nixlore.dev> <559923.rc3958765887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bolt-launcher: 0.22.0 -> 0.24.0
+Date: Tue, 08 Sep 2026 17:27:30 +0000
+Message-ID: <559959.c5589182816@nixpkgs.nixlore.dev>
+In-Reply-To: <559959@nixpkgs.nixlore.dev>
+References: <559959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559923#discussion_r3959711450
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559959#issuecomment-5589182816
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/charrua/server.nix b/pkgs/development/ocaml-modules/charrua/server.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  checkInputs = [
-> +    alcotest
-> +    cstruct-unix
-> +  ];
-> +
-> +  meta = charrua.meta // {
-> +    description = "DHCP server library";
-> +  };
+## :white_check_mark: `nixpkgs-review` result
 
-> You should inherit meta attributes, else the file position would be wrong.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-In general, I agree.
+Command: `nixpkgs-review pr 559959`
+Commit: [`2aa1f61d4566079d1a5e440e2810d7abc106b32a`](https://github.com/NixOS/nixpkgs/commit/2aa1f61d4566079d1a5e440e2810d7abc106b32a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2aa1f61d4566079d1a5e440e2810d7abc106b32a..pull/559959/head))
+Merge: [`0e4f1c24e860ea477336fed4032b74aa54b43fd1`](https://github.com/NixOS/nixpkgs/commit/0e4f1c24e860ea477336fed4032b74aa54b43fd1)
 
-But in this specific case, `meta.position` is correct due to how it is implemented:
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34256527336/attempts/1
 
-https://github.com/NixOS/nixpkgs/blob/d6524aaca2ff07876657ae2b323f24be4874944b/pkgs/stdenv/generic/make-derivation.nix#L933-L941
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bolt-launcher
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bolt-launcher
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
