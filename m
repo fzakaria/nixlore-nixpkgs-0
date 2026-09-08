@@ -1,15 +1,21 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] python3Packages.scikit-build: fix tests with recent cmake
-Date: Tue, 08 Sep 2026 14:54:42 +0000
-Message-ID: <560979.c5587130809@nixpkgs.nixlore.dev>
-In-Reply-To: <560979@nixpkgs.nixlore.dev>
-References: <560979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongoc: 1.30.3 -> 1.30.9
+Date: Tue, 08 Sep 2026 14:56:38 +0000
+Message-ID: <561038.r5143351795@nixpkgs.nixlore.dev>
+In-Reply-To: <561038@nixpkgs.nixlore.dev>
+References: <561038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560979#issuecomment-5587130809
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561038#pullrequestreview-5143351795
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You fetch a commit which disappeared during a squash-merge, so we'd better fetch https://github.com/scikit-build/scikit-build/commit/c73be45c664349554fcbc5ab3919b74b33c3bc1e instead.
+Approved.
+
+Approved!
+
+I will update https://github.com/NixOS/nixpkgs/pull/411219 when I receive feedback, let's unlock staging-next :)
+
+Reviewed-by: archer-65 <archer-65@users.noreply.github.com>
