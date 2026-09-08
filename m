@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/step-ca: add extraArgs option for additional step-ca CLI flags
-Date: Tue, 08 Sep 2026 05:04:59 +0000
-Message-ID: <559537.merged.1788843899@nixpkgs.nixlore.dev>
-In-Reply-To: <559537@nixpkgs.nixlore.dev>
-References: <559537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nccl4py: 0.4.1 -> 0.5.0
+Date: Tue, 08 Sep 2026 05:48:22 +0000
+Message-ID: <559138.c5579944882@nixpkgs.nixlore.dev>
+In-Reply-To: <559138@nixpkgs.nixlore.dev>
+References: <559138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559537
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559138#issuecomment-5579944882
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8c314db92b0b2df6cd00b31cfaa3e05734d7677d.
+> I don't really understand the postPatch
+
+Just a way to hijack the dlopens...
