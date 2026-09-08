@@ -1,17 +1,27 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "Parry-97" <Parry-97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audacity_4: init at 4.0.0
-Date: Tue, 08 Sep 2026 08:42:14 +0000
-Message-ID: <559623.c5581973579@nixpkgs.nixlore.dev>
-In-Reply-To: <559623@nixpkgs.nixlore.dev>
-References: <559623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] but: init at 0.22.3
+Date: Tue, 08 Sep 2026 12:12:28 +0000
+Message-ID: <559701.rc3957746495@nixpkgs.nixlore.dev>
+In-Reply-To: <559701.rc3953230890@nixpkgs.nixlore.dev>
+References: <559701@nixpkgs.nixlore.dev> <559701.rc3953230890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559623#issuecomment-5581973579
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559701#discussion_r3957746495
+X-GitHub-Login: Parry-97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The aarch64-linux to x86_64-linux cross-build and local execution checks now pass with two follow-up fixes: Qt Declarative host-tool discovery in #561181, and Audacity host-tool selection in #561198.
+> diff --git a/pkgs/by-name/bu/but/package.nix b/pkgs/by-name/bu/but/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  meta = {
+> +    description = "GitButler CLI for virtual branches and stacked diffs";
+> +    homepage = "https://gitbutler.com";
+> +    changelog = "https://github.com/gitbutlerapp/gitbutler/releases/tag/release/${finalAttrs.version}";
+> +    license = lib.licenses.fsl11Mit;
+> +    mainProgram = "but";
+> +    platforms = lib.platforms.linux;
+> +    maintainers = [ ];
 
-The unmodified cross-build first failed on mixed native/target Qt setup hooks, then exposed missing Qt Quick in the cross-built dependency. Both causes are addressed separately. The resulting x86_64 executable ran locally: `--long-version` and `--plugin-registration-self-test` exited 0. This is startup/initialization coverage, not a recording test.
+sure, I already added myself in another PR. Happy to do it for this one as well
