@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/fuzzel: remove fionera from maintainers list
-Date: Tue, 08 Sep 2026 14:57:43 +0000
-Message-ID: <561177.merged.1788879463@nixpkgs.nixlore.dev>
-In-Reply-To: <561177@nixpkgs.nixlore.dev>
-References: <561177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] knot-dns: 3.5.8 -> 3.6.0; python3Packages.libknot: 3.5.8 -> 3.6.0; prometheus-knot-exporter: 3.5.8 -> 3.6.0
+Date: Tue, 08 Sep 2026 14:57:47 +0000
+Message-ID: <561228.c5587179124@nixpkgs.nixlore.dev>
+In-Reply-To: <561228@nixpkgs.nixlore.dev>
+References: <561228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561177
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561228#issuecomment-5587179124
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97184999c19cca9eb397c564cb1774f81b4c18e1.
+See also PR https://github.com/NixOS/nixpkgs/pull/561294
