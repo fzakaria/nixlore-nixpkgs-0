@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.fbalpha2012: 0-unstable-2026-04-20 -> 0-unstable-2026-07-28
-Date: Tue, 08 Sep 2026 18:28:47 +0000
-Message-ID: <561063.c5589921708@nixpkgs.nixlore.dev>
-In-Reply-To: <561063@nixpkgs.nixlore.dev>
-References: <561063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.stella2014: 0-unstable-2026-07-06 -> 0-unstable-2026-09-04
+Date: Tue, 08 Sep 2026 18:28:48 +0000
+Message-ID: <561213.c5589921939@nixpkgs.nixlore.dev>
+In-Reply-To: <561213@nixpkgs.nixlore.dev>
+References: <561213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561063#issuecomment-5589921708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561213#issuecomment-5589921939
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
