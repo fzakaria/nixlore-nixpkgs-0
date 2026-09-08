@@ -1,27 +1,27 @@
-From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgrep: init at 1.0.4
-Date: Tue, 08 Sep 2026 06:50:45 +0000
-Message-ID: <560966.rc3955120200@nixpkgs.nixlore.dev>
-In-Reply-To: <560966.rc3952343590@nixpkgs.nixlore.dev>
-References: <560966@nixpkgs.nixlore.dev> <560966.rc3952343590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceres-solver: cleanup, fix cuda build
+Date: Tue, 08 Sep 2026 06:52:37 +0000
+Message-ID: <561033.rc3955137327@nixpkgs.nixlore.dev>
+In-Reply-To: <561033.rc3955034665@nixpkgs.nixlore.dev>
+References: <561033@nixpkgs.nixlore.dev> <561033.rc3955034665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560966#discussion_r3955120200
-X-GitHub-Login: xiaoxiangmoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561033#discussion_r3955137327
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/pkgs/by-name/ce/ceres-solver/package.nix b/pkgs/by-name/ce/ceres-solver/package.nix
+> @@ -1,47 +1,96 @@
 > [...]
-> +  ];
-> +  cargoInstallFlags = [
-> +    "--path"
-> +    "tgrep-cli"
+> +    cmake
+> +  ]
+> +  ++ lib.optionals cudaSupport [
+> +    cudaPackages.cuda_nvcc
 > +  ];
 > +
-> +  # Most integration tests spawn `tgrep serve` and talk to it over 127.0.0.1 TCP, and the watcher tests rely on FSEvents; neither is available in the darwin sandbox.
-> +  doCheck = !stdenv.hostPlatform.isDarwin;
+> +  buildInputs =
+> +    lib.optionals runTests [
 
-not only __darwinAllowLocalNetworking, also need file watchers in sandbox
+That is indeed much more elegant. I have learned much from your edits to my PRs and yours.
