@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hjson-go: 4.7.0 -> 4.7.1
-Date: Tue, 08 Sep 2026 23:32:33 +0000
-Message-ID: <560689.r5148072434@nixpkgs.nixlore.dev>
-In-Reply-To: <560689@nixpkgs.nixlore.dev>
-References: <560689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vassal: 3.7.26 -> 3.7.27
+Date: Tue, 08 Sep 2026 23:36:12 +0000
+Message-ID: <560639.r5148099659@nixpkgs.nixlore.dev>
+In-Reply-To: <560639@nixpkgs.nixlore.dev>
+References: <560639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560689#pullrequestreview-5148072434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560639#pullrequestreview-5148099659
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
