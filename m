@@ -1,15 +1,15 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] orbit: init at 1.6
-Date: Thu, 03 Sep 2026 17:55:49 +0000
-Message-ID: <509729.merged.1788458149@nixpkgs.nixlore.dev>
-In-Reply-To: <509729@nixpkgs.nixlore.dev>
-References: <509729@nixpkgs.nixlore.dev>
+Subject: Re: Apache Airflow: Unsafe Deserialization via Legacy Serialization Keys (__type/__var) Bypass in XCom API
+Date: Tue, 08 Sep 2026 21:52:51 +0000
+Message-ID: <509900.c5592368624@nixpkgs.nixlore.dev>
+In-Reply-To: <509900@nixpkgs.nixlore.dev>
+References: <509900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509729
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/509900#issuecomment-5592368624
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 909ed0be0b9e58fb578ba07166c9f6e8b0239a68.
+this is fixed in `apache-airflow` 3.2.0 and the latest bumps are to 3.3.1 by bcdfa8feb2a6 on master and 3.3.0 by 92387b86a5fb on release-26.05, both in the channels now, so closing this (also this was filed against nixos-25.11 which is EOL now). reopen if i've missed something
