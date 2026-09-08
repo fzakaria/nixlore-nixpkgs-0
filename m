@@ -1,15 +1,15 @@
-From: "chojs23" <chojs23@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concord-tui: 2.5.13 -> 2.5.17
-Date: Tue, 08 Sep 2026 14:16:51 +0000
-Message-ID: <561278.c5586574527@nixpkgs.nixlore.dev>
-In-Reply-To: <561278@nixpkgs.nixlore.dev>
-References: <561278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: update various
+Date: Tue, 08 Sep 2026 14:17:02 +0000
+Message-ID: <561204.merged.1788877022@nixpkgs.nixlore.dev>
+In-Reply-To: <561204@nixpkgs.nixlore.dev>
+References: <561204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561278#issuecomment-5586574527
-X-GitHub-Login: chojs23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561204
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 37e7efa01a92dea63af9f0af083df6ccfbdbb415.
