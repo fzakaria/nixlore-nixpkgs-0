@@ -1,17 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd,wpa_supplicant: 2.11 -> 2.12
-Date: Tue, 08 Sep 2026 14:07:08 +0000
-Message-ID: <561106.r5142769260@nixpkgs.nixlore.dev>
-In-Reply-To: <561106@nixpkgs.nixlore.dev>
-References: <561106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] phpExtensions.blackfire: 2026.8.2 -> 2026.8.6
+Date: Tue, 08 Sep 2026 14:07:40 +0000
+Message-ID: <561277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561106#pullrequestreview-5142769260
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561277
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #556368.
 
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561277
+base-commit: e3f0d2114502f007f3c50060531c1353cf1e1838
