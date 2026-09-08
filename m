@@ -1,50 +1,49 @@
-From: "Rory&" <root@rory.gay>
+From: "mate-re" <mate-re@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] draupnir: Use NodeJS 26
-Date: Tue, 08 Sep 2026 12:33:36 +0000
-Message-ID: <561244.patch.dd571fa393ba@nixpkgs.nixlore.dev>
-In-Reply-To: <561244@nixpkgs.nixlore.dev>
-References: <561244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nomad_2_0: 2.0.0 -> 2.0.5
+Date: Tue, 08 Sep 2026 12:33:56 +0000
+Message-ID: <561245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561244/commits/dd571fa393ba57d07267fccdd4159fb21e26409f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561245
+X-GitHub-Login: mate-re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9895b81ff74f42285e5019a241995e768dc8289c)
----
- pkgs/by-name/dr/draupnir/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/hashicorp/nomad/compare/v2.0.0...v2.0.5
 
-diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
-index 1307918c2209..83e8de422918 100644
---- a/pkgs/by-name/dr/draupnir/package.nix
-+++ b/pkgs/by-name/dr/draupnir/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   fetchFromGitHub,
-   makeBinaryWrapper,
--  nodejs_24,
-+  nodejs_26,
-   matrix-sdk-crypto-nodejs,
-   python3,
-   sqlite,
-@@ -16,7 +16,7 @@
-   fetchpatch2,
- }:
- let
--  nodeSources = srcOnly nodejs_24;
-+  nodeSources = srcOnly nodejs_26;
- in
- 
- buildNpmPackage (finalAttrs: {
-@@ -81,7 +81,7 @@ buildNpmPackage (finalAttrs: {
-     rm $out/lib/node_modules/draupnir/node_modules/draupnir
- 
-     # Create wrapper executable
--    makeWrapper ${lib.getExe nodejs_24} $out/bin/draupnir \
-+    makeWrapper ${lib.getExe nodejs_26} $out/bin/draupnir \
-       --add-flags "--enable-source-maps" \
-       --add-flags "$out/lib/node_modules/draupnir/dist/index.js"
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561245
+base-commit: 23b1cdbf57605a8461c3593ceb3f9b80f2292720
