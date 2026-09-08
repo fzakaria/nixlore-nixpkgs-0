@@ -1,52 +1,52 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "CrashAndSideburns" <CrashAndSideburns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.swoole: 6.2.3 -> 6.3.1
-Date: Thu, 10 Dec 2026 20:47:08 +0000
-Message-ID: <599796.c7599955092@nixpkgs.nixlore.dev>
-In-Reply-To: <599796@nixpkgs.nixlore.dev>
-References: <599796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gliver: init at 0.0.3
+Date: Tue, 08 Sep 2026 03:12:54 +0000
+Message-ID: <561133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599796#issuecomment-7599955092
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561133
+X-GitHub-Login: CrashAndSideburns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Message-ID: <20260908031254.ul0zsgnYVUKX7vDYUdngr_JpcvgigZKLq7sMA1HWLIA@z>
 
-## :white_check_mark: `nixpkgs-review` result
+This commit adds a package for [`gliver`](https://codeberg.org/ebeem/gliver), a new Wayland window manager based on River written in Guile scheme.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`dfefdaa`](https://github.com/Defelo/nixpkgs-review-gha/commit/dfefdaad33f55bc290131a000e1382bb2806bacf))
+## Things done
 
-Command: `nixpkgs-review pr 599796`
-Commit: [`b6d53de2c603f743bd66d5dbfbb7abfa68c33e09`](https://github.com/NixOS/nixpkgs/commit/b6d53de2c603f743bd66d5dbfbb7abfa68c33e09) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b6d53de2c603f743bd66d5dbfbb7abfa68c33e09..pull/599796/head))
-Merge: [`52f5b66a55f8e60af53b7ece5594cf227d59faef`](https://github.com/NixOS/nixpkgs/commit/52f5b66a55f8e60af53b7ece5594cf227d59faef)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @piotrkwiecinski (2151333)
-Logs: https://github.com/piotrkwiecinski/nixpkgs-review-gha/actions/runs/48297893473/attempts/8
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+This is my first PR, sorry if there are any issues!
 
 ---
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- php83Extensions.swoole
-- php84Extensions.swoole
-- phpExtensions.swoole (php85Extensions.swoole)
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- php83Extensions.swoole
-- phpExtensions.swoole (php85Extensions.swoole)
-- php84Extensions.swoole
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- php83Extensions.swoole
-- php84Extensions.swoole
-- phpExtensions.swoole (php85Extensions.swoole)
+GitHub: https://github.com/NixOS/nixpkgs/pull/561133
+base-commit: e1da7586ccfdf6681b13dba269a4af2e46716695
