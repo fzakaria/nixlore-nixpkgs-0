@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spruce: 1.35.17 -> 1.35.18
-Date: Tue, 08 Sep 2026 23:55:25 +0000
-Message-ID: <560994.r5148242843@nixpkgs.nixlore.dev>
-In-Reply-To: <560994@nixpkgs.nixlore.dev>
-References: <560994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: 2.3.12 -> 2.3.13
+Date: Tue, 08 Sep 2026 23:56:33 +0000
+Message-ID: <560930.r5148248621@nixpkgs.nixlore.dev>
+In-Reply-To: <560930@nixpkgs.nixlore.dev>
+References: <560930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560994#pullrequestreview-5148242843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560930#pullrequestreview-5148248621
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
