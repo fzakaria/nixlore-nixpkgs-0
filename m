@@ -1,64 +1,24 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/prometheus-exporters/ping: fix config format
-Date: Tue, 08 Sep 2026 09:57:05 +0000
-Message-ID: <561217.patch.342f17ec0bc5@nixpkgs.nixlore.dev>
-In-Reply-To: <561217@nixpkgs.nixlore.dev>
-References: <561217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] docker: 29.7.2 -> 29.8.0
+Date: Tue, 08 Sep 2026 09:59:54 +0000
+Message-ID: <561218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561217/commits/342f17ec0bc51002385d30a90f7a86c99d5d1df2
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configuration format was updated in v1.2.0
+Bot-based backport to `release-26.05`, triggered by a label in #560277.
 
-See https://github.com/czerwonk/ping_exporter/releases/tag/v1.2.0
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- nixos/tests/prometheus-exporters.nix | 27 +++++++++++----------------
- 1 file changed, 11 insertions(+), 16 deletions(-)
-
-diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
-index 1fd10192a3e6..c76f167e6136 100644
---- a/nixos/tests/prometheus-exporters.nix
-+++ b/nixos/tests/prometheus-exporters.nix
-@@ -1403,27 +1403,22 @@ let
-           settings = {
-             targets = [
-               {
--                "localhost" = {
--                  alias = "local machine";
--                  env = "prod";
--                  type = "domain";
--                };
-+                host = "localhost";
-+                alias = "local machine";
-+                env = "prod";
-+                type = "domain";
-               }
-               {
--                "127.0.0.1" = {
--                  alias = "local machine";
--                  type = "v4";
--                };
--              }
--              {
--                "::1" = {
--                  alias = "local machine";
--                  type = "v6";
--                };
-+                host = "127.0.0.1";
-+                alias = "local machine";
-+                type = "v4";
-               }
-               {
--                "google.com" = { };
-+                host = "::1";
-+                alias = "local machine";
-+                type = "v6";
-               }
-+              "google.com"
-             ];
-             dns = { };
-             ping = {
+GitHub: https://github.com/NixOS/nixpkgs/pull/561218
+base-commit: 440bbd95d80311a12659c4519bacd8ceec841d56
