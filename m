@@ -1,64 +1,67 @@
 From: "jfkapcba" <jfkapcba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netexec: fix broken ldap protocol
-Date: Tue, 08 Sep 2026 17:09:30 +0000
-Message-ID: <561330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netexec: fix broken ldap protocol
+Date: Tue, 08 Sep 2026 17:09:31 +0000
+Message-ID: <561330.patch.e0cb6162db15@nixpkgs.nixlore.dev>
+In-Reply-To: <561330@nixpkgs.nixlore.dev>
+References: <561330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561330/commits/e0cb6162db15ce39dd13d168e5dc6a8d5e563dce
 X-GitHub-Login: jfkapcba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-netexec pins impacket to the fortra commit `caba5fac` (0.14.0), but the recorded
-`hash` was actually impacket 0.13.0's. Since `fetchFromGitHub` is content-addressed
-by `hash`, Nix serves the cached 0.13.0 source and ignores `rev`, so netexec ships
-impacket 0.13.0. That version's `LDAPConnection.__init__` has no `signing` argument,
-so every `nxc ldap` run fails with:
+The derivation overrides impacket to fortra/impacket commit caba5fac
+(the revision NetExec 1.5.1 pins in its poetry.lock), which adds the
+`signing` / channel-binding arguments to `LDAPConnection.__init__`
+that NetExec's ldap protocol relies on.
 
-    TypeError: LDAPConnection.__init__() got an unexpected keyword argument 'signing'
+The recorded `hash` did not match that revision, though. A
+fetchFromGitHub FOD is content-addressed by its hash, and the output
+for the recorded hash is already on cache.nixos.org, so Nix
+substituted a stale impacket 0.13.0 source and never fetched caba5fac.
+Because impacket 0.13.0 still satisfies certipy-ad's `impacket~=0.13.0`
+constraint, the build succeeded, but every `nxc ldap ...` invocation
+crashed at startup in check_ldap_signing:
 
-Fix:
-- Correct the impacket `hash` so the intended 0.14.0 (`caba5fac`) is actually fetched.
-- `certipy-ad` still constrains `impacket~=0.13.0`; relax it so the closure builds
-  against 0.14.0.
+    TypeError: LDAPConnection.__init__() got an unexpected keyword
+    argument 'signing'
 
-AI assistance: this change was prepared with the help of Claude Code (Claude Opus 5);
-it was manually reviewed and verified (build + `nxc ldap` runtime check). Disclosed
-per the automation/AI policy via the `Assisted-by:` trailer on the commit.
+Correct the hash to the one produced by rev caba5fac (impacket
+0.14.0). That impacket no longer satisfies certipy-ad's runtime
+dependency check, so also relax certipy-ad's impacket constraint.
 
-## Things done
+Verified by building the derivation and running `nxc ldap` against a
+test Samba AD DC: authentication and user enumeration now succeed.
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561330
-base-commit: 927d597f87a65fcf1d79d0dece4b5295ef2d2a6f
+ pkgs/by-name/ne/netexec/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ne/netexec/package.nix b/pkgs/by-name/ne/netexec/package.nix
+index d536b99f6613..e4f0976cdf62 100644
+--- a/pkgs/by-name/ne/netexec/package.nix
++++ b/pkgs/by-name/ne/netexec/package.nix
+@@ -15,7 +15,7 @@ let
+           owner = "fortra";
+           repo = "impacket";
+           rev = "caba5facdd3a01b5d0decc6daf5871839f22f792";
+-          hash = "sha256-jyn5qSSAipGYhHm2EROwDHa227mnmW+d+0H0/++i1OY=";
++          hash = "sha256-W7wXgUq34xzqbi/vEyUoKguaBmKeKGd6u3Oce39JHFc=";
+         };
+         # Fix version to be compliant with Python packaging rules
+         postPatch = ''
+@@ -23,6 +23,11 @@ let
+             --replace 'version="{}.{}.{}.{}{}"' 'version="{}.{}.{}"'
+         '';
+       };
++      certipy-ad = super.certipy-ad.overridePythonAttrs (old: {
++        # NetExec pins impacket to a 0.14.0 dev revision; certipy-ad still
++        # declares impacket~=0.13.0, so relax it to build against 0.14.0.
++        pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "impacket" ];
++      });
+     };
+   };
+ in
