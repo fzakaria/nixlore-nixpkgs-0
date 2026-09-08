@@ -1,17 +1,19 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dirsearch: 0.4.3 -> 0.5.0, add top level alias (with toPythonApplication)
-Date: Tue, 08 Sep 2026 17:36:17 +0000
-Message-ID: <552696.rc3960611732@nixpkgs.nixlore.dev>
-In-Reply-To: <552696.rc3960596456@nixpkgs.nixlore.dev>
-References: <552696@nixpkgs.nixlore.dev> <552696.rc3960596456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/qemu-vm: 9p -> virtiofs
+Date: Tue, 08 Sep 2026 19:09:20 +0000
+Message-ID: <552774.r5145947802@nixpkgs.nixlore.dev>
+In-Reply-To: <552774@nixpkgs.nixlore.dev>
+References: <552774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#discussion_r3960611732
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552774#pullrequestreview-5145947802
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dirsearch/dirsearch-native.nix b/pkgs/development/python-modules/dirsearch/dirsearch-native.nix
+Approved.
 
-ok maybe i add this to the package instead of github comments
+lgtm
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>
