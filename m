@@ -1,8 +1,8 @@
 From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Libsoup: libsoup: information disclosure via cleartext transmission of cookies during https tunnel establishment
-Date: Tue, 08 Sep 2026 19:15:37 +0000
-Message-ID: <505297.closed.1788894937@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 19:16:08 +0000
+Message-ID: <505297.reopened.1788894968@nixpkgs.nixlore.dev>
 In-Reply-To: <505297@nixpkgs.nixlore.dev>
 References: <505297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
