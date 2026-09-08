@@ -1,50 +1,29 @@
-From: "sempiternal-aurora" <sempiternal-aurora@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnucobol: use autoreconfHook on darwin too
-Date: Tue, 08 Sep 2026 06:46:32 +0000
-Message-ID: <558424.c5580545110@nixpkgs.nixlore.dev>
-In-Reply-To: <558424@nixpkgs.nixlore.dev>
-References: <558424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1: specify CPE identifier where applicable
+Date: Tue, 08 Sep 2026 06:49:25 +0000
+Message-ID: <558401.rc3955110370@nixpkgs.nixlore.dev>
+In-Reply-To: <558401.rc3903469279@nixpkgs.nixlore.dev>
+References: <558401@nixpkgs.nixlore.dev> <558401.rc3903469279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558424#issuecomment-5580545110
-X-GitHub-Login: sempiternal-aurora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558401#discussion_r3955110370
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+> @@ -7,6 +7,24 @@
+> [...]
+> +    edition = "*";
+> +    sw_edition = "*";
+> +    target_sw = "*";
+> +    target_hw = "*";
+> +    language = "*";
+> +    other = "*";
+> +    update = "*";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 558424 --additional-package gnucobol.tests.hello`
-Commit: `e7f93a411b9177dbfa104ea4578bfc7dc1c39c18`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- gnucobol
-- gnucobol.tests.hello
-- ocamlPackages.superbol-studio-oss
-- ocamlPackages_latest.superbol-studio-oss
-- vscode-extensions.ocamlpro.superbol
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- gnucobol
-- gnucobol.tests.hello
-- ocamlPackages.superbol-studio-oss
-- ocamlPackages_latest.superbol-studio-oss
-- vscode-extensions.ocamlpro.superbol
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gnucobol
-- gnucobol.tests.hello
+Good points. I agree that the current design is not the prettiest.
+I initially used something similar to your version with `lib.meta.cpeFullVersionWithVendor`, but was not totally happy for some reason. But after further thinking, I think I like your version better, and it's incidentally also the same approach I used in #559906.
+I think I'd like to keep a common `gstreamerCpeParts` simply because all packages that use it are kind of considered the same package from a CPE point of view. I think having it in passthru would help signifying it's not coincidentally the same.
