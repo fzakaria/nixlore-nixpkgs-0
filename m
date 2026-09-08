@@ -1,48 +1,57 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "vicrodh" <vicrodh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruff, ty: set big-parallel requiredSystemFeatures
-Date: Tue, 08 Sep 2026 05:27:52 +0000
-Message-ID: <561147.patch.66a85154147c@nixpkgs.nixlore.dev>
-In-Reply-To: <561147@nixpkgs.nixlore.dev>
-References: <561147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbz: 2.0.2 -> 2.1.0
+Date: Tue, 08 Sep 2026 05:29:33 +0000
+Message-ID: <561148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561147/commits/66a85154147c38d8647514efa6787ae30c29839b
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561148
+X-GitHub-Login: vicrodh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-both of these seem to build very slowly with two cores.
-all of the nixosTests depend on these packages so building them
-on big-parallel machines will speed up staging-nixos-small jobsets.
----
- pkgs/by-name/ru/ruff/package.nix | 2 ++
- pkgs/by-name/ty/ty/package.nix   | 2 ++
- 2 files changed, 4 insertions(+)
+Update qbz to 2.1.0.
 
-diff --git a/pkgs/by-name/ru/ruff/package.nix b/pkgs/by-name/ru/ruff/package.nix
-index b9bec9e6ea83..481e4ffa1558 100644
---- a/pkgs/by-name/ru/ruff/package.nix
-+++ b/pkgs/by-name/ru/ruff/package.nix
-@@ -88,6 +88,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-   meta = {
-     description = "Extremely fast Python linter and code formatter";
-     homepage = "https://github.com/astral-sh/ruff";
-diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
-index 8c0b34999a3e..02b88216d8f5 100644
---- a/pkgs/by-name/ty/ty/package.nix
-+++ b/pkgs/by-name/ty/ty/package.nix
-@@ -97,6 +97,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     updateScript = nix-update-script { };
-   };
- 
-+  requiredSystemFeatures = [ "big-parallel" ];
-+
-   meta = {
-     description = "Extremely fast Python type checker and language server, written in Rust";
-     homepage = "https://github.com/astral-sh/ty";
+The 2.1 release moves the frontend from Slint to Qt Quick, so the derivation now builds with qt6.qmake and wrapQtAppsHook, and drops clang and the Slint graphics closure. It now also builds qbzd, so both released binaries are packaged, which addresses the earlier review on #542241.
+
+Changelog: https://github.com/vicrodh/qbz/releases/tag/v2.1.0
+
+Hashes are from the published v2.1.0 tag. I could not run a full local build here (the app links in one large rustc step and the machine is memory limited), so I verified what I could without it and left the full build to ofborg: nix-instantiate with allowAliases = false, nixfmt-rfc-style, and the vendored cargoDeps build (nix-build -A qbz.cargoDeps).
+
+This PR was prepared with AI assistance (Codex and Claude Code).
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561148
+base-commit: 10b7fbeb2203fb3a61667aa4886b2de536d685f9
