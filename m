@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Ahwxorg" <Ahwxorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nordpass: 6.5.20 -> 7.6.18
-Date: Sun, 06 Sep 2026 16:28:54 +0000
-Message-ID: <515960.merged.1788712134@nixpkgs.nixlore.dev>
-In-Reply-To: <515960@nixpkgs.nixlore.dev>
-References: <515960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fingerd: init at 0.2.2-unstable-2025-11-20 and add NixOS module
+Date: Tue, 08 Sep 2026 18:41:03 +0000
+Message-ID: <515621.c5590070901@nixpkgs.nixlore.dev>
+In-Reply-To: <515621@nixpkgs.nixlore.dev>
+References: <515621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515960
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515621#issuecomment-5590070901
+X-GitHub-Login: Ahwxorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f87bc93d9fc728dfb4e4cab078f9d928be71501.
+what is the progress on this?
