@@ -1,41 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-bindgen-unwrapped: 0.72.1 -> 0.73.2
-Date: Tue, 08 Sep 2026 00:29:45 +0000
-Message-ID: <561100.patch.247515b97c98@nixpkgs.nixlore.dev>
-In-Reply-To: <561100@nixpkgs.nixlore.dev>
-References: <561100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3lock-fancy-rapid: fix version; enable strictDeps, structuredAttrs
+Date: Tue, 08 Sep 2026 00:31:15 +0000
+Message-ID: <561099.c5577228917@nixpkgs.nixlore.dev>
+In-Reply-To: <561099@nixpkgs.nixlore.dev>
+References: <561099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561100/commits/247515b97c98317455e6be06279f5a2621c4a28b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561099#issuecomment-5577228917
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/bindgen/unwrapped.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/rust/bindgen/unwrapped.nix b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-index 74fb790d56cb..a8fdaa5edf12 100644
---- a/pkgs/development/tools/rust/bindgen/unwrapped.nix
-+++ b/pkgs/development/tools/rust/bindgen/unwrapped.nix
-@@ -11,15 +11,15 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "rust-bindgen-unwrapped";
--  version = "0.72.1";
-+  version = "0.73.2";
- 
-   src = fetchCrate {
-     pname = "bindgen-cli";
-     inherit version;
--    hash = "sha256-rhdQZcnlqVSUqvFDg0Scs1+DHGcKyazeS5H9HH7u8Fk=";
-+    hash = "sha256-9RAgvrLO0Z2pu89ANmsolZjpNuRkm1jwxtXsNzpGi6w=";
-   };
- 
--  cargoHash = "sha256-YNpqVB+zdZ76Av2L+yQuBrxKvNML9+3H7ES4+7mED0E=";
-+  cargoHash = "sha256-BRHAzgSbBYSJKThws/RcbCqwnNBbdzC7O8hHcdlguPo=";
- 
-   preConfigure = ''
-     export LIBCLANG_PATH="${lib.getLib clang.cc}/lib"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 561099`
+Commit: [`95a39b592a21f8c5702f2862bfd9ab3cc8674dc8`](https://github.com/NixOS/nixpkgs/commit/95a39b592a21f8c5702f2862bfd9ab3cc8674dc8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/95a39b592a21f8c5702f2862bfd9ab3cc8674dc8..pull/561099/head))
+Merge: [`282f5dffb3ef241fd80755582f9222c2bb0f49a4`](https://github.com/NixOS/nixpkgs/commit/282f5dffb3ef241fd80755582f9222c2bb0f49a4)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/34173271915/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- i3lock-fancy-rapid
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- i3lock-fancy-rapid
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
