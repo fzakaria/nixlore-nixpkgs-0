@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] e16: 1.0.31 -> 1.0.32
-Date: Tue, 08 Sep 2026 01:49:52 +0000
-Message-ID: <561123.patch.3b8b1e0a2e23@nixpkgs.nixlore.dev>
-In-Reply-To: <561123@nixpkgs.nixlore.dev>
-References: <561123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ios-safari-remote-debug: fix version, modernize
+Date: Tue, 08 Sep 2026 01:55:15 +0000
+Message-ID: <561122.c5577917258@nixpkgs.nixlore.dev>
+In-Reply-To: <561122@nixpkgs.nixlore.dev>
+References: <561122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561123/commits/3b8b1e0a2e237ba388b93de2fef81ec8055ae8d5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561122#issuecomment-5577917258
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/e1/e16/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/e1/e16/package.nix b/pkgs/by-name/e1/e16/package.nix
-index de0b127bc0aa..7d3c6ed743b6 100644
---- a/pkgs/by-name/e1/e16/package.nix
-+++ b/pkgs/by-name/e1/e16/package.nix
-@@ -23,11 +23,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "e16";
--  version = "1.0.31";
-+  version = "1.0.32";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/enlightenment/e16-${finalAttrs.version}.tar.xz";
--    hash = "sha256-ZQTsIy/BiO/xUiCu+bc2n406F0unAinxyYLjVRfUSiQ=";
-+    hash = "sha256-BrbvWToTBRcNnLcHFOoVsFSoSon01QfCpdTXTaJj3g0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 561122`
+Commit: [`0c55eac978b74db0769a08703d9a1930756e2802`](https://github.com/NixOS/nixpkgs/commit/0c55eac978b74db0769a08703d9a1930756e2802) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0c55eac978b74db0769a08703d9a1930756e2802..pull/561122/head))
+Merge: [`e7b61eda27b5dcfc359cf1072d96392d5210f41b`](https://github.com/NixOS/nixpkgs/commit/e7b61eda27b5dcfc359cf1072d96392d5210f41b)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/34177911438/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- ios-safari-remote-debug
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- ios-safari-remote-debug
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- ios-safari-remote-debug
