@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] postgresqlPackages.timescaledb-apache: 2.29.2 -> 2.30.1
-Date: Tue, 08 Sep 2026 13:27:56 +0000
-Message-ID: <561264.patch.ad6210ea86fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] postgresqlPackages.timescaledb: update postgresql19 broken check version
+Date: Tue, 08 Sep 2026 13:27:57 +0000
+Message-ID: <561264.patch.42a7d1d37e62@nixpkgs.nixlore.dev>
 In-Reply-To: <561264@nixpkgs.nixlore.dev>
 References: <561264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561264/commits/ad6210ea86fc9c587d958f8fc8e852fd4816c5d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561264/commits/42a7d1d37e625350b169a0f59b339e67724e40b9
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/ext/timescaledb.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index 4880effa40a9..a168449edc53 100644
+index a168449edc53..7b33a4b6aaa3 100644
 --- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
 +++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -13,13 +13,13 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
--  version = "2.29.2";
-+  version = "2.30.1";
- 
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = "timescaledb";
-     tag = finalAttrs.version;
--    hash = "sha256-pR68kA795hFX4aEC7UXyruigDNnudQVekDg+eIpdzJU=";
-+    hash = "sha256-VkAkOpngiJ5Wzfk2goTfvXim66HID05UKkWmv3wryLA=";
+@@ -105,7 +105,7 @@ postgresqlBuildExtension (finalAttrs: {
+       lib.versionOlder postgresql.version "16"
+       ||
+         # Check after next package update.
+-        lib.warnIf (finalAttrs.version != "2.29.2") "Is postgresql19Packages.timescaledb still broken?" (
++        lib.warnIf (finalAttrs.version != "2.30.1") "Is postgresql19Packages.timescaledb still broken?" (
+           lib.versionAtLeast postgresql.version "19"
+         );
    };
- 
-   nativeBuildInputs = [ cmake ];
