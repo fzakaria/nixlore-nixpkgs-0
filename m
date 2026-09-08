@@ -1,15 +1,17 @@
-From: "colin-small" <colin-small@users.noreply.github.com>
+From: "Nebucatnetzer" <Nebucatnetzer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.7.0
-Date: Tue, 08 Sep 2026 12:46:52 +0000
-Message-ID: <556651.c5585360392@nixpkgs.nixlore.dev>
-In-Reply-To: <556651@nixpkgs.nixlore.dev>
-References: <556651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataconf: 3.6.0 -> 3.7.0
+Date: Tue, 08 Sep 2026 13:14:11 +0000
+Message-ID: <556861.r5142169834@nixpkgs.nixlore.dev>
+In-Reply-To: <556861@nixpkgs.nixlore.dev>
+References: <556861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556651#issuecomment-5585360392
-X-GitHub-Login: colin-small
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556861#pullrequestreview-5142169834
+X-GitHub-Login: Nebucatnetzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this stuck or waiting on something to happen to have 1.7.0 be merged?
+Approved.
+
+Reviewed-by: Nebucatnetzer <Nebucatnetzer@users.noreply.github.com>
