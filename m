@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentofu-mcp-server: 1.0.0-unstable-2026-07-15 -> 1.0.0-unstable-2026-09-04
-Date: Tue, 08 Sep 2026 13:53:47 +0000
-Message-ID: <561272.patch.e1c1876d471b@nixpkgs.nixlore.dev>
-In-Reply-To: <561272@nixpkgs.nixlore.dev>
-References: <561272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] goupile: 3.12.7 -> 3.12.8
+Date: Tue, 08 Sep 2026 13:53:53 +0000
+Message-ID: <561273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561272/commits/e1c1876d471b685453daf34f03d91ae39124765d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561273
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opentofu-mcp-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #561225.
 
-diff --git a/pkgs/by-name/op/opentofu-mcp-server/package.nix b/pkgs/by-name/op/opentofu-mcp-server/package.nix
-index e074cd4361a6..471e4bfa8ab6 100644
---- a/pkgs/by-name/op/opentofu-mcp-server/package.nix
-+++ b/pkgs/by-name/op/opentofu-mcp-server/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "opentofu-mcp-server";
--  version = "1.0.0-unstable-2026-07-15";
-+  version = "1.0.0-unstable-2026-09-04";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -20,8 +20,8 @@ stdenv.mkDerivation (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "opentofu";
-     repo = "opentofu-mcp-server";
--    rev = "ad9e50780d8ae56ee9a71ddea5f3f8c8f2da1020";
--    hash = "sha256-bp1tY4ggHVSVFcU+b/TlWBHhjmrf32Q3a86GWgvkFOk=";
-+    rev = "2ab816e75f0176fc764b67b12c9fd61cadd45d3b";
-+    hash = "sha256-sar4OB4FS47zzfF2zn5sWsSDWavWCDRzCAnCQnRtpzI=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561273
+base-commit: e3f0d2114502f007f3c50060531c1353cf1e1838
