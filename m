@@ -1,15 +1,15 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] temporal-cli: 1.8.2 -> 1.8.3
-Date: Tue, 08 Sep 2026 11:01:55 +0000
-Message-ID: <561146.c5584118704@nixpkgs.nixlore.dev>
-In-Reply-To: <561146@nixpkgs.nixlore.dev>
-References: <561146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ttconv: 1.2.2 -> 1.2.3
+Date: Tue, 08 Sep 2026 11:02:55 +0000
+Message-ID: <561097.merged.1788865375@nixpkgs.nixlore.dev>
+In-Reply-To: <561097@nixpkgs.nixlore.dev>
+References: <561097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561146#issuecomment-5584118704
-X-GitHub-Login: jlesquembre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561097
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 422d1ae605d7fcd9896412b37dc065c456c0eefb.
