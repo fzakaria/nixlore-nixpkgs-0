@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: replace get_generations with a shell-based approach
-Date: Tue, 08 Sep 2026 16:37:40 +0000
-Message-ID: <560972.c5588573571@nixpkgs.nixlore.dev>
-In-Reply-To: <560972@nixpkgs.nixlore.dev>
-References: <560972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] davis: 5.4.3 -> 5.4.4
+Date: Tue, 08 Sep 2026 16:49:16 +0000
+Message-ID: <560832.c5588715176@nixpkgs.nixlore.dev>
+In-Reply-To: <560832@nixpkgs.nixlore.dev>
+References: <560832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560972#issuecomment-5588573571
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560832#issuecomment-5588715176
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @r-vdp could you help review this PR?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3311
