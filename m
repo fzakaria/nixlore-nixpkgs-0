@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sparrow: 2.5.3 -> 2.5.4
-Date: Tue, 08 Sep 2026 02:01:21 +0000
-Message-ID: <559643.merged.1788832881@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 02:01:47 +0000
+Message-ID: <559643.c5577969912@nixpkgs.nixlore.dev>
 In-Reply-To: <559643@nixpkgs.nixlore.dev>
 References: <559643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559643#issuecomment-5577969912
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4f3f699f0b336550ea026c87303d3fce6091c0b.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-559643-to-release-26.05 origin/release-26.05
+cd .worktree/backport-559643-to-release-26.05
+git switch --create backport-559643-to-release-26.05
+git cherry-pick -x b6d0b12a899fd5ae61e0d571b3b1dcd9108038cc
+```
