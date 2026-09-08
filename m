@@ -1,17 +1,15 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] mongoc: 1.30.3 -> 1.30.9
-Date: Tue, 08 Sep 2026 20:39:12 +0000
-Message-ID: <561408.r5146777869@nixpkgs.nixlore.dev>
-In-Reply-To: <561408@nixpkgs.nixlore.dev>
-References: <561408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: {withPackage,rocq-core} should use coq from the scope
+Date: Tue, 08 Sep 2026 20:40:20 +0000
+Message-ID: <561336.c5591568579@nixpkgs.nixlore.dev>
+In-Reply-To: <561336@nixpkgs.nixlore.dev>
+References: <561336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561408#pullrequestreview-5146777869
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561336#issuecomment-5591568579
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: archer-65 <archer-65@users.noreply.github.com>
+This one hurts my head a little bit. I'm not familiar with `.overrideScope` being used to work with `coq` package sets; it's not in the Coq section of the manual. Could you maybe put the problem in simpler terms?
