@@ -1,15 +1,23 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: use installFonts
-Date: Tue, 08 Sep 2026 13:55:34 +0000
-Message-ID: <561045.c5586272286@nixpkgs.nixlore.dev>
-In-Reply-To: <561045@nixpkgs.nixlore.dev>
-References: <561045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
+Date: Tue, 08 Sep 2026 14:07:43 +0000
+Message-ID: <560590.r5142775526@nixpkgs.nixlore.dev>
+In-Reply-To: <560590@nixpkgs.nixlore.dev>
+References: <560590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561045#issuecomment-5586272286
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#pullrequestreview-5142775526
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might not feel like an upgrade for every package right now, but standardizing on the new hook will pay off long-term. No reason to reinvent the wheel manually when automation is available.
+Approved.
+
+LGTM, hope this doesn't break anything that I was unable to test. (I also checked `spaghettikart` between the `nixpkgs-review` and this.)
+
+Many thanks! 💚
+
+(letting this sit for a week before hitting merge, in case anyone else sees/notices anything that still needs fixing)
+
+Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
