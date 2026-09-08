@@ -1,13 +1,13 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ceres-solver: cleanup, fix cuda build
-Date: Tue, 08 Sep 2026 06:59:46 +0000
-Message-ID: <561033.rc3955182708@nixpkgs.nixlore.dev>
-In-Reply-To: <561033.patch.c7c8399010c3@nixpkgs.nixlore.dev>
-References: <561033@nixpkgs.nixlore.dev> <561033.patch.c7c8399010c3@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 07:00:36 +0000
+Message-ID: <561033.rc3955188063@nixpkgs.nixlore.dev>
+In-Reply-To: <561033.rc3955182708@nixpkgs.nixlore.dev>
+References: <561033@nixpkgs.nixlore.dev> <561033.rc3955182708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561033#discussion_r3955182708
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561033#discussion_r3955188063
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 >    enableStatic ? stdenv.hostPlatform.isStatic,
 
-Is this going to be a potential problem with how `effectiveStdenv` is defined if `cudaSupport` is set?
+Which thing might be a potential problem? (GitHub UI is not great).
