@@ -1,49 +1,55 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] jellyfin: 10.11.11 -> 12.0 (and friends)
-Date: Tue, 08 Sep 2026 09:02:25 +0000
-Message-ID: <561207@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] jellyfin-ffmpeg: 7.1.4-3 -> 8.1.2-4
+Date: Tue, 08 Sep 2026 09:02:26 +0000
+Message-ID: <561207.patch.13c94ce547f7@nixpkgs.nixlore.dev>
+In-Reply-To: <561207@nixpkgs.nixlore.dev>
+References: <561207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561207/commits/13c94ce547f701140e11fd717771f4f0f61819ce
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is security fixes rolled into a major update, so, uh, fun. Testing on my systems now...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561207
-base-commit: d2b1aa48e319ab38e7a357b9212235ec3393eab0
+ pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+index 6cda05f72f73..d398f46b750a 100644
+--- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
++++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
+@@ -1,20 +1,20 @@
+ {
+-  ffmpeg_7-full,
++  ffmpeg_8-full,
+   fetchFromGitHub,
+   lib,
+ }:
+ 
+ let
+-  version = "7.1.4-3";
++  version = "8.1.2-4";
+ in
+ 
+-(ffmpeg_7-full.override {
++(ffmpeg_8-full.override {
+   inherit version; # Important! This sets the ABI.
+   source = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-ffmpeg";
+     tag = "v${version}";
+-    hash = "sha256-3aPiR4BJrR/5UFKRbrK8IbyW6HN9wC6oTSYKH4Ak4EU=";
++    hash = "sha256-+xUjwhVX/HyS/+Gmv8iQfUwHax7xjX3SSOjs34IDHHs=";
+   };
+   buildFfplay = false; # requires SDL2 which gets disabled
+   buildFfprobe = true; # required by various programs like Immich
+@@ -26,7 +26,6 @@ in
+ 
+     configureFlags = old.configureFlags ++ [
+       "--extra-version=Jellyfin"
+-      "--disable-ptx-compression" # https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067
+     ];
+ 
+     postPatch = ''
