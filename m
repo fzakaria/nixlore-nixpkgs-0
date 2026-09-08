@@ -1,80 +1,84 @@
 From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.opentelemetry-instrumentation-structlog: init at 0.65b0
-Date: Tue, 08 Sep 2026 10:46:48 +0000
-Message-ID: <561224.patch.ee16716f7668@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.opentelemetry-propagator-b3: init at 1.44.0
+Date: Tue, 08 Sep 2026 10:46:49 +0000
+Message-ID: <561224.patch.95bc5d306c7f@nixpkgs.nixlore.dev>
 In-Reply-To: <561224@nixpkgs.nixlore.dev>
 References: <561224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561224/commits/ee16716f766805051e11e064df684067e598a65c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561224/commits/95bc5d306c7f13ecf7dbe6544ce28c93b3d8b6c1
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 39 +++++++++++++++++++
+ .../opentelemetry-propagator-b3/default.nix   | 43 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-structlog/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/opentelemetry-propagator-b3/default.nix
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-structlog/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-structlog/default.nix
+diff --git a/pkgs/development/python-modules/opentelemetry-propagator-b3/default.nix b/pkgs/development/python-modules/opentelemetry-propagator-b3/default.nix
 new file mode 100644
-index 000000000000..cfc85760d9b4
+index 000000000000..f4c43359eefa
 --- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-structlog/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/opentelemetry-propagator-b3/default.nix
+@@ -0,0 +1,43 @@
 +{
++  lib,
 +  buildPythonPackage,
-+  structlog,
 +  hatchling,
++  typing-extensions,
 +  opentelemetry-api,
 +  opentelemetry-instrumentation,
-+  opentelemetry-semantic-conventions,
 +  opentelemetry-test-utils,
 +  pytestCheckHook,
++  requests,
++  pytest-benchmark,
 +}:
 +
 +buildPythonPackage {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-structlog";
++  inherit (opentelemetry-api) version src;
++  pname = "opentelemetry-propagator-b3";
 +  pyproject = true;
 +
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-structlog";
++  sourceRoot = "${opentelemetry-api.src.name}/propagator/opentelemetry-propagator-b3";
 +
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    structlog
-+    opentelemetry-instrumentation
++    typing-extensions
 +    opentelemetry-api
-+    opentelemetry-semantic-conventions
 +  ];
 +
 +  nativeCheckInputs = [
 +    opentelemetry-test-utils
 +    pytestCheckHook
++    pytest-benchmark
++    requests
 +  ];
 +
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.structlog" ];
++  pytestFlags = [ "--benchmark-disable" ];
++
++  pythonImportsCheck = [ "opentelemetry.propagators.b3" ];
 +
 +  meta = opentelemetry-instrumentation.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/blob/main/instrumentation/opentelemetry-instrumentation-structlog";
-+    description = "structlog instrumentation for OpenTelemetry";
++    homepage = "https://github.com/open-telemetry/opentelemetry-python/blob/main/propagator/opentelemetry-propagator-b3";
++    description = "B3 Propagator for OpenTelemetry";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28bc163dd195..7b9b41d8e3f7 100644
+index 7b9b41d8e3f7..38bb722a1e3d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12734,6 +12734,10 @@ self: super: with self; {
-     callPackage ../development/python-modules/opentelemetry-instrumentation-sqlite3
+@@ -12758,6 +12758,10 @@ self: super: with self; {
+     callPackage ../development/python-modules/opentelemetry-propagator-aws-xray
        { };
  
-+  opentelemetry-instrumentation-structlog =
-+    callPackage ../development/python-modules/opentelemetry-instrumentation-structlog
++  opentelemetry-propagator-b3 =
++    callPackage ../development/python-modules/opentelemetry-propagator-b3
 +      { };
 +
-   opentelemetry-instrumentation-system-metrics =
-     callPackage ../development/python-modules/opentelemetry-instrumentation-system-metrics
-       { };
+   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
+ 
+   opentelemetry-resourcedetector-gcp =
