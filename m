@@ -1,19 +1,15 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerva: 1.69.5 -> 1.69.6
-Date: Tue, 08 Sep 2026 07:59:09 +0000
-Message-ID: <561176.r5138929726@nixpkgs.nixlore.dev>
-In-Reply-To: <561176@nixpkgs.nixlore.dev>
-References: <561176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] symfony-cli: 5.19.0 -> 5.20.0
+Date: Tue, 08 Sep 2026 08:00:33 +0000
+Message-ID: <561136.c5581441591@nixpkgs.nixlore.dev>
+In-Reply-To: <561136@nixpkgs.nixlore.dev>
+References: <561136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561176#pullrequestreview-5138929726
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561136#issuecomment-5581441591
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
