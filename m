@@ -1,88 +1,56 @@
-From: "gquetel" <gquetel@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mlflow: 3.15.2 -> 3.16.0
-Date: Tue, 08 Sep 2026 19:22:10 +0000
-Message-ID: <561378.c5590567626@nixpkgs.nixlore.dev>
-In-Reply-To: <561378@nixpkgs.nixlore.dev>
-References: <561378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gix-of-theseus: init at 0-unstable-2025-11-04
+Date: Tue, 08 Sep 2026 19:22:34 +0000
+Message-ID: <561390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561378#issuecomment-5590567626
-X-GitHub-Login: gquetel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561390
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://amedee.me/introducing-gix-of-theseus
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It's a Rust binary that invokes a PEP-723 script.
+Upstream expects uv/pipx, so patch that out and package the embedded
+python script directly.
 
-Command: `nixpkgs-review pr 561378`
-Commit: `3d4487d65e23950a04f7404068ee0202720e26a9`
+- https://github.com/amedeedaboville/gix-of-theseus/blob/33ae4919c326cfcf6ab50fde5eaac425145b905c/src/plot.rs#L40
+- https://github.com/amedeedaboville/gix-of-theseus/blob/33ae4919c326cfcf6ab50fde5eaac425145b905c/src/stackplot.py#L1
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- python313Packages.mmcv
-- python314Packages.mmcv
-
-  :white_check_mark: 11 packages built:
-
-- mlflow-server
-- python313Packages.mlflow
-- python313Packages.mlflow-skinny
-- python313Packages.mlflow-tracing
-- python313Packages.mmengine
-- python313Packages.sagemaker-mlflow
-- python314Packages.mlflow
-- python314Packages.mlflow-skinny
-- python314Packages.mlflow-tracing
-- python314Packages.mmengine
-- python314Packages.sagemaker-mlflow
-
----
-
-python313Packages.mmcv
-<pre>copying mmcv/ops/csrc/pytorch/npu/fused_bias_leakyrelu_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/gather_points_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/group_points_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/ms_deform_attn_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/nms_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/nms_rotated_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/points_in_polygons_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/psa_mask_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/roi_align_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/roi_align_rotated_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/roi_pool_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/rotated_feature_align_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/stack_ball_query_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/stack_group_points_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/three_interpolate_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/voxelization_npu.cpp -&gt; build/lib.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/npu
-running build_ext
-building &#x27;mmcv._ext&#x27; extension
-creating /build/source/build/temp.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch
-creating /build/source/build/temp.linux-x86_64-cpython-313/mmcv/ops/csrc/pytorch/cpu</pre>
-
-python314Packages.mmcv
-<pre>copying mmcv/ops/csrc/pytorch/npu/fused_bias_leakyrelu_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/gather_points_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/group_points_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/ms_deform_attn_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/nms_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/nms_rotated_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/points_in_polygons_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/psa_mask_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/roi_align_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/roi_align_rotated_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/roi_pool_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/rotated_feature_align_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/stack_ball_query_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/stack_group_points_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/three_interpolate_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-copying mmcv/ops/csrc/pytorch/npu/voxelization_npu.cpp -&gt; build/lib.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/npu
-running build_ext
-building &#x27;mmcv._ext&#x27; extension
-creating /build/source/build/temp.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch
-creating /build/source/build/temp.linux-x86_64-cpython-314/mmcv/ops/csrc/pytorch/cpu</pre>
+GitHub: https://github.com/NixOS/nixpkgs/pull/561390
+base-commit: c72d09d00525b2d996e10abb5438cf743dab941c
