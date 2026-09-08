@@ -1,49 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DaVinci42" <DaVinci42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker: 29.7.2 -> 29.8.0
-Date: Tue, 08 Sep 2026 09:59:55 +0000
-Message-ID: <561218.patch.8b515aaef548@nixpkgs.nixlore.dev>
-In-Reply-To: <561218@nixpkgs.nixlore.dev>
-References: <561218@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] changedetection-io: qualify Playwright container image
+Date: Tue, 08 Sep 2026 10:06:33 +0000
+Message-ID: <561219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561218/commits/8b515aaef5483f32a6fd6efbac4438ba9af778f2
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561219
+X-GitHub-Login: DaVinci42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 11f732193b4933e13d3eaa690b144ab275ca72e3)
----
- .../applications/virtualization/docker/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+The `services.changedetection-io.playwrightSupport` option creates a Podman container with the unqualified image name `browserless/chrome`. On systems without `unqualified-search-registries` in `registries.conf`, Podman cannot determine which registry to use and the generated service fails before creating the container:
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 52b99ed04569..a402df867621 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -424,18 +424,18 @@ in
- 
-   docker_29 =
-     let
--      version = "29.7.2";
-+      version = "29.8.0";
-     in
-     callPackage dockerGen {
-       inherit version;
-       cliRev = "v${version}";
--      cliHash = "sha256-ZYXRX4IQfUbb21yk/NodO5NH5OeX/KFDL9UdFS1e5ng=";
-+      cliHash = "sha256-HV4rdWGDtPoYIaGBnHZbYNKr2D6zk6sb9sA0tNbQce4=";
-       mobyRev = "docker-v${version}";
--      mobyHash = "sha256-k28c4cwt+ASVj8FTvM8dgIOL3yqR5wbI21r3LtrVamU=";
--      runcRev = "v1.4.3";
--      runcHash = "sha256-I9DruagoSWjrEBB4n+w5rzali5wvD/q3tVQFWPDnLAI=";
--      containerdRev = "v2.3.3";
--      containerdHash = "sha256-wa9Pixaq5RRrJucWibbBe4n6s53Pdj+mr5gLoFmDgLU=";
-+      mobyHash = "sha256-V8p+MDEEMERGqQ9sWKPE/jkUw43UcO0x3Z1XZ8DWM2E=";
-+      runcRev = "v1.5.1";
-+      runcHash = "sha256-N059CtWkenSXYksVu5Uh+sGodC+JHc91R56b+VoC96k=";
-+      containerdRev = "v2.3.4";
-+      containerdHash = "sha256-IGgToUpkbqtjGJD+GtCPSeHW9ZRnSS8NMfECok9HgjU=";
-       tiniRev = "369448a167e8b3da4ca5bca0b3307500c3371828";
-       tiniHash = "sha256-jCBNfoJAjmcTJBx08kHs+FmbaU82CbQcf0IVjd56Nuw=";
-     };
+```text
+podman-changedetection-io-playwright-start: Error: short-name "browserless/chrome" did not resolve to an alias and no unqualified-search registries are defined in "/etc/containers/registries.conf"
+podman-changedetection-io-playwright.service: Main process exited, code=exited, status=125/n/a
+podman-changedetection-io-playwright.service: Failed with result 'exit-code'.
+```
+
+Qualify the image as `docker.io/browserless/chrome`. This preserves the intended Docker Hub image while allowing Podman to resolve it without relying on host-wide short-name registry configuration.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Additional validation:
+
+- `nix-instantiate --parse nixos/modules/services/web-apps/changedetection-io.nix`
+- `nixfmt --check nixos/modules/services/web-apps/changedetection-io.nix`
+- Evaluated the generated `changedetection-io-playwright` container image and confirmed it is `docker.io/browserless/chrome`.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+
+Assisted-by: Crush with GPT-6 Astra (PR description only) The changes were tested manually.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561219
+base-commit: 033069e803f8c6e7626a36660a2c6df18eb3e989
