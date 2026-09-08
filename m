@@ -1,49 +1,66 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qui: 1.26.0 -> 1.28.0
-Date: Tue, 08 Sep 2026 16:44:13 +0000
-Message-ID: <561323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qui: 1.26.0 -> 1.28.0
+Date: Tue, 08 Sep 2026 16:44:14 +0000
+Message-ID: <561323.patch.69538dfc5181@nixpkgs.nixlore.dev>
+In-Reply-To: <561323@nixpkgs.nixlore.dev>
+References: <561323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561323/commits/69538dfc51816bac5adabfda4bb1cc0cb62a3de4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It keeps yelling at me.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561323
-base-commit: 0a9fa7cb3a833880f7fad6fc219a9350bf76ba21
+ pkgs/by-name/qu/qui/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/qu/qui/package.nix b/pkgs/by-name/qu/qui/package.nix
+index d61fa1ecfeca..603b16cb5ba1 100644
+--- a/pkgs/by-name/qu/qui/package.nix
++++ b/pkgs/by-name/qu/qui/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGo126Module,
++  buildGo127Module,
+   fetchFromGitHub,
+   stdenvNoCC,
+   nixosTests,
+@@ -11,14 +11,14 @@
+   pnpmConfigHook,
+   versionCheckHook,
+ }:
+-buildGo126Module (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "qui";
+-  version = "1.26.0";
++  version = "1.28.0";
+   src = fetchFromGitHub {
+     owner = "autobrr";
+     repo = "qui";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-sBtuOlNx0/qYqXTIdszrdVhhNoH/fWmt2QCRDGExHb0=";
++    hash = "sha256-LPjJyOEABojCbXqwzlSI1K0S6AqSAKH7a2c64yMMIYM=";
+   };
+ 
+   qui-web = stdenvNoCC.mkDerivation (finalAttrs': {
+@@ -42,7 +42,7 @@ buildGo126Module (finalAttrs: {
+         ;
+       pnpm = pnpm_11;
+       fetcherVersion = 4;
+-      hash = "sha256-bizOVrot/FrZ+NDefXJkll9YxjxbRut5tdPqGd3u5kE=";
++      hash = "sha256-qEcCIRbHSS/nha0pDGa/ZCm8D3z9tMKsZ2ccuosBUu4=";
+     };
+ 
+     postBuild = ''
+@@ -54,7 +54,7 @@ buildGo126Module (finalAttrs: {
+     '';
+   });
+ 
+-  vendorHash = "sha256-Zam5xkJUsGbzvX5q9NKNiN0n7UxhCUk9e43GMzE4M18=";
++  vendorHash = "sha256-KDAYA17arRtQsPz9cg/punKNy6kKYYHYOPw6fSpVzrA=";
+ 
+   preBuild = ''
+     cp -r ${finalAttrs.qui-web}/* web/dist
