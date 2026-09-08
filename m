@@ -1,31 +1,24 @@
-From: "Robert Hensing" <roberth@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.modules.mapAttrsOfSubmodule: edit doc
-Date: Tue, 08 Sep 2026 14:21:38 +0000
-Message-ID: <561282.patch.eab7314fbb8e@nixpkgs.nixlore.dev>
-In-Reply-To: <561282@nixpkgs.nixlore.dev>
-References: <561282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/nixos-containers: fix flake container eval
+Date: Tue, 08 Sep 2026 14:23:03 +0000
+Message-ID: <561227.rc3958909077@nixpkgs.nixlore.dev>
+In-Reply-To: <561227.rc3957309000@nixpkgs.nixlore.dev>
+References: <561227@nixpkgs.nixlore.dev> <561227.rc3957309000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561282/commits/eab7314fbb8e0843d31f11e074f61eade86823f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561227#discussion_r3958909077
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/modules.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -996,15 +996,37 @@ in
+>  
+>        assertions =
+>          let
+> +          mapAttrsOfSubmodule =
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index b52358fbc226..ce59afc0521a 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -1602,7 +1602,7 @@ let
-       f def;
- 
-   /**
--    Consume the `options` metadata of the submodules in `attrsOf submodule`.
-+    Consume the `options` metadata of the submodules typed by `attrsOf submodule`.
- 
-     It also works with `lazyAttrsOf` and `attrsWith`.
- 
+- Opened https://github.com/NixOS/nixpkgs/pull/561282
+
+The current function name here should technically be `mapAttrsOfSubmoduleToList`, but that doesn't really matter for an internal function.
