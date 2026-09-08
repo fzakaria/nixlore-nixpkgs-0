@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.8.2 -> 2026.8.6
-Date: Tue, 08 Sep 2026 14:07:42 +0000
-Message-ID: <556368.c5586443740@nixpkgs.nixlore.dev>
-In-Reply-To: <556368@nixpkgs.nixlore.dev>
-References: <556368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-server: 4.115.0 -> 4.134.0
+Date: Tue, 08 Sep 2026 20:06:01 +0000
+Message-ID: <556473.c5591136862@nixpkgs.nixlore.dev>
+In-Reply-To: <556473@nixpkgs.nixlore.dev>
+References: <556473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556368#issuecomment-5586443740
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556473#issuecomment-5591136862
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #561277
+nixos test doesn't seem happy in CI
