@@ -1,15 +1,15 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.goland: 2026.2.0.1 -> 2026.2.2.1
-Date: Tue, 08 Sep 2026 21:03:56 +0000
-Message-ID: <554168.c5591840064@nixpkgs.nixlore.dev>
-In-Reply-To: <554168@nixpkgs.nixlore.dev>
-References: <554168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxysql: drop
+Date: Tue, 08 Sep 2026 21:14:55 +0000
+Message-ID: <554065.merged.1788902095@nixpkgs.nixlore.dev>
+In-Reply-To: <554065@nixpkgs.nixlore.dev>
+References: <554065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554168#issuecomment-5591840064
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554065
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#561316
+Merged into master as d7fe2e2825de2c1f26546a934b388b393ff59e0b.
