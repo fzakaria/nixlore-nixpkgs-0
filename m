@@ -1,19 +1,17 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sable-unwrapped: 1.19.4 -> 1.20.0
-Date: Sat, 05 Sep 2026 13:44:34 +0000
-Message-ID: <543051.c5552224285@nixpkgs.nixlore.dev>
-In-Reply-To: <543051@nixpkgs.nixlore.dev>
-References: <543051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinyMediaManager: init at 5.3.2
+Date: Tue, 08 Sep 2026 07:26:09 +0000
+Message-ID: <543024.c5581025014@nixpkgs.nixlore.dev>
+In-Reply-To: <543024@nixpkgs.nixlore.dev>
+References: <543024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543051#issuecomment-5552224285
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543024#issuecomment-5581025014
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aaah ! I was thinking it was the desktop client
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Maybe you could add `(web client)` in the `meta.description` ?
-
-Thanks !
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3307
