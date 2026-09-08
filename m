@@ -1,15 +1,24 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: update various
-Date: Tue, 08 Sep 2026 14:17:02 +0000
-Message-ID: <561204.merged.1788877022@nixpkgs.nixlore.dev>
-In-Reply-To: <561204@nixpkgs.nixlore.dev>
-References: <561204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tauno-monitor: 0.2.20 -> 0.2.24
+Date: Tue, 08 Sep 2026 14:19:55 +0000
+Message-ID: <561280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561204
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561280
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37e7efa01a92dea63af9f0af083df6ccfbdbb415.
+Bot-based backport to `release-26.05`, triggered by a label in #559928.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561280
+base-commit: e3f0d2114502f007f3c50060531c1353cf1e1838
