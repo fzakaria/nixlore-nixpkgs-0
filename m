@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dashing: migrate to pyproject
-Date: Tue, 08 Sep 2026 22:08:44 +0000
-Message-ID: <560846.merged.1788905324@nixpkgs.nixlore.dev>
-In-Reply-To: <560846@nixpkgs.nixlore.dev>
-References: <560846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mado: 0.3.1 -> 0.3.2
+Date: Tue, 08 Sep 2026 23:31:30 +0000
+Message-ID: <560662.r5148067438@nixpkgs.nixlore.dev>
+In-Reply-To: <560662@nixpkgs.nixlore.dev>
+References: <560662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560846
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560662#pullrequestreview-5148067438
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc77c0a4564f35c1b66aae4038e5b22dc3294334.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
