@@ -1,17 +1,15 @@
-From: "TechnoStrife" <TechnoStrife@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] superfile: 1.3.3 -> 1.6.0
-Date: Tue, 08 Sep 2026 17:29:21 +0000
-Message-ID: <546443.c5589206319@nixpkgs.nixlore.dev>
-In-Reply-To: <546443@nixpkgs.nixlore.dev>
-References: <546443@nixpkgs.nixlore.dev>
+Subject: Re: datamodel-code-generator Code Injection via Unvalidated customBasePath Schema Field
+Date: Tue, 08 Sep 2026 22:07:33 +0000
+Message-ID: <546268.c5592520445@nixpkgs.nixlore.dev>
+In-Reply-To: <546268@nixpkgs.nixlore.dev>
+References: <546268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546443#issuecomment-5589206319
-X-GitHub-Login: TechnoStrife
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/546268#issuecomment-5592520445
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> as far as i can see, superfile doesnt have a darwin release
-
-It does, look at [the latest release](https://github.com/yorukot/superfile/releases/tag/v1.6.0), there's `superfile-darwin-v1.6.0-amd64.tar.gz`, `superfile-darwin-v1.6.0-arm64.tar.gz`
+this is fixed in `datamodel-code-generator` 0.70.0 and the latest bump is to 0.71.0 by 2cd3018868fd on master and 1f433c15d7e0 on release-26.05, both in the channels now, so closing this. reopen if i've missed something
