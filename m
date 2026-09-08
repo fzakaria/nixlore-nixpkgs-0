@@ -1,40 +1,30 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] incus-compose: 1.3.2 -> 1.3.3
-Date: Tue, 08 Sep 2026 18:28:25 +0000
-Message-ID: <561361.patch.d4080a3941b6@nixpkgs.nixlore.dev>
-In-Reply-To: <561361@nixpkgs.nixlore.dev>
-References: <561361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.fbalpha2012: 0-unstable-2026-04-20 -> 0-unstable-2026-07-28
+Date: Tue, 08 Sep 2026 18:28:47 +0000
+Message-ID: <561063.c5589921708@nixpkgs.nixlore.dev>
+In-Reply-To: <561063@nixpkgs.nixlore.dev>
+References: <561063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561361/commits/d4080a3941b654e5f10632601aafc955df3656a6
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561063#issuecomment-5589921708
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/lxc/incus-compose/blob/refs/tags/v1.3.3/CHANGELOG.md
----
- pkgs/by-name/in/incus-compose/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@igorcafe wants to merge this PR.
 
-diff --git a/pkgs/by-name/in/incus-compose/package.nix b/pkgs/by-name/in/incus-compose/package.nix
-index 196e10e2f471..27109904d3b3 100644
---- a/pkgs/by-name/in/incus-compose/package.nix
-+++ b/pkgs/by-name/in/incus-compose/package.nix
-@@ -7,14 +7,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "incus-compose";
--  version = "1.3.2";
-+  version = "1.3.3";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "lxc";
-     repo = "incus-compose";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2mKWKFcWxWFqJx2N8+dhhes1AxjfmGLPEQzgKW2Bo04=";
-+    hash = "sha256-pti1Zj9a4IdySKQGF7buajz1JzFwer1Rl4gzPG+k42I=";
-   };
- 
-   vendorHash = "sha256-ji1QGBQWDpHJ+kMS/TK7cNFyqeEcBQK9fn1F5zenIBc=";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: igorcafe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
