@@ -1,15 +1,15 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediaharbor: set meta.platforms
-Date: Tue, 08 Sep 2026 02:22:56 +0000
-Message-ID: <560951.c5578144068@nixpkgs.nixlore.dev>
-In-Reply-To: <560951@nixpkgs.nixlore.dev>
-References: <560951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripwire: init at 0.5.0
+Date: Tue, 08 Sep 2026 02:30:33 +0000
+Message-ID: <560859.c5578208213@nixpkgs.nixlore.dev>
+In-Reply-To: <560859@nixpkgs.nixlore.dev>
+References: <560859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560951#issuecomment-5578144068
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560859#issuecomment-5578208213
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for reviewing and merging!
+0.5.0 is out
