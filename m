@@ -1,27 +1,48 @@
-From: "joe-saronic" <joe-saronic@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceres-solver: cleanup, fix cuda build
-Date: Tue, 08 Sep 2026 06:38:29 +0000
-Message-ID: <561033.rc3955034665@nixpkgs.nixlore.dev>
-In-Reply-To: <561033.patch.c7c8399010c3@nixpkgs.nixlore.dev>
-References: <561033@nixpkgs.nixlore.dev> <561033.patch.c7c8399010c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripwire: init at 0.5.0
+Date: Tue, 08 Sep 2026 06:46:06 +0000
+Message-ID: <560859.c5580539813@nixpkgs.nixlore.dev>
+In-Reply-To: <560859@nixpkgs.nixlore.dev>
+References: <560859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561033#discussion_r3955034665
-X-GitHub-Login: joe-saronic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560859#issuecomment-5580539813
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ce/ceres-solver/package.nix b/pkgs/by-name/ce/ceres-solver/package.nix
-> @@ -1,47 +1,96 @@
-> [...]
-> +    cmake
-> +  ]
-> +  ++ lib.optionals cudaSupport [
-> +    cudaPackages.cuda_nvcc
-> +  ];
-> +
-> +  buildInputs =
-> +    lib.optionals runTests [
+## :x: `nixpkgs-review` result
 
-And move this into the `passthru`?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 560859`
+Commit: [`11e42cc7c97cf6b0857d19f83e4c1795cf21485e`](https://github.com/NixOS/nixpkgs/commit/11e42cc7c97cf6b0857d19f83e4c1795cf21485e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/11e42cc7c97cf6b0857d19f83e4c1795cf21485e..pull/560859/head))
+Merge: [`263741a522ff860dce6ae9b607ca087d9f4874e7`](https://github.com/NixOS/nixpkgs/commit/263741a522ff860dce6ae9b607ca087d9f4874e7)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34195498124/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ripwire
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ripwire
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- ripwire
