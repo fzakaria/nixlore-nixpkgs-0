@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ty: 0.0.78 -> 0.0.79
-Date: Tue, 08 Sep 2026 06:15:55 +0000
-Message-ID: <561144.r5138066874@nixpkgs.nixlore.dev>
-In-Reply-To: <561144@nixpkgs.nixlore.dev>
-References: <561144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: 1.39.4 -> 1.39.5
+Date: Tue, 08 Sep 2026 06:17:10 +0000
+Message-ID: <561076.c5580221864@nixpkgs.nixlore.dev>
+In-Reply-To: <561076@nixpkgs.nixlore.dev>
+References: <561076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561144#pullrequestreview-5138066874
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561076#issuecomment-5580221864
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@ofborg build bcachefs-tools.passthru.tests
