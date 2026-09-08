@@ -1,49 +1,47 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openttd-ttf: use installFonts
-Date: Tue, 08 Sep 2026 19:49:09 +0000
-Message-ID: <561400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openttd-ttf: use installFonts
+Date: Tue, 08 Sep 2026 19:49:10 +0000
+Message-ID: <561400.patch.c636486e6aae@nixpkgs.nixlore.dev>
+In-Reply-To: <561400@nixpkgs.nixlore.dev>
+References: <561400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561400/commits/c636486e6aae87833ef2e3791a3af404eac0fe77
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561400
-base-commit: e661c32c809ec0e5755efc673a7cff77205de7ba
+ pkgs/by-name/op/openttd-ttf/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/op/openttd-ttf/package.nix b/pkgs/by-name/op/openttd-ttf/package.nix
+index f09cbd64e009..e8d445e88d46 100644
+--- a/pkgs/by-name/op/openttd-ttf/package.nix
++++ b/pkgs/by-name/op/openttd-ttf/package.nix
+@@ -3,6 +3,7 @@
+   stdenvNoCC,
+   fetchFromGitHub,
+   python3,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -17,6 +18,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+   };
+ 
+   nativeBuildInputs = [
++    installFonts
+     (python3.withPackages (
+       pp: with pp; [
+         fontforge
+@@ -42,7 +44,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
+-    install -m444 -Dt $out/share/fonts/truetype */*.ttf
++
+     runHook postInstall
+   '';
+ 
