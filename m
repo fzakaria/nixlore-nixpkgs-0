@@ -1,131 +1,48 @@
-From: "larry" <26318510+larry0x@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telegram-for-mac: init at 12.10.282985
-Date: Tue, 08 Sep 2026 05:46:13 +0000
-Message-ID: <561151.patch.a4af0761077b@nixpkgs.nixlore.dev>
-In-Reply-To: <561151@nixpkgs.nixlore.dev>
-References: <561151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mcp-gateway: 3.5.0 -> 3.5.1
+Date: Tue, 08 Sep 2026 05:48:30 +0000
+Message-ID: <561140.c5579945890@nixpkgs.nixlore.dev>
+In-Reply-To: <561140@nixpkgs.nixlore.dev>
+References: <561140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561151/commits/a4af0761077bb81451e47143234c1042787e32e4
-X-GitHub-Login: larry0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561140#issuecomment-5579945890
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the official prebuilt binary of Telegram for macOS
-(TelegramSwift). Building from source requires Xcode and upstream
-publishes the source with a long delay, so ship the vendor binary
-unmodified. The in-app updater cannot write to the Nix store; update
-through nixpkgs instead.
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: Claude Code (Claude Fable 5)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561140`
+Commit: [`8d45fdc58de0749efcde5e896cc0350b8e52881c`](https://github.com/NixOS/nixpkgs/commit/8d45fdc58de0749efcde5e896cc0350b8e52881c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d45fdc58de0749efcde5e896cc0350b8e52881c..pull/561140/head))
+Merge: [`f7607fd5f1b4c543dd90746919191ce0862488c8`](https://github.com/NixOS/nixpkgs/commit/f7607fd5f1b4c543dd90746919191ce0862488c8)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34191274345/attempts/1
+
 ---
- pkgs/by-name/te/telegram-for-mac/package.nix | 99 ++++++++++++++++++++
- 1 file changed, 99 insertions(+)
- create mode 100644 pkgs/by-name/te/telegram-for-mac/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/te/telegram-for-mac/package.nix b/pkgs/by-name/te/telegram-for-mac/package.nix
-new file mode 100644
-index 000000000000..dd69d9571693
---- /dev/null
-+++ b/pkgs/by-name/te/telegram-for-mac/package.nix
-@@ -0,0 +1,99 @@
-+# There are two official Telegram desktop apps:
-+#
-+# - Telegram Desktop ("tdesktop"): C++/Qt, GPL-3.0, targets Windows, Linux,
-+#   and macOS. Website: desktop.telegram.org. GitHub:
-+#   telegramdesktop/tdesktop. Packaged as `telegram-desktop`, built from
-+#   source.
-+# - Telegram for macOS ("TelegramSwift"): Swift, GPL-2.0, targets macOS
-+#   only. Website: macos.telegram.org. GitHub: overtake/TelegramSwift.
-+#   Packaged here as `telegram-for-mac`, as a prebuilt binary.
-+#
-+# This package is the latter. It repackages the official binary from
-+# osx.telegram.org without any modification. Three constraints shape it:
-+#
-+# 1. Building from source is not possible in nixpkgs. It requires the full
-+#    Xcode, which nixpkgs cannot ship. Upstream tags no releases and pushes
-+#    the source with a delay of a year or more. Forks must also register
-+#    their own Telegram API credentials.
-+# 2. The Sparkle auto-updater cannot be disabled: patching Info.plist or
-+#    re-signing breaks the signature and its entitlements. In-app updates
-+#    therefore fail against the read-only store. We accept this, like other
-+#    prebuilt app bundles (see daisydisk and monodraw).
-+# 3. The license is unfree although the GitHub source is GPLv2: binaries
-+#    ship ahead of the published source, so the source of a given binary is
-+#    not actually available.
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchzip,
-+  writeShellApplication,
-+  cacert,
-+  curl,
-+  gawk,
-+  xmlstarlet,
-+  common-updater-scripts,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "telegram-for-mac";
-+  version = "12.10.282985";
-+
-+  src = fetchzip {
-+    url = "https://osx.telegram.org/updates/Telegram-${finalAttrs.version}.app.zip";
-+    hash = "sha256-aknRqjc9JTN9E5dyhteWj5cT3NVwTdta+9+pGiHewKA=";
-+    stripRoot = false;
-+  };
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/Applications
-+    mv Telegram.app $out/Applications
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = lib.getExe (writeShellApplication {
-+    name = "telegram-for-mac-update-script";
-+    runtimeInputs = [
-+      cacert
-+      curl
-+      gawk
-+      xmlstarlet
-+      common-updater-scripts
-+    ];
-+    text = ''
-+      # The feed's pubDate values are malformed, so take the entry with the
-+      # highest build number instead of the newest entry.
-+      version=$(
-+        curl -sf https://osx.telegram.org/updates/versions.xml \
-+          | xmlstarlet sel -t -m '//item/enclosure' \
-+              -v '@sparkle:version' -o ' ' -v '@sparkle:shortVersionString' -n \
-+          | awk '$1 > build { build = $1; short = $2 } END { print short "." build }'
-+      )
-+      update-source-version ${finalAttrs.pname} "$version"
-+    '';
-+  });
-+
-+  meta = {
-+    description = "Telegram for macOS";
-+    longDescription = ''
-+      Official prebuilt binary of Telegram for macOS (TelegramSwift).
-+    '';
-+    homepage = "https://macos.telegram.org/";
-+    # Although the GitHub repository is GPL-2.0, no new source code has been
-+    # released since July 2025 (as of September 2026), so the software is
-+    # effectively unfree.
-+    license = lib.licenses.unfree;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ larry0x ];
-+    platforms = lib.platforms.darwin;
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- mcp-gateway
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mcp-gateway
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mcp-gateway
