@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-09-07
-Date: Tue, 08 Sep 2026 08:23:08 +0000
-Message-ID: <561183.merged.1788855788@nixpkgs.nixlore.dev>
-In-Reply-To: <561183@nixpkgs.nixlore.dev>
-References: <561183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llama-cpp: fix cross compilation
+Date: Tue, 08 Sep 2026 08:23:29 +0000
+Message-ID: <561060.merged.1788855809@nixpkgs.nixlore.dev>
+In-Reply-To: <561060@nixpkgs.nixlore.dev>
+References: <561060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561183
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561060
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a375c0538eab38676e1e0e40ef4c3fb71e742ce3.
+Merged into master as c3369837ef5c2d966e95be5be80992a27614cd2b.
