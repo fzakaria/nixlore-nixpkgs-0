@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-procps: 0.0.1-unstable-2026-08-23 -> 0.0.1-unstable-2026-09-06
-Date: Tue, 08 Sep 2026 21:57:59 +0000
-Message-ID: <561434.patch.18ef78b45d6f@nixpkgs.nixlore.dev>
-In-Reply-To: <561434@nixpkgs.nixlore.dev>
-References: <561434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mozhi: 0-unstable-2026-06-11 -> 0-unstable-2026-08-30
+Date: Tue, 08 Sep 2026 22:01:49 +0000
+Message-ID: <561241.c5592459069@nixpkgs.nixlore.dev>
+In-Reply-To: <561241@nixpkgs.nixlore.dev>
+References: <561241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561434/commits/18ef78b45d6fe24ea3250233b0cc4e5cec069ae8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561241#issuecomment-5592459069
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-procps/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+@ryand56 wants to merge this PR.
 
-diff --git a/pkgs/by-name/uu/uutils-procps/package.nix b/pkgs/by-name/uu/uutils-procps/package.nix
-index 98db8f14bd23..c19ce3bac96e 100644
---- a/pkgs/by-name/uu/uutils-procps/package.nix
-+++ b/pkgs/by-name/uu/uutils-procps/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-procps";
--  version = "0.0.1-unstable-2026-08-23";
-+  version = "0.0.1-unstable-2026-09-06";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "procps";
--    rev = "da9bc6efcecac68cfaccd7e0adc3ed38250a1f45";
--    hash = "sha256-s7fYBkuv37nddm5XX3chaBFh19xDTNaZwbCtSYFkWls=";
-+    rev = "ec4b560ff4646a93a174ee272d405fbbc0e6d081";
-+    hash = "sha256-C/fmxfMpM/Pq9p1KxUKfjLRHFZGY27stfNolE6aiQ7I=";
-   };
- 
--  cargoHash = "sha256-Qzvo1a5bJMofR0pf/UOq9ZViFmkhPEx5lWUlt7fHUWg=";
-+  cargoHash = "sha256-vRo6y3r9q2AUte3uE0WWI9mJ7sUdcrxNYiMLBvPSlb8=";
- 
-   cargoBuildFlags = [ "--workspace" ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ryand56 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ryand56 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
