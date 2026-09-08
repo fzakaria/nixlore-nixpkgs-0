@@ -1,19 +1,15 @@
-From: "erikj95" <erikj95@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mypy: 2.1.0 -> 2.3.1
-Date: Tue, 08 Sep 2026 17:15:29 +0000
-Message-ID: <560110.c5589035690@nixpkgs.nixlore.dev>
-In-Reply-To: <560110@nixpkgs.nixlore.dev>
-References: <560110@nixpkgs.nixlore.dev>
+Subject: Re: Grav Admin before 2.0.20 Cross-Site Scripting via marked.js
+Date: Tue, 08 Sep 2026 18:08:35 +0000
+Message-ID: <560184.closed.1788890915@nixpkgs.nixlore.dev>
+In-Reply-To: <560184@nixpkgs.nixlore.dev>
+References: <560184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560110#issuecomment-5589035690
-X-GitHub-Login: erikj95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560184
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might be necessary to also add `ast-serialize` to `dependencies`, and not only in `build-system`.
-
-Mypy lists `"ast-serialize>=0.6.0,<1.0.0"` under its project dependencies in its [pyproject.toml](https://github.com/python/mypy/blob/v2.3.1/pyproject.toml), making it a runtime dependency.
-
-I ran into this while trying to package something that depends on mypy. Also seems to be an issue with mypy 2.1.0.
+Closed.
