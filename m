@@ -1,27 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.vizaio: init at 0.6.1
-Date: Tue, 08 Sep 2026 03:46:01 +0000
-Message-ID: <550231.rc3954129049@nixpkgs.nixlore.dev>
-In-Reply-To: <550231.rc3953275342@nixpkgs.nixlore.dev>
-References: <550231@nixpkgs.nixlore.dev> <550231.rc3953275342@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 11:37:10 +0000
+Message-ID: <550231.merged.1788867430@nixpkgs.nixlore.dev>
+In-Reply-To: <550231@nixpkgs.nixlore.dev>
+References: <550231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550231#discussion_r3954129049
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550231
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vizaio/default.nix b/pkgs/development/python-modules/vizaio/default.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +
-> +buildPythonPackage (finalAttrs: {
-> +  pname = "vizaio";
-> +  version = "0.6.1";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.12";
-> +
-
-Done!
+Merged into master as dc896055796434ab328e0f330b2a32b041360032.
