@@ -1,17 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] knot-dns: 3.5.8 -> 3.6.0; python3Packages.libknot: 3.5.8 -> 3.6.0; prometheus-knot-exporter: 3.5.8 -> 3.6.0
-Date: Tue, 08 Sep 2026 12:52:12 +0000
-Message-ID: <561228.r5141902699@nixpkgs.nixlore.dev>
-In-Reply-To: <561228@nixpkgs.nixlore.dev>
-References: <561228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] Draupnir: include missed file, fix tests flow
+Date: Tue, 08 Sep 2026 12:53:27 +0000
+Message-ID: <561244.merged.1788872007@nixpkgs.nixlore.dev>
+In-Reply-To: <561244@nixpkgs.nixlore.dev>
+References: <561244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561228#pullrequestreview-5141902699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561244
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vcunat <vcunat@users.noreply.github.com>
+Merged into release-26.05 as 1684b85969f43d1cc67d7df55133f0dd71435803.
