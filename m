@@ -1,94 +1,18 @@
-From: "Morgan Arnold" <morgan.arnold@proton.me>
+From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gliver: init at 0.0.3
-Date: Tue, 08 Sep 2026 03:12:56 +0000
-Message-ID: <561133.patch.44443c3caacc@nixpkgs.nixlore.dev>
-In-Reply-To: <561133@nixpkgs.nixlore.dev>
-References: <561133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gliver: init at 0.0.3
+Date: Tue, 08 Sep 2026 03:52:38 +0000
+Message-ID: <561133.rc3954158055@nixpkgs.nixlore.dev>
+In-Reply-To: <561133.patch.4ca3a67d84bc@nixpkgs.nixlore.dev>
+References: <561133@nixpkgs.nixlore.dev> <561133.patch.4ca3a67d84bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561133/commits/44443c3caacc76a96e58bf72f662e74e53694016
-X-GitHub-Login: CrashAndSideburns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561133#discussion_r3954158055
+X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-ID: <20260908031256.OpnbdI8swFkj2PlyVyNexgeqhdRkzhxORMcdtwAp0Ow@z>
+Message-ID: <20260908035238.8--149bixfOXY7RZKcYxIHllbtQQuuypBT3_PG1FvUQ@z>
 
----
- pkgs/by-name/gl/gliver/package.nix | 68 ++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/gl/gliver/package.nix
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-diff --git a/pkgs/by-name/gl/gliver/package.nix b/pkgs/by-name/gl/gliver/package.nix
-new file mode 100644
-index 000000000000..54f991292d0b
---- /dev/null
-+++ b/pkgs/by-name/gl/gliver/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  fetchgit,
-+  guile,
-+  guile-cairo,
-+  lib,
-+  libxkbcommon,
-+  makeBinaryWrapper,
-+  pango,
-+  pkg-config,
-+  river,
-+  stdenv,
-+  wayland,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gliver";
-+  version = "0.0.3";
-+
-+  src = fetchgit {
-+    url = "https://codeberg.org/ebeem/gliver";
-+    rev = "ad947d2de4cc854ea2cbd7b30624a59b6b52a176";
-+    hash = "sha256-RlhJvM3hsFiy/SW4Pw30dKB/iMlqqVUZpSDFXxYZF4c=";
-+  };
-+
-+  __structuredAttrs = true;
-+
-+  makeFlags = [ "PREFIX=${placeholder "out"}" ];
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    guile
-+    guile-cairo
-+    libxkbcommon
-+    makeBinaryWrapper
-+    pango
-+    pkg-config
-+    river
-+    wayland
-+  ];
-+
-+  buildInputs = [
-+    guile
-+    guile-cairo
-+    libxkbcommon
-+    pango
-+    river
-+    wayland
-+  ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/gliver \
-+      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
-+      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH"
-+    wrapProgram $out/bin/gliver-repl \
-+      --prefix GUILE_LOAD_PATH : "$out/${guile.siteDir}:$GUILE_LOAD_PATH" \
-+      --prefix GUILE_LOAD_COMPILED_PATH : "$out/${guile.siteCcacheDir}:$GUILE_LOAD_COMPILED_PATH"
-+  '';
-+
-+  meta = {
-+    description = "Guile-based window manager for Wayland";
-+    mainProgram = "gliver";
-+    homepage = "https://codeberg.org/ebeem/gliver";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ mra ];
-+    inherit (river.meta) platforms;
-+  };
-+})
+This file must be in a separate commit and committed before the package init commit. Read [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for more details.
