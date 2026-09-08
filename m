@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jing-trang: add license
-Date: Tue, 08 Sep 2026 20:30:24 +0000
-Message-ID: <561382.r5146703201@nixpkgs.nixlore.dev>
-In-Reply-To: <561382@nixpkgs.nixlore.dev>
-References: <561382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidrd: fix version, modernize
+Date: Tue, 08 Sep 2026 20:31:11 +0000
+Message-ID: <561090.merged.1788899471@nixpkgs.nixlore.dev>
+In-Reply-To: <561090@nixpkgs.nixlore.dev>
+References: <561090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561382#pullrequestreview-5146703201
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561090
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Merged into master as b3101ab6db14a2a2f5e3092532759abc2596988c.
