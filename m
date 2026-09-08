@@ -1,45 +1,51 @@
-From: "Christian Kruse" <cjk@defunct.ch>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamviewer: fix screen sharing by adding pipewire to LD_LIBRARY_PATH
-Date: Tue, 08 Sep 2026 14:32:45 +0000
-Message-ID: <561287.patch.81b89fa2df35@nixpkgs.nixlore.dev>
-In-Reply-To: <561287@nixpkgs.nixlore.dev>
-References: <561287@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/peerflix: fix by curling API endpoint
+Date: Tue, 08 Sep 2026 14:32:50 +0000
+Message-ID: <561288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561287/commits/81b89fa2df358e20a8e68967c49133bfb2bb3168
-X-GitHub-Login: ckruse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561288
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TeamViewer_Desktop dlopen()s libpipewire-0.3.so.0 at runtime, but the library
-was not in any of its search paths. As a result, incoming connections were
-refused with "Session is not ready for screen sharing".
+The peerflix server no longer comes with a webui bundled, so we curl `/torrents` instead which is part of the API
 
-autoPatchelfHook does not detect this runtime dependency, leaving the package
-incomplete. Add pipewire to the wrapper's LD_LIBRARY_PATH.
+https://github.com/asapach/peerflix-server/blob/23d83f81680e5ab4e86faeaeb180360658b9f045/REST.md
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/te/teamviewer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
-index 26e4e9d2dbfc..2ec51d71b680 100644
---- a/pkgs/by-name/te/teamviewer/package.nix
-+++ b/pkgs/by-name/te/teamviewer/package.nix
-@@ -20,6 +20,7 @@
-   icu63,
-   nss,
-   minizip,
-+  pipewire,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -131,6 +132,8 @@ stdenv.mkDerivation (finalAttrs: {
-         libxfixes
-         dbus
-         icu63
-+        # dlopen'd by TeamViewer_Desktop for the Wayland ScreenCast portal
-+        pipewire
-       ]
-     }"
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/561288
+base-commit: 37e7efa01a92dea63af9f0af083df6ccfbdbb415
