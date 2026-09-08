@@ -1,15 +1,18 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/nixUnitVersions: init
-Date: Fri, 04 Sep 2026 12:48:55 +0000
-Message-ID: <513312.closed.1788526135@nixpkgs.nixlore.dev>
-In-Reply-To: <513312@nixpkgs.nixlore.dev>
-References: <513312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] installFonts: add `{include,exclude}Fonts`
+Date: Tue, 08 Sep 2026 21:51:53 +0000
+Message-ID: <513516.r5147383058@nixpkgs.nixlore.dev>
+In-Reply-To: <513516@nixpkgs.nixlore.dev>
+References: <513516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513312
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513516#pullrequestreview-5147383058
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+The PR's base branch is set to `master`, and this PR causes 627 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
