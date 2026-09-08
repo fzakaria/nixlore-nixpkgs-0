@@ -1,34 +1,42 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cuda-cccl: init at 1.2.0
-Date: Mon, 07 Sep 2026 20:22:32 +0000
-Message-ID: <550937.r5134786097@nixpkgs.nixlore.dev>
-In-Reply-To: <550937@nixpkgs.nixlore.dev>
-References: <550937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemini-cli-bin: 0.42.0 -> 0.58.0
+Date: Tue, 08 Sep 2026 02:58:04 +0000
+Message-ID: <550861.c5578422419@nixpkgs.nixlore.dev>
+In-Reply-To: <550861@nixpkgs.nixlore.dev>
+References: <550861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550937#pullrequestreview-5134786097
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550861#issuecomment-5578422419
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lets of failures in in `tests/compute`. also:
-```
-                            ~~~~~~~~~^^
-  File "/nix/store/2338jwwxn30w5nj2df5k98g1zc6xy6i4-python3.14-numba-0.66.0/lib/python3.14/site-packages/numba/cuda/cudadrv/nvvm.py", line 144, in __new__
-    raise NvvmSupportError(errmsg % e)
-numba.cuda.cudadrv.error.NvvmSupportError: libNVVM cannot be found. Do `conda install cudatoolkit`:
-libnvvm.so: cannot open shared object file: No such file or directory
-________________ test_compute_examples_struct_struct_transform _________________
+## :white_check_mark: `nixpkgs-review` result
 
-    def test_func():
->       assert run_example_module(mod_name, disp_name)
-E       AssertionError: assert False
-E        +  where False = run_example_module('compute.examples.struct.struct_transform', 'Compute - Struct - Struct Transform')
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-tests/test_examples.py:151: AssertionError
------------------------------ Captured stdout call -----------------------------
-Testing Compute - Struct - Struct Transform...
-✗ Compute - Struct - Struct Transform examples failed: libNVVM cannot be found. Do `conda install cudatoolkit`:
-libnvvm.so: cannot open shared object file: No such file or directory
-```
+Command: `nixpkgs-review pr 550861`
+Commit: [`5f022ed781f695e5fa0830dcb428afe39e4a0b5f`](https://github.com/NixOS/nixpkgs/commit/5f022ed781f695e5fa0830dcb428afe39e4a0b5f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5f022ed781f695e5fa0830dcb428afe39e4a0b5f..pull/550861/head))
+Merge: [`abc622dfcda88ee2a40e1445417d43285278ab12`](https://github.com/NixOS/nixpkgs/commit/abc622dfcda88ee2a40e1445417d43285278ab12)
+
+Triggered by @ljxfstorm (7077478)
+Logs: https://github.com/ljxfstorm/nixpkgs-review-gha/actions/runs/34181637070/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- gemini-cli-bin
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gemini-cli-bin
