@@ -1,51 +1,40 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-review: 3.9.0 -> 4.0.0
-Date: Tue, 08 Sep 2026 09:03:50 +0000
-Message-ID: <561208@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-review: 3.9.0 -> 4.0.0
+Date: Tue, 08 Sep 2026 09:03:51 +0000
+Message-ID: <561208.patch.6df1ecfac1ea@nixpkgs.nixlore.dev>
+In-Reply-To: <561208@nixpkgs.nixlore.dev>
+References: <561208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561208/commits/6df1ecfac1ea8debfd4d76c85aad3a5040d368f2
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Mic92/nixpkgs-review/releases/tag/4.0.0
-
-Afaict no other changes I needed, but I might have missed something
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561208
-base-commit: d2b1aa48e319ab38e7a357b9212235ec3393eab0
+ pkgs/by-name/ni/nixpkgs-review/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ni/nixpkgs-review/package.nix b/pkgs/by-name/ni/nixpkgs-review/package.nix
+index 37cbd707d2bc..f32a0d75cbfa 100644
+--- a/pkgs/by-name/ni/nixpkgs-review/package.nix
++++ b/pkgs/by-name/ni/nixpkgs-review/package.nix
+@@ -23,7 +23,7 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "nixpkgs-review";
+-  version = "3.9.0";
++  version = "4.0.0";
+   pyproject = true;
+ 
+   __structuredAttrs = true;
+@@ -32,7 +32,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     owner = "Mic92";
+     repo = "nixpkgs-review";
+     tag = finalAttrs.version;
+-    hash = "sha256-u0DbEwe28csVWKbu8x9v9/Ah0ZUUgqXtZU2Rr5IJpWI=";
++    hash = "sha256-o+6OPtCj3BIQK9VQMSIDArHZGUyLmN+EKVjzcc3VlKQ=";
+   };
+ 
+   build-system = [
