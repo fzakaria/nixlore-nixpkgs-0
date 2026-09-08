@@ -1,17 +1,17 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] oxcaml: init at 5.2.0+ox
-Date: Tue, 08 Sep 2026 03:40:55 +0000
-Message-ID: <560591.rc3954106701@nixpkgs.nixlore.dev>
-In-Reply-To: <560591.patch.b97a7c102157@nixpkgs.nixlore.dev>
-References: <560591@nixpkgs.nixlore.dev> <560591.patch.b97a7c102157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgrep: init at 1.0.4
+Date: Tue, 08 Sep 2026 03:48:19 +0000
+Message-ID: <560993.c5578840889@nixpkgs.nixlore.dev>
+In-Reply-To: <560993@nixpkgs.nixlore.dev>
+References: <560993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560591#discussion_r3954106701
-X-GitHub-Login: justanoobcoder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560993#issuecomment-5578840889
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> I'll test this asap. Expect feedback in 2h. Feel free to jump in my branch and do it if you will, it's still the night here ;)
 
-This file must be in a separate commit and committed before the package init commit. Read [here](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md) for more details.
+i would but I'm not a committer ;) i'll test locally and report back.
