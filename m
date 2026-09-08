@@ -1,40 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] symfony-cli: 5.19.0 -> 5.20.0
-Date: Tue, 08 Sep 2026 03:38:24 +0000
-Message-ID: <561136.patch.ff253466dc5e@nixpkgs.nixlore.dev>
-In-Reply-To: <561136@nixpkgs.nixlore.dev>
-References: <561136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qui: drop unused typescript_7 from qui-web nativeBuildInputs
+Date: Tue, 08 Sep 2026 03:40:16 +0000
+Message-ID: <561134.c5578776958@nixpkgs.nixlore.dev>
+In-Reply-To: <561134@nixpkgs.nixlore.dev>
+References: <561134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561136/commits/ff253466dc5eccff36229e8db73631c2aacc83a8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561134#issuecomment-5578776958
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sy/symfony-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sy/symfony-cli/package.nix b/pkgs/by-name/sy/symfony-cli/package.nix
-index e5c09efe3696..b83396307d54 100644
---- a/pkgs/by-name/sy/symfony-cli/package.nix
-+++ b/pkgs/by-name/sy/symfony-cli/package.nix
-@@ -12,14 +12,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "symfony-cli";
--  version = "5.19.0";
--  vendorHash = "sha256-/geZVen7WP60LV7+CVv0W8vhiHOoQJmC2WPAXHAc0qY=";
-+  version = "5.20.0";
-+  vendorHash = "sha256-YFcv+lmD8TZUsN2zYK1usfuLVqzGYdsJ+ScDRcpSORs=";
- 
-   src = fetchFromGitHub {
-     owner = "symfony-cli";
-     repo = "symfony-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8AMH4w8V232vbCHzVWbbSNljMA808+Vvu5u0YkiZPIA=";
-+    hash = "sha256-NrkD+Upv8PaeaVEQUEVVl2e8jKSr3qoro7fB6MkA95w=";
-     leaveDotGit = true;
-     postFetch = ''
-       git --git-dir $out/.git log -1 --pretty=%cd --date=format:'%Y-%m-%dT%H:%M:%SZ' > $out/SOURCE_DATE
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561134`
+Commit: `5695fff83ced6c670f25b822af50d36f1d79ad8e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qui
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- qui
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- qui
+
+---
+
+qui
+<pre>ok  	github.com/autobrr/qui/internal/api/handlers	1.417s
+ok  	github.com/autobrr/qui/internal/api/middleware	0.286s
+ok  	github.com/autobrr/qui/internal/api/sse	4.153s
+ok  	github.com/autobrr/qui/internal/backups	1.938s
+--- FAIL: TestEnsureCustomThemesDirCreatesDirectory (0.00s)
+    config_test.go:206:
+        	Error Trace:	/nix/var/nix/builds/nix-6571-1613703225/source/internal/config/config_test.go:206
+        	Error:      	Received unexpected error:
+        	            	failed to read config: read /tmp/TestEnsureCustomThemesDirCreatesDirectory1354453530/001/config.toml: bad file descriptor
+        	Test:       	TestEnsureCustomThemesDirCreatesDirectory
+{&quot;level&quot;:&quot;error&quot;,&quot;error&quot;:&quot;OIDC cannot be enabled when authentication is disabled&quot;,&quot;time&quot;:&quot;2026-09-08T03:27:03Z&quot;,&quot;message&quot;:&quot;auth-disabled config is invalid after reload; keeping previous valid auth-disabled settings&quot;}
+{&quot;level&quot;:&quot;error&quot;,&quot;error&quot;:&quot;invalid corsAllowedOrigins entry \&quot;https://*.example.com\&quot;: wildcards are not allowed&quot;,&quot;time&quot;:&quot;2026-09-08T03:27:03Z&quot;,&quot;message&quot;:&quot;CORS config is invalid after reload; keeping previous valid corsAllowedOrigins&quot;}
+{&quot;level&quot;:&quot;error&quot;,&quot;error&quot;:&quot;authDisabledAllowedCIDRs is required when authentication is disabled&quot;,&quot;time&quot;:&quot;2026-09-08T03:27:03Z&quot;,&quot;message&quot;:&quot;auth-disabled config is invalid after reload; keeping previous valid auth-disabled settings&quot;}
+{&quot;level&quot;:&quot;debug&quot;,&quot;time&quot;:&quot;2026-09-08T03:27:03Z&quot;,&quot;message&quot;:&quot;Created config directory: /tmp/TestWriteDefaultConfig_OwnerOnly4115297490/001&quot;}
+{&quot;level&quot;:&quot;info&quot;,&quot;time&quot;:&quot;2026-09-08T03:27:03Z&quot;,&quot;message&quot;:&quot;Created default config file: /tmp/TestWriteDefaultConfig_OwnerOnly4115297490/001/config.toml&quot;}
+{&quot;level&quot;:&quot;debug&quot;,&quot;time&quot;:&quot;2026-09-08T03:27:03Z&quot;,&quot;message&quot;:&quot;Created config directory: /tmp/TestWriteDefaultConfigCommentsOutLogKeys457383019/001&quot;}
+{&quot;level&quot;:&quot;info&quot;,&quot;time&quot;:&quot;2026-09-08T03:27:03Z&quot;,&quot;message&quot;:&quot;Created default config file: /tmp/TestWriteDefaultConfigCommentsOutLogKeys457383019/001/config.toml&quot;}
+FAIL
+FAIL	github.com/autobrr/qui/internal/config	0.049s
+FAIL</pre>
