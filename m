@@ -1,15 +1,17 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] bruno: 3.3.0 -> 4.0.0
-Date: Tue, 08 Sep 2026 13:30:38 +0000
-Message-ID: <560961.c5585930309@nixpkgs.nixlore.dev>
-In-Reply-To: <560961@nixpkgs.nixlore.dev>
-References: <560961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-c8y-cli: init at 2.56.0
+Date: Tue, 08 Sep 2026 13:49:54 +0000
+Message-ID: <560884.r5142575853@nixpkgs.nixlore.dev>
+In-Reply-To: <560884@nixpkgs.nixlore.dev>
+References: <560884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560961#issuecomment-5585930309
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560884#pullrequestreview-5142575853
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I might be missing something but it doesn't look like this addresses the CVE. I don't think there is a Bruno version out that does. Seems premature to backport v4.0.0 and close the security ticket if the security hole isn't patched until the next version to be released.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
