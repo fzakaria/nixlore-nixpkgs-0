@@ -1,10 +1,10 @@
 From: "rkjnsn" <rkjnsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_libdvdcss_1.5.0_=E2=86=92_1.6.0?=
-Date: Tue, 08 Sep 2026 06:31:21 +0000
-Message-ID: <561159@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libdvdread_7.0.1_=E2=86=92_7.1.1?=
+Date: Tue, 08 Sep 2026 06:35:38 +0000
+Message-ID: <561160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561160
 X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-libdvdcss
+libdvdread
 
 ### Upstream version
 
-1.6.0
+7.1.1
 
 ### Nixpkgs version
 
-1.5.0
+7.0.1
 
 ### Changelog
 
-https://code.videolan.org/videolan/libdvdcss/-/blob/9de0528e142d6dd31c4d198130d4a48ff3397d2b/NEWS
+https://code.videolan.org/videolan/libdvdread/-/blob/8e43bfea6cc731f48902ce55e41c540b497b6a84/NEWS
 
 ### Additional context
 
@@ -36,7 +36,7 @@ _No response_
 
 ### Notify maintainers
 
-
+@wmertens
 
 ---
 
@@ -58,4 +58,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/561159
+GitHub: https://github.com/NixOS/nixpkgs/issues/561160
