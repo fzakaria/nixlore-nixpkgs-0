@@ -1,51 +1,54 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xen: patch with XSA-511
-Date: Tue, 08 Sep 2026 12:19:12 +0000
-Message-ID: <561237.patch.5d7e06268cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xen: patch with XSA-512
+Date: Tue, 08 Sep 2026 12:19:13 +0000
+Message-ID: <561237.patch.a36b0d5d62e0@nixpkgs.nixlore.dev>
 In-Reply-To: <561237@nixpkgs.nixlore.dev>
 References: <561237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561237/commits/5d7e06268cd12ab948be8879557e3dc8b3f6b674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561237/commits/a36b0d5d62e07851b4a9bd65d5f1617d11604593
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-            Xen Security Advisory CVE-2026-79603 / XSA-511
+            Xen Security Advisory CVE-2026-79604 / XSA-512
                                version 3
 
-        Unconditionally do TLB flushing ahead of page scrubbing
+             oxenstored: Unbounded accumulation of watches
 
-x86 PV guests can free memory pages while still keeping a stale TLB entry
-pointing to them.  A TLB flush is only issued by Xen (if needed) when the
-page is re-used.  Since it's possible for the page to be scrubbed ahead of
-the TLB flush, there's a window where a PV guest can modify an already
-scrubbed page.
+Oxenstored maintains two datastructures about watches; one global trie,
+and one hashtable tracked per domain.  When a xenbus reconnect is
+requested, watches are not cleared out of the global trie.
 
-Deployments using `xsm=silo scrub-domheap` with the aim of not allowing the
-exchange of information amongst guests are not effective in the presence of
-PV guests.
+A guest can cause unbounded memory usage in oxenstored.  This can lead
+to a system-wide DoS.
 
-https://xenbits.xenproject.org/xsa/advisory-511.html
+This is the Xen oxenstored patch.
+
+https://xenbits.xenproject.org/xsa/advisory-512.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/by-name/xe/xen/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/xe/xen/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index e479175c8f81..45acc4b1aa5f 100644
+index 45acc4b1aa5f..5013a7e21484 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -211,6 +211,11 @@ stdenv.mkDerivation (finalAttrs: {
-       url = "https://xenbits.xenproject.org/xsa/xsa510.patch";
-       hash = "sha256-RxCN2TMqeXVjHZhqxLvhWE40vUkD52RDYNyd9+6K9mA=";
+@@ -216,6 +216,15 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa511.patch";
+       hash = "sha256-y7TVcoXpeJoXnMOk1ESWyW53JbBTf8urrNYpwtmft/A=";
      })
 +
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa511.patch";
-+      hash = "sha256-y7TVcoXpeJoXnMOk1ESWyW53JbBTf8urrNYpwtmft/A=";
++      url = "https://xenbits.xenproject.org/xsa/xsa512-1.patch";
++      hash = "sha256-Xky7ddRSd1d+Y/voEmsyiyMsU7NX/WM2/yOviaLv5gU=";
++    })
++    (fetchpatch {
++      url = "https://xenbits.xenproject.org/xsa/xsa512-2.patch";
++      hash = "sha256-4LgqC1F22kFjiVWgiSb1hZazbBF2Fziiif0Scv+ynho=";
 +    })
    ]
    ++ optionals (versionOlder finalAttrs.version "4.21") [
