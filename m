@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.play: 0-unstable-2026-08-11 -> 0-unstable-2026-09-03
-Date: Tue, 08 Sep 2026 18:28:45 +0000
-Message-ID: <560809.c5589921274@nixpkgs.nixlore.dev>
-In-Reply-To: <560809@nixpkgs.nixlore.dev>
-References: <560809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2010: 0-unstable-2026-07-03 -> 0-unstable-2026-09-02
+Date: Tue, 08 Sep 2026 18:28:51 +0000
+Message-ID: <561000.c5589922505@nixpkgs.nixlore.dev>
+In-Reply-To: <561000@nixpkgs.nixlore.dev>
+References: <561000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560809#issuecomment-5589921274
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561000#issuecomment-5589922505
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
