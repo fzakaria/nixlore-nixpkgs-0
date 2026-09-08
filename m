@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LashaKamadadze" <LashaKamadadze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flashmq: 1.26.2 -> 1.27.1
-Date: Tue, 08 Sep 2026 12:39:46 +0000
-Message-ID: <561248.patch.07462ef10911@nixpkgs.nixlore.dev>
-In-Reply-To: <561248@nixpkgs.nixlore.dev>
-References: <561248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spacetimedb: 2.8.3 -> 2.10.0
+Date: Tue, 08 Sep 2026 12:40:09 +0000
+Message-ID: <561249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561248/commits/07462ef10911df2b07a134e0af8856d07bc4713f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561249
+X-GitHub-Login: LashaKamadadze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flashmq/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changelogs:
+- https://github.com/clockworklabs/SpacetimeDB/releases/tag/v2.9.0
+- https://github.com/clockworklabs/SpacetimeDB/releases/tag/v2.10.0
 
-diff --git a/pkgs/by-name/fl/flashmq/package.nix b/pkgs/by-name/fl/flashmq/package.nix
-index f2c1df07e8c8..e967fceafbdd 100644
---- a/pkgs/by-name/fl/flashmq/package.nix
-+++ b/pkgs/by-name/fl/flashmq/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flashmq";
--  version = "1.26.2";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "halfgaar";
-     repo = "FlashMQ";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tUrLyyX9HV2YmVUlKESTJ3g2z9mUsQGWncDGBb2IUug=";
-+    hash = "sha256-JAa/LNk9dwq5KZAfv8XYZKTn1AqGSA+p0ZxBVgpuE+0=";
-   };
- 
-   nativeBuildInputs = [
+Version and hash bump only. The rusty_v8 pin (145.0.0) and the git dependency set in `Cargo.lock` are unchanged.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) in [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests).
+  - [x] [Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests) at `passthru.tests` (the crate test suite runs in `checkPhase`, plus `versionCheckHook`).
+  - [ ] Tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test) for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage).
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/` (`spacetime --version`, `spacetimedb-standalone --version`).
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561249
+base-commit: 176536f0c39bab4b411bb5440a19664b17e58fb9
