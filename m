@@ -1,51 +1,42 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yasashisa-gothic: use installFonts
-Date: Tue, 08 Sep 2026 21:10:15 +0000
-Message-ID: <561422.patch.53d45a3ce5ef@nixpkgs.nixlore.dev>
-In-Reply-To: <561422@nixpkgs.nixlore.dev>
-References: <561422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uzdoom: 5.0.0 -> 5.0.1
+Date: Tue, 08 Sep 2026 21:16:02 +0000
+Message-ID: <561320.c5591978212@nixpkgs.nixlore.dev>
+In-Reply-To: <561320@nixpkgs.nixlore.dev>
+References: <561320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561422/commits/53d45a3ce5ef19a0f602f642881bc30aef37b7bb
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561320#issuecomment-5591978212
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yasashisa-gothic/package.nix | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yasashisa-gothic/package.nix b/pkgs/by-name/ya/yasashisa-gothic/package.nix
-index 81e3a2ea99e9..dfc2c2dfd2d4 100644
---- a/pkgs/by-name/ya/yasashisa-gothic/package.nix
-+++ b/pkgs/by-name/ya/yasashisa-gothic/package.nix
-@@ -3,6 +3,7 @@
-   stdenvNoCC,
-   fetchurl,
-   unzrip,
-+  installFonts,
- }:
- 
- stdenvNoCC.mkDerivation {
-@@ -22,18 +23,11 @@ stdenvNoCC.mkDerivation {
-     runHook postUnpack
-   '';
- 
--  installPhase = ''
--    runHook preInstall
--
--    install -Dm444 "07Yasashisa/07やさしさゴシック.ttf" -t "$out/share/fonts/truetype"
--    install -Dm444 "07Yasashisa/その他-サポート外/OpenType/YasashisaGothic.otf" -t "$out/share/fonts/opentype"
--
--    runHook postInstall
--  '';
-+  nativeBuildInputs = [ installFonts ];
- 
-   meta = {
-     description = "Free gothic style font by Fontna";
--    homepage = "http://www.fontna.com/blog/379/";
-+    homepage = "https://fontna.com/blog/379/";
-     license = with lib.licenses; [
-       ipa
-       mplus
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561320`
+Commit: [`4c4c17810c93e578664777b02761ec0c056081eb`](https://github.com/NixOS/nixpkgs/commit/4c4c17810c93e578664777b02761ec0c056081eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4c4c17810c93e578664777b02761ec0c056081eb..pull/561320/head))
+Merge: [`f1c62fad040bd50c13bf348e1a7ea173c465acd9`](https://github.com/NixOS/nixpkgs/commit/f1c62fad040bd50c13bf348e1a7ea173c465acd9)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/34277930457/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- uzdoom
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- uzdoom
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- uzdoom
