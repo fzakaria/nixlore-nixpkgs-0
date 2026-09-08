@@ -1,22 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripwire: init at 0.5.0
-Date: Tue, 08 Sep 2026 16:51:27 +0000
-Message-ID: <560859.c5588741827@nixpkgs.nixlore.dev>
-In-Reply-To: <560859@nixpkgs.nixlore.dev>
-References: <560859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unpoller: 5.1.0 -> 5.2.4
+Date: Tue, 08 Sep 2026 16:51:30 +0000
+Message-ID: <560942.r5144632457@nixpkgs.nixlore.dev>
+In-Reply-To: <560942@nixpkgs.nixlore.dev>
+References: <560942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560859#issuecomment-5588741827
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560942#pullrequestreview-5144632457
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to fix darwin, assisted by gpt-6-astra
+Approved.
 
-```
-  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
-    prependToVar cmakeFlags "-DCMAKE_C_COMPILER_AR=$(command -v $AR)"
-    prependToVar cmakeFlags "-DCMAKE_C_COMPILER_RANLIB=$(command -v $RANLIB)"
-  '';
-```
+Reviewed-by: Frostman <Frostman@users.noreply.github.com>
