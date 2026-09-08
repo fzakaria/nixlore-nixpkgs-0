@@ -1,33 +1,15 @@
-From: "herbetom" <herbetom@users.noreply.github.com>
+From: "skowalak" <skowalak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garage_2: 2.3.0 -> 2.4.1
-Date: Tue, 08 Sep 2026 11:24:05 +0000
-Message-ID: <560668.c5584376800@nixpkgs.nixlore.dev>
-In-Reply-To: <560668@nixpkgs.nixlore.dev>
-References: <560668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-c8y-cli: init at 2.56.0
+Date: Tue, 08 Sep 2026 11:32:15 +0000
+Message-ID: <560884.c5584470761@nixpkgs.nixlore.dev>
+In-Reply-To: <560884@nixpkgs.nixlore.dev>
+References: <560884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560668#issuecomment-5584376800
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560884#issuecomment-5584470761
+X-GitHub-Login: skowalak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks :)
-
-Bumped it and ran nixpkgs-review
-
-```
---------- Report for 'x86_64-linux' ---------
-2 tests built:
-nixosTests.garage_2.basic nixosTests.garage_2.with-3node-replication
-
-1 package built:
-garage_2
-
---------- Report for 'aarch64-linux' ---------
-2 tests built:
-nixosTests.garage_2.basic nixosTests.garage_2.with-3node-replication
-
-1 package built:
-garage_2
-```
+@ethancedwards8 thanks for the fast review! i implemented your suggestions and ran nixpkgs-review again.
