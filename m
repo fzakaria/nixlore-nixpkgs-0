@@ -1,17 +1,15 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iannix: fix version, modernize
-Date: Tue, 08 Sep 2026 10:47:17 +0000
-Message-ID: <561101.r5140712395@nixpkgs.nixlore.dev>
-In-Reply-To: <561101@nixpkgs.nixlore.dev>
-References: <561101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-layout-manager: fix version; enable strictDeps, structuredAttrs
+Date: Tue, 08 Sep 2026 10:49:36 +0000
+Message-ID: <561094.merged.1788864576@nixpkgs.nixlore.dev>
+In-Reply-To: <561094@nixpkgs.nixlore.dev>
+References: <561094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561101#pullrequestreview-5140712395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561094
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
+Merged into master as 2a9602a9355d6971ecf7fdbe925d302334892b27.
