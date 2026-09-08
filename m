@@ -1,55 +1,19 @@
-From: "Vonfry" <dev@vonfry.name>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] libime: 1.1.14 -> 1.1.16
-Date: Tue, 08 Sep 2026 13:06:04 +0000
-Message-ID: <561256.patch.03227cb12a7d@nixpkgs.nixlore.dev>
-In-Reply-To: <561256@nixpkgs.nixlore.dev>
-References: <561256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-26.05] prometheus-knot-exporter: 3.5.5 -> 3.5.8; python3Packages.libknot: 3.5.5 -> 3.5.8
+Date: Tue, 08 Sep 2026 13:06:24 +0000
+Message-ID: <561252.r5142075639@nixpkgs.nixlore.dev>
+In-Reply-To: <561252@nixpkgs.nixlore.dev>
+References: <561252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561256/commits/03227cb12a7d903c2793103973658b68441d156d
-X-GitHub-Login: Vonfry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561252#pullrequestreview-5142075639
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libime/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libime/package.nix b/pkgs/by-name/li/libime/package.nix
-index 8dee87e0b676..da15bafec56e 100644
---- a/pkgs/by-name/li/libime/package.nix
-+++ b/pkgs/by-name/li/libime/package.nix
-@@ -18,26 +18,26 @@ let
-     url = "https://download.fcitx-im.org/data/table-${tableVer}.tar.zst";
-     hash = "sha256-Pp2HsEo5PxMXI0csjqqGDdI8N4o9T2qQBVE7KpWzYUs=";
-   };
--  arpaVer = "20250113";
-+  arpaVer = "20260629";
-   arpa = fetchurl {
-     url = "https://download.fcitx-im.org/data/lm_sc.arpa-${arpaVer}.tar.zst";
--    hash = "sha256-7oPs8g1S6LzNukz2zVcYPVPCV3E6Xrd+46Y9UPw3lt0=";
-+    hash = "sha256-BoCDM7kXPlN0zyy1r8EtCPViW/mrtTZInKw3b8BfLn8=";
-   };
--  dictVer = "20250327";
-+  dictVer = "20260703";
-   dict = fetchurl {
-     url = "https://download.fcitx-im.org/data/dict-${dictVer}.tar.zst";
--    hash = "sha256-fKa+R1TA1MJ7p3AsDc5lFlm9LKH6pcvyhI2BoAU8jBM=";
-+    hash = "sha256-xobKtt+JZMSNWW9X0gW6wx/HKHCwaoMBfkRQPfjAlpc=";
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libime";
--  version = "1.1.14";
-+  version = "1.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = "libime";
-     tag = finalAttrs.version;
--    hash = "sha256-q9OSY1q4MNlFqw6lRMrHO6QT9xP8Czz4b4M0BuIkp34=";
-+    hash = "sha256-SDp7j37ZtIQ+YqOh+JKGaPgnrz0sVIom3lJx0Jmbk38=";
-     fetchSubmodules = true;
-   };
- 
+Thanks.  This does look good.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>
