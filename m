@@ -1,25 +1,24 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd,wpa_supplicant: 2.11 -> 2.12
-Date: Tue, 08 Sep 2026 05:55:39 +0000
-Message-ID: <561106.c5580010853@nixpkgs.nixlore.dev>
-In-Reply-To: <561106@nixpkgs.nixlore.dev>
-References: <561106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zrc: 2.7 -> 2.8
+Date: Tue, 08 Sep 2026 05:57:00 +0000
+Message-ID: <561152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561106#issuecomment-5580010853
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561152
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested with
+Bot-based backport to `release-26.05`, triggered by a label in #559878.
 
-- [x] `nixosTests.wpa_supplicant` ✓
-- [x] `nixosTests.kismet` ✓
-- [x] `nixosTests.networking.networkmanager` ✓
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-All tests are passing, but we should look into the changes regarding the hostap configuration.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-EDIT: `wpa_gui` is working correctly.
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
-EDIT 2: The changes on transmission rates mentioned in the log (commit f7be1b5385) shouldn't affect the NixOS module.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561152
+base-commit: 2b7e8ba5a798c5f59a92664b7502459b1a994c2f
