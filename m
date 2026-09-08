@@ -1,17 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgrep: init at 1.0.4
-Date: Tue, 08 Sep 2026 05:45:28 +0000
-Message-ID: <560993.r5137816983@nixpkgs.nixlore.dev>
-In-Reply-To: <560993@nixpkgs.nixlore.dev>
-References: <560993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] apollo: init at 0.5.1
+Date: Tue, 08 Sep 2026 05:49:00 +0000
+Message-ID: <560817.c5579949992@nixpkgs.nixlore.dev>
+In-Reply-To: <560817@nixpkgs.nixlore.dev>
+References: <560817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560993#pullrequestreview-5137816983
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560817#issuecomment-5579949992
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Why did you modify the PR template? Please do not to that. You even checked the automation policy, but then obviously did not read it as your PR is not following it.
 
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Please both read all the listed guidelines in the template, (they are there for a reason!) and reapply the template. Re-open the PR when you have done so, and a reviewer will get to your PR when they are able to. Thank you.
