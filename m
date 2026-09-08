@@ -1,15 +1,16 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versitygw: 1.7.0 -> 1.8.0
-Date: Tue, 08 Sep 2026 15:11:21 +0000
-Message-ID: <560300.merged.1788880281@nixpkgs.nixlore.dev>
-In-Reply-To: <560300@nixpkgs.nixlore.dev>
-References: <560300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viewnior: Add avif, heic, and jxl image support
+Date: Tue, 08 Sep 2026 16:36:36 +0000
+Message-ID: <560347.c5588560460@nixpkgs.nixlore.dev>
+In-Reply-To: <560347@nixpkgs.nixlore.dev>
+References: <560347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560300
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560347#issuecomment-5588560460
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 755bf4f8a235a8511528cc2de791075a4ba58e3f.
+Successfully created backport PR for `release-26.05`:
+- #561322
