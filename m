@@ -1,58 +1,42 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ios-safari-remote-debug: fix version, modernize
-Date: Tue, 08 Sep 2026 01:48:48 +0000
-Message-ID: <561122.patch.0c55eac978b7@nixpkgs.nixlore.dev>
-In-Reply-To: <561122@nixpkgs.nixlore.dev>
-References: <561122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] t3code: 0.0.38 -> 0.0.40
+Date: Tue, 08 Sep 2026 01:49:27 +0000
+Message-ID: <561115.c5577871510@nixpkgs.nixlore.dev>
+In-Reply-To: <561115@nixpkgs.nixlore.dev>
+References: <561115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561122/commits/0c55eac978b74db0769a08703d9a1930756e2802
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561115#issuecomment-5577871510
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/io/ios-safari-remote-debug/package.nix | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/io/ios-safari-remote-debug/package.nix b/pkgs/by-name/io/ios-safari-remote-debug/package.nix
-index 0986c2f83f43..3ed226527189 100644
---- a/pkgs/by-name/io/ios-safari-remote-debug/package.nix
-+++ b/pkgs/by-name/io/ios-safari-remote-debug/package.nix
-@@ -4,9 +4,11 @@
-   fetchgit,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "ios-safari-remote-debug";
--  version = "unstable-2024-09-09";
-+  version = "0-unstable-2024-09-09";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchgit {
-     url = "https://git.gay/besties/ios-safari-remote-debug.git";
-@@ -19,12 +21,12 @@ buildGoModule rec {
- 
-   postPatch = ''
-     substituteInPlace build/build.go \
--      --replace-fail 'cp.Copy("' 'cp.Copy("${placeholder "out"}/share/${pname}/'
-+      --replace-fail 'cp.Copy("' 'cp.Copy("${placeholder "out"}/share/${finalAttrs.pname}/'
-   '';
- 
-   postBuild = ''
--    mkdir -p $out/share/${pname}
--    cp -r injectedCode views $out/share/${pname}
-+    mkdir -p $out/share/${finalAttrs.pname}
-+    cp -r injectedCode views $out/share/${finalAttrs.pname}
-   '';
- 
-   meta = {
-@@ -34,4 +36,4 @@ buildGoModule rec {
-     mainProgram = "ios-safari-remote-debug";
-     maintainers = [ ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 561115`
+Commit: [`bf43f029d10dc84e3795750eecbf3d1970ebac26`](https://github.com/NixOS/nixpkgs/commit/bf43f029d10dc84e3795750eecbf3d1970ebac26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bf43f029d10dc84e3795750eecbf3d1970ebac26..pull/561115/head))
+Merge: [`28b1a3d47a62ba3e5894fdce42bb4b99d17ad537`](https://github.com/NixOS/nixpkgs/commit/28b1a3d47a62ba3e5894fdce42bb4b99d17ad537)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/34176976339/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- t3code
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- t3code
