@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] zellij-unwrapped: 0.44.3 -> 0.45.0
-Date: Tue, 08 Sep 2026 12:41:25 +0000
-Message-ID: <561189.merged.1788871285@nixpkgs.nixlore.dev>
-In-Reply-To: <561189@nixpkgs.nixlore.dev>
-References: <561189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] XSAs 2026-09-08
+Date: Tue, 08 Sep 2026 12:45:37 +0000
+Message-ID: <561237.merged.1788871537@nixpkgs.nixlore.dev>
+In-Reply-To: <561237@nixpkgs.nixlore.dev>
+References: <561237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561189
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561237
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 7388afdd893a5b349ac0d3dd3824f31262ccf943.
+Merged into master as b4586a73b79271f9c1f3935276654c0f4b1dbfcd.
