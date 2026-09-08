@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kicad: disable update check
-Date: Tue, 08 Sep 2026 21:00:18 +0000
-Message-ID: <559279.merged.1788901218@nixpkgs.nixlore.dev>
-In-Reply-To: <559279@nixpkgs.nixlore.dev>
-References: <559279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dipc: 1.1.0 -> 1.2.0
+Date: Tue, 08 Sep 2026 21:01:50 +0000
+Message-ID: <559347.c5591813944@nixpkgs.nixlore.dev>
+In-Reply-To: <559347@nixpkgs.nixlore.dev>
+References: <559347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559279
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559347#issuecomment-5591813944
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76e474e101602209d91bcf722d978e084ba7bb00.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559347`
+Commit: `213056323bf43beb3ea7dd3e9933425b305bfc17`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dipc
