@@ -1,15 +1,17 @@
-From: "TheArcaneBrony" <TheArcaneBrony@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Draupnir: include missed file, fix tests flow
-Date: Tue, 08 Sep 2026 14:22:56 +0000
-Message-ID: <558283.c5586659242@nixpkgs.nixlore.dev>
-In-Reply-To: <558283@nixpkgs.nixlore.dev>
-References: <558283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atlas-file-manager: init at 1.2.0
+Date: Tue, 08 Sep 2026 14:27:02 +0000
+Message-ID: <558408.c5586717777@nixpkgs.nixlore.dev>
+In-Reply-To: <558408@nixpkgs.nixlore.dev>
+References: <558408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558283#issuecomment-5586659242
-X-GitHub-Login: TheArcaneBrony
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558408#issuecomment-5586717777
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unsure what the correct flow is here, should I be adding the backport release label for future (similar) PRs as soon as they're merged?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7530
