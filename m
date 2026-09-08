@@ -1,27 +1,27 @@
-From: "TyceHerrman" <TyceHerrman@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lix: 2.95.2 -> 2.95.3
-Date: Tue, 08 Sep 2026 20:45:12 +0000
-Message-ID: <559191.rc3962096525@nixpkgs.nixlore.dev>
-In-Reply-To: <559191.rc3961725294@nixpkgs.nixlore.dev>
-References: <559191@nixpkgs.nixlore.dev> <559191.rc3961725294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kicad: disable update check
+Date: Tue, 08 Sep 2026 20:54:08 +0000
+Message-ID: <559279.c5591726732@nixpkgs.nixlore.dev>
+In-Reply-To: <559279@nixpkgs.nixlore.dev>
+References: <559279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559191#discussion_r3962096525
-X-GitHub-Login: TyceHerrman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559279#issuecomment-5591726732
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-> @@ -216,23 +217,7 @@ lib.makeExtensible (
-> [...]
-> -
-> -        cargoDeps = rustPlatform.fetchCargoVendor {
-> -          name = "lix-${version}";
-> -          inherit src;
-> -          hash = "sha256-a5XtutX+NS4wOqxeqbscWZMs99teKick5+cQfbCRGxQ=";
-> -        };
-> -
-> +      lix-args = (import ./2.95.nix { inherit fetchFromGitea rustPlatform nix-update-script; }) // {
+## `nixpkgs-review` result
 
-Keeping a single file would require restricting the updater’s hash replacements to the 2.95 definition. I chose a separate file to provide that isolation with the existing updater. I initially left the other versions inline to limit the refactor to the version gaining an updater, but I agree it would be better to apply the same extraction consistently to all versions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 559279 --package kicad`
+Commit: `89d5b2cfeb107cd913c4ff7fb1c91e0ce123954d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- kicad
