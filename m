@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] typora: 1.13.6 -> 1.14.9
-Date: Tue, 08 Sep 2026 08:12:25 +0000
-Message-ID: <560477.merged.1788855145@nixpkgs.nixlore.dev>
-In-Reply-To: <560477@nixpkgs.nixlore.dev>
-References: <560477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipman: 1.6.5 -> 1.7.0
+Date: Tue, 08 Sep 2026 09:41:24 +0000
+Message-ID: <560368.merged.1788860484@nixpkgs.nixlore.dev>
+In-Reply-To: <560368@nixpkgs.nixlore.dev>
+References: <560368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560477
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560368
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f6fd59b45f2a6b903384f4d7cdb68bb005627e56.
+Merged into master as 207230c0c27099dba24cee10fa51ad590373c2f1.
