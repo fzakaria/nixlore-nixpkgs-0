@@ -1,57 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arti: 2.5.1 -> 2.6.0
-Date: Tue, 08 Sep 2026 21:46:36 +0000
-Message-ID: <561431.patch.17711ad5d336@nixpkgs.nixlore.dev>
-In-Reply-To: <561431@nixpkgs.nixlore.dev>
-References: <561431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] umami: 3.2.0 -> 3.3.1
+Date: Tue, 08 Sep 2026 21:47:37 +0000
+Message-ID: <561276.c5592315708@nixpkgs.nixlore.dev>
+In-Reply-To: <561276@nixpkgs.nixlore.dev>
+References: <561276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561431/commits/17711ad5d336b013f5a0d80517d0a34035f86c6e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561276#issuecomment-5592315708
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blog: https://blog.torproject.org/arti_2_6_0_released/
-changelog: https://gitlab.torproject.org/tpo/core/arti/-/blob/arti-v2.6.0/CHANGELOG.md
-diff: https://gitlab.torproject.org/tpo/core/arti/-/compare/arti-v2.5.1...arti-v2.6.0
-(cherry picked from commit c79c4f807f4cac4989702d22ecc3ea982d4a0277)
----
- pkgs/by-name/ar/arti/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/arti/package.nix b/pkgs/by-name/ar/arti/package.nix
-index 7f968b5902bf..34b9366e2a5d 100644
---- a/pkgs/by-name/ar/arti/package.nix
-+++ b/pkgs/by-name/ar/arti/package.nix
-@@ -13,7 +13,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "arti";
--  version = "2.5.1";
-+  version = "2.6.0";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.torproject.org";
-@@ -21,18 +21,19 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "core";
-     repo = "arti";
-     tag = "arti-v${finalAttrs.version}";
--    hash = "sha256-fPobYu2ADTeIwpeXyxQKh5yr1zw+yMQfqTkiZMMd8YY=";
-+    hash = "sha256-ukGplnZz1O1Djh12COKk8FL/3rLmmWGyl0b816wRWBE=";
-   };
- 
-   # Working around a bug in cargo that appears with cargo-auditable, see
-   # https://github.com/rust-secure-code/cargo-auditable/issues/124.
-   postPatch = ''
-     substituteInPlace crates/arti/Cargo.toml \
-+      --replace-fail '"http"' '"dep:http"' \
-       --replace-fail '"tokio-util"' '"dep:tokio-util"'
-   '';
- 
-   buildAndTestSubdir = "crates/arti";
--  cargoHash = "sha256-+JQ+SkRLyLl4RUq69nIUn1zJ/DmYpVEICQO5o85FsNw=";
-+  cargoHash = "sha256-/7sWTLeVolqliggn1Qw+kxqAeWENHgbCR6hK5Th2z+g=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ pkg-config ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561276`
+Commit: `da78167cc50f7327fa0e3190c11f18fac55c4494`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- umami
+
+---
+
+umami
+<pre>If this is a long-running test, pass a timeout value as the last argument or configure it globally with &quot;testTimeout&quot;.
+ ❯ src/lib/two-factor/backup-codes.test.ts:49:3
+     47|   });
+     48|
+     49|   test(&#x27;returns null for an unknown code&#x27;, async () =&gt; {
+       |   ^
+     50|     const { hashed } = await generateBackupCodes();
+     51|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 94 passed (95)
+      Tests  1 failed | 738 passed (739)
+   Start at  21:42:02
+   Duration  101.11s (transform 20.34s, setup 81.83s, import 458.15s, tests 59.24s, environment 335.56s)
+
+[ELIFECYCLE] Test failed. See above for more details.
+</pre>
