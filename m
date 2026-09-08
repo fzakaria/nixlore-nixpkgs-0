@@ -1,39 +1,55 @@
 From: "Vonfry" <dev@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fcitx5-skk: 5.1.10 -> 5.1.11
-Date: Tue, 08 Sep 2026 13:06:03 +0000
-Message-ID: <561256.patch.07be485ad1d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] libime: 1.1.14 -> 1.1.16
+Date: Tue, 08 Sep 2026 13:06:04 +0000
+Message-ID: <561256.patch.03227cb12a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <561256@nixpkgs.nixlore.dev>
 References: <561256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561256/commits/07be485ad1d0306f7157270878addc71886c8b7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561256/commits/03227cb12a7d903c2793103973658b68441d156d
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5-skk/compare/5.1.10...5.1.11
 ---
- pkgs/by-name/fc/fcitx5-skk/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libime/package.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fc/fcitx5-skk/package.nix b/pkgs/by-name/fc/fcitx5-skk/package.nix
-index 32b7c95e56e3..1e0bfe2447ca 100644
---- a/pkgs/by-name/fc/fcitx5-skk/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-skk/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-skk";
--  version = "5.1.10";
-+  version = "5.1.11";
+diff --git a/pkgs/by-name/li/libime/package.nix b/pkgs/by-name/li/libime/package.nix
+index 8dee87e0b676..da15bafec56e 100644
+--- a/pkgs/by-name/li/libime/package.nix
++++ b/pkgs/by-name/li/libime/package.nix
+@@ -18,26 +18,26 @@ let
+     url = "https://download.fcitx-im.org/data/table-${tableVer}.tar.zst";
+     hash = "sha256-Pp2HsEo5PxMXI0csjqqGDdI8N4o9T2qQBVE7KpWzYUs=";
+   };
+-  arpaVer = "20250113";
++  arpaVer = "20260629";
+   arpa = fetchurl {
+     url = "https://download.fcitx-im.org/data/lm_sc.arpa-${arpaVer}.tar.zst";
+-    hash = "sha256-7oPs8g1S6LzNukz2zVcYPVPCV3E6Xrd+46Y9UPw3lt0=";
++    hash = "sha256-BoCDM7kXPlN0zyy1r8EtCPViW/mrtTZInKw3b8BfLn8=";
+   };
+-  dictVer = "20250327";
++  dictVer = "20260703";
+   dict = fetchurl {
+     url = "https://download.fcitx-im.org/data/dict-${dictVer}.tar.zst";
+-    hash = "sha256-fKa+R1TA1MJ7p3AsDc5lFlm9LKH6pcvyhI2BoAU8jBM=";
++    hash = "sha256-xobKtt+JZMSNWW9X0gW6wx/HKHCwaoMBfkRQPfjAlpc=";
+   };
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libime";
+-  version = "1.1.14";
++  version = "1.1.16";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = pname;
-     rev = version;
--    hash = "sha256-4ApXom3SDwlT55lj0q3u5wBmKRGAzJCvpx1H30z3Ubo=";
-+    hash = "sha256-DM0QNAgXnzOhrcNsnBPdI6hrKejMxPbYZCK+yaFqVPA=";
+     repo = "libime";
+     tag = finalAttrs.version;
+-    hash = "sha256-q9OSY1q4MNlFqw6lRMrHO6QT9xP8Czz4b4M0BuIkp34=";
++    hash = "sha256-SDp7j37ZtIQ+YqOh+JKGaPgnrz0sVIom3lJx0Jmbk38=";
+     fetchSubmodules = true;
    };
  
-   nativeBuildInputs = [
