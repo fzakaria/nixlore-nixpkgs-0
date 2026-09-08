@@ -1,15 +1,61 @@
-From: "vicrodh" <vicrodh@users.noreply.github.com>
+From: "rkjnsn" <rkjnsn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qbz: 2.0.2 -> 2.1.0
-Date: Tue, 08 Sep 2026 06:38:56 +0000
-Message-ID: <561148.c5580458474@nixpkgs.nixlore.dev>
-In-Reply-To: <561148@nixpkgs.nixlore.dev>
-References: <561148@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libdvdnav_6.1.1_=E2=86=92_7.0.0?=
+Date: Tue, 08 Sep 2026 06:43:40 +0000
+Message-ID: <561162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561148#issuecomment-5580458474
-X-GitHub-Login: vicrodh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561162
+X-GitHub-Login: rkjnsn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopen kept failing on GitHub's side, so I reapplied the PR template and opened #561161 instead. Thanks.
+### Nixpkgs version
+
+- Unstable (26.11)
+
+### Package name
+
+libdvdnav
+
+### Upstream version
+
+7.0.0
+
+### Nixpkgs version
+
+6.1.1
+
+### Changelog
+
+https://code.videolan.org/videolan/libdvdnav/-/blob/38238caf599dc9405eddf1531c858c725015f776/ChangeLog
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@wmertens
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/561162
