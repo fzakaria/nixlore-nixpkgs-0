@@ -1,40 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-cycle-focus: fix version, enable structuredAttrs
-Date: Tue, 08 Sep 2026 00:16:45 +0000
-Message-ID: <561093.c5577115349@nixpkgs.nixlore.dev>
-In-Reply-To: <561093@nixpkgs.nixlore.dev>
-References: <561093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i3-swallow: fix version
+Date: Tue, 08 Sep 2026 00:17:28 +0000
+Message-ID: <561095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561093#issuecomment-5577115349
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561095
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- #541820
+  - [pinned commit](https://github.com/jamesofarrell/i3-swallow/commit/6fbc04645c483fe733de56b56743e453693d4c78)
+  - [tags](https://github.com/jamesofarrell/i3-swallow/tags)
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 561093`
-Commit: [`0d7bdf15ca22792b8ef5355c1c3aba86bfe3469f`](https://github.com/NixOS/nixpkgs/commit/0d7bdf15ca22792b8ef5355c1c3aba86bfe3469f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0d7bdf15ca22792b8ef5355c1c3aba86bfe3469f..pull/561093/head))
-Merge: [`184bc64af7b42945042d2d61a19ba21ad976ea36`](https://github.com/NixOS/nixpkgs/commit/184bc64af7b42945042d2d61a19ba21ad976ea36)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/34172480522/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- i3-cycle-focus
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- i3-cycle-focus
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/561095
+base-commit: 3dec3c8087907c80deed98e4c3caa14fcc054a18
