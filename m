@@ -1,44 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netpeek: 0.3.3 -> 0.3.4
-Date: Tue, 08 Sep 2026 14:39:05 +0000
-Message-ID: <561286.c5586895405@nixpkgs.nixlore.dev>
-In-Reply-To: <561286@nixpkgs.nixlore.dev>
-References: <561286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/spacecookie: fix
+Date: Tue, 08 Sep 2026 14:39:06 +0000
+Message-ID: <561289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561286#issuecomment-5586895405
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561289
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Version 1.1.0.1 contained a fix that terminated responses with the lastlinse pattern, i.e. a single `.` at the end of the response.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+The test compensates for this by stripping it from the response before sorting the directory entries.
 
-Command: `nixpkgs-review pr 561286`
-Commit: [`a46d56c955749a0338aa20ef6c9c2dd4a28c2aef`](https://github.com/NixOS/nixpkgs/commit/a46d56c955749a0338aa20ef6c9c2dd4a28c2aef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a46d56c955749a0338aa20ef6c9c2dd4a28c2aef..pull/561286/head))
-Merge: [`1b78bc305b87e750a482689a63fbc07dd9eaa149`](https://github.com/NixOS/nixpkgs/commit/1b78bc305b87e750a482689a63fbc07dd9eaa149)
+See https://github.com/sternenseemann/spacecookie/releases/tag/1.1.0.1
 
-Triggered by @Cameo007 (80521473)
-Logs: https://github.com/Cameo007/nixpkgs-review-gha/actions/runs/34239022895/attempts/1
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- netpeek
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- netpeek
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/561289
+base-commit: e21400a3466f3d23eea4fefebbf86539e64ac729
