@@ -1,31 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pybalboa: 1.1.3 -> 1.1.5b1
-Date: Tue, 08 Sep 2026 11:28:31 +0000
-Message-ID: <561229.patch.990bff42211c@nixpkgs.nixlore.dev>
-In-Reply-To: <561229@nixpkgs.nixlore.dev>
-References: <561229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordvpn: 5.3.0 -> 5.4.0
+Date: Tue, 08 Sep 2026 11:31:33 +0000
+Message-ID: <561230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561229/commits/990bff42211cc90770c9ad48dfe33148b314d076
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561230
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybalboa/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+nordvpn: 5.3.0 -> 5.4.0
 
-diff --git a/pkgs/development/python-modules/pybalboa/default.nix b/pkgs/development/python-modules/pybalboa/default.nix
-index 92e63b6d61fc..7fa13bc6b1fe 100644
---- a/pkgs/development/python-modules/pybalboa/default.nix
-+++ b/pkgs/development/python-modules/pybalboa/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pybalboa";
--  version = "1.1.3";
-+  version = "1.1.5b1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
+https://github.com/NordSecurity/nordvpn-linux/releases/tag/5.4.0
+
+Refreshed `pkgs/by-name/no/nordvpn/pubspec.lock.json` from upstream
+`gui/pubspec.lock` (5.4.0). Leaving the 5.3.0 lock makes the Flutter GUI
+fail to compile (Riverpod generated sources).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in nixos/tests
+  - [ ] Package tests at passthru.tests
+  - [ ] Tests in lib/tests or pkgs/test
+- [ ] Ran nixpkgs-review on this PR
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking
+- NixOS Release Notes
+  - [ ] Module addition
+  - [ ] Module update
+- [x] Fits CONTRIBUTING.md / pkgs/README.md
+- [x] Follows the automation/AI policy
+
+Tested on x86_64-linux without switching the host generation (host stays on 5.3.0):
+nix build --impure .#nordvpn
+./result/bin/nordvpn version
+→ NordVPN Version 5.4.0
+binaries: nordvpn, nordvpnd, nordvpn-gui, norduserd
+Throwaway QEMU VM from this branch (`services.nordvpn.enable`, SSH as alice):
+nordvpn version → 5.4.0
+systemctl is-active nordvpnd → active
+which nordvpn-gui → /run/current-system/sw/bin/nordvpn-gui
+Did not log in or run connect/disconnect.
+
+Assisted-by: Grok 4.6 (xAI).
+The version and hash changes themselves come from
+`nix-shell maintainers/scripts/update.nix` and upstream `gui/pubspec.lock`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561230
+base-commit: 755bf4f8a235a8511528cc2de791075a4ba58e3f
