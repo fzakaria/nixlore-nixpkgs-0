@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nix-remote-build: permit non-integer speed factors
-Date: Mon, 07 Sep 2026 12:21:26 +0000
-Message-ID: <532764.merged.1788783686@nixpkgs.nixlore.dev>
-In-Reply-To: <532764@nixpkgs.nixlore.dev>
-References: <532764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csharp: 2.140.8 -> 2.140.9
+Date: Tue, 08 Sep 2026 00:18:09 +0000
+Message-ID: <532796.closed.1788826689@nixpkgs.nixlore.dev>
+In-Reply-To: <532796@nixpkgs.nixlore.dev>
+References: <532796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532764
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532796
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71f52565d74a48b7c89c90bca5a39db6d22b70b4.
+Closed without merging.
