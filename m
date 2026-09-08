@@ -1,15 +1,15 @@
-From: "jamesward" <jamesward@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.idea: 2026.2.0.1 -> 2026.2.2
-Date: Tue, 08 Sep 2026 13:04:02 +0000
-Message-ID: <554170.c5585578805@nixpkgs.nixlore.dev>
-In-Reply-To: <554170@nixpkgs.nixlore.dev>
-References: <554170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umami: 3.2.0 -> 3.3.1
+Date: Tue, 08 Sep 2026 13:14:15 +0000
+Message-ID: <554406.merged.1788873255@nixpkgs.nixlore.dev>
+In-Reply-To: <554406@nixpkgs.nixlore.dev>
+References: <554406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554170#issuecomment-5585578805
-X-GitHub-Login: jamesward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554406
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 80ac7360d2c89d3397a67f217d9dd48af1616557.
