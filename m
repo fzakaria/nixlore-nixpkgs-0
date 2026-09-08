@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox-{devedition,beta}-unwrapped: 156.0b2 -> 156.0b4
-Date: Tue, 08 Sep 2026 08:13:58 +0000
-Message-ID: <560936.c5581614266@nixpkgs.nixlore.dev>
-In-Reply-To: <560936@nixpkgs.nixlore.dev>
-References: <560936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.ufomerge: 1.9.7 -> 1.9.8
+Date: Tue, 08 Sep 2026 08:19:17 +0000
+Message-ID: <560934.merged.1788855557@nixpkgs.nixlore.dev>
+In-Reply-To: <560934@nixpkgs.nixlore.dev>
+References: <560934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560936#issuecomment-5581614266
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560934
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #561184
+Merged into master as 108a268a49d0a9c004e7bba550e7f90e140f8719.
