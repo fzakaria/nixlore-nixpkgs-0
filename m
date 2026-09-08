@@ -1,61 +1,64 @@
-From: "2kybe3" <kybe@kybe.xyz>
+From: "jfkapcba" <jfkapcba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-rpxy: 0.13.2 -> 0.14.0, adopt
-Date: Tue, 08 Sep 2026 17:07:55 +0000
-Message-ID: <561329.patch.6fe4db8013e8@nixpkgs.nixlore.dev>
-In-Reply-To: <561329@nixpkgs.nixlore.dev>
-References: <561329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netexec: fix broken ldap protocol
+Date: Tue, 08 Sep 2026 17:09:30 +0000
+Message-ID: <561330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561329/commits/6fe4db8013e8a9dea5b9f43e37869d56526614cd
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561330
+X-GitHub-Login: jfkapcba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rust-rpxy/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+netexec pins impacket to the fortra commit `caba5fac` (0.14.0), but the recorded
+`hash` was actually impacket 0.13.0's. Since `fetchFromGitHub` is content-addressed
+by `hash`, Nix serves the cached 0.13.0 source and ignores `rev`, so netexec ships
+impacket 0.13.0. That version's `LDAPConnection.__init__` has no `signing` argument,
+so every `nxc ldap` run fails with:
 
-diff --git a/pkgs/by-name/ru/rust-rpxy/package.nix b/pkgs/by-name/ru/rust-rpxy/package.nix
-index 78b9ce583b12..a268c146cff9 100644
---- a/pkgs/by-name/ru/rust-rpxy/package.nix
-+++ b/pkgs/by-name/ru/rust-rpxy/package.nix
-@@ -2,20 +2,27 @@
-   lib,
-   fetchFromGitHub,
-   rustPlatform,
-+  cacert,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rust-rpxy";
--  version = "0.13.2";
-+  version = "0.14.0";
-+
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "junkurihara";
-     repo = "rust-rpxy";
-     tag = finalAttrs.version;
--    hash = "sha256-fdpr6HWMuMT0nXj7V5JQbiLVOGoWaTsX1OI+yCEErDA=";
-+    hash = "sha256-yXcC5c0OfsJrn4zMubNNo9OxEH9Sg6MEhvPVRNgPlSM=";
-     fetchSubmodules = true;
-   };
- 
--  cargoHash = "sha256-WsK7eQffO+Ehx6H2Jj99XWON1Wc3Ud5Yaq1Nyz/oeSY=";
-+  nativeBuildInputs = [
-+    cacert
-+  ];
-+
-+  cargoHash = "sha256-sehnZSQnlb1yd8A7iE/D5kuGX45QeIB2jcndpIt2Nzg=";
- 
-   meta = {
-     description = "Http reverse proxy serving multiple domain names and terminating TLS for http/1.1, 2 and 3, written in Rust";
-@@ -25,6 +32,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mit
-     ];
-     maintainers = with lib.maintainers; [
-+      kybe236
-       jpteb
-     ];
-     mainProgram = "rpxy";
+    TypeError: LDAPConnection.__init__() got an unexpected keyword argument 'signing'
+
+Fix:
+- Correct the impacket `hash` so the intended 0.14.0 (`caba5fac`) is actually fetched.
+- `certipy-ad` still constrains `impacket~=0.13.0`; relax it so the closure builds
+  against 0.14.0.
+
+AI assistance: this change was prepared with the help of Claude Code (Claude Opus 5);
+it was manually reviewed and verified (build + `nxc ldap` runtime check). Disclosed
+per the automation/AI policy via the `Assisted-by:` trailer on the commit.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561330
+base-commit: 927d597f87a65fcf1d79d0dece4b5295ef2d2a6f
