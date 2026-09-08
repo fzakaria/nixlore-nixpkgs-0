@@ -1,15 +1,17 @@
-From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] legendsviewer-next: 1.2.5 -> 1.3.0
-Date: Tue, 08 Sep 2026 12:10:38 +0000
-Message-ID: <561232.c5584913763@nixpkgs.nixlore.dev>
-In-Reply-To: <561232@nixpkgs.nixlore.dev>
-References: <561232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder{-gtk}: modernize
+Date: Tue, 08 Sep 2026 12:13:27 +0000
+Message-ID: <561080.r5141510056@nixpkgs.nixlore.dev>
+In-Reply-To: <561080@nixpkgs.nixlore.dev>
+References: <561080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561232#issuecomment-5584913763
-X-GitHub-Login: donottellmetonottellyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561080#pullrequestreview-5141510056
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 Could you please look at this? It is a simple package update, everything has been tested and the version works. Thank you.
+Approved.
+
+Reviewed-by: js6pak <js6pak@users.noreply.github.com>
