@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Rory&" <root@rory.gay>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] Draupnir: include missed file, fix tests flow
-Date: Tue, 08 Sep 2026 12:33:32 +0000
-Message-ID: <561244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] draupnir: Include branch.txt in closure
+Date: Tue, 08 Sep 2026 12:33:33 +0000
+Message-ID: <561244.patch.c94030954f66@nixpkgs.nixlore.dev>
+In-Reply-To: <561244@nixpkgs.nixlore.dev>
+References: <561244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561244/commits/c94030954f66cef7af49377095b0329517b71728
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558283.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a79f0cff16f2c320fd9a481482ec6961096d5e63)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561244
-base-commit: 440bbd95d80311a12659c4519bacd8ceec841d56
+ pkgs/by-name/dr/draupnir/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/dr/draupnir/package.nix b/pkgs/by-name/dr/draupnir/package.nix
+index 590a7a4e298f..1307918c2209 100644
+--- a/pkgs/by-name/dr/draupnir/package.nix
++++ b/pkgs/by-name/dr/draupnir/package.nix
+@@ -76,7 +76,7 @@ buildNpmPackage (finalAttrs: {
+     mkdir -p $out/lib/node_modules/draupnir
+     mkdir $out/bin
+     # Install outputs
+-    mv ./node_modules ./packages ./apps/draupnir/dist ./apps/draupnir/version.txt ./apps/draupnir/package.json $out/lib/node_modules/draupnir
++    mv ./node_modules ./packages ./apps/draupnir/dist ./apps/draupnir/version.txt ./apps/draupnir/branch.txt ./apps/draupnir/package.json $out/lib/node_modules/draupnir
+     # Fix dangling symlink pointing to relative path ../apps/draupnir
+     rm $out/lib/node_modules/draupnir/node_modules/draupnir
+ 
