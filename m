@@ -1,27 +1,15 @@
-From: "RuboGubo" <RuboGubo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kakaotalk: init at 25.7.3
-Date: Mon, 07 Sep 2026 04:13:32 +0000
-Message-ID: <436278.rc3946490868@nixpkgs.nixlore.dev>
-In-Reply-To: <436278.rc3552406953@nixpkgs.nixlore.dev>
-References: <436278@nixpkgs.nixlore.dev> <436278.rc3552406953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashid: 3.1.4-unstable-2015-03-17 -> 3.1.4
+Date: Tue, 08 Sep 2026 00:25:36 +0000
+Message-ID: <436100.closed.1788827136@nixpkgs.nixlore.dev>
+In-Reply-To: <436100@nixpkgs.nixlore.dev>
+References: <436100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436278#discussion_r3946490868
-X-GitHub-Login: RuboGubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/436100
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kakaotalk/package.nix b/pkgs/by-name/ka/kakaotalk/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "kakaotalk";
-> +  version = "25.7.3";
-> +
-> +  src = fetchurl {
-> +    url = "https://app-pc.kakaocdn.net/talk/win32/KakaoTalk_Setup.exe";
-> +    hash = "sha256-c4ufYpQgc3MCmE9Olbkta0YxE+fvN8RYeUvT0B72VMU=";
-
-The upstream does not provided archived urls, only third parties provided it
+Closed without merging.
