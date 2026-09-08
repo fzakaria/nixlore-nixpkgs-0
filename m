@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ezratweaver" <ezratweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wiki-go: 1.8.13 -> 1.9.0
-Date: Tue, 08 Sep 2026 17:38:16 +0000
-Message-ID: <560510.merged.1788889096@nixpkgs.nixlore.dev>
-In-Reply-To: <560510@nixpkgs.nixlore.dev>
-References: <560510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adw-bluetooth: migrate to typescript 7
+Date: Tue, 08 Sep 2026 19:49:01 +0000
+Message-ID: <560519.c5590913107@nixpkgs.nixlore.dev>
+In-Reply-To: <560519@nixpkgs.nixlore.dev>
+References: <560519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560510
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560519#issuecomment-5590913107
+X-GitHub-Login: ezratweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b0f13beb946f8660f5be6fe1ce6bf034457b544.
+Last time I tried to migrate to typescript 6 it broke things, that I did not have time to fix, have you confirmed that everything works?
