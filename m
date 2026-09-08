@@ -1,30 +1,38 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "John Rinehart" <johnrichardrinehart@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt6.qtdeclarative: fix host tools for cross compilation
-Date: Tue, 08 Sep 2026 08:05:53 +0000
-Message-ID: <561181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt6.qtdeclarative: fix host tools for cross compilation
+Date: Tue, 08 Sep 2026 08:05:54 +0000
+Message-ID: <561181.patch.9b46795c71f4@nixpkgs.nixlore.dev>
+In-Reply-To: <561181@nixpkgs.nixlore.dev>
+References: <561181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561181/commits/9b46795c71f4eecc74c4ca0f2d0e6d587b272ac8
 X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Fix the native shader-tool CMake package path: `Qt6ShaderToolsTools_DIR` must point to `Qt6ShaderToolsTools`, not `Qt6ShaderTools`. Also supply the native `Qt6QuickTools_DIR` during cross compilation.
-
-Without the shader-tool fix, an aarch64-linux to x86_64-linux build completes Qt Declarative without Qt Quick. Its configuration reports: `Qt Quick modules not built due to not finding the qtshadertools qsb tool`. After enabling Quick, configuration also needs the native Quick tools package for `Qt6::svgtoqml`.
-
-This was found while cross-building Audacity after #559623. The changes belong in Qt Declarative rather than an Audacity-specific workaround.
-
-## Verification
-- Applied these changes through an overlay on the Audacity verification revision and built Qt Declarative on an aarch64-linux host for x86_64-linux.
-- Qt Quick compiled successfully; the dependent Audacity cross-build passed Qt discovery and reached compilation.
-- Evaluated the cross-build CMake flags in this branch.
-- `nixfmt --check` passed.
-
-AI assistance was used to investigate, implement, and validate this change.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561181
-base-commit: 3230c878ec499bcaf29b1312c37de83455e3922e
+ .../libraries/qt-6/modules/qtdeclarative/default.nix           | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+index 786229c5651b..454488349a80 100644
+--- a/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
++++ b/pkgs/development/libraries/qt-6/modules/qtdeclarative/default.nix
+@@ -46,13 +46,14 @@ qtModule {
+   ];
+ 
+   cmakeFlags = [
+-    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderTools"
++    "-DQt6ShaderToolsTools_DIR=${pkgsBuildBuild.qt6.qtshadertools}/lib/cmake/Qt6ShaderToolsTools"
+     # for some reason doesn't get found automatically on Darwin
+     "-DPython_EXECUTABLE=${lib.getExe pkgsBuildBuild.python3}"
+   ]
+   # Conditional is required to prevent infinite recursion during a cross build
+   ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+     "-DQt6QmlTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QmlTools"
++    "-DQt6QuickTools_DIR=${pkgsBuildBuild.qt6.qtdeclarative}/lib/cmake/Qt6QuickTools"
+   ];
+ 
+   meta.maintainers = with lib.maintainers; [
