@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xapp: 3.2.2 -> 3.2.3
-Date: Tue, 08 Sep 2026 00:38:57 +0000
-Message-ID: <561103.patch.60acd9bcdcbd@nixpkgs.nixlore.dev>
-In-Reply-To: <561103@nixpkgs.nixlore.dev>
-References: <561103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iannix: fix version, modernize
+Date: Tue, 08 Sep 2026 00:41:16 +0000
+Message-ID: <561101.c5577313027@nixpkgs.nixlore.dev>
+In-Reply-To: <561101@nixpkgs.nixlore.dev>
+References: <561101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561103/commits/60acd9bcdcbdeca82d29ff913f6aed251b7e4bee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561101#issuecomment-5577313027
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xa/xapp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xa/xapp/package.nix b/pkgs/by-name/xa/xapp/package.nix
-index f22a5048769f..ae316ef397c0 100644
---- a/pkgs/by-name/xa/xapp/package.nix
-+++ b/pkgs/by-name/xa/xapp/package.nix
-@@ -24,7 +24,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xapp";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   outputs = [
-     "out"
-@@ -35,7 +35,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "linuxmint";
-     repo = "xapp";
-     rev = finalAttrs.version;
--    hash = "sha256-xVGIrK7koqX6xKoanVHWQMBUusUjtvHzQg2OV0E0b78=";
-+    hash = "sha256-WisSymt3l+bt02aUy+SaqDa5S9V+xxgy8mkFQfB+shM=";
-   };
- 
-   # Recommended by upstream, which enables the build of xapp-debug.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 561101`
+Commit: [`9beab1fa62dc156f004fe174e2c434bc9eee2916`](https://github.com/NixOS/nixpkgs/commit/9beab1fa62dc156f004fe174e2c434bc9eee2916) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9beab1fa62dc156f004fe174e2c434bc9eee2916..pull/561101/head))
+Merge: [`18e685bd8b9cdd4cbb3ef7a8ae2ee88b3b3f36fe`](https://github.com/NixOS/nixpkgs/commit/18e685bd8b9cdd4cbb3ef7a8ae2ee88b3b3f36fe)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/34173725942/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- iannix
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- iannix
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
