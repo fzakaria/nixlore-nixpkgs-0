@@ -1,37 +1,42 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postfix: 3.11.6 -> 3.11.7
-Date: Tue, 08 Sep 2026 21:02:31 +0000
-Message-ID: <561421.patch.de85e98b6de3@nixpkgs.nixlore.dev>
-In-Reply-To: <561421@nixpkgs.nixlore.dev>
-References: <561421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.3
+Date: Tue, 08 Sep 2026 21:03:03 +0000
+Message-ID: <561305.c5591828819@nixpkgs.nixlore.dev>
+In-Reply-To: <561305@nixpkgs.nixlore.dev>
+References: <561305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561421/commits/de85e98b6de31155138a01ebd21873580580380d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561305#issuecomment-5591828819
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://www.postfix.org/announcements/postfix-3.11.7.html
----
- pkgs/by-name/po/postfix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/po/postfix/package.nix b/pkgs/by-name/po/postfix/package.nix
-index fde0d2a40fff..0a189739b1fb 100644
---- a/pkgs/by-name/po/postfix/package.nix
-+++ b/pkgs/by-name/po/postfix/package.nix
-@@ -78,11 +78,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "postfix";
--  version = "3.11.6";
-+  version = "3.11.7";
- 
-   src = fetchurl {
-     url = "http://ftp.porcupine.org/mirrors/postfix-release/official/postfix-${finalAttrs.version}.tar.gz";
--    hash = "sha256-uadIcFscqwpK/L5C+TTIKjOzQroyKQF/tQjHFwAHjQc=";
-+    hash = "sha256-ovMkI0V1NEgHIXf66DwyKkA8kmNpaZZAYgEUXauOhiU=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561305`
+Commit: [`78931991d9081b3a5bc0e258c56fe85e4bf123b9`](https://github.com/NixOS/nixpkgs/commit/78931991d9081b3a5bc0e258c56fe85e4bf123b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/78931991d9081b3a5bc0e258c56fe85e4bf123b9..pull/561305/head))
+Merge: [`b00edf2fddf1fac402b6455e44c68dc4f542cbc1`](https://github.com/NixOS/nixpkgs/commit/b00edf2fddf1fac402b6455e44c68dc4f542cbc1)
+
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/34271104234/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- mise
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- mise
