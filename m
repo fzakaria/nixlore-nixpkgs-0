@@ -1,36 +1,30 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] xen: patch with XSA-509
-Date: Tue, 08 Sep 2026 12:19:10 +0000
-Message-ID: <561237.patch.f50448b6cde7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] xen: patch with XSA-510
+Date: Tue, 08 Sep 2026 12:19:11 +0000
+Message-ID: <561237.patch.798479781250@nixpkgs.nixlore.dev>
 In-Reply-To: <561237@nixpkgs.nixlore.dev>
 References: <561237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561237/commits/f50448b6cde73a2e0d6af4fce37b2daf784eb247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561237/commits/79847978125038e35da258412e06a9ed3ddde56e
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-            Xen Security Advisory CVE-2026-62437 / XSA-509
+            Xen Security Advisory CVE-2026-79602 / XSA-510
                                version 3
 
-              x86: DMs may cause mem leak by IRQ binding
+           x86: improper handling of HVM emulation return codes
 
-When guests are terminated, various pieces of cleanup need carrying out.
-The cleaning up of PCI devices which were assigned to guests, and the
-associated removal of tracking structures for IRQs used by the devices
-occurs relatively early in the process.  Unfortunately after that point
-the guest about to be terminated could cause its device model (DM) to
-re-establish such tracking structures, by having it bind one or more IRQs
-anew.  While some of those tracking structures would still be cleaned up
-later on, at least one would not be.
+A guest with a PCI device assigned that has at least a BAR on the IO port
+space can trigger a BUG() in Xen.
 
-A HVM guest with one or more PCI devices assigned can cause a memory leak
-in the hypervisor, possibly leading to Denial of Service (DoS) of the
-entire host.
+Passing through a PCI device with at least one BAR in IO address space to
+unprivileged HVM guests can result in a Denial of Service (DoS) affecting
+the entire host.
 
-https://xenbits.xenproject.org/xsa/advisory-509.html
+https://xenbits.xenproject.org/xsa/advisory-510.html
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
@@ -38,17 +32,17 @@ Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
  1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/by-name/xe/xen/package.nix b/pkgs/by-name/xe/xen/package.nix
-index 1b370680e94c..cbfa7528fdd5 100644
+index cbfa7528fdd5..e479175c8f81 100644
 --- a/pkgs/by-name/xe/xen/package.nix
 +++ b/pkgs/by-name/xe/xen/package.nix
-@@ -201,6 +201,11 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0001-makefile-efi-output-directory.patch
- 
-     (replaceVars ./0002-scripts-external-executable-calls.patch scriptDeps)
+@@ -206,6 +206,11 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://xenbits.xenproject.org/xsa/xsa509.patch";
+       hash = "sha256-Ive95ewRsPe/Oq2NpqkcgXwKAi8pKJAF4eGQ9IkgM9A=";
+     })
 +
 +    (fetchpatch {
-+      url = "https://xenbits.xenproject.org/xsa/xsa509.patch";
-+      hash = "sha256-Ive95ewRsPe/Oq2NpqkcgXwKAi8pKJAF4eGQ9IkgM9A=";
++      url = "https://xenbits.xenproject.org/xsa/xsa510.patch";
++      hash = "sha256-RxCN2TMqeXVjHZhqxLvhWE40vUkD52RDYNyd9+6K9mA=";
 +    })
    ]
    ++ optionals (versionOlder finalAttrs.version "4.21") [
