@@ -1,52 +1,54 @@
-From: "justanoobcoder" <justanoobcoder@users.noreply.github.com>
+From: "Nguyen Hong Hiep" <syaorancode@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-areca: 4.0.3 -> 5.2.4
-Date: Tue, 08 Sep 2026 02:07:45 +0000
-Message-ID: <561126@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-areca: 4.0.3 -> 5.2.4
+Date: Tue, 08 Sep 2026 02:07:46 +0000
+Message-ID: <561126.patch.69604a787b03@nixpkgs.nixlore.dev>
+In-Reply-To: <561126@nixpkgs.nixlore.dev>
+References: <561126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561126/commits/69604a787b0327486fbe5c3222819206675a375b
 X-GitHub-Login: justanoobcoder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes:
-- Add dependency: `dbus`
-
-Changelog: https://github.com/xhkzeroone/ArecaIME/compare/v4.0.3...v5.2.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561126
-base-commit: f4f3f699f0b336550ea026c87303d3fce6091c0b
+ pkgs/by-name/fc/fcitx5-areca/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5-areca/package.nix b/pkgs/by-name/fc/fcitx5-areca/package.nix
+index d1d98d0eb590..bc7132c524db 100644
+--- a/pkgs/by-name/fc/fcitx5-areca/package.nix
++++ b/pkgs/by-name/fc/fcitx5-areca/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   cmake,
++  dbus,
+   fcitx5,
+   fetchFromGitHub,
+   go,
+@@ -11,13 +12,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fcitx5-areca";
+-  version = "4.0.3";
++  version = "5.2.4";
+ 
+   src = fetchFromGitHub {
+     owner = "xhkzeroone";
+     repo = "ArecaIME";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tjNKRU3yTIOGxkpE2RSuTa7lLZtQvFcUQ0ELCQyinVc=";
++    hash = "sha256-KVcvIYeDgsstRJ3OaXv1EhjCZA0cfae8H1/uVktY6DA=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -33,6 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   buildInputs = [
++    dbus
+     fcitx5
+   ];
+ 
