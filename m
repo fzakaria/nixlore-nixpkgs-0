@@ -1,15 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl: fix cross compilation from Darwin
-Date: Tue, 08 Sep 2026 04:55:08 +0000
-Message-ID: <556278.merged.1788843308@nixpkgs.nixlore.dev>
-In-Reply-To: <556278@nixpkgs.nixlore.dev>
-References: <556278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.blackfire: 2026.8.2 -> 2026.8.6
+Date: Tue, 08 Sep 2026 14:07:42 +0000
+Message-ID: <556368.c5586443740@nixpkgs.nixlore.dev>
+In-Reply-To: <556368@nixpkgs.nixlore.dev>
+References: <556368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556278
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556368#issuecomment-5586443740
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35ee021b4cc599a65fd1eaf8ca8260c6265e5ec4.
+Successfully created backport PR for `release-26.05`:
+- #561277
