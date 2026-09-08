@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ye Thatoe Kyaw" <thatoe@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pnpm: add missing pn/pnx bin aliases
-Date: Tue, 08 Sep 2026 17:36:17 +0000
-Message-ID: <561340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm: add missing pn/pnx bin aliases
+Date: Tue, 08 Sep 2026 17:36:18 +0000
+Message-ID: <561340.patch.33f935f97e1a@nixpkgs.nixlore.dev>
+In-Reply-To: <561340@nixpkgs.nixlore.dev>
+References: <561340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561340/commits/33f935f97e1a5f85586f63cc2d66b96679f6f19b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558475.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ca61424710017ab04b0fcc828bb88884e501f3b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561340
-base-commit: 555cb0f648dd138a7a3c250f4f4928767707c988
+ pkgs/development/tools/pnpm/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+index 9de5e0ab6bef..5958e8787fe0 100644
+--- a/pkgs/development/tools/pnpm/generic.nix
++++ b/pkgs/development/tools/pnpm/generic.nix
+@@ -65,6 +65,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+       cp -R . $out/libexec/pnpm
+       ln -s $out/libexec/pnpm/bin/pnpm.${ext} $out/bin/pnpm
+       ln -s $out/libexec/pnpm/bin/pnpx.${ext} $out/bin/pnpx
++      ln -s pnpm $out/bin/pn
++      ln -s pnpx $out/bin/pnx
+ 
+       runHook postInstall
+     '';
