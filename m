@@ -1,47 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [Backport release-26.05] prometheus-knot-exporter: 3.5.5 -> 3.5.8; python3Packages.libknot: 3.5.5 -> 3.5.8
-Date: Tue, 08 Sep 2026 12:58:28 +0000
-Message-ID: <561252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] prometheus-knot-exporter: 3.5.5 -> 3.5.6
+Date: Tue, 08 Sep 2026 12:58:29 +0000
+Message-ID: <561252.patch.74b2f397184f@nixpkgs.nixlore.dev>
+In-Reply-To: <561252@nixpkgs.nixlore.dev>
+References: <561252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561252/commits/74b2f397184f54d90d22ada039fa5e56259da3f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 20af6dcfebe20da52e5696b0b8640af315f86b5a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561252
-base-commit: 1684b85969f43d1cc67d7df55133f0dd71435803
+ pkgs/by-name/pr/prometheus-knot-exporter/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prometheus-knot-exporter/package.nix b/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
+index e988a2ffd33a..b2bdf816640f 100644
+--- a/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-knot-exporter/package.nix
+@@ -7,13 +7,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "knot-exporter";
+-  version = "3.5.5";
++  version = "3.5.6";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     pname = "knot_exporter";
+     inherit version;
+-    hash = "sha256-4V7fIY5qgKFGSKoodRFgP8e0P0DDvsBPBmzP9TdG98A=";
++    hash = "sha256-jCBi/PHMizG/OkwuoCbkud5w+pgGumHwwGd8W5C4zXc=";
+   };
+ 
+   build-system = [
