@@ -1,29 +1,29 @@
 From: "gquetel" <quetel.gregor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.giskard-scan: init at 1.0.0
-Date: Tue, 08 Sep 2026 17:15:28 +0000
-Message-ID: <561333.patch.f3fa35a6e1b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.giskard: init at 3.0.0
+Date: Tue, 08 Sep 2026 17:15:29 +0000
+Message-ID: <561333.patch.18ac646f1673@nixpkgs.nixlore.dev>
 In-Reply-To: <561333@nixpkgs.nixlore.dev>
 References: <561333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561333/commits/f3fa35a6e1b2c2b5f07295eaf430a57612c066b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561333/commits/18ac646f16738a94f9ca085ca1e592b96d904f92
 X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/giskard-scan/default.nix   | 70 +++++++++++++++++++
+ .../python-modules/giskard/default.nix        | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/giskard-scan/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/giskard/default.nix
 
-diff --git a/pkgs/development/python-modules/giskard-scan/default.nix b/pkgs/development/python-modules/giskard-scan/default.nix
+diff --git a/pkgs/development/python-modules/giskard/default.nix b/pkgs/development/python-modules/giskard/default.nix
 new file mode 100644
-index 000000000000..f91ddab088c9
+index 000000000000..53b3eb3e9b56
 --- /dev/null
-+++ b/pkgs/development/python-modules/giskard-scan/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/giskard/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,20 +34,17 @@ index 000000000000..f91ddab088c9
 +  hatchling,
 +
 +  # dependencies
-+  giskard-agents,
 +  giskard-checks,
-+  huggingface-hub,
-+  numpy,
 +
-+  # tests
-+  httpx,
-+  pytest-asyncio,
-+  pytestCheckHook,
++  # optional-dependencies
++  giskard-agents,
++  giskard-llm,
++  giskard-scan,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "giskard-scan";
-+  version = "1.0.0";
++  pname = "giskard";
++  version = "3.0.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
@@ -56,54 +53,48 @@ index 000000000000..f91ddab088c9
 +  src = fetchFromGitHub {
 +    owner = "Giskard-AI";
 +    repo = "giskard-oss";
-+    tag = "giskard-scan/v${finalAttrs.version}";
-+    hash = "sha256-FEMoYUX6boLHpZifHEynHF7QqL/x+PC8BVQYaVYErkc=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-KzvXI5kBQ4bLr64ZsUhYfqQaPer88Oa59IZxy2kXdkI=";
 +  };
-+
-+  # All the giskard libraries are in one repository.
-+  sourceRoot = "${finalAttrs.src.name}/libs/giskard-scan";
 +
 +  build-system = [ hatchling ];
 +
-+  dependencies = [
-+    giskard-agents
-+    giskard-checks
-+    huggingface-hub
-+    numpy
-+  ];
++  dependencies = [ giskard-checks ];
 +
-+  # This package has no extras. The garak and deepteam extras need packages
-+  # that are not in nixpkgs.
++  # The google, regorus, garak, deepteam and aggregate extras are missing.
++  # They need packages that are not in nixpkgs.
++  optional-dependencies = {
++    openai = [ giskard-llm ] ++ giskard-llm.optional-dependencies.openai;
++    anthropic = [ giskard-llm ] ++ giskard-llm.optional-dependencies.anthropic;
++    azure = [ giskard-llm ] ++ giskard-llm.optional-dependencies.azure;
++    litellm = [ giskard-agents ] ++ giskard-agents.optional-dependencies.litellm;
++    scan = [ giskard-scan ];
++  };
 +
-+  nativeCheckInputs = [
-+    httpx
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
++  # This package is placeholder. The code and the tests are in the other
++  # giskard packages.
++  doCheck = false;
 +
-+  # Don't attempt connections during build.
-+  env.DO_NOT_TRACK = "1";
-+
-+  pythonImportsCheck = [ "giskard.scan" ];
++  pythonImportsCheck = [ "giskard.checks" ];
 +
 +  meta = {
-+    description = "Vulnerability scanner for agents with red teaming and prompt injection";
++    description = "Evals, red teaming and test generation for agentic systems";
 +    homepage = "https://github.com/Giskard-AI/giskard-oss";
-+    changelog = "https://github.com/Giskard-AI/giskard-oss/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    changelog = "https://github.com/Giskard-AI/giskard-oss/blob/v${finalAttrs.version}/CHANGELOG.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ gquetel ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7920f372203d..ec81275fcca5 100644
+index ec81275fcca5..e344227f6647 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6847,6 +6847,8 @@ self: super: with self; {
+@@ -6839,6 +6839,8 @@ self: super: with self; {
  
-   giskard-llm = callPackage ../development/python-modules/giskard-llm { };
+   gipc = callPackage ../development/python-modules/gipc { };
  
-+  giskard-scan = callPackage ../development/python-modules/giskard-scan { };
++  giskard = callPackage ../development/python-modules/giskard { };
 +
-   git-annex-adapter = callPackage ../development/python-modules/git-annex-adapter { };
+   giskard-agents = callPackage ../development/python-modules/giskard-agents { };
  
-   git-dummy = callPackage ../development/python-modules/git-dummy { };
+   giskard-checks = callPackage ../development/python-modules/giskard-checks { };
