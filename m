@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer/tools: use channel tarball by default instead of GitHub
-Date: Tue, 08 Sep 2026 14:38:27 +0000
-Message-ID: <560768.r5143141468@nixpkgs.nixlore.dev>
-In-Reply-To: <560768@nixpkgs.nixlore.dev>
-References: <560768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] python3Packages.scikit-build: fix tests with recent cmake
+Date: Tue, 08 Sep 2026 14:54:42 +0000
+Message-ID: <560979.c5587130809@nixpkgs.nixlore.dev>
+In-Reply-To: <560979@nixpkgs.nixlore.dev>
+References: <560979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560768#pullrequestreview-5143141468
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560979#issuecomment-5587130809
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+You fetch a commit which disappeared during a squash-merge, so we'd better fetch https://github.com/scikit-build/scikit-build/commit/c73be45c664349554fcbc5ab3919b74b33c3bc1e instead.
