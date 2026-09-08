@@ -1,50 +1,39 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imnodes: fix version; enable strictDeps, structuredAttrs
-Date: Tue, 08 Sep 2026 00:55:52 +0000
-Message-ID: <561110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imnodes: fix version; enable strictDeps, structuredAttrs
+Date: Tue, 08 Sep 2026 00:55:53 +0000
+Message-ID: <561110.patch.99b9b0fb574d@nixpkgs.nixlore.dev>
+In-Reply-To: <561110@nixpkgs.nixlore.dev>
+References: <561110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561110/commits/99b9b0fb574db72783f7165fc63468da93ebd779
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #541820
-  - [pinned commit](https://github.com/Nelarius/imnodes/commit/b2ec254ce576ac3d42dfb7aef61deadbff8e7211)
-  - [tags](https://github.com/Nelarius/imnodes/tags)
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561110
-base-commit: cd4578ac641febce7f619649a0ffe0d4b4383466
+ pkgs/by-name/im/imnodes/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/im/imnodes/package.nix b/pkgs/by-name/im/imnodes/package.nix
+index f00f17e82fc4..9d806d67eed2 100644
+--- a/pkgs/by-name/im/imnodes/package.nix
++++ b/pkgs/by-name/im/imnodes/package.nix
+@@ -13,12 +13,15 @@
+ 
+ stdenv.mkDerivation {
+   pname = "imnodes";
+-  version = "unstable-2025-06-25";
++  version = "0.5-unstable-2025-06-25";
+   outputs = [
+     "out"
+     "dev"
+   ];
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "Nelarius";
+     repo = "imnodes";
