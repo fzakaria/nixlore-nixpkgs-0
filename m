@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij[-unwrapped]: 0.45.0 -> 0.45.1
-Date: Tue, 08 Sep 2026 08:25:56 +0000
-Message-ID: <557803.c5581763401@nixpkgs.nixlore.dev>
-In-Reply-To: <557803@nixpkgs.nixlore.dev>
-References: <557803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
+Date: Tue, 08 Sep 2026 11:03:07 +0000
+Message-ID: <557896.rc3957195586@nixpkgs.nixlore.dev>
+In-Reply-To: <557896.rc3952820721@nixpkgs.nixlore.dev>
+References: <557896@nixpkgs.nixlore.dev> <557896.rc3952820721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557803#issuecomment-5581763401
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r3957195586
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-driver/patches/0003-Search-PATH-for-subcommands.patch b/pkgs/development/compilers/swift/by-name/sw/swift-driver/patches/0003-Search-PATH-for-subcommands.patch
+> @@ -0,0 +1,57 @@
+> [...]
+> + import var TSCBasic.localFileSystem
+> +@@ -121,14 +123,21 @@ do {
+> +   if case .subcommand(let subcommand) = mode {
+> +     // We are running as a subcommand, try to find the subcommand adjacent to the executable we are running as.
+> +     // If we didn't find the tool there, let the OS search for it.
+> +-    let subcommandPath: AbsolutePath?
+> +-    if let executablePath = Process.findExecutable(CommandLine.arguments[0]) {
+> ++    let executablePath = try Process.findExecutable(subcommand).map {
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-557803-to-release-26.05 origin/release-26.05
-cd .worktree/backport-557803-to-release-26.05
-git switch --create backport-557803-to-release-26.05
-git cherry-pick -x 3b633fee10274c41cfff11c15c49e51ac97d195e
-```
+It was a bug in my patch, which inverted the logic of the (buggy?) behavior in swift-driver. I’ve added passthru tests for both this and finding the command in `PATH` and fixed the patch.
