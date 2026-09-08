@@ -1,89 +1,43 @@
-From: "Lin Jian" <me@linj.tech>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs.pkgs.project-nix-store: init at 0.11.0
-Date: Tue, 08 Sep 2026 15:42:22 +0000
-Message-ID: <561308.patch.ef279a9580c0@nixpkgs.nixlore.dev>
-In-Reply-To: <561308@nixpkgs.nixlore.dev>
-References: <561308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mistral-rs: 0.9.2 -> 0.9.3
+Date: Tue, 08 Sep 2026 15:44:42 +0000
+Message-ID: <561203.c5587867079@nixpkgs.nixlore.dev>
+In-Reply-To: <561203@nixpkgs.nixlore.dev>
+References: <561203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561308/commits/ef279a9580c07976627de0008fd963f8e257a75c
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561203#issuecomment-5587867079
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Project backend for Nix-like store
+## `nixpkgs-review` result
 
-- https://elpa.nongnu.org/nongnu/project-nix-store.html
-- https://github.com/jian-lin/project-nix-store
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit d0cf177a5be5df6bdd84996025c8b466aa88d8b5)
+Command: `nixpkgs-review pr 561203 --package mistral-rs.tests --package mistral-rs`
+Commit: `418d43a777984d79127b4f054772356483842cda`
+
 ---
- .../elisp-packages/nongnu-devel-generated.nix | 21 +++++++++++++++++++
- .../emacs/elisp-packages/nongnu-generated.nix | 21 +++++++++++++++++++
- 2 files changed, 42 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
-index f870cacfbf89..d6efbec6b17c 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
-@@ -4556,6 +4556,27 @@
-       };
-     }
-   ) { };
-+  project-nix-store = callPackage (
-+    {
-+      elpaBuild,
-+      fetchurl,
-+      lib,
-+    }:
-+    elpaBuild {
-+      pname = "project-nix-store";
-+      ename = "project-nix-store";
-+      version = "0.11.0.0.20260907.0";
-+      src = fetchurl {
-+        url = "https://elpa.nongnu.org/nongnu-devel/project-nix-store-0.11.0.0.20260907.0.tar";
-+        sha256 = "05mzkzwb45s5ls7b6jac7pnp9q6icrhi3cngkqd70rskphn8vfyb";
-+      };
-+      packageRequires = [ ];
-+      meta = {
-+        homepage = "https://elpa.nongnu.org/nongnu-devel/project-nix-store.html";
-+        license = lib.licenses.free;
-+      };
-+    }
-+  ) { };
-   projectile = callPackage (
-     {
-       compat,
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-index e5dfa1df3392..0e05c0d2bf3e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
-@@ -4578,6 +4578,27 @@
-       };
-     }
-   ) { };
-+  project-nix-store = callPackage (
-+    {
-+      elpaBuild,
-+      fetchurl,
-+      lib,
-+    }:
-+    elpaBuild {
-+      pname = "project-nix-store";
-+      ename = "project-nix-store";
-+      version = "0.11.0";
-+      src = fetchurl {
-+        url = "https://elpa.nongnu.org/nongnu/project-nix-store-0.11.0.tar";
-+        sha256 = "1f3xsmxfppg5z23pkl1wids359ivhsqlzs6p4s3vaaclxrwrq6kf";
-+      };
-+      packageRequires = [ ];
-+      meta = {
-+        homepage = "https://elpa.nongnu.org/nongnu/project-nix-store.html";
-+        license = lib.licenses.free;
-+      };
-+    }
-+  ) { };
-   projectile = callPackage (
-     {
-       elpaBuild,
+  :white_check_mark: 2 packages built:
+
+- mistral-rs
+- mistral-rs.tests.withCuda
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mistral-rs
+- mistral-rs.tests.withCuda
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- mistral-rs
