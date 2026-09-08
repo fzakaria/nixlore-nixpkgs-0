@@ -1,413 +1,51 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "CrashAndSideburns" <CrashAndSideburns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python314Packages.python-debian: 1.1.0 -> 1.1.1
-Date: Tue, 08 Sep 2026 03:12:09 +0000
-Message-ID: <561081.c5578532006@nixpkgs.nixlore.dev>
-In-Reply-To: <561081@nixpkgs.nixlore.dev>
-References: <561081@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gliver: init at 0.0.3
+Date: Tue, 08 Sep 2026 03:12:54 +0000
+Message-ID: <561133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561081#issuecomment-5578532006
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561133
+X-GitHub-Login: CrashAndSideburns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+This commit adds a package for [`gliver`](https://codeberg.org/ebeem/gliver), a new Wayland window manager based on River written in Guile scheme.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+## Things done
 
-Command: `nixpkgs-review pr 561081`
-Commit: [`a84b86ce1966ea306f230adac5371812784e1c3c`](https://github.com/NixOS/nixpkgs/commit/a84b86ce1966ea306f230adac5371812784e1c3c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a84b86ce1966ea306f230adac5371812784e1c3c..pull/561081/head))
-Merge: [`85a7ddd6dbd6213e73d7673d0555f0d641d31a81`](https://github.com/NixOS/nixpkgs/commit/85a7ddd6dbd6213e73d7673d0555f0d641d31a81)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/34169371276/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-:white_check_mark: 167 packages built:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-- amberol
-- ayatana-indicator-bluetooth
-- ayatana-indicator-datetime
-- ayatana-indicator-display
-- ayatana-indicator-power
-- ayatana-indicator-session
-- ayatana-indicator-sound
-- debian-devscripts
-- diffoscope
-- diffoscopeMinimal
-- dput-ng
-- git-buildpackage
-- libayatana-common
-- lomiri-qt6.lomiri-app-launch
-- lomiri-qt6.lomiri-content-hub
-- lomiri-qt6.lomiri-url-dispatcher
-- lomiri-qt6.morph-browser
-- lomiri.libusermetrics
-- lomiri.lomiri
-- lomiri.lomiri-app-launch
-- lomiri.lomiri-calendar-app
-- lomiri.lomiri-camera-app
-- lomiri.lomiri-clock-app
-- lomiri.lomiri-content-hub
-- lomiri.lomiri-docviewer-app
-- lomiri.lomiri-filemanager-app
-- lomiri.lomiri-gallery-app
-- lomiri.lomiri-indicator-datetime
-- lomiri.lomiri-indicator-network
-- lomiri.lomiri-mediaplayer-app
-- lomiri.lomiri-music-app
-- lomiri.lomiri-push-qml
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-telephony-service
-- lomiri.lomiri-url-dispatcher
-- lomiri.qtmir
-- lomiri.teleports
-- python313Packages.python-debian
-- python313Packages.reuse
-- python314Packages.python-debian
-- python314Packages.reuse
-- reuse
-- sbomnix
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.hardeningFlags-clang.allExplicitDisabledBindNow
-- tests.hardeningFlags-clang.allExplicitDisabledFortify
-- tests.hardeningFlags-clang.allExplicitDisabledStackClashProtection
-- tests.hardeningFlags-clang.allExplicitDisabledStackProtector
-- tests.hardeningFlags-clang.bindNowExplicitDisabled
-- tests.hardeningFlags-clang.bindNowExplicitEnabled
-- tests.hardeningFlags-clang.fortify1ExplicitDisabledCmdlineEnabled
-- tests.hardeningFlags-clang.fortify1ExplicitEnabledCmdlineDisabled
-- tests.hardeningFlags-clang.fortify3EnabledEnvEnablesFortify1
-- tests.hardeningFlags-clang.fortify3ExplicitDisabled
-- tests.hardeningFlags-clang.fortify3ExplicitDisabledDoesntDisableFortify
-- tests.hardeningFlags-clang.fortify3StdenvUnsupp
-- tests.hardeningFlags-clang.fortify3StdenvUnsuppDoesntUnsuppFortify1
-- tests.hardeningFlags-clang.fortifyEnabledEnvDoesntEnableFortify3
-- tests.hardeningFlags-clang.fortifyExplicitDisabled
-- tests.hardeningFlags-clang.fortifyExplicitDisabledDisablesFortify3
-- tests.hardeningFlags-clang.fortifyExplicitEnabled
-- tests.hardeningFlags-clang.fortifyStdenvUnsupp
-- tests.hardeningFlags-clang.fortifyStdenvUnsuppUnsupportsFortify3
-- tests.hardeningFlags-clang.pieAlwaysEnabled
-- tests.hardeningFlags-clang.relROExplicitEnabled
-- tests.hardeningFlags-clang.sfa1EnabledEnvDoesntEnableSfa3
-- tests.hardeningFlags-clang.sfa1StdenvUnsupp
-- tests.hardeningFlags-clang.sfa1StdenvUnsuppUnsupportsSfa3
-- tests.hardeningFlags-clang.sfa1explicitDisabled
-- tests.hardeningFlags-clang.sfa1explicitDisabledDisablesSfa3
-- tests.hardeningFlags-clang.sfa1explicitEnabled
-- tests.hardeningFlags-clang.sfa1explicitEnabledDoesntProtectDefLen1
-- tests.hardeningFlags-clang.sfa3EnabledEnvEnablesSfa1
-- tests.hardeningFlags-clang.sfa3StdenvUnsupp
-- tests.hardeningFlags-clang.sfa3StdenvUnsuppDoesntUnsuppSfa1
-- tests.hardeningFlags-clang.sfa3explicitDisabledDoesntDisableSfa1
-- tests.hardeningFlags-clang.sfa3explicitEnabledDoesntProtectCorrectFlex
-- tests.hardeningFlags-clang.sfa3explicitEnabledProtectsDefLen1
-- tests.hardeningFlags-clang.stackClashProtectionExplicitDisabled
-- tests.hardeningFlags-clang.stackClashProtectionStdenvUnsupp
-- tests.hardeningFlags-clang.stackProtectorExplicitDisabled
-- tests.hardeningFlags-clang.stackProtectorExplicitEnabled
-- tests.hardeningFlags-clang.stackProtectorRedisabledEnv
-- tests.hardeningFlags-clang.stackProtectorReenabledEnv
-- tests.hardeningFlags-clang.stackProtectorReenabledFromAllEnv
-- tests.hardeningFlags-clang.stackProtectorStdenvUnsupp
-- tests.hardeningFlags-clang.stackProtectorUnsupportedEnabledEnv
-- tests.hardeningFlags.allExplicitDisabledBindNow (tests.hardeningFlags-gcc.allExplicitDisabledBindNow)
-- tests.hardeningFlags.allExplicitDisabledFortify (tests.hardeningFlags-gcc.allExplicitDisabledFortify)
-- tests.hardeningFlags.allExplicitDisabledStackClashProtection (tests.hardeningFlags-gcc.allExplicitDisabledStackClashProtection)
-- tests.hardeningFlags.allExplicitDisabledStackProtector (tests.hardeningFlags-gcc.allExplicitDisabledStackProtector)
-- tests.hardeningFlags.bindNowExplicitDisabled (tests.hardeningFlags-gcc.bindNowExplicitDisabled)
-- tests.hardeningFlags.bindNowExplicitEnabled (tests.hardeningFlags-gcc.bindNowExplicitEnabled)
-- tests.hardeningFlags.fortify1ExplicitDisabledCmdlineEnabled (tests.hardeningFlags-gcc.fortify1ExplicitDisabledCmdlineEnabled)
-- tests.hardeningFlags.fortify1ExplicitEnabledCmdlineDisabled (tests.hardeningFlags-gcc.fortify1ExplicitEnabledCmdlineDisabled)
-- tests.hardeningFlags.fortify3EnabledEnvEnablesFortify1 (tests.hardeningFlags-gcc.fortify3EnabledEnvEnablesFortify1)
-- tests.hardeningFlags.fortify3ExplicitDisabled (tests.hardeningFlags-gcc.fortify3ExplicitDisabled)
-- tests.hardeningFlags.fortify3ExplicitDisabledDoesntDisableFortify (tests.hardeningFlags-gcc.fortify3ExplicitDisabledDoesntDisableFortify)
-- tests.hardeningFlags.fortify3ExplicitEnabled (tests.hardeningFlags-gcc.fortify3ExplicitEnabled)
-- tests.hardeningFlags.fortify3StdenvUnsupp (tests.hardeningFlags-gcc.fortify3StdenvUnsupp)
-- tests.hardeningFlags.fortify3StdenvUnsuppDoesntUnsuppFortify1 (tests.hardeningFlags-gcc.fortify3StdenvUnsuppDoesntUnsuppFortify1)
-- tests.hardeningFlags.fortifyEnabledEnvDoesntEnableFortify3 (tests.hardeningFlags-gcc.fortifyEnabledEnvDoesntEnableFortify3)
-- tests.hardeningFlags.fortifyExplicitDisabled (tests.hardeningFlags-gcc.fortifyExplicitDisabled)
-- tests.hardeningFlags.fortifyExplicitDisabledDisablesFortify3 (tests.hardeningFlags-gcc.fortifyExplicitDisabledDisablesFortify3)
-- tests.hardeningFlags.fortifyExplicitEnabled (tests.hardeningFlags-gcc.fortifyExplicitEnabled)
-- tests.hardeningFlags.fortifyStdenvUnsupp (tests.hardeningFlags-gcc.fortifyStdenvUnsupp)
-- tests.hardeningFlags.fortifyStdenvUnsuppUnsupportsFortify3 (tests.hardeningFlags-gcc.fortifyStdenvUnsuppUnsupportsFortify3)
-- tests.hardeningFlags.pieAlwaysEnabled (tests.hardeningFlags-gcc.pieAlwaysEnabled)
-- tests.hardeningFlags.relROExplicitEnabled (tests.hardeningFlags-gcc.relROExplicitEnabled)
-- tests.hardeningFlags.sfa1EnabledEnvDoesntEnableSfa3 (tests.hardeningFlags-gcc.sfa1EnabledEnvDoesntEnableSfa3)
-- tests.hardeningFlags.sfa1StdenvUnsupp (tests.hardeningFlags-gcc.sfa1StdenvUnsupp)
-- tests.hardeningFlags.sfa1StdenvUnsuppUnsupportsSfa3 (tests.hardeningFlags-gcc.sfa1StdenvUnsuppUnsupportsSfa3)
-- tests.hardeningFlags.sfa1explicitDisabled (tests.hardeningFlags-gcc.sfa1explicitDisabled)
-- tests.hardeningFlags.sfa1explicitDisabledDisablesSfa3 (tests.hardeningFlags-gcc.sfa1explicitDisabledDisablesSfa3)
-- tests.hardeningFlags.sfa1explicitEnabled (tests.hardeningFlags-gcc.sfa1explicitEnabled)
-- tests.hardeningFlags.sfa1explicitEnabledDoesntProtectDefLen1 (tests.hardeningFlags-gcc.sfa1explicitEnabledDoesntProtectDefLen1)
-- tests.hardeningFlags.sfa3EnabledEnvEnablesSfa1 (tests.hardeningFlags-gcc.sfa3EnabledEnvEnablesSfa1)
-- tests.hardeningFlags.sfa3StdenvUnsupp (tests.hardeningFlags-gcc.sfa3StdenvUnsupp)
-- tests.hardeningFlags.sfa3StdenvUnsuppDoesntUnsuppSfa1 (tests.hardeningFlags-gcc.sfa3StdenvUnsuppDoesntUnsuppSfa1)
-- tests.hardeningFlags.sfa3explicitDisabledDoesntDisableSfa1 (tests.hardeningFlags-gcc.sfa3explicitDisabledDoesntDisableSfa1)
-- tests.hardeningFlags.sfa3explicitEnabledDoesntProtectCorrectFlex (tests.hardeningFlags-gcc.sfa3explicitEnabledDoesntProtectCorrectFlex)
-- tests.hardeningFlags.sfa3explicitEnabledProtectsDefLen1 (tests.hardeningFlags-gcc.sfa3explicitEnabledProtectsDefLen1)
-- tests.hardeningFlags.stackClashProtectionExplicitDisabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitDisabled)
-- tests.hardeningFlags.stackClashProtectionExplicitEnabled (tests.hardeningFlags-gcc.stackClashProtectionExplicitEnabled)
-- tests.hardeningFlags.stackClashProtectionStdenvUnsupp (tests.hardeningFlags-gcc.stackClashProtectionStdenvUnsupp)
-- tests.hardeningFlags.stackProtectorExplicitDisabled (tests.hardeningFlags-gcc.stackProtectorExplicitDisabled)
-- tests.hardeningFlags.stackProtectorExplicitEnabled (tests.hardeningFlags-gcc.stackProtectorExplicitEnabled)
-- tests.hardeningFlags.stackProtectorRedisabledEnv (tests.hardeningFlags-gcc.stackProtectorRedisabledEnv)
-- tests.hardeningFlags.stackProtectorReenabledEnv (tests.hardeningFlags-gcc.stackProtectorReenabledEnv)
-- tests.hardeningFlags.stackProtectorReenabledFromAllEnv (tests.hardeningFlags-gcc.stackProtectorReenabledFromAllEnv)
-- tests.hardeningFlags.stackProtectorStdenvUnsupp (tests.hardeningFlags-gcc.stackProtectorStdenvUnsupp)
-- tests.hardeningFlags.stackProtectorUnsupportedEnabledEnv (tests.hardeningFlags-gcc.stackProtectorUnsupportedEnabledEnv)
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
-- ubports-click
+This is my first PR, sorry if there are any issues!
 
 ---
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- lomiri.lomiri-mediaplayer-app
-:white_check_mark: 159 packages built:
-
-- amberol
-- ayatana-indicator-bluetooth
-- ayatana-indicator-datetime
-- ayatana-indicator-display
-- ayatana-indicator-power
-- ayatana-indicator-session
-- ayatana-indicator-sound
-- debian-devscripts
-- diffoscope
-- diffoscopeMinimal
-- dput-ng
-- git-buildpackage
-- libayatana-common
-- lomiri-qt6.lomiri-app-launch
-- lomiri-qt6.lomiri-content-hub
-- lomiri-qt6.lomiri-url-dispatcher
-- lomiri-qt6.morph-browser
-- lomiri.libusermetrics
-- lomiri.lomiri
-- lomiri.lomiri-app-launch
-- lomiri.lomiri-calendar-app
-- lomiri.lomiri-camera-app
-- lomiri.lomiri-clock-app
-- lomiri.lomiri-content-hub
-- lomiri.lomiri-docviewer-app
-- lomiri.lomiri-filemanager-app
-- lomiri.lomiri-gallery-app
-- lomiri.lomiri-indicator-datetime
-- lomiri.lomiri-indicator-network
-- lomiri.lomiri-music-app
-- lomiri.lomiri-push-qml
-- lomiri.lomiri-session
-- lomiri.lomiri-system-settings
-- lomiri.lomiri-system-settings-unwrapped
-- lomiri.lomiri-telephony-service
-- lomiri.lomiri-url-dispatcher
-- lomiri.qtmir
-- lomiri.teleports
-- python313Packages.python-debian
-- python313Packages.reuse
-- python314Packages.python-debian
-- python314Packages.reuse
-- reuse
-- sbomnix
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.hardeningFlags-clang.allExplicitDisabledBindNow
-- tests.hardeningFlags-clang.allExplicitDisabledFortify
-- tests.hardeningFlags-clang.allExplicitDisabledStackProtector
-- tests.hardeningFlags-clang.bindNowExplicitDisabled
-- tests.hardeningFlags-clang.bindNowExplicitEnabled
-- tests.hardeningFlags-clang.fortify1ExplicitDisabledCmdlineEnabled
-- tests.hardeningFlags-clang.fortify1ExplicitEnabledCmdlineDisabled
-- tests.hardeningFlags-clang.fortify3EnabledEnvEnablesFortify1
-- tests.hardeningFlags-clang.fortify3ExplicitDisabled
-- tests.hardeningFlags-clang.fortify3ExplicitDisabledDoesntDisableFortify
-- tests.hardeningFlags-clang.fortify3StdenvUnsupp
-- tests.hardeningFlags-clang.fortify3StdenvUnsuppDoesntUnsuppFortify1
-- tests.hardeningFlags-clang.fortifyEnabledEnvDoesntEnableFortify3
-- tests.hardeningFlags-clang.fortifyExplicitDisabled
-- tests.hardeningFlags-clang.fortifyExplicitDisabledDisablesFortify3
-- tests.hardeningFlags-clang.fortifyExplicitEnabled
-- tests.hardeningFlags-clang.fortifyStdenvUnsupp
-- tests.hardeningFlags-clang.fortifyStdenvUnsuppUnsupportsFortify3
-- tests.hardeningFlags-clang.pieAlwaysEnabled
-- tests.hardeningFlags-clang.relROExplicitEnabled
-- tests.hardeningFlags-clang.sfa1EnabledEnvDoesntEnableSfa3
-- tests.hardeningFlags-clang.sfa1StdenvUnsupp
-- tests.hardeningFlags-clang.sfa1StdenvUnsuppUnsupportsSfa3
-- tests.hardeningFlags-clang.sfa1explicitDisabled
-- tests.hardeningFlags-clang.sfa1explicitDisabledDisablesSfa3
-- tests.hardeningFlags-clang.sfa1explicitEnabled
-- tests.hardeningFlags-clang.sfa1explicitEnabledDoesntProtectDefLen1
-- tests.hardeningFlags-clang.sfa3EnabledEnvEnablesSfa1
-- tests.hardeningFlags-clang.sfa3StdenvUnsupp
-- tests.hardeningFlags-clang.sfa3StdenvUnsuppDoesntUnsuppSfa1
-- tests.hardeningFlags-clang.sfa3explicitDisabledDoesntDisableSfa1
-- tests.hardeningFlags-clang.sfa3explicitEnabledDoesntProtectCorrectFlex
-- tests.hardeningFlags-clang.sfa3explicitEnabledProtectsDefLen1
-- tests.hardeningFlags-clang.stackProtectorExplicitDisabled
-- tests.hardeningFlags-clang.stackProtectorExplicitEnabled
-- tests.hardeningFlags-clang.stackProtectorRedisabledEnv
-- tests.hardeningFlags-clang.stackProtectorReenabledEnv
-- tests.hardeningFlags-clang.stackProtectorReenabledFromAllEnv
-- tests.hardeningFlags-clang.stackProtectorStdenvUnsupp
-- tests.hardeningFlags-clang.stackProtectorUnsupportedEnabledEnv
-- tests.hardeningFlags.allExplicitDisabledBindNow (tests.hardeningFlags-gcc.allExplicitDisabledBindNow)
-- tests.hardeningFlags.allExplicitDisabledFortify (tests.hardeningFlags-gcc.allExplicitDisabledFortify)
-- tests.hardeningFlags.allExplicitDisabledStackProtector (tests.hardeningFlags-gcc.allExplicitDisabledStackProtector)
-- tests.hardeningFlags.bindNowExplicitDisabled (tests.hardeningFlags-gcc.bindNowExplicitDisabled)
-- tests.hardeningFlags.bindNowExplicitEnabled (tests.hardeningFlags-gcc.bindNowExplicitEnabled)
-- tests.hardeningFlags.fortify1ExplicitDisabledCmdlineEnabled (tests.hardeningFlags-gcc.fortify1ExplicitDisabledCmdlineEnabled)
-- tests.hardeningFlags.fortify1ExplicitEnabledCmdlineDisabled (tests.hardeningFlags-gcc.fortify1ExplicitEnabledCmdlineDisabled)
-- tests.hardeningFlags.fortify3EnabledEnvEnablesFortify1 (tests.hardeningFlags-gcc.fortify3EnabledEnvEnablesFortify1)
-- tests.hardeningFlags.fortify3ExplicitDisabled (tests.hardeningFlags-gcc.fortify3ExplicitDisabled)
-- tests.hardeningFlags.fortify3ExplicitDisabledDoesntDisableFortify (tests.hardeningFlags-gcc.fortify3ExplicitDisabledDoesntDisableFortify)
-- tests.hardeningFlags.fortify3ExplicitEnabled (tests.hardeningFlags-gcc.fortify3ExplicitEnabled)
-- tests.hardeningFlags.fortify3StdenvUnsupp (tests.hardeningFlags-gcc.fortify3StdenvUnsupp)
-- tests.hardeningFlags.fortify3StdenvUnsuppDoesntUnsuppFortify1 (tests.hardeningFlags-gcc.fortify3StdenvUnsuppDoesntUnsuppFortify1)
-- tests.hardeningFlags.fortifyEnabledEnvDoesntEnableFortify3 (tests.hardeningFlags-gcc.fortifyEnabledEnvDoesntEnableFortify3)
-- tests.hardeningFlags.fortifyExplicitDisabled (tests.hardeningFlags-gcc.fortifyExplicitDisabled)
-- tests.hardeningFlags.fortifyExplicitDisabledDisablesFortify3 (tests.hardeningFlags-gcc.fortifyExplicitDisabledDisablesFortify3)
-- tests.hardeningFlags.fortifyExplicitEnabled (tests.hardeningFlags-gcc.fortifyExplicitEnabled)
-- tests.hardeningFlags.fortifyStdenvUnsupp (tests.hardeningFlags-gcc.fortifyStdenvUnsupp)
-- tests.hardeningFlags.fortifyStdenvUnsuppUnsupportsFortify3 (tests.hardeningFlags-gcc.fortifyStdenvUnsuppUnsupportsFortify3)
-- tests.hardeningFlags.pieAlwaysEnabled (tests.hardeningFlags-gcc.pieAlwaysEnabled)
-- tests.hardeningFlags.relROExplicitEnabled (tests.hardeningFlags-gcc.relROExplicitEnabled)
-- tests.hardeningFlags.sfa1EnabledEnvDoesntEnableSfa3 (tests.hardeningFlags-gcc.sfa1EnabledEnvDoesntEnableSfa3)
-- tests.hardeningFlags.sfa1StdenvUnsupp (tests.hardeningFlags-gcc.sfa1StdenvUnsupp)
-- tests.hardeningFlags.sfa1StdenvUnsuppUnsupportsSfa3 (tests.hardeningFlags-gcc.sfa1StdenvUnsuppUnsupportsSfa3)
-- tests.hardeningFlags.sfa1explicitDisabled (tests.hardeningFlags-gcc.sfa1explicitDisabled)
-- tests.hardeningFlags.sfa1explicitDisabledDisablesSfa3 (tests.hardeningFlags-gcc.sfa1explicitDisabledDisablesSfa3)
-- tests.hardeningFlags.sfa1explicitEnabled (tests.hardeningFlags-gcc.sfa1explicitEnabled)
-- tests.hardeningFlags.sfa1explicitEnabledDoesntProtectDefLen1 (tests.hardeningFlags-gcc.sfa1explicitEnabledDoesntProtectDefLen1)
-- tests.hardeningFlags.sfa3EnabledEnvEnablesSfa1 (tests.hardeningFlags-gcc.sfa3EnabledEnvEnablesSfa1)
-- tests.hardeningFlags.sfa3StdenvUnsupp (tests.hardeningFlags-gcc.sfa3StdenvUnsupp)
-- tests.hardeningFlags.sfa3StdenvUnsuppDoesntUnsuppSfa1 (tests.hardeningFlags-gcc.sfa3StdenvUnsuppDoesntUnsuppSfa1)
-- tests.hardeningFlags.sfa3explicitDisabledDoesntDisableSfa1 (tests.hardeningFlags-gcc.sfa3explicitDisabledDoesntDisableSfa1)
-- tests.hardeningFlags.sfa3explicitEnabledDoesntProtectCorrectFlex (tests.hardeningFlags-gcc.sfa3explicitEnabledDoesntProtectCorrectFlex)
-- tests.hardeningFlags.sfa3explicitEnabledProtectsDefLen1 (tests.hardeningFlags-gcc.sfa3explicitEnabledProtectsDefLen1)
-- tests.hardeningFlags.stackProtectorExplicitDisabled (tests.hardeningFlags-gcc.stackProtectorExplicitDisabled)
-- tests.hardeningFlags.stackProtectorExplicitEnabled (tests.hardeningFlags-gcc.stackProtectorExplicitEnabled)
-- tests.hardeningFlags.stackProtectorRedisabledEnv (tests.hardeningFlags-gcc.stackProtectorRedisabledEnv)
-- tests.hardeningFlags.stackProtectorReenabledEnv (tests.hardeningFlags-gcc.stackProtectorReenabledEnv)
-- tests.hardeningFlags.stackProtectorReenabledFromAllEnv (tests.hardeningFlags-gcc.stackProtectorReenabledFromAllEnv)
-- tests.hardeningFlags.stackProtectorStdenvUnsupp (tests.hardeningFlags-gcc.stackProtectorStdenvUnsupp)
-- tests.hardeningFlags.stackProtectorUnsupportedEnabledEnv (tests.hardeningFlags-gcc.stackProtectorUnsupportedEnabledEnv)
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
-- ubports-click
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 41 packages built:
-
-- diffoscope
-- diffoscopeMinimal
-- python313Packages.python-debian
-- python313Packages.reuse
-- python314Packages.python-debian
-- python314Packages.reuse
-- reuse
-- sbomnix
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.replaceVars.replaceVars.succeeds
-- tests.replaceVars.replaceVars.succeeds-with-exemption
-- tests.replaceVars.replaceVarsWith.succeeds
-- tests.replaceVars.replaceVarsWith.succeeds-with-exemption
-- tests.substitute.legacySingleArg
-- tests.substitute.legacySingleReplace
-- tests.substitute.legacyString
-- tests.substitute.legacyVar
-- tests.substitute.substitutions
-- tests.testers.testEqualContents.emptyFileAndDir
-- tests.testers.testEqualContents.equalDir
-- tests.testers.testEqualContents.equalExe
-- tests.testers.testEqualContents.fileDiff
-- tests.testers.testEqualContents.fileMissing
-- tests.testers.testEqualContents.nonExistentPath
-- tests.testers.testEqualContents.unequalExe
-- tests.testers.testEqualContents.unequalExeInDir
-- tests.trivial-builders.symlinkJoin.symlinkJoin
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-missing
-- tests.trivial-builders.symlinkJoin.symlinkJoin-strip-paths-skip-not-directories
-- tests.trivial-builders.symlinkJoin.symlinkJoin-structured-attrs
-- tests.writers.data.json
-- tests.writers.data.toml
-- tests.writers.data.yaml
+GitHub: https://github.com/NixOS/nixpkgs/pull/561133
+base-commit: e3199ba0c3ad62e405263eedb11982590a872c45
