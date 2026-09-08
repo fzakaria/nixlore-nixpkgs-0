@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cxxheaderparser: 1.9.2 -> 2.0.1
-Date: Tue, 08 Sep 2026 07:55:47 +0000
-Message-ID: <561179.patch.d99d56b2459e@nixpkgs.nixlore.dev>
-In-Reply-To: <561179@nixpkgs.nixlore.dev>
-References: <561179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerva: 1.69.5 -> 1.69.6
+Date: Tue, 08 Sep 2026 07:59:08 +0000
+Message-ID: <561176.c5581425109@nixpkgs.nixlore.dev>
+In-Reply-To: <561176@nixpkgs.nixlore.dev>
+References: <561176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561179/commits/d99d56b2459ebb8be0204953ee7254de6a6bedf6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561176#issuecomment-5581425109
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cxxheaderparser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cxxheaderparser/default.nix b/pkgs/development/python-modules/cxxheaderparser/default.nix
-index f75361131a64..aab7e6ed6b43 100644
---- a/pkgs/development/python-modules/cxxheaderparser/default.nix
-+++ b/pkgs/development/python-modules/cxxheaderparser/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage rec {
-   pname = "cxxheaderparser";
--  version = "1.9.2";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "robotpy";
-     repo = "cxxheaderparser";
-     tag = version;
--    hash = "sha256-IOruSQoBw/uREnFSx09BIAavt7xM4AWW19cOgLGr/Hw=";
-+    hash = "sha256-YF7ImKD+QsGb6IxntySHSYQafrDJw9fFD5TwShs5Q18=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
+
+Command: `nixpkgs-review pr 561176`
+Commit: [`a44dfecfdbe266c95aeb21980150e5bbaa280b53`](https://github.com/NixOS/nixpkgs/commit/a44dfecfdbe266c95aeb21980150e5bbaa280b53) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a44dfecfdbe266c95aeb21980150e5bbaa280b53..pull/561176/head))
+Merge: [`1ce3defb6d7c42a5780aca0154175b0ecf0e6e5a`](https://github.com/NixOS/nixpkgs/commit/1ce3defb6d7c42a5780aca0154175b0ecf0e6e5a)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/34201632057/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerva
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nerva
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nerva
