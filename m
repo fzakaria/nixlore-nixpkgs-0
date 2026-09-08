@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.opera: 0-unstable-2026-08-04 -> 0-unstable-2026-08-21
-Date: Tue, 08 Sep 2026 23:38:43 +0000
-Message-ID: <561455.c5593421000@nixpkgs.nixlore.dev>
-In-Reply-To: <561455@nixpkgs.nixlore.dev>
-References: <561455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.dosbox: 0-unstable-2026-04-20 -> 0-unstable-2026-09-05
+Date: Tue, 08 Sep 2026 23:42:17 +0000
+Message-ID: <561409.c5593461970@nixpkgs.nixlore.dev>
+In-Reply-To: <561409@nixpkgs.nixlore.dev>
+References: <561409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561455#issuecomment-5593421000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561409#issuecomment-5593461970
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
