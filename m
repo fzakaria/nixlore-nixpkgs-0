@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wappalyzergo: 0.2.95 -> 0.3.0
-Date: Tue, 08 Sep 2026 07:37:58 +0000
-Message-ID: <560944.merged.1788853078@nixpkgs.nixlore.dev>
-In-Reply-To: <560944@nixpkgs.nixlore.dev>
-References: <560944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceres-solver: cleanup, fix cuda build
+Date: Tue, 08 Sep 2026 07:38:41 +0000
+Message-ID: <561033.r5138730605@nixpkgs.nixlore.dev>
+In-Reply-To: <561033@nixpkgs.nixlore.dev>
+References: <561033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560944
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561033#pullrequestreview-5138730605
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eb77c6b19b054854590417fdadc1d570df39a09.
+Approved.
+
+Reviewed-by: joe-saronic <joe-saronic@users.noreply.github.com>
