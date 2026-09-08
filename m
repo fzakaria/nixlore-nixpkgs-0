@@ -1,56 +1,99 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "Angel J" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] t3code: 0.0.38 -> 0.0.40
-Date: Tue, 08 Sep 2026 01:25:38 +0000
-Message-ID: <561115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] t3code: 0.0.38 -> 0.0.40
+Date: Tue, 08 Sep 2026 01:25:39 +0000
+Message-ID: <561115.patch.bf43f029d10d@nixpkgs.nixlore.dev>
+In-Reply-To: <561115@nixpkgs.nixlore.dev>
+References: <561115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561115/commits/bf43f029d10dc84e3795750eecbf3d1970ebac26
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog
-https://github.com/pingdotgg/t3code/releases/tag/v0.0.39
-https://github.com/pingdotgg/t3code/releases/tag/v0.0.40
-
-Diff
-https://github.com/pingdotgg/t3code/compare/v0.0.38...v0.0.40
-
-Close https://github.com/NixOS/nixpkgs/issues/561064
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Cursor (GPT-5.6 Sol)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561115
-base-commit: 13f43fb584418ca5df90230392620e613bafd173
+ pkgs/by-name/t3/t3code/unwrapped.nix | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
+index 0d1d7a918d8e..cc16e960801f 100644
+--- a/pkgs/by-name/t3/t3code/unwrapped.nix
++++ b/pkgs/by-name/t3/t3code/unwrapped.nix
+@@ -6,11 +6,13 @@
+   installShellFiles,
+   lib,
+   libicns,
++  libsecret,
+   makeBinaryWrapper,
+   makeDesktopItem,
+   nix-update-script,
+   node-gyp,
+   nodejs,
++  pkg-config,
+   python3,
+   stdenv,
+   writeDarwinBundle,
+@@ -37,7 +39,7 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "t3code-unwrapped";
+-    version = "0.0.38";
++    version = "0.0.40";
+     strictDeps = true;
+     __structuredAttrs = true;
+ 
+@@ -45,7 +47,7 @@ stdenv.mkDerivation (
+       owner = "pingdotgg";
+       repo = "t3code";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-lbAOIlNwVxrjXA5jJGzmOm7Fe2ZcsnFuDzaSEt6R7G4=";
++      hash = "sha256-J8kXpfMfm03/DDAiWXJuANwUNDshhiUn7Lf9tV42Xfw=";
+     };
+ 
+     postPatch = ''
+@@ -65,7 +67,10 @@ stdenv.mkDerivation (
+       pnpm
+       cacert
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ copyDesktopItems ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      copyDesktopItems
++      pkg-config
++    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       cctools.libtool
+       libicns
+@@ -73,6 +78,8 @@ stdenv.mkDerivation (
+       xcbuild
+     ];
+ 
++    buildInputs = lib.optionals stdenv.hostPlatform.isLinux [ libsecret ];
++
+     pnpmWorkspaces = [
+       # `...` suffix is used to also include other workspace packages that are
+       # directly or indirectly depended on by the listed packages, such as
+@@ -93,7 +100,7 @@ stdenv.mkDerivation (
+         ;
+ 
+       fetcherVersion = 4;
+-      hash = "sha256-t/hmpXdYPnBFx18A6NrSL4zSvVnUDIjIPtLjGOzoaDk=";
++      hash = "sha256-+UsoURSM4VP+CgF1fWROBEB85EuH+iJJM/xDPFigCKk=";
+     };
+ 
+     preBuild = ''
+@@ -139,6 +146,13 @@ stdenv.mkDerivation (
+       mkdir --parents "$out"/libexec/t3code/apps/desktop/prod-resources
+       install --mode=444 ${desktopIcon} \
+         "$out"/libexec/t3code/apps/desktop/prod-resources/icon.png
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -Dm755 \
++        native/browser-secret/build/${stdenv.hostPlatform.node.arch}/t3-browser-secret \
++        "$out"/libexec/t3code/apps/desktop/prod-resources/browser-secret/t3-browser-secret
++    ''
++    + ''
+ 
+       find "$out"/libexec/t3code -xtype l -delete
+ 
