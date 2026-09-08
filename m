@@ -1,15 +1,15 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voxtype: add HIP variant
-Date: Tue, 08 Sep 2026 18:28:55 +0000
-Message-ID: <557139.c5589923490@nixpkgs.nixlore.dev>
-In-Reply-To: <557139@nixpkgs.nixlore.dev>
-References: <557139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaybg: add yvnth as maintainer, modernize
+Date: Tue, 08 Sep 2026 18:47:32 +0000
+Message-ID: <557375.c5590149758@nixpkgs.nixlore.dev>
+In-Reply-To: <557375@nixpkgs.nixlore.dev>
+References: <557375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#issuecomment-5589923490
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557375#issuecomment-5590149758
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, is there anything more to do here?
+Closing because of https://github.com/NixOS/nixpkgs/pull/561370
