@@ -1,48 +1,66 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inav-blackbox-tools: unstable-2021-04-22 -> 9.0.0
-Date: Tue, 08 Sep 2026 01:17:15 +0000
-Message-ID: <561114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inav-blackbox-tools: unstable-2021-04-22 -> 9.0.0
+Date: Tue, 08 Sep 2026 01:17:16 +0000
+Message-ID: <561114.patch.825d6b38a90c@nixpkgs.nixlore.dev>
+In-Reply-To: <561114@nixpkgs.nixlore.dev>
+References: <561114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561114/commits/825d6b38a90c4b86ffa9e50054bcf95e8e30bebd
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #541820
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561114
-base-commit: 8eb9f99282ae9b85dcc5912cd3bb50035b7f4289
+ .../in/inav-blackbox-tools/package.nix        | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/in/inav-blackbox-tools/package.nix b/pkgs/by-name/in/inav-blackbox-tools/package.nix
+index 78baf551a5cd..30ddeacba150 100644
+--- a/pkgs/by-name/in/inav-blackbox-tools/package.nix
++++ b/pkgs/by-name/in/inav-blackbox-tools/package.nix
+@@ -6,18 +6,32 @@
+   cairo,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "inav-blackbox-tools";
+-  version = "unstable-2021-04-22";
++  version = "9.0.0";
++
++  strictDeps = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "iNavFlight";
+     repo = "blackbox-tools";
+-    rev = "0109e2fb9b44d593e60bca4cef4098d83c55c373";
+-    sha256 = "1rdlw74dqq0hahnka2w2pgvs172vway2x6v8byxl2s773l22k4ln";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-DAHSYK/r4Cwgg1X/4HofDu1Z0+xxGHgWFtUcjMqhV5g=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail '$(shell git diff --shortstat)' '1'
++  '';
++
++  makeFlags = [
++    "BLACKBOX_COMMIT=1918a75"
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
+ 
+   buildInputs = [ cairo ];
+ 
+@@ -38,4 +52,4 @@ stdenv.mkDerivation {
+     platforms = lib.platforms.all;
+     broken = stdenv.hostPlatform.isDarwin; # never built on Hydra https://hydra.nixos.org/job/nixpkgs/trunk/inav-blackbox-tools.x86_64-darwin
+   };
+-}
++})
