@@ -1,38 +1,50 @@
-From: "Jade Lynn Masker" <donottellmetonottellyou@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] legendsviewer-next: 1.2.5 -> 1.3.0
-Date: Tue, 08 Sep 2026 11:55:13 +0000
-Message-ID: <561232.patch.99550290a056@nixpkgs.nixlore.dev>
-In-Reply-To: <561232@nixpkgs.nixlore.dev>
-References: <561232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-lsp-ruff: 2.3.3 -> 2.3.4
+Date: Tue, 08 Sep 2026 11:57:26 +0000
+Message-ID: <561231.c5584758326@nixpkgs.nixlore.dev>
+In-Reply-To: <561231@nixpkgs.nixlore.dev>
+References: <561231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561232/commits/99550290a056e1e6ad5e6f988fa6fc39b1181c18
-X-GitHub-Login: donottellmetonottellyou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561231#issuecomment-5584758326
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/legendsviewer-next/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/legendsviewer-next/package.nix b/pkgs/by-name/le/legendsviewer-next/package.nix
-index 96e4eeff46a2..793e7443719f 100644
---- a/pkgs/by-name/le/legendsviewer-next/package.nix
-+++ b/pkgs/by-name/le/legendsviewer-next/package.nix
-@@ -13,13 +13,13 @@
-   nix-update-script,
- }:
- let
--  version = "1.2.5";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "Kromtec";
-     repo = "LegendsViewer-Next";
-     tag = "v${version}";
--    hash = "sha256-R84y+QdLiEoVTo+z3jaql8m2rg2nbX9aXa2m8JiYAzU=";
-+    hash = "sha256-NfNCWRN54NHbTDGcZDqd4PGFUudh14jhZYaYBL4jPc0=";
-   };
- 
-   patches' = patches ++ [ ./remove-npm-frontend.patch ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561231`
+Commit: `06cb2000347fc6e34ecc08fddf5f0c67bb52f1df`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.python-lsp-ruff
+- python313Packages.spyder
+- python314Packages.python-lsp-ruff
+- python314Packages.spyder
+- spyder
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.python-lsp-ruff
+- python313Packages.spyder
+- python314Packages.python-lsp-ruff
+- python314Packages.spyder
+- spyder
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.python-lsp-ruff
+- python314Packages.python-lsp-ruff
