@@ -1,10 +1,10 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: notonoto-hs
-Date: Tue, 08 Sep 2026 22:44:59 +0000
-Message-ID: <561447@nixpkgs.nixlore.dev>
+Subject: Build failure: notonoto
+Date: Tue, 08 Sep 2026 22:46:12 +0000
+Message-ID: <561448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561447
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561448
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps to reproduce
 
-nix-build -A notonoto-hs
+nix-build -A notonoto
 
 ### Can Hydra reproduce this build failure?
 
@@ -24,7 +24,7 @@ Yes, Hydra can reproduce this build failure.
 
 ### Link to Hydra build job
 
-https://hydra.nixos.org/build/343730754
+https://hydra.nixos.org/build/343730745
 
 ### Relevant log output
 ```console
@@ -51,6 +51,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate Thin ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -60,6 +64,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate ExtraLight ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -69,6 +77,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate Light ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -78,6 +90,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate Medium ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -87,6 +103,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate SemiBold ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -96,6 +116,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate Bold ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -105,6 +129,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate ExtraBold ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -114,6 +142,10 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
 === Generate Black ===
 The following table(s) in the font have been ignored by FontForge
   Ignoring 'STAT' style attributes table
@@ -123,19 +155,23 @@ The glyph named uni1D7E is mapped to U+A7B9.
 But its name indicates it should be mapped to U+1D7E.
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
 Lookup subtable contains unused glyph emptyset making the whole subtable invalid
-edit build/fontforge_NOTONOTOHS-Light-eng.ttf
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+Lookup subtable contains unused glyph uni00A0#1 making the whole subtable invalid
+edit build/fontforge_NOTONOTO-ExtraLight-eng.ttf
 Dropped cmap subtable from font '0':	format  6, platformID  1, platEncID  0
 Dropped cmap subtable from font '1':	format  6, platformID  1, platEncID  0
-Have non-identical duplicates to resolve for 'NOTONOTO HS Light' but no GSUB. Are duplicates intended?: {'uni00A0': 'uni00A0.1', 'uni02BB': 'uni02BB.1', 'uniFF5B': 'uniFF5B.1', 'uniFF5D': 'uniFF5D.1'}
-Dumping "build/fonttools_NOTONOTOHS-Light_merged.ttf" to "build/fonttools_NOTONOTOHS-Light.ttx"...
+Have non-identical duplicates to resolve for 'NOTONOTO ExtraLight' but no GSUB. Are duplicates intended?: {'uni00A0': 'uni00A0.1', 'uni02BB': 'uni02BB.1', 'uniFF5B': 'uniFF5B.1', 'uniFF5D': 'uniFF5D.1'}
+Dumping "build/fonttools_NOTONOTO-ExtraLight_merged.ttf" to "build/fonttools_NOTONOTO-ExtraLight.ttx"...
 Dumping 'OS/2' table...
 Dumping 'post' table...
 Dumping 'cmap' table...
-Dumping "build/fontforge_NOTONOTOHS-Light-jp.ttf" to "build/fontforge_NOTONOTOHS-Light-jp.ttx"...
+Dumping "build/fontforge_NOTONOTO-ExtraLight-jp.ttf" to "build/fontforge_NOTONOTO-ExtraLight-jp.ttx"...
 Dumping 'OS/2' table...
 Dumping 'post' table...
 Dumping 'cmap' table...
-Compiling "build/fonttools_NOTONOTOHS-Light.ttx" to "build/fonttools_NOTONOTOHS-Light_os2_post.ttf"...
+Compiling "build/fonttools_NOTONOTO-ExtraLight.ttx" to "build/fonttools_NOTONOTO-ExtraLight_os2_post.ttf"...
 Parsing 'OS/2' table...
 Parsing 'post' table...
 Parsing 'cmap' table...
@@ -174,7 +210,7 @@ _No response_
 
 ### System metadata
 
- - system: `"x86_64-linux"`
+- system: `"x86_64-linux"`
  - host os: `Linux 6.18.49, NixOS, 26.11 (Zokor), 26.11.20260905.c043004`
  - multi-user?: `yes`
  - sandbox: `yes`
@@ -205,4 +241,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/561447
+GitHub: https://github.com/NixOS/nixpkgs/issues/561448
