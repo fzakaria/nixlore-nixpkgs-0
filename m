@@ -1,44 +1,56 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: 0.8.2 -> 0.9.0
-Date: Tue, 08 Sep 2026 08:26:19 +0000
-Message-ID: <561182.c5581768095@nixpkgs.nixlore.dev>
-In-Reply-To: <561182@nixpkgs.nixlore.dev>
-References: <561182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyblackbird: 0.6 -> 0.10
+Date: Tue, 08 Sep 2026 08:28:51 +0000
+Message-ID: <561172.c5581799343@nixpkgs.nixlore.dev>
+In-Reply-To: <561172@nixpkgs.nixlore.dev>
+References: <561172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561182#issuecomment-5581768095
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561172#issuecomment-5581799343
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 561182`
-Commit: [`2994596b6b7b1722e1571d87fa621001f41a32ff`](https://github.com/NixOS/nixpkgs/commit/2994596b6b7b1722e1571d87fa621001f41a32ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2994596b6b7b1722e1571d87fa621001f41a32ff..pull/561182/head))
-Merge: [`f0d4a966c8495149000fdc4501bb993c5a510a80`](https://github.com/NixOS/nixpkgs/commit/f0d4a966c8495149000fdc4501bb993c5a510a80)
-
-Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/34203653719/attempts/1
+Command: `nixpkgs-review pr 561172`
+Commit: `18df3ae8b9b209bb6e1089e3b87eb2c157240676`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
-
-- herdr
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- herdr
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
   :x: 1 package failed to build:
 
-- herdr
+- tests.home-assistant-components.blackbird
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.pyblackbird
+- python314Packages.pyblackbird
+
+---
+
+tests.home-assistant-components.blackbird
+<pre>collecting ...
+collected 0 items / 1 error
+
+==================================== ERRORS ====================================
+_______ ERROR collecting tests/components/blackbird/test_media_player.py _______
+ImportError while importing test module &#x27;/build/source/tests/components/blackbird/test_media_player.py&#x27;.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/nix/store/b5bpi6zfajzzrwwpgba2q6li3nnya4bs-python3-3.14.7/lib/python3.14/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/components/blackbird/test_media_player.py:10: in &lt;module&gt;
+    from homeassistant.components.blackbird.media_player import (
+homeassistant/components/blackbird/media_player.py:7: in &lt;module&gt;
+    from serial import SerialException
+E   ModuleNotFoundError: No module named &#x27;serial&#x27;
+=========================== short test summary info ============================
+ERROR tests/components/blackbird/test_media_player.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+=============================== 1 error in 0.33s ===============================</pre>
