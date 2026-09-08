@@ -1,57 +1,49 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gimpPlugins: fix various versions
-Date: Tue, 08 Sep 2026 02:06:56 +0000
-Message-ID: <561125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gimpPlugins: fix various versions
+Date: Tue, 08 Sep 2026 02:06:57 +0000
+Message-ID: <561125.patch.50f9cd5a5483@nixpkgs.nixlore.dev>
+In-Reply-To: <561125@nixpkgs.nixlore.dev>
+References: <561125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561125/commits/50f9cd5a54834709bf602e7828c682b2aa8e56c3
 X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- #541820
-  - `farbfield`
-    - [pinned commit](https://github.com/ids1024/gimp-farbfeld/commit/5feacebf61448bd3c550dda03cd08130fddc5af4)
-    - [tags](https://github.com/ids1024/gimp-farbfeld/tags)
-  - `gimplensfun`
-    - [pinned commit](https://github.com/seebk/GIMP-Lensfun/commit/1c5a5c1534b5faf098b7441f8840d22835592f17)
-    - [tags](https://github.com/seebk/GIMP-Lensfun/tags)
-  - `texturize`
-    - [pinned commit](https://github.com/lmanul/gimp-texturize/commit/9ceff0d411cda018108e5477320669b8d00d811e)
-    - [tags](https://github.com/lmanul/gimp-texturize/tags)
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561125
-base-commit: f4f3f699f0b336550ea026c87303d3fce6091c0b
+ pkgs/applications/graphics/gimp/plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/gimp/plugins/default.nix b/pkgs/applications/graphics/gimp/plugins/default.nix
+index a2decfce52cd..7d097639d704 100644
+--- a/pkgs/applications/graphics/gimp/plugins/default.nix
++++ b/pkgs/applications/graphics/gimp/plugins/default.nix
+@@ -152,7 +152,7 @@ lib.makeScope pkgs.newScope (
+ 
+     farbfeld = pluginDerivation {
+       pname = "farbfeld";
+-      version = "unstable-2019-08-12";
++      version = "0-unstable-2019-08-12";
+ 
+       src = fetchFromGitHub {
+         owner = "ids1024";
+@@ -249,7 +249,7 @@ lib.makeScope pkgs.newScope (
+ 
+     texturize = pluginDerivation {
+       pname = "texturize";
+-      version = "2.2+unstable=2021-12-03";
++      version = "2.2-unstable-2021-12-03";
+       src = fetchFromGitHub {
+         owner = "lmanul";
+         repo = "gimp-texturize";
+@@ -332,7 +332,7 @@ lib.makeScope pkgs.newScope (
+     };
+ 
+     gimplensfun = pluginDerivation {
+-      version = "unstable-2018-10-21";
++      version = "0.2.4-unstable-2018-10-21";
+       pname = "gimplensfun";
+ 
+       src = fetchFromGitHub {
