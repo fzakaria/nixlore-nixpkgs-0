@@ -1,50 +1,47 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] knot-dns: pull tzdata for tests
-Date: Tue, 08 Sep 2026 14:51:06 +0000
-Message-ID: <561294.patch.477bb7b426bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] knot-dns: drop sphinx input
+Date: Tue, 08 Sep 2026 14:51:07 +0000
+Message-ID: <561294.patch.4b37deafa9fe@nixpkgs.nixlore.dev>
 In-Reply-To: <561294@nixpkgs.nixlore.dev>
 References: <561294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561294/commits/477bb7b426bf339bb70196209ddd3c5c0793ac53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561294/commits/4b37deafa9fe0d998974c82b4b6897f3b2af313a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It wouldn't work in checkInputs; probably because we need its hook.
+It doesn't seem needed anymore
+(for man pages and we don't build full docs)
+I haven't investigated since when it's not needed;
+it's been there for two years now (0ea1446704b7).
 ---
- pkgs/by-name/kn/knot-dns/package.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/by-name/kn/knot-dns/package.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/by-name/kn/knot-dns/package.nix b/pkgs/by-name/kn/knot-dns/package.nix
-index 77244464f0e7..3509434029c0 100644
+index 3509434029c0..9fcbc6c4f504 100644
 --- a/pkgs/by-name/kn/knot-dns/package.nix
 +++ b/pkgs/by-name/kn/knot-dns/package.nix
-@@ -25,6 +25,7 @@
+@@ -23,7 +23,6 @@
+   xdp-tools,
+   fstrm,
    protobufc,
-   sphinx,
+-  sphinx,
    autoreconfHook,
-+  tzdata,
+   tzdata,
    nixosTests,
-   knot-resolver_5,
-   knot-resolver-manager_6,
-@@ -62,17 +63,13 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -63,12 +62,10 @@ stdenv.mkDerivation (finalAttrs: {
      ./runtime-deps.patch
    ];
  
--  postPatch = ''
--    substituteInPlace tests/contrib/test_time.c \
--      --replace-fail 'test_time_print();' ""
--  '';
--
-   # FIXME: sphinx is needed for now to get man-pages
+-  # FIXME: sphinx is needed for now to get man-pages
    nativeBuildInputs = [
      pkg-config
      protobufc # dnstap support
      autoreconfHook
-     sphinx
-+    tzdata # tests/contrib/test_time
+-    sphinx
+     tzdata # tests/contrib/test_time
    ];
    buildInputs = [
-     gnutls
