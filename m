@@ -1,36 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xlights: 2026.16 -> 2026.18
-Date: Tue, 08 Sep 2026 18:32:54 +0000
-Message-ID: <561364.patch.e094d88e752e@nixpkgs.nixlore.dev>
-In-Reply-To: <561364@nixpkgs.nixlore.dev>
-References: <561364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] edido: add license
+Date: Tue, 08 Sep 2026 18:33:34 +0000
+Message-ID: <561365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561364/commits/e094d88e752e80f187484c85dcbb8e6400e04511
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561365
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xl/xlights/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Inherited Nixpkgs' license.
 
-diff --git a/pkgs/by-name/xl/xlights/package.nix b/pkgs/by-name/xl/xlights/package.nix
-index ead8d46c2038..9aca0ce34c82 100644
---- a/pkgs/by-name/xl/xlights/package.nix
-+++ b/pkgs/by-name/xl/xlights/package.nix
-@@ -6,11 +6,11 @@
- 
- appimageTools.wrapType2 rec {
-   pname = "xlights";
--  version = "2026.16";
-+  version = "2026.18";
- 
-   src = fetchurl {
-     url = "https://github.com/smeighan/xLights/releases/download/${version}/xLights-${version}-x86_64.AppImage";
--    hash = "sha256-JadeIsb2LoAYCW+K09dzpYpxb0deVyUrYLoXThiTFuQ=";
-+    hash = "sha256-Yq/7iLmpsDz1Fkl0rGm87+NcVZcZ0VezNk5NSlq0IUs=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname version src; };
+Part of #43716.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561365
+base-commit: 0dad558e5100c527d06f58017a6bc6986cd7cdcf
