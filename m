@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hidrd: fix version, modernize
-Date: Tue, 08 Sep 2026 20:31:11 +0000
-Message-ID: <561090.merged.1788899471@nixpkgs.nixlore.dev>
-In-Reply-To: <561090@nixpkgs.nixlore.dev>
-References: <561090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xgboost: modernize, remove use of `cudatoolkit`
+Date: Tue, 08 Sep 2026 20:31:19 +0000
+Message-ID: <561363.c5591462363@nixpkgs.nixlore.dev>
+In-Reply-To: <561363@nixpkgs.nixlore.dev>
+References: <561363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561090
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561363#issuecomment-5591462363
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3101ab6db14a2a2f5e3092532759abc2596988c.
+building now
