@@ -1,47 +1,46 @@
-From: "r0chd" <r0chd@users.noreply.github.com>
+From: "r0chd" <oskarrochowiak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-greeter: make package more configurable
-Date: Tue, 08 Sep 2026 23:13:13 +0000
-Message-ID: <561454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-greeter: make package more configurable
+Date: Tue, 08 Sep 2026 23:13:14 +0000
+Message-ID: <561454.patch.73ca60a97c5a@nixpkgs.nixlore.dev>
+In-Reply-To: <561454@nixpkgs.nixlore.dev>
+References: <561454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561454/commits/73ca60a97c5a64b0a0f6a9610af294de6c81d580
 X-GitHub-Login: r0chd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561454
-base-commit: 525d3b4d10d7496fbeef1e1dc66b5491813e6eb6
+ pkgs/by-name/co/cosmic-greeter/package.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index 99986981b179..7411eaea2d38 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -16,6 +16,9 @@
+   nix-update-script,
+   nixosTests,
+   orca,
++  withLogind ? true,
++  withUpower ? true,
++  withNetworkManager ? true,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -37,7 +40,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-vHR9go8/iVUT7oBV8h+mmBvhi2oSKNBKtV0uoDOr6go=";
+ 
+-  cargoBuildFlags = [ "--all" ];
++  buildNoDefaultFeatures = true;
++
++  buildFeatures =
++    lib.optionals withLogind [ "logind" ]
++    ++ lib.optionals withUpower [ "upower" ]
++    ++ lib.optionals withNetworkManager [ "networkmanager" ];
+ 
+   separateDebugInfo = true;
+   __structuredAttrs = true;
