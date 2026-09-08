@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wormhole: init at 1.0.2
-Date: Tue, 08 Sep 2026 14:28:31 +0000
-Message-ID: <558446.c5586739160@nixpkgs.nixlore.dev>
-In-Reply-To: <558446@nixpkgs.nixlore.dev>
-References: <558446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Draupnir: include missed file, fix tests flow
+Date: Tue, 08 Sep 2026 14:42:00 +0000
+Message-ID: <558283.c5586937796@nixpkgs.nixlore.dev>
+In-Reply-To: <558283@nixpkgs.nixlore.dev>
+References: <558283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558446#issuecomment-5586739160
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558283#issuecomment-5586937796
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7532
+It's best to add it as soon as you believe that it's suitable for backporting.  (trigger comes only after merging)
