@@ -1,25 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zvbi: fix build with `pkgsLLVM`
-Date: Mon, 07 Sep 2026 23:28:01 +0000
-Message-ID: <552707.rc3953119834@nixpkgs.nixlore.dev>
-In-Reply-To: <552707.patch.e7f08dd485ec@nixpkgs.nixlore.dev>
-References: <552707@nixpkgs.nixlore.dev> <552707.patch.e7f08dd485ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.dirsearch: 0.4.3 -> 0.5.0, add top level alias (with toPythonApplication)
+Date: Tue, 08 Sep 2026 02:40:43 +0000
+Message-ID: <552696.rc3953857228@nixpkgs.nixlore.dev>
+In-Reply-To: <552696.rc3908523228@nixpkgs.nixlore.dev>
+References: <552696@nixpkgs.nixlore.dev> <552696.rc3908523228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552707#discussion_r3953119834
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#discussion_r3953857228
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zv/zvbi/package.nix b/pkgs/by-name/zv/zvbi/package.nix
-> @@ -37,6 +37,10 @@ stdenv.mkDerivation (finalAttrs: {
->      libintl
->    ];
->  
-> +  env = lib.optionalAttrs (stdenv.hostPlatform.isLinux && stdenv.cc.isClang) {
+> diff --git a/pkgs/development/python-modules/dirsearch/default.nix b/pkgs/development/python-modules/dirsearch/default.nix
+> @@ -1,122 +1,127 @@
+> [...]
+>      requests
+>      requests-ntlm
+> -    setuptools
+> -    urllib3
+> -  ];
+> +    requests-toolbelt
+> +  ]
+> +  ++ lib.optional includeRustBackend finalAttrs.passthru.dirsearch-native
 
-```suggestion
-  env = {
 ```
-I think this is better to easier notice when it no longer applies
+  finalPackage = cfg.package.overridePythonAttrs (old: {
+    dependencies =
+      old.dependencies
+      ++ old.optional-dependencies.foo
+      ++ old.optional-dependencies.bar
+  });
+```
