@@ -1,30 +1,27 @@
-From: "Fionera" <fionera@fionera.de>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkgs/fuzzel: remove fionera from maintainers list
-Date: Tue, 08 Sep 2026 07:27:57 +0000
-Message-ID: <561177.patch.3652ce3c1efb@nixpkgs.nixlore.dev>
-In-Reply-To: <561177@nixpkgs.nixlore.dev>
-References: <561177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tokui: init at 0.12.0
+Date: Tue, 08 Sep 2026 07:28:28 +0000
+Message-ID: <561170.c5581052165@nixpkgs.nixlore.dev>
+In-Reply-To: <561170@nixpkgs.nixlore.dev>
+References: <561170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561177/commits/3652ce3c1efbc06019ef0d415b9bb8a39546a5bf
-X-GitHub-Login: fionera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561170#issuecomment-5581052165
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fu/fuzzel/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
-index 5daea3dd9a1c..f47751057761 100644
---- a/pkgs/by-name/fu/fuzzel/package.nix
-+++ b/pkgs/by-name/fu/fuzzel/package.nix
-@@ -80,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
-     mainProgram = "fuzzel";
-     maintainers = with lib.maintainers; [
--      fionera
-       rodrgz
-     ];
-     platforms = with lib.platforms; linux;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561170`
+Commit: `ae44fef7e720b014484b5ff09d7a30adc8405d20`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tokui
