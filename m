@@ -1,23 +1,17 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: use production channel
-Date: Tue, 08 Sep 2026 21:15:20 +0000
-Message-ID: <558549.rc3962316733@nixpkgs.nixlore.dev>
-In-Reply-To: <558549.rc3935223355@nixpkgs.nixlore.dev>
-References: <558549@nixpkgs.nixlore.dev> <558549.rc3935223355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustfs: 1.0.0-rc.3 -> 1.0.0-rc.5
+Date: Tue, 08 Sep 2026 21:44:42 +0000
+Message-ID: <558418.c5592285932@nixpkgs.nixlore.dev>
+In-Reply-To: <558418@nixpkgs.nixlore.dev>
+References: <558418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558549#discussion_r3962316733
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558418#issuecomment-5592285932
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencode/package.nix b/pkgs/by-name/op/opencode/package.nix
-> @@ -4,7 +4,7 @@
->    bun,
->    darwin,
->    fetchFromGitHub,
-> -  makeBinaryWrapper,
-> +  makeWrapper,
+i guess its fine as it is. will test it on my instance.
 
-Thank you.
+I was trying to get the test running (not skipping) but i guess its not worth it. (because of the roundtrip time i only did two builds a day.)
