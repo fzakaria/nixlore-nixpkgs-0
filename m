@@ -1,51 +1,49 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] upower: drop unused systemd dependency
-Date: Tue, 08 Sep 2026 21:02:28 +0000
-Message-ID: <561420@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upower: drop unused systemd dependency
+Date: Tue, 08 Sep 2026 21:02:29 +0000
+Message-ID: <561420.patch.1813448fbb91@nixpkgs.nixlore.dev>
+In-Reply-To: <561420@nixpkgs.nixlore.dev>
+References: <561420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561420/commits/1813448fbb91c970952cd655ed37c5fae0e12d44
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-same as #561414
-
-wasn't actually used, no required because we specify the unit directory manually
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561420
-base-commit: 357a2d91de6a33ea893b200f480e5f9db1b0a7f5
+ pkgs/by-name/up/upower/package.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/by-name/up/upower/package.nix b/pkgs/by-name/up/upower/package.nix
+index a317da29cb3c..9611803fed93 100644
+--- a/pkgs/by-name/up/upower/package.nix
++++ b/pkgs/by-name/up/upower/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitLab,
+-  fetchpatch,
+   makeWrapper,
+   pkg-config,
+   libxslt,
+@@ -30,8 +29,6 @@
+     && stdenv.hostPlatform.emulatorAvailable buildPackages,
+   buildPackages,
+   gobject-introspection,
+-  withSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
+-  systemd,
+ }:
+ 
+ assert withDocs -> withIntrospection;
+@@ -109,9 +106,6 @@ stdenv.mkDerivation (finalAttrs: {
+       pp.packaging
+     ]))
+   ]
+-  ++ lib.optionals withSystemd [
+-    systemd
+-  ]
+   ++ lib.optionals useIMobileDevice [
+     libimobiledevice
+   ];
