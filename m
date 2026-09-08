@@ -1,61 +1,44 @@
-From: "rkjnsn" <rkjnsn@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_libudfread_1.1.2_=E2=86=92_1.2.0?=
-Date: Tue, 08 Sep 2026 06:48:37 +0000
-Message-ID: <561163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zrc: 2.7 -> 2.8
+Date: Tue, 08 Sep 2026 06:49:12 +0000
+Message-ID: <561152.c5580575690@nixpkgs.nixlore.dev>
+In-Reply-To: <561152@nixpkgs.nixlore.dev>
+References: <561152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561163
-X-GitHub-Login: rkjnsn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561152#issuecomment-5580575690
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
 
-### Package name
+Command: `nixpkgs-review pr 561152`
+Commit: [`0f951316b79a284bd1f226b3fcc24343f855598b`](https://github.com/NixOS/nixpkgs/commit/0f951316b79a284bd1f226b3fcc24343f855598b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0f951316b79a284bd1f226b3fcc24343f855598b..pull/561152/head))
+Merge: [`a027726b4b48f90e6684c4200c209f9441983b9c`](https://github.com/NixOS/nixpkgs/commit/a027726b4b48f90e6684c4200c209f9441983b9c)
 
-libudfread
-
-### Upstream version
-
-1.2.0
-
-### Nixpkgs version
-
-1.1.2
-
-### Changelog
-
-https://code.videolan.org/videolan/libudfread/-/blob/c3cd5cbb097924557ea4d9da1ff76a74620c51a8/ChangeLog
-
-### Additional context
-
-After this is updated, the libbluray package can be updated to link to it instead of using a vendored version like it does now.
-
-### Notify maintainers
-
-@chkno
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/34196075473/attempts/1
 
 ---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- zrc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/561163
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- zrc
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
