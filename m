@@ -1,19 +1,30 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vlc4: init at 3.0.24-unstable-2026-10-07
-Date: Tue, 08 Sep 2026 17:28:10 +0000
-Message-ID: <558714.c5589191002@nixpkgs.nixlore.dev>
-In-Reply-To: <558714@nixpkgs.nixlore.dev>
-References: <558714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-collector: 2.4.0 -> 3.0.0
+Date: Tue, 08 Sep 2026 17:31:50 +0000
+Message-ID: <558770.c5589236512@nixpkgs.nixlore.dev>
+In-Reply-To: <558770@nixpkgs.nixlore.dev>
+References: <558770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558714#issuecomment-5589191002
-X-GitHub-Login: nick-linux8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558770#issuecomment-5589236512
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For multimedia packages especially, “does it build” isn’t always enough silent library changes can cause playback and functionality regressions that only show up at runtime.
+@paepckehh wants to merge this PR.
 
-Don’t get me wrong, r-ryantm is wonderful. I just want to make sure we’re on the same page that we should still be doing basic testing and keeping an eye on updates. I’m not suggesting we manually test everything, just that we treat runtime regressions as something we actively watch for
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
 
-I’d be happy to be added as a co-maintainer.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
