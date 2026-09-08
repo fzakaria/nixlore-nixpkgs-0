@@ -1,48 +1,37 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reticulum-go: 1.0.2 -> 1.1.1
+Subject: [PATCH 1/1] wlc: 2.1.1 -> 2.2.1
 Date: Tue, 08 Sep 2026 14:30:43 +0000
-Message-ID: <561270.c5586769559@nixpkgs.nixlore.dev>
-In-Reply-To: <561270@nixpkgs.nixlore.dev>
-References: <561270@nixpkgs.nixlore.dev>
+Message-ID: <561284.patch.1dcf5ede2b8b@nixpkgs.nixlore.dev>
+In-Reply-To: <561284@nixpkgs.nixlore.dev>
+References: <561284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561270#issuecomment-5586769559
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561284/commits/1dcf5ede2b8bc1fa2947ed2b830fd993204f99c5
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
-
-Command: `nixpkgs-review pr 561270`
-Commit: [`4cc53ea0336d2339b6605c0744a371d681bce740`](https://github.com/NixOS/nixpkgs/commit/4cc53ea0336d2339b6605c0744a371d681bce740) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4cc53ea0336d2339b6605c0744a371d681bce740..pull/561270/head))
-Merge: [`dc6bcf47cb1bb58363dc5552c6439408874f9579`](https://github.com/NixOS/nixpkgs/commit/dc6bcf47cb1bb58363dc5552c6439408874f9579)
-
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34238191901/attempts/1
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/wl/wlc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- reticulum-go
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- reticulum-go
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- reticulum-go
+diff --git a/pkgs/by-name/wl/wlc/package.nix b/pkgs/by-name/wl/wlc/package.nix
+index 499fa76dfacb..2c508d2a76cf 100644
+--- a/pkgs/by-name/wl/wlc/package.nix
++++ b/pkgs/by-name/wl/wlc/package.nix
+@@ -6,12 +6,12 @@
+ 
+ python3.pkgs.buildPythonPackage rec {
+   pname = "wlc";
+-  version = "2.1.1";
++  version = "2.2.1";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-z0Ig+SuJ5XdZkDb3I5AXziVFjMAMCIly2vcQRqx62sw=";
++    hash = "sha256-8d5KOfHDY+4gUOc9lGNAayn8IBD5p706lGXpSuskKOU=";
+   };
+ 
+   build-system = with python3.pkgs; [ setuptools ];
