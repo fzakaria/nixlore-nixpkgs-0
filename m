@@ -1,15 +1,19 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "erikj95" <erikj95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Libsoup: libsoup: http/2 client crash in on_data_source_read_callback when settings initial_window_size shrinks during deferred body read
-Date: Tue, 08 Sep 2026 16:17:56 +0000
-Message-ID: <560179.c5588327560@nixpkgs.nixlore.dev>
-In-Reply-To: <560179@nixpkgs.nixlore.dev>
-References: <560179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mypy: 2.1.0 -> 2.3.1
+Date: Tue, 08 Sep 2026 17:15:29 +0000
+Message-ID: <560110.c5589035690@nixpkgs.nixlore.dev>
+In-Reply-To: <560110@nixpkgs.nixlore.dev>
+References: <560110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560179#issuecomment-5588327560
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560110#issuecomment-5589035690
+X-GitHub-Login: erikj95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-\+ `libsoup_2_4` is marked as vulnerable on 26.05.
+It might be necessary to also add `ast-serialize` to `dependencies`, and not only in `build-system`.
+
+Mypy lists `"ast-serialize>=0.6.0,<1.0.0"` under its project dependencies in its [pyproject.toml](https://github.com/python/mypy/blob/v2.3.1/pyproject.toml), making it a runtime dependency.
+
+I ran into this while trying to package something that depends on mypy. Also seems to be an issue with mypy 2.1.0.
