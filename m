@@ -1,17 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: remove `optional cond [...]`
-Date: Mon, 07 Sep 2026 23:11:32 +0000
-Message-ID: <560097.r5135702795@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 00:00:20 +0000
+Message-ID: <560097.c5576982754@nixpkgs.nixlore.dev>
 In-Reply-To: <560097@nixpkgs.nixlore.dev>
 References: <560097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560097#pullrequestreview-5135702795
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560097#issuecomment-5576982754
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see the problem and agree that CI should prohibit this. But we already have a tool for parsing Nix files and enforcing that they meet certain criteria: [nixpkgs-vet](https://github.com/NixOS/nixpkgs-vet). I think this should be implemented there, and therefore have created NixOS/nixpkgs-vet#301, based on this work, for that.
-
-I'd be happy to merge the treewide, of course.
+@mdaniels5757 I didn't realize we have an AST walking linter. Fine by me, let me drop the ast-grep pieces.
