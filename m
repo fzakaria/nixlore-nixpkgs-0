@@ -1,59 +1,193 @@
-From: "airone01" <airone01@users.noreply.github.com>
+From: "airone01" <airone01@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] docker-{buildx,compose,gc,sbom}: move to by-name
-Date: Tue, 08 Sep 2026 15:50:54 +0000
-Message-ID: <561309@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] docker-compose: move to by-name
+Date: Tue, 08 Sep 2026 15:50:55 +0000
+Message-ID: <561309.patch.1393d7ec99be@nixpkgs.nixlore.dev>
+In-Reply-To: <561309@nixpkgs.nixlore.dev>
+References: <561309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561309/commits/1393d7ec99be1c0d15d32daf77e3ea015ffec6eb
 X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moves `docker-{buildx,compose,gc,sbom}` to `pkgs/by-name/do/docker-*`.
-
-`drvPath` of each package should be (and are) unchanged.
-
-To test, run on both `master` and this branch and compare results
-```sh
-nix eval .#docker.drvPath && nix eval .#docker-buildx.drvPath && nix eval .#docker-compose.drvPath && nix eval .#docker-gc.drvPath && nix eval .#docker-sbom.drvPath
-```
-Or you can check if the CI added the "rebuild: 0" tags instead
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core"
-        functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in
-      `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and
-      other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561309
-base-commit: d6524aaca2ff07876657ae2b323f24be4874944b
+ .../virtualization/docker/compose.nix         | 54 -------------------
+ .../cli-system-plugin-dir-from-env.patch      | 31 +++++++++++
+ pkgs/by-name/do/docker-compose/package.nix    | 54 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 -
+ 4 files changed, 85 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/docker/compose.nix
+ create mode 100644 pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch
+ create mode 100644 pkgs/by-name/do/docker-compose/package.nix
+
+diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
+deleted file mode 100644
+index f924baad13bf..000000000000
+--- a/pkgs/applications/virtualization/docker/compose.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-  versionCheckHook,
+-  nix-update-script,
+-}:
+-buildGoModule (finalAttrs: {
+-  pname = "docker-compose";
+-  version = "5.5.1";
+-  __structuredAttrs = true;
+-
+-  src = fetchFromGitHub {
+-    owner = "docker";
+-    repo = "compose";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-f4lIO9zSONHSQoZy80NSg3pcXyDfT5GXRcB3RkXC9sw=";
+-  };
+-
+-  vendorHash = "sha256-8I+gPz7gdNKjuqLi0AnW4NjaONKxoYIhHZR064QYt6g=";
+-
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-
+-  modPostBuild = ''
+-    patch -d vendor/github.com/docker/cli/ -p1 < ${./cli-system-plugin-dir-from-env.patch}
+-  '';
+-
+-  ldflags = [
+-    "-X github.com/docker/compose/v5/internal.Version=${finalAttrs.version}"
+-    "-s"
+-  ];
+-
+-  doCheck = false;
+-  doInstallCheck = true;
+-  installPhase = ''
+-    runHook preInstall
+-    install -D $GOPATH/bin/cmd $out/libexec/docker/cli-plugins/docker-compose
+-
+-    mkdir -p $out/bin
+-    ln -s $out/libexec/docker/cli-plugins/docker-compose $out/bin/docker-compose
+-    runHook postInstall
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Docker CLI plugin to define and run multi-container applications with Docker";
+-    mainProgram = "docker-compose";
+-    homepage = "https://github.com/docker/compose";
+-    changelog = "https://github.com/docker/compose/releases/tag/${finalAttrs.src.tag}";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ airone01 ];
+-  };
+-})
+diff --git a/pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch b/pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch
+new file mode 100644
+index 000000000000..4e0705df3b2d
+--- /dev/null
++++ b/pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch
+@@ -0,0 +1,31 @@
++diff --git a/cli-plugins/manager/manager_unix.go b/cli-plugins/manager/manager_unix.go
++index f546dc3849..5e3ae08dbc 100644
++--- a/cli-plugins/manager/manager_unix.go
+++++ b/cli-plugins/manager/manager_unix.go
++@@ -2,6 +2,11 @@
++ 
++ package manager
++ 
+++import (
+++	"os"
+++	"path/filepath"
+++)
+++
++ // defaultSystemPluginDirs are the platform-specific locations to search
++ // for plugins in order of preference.
++ //
++@@ -12,9 +17,8 @@
++ // 3. Platform-specific defaultSystemPluginDirs (as defined below).
++ //
++ // [ConfigFile.CLIPluginsExtraDirs]: https://pkg.go.dev/github.com/docker/cli@v26.1.4+incompatible/cli/config/configfile#ConfigFile.CLIPluginsExtraDirs
++-var defaultSystemPluginDirs = []string{
++-	"/usr/local/lib/docker/cli-plugins",
++-	"/usr/local/libexec/docker/cli-plugins",
++-	"/usr/lib/docker/cli-plugins",
++-	"/usr/libexec/docker/cli-plugins",
+++var defaultSystemPluginDirs []string
+++
+++func init() {
+++	defaultSystemPluginDirs = filepath.SplitList(os.Getenv("DOCKER_CLI_PLUGIN_DIRS"))
++ }
++
+diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
+new file mode 100644
+index 000000000000..f924baad13bf
+--- /dev/null
++++ b/pkgs/by-name/do/docker-compose/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++buildGoModule (finalAttrs: {
++  pname = "docker-compose";
++  version = "5.5.1";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "docker";
++    repo = "compose";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-f4lIO9zSONHSQoZy80NSg3pcXyDfT5GXRcB3RkXC9sw=";
++  };
++
++  vendorHash = "sha256-8I+gPz7gdNKjuqLi0AnW4NjaONKxoYIhHZR064QYt6g=";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  modPostBuild = ''
++    patch -d vendor/github.com/docker/cli/ -p1 < ${./cli-system-plugin-dir-from-env.patch}
++  '';
++
++  ldflags = [
++    "-X github.com/docker/compose/v5/internal.Version=${finalAttrs.version}"
++    "-s"
++  ];
++
++  doCheck = false;
++  doInstallCheck = true;
++  installPhase = ''
++    runHook preInstall
++    install -D $GOPATH/bin/cmd $out/libexec/docker/cli-plugins/docker-compose
++
++    mkdir -p $out/bin
++    ln -s $out/libexec/docker/cli-plugins/docker-compose $out/bin/docker-compose
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Docker CLI plugin to define and run multi-container applications with Docker";
++    mainProgram = "docker-compose";
++    homepage = "https://github.com/docker/compose";
++    changelog = "https://github.com/docker/compose/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ airone01 ];
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20b23db3339a..9b203b6ffea1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8375,7 +8375,6 @@ with pkgs;
+ 
+   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
+   docker-buildx = callPackage ../applications/virtualization/docker/buildx.nix { };
+-  docker-compose = callPackage ../applications/virtualization/docker/compose.nix { };
+   docker-sbom = callPackage ../applications/virtualization/docker/sbom.nix { };
+ 
+   drawpile-server-headless = drawpile.override {
