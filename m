@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-09-07
-Date: Tue, 08 Sep 2026 08:12:07 +0000
-Message-ID: <561183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: 6.18.49 -> 6.18.50
+Date: Tue, 08 Sep 2026 08:12:08 +0000
+Message-ID: <561183.patch.617f44c0a48d@nixpkgs.nixlore.dev>
+In-Reply-To: <561183@nixpkgs.nixlore.dev>
+References: <561183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561183/commits/617f44c0a48db6146b6fb6047728a77f7e21235b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #561154.
+- Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.50-xanmod1.gz
+- Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.49-xanmod1..6.18.50-xanmod1?from_project_id=51590166
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 93e1e482456bd454abf0daf6697e82aaf783d5e4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561183
-base-commit: ff5dd92ba9414e3cf152a3af8fe4446ebf9e8558
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 532c6641863a..ce0f6a81a58b 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -15,8 +15,8 @@ let
+   variants = {
+     # ./update-xanmod.sh lts
+     lts = {
+-      version = "6.18.49";
+-      hash = "sha256-4kjRCVsj/nE4gfRg8KgagojPFiAVNa9zmAqls9Le6mI=";
++      version = "6.18.50";
++      hash = "sha256-ZTzKkPGkkzfIgeQc6DOKSW4cCObamH117OjgNVm9cDU=";
+       isLTS = true;
+     };
+     # ./update-xanmod.sh main
