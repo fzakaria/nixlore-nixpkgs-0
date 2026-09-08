@@ -1,49 +1,98 @@
-From: "gquetel" <gquetel@users.noreply.github.com>
+From: "gquetel" <quetel.gregor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.giskard: init at 3.0.0
-Date: Tue, 08 Sep 2026 17:15:23 +0000
-Message-ID: <561333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.giskard-core: init at 1.0.1
+Date: Tue, 08 Sep 2026 17:15:24 +0000
+Message-ID: <561333.patch.98a41bdf4f3c@nixpkgs.nixlore.dev>
+In-Reply-To: <561333@nixpkgs.nixlore.dev>
+References: <561333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561333/commits/98a41bdf4f3c3c7a736415913088077436c5be5e
 X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-giskard is a python library to evaluate LLM agents: https://github.com/Giskard-AI/giskard-oss.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561333
-base-commit: 927d597f87a65fcf1d79d0dece4b5295ef2d2a6f
+ .../python-modules/giskard-core/default.nix   | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/giskard-core/default.nix
+
+diff --git a/pkgs/development/python-modules/giskard-core/default.nix b/pkgs/development/python-modules/giskard-core/default.nix
+new file mode 100644
+index 000000000000..4bf581872bb2
+--- /dev/null
++++ b/pkgs/development/python-modules/giskard-core/default.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pythonOlder,
++
++  # build-system
++  hatchling,
++
++  # dependencies
++  posthog,
++  pydantic,
++
++  # tests
++  pytest-asyncio,
++  pytest-timeout,
++  pytestCheckHook,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "giskard-core";
++  version = "1.0.1";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  disabled = pythonOlder "3.12";
++
++  src = fetchFromGitHub {
++    owner = "Giskard-AI";
++    repo = "giskard-oss";
++    tag = "giskard-core/v${finalAttrs.version}";
++    hash = "sha256-YakcXz1LIffZKF4AYOkbrRjL75iVvK+ERKVpUuX7UNU=";
++  };
++
++  sourceRoot = "${finalAttrs.src.name}/libs/giskard-core";
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    posthog
++    pydantic
++  ];
++
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-timeout
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "giskard.core" ];
++
++  meta = {
++    description = "Core utilities and components of the Giskard libraries";
++    homepage = "https://github.com/Giskard-AI/giskard-oss";
++    changelog = "https://github.com/Giskard-AI/giskard-oss/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ gquetel ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 957fa2e6a271..35b7ebf199dd 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6839,6 +6839,8 @@ self: super: with self; {
+ 
+   gipc = callPackage ../development/python-modules/gipc { };
+ 
++  giskard-core = callPackage ../development/python-modules/giskard-core { };
++
+   git-annex-adapter = callPackage ../development/python-modules/git-annex-adapter { };
+ 
+   git-dummy = callPackage ../development/python-modules/git-dummy { };
