@@ -1,193 +1,208 @@
 From: "airone01" <airone01@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] docker-compose: move to by-name
-Date: Tue, 08 Sep 2026 15:50:55 +0000
-Message-ID: <561309.patch.1393d7ec99be@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] docker-sbom: move to by-name
+Date: Tue, 08 Sep 2026 15:50:56 +0000
+Message-ID: <561309.patch.8ada5d6c9619@nixpkgs.nixlore.dev>
 In-Reply-To: <561309@nixpkgs.nixlore.dev>
 References: <561309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561309/commits/1393d7ec99be1c0d15d32daf77e3ea015ffec6eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561309/commits/8ada5d6c96198fabf9257ca2b506572c410dc2de
 X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/docker/compose.nix         | 54 -------------------
- .../cli-system-plugin-dir-from-env.patch      | 31 +++++++++++
- pkgs/by-name/do/docker-compose/package.nix    | 54 +++++++++++++++++++
+ .../docker/sbom-disable-tests.patch           | 28 ------------
+ .../virtualization/docker/sbom.nix            | 45 -------------------
+ pkgs/by-name/do/docker-sbom/package.nix       | 45 +++++++++++++++++++
+ .../do/docker-sbom/sbom-disable-tests.patch   | 28 ++++++++++++
  pkgs/top-level/all-packages.nix               |  1 -
- 4 files changed, 85 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/docker/compose.nix
- create mode 100644 pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch
- create mode 100644 pkgs/by-name/do/docker-compose/package.nix
+ 5 files changed, 73 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/docker/sbom-disable-tests.patch
+ delete mode 100644 pkgs/applications/virtualization/docker/sbom.nix
+ create mode 100644 pkgs/by-name/do/docker-sbom/package.nix
+ create mode 100644 pkgs/by-name/do/docker-sbom/sbom-disable-tests.patch
 
-diff --git a/pkgs/applications/virtualization/docker/compose.nix b/pkgs/applications/virtualization/docker/compose.nix
+diff --git a/pkgs/applications/virtualization/docker/sbom-disable-tests.patch b/pkgs/applications/virtualization/docker/sbom-disable-tests.patch
 deleted file mode 100644
-index f924baad13bf..000000000000
---- a/pkgs/applications/virtualization/docker/compose.nix
+index 2bf3116da814..000000000000
+--- a/pkgs/applications/virtualization/docker/sbom-disable-tests.patch
 +++ /dev/null
-@@ -1,54 +0,0 @@
+@@ -1,28 +0,0 @@
+-diff --git a/test/cli/all_formats_expressible_test.go b/test/cli/all_formats_expressible_test.go
+-index 3f40a46..5ba04e8 100644
+---- a/test/cli/all_formats_expressible_test.go
+-+++ b/test/cli/all_formats_expressible_test.go
+-@@ -8,7 +8,8 @@ import (
+- 	"github.com/anchore/syft/syft"
+- )
+- 
+--func TestAllFormatsExpressible(t *testing.T) {
+-+// Disabled because it needs a running docker daemon
+-+func disabledTestAllFormatsExpressible(t *testing.T) {
+- 	commonAssertions := []traitAssertion{
+- 		func(tb testing.TB, stdout, _ string, _ int) {
+- 			tb.Helper()
+-diff --git a/test/cli/sbom_cmd_test.go b/test/cli/sbom_cmd_test.go
+-index 0a0771c..a086c3b 100644
+---- a/test/cli/sbom_cmd_test.go
+-+++ b/test/cli/sbom_cmd_test.go
+-@@ -8,7 +8,8 @@ import (
+- 	"github.com/docker/sbom-cli-plugin/internal"
+- )
+- 
+--func TestSBOMCmdFlags(t *testing.T) {
+-+// Disabled because it needs a running docker daemon
+-+func disabledTestSBOMCmdFlags(t *testing.T) {
+- 	hiddenPackagesImage := getFixtureImage(t, "image-hidden-packages")
+- 	coverageImage := getFixtureImage(t, "image-pkg-coverage")
+- 	tmp := t.TempDir() + "/"
+diff --git a/pkgs/applications/virtualization/docker/sbom.nix b/pkgs/applications/virtualization/docker/sbom.nix
+deleted file mode 100644
+index fddae391f7ed..000000000000
+--- a/pkgs/applications/virtualization/docker/sbom.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
 -{
--  lib,
 -  buildGoModule,
 -  fetchFromGitHub,
--  versionCheckHook,
--  nix-update-script,
+-  docker,
+-  lib,
 -}:
--buildGoModule (finalAttrs: {
--  pname = "docker-compose";
--  version = "5.5.1";
--  __structuredAttrs = true;
+-
+-buildGoModule rec {
+-  pname = "docker-sbom";
+-  version = "0.7.0";
 -
 -  src = fetchFromGitHub {
 -    owner = "docker";
--    repo = "compose";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-f4lIO9zSONHSQoZy80NSg3pcXyDfT5GXRcB3RkXC9sw=";
+-    repo = "sbom-cli-plugin";
+-    rev = "tags/v${version}";
+-    hash = "sha256-aKEew/5T4cIc3KiWaBxqFqTki/QSnfSAroZ9iO+orUA=";
 -  };
 -
--  vendorHash = "sha256-8I+gPz7gdNKjuqLi0AnW4NjaONKxoYIhHZR064QYt6g=";
--
--  nativeInstallCheckInputs = [ versionCheckHook ];
--
--  modPostBuild = ''
--    patch -d vendor/github.com/docker/cli/ -p1 < ${./cli-system-plugin-dir-from-env.patch}
--  '';
--
--  ldflags = [
--    "-X github.com/docker/compose/v5/internal.Version=${finalAttrs.version}"
--    "-s"
+-  patches = [
+-    # Disable tests that require a docker daemon to be running
+-    # in the sandbox
+-    ./sbom-disable-tests.patch
 -  ];
 -
--  doCheck = false;
--  doInstallCheck = true;
+-  vendorHash = "sha256-XPPVAdY2NaasZ9bkf24VWWk3X5pjnryvsErYIWkeekc=";
+-
+-  nativeBuildInputs = [ docker ];
+-
 -  installPhase = ''
 -    runHook preInstall
--    install -D $GOPATH/bin/cmd $out/libexec/docker/cli-plugins/docker-compose
+-    install -D $GOPATH/bin/sbom-cli-plugin $out/libexec/docker/cli-plugins/docker-sbom
 -
 -    mkdir -p $out/bin
--    ln -s $out/libexec/docker/cli-plugins/docker-compose $out/bin/docker-compose
+-    ln -s $out/libexec/docker/cli-plugins/docker-sbom $out/bin/docker-sbom
 -    runHook postInstall
 -  '';
 -
--  passthru.updateScript = nix-update-script { };
--
 -  meta = {
--    description = "Docker CLI plugin to define and run multi-container applications with Docker";
--    mainProgram = "docker-compose";
--    homepage = "https://github.com/docker/compose";
--    changelog = "https://github.com/docker/compose/releases/tag/${finalAttrs.src.tag}";
+-    description = "Plugin for Docker CLI to support SBOM creation using Syft";
+-    mainProgram = "docker-sbom";
+-    homepage = "https://github.com/docker/sbom-cli-plugin";
 -    license = lib.licenses.asl20;
--    maintainers = with lib.maintainers; [ airone01 ];
+-    maintainers = with lib.maintainers; [ raboof ];
 -  };
--})
-diff --git a/pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch b/pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch
+-}
+diff --git a/pkgs/by-name/do/docker-sbom/package.nix b/pkgs/by-name/do/docker-sbom/package.nix
 new file mode 100644
-index 000000000000..4e0705df3b2d
+index 000000000000..fddae391f7ed
 --- /dev/null
-+++ b/pkgs/by-name/do/docker-compose/cli-system-plugin-dir-from-env.patch
-@@ -0,0 +1,31 @@
-+diff --git a/cli-plugins/manager/manager_unix.go b/cli-plugins/manager/manager_unix.go
-+index f546dc3849..5e3ae08dbc 100644
-+--- a/cli-plugins/manager/manager_unix.go
-++++ b/cli-plugins/manager/manager_unix.go
-+@@ -2,6 +2,11 @@
-+ 
-+ package manager
-+ 
-++import (
-++	"os"
-++	"path/filepath"
-++)
-++
-+ // defaultSystemPluginDirs are the platform-specific locations to search
-+ // for plugins in order of preference.
-+ //
-+@@ -12,9 +17,8 @@
-+ // 3. Platform-specific defaultSystemPluginDirs (as defined below).
-+ //
-+ // [ConfigFile.CLIPluginsExtraDirs]: https://pkg.go.dev/github.com/docker/cli@v26.1.4+incompatible/cli/config/configfile#ConfigFile.CLIPluginsExtraDirs
-+-var defaultSystemPluginDirs = []string{
-+-	"/usr/local/lib/docker/cli-plugins",
-+-	"/usr/local/libexec/docker/cli-plugins",
-+-	"/usr/lib/docker/cli-plugins",
-+-	"/usr/libexec/docker/cli-plugins",
-++var defaultSystemPluginDirs []string
-++
-++func init() {
-++	defaultSystemPluginDirs = filepath.SplitList(os.Getenv("DOCKER_CLI_PLUGIN_DIRS"))
-+ }
-+
-diff --git a/pkgs/by-name/do/docker-compose/package.nix b/pkgs/by-name/do/docker-compose/package.nix
-new file mode 100644
-index 000000000000..f924baad13bf
---- /dev/null
-+++ b/pkgs/by-name/do/docker-compose/package.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/do/docker-sbom/package.nix
+@@ -0,0 +1,45 @@
 +{
-+  lib,
 +  buildGoModule,
 +  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
++  docker,
++  lib,
 +}:
-+buildGoModule (finalAttrs: {
-+  pname = "docker-compose";
-+  version = "5.5.1";
-+  __structuredAttrs = true;
++
++buildGoModule rec {
++  pname = "docker-sbom";
++  version = "0.7.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "docker";
-+    repo = "compose";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-f4lIO9zSONHSQoZy80NSg3pcXyDfT5GXRcB3RkXC9sw=";
++    repo = "sbom-cli-plugin";
++    rev = "tags/v${version}";
++    hash = "sha256-aKEew/5T4cIc3KiWaBxqFqTki/QSnfSAroZ9iO+orUA=";
 +  };
 +
-+  vendorHash = "sha256-8I+gPz7gdNKjuqLi0AnW4NjaONKxoYIhHZR064QYt6g=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  modPostBuild = ''
-+    patch -d vendor/github.com/docker/cli/ -p1 < ${./cli-system-plugin-dir-from-env.patch}
-+  '';
-+
-+  ldflags = [
-+    "-X github.com/docker/compose/v5/internal.Version=${finalAttrs.version}"
-+    "-s"
++  patches = [
++    # Disable tests that require a docker daemon to be running
++    # in the sandbox
++    ./sbom-disable-tests.patch
 +  ];
 +
-+  doCheck = false;
-+  doInstallCheck = true;
++  vendorHash = "sha256-XPPVAdY2NaasZ9bkf24VWWk3X5pjnryvsErYIWkeekc=";
++
++  nativeBuildInputs = [ docker ];
++
 +  installPhase = ''
 +    runHook preInstall
-+    install -D $GOPATH/bin/cmd $out/libexec/docker/cli-plugins/docker-compose
++    install -D $GOPATH/bin/sbom-cli-plugin $out/libexec/docker/cli-plugins/docker-sbom
 +
 +    mkdir -p $out/bin
-+    ln -s $out/libexec/docker/cli-plugins/docker-compose $out/bin/docker-compose
++    ln -s $out/libexec/docker/cli-plugins/docker-sbom $out/bin/docker-sbom
 +    runHook postInstall
 +  '';
 +
-+  passthru.updateScript = nix-update-script { };
-+
 +  meta = {
-+    description = "Docker CLI plugin to define and run multi-container applications with Docker";
-+    mainProgram = "docker-compose";
-+    homepage = "https://github.com/docker/compose";
-+    changelog = "https://github.com/docker/compose/releases/tag/${finalAttrs.src.tag}";
++    description = "Plugin for Docker CLI to support SBOM creation using Syft";
++    mainProgram = "docker-sbom";
++    homepage = "https://github.com/docker/sbom-cli-plugin";
 +    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ airone01 ];
++    maintainers = with lib.maintainers; [ raboof ];
 +  };
-+})
++}
+diff --git a/pkgs/by-name/do/docker-sbom/sbom-disable-tests.patch b/pkgs/by-name/do/docker-sbom/sbom-disable-tests.patch
+new file mode 100644
+index 000000000000..2bf3116da814
+--- /dev/null
++++ b/pkgs/by-name/do/docker-sbom/sbom-disable-tests.patch
+@@ -0,0 +1,28 @@
++diff --git a/test/cli/all_formats_expressible_test.go b/test/cli/all_formats_expressible_test.go
++index 3f40a46..5ba04e8 100644
++--- a/test/cli/all_formats_expressible_test.go
+++++ b/test/cli/all_formats_expressible_test.go
++@@ -8,7 +8,8 @@ import (
++ 	"github.com/anchore/syft/syft"
++ )
++ 
++-func TestAllFormatsExpressible(t *testing.T) {
+++// Disabled because it needs a running docker daemon
+++func disabledTestAllFormatsExpressible(t *testing.T) {
++ 	commonAssertions := []traitAssertion{
++ 		func(tb testing.TB, stdout, _ string, _ int) {
++ 			tb.Helper()
++diff --git a/test/cli/sbom_cmd_test.go b/test/cli/sbom_cmd_test.go
++index 0a0771c..a086c3b 100644
++--- a/test/cli/sbom_cmd_test.go
+++++ b/test/cli/sbom_cmd_test.go
++@@ -8,7 +8,8 @@ import (
++ 	"github.com/docker/sbom-cli-plugin/internal"
++ )
++ 
++-func TestSBOMCmdFlags(t *testing.T) {
+++// Disabled because it needs a running docker daemon
+++func disabledTestSBOMCmdFlags(t *testing.T) {
++ 	hiddenPackagesImage := getFixtureImage(t, "image-hidden-packages")
++ 	coverageImage := getFixtureImage(t, "image-pkg-coverage")
++ 	tmp := t.TempDir() + "/"
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 20b23db3339a..9b203b6ffea1 100644
+index 9b203b6ffea1..b459bcb65453 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -8375,7 +8375,6 @@ with pkgs;
  
    docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };
    docker-buildx = callPackage ../applications/virtualization/docker/buildx.nix { };
--  docker-compose = callPackage ../applications/virtualization/docker/compose.nix { };
-   docker-sbom = callPackage ../applications/virtualization/docker/sbom.nix { };
+-  docker-sbom = callPackage ../applications/virtualization/docker/sbom.nix { };
  
    drawpile-server-headless = drawpile.override {
+     buildClient = false;
