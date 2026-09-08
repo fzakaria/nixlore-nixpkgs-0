@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LIEF: enable `structuredAttrs`, add `"dev"` output
-Date: Tue, 08 Sep 2026 19:39:47 +0000
-Message-ID: <561065.reopened.1788896387@nixpkgs.nixlore.dev>
-In-Reply-To: <561065@nixpkgs.nixlore.dev>
-References: <561065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-26.05] godot3: 3.6.2 -> 3.6.3
+Date: Tue, 08 Sep 2026 19:40:43 +0000
+Message-ID: <561397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561397
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Bot-based backport to `release-26.05`, triggered by a label in #557441.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561397
+base-commit: b7f7c0cebe0e1c966daaed613fd9b6ce319998be
