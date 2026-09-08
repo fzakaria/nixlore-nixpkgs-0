@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.stackit-resourcemanager: 0.9.1 -> 0.10.0
-Date: Tue, 08 Sep 2026 08:23:44 +0000
-Message-ID: <561173.c5581736656@nixpkgs.nixlore.dev>
-In-Reply-To: <561173@nixpkgs.nixlore.dev>
-References: <561173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsx: 1.3.0 -> 1.4.0
+Date: Tue, 08 Sep 2026 08:23:47 +0000
+Message-ID: <561171.c5581737225@nixpkgs.nixlore.dev>
+In-Reply-To: <561171@nixpkgs.nixlore.dev>
+References: <561171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561173#issuecomment-5581736656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561171#issuecomment-5581737225
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 561173`
-Commit: `77e6276fa81b78b0cce831bd4daf22507a1fd93d`
+Command: `nixpkgs-review pr 561171`
+Commit: `47274b2f5f5271f7a398e656e8898577572875c1`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- prowler
-- python313Packages.stackit-resourcemanager
-- python314Packages.stackit-resourcemanager
+- tlsx
