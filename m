@@ -1,53 +1,42 @@
-From: "neilmayhew" <neilmayhew@users.noreply.github.com>
+From: "Neil Mayhew" <nix@neil.mayhew.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnome: don't restart gnome-terminal-server.service on switch
-Date: Tue, 08 Sep 2026 17:33:55 +0000
-Message-ID: <561338@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnome: don't restart gnome-terminal-server.service on switch
+Date: Tue, 08 Sep 2026 17:33:56 +0000
+Message-ID: <561338.patch.f91967d57577@nixpkgs.nixlore.dev>
+In-Reply-To: <561338@nixpkgs.nixlore.dev>
+References: <561338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561338/commits/f91967d57577ce1a4a220c3b2da42a3215fcb12c
 X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently, system switches have been killing `gnome-terminal` windows. This is particularly annoying when it's done in the middle of the night by `nixos-upgrade.service`.
-
-The fix builds on what was done for `gnome-session-monitor` in #536457
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
-Tested with `nix build -f . nixosTests.gnome`, and also by building a new system and switching to it
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561338
-base-commit: 432f3d6a3b3a1b8d6238bab014b8e214eb1b1d30
+ nixos/modules/services/desktop-managers/gnome.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
+index d6537622102f..9fcdc6e80e9e 100644
+--- a/nixos/modules/services/desktop-managers/gnome.nix
++++ b/nixos/modules/services/desktop-managers/gnome.nix
+@@ -400,14 +400,12 @@ in
+         pkgs.xdg-user-dirs-gtk # Used to create the default bookmarks
+       ];
+ 
+-      # Restarting this unit terminates the active GNOME session.
+-      systemd.user.services.gnome-session-monitor = {
+-        restartIfChanged = false;
++      # Suppress restarting some units to avoid terminating active GNOME sessions and windows.
++      systemd.user.services = lib.genAttrs [ "gnome-session-monitor" "gnome-terminal-server" ] (_: {
+         overrideStrategy = "asDropin";
+-        # No need to add the NixOS default Environment="Path=coreutils:...",
+-        # to the gnome-session-monitor service.
+-        enableDefaultPath = false;
+-      };
++        restartIfChanged = false;
++        enableDefaultPath = false; # No need to add the NixOS default Environment="Path=coreutils:..."
++      });
+ 
+       services.udev.packages = [
+         # Force enable KMS modifiers for devices that require them.
