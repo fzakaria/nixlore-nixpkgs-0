@@ -1,42 +1,45 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkscape-extensions.hexmap: use tagged release, modernize
-Date: Tue, 08 Sep 2026 01:47:31 +0000
-Message-ID: <561120.c5577855023@nixpkgs.nixlore.dev>
-In-Reply-To: <561120@nixpkgs.nixlore.dev>
-References: <561120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indradb-{server,client}: fix version
+Date: Tue, 08 Sep 2026 01:48:36 +0000
+Message-ID: <561116.c5577864173@nixpkgs.nixlore.dev>
+In-Reply-To: <561116@nixpkgs.nixlore.dev>
+References: <561116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561120#issuecomment-5577855023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561116#issuecomment-5577864173
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-Command: `nixpkgs-review pr 561120`
-Commit: [`134e4b475514fdf5aff92e387d38b9165c911bcc`](https://github.com/NixOS/nixpkgs/commit/134e4b475514fdf5aff92e387d38b9165c911bcc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/134e4b475514fdf5aff92e387d38b9165c911bcc..pull/561120/head))
-Merge: [`019bf3fdc872db3d90881d1011cdb525a357f6cd`](https://github.com/NixOS/nixpkgs/commit/019bf3fdc872db3d90881d1011cdb525a357f6cd)
+Command: `nixpkgs-review pr 561116`
+Commit: [`90bf814e98e728cbb60082a6ac1d0f91af5c21fe`](https://github.com/NixOS/nixpkgs/commit/90bf814e98e728cbb60082a6ac1d0f91af5c21fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90bf814e98e728cbb60082a6ac1d0f91af5c21fe..pull/561116/head))
+Merge: [`5187161029de69c0fce9511ce89a1629ec3e1aae`](https://github.com/NixOS/nixpkgs/commit/5187161029de69c0fce9511ce89a1629ec3e1aae)
 
 Triggered by @coolcuber (35880825)
-Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/34177497642/attempts/1
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/34176712411/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
+:x: 2 packages failed to build:
 
-- inkscape-extensions.hexmap
+- indradb-client
+- indradb-server
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 1 package built:
+:x: 2 packages failed to build:
 
-- inkscape-extensions.hexmap
+- indradb-client
+- indradb-server
 
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+:white_check_mark: 2 packages built:
 
-- inkscape-extensions.hexmap
+- indradb-client
+- indradb-server
