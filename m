@@ -1,48 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] proton-ge-bin: GE-Proton11-5 -> GE-Proton11-6
-Date: Tue, 08 Sep 2026 01:29:26 +0000
-Message-ID: <561117.patch.1f12df1d450d@nixpkgs.nixlore.dev>
-In-Reply-To: <561117@nixpkgs.nixlore.dev>
-References: <561117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] inkscape-extensions.applytransforms: fix version, modernize
+Date: Tue, 08 Sep 2026 01:33:43 +0000
+Message-ID: <561118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561117/commits/1f12df1d450d8b805dc8addd11fcdbf94aa3a958
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561118
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/proton-ge-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- #541820
+  - [pinned commit](https://github.com/Klowner/inkscape-applytransforms/commit/5b3ed4af0fb66e399e686fc2b649b56db84f6042)
+  - [tags](https://github.com/Klowner/inkscape-applytransforms/tags)
+## Things done
 
-diff --git a/pkgs/by-name/pr/proton-ge-bin/package.nix b/pkgs/by-name/pr/proton-ge-bin/package.nix
-index e196a28e24af..5d83a2262865 100644
---- a/pkgs/by-name/pr/proton-ge-bin/package.nix
-+++ b/pkgs/by-name/pr/proton-ge-bin/package.nix
-@@ -15,7 +15,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   steamDisplayName = "GE-Proton";
- 
-   pname = "proton-ge-bin";
--  version = "GE-Proton11-5";
-+  version = "GE-Proton11-6";
- 
-   inherit (finalAttrs.passthru.variants.${stdenvNoCC.hostPlatform.system}) src toolName;
- 
-@@ -54,14 +54,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-         toolName = "${finalAttrs.version}-x86_64";
-         src = fetchzip {
-           url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-x86_64.tar.gz";
--          hash = "sha256-Sbyi5zXMhPIKSotvL5LEZ2dbDoLpXRcCyuY9TsnBnus=";
-+          hash = "sha256-rX27DUrrrHtR1cgyr/424m9JPjrdASIisVGv2vWzMAs=";
-         };
-       };
-       "aarch64-linux" = {
-         toolName = "${finalAttrs.version}-aarch64";
-         src = fetchzip {
-           url = "https://github.com/GloriousEggroll/proton-ge-custom/releases/download/${finalAttrs.version}/${finalAttrs.version}-aarch64.tar.gz";
--          hash = "sha256-fS4N2ip8IvhMfrJsfHnrq+zA/41qJd6kbLQ0+5lZ5uE=";
-+          hash = "sha256-sIwM++9FJzpIq4LkYQDL1TIfPFEnaVowrGT/3JPfPZk=";
-         };
-       };
-     };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561118
+base-commit: 13f43fb584418ca5df90230392620e613bafd173
