@@ -1,55 +1,59 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] jellyfin-ffmpeg: 7.1.4-3 -> 8.1.2-4
-Date: Tue, 08 Sep 2026 09:02:26 +0000
-Message-ID: <561207.patch.13c94ce547f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] jellyfin-web: 10.11.11 -> 12.0
+Date: Tue, 08 Sep 2026 09:02:27 +0000
+Message-ID: <561207.patch.c154e91d6367@nixpkgs.nixlore.dev>
 In-Reply-To: <561207@nixpkgs.nixlore.dev>
 References: <561207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561207/commits/13c94ce547f701140e11fd717771f4f0f61819ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561207/commits/c154e91d63674d34671fd17f8394223f6d219863
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/je/jellyfin-web/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-index 6cda05f72f73..d398f46b750a 100644
---- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-+++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-@@ -1,20 +1,20 @@
- {
--  ffmpeg_7-full,
-+  ffmpeg_8-full,
+diff --git a/pkgs/by-name/je/jellyfin-web/package.nix b/pkgs/by-name/je/jellyfin-web/package.nix
+index 29f64fc61ab8..582fff8fbf51 100644
+--- a/pkgs/by-name/je/jellyfin-web/package.nix
++++ b/pkgs/by-name/je/jellyfin-web/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
    fetchFromGitHub,
-   lib,
+   buildNpmPackage,
+-  nodejs_22,
+   nix-update-script,
+   pkg-config,
+   xcbuild,
+@@ -13,7 +12,7 @@
  }:
+ buildNpmPackage (finalAttrs: {
+   pname = "jellyfin-web";
+-  version = "10.11.11";
++  version = "12.0";
  
- let
--  version = "7.1.4-3";
-+  version = "8.1.2-4";
- in
+   src =
+     assert finalAttrs.version == jellyfin.version;
+@@ -21,17 +20,15 @@ buildNpmPackage (finalAttrs: {
+       owner = "jellyfin";
+       repo = "jellyfin-web";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-3Gyg0eSbOXO0wgdgzuOtD8nDmSM37z7Bc0fKcbo9ffA=";
++      hash = "sha256-LwFjfG+OLgQDP7GqD4/wQhmym4N5QWe/qITQN+hxHh8=";
+     };
  
--(ffmpeg_7-full.override {
-+(ffmpeg_8-full.override {
-   inherit version; # Important! This sets the ABI.
-   source = fetchFromGitHub {
-     owner = "jellyfin";
-     repo = "jellyfin-ffmpeg";
-     tag = "v${version}";
--    hash = "sha256-3aPiR4BJrR/5UFKRbrK8IbyW6HN9wC6oTSYKH4Ak4EU=";
-+    hash = "sha256-+xUjwhVX/HyS/+Gmv8iQfUwHax7xjX3SSOjs34IDHHs=";
-   };
-   buildFfplay = false; # requires SDL2 which gets disabled
-   buildFfprobe = true; # required by various programs like Immich
-@@ -26,7 +26,6 @@ in
+-  nodejs = nodejs_22;
+-
+   postPatch = ''
+     substituteInPlace webpack.common.js \
+       --replace-fail "git describe --always --dirty" "echo ${finalAttrs.src.rev}"
+   '';
  
-     configureFlags = old.configureFlags ++ [
-       "--extra-version=Jellyfin"
--      "--disable-ptx-compression" # https://github.com/jellyfin/jellyfin/issues/7944#issuecomment-1156880067
-     ];
+-  npmDepsHash = "sha256-4kZo50xY/SvjpHToeIt0E91yeM7ab6Q6XtBMU5zSrF4=";
++  npmDepsHash = "sha256-1s9PWqakzZMiZokOqnKfwaj9s7yWm6e/xh4R5OmTNMc=";
  
-     postPatch = ''
+   preBuild = ''
+     # using sass-embedded fails at executing node_modules/sass-embedded-linux-x64/dart-sass/src/dart
