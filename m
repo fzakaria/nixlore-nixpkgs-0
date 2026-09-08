@@ -1,13 +1,13 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] blackfire: 2026.8.0 -> 2026.9.0
-Date: Tue, 08 Sep 2026 13:35:57 +0000
-Message-ID: <561250.c5586002216@nixpkgs.nixlore.dev>
-In-Reply-To: <561250@nixpkgs.nixlore.dev>
-References: <561250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goupile: 3.12.7 -> 3.12.8
+Date: Tue, 08 Sep 2026 13:36:39 +0000
+Message-ID: <561225.c5586011737@nixpkgs.nixlore.dev>
+In-Reply-To: <561225@nixpkgs.nixlore.dev>
+References: <561225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561250#issuecomment-5586002216
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561225#issuecomment-5586011737
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
