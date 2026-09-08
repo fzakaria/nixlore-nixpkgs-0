@@ -1,15 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3-swallow: fix version
-Date: Tue, 08 Sep 2026 10:50:10 +0000
-Message-ID: <561095.merged.1788864610@nixpkgs.nixlore.dev>
-In-Reply-To: <561095@nixpkgs.nixlore.dev>
-References: <561095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.opentelemetry-api: 1.43.0/0.64b0 -> 1.44.0/0.65b0
+Date: Tue, 08 Sep 2026 10:51:56 +0000
+Message-ID: <561224.r5140758236@nixpkgs.nixlore.dev>
+In-Reply-To: <561224@nixpkgs.nixlore.dev>
+References: <561224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561095
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561224#pullrequestreview-5140758236
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed3c7544a6d3ad95a43ccac27ec39273ee9fa86e.
+The PR's base branch is set to `master`, but this PR causes 3445 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
