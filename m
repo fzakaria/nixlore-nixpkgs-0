@@ -1,15 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tgrep: init at 1.0.4
-Date: Tue, 08 Sep 2026 05:59:04 +0000
-Message-ID: <560993.merged.1788847144@nixpkgs.nixlore.dev>
-In-Reply-To: <560993@nixpkgs.nixlore.dev>
-References: <560993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitfocus-companion: 4.3.4 -> 5.0.5
+Date: Tue, 08 Sep 2026 06:06:21 +0000
+Message-ID: <560954.c5580114336@nixpkgs.nixlore.dev>
+In-Reply-To: <560954@nixpkgs.nixlore.dev>
+References: <560954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560993
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560954#issuecomment-5580114336
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74ce96441bbff3703bc9aeefb4e9afde35ddd0d3.
+I tried to build it with `nixpkgs-review` but some dependencies are too heavy for may laptop to build against `staging`.
+But seeing SuperSandro already having approved it wouldn't matter too much anyways ig.
