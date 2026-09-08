@@ -1,19 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.selfies: init at 2.2.0
-Date: Mon, 07 Sep 2026 23:55:37 +0000
-Message-ID: <558766.r5135949784@nixpkgs.nixlore.dev>
-In-Reply-To: <558766@nixpkgs.nixlore.dev>
-References: <558766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: pass target triple when cross-compiling
+Date: Tue, 08 Sep 2026 02:52:13 +0000
+Message-ID: <558886.c5578378485@nixpkgs.nixlore.dev>
+In-Reply-To: <558886@nixpkgs.nixlore.dev>
+References: <558886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558766#pullrequestreview-5135949784
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558886#issuecomment-5578378485
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+fixes `nix-build -A pkgsCross.aarch64-multiplatform.tree-sitter` from x86_64-linux 👍
