@@ -1,49 +1,30 @@
-From: "fionera" <fionera@users.noreply.github.com>
+From: "Fionera" <fionera@fionera.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pkgs/fuzzel: remove fionera from maintainers list
-Date: Tue, 08 Sep 2026 07:27:56 +0000
-Message-ID: <561177@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkgs/fuzzel: remove fionera from maintainers list
+Date: Tue, 08 Sep 2026 07:27:57 +0000
+Message-ID: <561177.patch.3652ce3c1efb@nixpkgs.nixlore.dev>
+In-Reply-To: <561177@nixpkgs.nixlore.dev>
+References: <561177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561177/commits/3652ce3c1efbc06019ef0d415b9bb8a39546a5bf
 X-GitHub-Login: fionera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont use it anymore and cannot test it.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561177
-base-commit: 15859bbc22e38af043139505839aac26b3f61ec1
+ pkgs/by-name/fu/fuzzel/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/fu/fuzzel/package.nix b/pkgs/by-name/fu/fuzzel/package.nix
+index 5daea3dd9a1c..f47751057761 100644
+--- a/pkgs/by-name/fu/fuzzel/package.nix
++++ b/pkgs/by-name/fu/fuzzel/package.nix
+@@ -80,7 +80,6 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     mainProgram = "fuzzel";
+     maintainers = with lib.maintainers; [
+-      fionera
+       rodrgz
+     ];
+     platforms = with lib.platforms; linux;
