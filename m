@@ -1,42 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] herdr: 0.8.2 -> 0.9.0
-Date: Tue, 08 Sep 2026 08:20:58 +0000
-Message-ID: <561182.c5581702333@nixpkgs.nixlore.dev>
-In-Reply-To: <561182@nixpkgs.nixlore.dev>
-References: <561182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-09-07
+Date: Tue, 08 Sep 2026 08:23:08 +0000
+Message-ID: <561183.merged.1788855788@nixpkgs.nixlore.dev>
+In-Reply-To: <561183@nixpkgs.nixlore.dev>
+References: <561183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561182#issuecomment-5581702333
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561183
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
-
-Command: `nixpkgs-review pr 561182`
-Commit: [`2994596b6b7b1722e1571d87fa621001f41a32ff`](https://github.com/NixOS/nixpkgs/commit/2994596b6b7b1722e1571d87fa621001f41a32ff) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2994596b6b7b1722e1571d87fa621001f41a32ff..pull/561182/head))
-Merge: [`f0d4a966c8495149000fdc4501bb993c5a510a80`](https://github.com/NixOS/nixpkgs/commit/f0d4a966c8495149000fdc4501bb993c5a510a80)
-
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/34203020895/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- herdr
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- herdr
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- herdr
+Merged into release-26.05 as a375c0538eab38676e1e0e40ef4c3fb71e742ce3.
