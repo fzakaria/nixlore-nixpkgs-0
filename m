@@ -1,17 +1,17 @@
-From: "nyanloutre" <nyanloutre@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_beszel_0.18.7_=E2=86=92_0.19.0?=
-Date: Tue, 08 Sep 2026 07:22:00 +0000
-Message-ID: <559919.c5580976185@nixpkgs.nixlore.dev>
-In-Reply-To: <559919@nixpkgs.nixlore.dev>
-References: <559919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-shell: 1.5.3 -> 1.6.1
+Date: Tue, 08 Sep 2026 08:26:16 +0000
+Message-ID: <559755.c5581767445@nixpkgs.nixlore.dev>
+In-Reply-To: <559755@nixpkgs.nixlore.dev>
+References: <559755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559919#issuecomment-5580976185
-X-GitHub-Login: nyanloutre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559755#issuecomment-5581767445
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As soon as the go version is updated and auto update PR will follow soon. I will try to monitor what is happening, maybe there will be some new tests which will make the build fail...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-auto update does not work because the patch does not apply, and even without the patch 0.19 has more tests failures
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7526
