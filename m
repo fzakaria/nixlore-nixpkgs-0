@@ -1,49 +1,80 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beamPackages.expert: 0.1.9 -> 0.1.10
-Date: Tue, 08 Sep 2026 17:59:09 +0000
-Message-ID: <561348@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beamPackages.expert: 0.1.9 -> 0.1.10
+Date: Tue, 08 Sep 2026 17:59:10 +0000
+Message-ID: <561348.patch.a660965fd788@nixpkgs.nixlore.dev>
+In-Reply-To: <561348@nixpkgs.nixlore.dev>
+References: <561348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561348
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561348/commits/a660965fd7885a11669776b6095475ede6d76624
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/expert-lsp/expert/blob/v0.1.10/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561348
-base-commit: 432f3d6a3b3a1b8d6238bab014b8e214eb1b1d30
+ .../beam-modules/expert/default.nix           | 22 +++++++------------
+ 1 file changed, 8 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/beam-modules/expert/default.nix b/pkgs/development/beam-modules/expert/default.nix
+index 65f7b739e012..a313b7a4945d 100644
+--- a/pkgs/development/beam-modules/expert/default.nix
++++ b/pkgs/development/beam-modules/expert/default.nix
+@@ -4,25 +4,24 @@
+   fetchMixDeps,
+   lib,
+   mixRelease,
+-  nix-update,
+-  writeShellApplication,
++  nix-update-script,
+ }:
+ 
+ mixRelease (finalAttrs: {
+   pname = "expert";
+-  version = "0.1.9";
++  version = "0.1.10";
+ 
+   src = fetchFromGitHub {
+     owner = "expert-lsp";
+     repo = "expert";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TcYSO+CY4ZC4uC6k5OhKFKwv70preoILHAan3KZlUqQ=";
++    hash = "sha256-aMkJ3wnnpQwZptQ8xSWuFel+nHhZtf2wBBt9E57Gr/g=";
+   };
+ 
+   mixFodDeps = fetchMixDeps {
+     pname = "mix-deps-${finalAttrs.pname}";
+     inherit (finalAttrs) src version;
+-    hash = "sha256-N2krs4NNWytrN3K8lR5IGGroXVNuBzjks6IoD9D1rPM=";
++    hash = "sha256-IKAp+FSDEl+cGugxRvZ/We2rYDq8DaA88goFADQ5OKU=";
+ 
+     preConfigure = ''
+       cd apps/expert
+@@ -35,7 +34,7 @@ mixRelease (finalAttrs: {
+     pname = "mix-deps-expert-engine";
+ 
+     inherit (finalAttrs) src version;
+-    hash = "sha256-evYg/yRk6ymV75kuWpY0pFODWWopozjnFHUa9MOFN/A=";
++    hash = "sha256-wpU4BUzyEEDlKI9SFjKT/NybqB7RF/ilQoTQk3oXN1A=";
+ 
+     preConfigure = ''
+       cd apps/engine
+@@ -57,14 +56,9 @@ mixRelease (finalAttrs: {
+   removeCookie = false;
+ 
+   passthru = {
+-    updateScript = lib.getExe (writeShellApplication {
+-      name = "expert-update-script";
+-      runtimeInputs = [ nix-update ];
+-      text = ''
+-        nix-update beamPackages.expert
+-        nix-update beamPackages.expert.engineDeps
+-      '';
+-    });
++    updateScript = nix-update-script {
++      extraArgs = [ "--subpackage=engineDeps" ];
++    };
+   };
+ 
+   meta = {
