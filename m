@@ -1,13 +1,13 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] yasashisa-gothic: use installFonts
-Date: Tue, 08 Sep 2026 21:39:44 +0000
-Message-ID: <561422.rc3962504610@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 21:40:32 +0000
+Message-ID: <561422.rc3962511399@nixpkgs.nixlore.dev>
 In-Reply-To: <561422.rc3962474622@nixpkgs.nixlore.dev>
 References: <561422@nixpkgs.nixlore.dev> <561422.rc3962474622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561422#discussion_r3962504610
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561422#discussion_r3962511399
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > +  nativeBuildInputs = [ installFonts ];
 
-@pancaek I guess we would need https://github.com/NixOS/nixpkgs/pull/513516 for this one?
+yep
