@@ -1,29 +1,29 @@
 From: "gquetel" <quetel.gregor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.giskard-llm: init at 1.0.0
-Date: Tue, 08 Sep 2026 17:15:25 +0000
-Message-ID: <561333.patch.0f13473e2860@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.giskard-agents: init at 1.0.2
+Date: Tue, 08 Sep 2026 17:15:26 +0000
+Message-ID: <561333.patch.b5c24015fbe6@nixpkgs.nixlore.dev>
 In-Reply-To: <561333@nixpkgs.nixlore.dev>
 References: <561333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561333/commits/0f13473e2860a5ae68009023bc5e25d07ba5a005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561333/commits/b5c24015fbe6db0e0d37e16174c9b1228d030b8f
 X-GitHub-Login: gquetel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/giskard-llm/default.nix    | 84 +++++++++++++++++++
+ .../python-modules/giskard-agents/default.nix | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 86 insertions(+)
- create mode 100644 pkgs/development/python-modules/giskard-llm/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/giskard-agents/default.nix
 
-diff --git a/pkgs/development/python-modules/giskard-llm/default.nix b/pkgs/development/python-modules/giskard-llm/default.nix
+diff --git a/pkgs/development/python-modules/giskard-agents/default.nix b/pkgs/development/python-modules/giskard-agents/default.nix
 new file mode 100644
-index 000000000000..82e0457d4283
+index 000000000000..4d5deb9a3da7
 --- /dev/null
-+++ b/pkgs/development/python-modules/giskard-llm/default.nix
-@@ -0,0 +1,84 @@
++++ b/pkgs/development/python-modules/giskard-agents/default.nix
+@@ -0,0 +1,81 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -35,11 +35,17 @@ index 000000000000..82e0457d4283
 +
 +  # dependencies
 +  giskard-core,
++  giskard-llm,
++  griffe,
++  jinja2,
++  logfire-api,
++  numpy,
 +  pydantic,
++  tenacity,
++  typing-extensions,
 +
 +  # optional-dependencies
-+  anthropic,
-+  openai,
++  litellm,
 +
 +  # tests
 +  pytest-asyncio,
@@ -47,8 +53,8 @@ index 000000000000..82e0457d4283
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "giskard-llm";
-+  version = "1.0.0";
++  pname = "giskard-agents";
++  version = "1.0.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
@@ -57,51 +63,42 @@ index 000000000000..82e0457d4283
 +  src = fetchFromGitHub {
 +    owner = "Giskard-AI";
 +    repo = "giskard-oss";
-+    tag = "giskard-llm/v${finalAttrs.version}";
-+    hash = "sha256-alH/c9hc6/h/Z5QRxqMAbJYY4fpXsFcp8YDgENwmGVQ=";
++    tag = "giskard-agents/v${finalAttrs.version}";
++    hash = "sha256-21ahptjQr5jtNmHDYejSRmy4iJ4E8w6N4QMFa8j/zNc=";
 +  };
 +
-+  # All the giskard libraries are in one repository.
-+  sourceRoot = "${finalAttrs.src.name}/libs/giskard-llm";
++  sourceRoot = "${finalAttrs.src.name}/libs/giskard-agents";
 +
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
 +    giskard-core
++    giskard-llm
++    griffe
++    jinja2
++    logfire-api
++    numpy
 +    pydantic
++    tenacity
++    typing-extensions
 +  ];
 +
-+  # The google and all extras need google-genai 2.x. nixpkgs has 1.x.
++  # The google and all extras need google-genai 2.x. Currently, nixpkgs has 1.x.
 +  optional-dependencies = {
-+    openai = [ openai ];
-+    anthropic = [ anthropic ];
-+    azure = [ openai ];
++    litellm = [ litellm ];
++    openai = giskard-llm.optional-dependencies.openai;
++    anthropic = giskard-llm.optional-dependencies.anthropic;
 +  };
 +
 +  nativeCheckInputs = [
-+    anthropic
-+    openai
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  # Don't attempt connections during build.
-+  env.DO_NOT_TRACK = "1";
-+
-+  disabledTestPaths = [
-+    # These tests call the provider APIs.
-+    "tests/functional"
-+    # These tests look for google-genai 2.x. nixpkgs has 1.x, so pytest fails
-+    # when it loads them.
-+    "tests/test_smoke.py"
-+    "tests/translators/test_google_chat.py"
-+    "tests/translators/test_google_response.py"
-+  ];
-+
-+  pythonImportsCheck = [ "giskard.llm" ];
++  pythonImportsCheck = [ "giskard.agents" ];
 +
 +  meta = {
-+    description = "Routing layer for LLM providers used by the Giskard libraries";
++    description = "Library that runs LLM completions and agents in parallel workflows";
 +    homepage = "https://github.com/Giskard-AI/giskard-oss";
 +    changelog = "https://github.com/Giskard-AI/giskard-oss/blob/${finalAttrs.src.tag}/CHANGELOG.md";
 +    license = lib.licenses.mit;
@@ -109,15 +106,15 @@ index 000000000000..82e0457d4283
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35b7ebf199dd..e554febd4ec6 100644
+index e554febd4ec6..8b9d88bb5451 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6841,6 +6841,8 @@ self: super: with self; {
+@@ -6839,6 +6839,8 @@ self: super: with self; {
  
+   gipc = callPackage ../development/python-modules/gipc { };
+ 
++  giskard-agents = callPackage ../development/python-modules/giskard-agents { };
++
    giskard-core = callPackage ../development/python-modules/giskard-core { };
  
-+  giskard-llm = callPackage ../development/python-modules/giskard-llm { };
-+
-   git-annex-adapter = callPackage ../development/python-modules/git-annex-adapter { };
- 
-   git-dummy = callPackage ../development/python-modules/git-dummy { };
+   giskard-llm = callPackage ../development/python-modules/giskard-llm { };
