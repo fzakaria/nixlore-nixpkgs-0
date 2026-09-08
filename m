@@ -1,15 +1,24 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] obsidian: 1.13.4 -> 1.13.7
-Date: Tue, 08 Sep 2026 21:44:22 +0000
-Message-ID: <561262.c5592282312@nixpkgs.nixlore.dev>
-In-Reply-To: <561262@nixpkgs.nixlore.dev>
-References: <561262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] arti: 2.5.1 -> 2.6.0
+Date: Tue, 08 Sep 2026 21:46:35 +0000
+Message-ID: <561431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561262#issuecomment-5592282312
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561431
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Bot-based backport to `release-26.05`, triggered by a label in #559373.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561431
+base-commit: 24f8d6c65d3cae70426c59885c1d02437523ef2b
