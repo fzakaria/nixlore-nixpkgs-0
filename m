@@ -1,31 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vineflower: init at 1.12.0
-Date: Tue, 08 Sep 2026 21:27:24 +0000
-Message-ID: <561417.rc3962408153@nixpkgs.nixlore.dev>
-In-Reply-To: <561417.patch.8e20168a2ea7@nixpkgs.nixlore.dev>
-References: <561417@nixpkgs.nixlore.dev> <561417.patch.8e20168a2ea7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_In_JetBrains_GoLand_before_2026.2.2.1_missing_authenticatio?= =?utf-8?q?n_on_the_GoLand_=E2=80=A6?=
+Date: Tue, 08 Sep 2026 21:27:53 +0000
+Message-ID: <561316.c5592108112@nixpkgs.nixlore.dev>
+In-Reply-To: <561316@nixpkgs.nixlore.dev>
+References: <561316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561417#discussion_r3962408153
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561316#issuecomment-5592108112
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vineflower/package.nix b/pkgs/by-name/vi/vineflower/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  jre_headless,
-> +  makeWrapper,
-> +}:
-> +
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "vineflower";
-> +  version = "1.12.0";
-> +
-
-```suggestion
-
-__structuredAttrs = true;
-
-```
+https://github.com/NixOS/nixpkgs/pull/554168
