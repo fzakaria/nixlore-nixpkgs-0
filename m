@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastgit: 0.0.6 -> 0.1.0
-Date: Tue, 08 Sep 2026 00:17:33 +0000
-Message-ID: <543859.closed.1788826653@nixpkgs.nixlore.dev>
-In-Reply-To: <543859@nixpkgs.nixlore.dev>
-References: <543859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/openvswitch: clean up transient ports on boot
+Date: Tue, 08 Sep 2026 17:40:13 +0000
+Message-ID: <543675.r5145071166@nixpkgs.nixlore.dev>
+In-Reply-To: <543675@nixpkgs.nixlore.dev>
+References: <543675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543859
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543675#pullrequestreview-5145071166
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
