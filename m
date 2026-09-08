@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdeflate: 1.25 -> 1.26
-Date: Tue, 08 Sep 2026 00:16:23 +0000
-Message-ID: <555488.closed.1788826583@nixpkgs.nixlore.dev>
-In-Reply-To: <555488@nixpkgs.nixlore.dev>
-References: <555488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-fast-build: 1.6.0 -> 2.0.0
+Date: Tue, 08 Sep 2026 00:16:38 +0000
+Message-ID: <555070.closed.1788826598@nixpkgs.nixlore.dev>
+In-Reply-To: <555070@nixpkgs.nixlore.dev>
+References: <555070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555070
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
