@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stowaway: init at 1.0.1
-Date: Tue, 08 Sep 2026 14:29:46 +0000
-Message-ID: <559459.c5586756221@nixpkgs.nixlore.dev>
-In-Reply-To: <559459@nixpkgs.nixlore.dev>
-References: <559459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] [26.05] discord: backport various changes
+Date: Tue, 08 Sep 2026 14:45:04 +0000
+Message-ID: <559257.r5143217289@nixpkgs.nixlore.dev>
+In-Reply-To: <559257@nixpkgs.nixlore.dev>
+References: <559257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559459#issuecomment-5586756221
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559257#pullrequestreview-5143217289
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3309
+Reviewed-by: 4evy <4evy@users.noreply.github.com>
