@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.vizaio: init at 0.6.1
-Date: Tue, 08 Sep 2026 00:08:40 +0000
-Message-ID: <550231.r5136022267@nixpkgs.nixlore.dev>
-In-Reply-To: <550231@nixpkgs.nixlore.dev>
-References: <550231@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 03:46:01 +0000
+Message-ID: <550231.rc3954129049@nixpkgs.nixlore.dev>
+In-Reply-To: <550231.rc3953275342@nixpkgs.nixlore.dev>
+References: <550231@nixpkgs.nixlore.dev> <550231.rc3953275342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550231#pullrequestreview-5136022267
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550231#discussion_r3954129049
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/vizaio/default.nix b/pkgs/development/python-modules/vizaio/default.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "vizaio";
+> +  version = "0.6.1";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.12";
+> +
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Done!
