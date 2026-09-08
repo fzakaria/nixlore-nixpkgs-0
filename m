@@ -1,25 +1,27 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] floorp-bin: 12.17.0 -> 12.17.2
-Date: Tue, 08 Sep 2026 19:55:15 +0000
-Message-ID: <559104.rc3961705548@nixpkgs.nixlore.dev>
-In-Reply-To: <559104.rc3961191037@nixpkgs.nixlore.dev>
-References: <559104@nixpkgs.nixlore.dev> <559104.rc3961191037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lix: 2.95.2 -> 2.95.3
+Date: Tue, 08 Sep 2026 19:57:46 +0000
+Message-ID: <559191.rc3961725294@nixpkgs.nixlore.dev>
+In-Reply-To: <559191.patch.53819b8cb06f@nixpkgs.nixlore.dev>
+References: <559191@nixpkgs.nixlore.dev> <559191.patch.53819b8cb06f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559104#discussion_r3961705548
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559191#discussion_r3961725294
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh b/pkgs/by-name/fl/floorp-bin-unwrapped/update.sh
-> @@ -41,3 +43,14 @@ jq '
->      )
->    }
->  ' <<<"$release" > "$dirname/sources.json"
-> +
-> +if [ "$latestVersion" != "$currentVersion" ]; then
-> +  git add "$dirname/sources.json"
-> +  git commit -m "$pkgName: $currentVersion -> $latestVersion
+> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+> @@ -216,23 +217,7 @@ lib.makeExtensible (
+> [...]
+> -
+> -        cargoDeps = rustPlatform.fetchCargoVendor {
+> -          name = "lix-${version}";
+> -          inherit src;
+> -          hash = "sha256-a5XtutX+NS4wOqxeqbscWZMs99teKick5+cQfbCRGxQ=";
+> -        };
+> -
+> +      lix-args = (import ./2.95.nix { inherit fetchFromGitea rustPlatform nix-update-script; }) // {
 
-Dropped the respective commit.
+Why did you decide to extract it in its own file compared to the rest of how this is done here?
