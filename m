@@ -1,27 +1,17 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brows: init at 0.13
-Date: Tue, 08 Sep 2026 05:51:25 +0000
-Message-ID: <561150.c5579972293@nixpkgs.nixlore.dev>
-In-Reply-To: <561150@nixpkgs.nixlore.dev>
-References: <561150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] telegram-for-mac: init at 12.10.282985
+Date: Tue, 08 Sep 2026 05:52:36 +0000
+Message-ID: <561151.c5579982657@nixpkgs.nixlore.dev>
+In-Reply-To: <561151@nixpkgs.nixlore.dev>
+References: <561151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561150#issuecomment-5579972293
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561151#issuecomment-5579982657
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Why did you modify the PR template? Please do not to that. 
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561150`
-Commit: `ebf53e47a9e61f9a10bfecdbb5c26a1bfe8b61d3`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- brows
+Please both read all the listed guidelines in the template (they are there for a reason!), and reapply the template. Re-open the PR when you have done so, and a reviewer will get to your PR when they are able to. Thank you.
