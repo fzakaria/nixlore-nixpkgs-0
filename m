@@ -1,12 +1,12 @@
 From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lix: 2.95.2 -> 2.95.3
-Date: Tue, 08 Sep 2026 19:57:46 +0000
-Message-ID: <559191.rc3961725294@nixpkgs.nixlore.dev>
-In-Reply-To: <559191.patch.53819b8cb06f@nixpkgs.nixlore.dev>
-References: <559191@nixpkgs.nixlore.dev> <559191.patch.53819b8cb06f@nixpkgs.nixlore.dev>
+Date: Tue, 08 Sep 2026 19:58:43 +0000
+Message-ID: <559191.rc3961732887@nixpkgs.nixlore.dev>
+In-Reply-To: <559191.rc3961725294@nixpkgs.nixlore.dev>
+References: <559191@nixpkgs.nixlore.dev> <559191.rc3961725294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559191#discussion_r3961725294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559191#discussion_r3961732887
 X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -
 > +      lix-args = (import ./2.95.nix { inherit fetchFromGitea rustPlatform nix-update-script; }) // {
 
-Why did you decide to extract it in its own file compared to the rest of how this is done here?
+It would perhaps be better to make the update script work out of the box in the single file or to apply the extraction to all versions in that file.
