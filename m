@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-26.05] Draupnir: include missed file, fix tests flow
-Date: Tue, 08 Sep 2026 12:53:27 +0000
-Message-ID: <561244.merged.1788872007@nixpkgs.nixlore.dev>
-In-Reply-To: <561244@nixpkgs.nixlore.dev>
-References: <561244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] blackfire: 2026.8.0 -> 2026.9.0
+Date: Tue, 08 Sep 2026 12:54:07 +0000
+Message-ID: <561250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561244
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561250
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1684b85969f43d1cc67d7df55133f0dd71435803.
+Bot-based backport to `release-26.05`, triggered by a label in #559989.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561250
+base-commit: 1684b85969f43d1cc67d7df55133f0dd71435803
