@@ -1,48 +1,56 @@
-From: "kybe236" <kybe236@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-rpxy: 0.13.2 -> 0.14.0, adopt
-Date: Tue, 08 Sep 2026 17:34:33 +0000
-Message-ID: <561329.c5589268851@nixpkgs.nixlore.dev>
-In-Reply-To: <561329@nixpkgs.nixlore.dev>
-References: <561329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: drop {part,chapter,section} file suffixes from nixpkgs manual
+Date: Tue, 08 Sep 2026 17:34:35 +0000
+Message-ID: <561339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561329#issuecomment-5589268851
-X-GitHub-Login: kybe236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561339
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+If a file is included via nav.json that suffix is meaningless clutter now that sits everywhere.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`487d9c8`](https://github.com/Defelo/nixpkgs-review-gha/commit/487d9c839f4bd622d44582e724aa44d155fb8686))
+This PR only touches the nixpkgs manual; which has been migrated.
+I plan to do the same with the nixos manual.
 
-Command: `nixpkgs-review pr 561329`
-Commit: [`6fe4db8013e8a9dea5b9f43e37869d56526614cd`](https://github.com/NixOS/nixpkgs/commit/6fe4db8013e8a9dea5b9f43e37869d56526614cd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6fe4db8013e8a9dea5b9f43e37869d56526614cd..pull/561329/head))
-Merge: [`c42a83a28bb2cfee915c1548a934cb8c0c0e3dd6`](https://github.com/NixOS/nixpkgs/commit/c42a83a28bb2cfee915c1548a934cb8c0c0e3dd6)
+## Things done
 
-Logs: https://github.com/kybe236/nixpkgs-review-gha/actions/runs/34255314680/attempts/2
+- Checked the manuals build and render
+- Updated Codeowners
+- Updated auto-labeler
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rust-rpxy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rust-rpxy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- rust-rpxy
+GitHub: https://github.com/NixOS/nixpkgs/pull/561339
+base-commit: a086e6ffc8a045bf56e27ed436ea1beb52a74877
