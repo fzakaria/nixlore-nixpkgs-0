@@ -1,41 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firezone-gateway: 1.6.0 -> 1.6.1
-Date: Tue, 08 Sep 2026 14:51:00 +0000
-Message-ID: <561293.patch.76773f56e34d@nixpkgs.nixlore.dev>
-In-Reply-To: <561293@nixpkgs.nixlore.dev>
-References: <561293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] knot-dns: tiny fixups after the 3.6.0 update
+Date: Tue, 08 Sep 2026 14:51:05 +0000
+Message-ID: <561294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561293/commits/76773f56e34dacbe52dc5e327df6d5a71b32990d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561294
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firezone-gateway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/fi/firezone-gateway/package.nix b/pkgs/by-name/fi/firezone-gateway/package.nix
-index a3881fd9af30..8e5cbb00fe1e 100644
---- a/pkgs/by-name/fi/firezone-gateway/package.nix
-+++ b/pkgs/by-name/fi/firezone-gateway/package.nix
-@@ -6,15 +6,15 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "firezone-gateway";
--  version = "1.6.0";
-+  version = "1.6.1";
-   src = fetchFromGitHub {
-     owner = "firezone";
-     repo = "firezone";
-     tag = "gateway-${finalAttrs.version}";
--    hash = "sha256-dKHvjL4bYKHLvoSyCcZBjJMyo5py4TlBwdEqgwIF624=";
-+    hash = "sha256-n72FcH5dWx5WFpKBOs+BOOzeD1noWhMD66ZR40H4nuw=";
-   };
- 
--  cargoHash = "sha256-krQv7kPZUlML5sLIMOdewTtN6wZ+bErNSb+3aqOKXh8=";
-+  cargoHash = "sha256-7nRVC+nBJ13+hRPpOoXNDwcVydTb9/+bGm3uCqqWQiU=";
-   sourceRoot = "${finalAttrs.src.name}/rust";
-   buildAndTestSubdir = "gateway";
-   env.RUSTFLAGS = "--cfg system_certs";
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561294
+base-commit: 6879301fc2d08d52c9b0021efb2cef3dbda35597
