@@ -1,15 +1,17 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nccl4py: 0.4.1 -> 0.5.0
-Date: Tue, 08 Sep 2026 00:55:59 +0000
-Message-ID: <559138.merged.1788828959@nixpkgs.nixlore.dev>
-In-Reply-To: <559138@nixpkgs.nixlore.dev>
-References: <559138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boa: fix darwin build
+Date: Tue, 08 Sep 2026 02:22:46 +0000
+Message-ID: <559352.c5578142498@nixpkgs.nixlore.dev>
+In-Reply-To: <559352@nixpkgs.nixlore.dev>
+References: <559352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559138
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559352#issuecomment-5578142498
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 061f805b4194597a46ae87859c277207193d273f.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7525
