@@ -1,24 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Summer Tea" <zestypurple@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zellij-unwrapped: make web server optional
-Date: Tue, 08 Sep 2026 08:25:45 +0000
-Message-ID: <561188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zellij-unwrapped: make web server optional
+Date: Tue, 08 Sep 2026 08:25:46 +0000
+Message-ID: <561188.patch.bb50960d5f90@nixpkgs.nixlore.dev>
+In-Reply-To: <561188@nixpkgs.nixlore.dev>
+References: <561188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561188/commits/bb50960d5f90c4cfb7c62bedad14642dad0661b9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #552794.
+Some users would prefer to have zellij compiled without the web server.
+Upstream releases include `zellij-no-web` builds for all targets.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Add a `withWebServer` argument to allow easily building zellij from
+Nixpkgs without the web server.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+This would allow users who desire zellij with the web server omitted to
+use a simple overlay:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ nix
+final: prev: {
+  zellij-unwrapped = (prev.zellij-unwrapped.override { withWebServer = false; });
+}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+or an override:
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ nix
+zellij-no-web = (
+  pkgs.zellij.override {
+    zellij-unwrapped = (pkgs.zellij-unwrapped.override { withWebServer = false; });
+  }
+);
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
+without needing to make deeper modifications to the package.
+
+Related-to: https://github.com/NixOS/nixpkgs/issues/436559
+(cherry picked from commit 45b29785f2baeafe68f99265c46912414c4aee61)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561188
-base-commit: a375c0538eab38676e1e0e40ef4c3fb71e742ce3
+ pkgs/by-name/ze/zellij-unwrapped/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/by-name/ze/zellij-unwrapped/package.nix b/pkgs/by-name/ze/zellij-unwrapped/package.nix
+index c0331f24ac59..1b822c052ef2 100644
+--- a/pkgs/by-name/ze/zellij-unwrapped/package.nix
++++ b/pkgs/by-name/ze/zellij-unwrapped/package.nix
+@@ -11,6 +11,7 @@
+   writableTmpDirAsHomeHook,
+   versionCheckHook,
+   nix-update-script,
++  withWebServer ? true,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -30,6 +31,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   postPatch = ''
+     substituteInPlace Cargo.toml \
+       --replace-fail ', "vendored_curl"' ""
++  ''
++  + lib.optionalString (!withWebServer) ''
++    substituteInPlace Cargo.toml \
++      --replace-fail ', "web_server_capability"' ""
+   '';
+ 
+   cargoHash = "sha256-966FpfSsF9I10SrYe3+YNsfM2kLLv+gd0/Aw8vLp4Lk=";
