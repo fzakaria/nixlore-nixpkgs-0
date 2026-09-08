@@ -1,30 +1,40 @@
 From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/image/repart-image: fix Format=empty
-Date: Tue, 08 Sep 2026 21:18:08 +0000
-Message-ID: <561424.patch.e72abfc4a0d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/repart: test all fs types
+Date: Tue, 08 Sep 2026 21:18:09 +0000
+Message-ID: <561424.patch.c34b750b14a7@nixpkgs.nixlore.dev>
 In-Reply-To: <561424@nixpkgs.nixlore.dev>
 References: <561424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561424/commits/e72abfc4a0d77661f668efbaf1493f21617982fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561424/commits/c34b750b14a7981615fd8854c9ab1586f8f5df04
 X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/image/repart-image.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/tests/appliance-repart-image.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/image/repart-image.nix b/nixos/modules/image/repart-image.nix
-index 3a01a6dc80f1..b3458a414ba9 100644
---- a/nixos/modules/image/repart-image.nix
-+++ b/nixos/modules/image/repart-image.nix
-@@ -109,6 +109,7 @@ let
-     "btrfs" = [ btrfs-progs ];
-     "xfs" = [ xfsprogs ];
-     "swap" = [ util-linux ];
-+    "empty" = [ ];
-   };
+diff --git a/nixos/tests/appliance-repart-image.nix b/nixos/tests/appliance-repart-image.nix
+index 7422233828a3..d78637734b8f 100644
+--- a/nixos/tests/appliance-repart-image.nix
++++ b/nixos/tests/appliance-repart-image.nix
+@@ -90,7 +90,16 @@ in
+               Minimize = "guess";
+             };
+           };
+-        };
++        }
++        // (lib.genAttrs [ "squashfs" "erofs" "btrfs" "xfs" "swap" "empty" ] (fsType: {
++          repartConfig = {
++            Type = "linux-generic";
++            Format = fsType;
++
++            SizeMinBytes = "10M";
++            SizeMaxBytes = "10M";
++          };
++        }));
+       };
+     };
  
-   fileSystemTools = builtins.concatMap (f: fileSystemToolMapping."${f}") fileSystems;
