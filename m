@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdhomerun-config-gui: drop
-Date: Tue, 08 Sep 2026 20:40:46 +0000
-Message-ID: <557875.merged.1788900046@nixpkgs.nixlore.dev>
-In-Reply-To: <557875@nixpkgs.nixlore.dev>
-References: <557875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 1.34.1 -> 1.36.0
+Date: Tue, 08 Sep 2026 20:59:03 +0000
+Message-ID: <557591.merged.1788901143@nixpkgs.nixlore.dev>
+In-Reply-To: <557591@nixpkgs.nixlore.dev>
+References: <557591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557591
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a1b58fea018fe093581fd2002211618475454f2.
+Merged into master as fb70e36ef4ce9698afb20db9e45f67032a5db9a4.
