@@ -1,50 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yasashisa-gothic: use installFonts
-Date: Tue, 08 Sep 2026 21:10:14 +0000
-Message-ID: <561422@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yasashisa-gothic: use installFonts
+Date: Tue, 08 Sep 2026 21:10:15 +0000
+Message-ID: <561422.patch.53d45a3ce5ef@nixpkgs.nixlore.dev>
+In-Reply-To: <561422@nixpkgs.nixlore.dev>
+References: <561422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561422
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561422/commits/53d45a3ce5ef19a0f602f642881bc30aef37b7bb
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-depends on https://github.com/NixOS/nixpkgs/pull/513516 to exclude IPA font bundled in src
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561422
-base-commit: 86338fb5f2ee5f50dca69db286a23c17341bef11
+ pkgs/by-name/ya/yasashisa-gothic/package.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/ya/yasashisa-gothic/package.nix b/pkgs/by-name/ya/yasashisa-gothic/package.nix
+index 81e3a2ea99e9..dfc2c2dfd2d4 100644
+--- a/pkgs/by-name/ya/yasashisa-gothic/package.nix
++++ b/pkgs/by-name/ya/yasashisa-gothic/package.nix
+@@ -3,6 +3,7 @@
+   stdenvNoCC,
+   fetchurl,
+   unzrip,
++  installFonts,
+ }:
+ 
+ stdenvNoCC.mkDerivation {
+@@ -22,18 +23,11 @@ stdenvNoCC.mkDerivation {
+     runHook postUnpack
+   '';
+ 
+-  installPhase = ''
+-    runHook preInstall
+-
+-    install -Dm444 "07Yasashisa/07やさしさゴシック.ttf" -t "$out/share/fonts/truetype"
+-    install -Dm444 "07Yasashisa/その他-サポート外/OpenType/YasashisaGothic.otf" -t "$out/share/fonts/opentype"
+-
+-    runHook postInstall
+-  '';
++  nativeBuildInputs = [ installFonts ];
+ 
+   meta = {
+     description = "Free gothic style font by Fontna";
+-    homepage = "http://www.fontna.com/blog/379/";
++    homepage = "https://fontna.com/blog/379/";
+     license = with lib.licenses; [
+       ipa
+       mplus
