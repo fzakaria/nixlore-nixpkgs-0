@@ -1,30 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 26.7.5.10-stable -> 26.8.2.7-lts
-Date: Tue, 08 Sep 2026 16:01:58 +0000
-Message-ID: <561239.c5588110885@nixpkgs.nixlore.dev>
-In-Reply-To: <561239@nixpkgs.nixlore.dev>
-References: <561239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tor: 0.4.9.11 -> 0.4.9.12
+Date: Tue, 08 Sep 2026 16:02:13 +0000
+Message-ID: <561301.r5144094093@nixpkgs.nixlore.dev>
+In-Reply-To: <561301@nixpkgs.nixlore.dev>
+References: <561301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561239#issuecomment-5588110885
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561301#pullrequestreview-5144094093
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thevar1able wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thevar1able is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: thevar1able is a maintainer of all touched packages on the master branch.
+Tested and works for me.
+Thanks for the fast update :-)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: cvengler <cvengler@users.noreply.github.com>
