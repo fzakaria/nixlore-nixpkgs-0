@@ -1,71 +1,30 @@
-From: "larry" <26318510+larry0x@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord: keep modules outside the .app on darwin
-Date: Tue, 08 Sep 2026 19:18:09 +0000
-Message-ID: <561388.patch.173c973dbe19@nixpkgs.nixlore.dev>
-In-Reply-To: <561388@nixpkgs.nixlore.dev>
-References: <561388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.citra: 0-unstable-2026-07-21 -> 0-unstable-2026-09-04
+Date: Tue, 08 Sep 2026 19:19:25 +0000
+Message-ID: <561383.c5590532748@nixpkgs.nixlore.dev>
+In-Reply-To: <561383@nixpkgs.nixlore.dev>
+References: <561383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561388/commits/173c973dbe19f440d9e910f166abd104d83e9d1d
-X-GitHub-Login: larry0x
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561383#issuecomment-5590532748
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Discord's .app carries a notarized Developer ID signature from Discord,
-Inc. Its sealed resource envelope covers everything below Contents/, so
-extracting the native modules into Contents/Resources/modules
-invalidates it. macOS then refuses to launch the app through
-LaunchServices, reporting that it is damaged:
+@igorcafe wants to merge this PR.
 
-  $ codesign --verify --deep --strict Discord.app
-  Discord.app: a sealed resource is missing or invalid
-  file added: .../Contents/Resources/modules/discord_rpc/index.js
-  [...]
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: igorcafe is a maintainer of all touched packages on the master branch.
 
-Every complaint is a "file added" line naming a file this derivation
-puts there. Nothing Discord ships is modified.
-
-Extract them to $out/share/<pname>/modules instead. Nothing reads them
-through the bundle: stageModules uses that directory only as the source
-for the symlinks it places in the user data directory, which is where
-Discord's module loader looks. With it gone, the bundle verifies again
-and Gatekeeper accepts the result:
-
-  Discord.app: valid on disk
-  Discord.app: satisfies its Designated Requirement
-  Discord.app: accepted
-  source=Notarized Developer ID
-  origin=Developer ID Application: Discord, Inc. (53Q6R32WPB)
-
-Resolves #544338
-
-Assisted-by: Claude Code (claude-opus-5)
----
- pkgs/by-name/di/discord/darwin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/di/discord/darwin.nix b/pkgs/by-name/di/discord/darwin.nix
-index 50379bfb098e..59eec51f185d 100644
---- a/pkgs/by-name/di/discord/darwin.nix
-+++ b/pkgs/by-name/di/discord/darwin.nix
-@@ -102,8 +102,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     ${lib.concatStringsSep "\n" (
-       lib.mapAttrsToList (name: src: ''
--        mkdir -p "$out/Applications/${desktopName}.app/Contents/Resources/modules/${name}"
--        extractDistro ${src} "$out/Applications/${desktopName}.app/Contents/Resources/modules/${name}"
-+        mkdir -p "$out/share/${pname}/modules/${name}"
-+        extractDistro ${src} "$out/share/${pname}/modules/${name}"
-       '') moduleSrcs
-     )}
- 
-@@ -111,7 +111,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/bin
-     makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}" \
-       ${lib.strings.optionalString disableUpdates "--run ${lib.getExe finalAttrs.disableBreakingUpdates}"} \
--      --run "${finalAttrs.stageModules} \"$out/Applications/${desktopName}.app/Contents/Resources/modules\"" \
-+      --run "${finalAttrs.stageModules} \"$out/share/${pname}/modules\"" \
-       --add-flags ${lib.escapeShellArg commandLineArgs}
- 
-     runHook postInstall
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
