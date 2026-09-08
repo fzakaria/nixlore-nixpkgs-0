@@ -1,58 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishnet: 2.14.0 -> 2.15.1
-Date: Tue, 08 Sep 2026 10:23:01 +0000
-Message-ID: <561222.patch.5248d323f087@nixpkgs.nixlore.dev>
-In-Reply-To: <561222@nixpkgs.nixlore.dev>
-References: <561222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] talosctl: 1.13.9 -> 1.14.0
+Date: Tue, 08 Sep 2026 10:23:47 +0000
+Message-ID: <561220.c5583658586@nixpkgs.nixlore.dev>
+In-Reply-To: <561220@nixpkgs.nixlore.dev>
+References: <561220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561222/commits/5248d323f0870e633df0e23754b976bfacde8d5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561220#issuecomment-5583658586
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fishnet/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+@johanot wants to merge this PR.
 
-diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
-index 638c9ba28a77..bcc331079144 100644
---- a/pkgs/by-name/fi/fishnet/package.nix
-+++ b/pkgs/by-name/fi/fishnet/package.nix
-@@ -13,8 +13,8 @@
- 
- let
-   # This file can be found in Stockfish/src/evaluate.h
--  nnueFile = "nn-89cb98a217f7.nnue";
--  nnueHash = "sha256-icuYohf3IBR8coYXYQl76koEKJl90iDsioGlYkMbu+Y=";
-+  nnueFile = "nn-1a298aa575a0.nnue";
-+  nnueHash = "sha256-GimKpXWghUNNKQJ5eNw2hn/pxbzqk3ZlS3qOuh5S38I=";
-   nnue = fetchurl {
-     url = "https://tests.stockfishchess.org/api/nn/${nnueFile}";
-     hash = nnueHash;
-@@ -22,13 +22,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fishnet";
--  version = "2.14.0";
-+  version = "2.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "lichess-org";
-     repo = "fishnet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-p6gZEQfC/XX0qp7nJZps5FNDea5iOVXN4hQ6f5nGKCc=";
-+    hash = "sha256-v3wtFZMinDfw13ofsRPZWL0jTvUl6yZdrriXV7vfT4M=";
-     fetchSubmodules = true;
-   };
- 
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     cp -v '${nnue}' 'Fairy-Stockfish/src/${nnueFile}'
-   '';
- 
--  cargoHash = "sha256-S3mgeYujRLvEoJYLG8Np1f1JYuftF3lZlptG33QqbNM=";
-+  cargoHash = "sha256-b6rRXaNpcQ9S/IdpwxvzQPl6/cXyyDDa9nracqS+vRA=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: johanot is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: johanot is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
