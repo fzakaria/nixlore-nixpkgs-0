@@ -1,29 +1,45 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "Friendliness" <Friendliness@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drawio-headless: add license
-Date: Tue, 08 Sep 2026 18:19:04 +0000
-Message-ID: <561356.patch.82e90e1c2a2b@nixpkgs.nixlore.dev>
-In-Reply-To: <561356@nixpkgs.nixlore.dev>
-References: <561356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] elegoo-slicer: init at 1.5.3.5
+Date: Tue, 08 Sep 2026 18:19:36 +0000
+Message-ID: <561357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561356/commits/82e90e1c2a2b5b471e9c03636f48109683449461
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561357
+X-GitHub-Login: Friendliness
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dr/drawio-headless/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Hey there,
 
-diff --git a/pkgs/by-name/dr/drawio-headless/package.nix b/pkgs/by-name/dr/drawio-headless/package.nix
-index abe65a51b82f..44349752154c 100644
---- a/pkgs/by-name/dr/drawio-headless/package.nix
-+++ b/pkgs/by-name/dr/drawio-headless/package.nix
-@@ -41,5 +41,6 @@ writeTextFile {
-       tfc
-     ];
-     mainProgram = "drawio";
-+    license = lib.licenses.mit; # Wrapper itself is MIT
-   };
- }
+This is my first time contributing to Nix and I'm relatively new to using it so I apologize if something's wrong!
+
+Package homepage: https://github.com/elegooofficial/ElegooSlicer
+Description: The Elegoo Slicer is an open-source slicer, compatible with most FDM printers.
+It's a fork of the Orca slicer but has some specifics for Elegoo's own printers.
+
+
+## Things done
+
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561357
+base-commit: 2cc2cc7be4ae2ae1a95d5df1da4feb0f0881a7f8
