@@ -1,26 +1,47 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/account-utils: Error message displayed on login
-Date: Tue, 08 Sep 2026 22:11:24 +0000
-Message-ID: <554085.c5592560107@nixpkgs.nixlore.dev>
-In-Reply-To: <554085@nixpkgs.nixlore.dev>
-References: <554085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gst_all_1.gst-rtsp-server: refactor package
+Date: Tue, 08 Sep 2026 22:38:05 +0000
+Message-ID: <554253.c5592835780@nixpkgs.nixlore.dev>
+In-Reply-To: <554253@nixpkgs.nixlore.dev>
+References: <554253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554085#issuecomment-5592560107
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554253#issuecomment-5592835780
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Copying what I said on matrix:
+## :white_check_mark: `nixpkgs-review` result
 
-This problem is general; because `nsncd` isn't used for shadow, that means pretty much everything is always broken if it needs shadow on NixOS. The nice thing about this is that *very little* actually needs shadow; it's basically just `unix_chkpwd`, or `pwaccessd` for account-utils. So it's super easy to just fix with `LD_LIBRARY_PATH`.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-There's a couple things about this that are cringeworthy in general, but I think in this case actually completely fine.
+Command: `nixpkgs-review pr 554253 --package gst_all_1.gst-rtsp-server --package gst_all_1.gst-rtsp-server.tests`
+Commit: [`237ab0afa6224d7a69c02a6acad9c8b310a0e3b3`](https://github.com/NixOS/nixpkgs/commit/237ab0afa6224d7a69c02a6acad9c8b310a0e3b3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/237ab0afa6224d7a69c02a6acad9c8b310a0e3b3..pull/554253/head))
+Merge: [`950d7fe5f727632b6b6c9a5ad25561394d03fa12`](https://github.com/NixOS/nixpkgs/commit/950d7fe5f727632b6b6c9a5ad25561394d03fa12)
 
-1. `LD_LIBRARY_PATH` is usually undesirable because it's generally an impurity and also because it's a source of ABI bugs. But these concerns don't matter in this case. For these specific applications (`unix_chkpwd` and `pwaccessd`), we'd be fixing this var to a determined value rather than a runtime impurity, and that value will be based on the same nixpkgs / glibc so there's no ABI issue.
-2. This has to be explicitly applied to every app that needs shadow. But I think that just... doesn't matter. Normally something that has to be applied whack-a-mole like that kinda sucks, but in this case there's just *not much* that cares about shadow. I think the whack-a-mole is just not going to be a regular problem.
+Logs: https://github.com/hesiod/nixpkgs-review-gha/actions/runs/34286580648/attempts/1
 
-For something rpath-based, I think @Skyb0rg007 is unfortunately right that it would need to be something like `/run/nss/lib` or something [they mentioned that path on matrix], because rebuilding stuff when the user adds NSS modules sucks. But I think that's essentially the same tradeoffs: a fixed non-impurity only relevant to the explicit set of things that we add it to.
+---
+### `x86_64-linux`
 
-As for the concern you mentioned about keeping it working on non-nixos systems: It already doesn't, I assume, right? Or, rather, I assume it works for `/etc/shadow` but not for any shadow entries from NSS modules, since the nixpkgs glibc won't know to load those NSS modules from the host FHS? In fact, if other distros don't ship ns(n)cd, it's probably not just shadow that's not working with nixpkgs' account-utils. Adding systemd to the rpath of our build is not an actual solution because that's only one possible NSS module.
+  :white_check_mark: 2 packages built:
+
+- gst_all_1.gst-rtsp-server
+- gst_all_1.gst-rtsp-server.tests.pkg-config
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gst_all_1.gst-rtsp-server
+- gst_all_1.gst-rtsp-server.tests.pkg-config
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- gst_all_1.gst-rtsp-server
+- gst_all_1.gst-rtsp-server.tests.pkg-config
