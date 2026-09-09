@@ -1,48 +1,48 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ki: fix build with gitpython 3.1.57+
-Date: Wed, 09 Sep 2026 14:33:46 +0000
-Message-ID: <561616.c5603614953@nixpkgs.nixlore.dev>
-In-Reply-To: <561616@nixpkgs.nixlore.dev>
-References: <561616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pijul: 1.0.0-beta.21 -> 1.0.0-beta.23
+Date: Wed, 09 Sep 2026 14:36:12 +0000
+Message-ID: <561624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561616#issuecomment-5603614953
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561624
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Diff: https://diff.rs/pijul/1.0.0-beta.21/1.0.0-beta.23
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 561616`
-Commit: [`c2dc6671b7301ecf0083fb1492dbf9a6b3773db0`](https://github.com/NixOS/nixpkgs/commit/c2dc6671b7301ecf0083fb1492dbf9a6b3773db0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2dc6671b7301ecf0083fb1492dbf9a6b3773db0..pull/561616/head))
-Merge: [`6153b3574140c672a3ca83076cea9d80516d9e84`](https://github.com/NixOS/nixpkgs/commit/6153b3574140c672a3ca83076cea9d80516d9e84)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34360140775/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ki
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ki
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- ki
+GitHub: https://github.com/NixOS/nixpkgs/pull/561624
+base-commit: f552e05ba0faa1a85e898b8dbbdc33e374f102ac
