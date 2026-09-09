@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdp: 1.0.18 -> 1.0.19
+Subject: Re: [PATCH 0/1] protonplus: 0.6.5 -> 0.6.6
 Date: Wed, 09 Sep 2026 00:12:56 +0000
-Message-ID: <560882.merged.1788912776@nixpkgs.nixlore.dev>
-In-Reply-To: <560882@nixpkgs.nixlore.dev>
-References: <560882@nixpkgs.nixlore.dev>
+Message-ID: <560894.merged.1788912776@nixpkgs.nixlore.dev>
+In-Reply-To: <560894@nixpkgs.nixlore.dev>
+References: <560894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560894
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12456bfe5786a9323bcece09e0c97338579345a4.
+Merged into master as 88d3398584c4e64f1a6e448b1e0a1943a3503ac0.
