@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Envoy HTTP: OAuth2 filter late async token completion after stream teardown (UAF / crash risk)
-Date: Wed, 09 Sep 2026 00:13:08 +0000
-Message-ID: <535937.closed.1788912788@nixpkgs.nixlore.dev>
-In-Reply-To: <535937@nixpkgs.nixlore.dev>
-References: <535937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gose: 0.11.4 -> 0.11.10
+Date: Wed, 09 Sep 2026 06:26:04 +0000
+Message-ID: <535939.c5597010782@nixpkgs.nixlore.dev>
+In-Reply-To: <535939@nixpkgs.nixlore.dev>
+References: <535939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/535937
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535939#issuecomment-5597010782
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
