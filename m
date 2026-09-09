@@ -1,15 +1,28 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DMG unpack hook extracts APFS stream files, breaking bundle signatures on macOS
-Date: Wed, 09 Sep 2026 12:08:46 +0000
-Message-ID: <561556.c5601581951@nixpkgs.nixlore.dev>
-In-Reply-To: <561556@nixpkgs.nixlore.dev>
-References: <561556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.12.5 -> 0.12.11
+Date: Wed, 09 Sep 2026 12:09:21 +0000
+Message-ID: <561581.c5601589056@nixpkgs.nixlore.dev>
+In-Reply-To: <561581@nixpkgs.nixlore.dev>
+References: <561581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561556#issuecomment-5601581951
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561581#issuecomment-5601589056
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was a solution developed via OP prompting an LLM and happened to work in the case of bbedit (which I tested, since I do have a machine). But this makes me wonder if this is a bug in 7zip, or if it can be prevented with an extraction flag. I haven't heard of "alternate data streams" until today.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561581 --package uv --package python314Packages.uv`
+Commit: `346381dc0aa8f991aab05842927f33f7d3e55002`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.uv
+- uv
