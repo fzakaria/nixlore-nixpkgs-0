@@ -1,45 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaperglot: 1.2.1 -> 1.2.2
-Date: Wed, 09 Sep 2026 13:29:44 +0000
-Message-ID: <561610.patch.4dc139f71d6e@nixpkgs.nixlore.dev>
-In-Reply-To: <561610@nixpkgs.nixlore.dev>
-References: <561610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] scitokens-cpp: 1.3.0 -> 1.4.1
+Date: Wed, 09 Sep 2026 13:32:47 +0000
+Message-ID: <561592.c5602718688@nixpkgs.nixlore.dev>
+In-Reply-To: <561592@nixpkgs.nixlore.dev>
+References: <561592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561610/commits/4dc139f71d6ebff945084a748535059d265426e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561592#issuecomment-5602718688
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/shaperglot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/shaperglot/default.nix b/pkgs/development/python-modules/shaperglot/default.nix
-index cd4c5682209f..bad2b0ba86e3 100644
---- a/pkgs/development/python-modules/shaperglot/default.nix
-+++ b/pkgs/development/python-modules/shaperglot/default.nix
-@@ -8,19 +8,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "shaperglot";
--  version = "1.2.1";
-+  version = "1.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "shaperglot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g8f8Q2DvYNvm8i6S+9K/jhhUiuGw366dht0Khx3/INg=";
-+    hash = "sha256-VVxOkJ6a5UhQvSCswbgeRCLUEOzAbPhHuhJJAr1VvKA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-ivl3Zq0HRn4yP9JKfbjSaaERjbQ3SAEWhHk6toFp8dE=";
-+    hash = "sha256-WOIYg/QlWEk1StmudlPjpit/cKMkPtqLtf0BhPWQeg8=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561592`
+Commit: `c61c1c51fe43a35a75635aef96919fa55df1dcb4`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 29 packages built:
+
+- apfelgrid
+- applgrid
+- gfal2
+- gfal2-util (python313Packages.gfal2-util)
+- hepmc3
+- herwig
+- ns-3
+- python313Packages.fsspec-xrootd
+- python313Packages.gfal2-python
+- python313Packages.hepmc3
+- rivet (python313Packages.rivet)
+- python313Packages.root
+- rucio (python313Packages.rucio)
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.xrootd
+- python314Packages.fsspec-xrootd
+- python314Packages.gfal2-python
+- python314Packages.gfal2-util
+- python314Packages.hepmc3
+- python314Packages.rivet
+- python314Packages.root
+- python314Packages.rucio
+- python314Packages.xrootd
+- root
+- scitokens-cpp
+- thepeg
+- xfitter
+- xrootd
+- yoda-with-root
