@@ -1,47 +1,27 @@
-From: "Baptiste Girardeau" <contact@bgirardeau.me>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agent-browser: 0.36.0 -> 0.37.1
-Date: Wed, 09 Sep 2026 13:44:31 +0000
-Message-ID: <561613.patch.7ec1f0834959@nixpkgs.nixlore.dev>
-In-Reply-To: <561613@nixpkgs.nixlore.dev>
-References: <561613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] bosh-cli: 7.9.18 -> 7.10.7
+Date: Wed, 09 Sep 2026 13:46:23 +0000
+Message-ID: <561611.c5602918107@nixpkgs.nixlore.dev>
+In-Reply-To: <561611@nixpkgs.nixlore.dev>
+References: <561611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561613/commits/7ec1f0834959668bc2e2fdfa57eef3fb21eebf19
-X-GitHub-Login: baptiste0928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561611#issuecomment-5602918107
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ag/agent-browser/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ag/agent-browser/package.nix b/pkgs/by-name/ag/agent-browser/package.nix
-index 1139ba7cee8e..9644475d1ad8 100644
---- a/pkgs/by-name/ag/agent-browser/package.nix
-+++ b/pkgs/by-name/ag/agent-browser/package.nix
-@@ -16,13 +16,13 @@
- let
-   pnpm = pnpm_11;
- 
--  version = "0.36.0";
-+  version = "0.37.1";
- 
-   src = fetchFromGitHub {
-     owner = "vercel-labs";
-     repo = "agent-browser";
-     tag = "v${version}";
--    hash = "sha256-HzX1M1Gdd9N0iYxiEGuWrV3fc7yNevGiOvc/0csttZA=";
-+    hash = "sha256-AgpKazIBT3CKd4Q7yQsEGhoTW+7R0Pflma6aH+6UI/U=";
-   };
- 
-   # The Rust CLI embeds the dashboard UI via RustEmbed at compile time.
-@@ -83,7 +83,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   sourceRoot = "${finalAttrs.src.name}/cli";
- 
--  cargoHash = "sha256-6xphNOYi+tJvFlprY8DCVw1XzVFapqFQfeIy0w2pyCs=";
-+  cargoHash = "sha256-ziN4UMeEcgsD5BDXWjffreGjyew7oTUtq59b/Um8Dfk=";
- 
-   # Place the pre-built dashboard where RustEmbed expects it
-   postUnpack = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561611`
+Commit: `3759da4be1a90a05a155bc41aff476989d681dbf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bosh-cli
