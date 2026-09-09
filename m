@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.odc-stac: 0.5.2 -> .0.5.0
-Date: Tue, 08 Sep 2026 00:18:37 +0000
-Message-ID: <524275.closed.1788826717@nixpkgs.nixlore.dev>
-In-Reply-To: <524275@nixpkgs.nixlore.dev>
-References: <524275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: 0.8.2 -> 0.8.3
+Date: Wed, 09 Sep 2026 09:13:55 +0000
+Message-ID: <524244.c5599420370@nixpkgs.nixlore.dev>
+In-Reply-To: <524244@nixpkgs.nixlore.dev>
+References: <524244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524244#issuecomment-5599420370
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Successfully created backport PR for `release-26.05`:
+- #561541
