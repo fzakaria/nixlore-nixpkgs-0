@@ -1,113 +1,53 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perlPackages.HTMLFormHandler: security issues < 0.410002
-Date: Wed, 09 Sep 2026 13:02:14 +0000
-Message-ID: <561601@nixpkgs.nixlore.dev>
+Subject: OpenIDC/cjose uses all-zero Content Encryption Key for AES-CBC-HMAC JWE encryption
+Date: Wed, 09 Sep 2026 13:02:29 +0000
+Message-ID: <561602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561602
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2540)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2541)
 
-## [CVE-2026-85484](https://nvd.nist.gov/vuln/detail/CVE-2026-85484)
+## [CVE-2026-53939](https://nvd.nist.gov/vuln/detail/CVE-2026-53939)
 
-**HTML::FormHandler versions before 0.410002 for Perl render option group labels and radio button labels into HTML without escaping**
-HTML::FormHandler versions before 0.410002 for Perl render option group labels and radio button labels into HTML without escaping.
+**9.1 CRITICAL** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): High (H)
+- Integrity (I): High (H)
+- Availability (A): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-The Select, RadioGroup, CheckboxGroup and HorizCheckboxGroup widgets render a group label unescaped, Select into a label attribute and the other three into element content. RadioGroup also renders each radio button's own label unescaped.
-
-Any application whose option list is built from data rather than literals, using options_from, an options_fieldname method, or the DBIC model, allows attacker-influenced text in a label that can override the options or embed JavaScript in rendered pages.
-
-### References
-
-- https://metacpan.org/release/ABRAXXA/HTML-FormHandler-0.410002/changes (`release-notes`)
-- https://github.com/gshank/html-formhandler/commit/49b562e0fed5146fc1a372c5fa8a879876b8841d.patch (`patch`)
-- http://www.openwall.com/lists/oss-security/2026/09/08/16
-
-### Affected packages
-
-- `perlPackages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
-- `perl5Packages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
-
-## [CVE-2026-85485](https://nvd.nist.gov/vuln/detail/CVE-2026-85485)
-
-**HTML::FormHandler versions before 0.410002 for Perl render some error messages into HTML without escaping**
-HTML::FormHandler versions before 0.410002 for Perl render some error messages into HTML without escaping.
-
-The Table form layout and the Bootstrap 2 and 3 wrappers splice each error string straight into the surrounding markup. Version 0.410000, the fix for CVE-2026-19872, escaped the equivalent values in the other layouts and wrappers, and 0.410002 extended that to these three.
-
-Error messages that contain attacker-influenced content such as rejected field values could embed JavaScript in rendered pages.
+**OpenIDC/cjose uses all-zero Content Encryption Key for AES-CBC-HMAC JWE encryption**
+OpenIDC/cjose is a C library implementing the Javascript Object Signing and Encryption (JOSE). In versions 0.6.1 through 0.6.2.5, when cjose encrypts a JWE using an AES-CBC-HMAC content-encryption algorithm (`A128CBC-HS256`, `A192CBC-HS384`, or `A256CBC-HS512`) together with any key-management algorithm that generates a fresh content-encryption key (CEK), the CEK is all zero bytes instead of being randomly generated. The resulting JWE is therefore encrypted and authenticated under a fixed, publicly known key, so anyone who obtains the JWE can recover the plaintext and forge or modify the content. This is fixed in version 0.6.2.6 by `_cjose_jwe_set_cek_aes_cbc()` generating the CEK from `RAND_bytes`. A regression test asserts that the `encrypted_key` differs across two encryptions for each AES-CBC-HMAC variant. Until upgrading, for data encrypted with cjose, three options are available. Use an AES-GCM `enc` (`A128GCM` / `A192GCM` / `A256GCM`) instead of an AES-CBC-HMAC `enc`,  use `alg=dir` with a caller-supplied CEK, or avoid using cjose for JWE encryption with the affected algorithm pair. These are mitigations for new ciphertexts only; data already encrypted under the zero key remains compromised and should be re-encrypted (and any secrets it contained rotated).
 
 ### References
 
-- https://metacpan.org/release/ABRAXXA/HTML-FormHandler-0.410002/changes (`release-notes`)
-- https://github.com/gshank/html-formhandler/commit/2ea9e138dbfe231e317c13936abe6583217c807f.patch (`patch`)
+- [https://github.com/OpenIDC/cjose/security/advisories/GHSA-f6wf-pqg3-6wqq](https://github.com/OpenIDC/cjose/security/advisories/GHSA-f6wf-pqg3-6wqq) (`x_refsource_CONFIRM`)
+- [https://github.com/OpenIDC/cjose/commit/2a6e5bd969fa20059fb00913fb9f57d77ea6a4d9](https://github.com/OpenIDC/cjose/commit/2a6e5bd969fa20059fb00913fb9f57d77ea6a4d9) (`x_refsource_MISC`)
+- [https://github.com/OpenIDC/cjose/releases/tag/v0.6.2.6](https://github.com/OpenIDC/cjose/releases/tag/v0.6.2.6) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `perlPackages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
-- `perl5Packages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
-
-## [CVE-2026-85630](https://nvd.nist.gov/vuln/detail/CVE-2026-85630)
-
-**HTML::FormHandler versions before 0.410002 for Perl render field attributes into HTML without escaping using the process_attrs method**
-HTML::FormHandler versions before 0.410002 for Perl render field attributes into HTML without escaping using the process_attrs method.
-
-Any application with fields or field labels where some attributes are built from data rather than literals allows attacker-influenced text in an attribute value that can override the field attributes or embed JavaScript in rendered pages.
-
-For example, the RadioGroup widget uses the process_attrs method via the render_option and wrap_radio methods.
-
-### References
-
-- https://metacpan.org/release/ABRAXXA/HTML-FormHandler-0.410002/changes (`release-notes`)
-- https://github.com/gshank/html-formhandler/commit/a887271e91d755e6486a9f433ae932deb1d2c4a6.patch (`patch`)
-- http://www.openwall.com/lists/oss-security/2026/09/08/18
-
-### Affected packages
-
-- `perlPackages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
-- `perl5Packages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
-
-## [CVE-2026-19872](https://nvd.nist.gov/vuln/detail/CVE-2026-19872)
-
-**HTML::FormHandler versions before 0.410000 for Perl allow cross-site scripting via a submitted value rendered unescaped in an error message**
-HTML::FormHandler versions before 0.410000 for Perl allow cross-site scripting via a submitted value rendered unescaped in an error message.
-
-The wrappers and renderers that emit a form's errors interpolate the error string straight into HTML with no escaping. Two of the library's own messages, no_match and not_allowed, splice the submitted value into that string, and a failing type constraint puts the rejected value into the message it builds, which _apply_actions hands to add_error.
-
-A field declared with a check regexp, a check list or a type constraint reaches those messages, with no custom validator and no non-default configuration. Errors rendered through an application's own escaping template layer rather than the library's rendering roles are not affected.
-
-A request over the network that submits markup to such a field gets it back live inside the error span, running script in the victim's origin. Re-rendering a rejected value later gives the stored variant.
-
-### References
-
-- https://github.com/gshank/html-formhandler/commit/2574fdb4561f5c32d44cfbfbb3188345d49eb5a2.patch (`patch`)
-- https://metacpan.org/release/ABRAXXA/HTML-FormHandler-0.410000/changes (`release-notes`)
-- http://www.openwall.com/lists/oss-security/2026/09/08/15
-
-### Affected packages
-
-- `perlPackages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
-- `perl5Packages.HTMLFormHandler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.HTMLFormHandler+in%3Atitle+-%3E+in%3Atitle))
-  - 0.40068@nixos-26.05
-  - 0.40068@nixos-unstable
+- `cjose` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cjose+in%3Atitle+-%3E+in%3Atitle))
+  - 0.6.2.2@nixos-26.05
+  - 0.6.2.2@nixos-unstable
+Affected package maintainers: cc @midchildan
 
 # Next steps
 
@@ -115,4 +55,4 @@ A request over the network that submits markup to such a field gets it back live
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/561601
+GitHub: https://github.com/NixOS/nixpkgs/issues/561602
