@@ -1,39 +1,18 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xiaomi-ble: 1.16.0 -> 1.16.1
-Date: Wed, 09 Sep 2026 19:17:26 +0000
-Message-ID: <561704.patch.47fc827cc5f4@nixpkgs.nixlore.dev>
-In-Reply-To: <561704@nixpkgs.nixlore.dev>
-References: <561704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.29 -> 6.30
+Date: Wed, 09 Sep 2026 19:18:39 +0000
+Message-ID: <561702.r5158816763@nixpkgs.nixlore.dev>
+In-Reply-To: <561702@nixpkgs.nixlore.dev>
+References: <561702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561704/commits/47fc827cc5f420254824da98a4107560269762ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561702#pullrequestreview-5158816763
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xiaomi-ble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/xiaomi-ble/default.nix b/pkgs/development/python-modules/xiaomi-ble/default.nix
-index 2d97f7d3eb7c..f50b5a378a90 100644
---- a/pkgs/development/python-modules/xiaomi-ble/default.nix
-+++ b/pkgs/development/python-modules/xiaomi-ble/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "xiaomi-ble";
--  version = "1.16.0";
-+  version = "1.16.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Bluetooth-Devices";
-     repo = "xiaomi-ble";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ibsnjk+9WxNCKddW0g+6ax0nPhdG4GeZ8vieQM81fyM=";
-+    hash = "sha256-odbWilY8pRX+NplzuLn2904nR3KDmaYb6gdVHW+p3LA=";
-   };
- 
-   build-system = [ poetry-core ];
+The PR's base branch is set to `master`, and this PR causes 763 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
