@@ -1,87 +1,98 @@
 From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pytrash: init at 0.4.0
-Date: Wed, 09 Sep 2026 09:18:33 +0000
-Message-ID: <561542.patch.449ca46bfaec@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.textual-drivers: init at 0.10.2
+Date: Wed, 09 Sep 2026 09:18:34 +0000
+Message-ID: <561542.patch.ef5de816ec27@nixpkgs.nixlore.dev>
 In-Reply-To: <561542@nixpkgs.nixlore.dev>
 References: <561542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561542/commits/449ca46bfaec174cacf237af7aea53244bf89ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561542/commits/ef5de816ec2733da4ab4b421c8b88a641261c198
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytrash/default.nix        | 48 +++++++++++++++++++
+ .../textual-drivers/default.nix               | 59 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytrash/default.nix
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/textual-drivers/default.nix
 
-diff --git a/pkgs/development/python-modules/pytrash/default.nix b/pkgs/development/python-modules/pytrash/default.nix
+diff --git a/pkgs/development/python-modules/textual-drivers/default.nix b/pkgs/development/python-modules/textual-drivers/default.nix
 new file mode 100644
-index 000000000000..81549671176c
+index 000000000000..a90fc43cefe3
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytrash/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/textual-drivers/default.nix
+@@ -0,0 +1,59 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pythonOlder,
 +
 +  # build-system
 +  uv-build,
 +
++  # dependencies
++  textual,
++
 +  # tests
++  pytest-benchmark,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "pytrash";
-+  version = "0.4.0";
++  pname = "textual-drivers";
++  version = "0.10.2";
 +  pyproject = true;
-+  __structuredAttrs = true;
++
++  disabled = pythonOlder "3.12";
 +
 +  src = fetchFromGitHub {
 +    owner = "NSPC911";
-+    repo = "pytrash";
++    repo = "textual-drivers";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-a52iwyV8wMzkw9O2ga9vSCbXjqpshd89qTmJbOrOj9k=";
++    hash = "sha256-zEsjBVa+G9Qq+Hfcuq7nFcji+3tD+rmFlzHAmamRZC8=";
 +  };
 +
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.11.28,<0.12.0' 'uv_build>=0.11.28'
++      --replace-fail 'uv_build>=0.11.16,<0.12.0' 'uv_build>=0.11.16'
 +  '';
 +
 +  build-system = [
 +    uv-build
 +  ];
 +
++  dependencies = [
++    textual
++  ];
++
 +  nativeCheckInputs = [
++    pytest-benchmark
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "pytrash" ];
++  pythonImportsCheck = [ "textual_drivers" ];
 +
 +  meta = {
-+    changelog = "https://github.com/NSPC911/pytrash/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://github.com/NSPC911/pytrash";
-+    description = "High level Cross-platform API for trash and recycle bin library";
++    changelog = "https://github.com/NSPC911/textual-drivers/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/NSPC911/textual-drivers";
++    description = "Additional terminal drivers for Textual applications";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ kangazero ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 060410ed83ea..0173706741e8 100644
+index 0173706741e8..bc9ad19f47a8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17328,6 +17328,8 @@ self: super: with self; {
+@@ -20575,6 +20575,8 @@ self: super: with self; {
  
-   pytransportnswv2 = callPackage ../development/python-modules/pytransportnswv2 { };
+   textual-dev = callPackage ../development/python-modules/textual-dev { };
  
-+  pytrash = callPackage ../development/python-modules/pytrash { };
++  textual-drivers = callPackage ../development/python-modules/textual-drivers { };
 +
-   pytricia = callPackage ../development/python-modules/pytricia { };
+   textual-fastdatatable = callPackage ../development/python-modules/textual-fastdatatable { };
  
-   pytrydan = callPackage ../development/python-modules/pytrydan { };
+   textual-image = callPackage ../development/python-modules/textual-image { };
