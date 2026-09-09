@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Bemme" <thomas.bemme@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 155.0-1 -> 155.0.1-1
-Date: Wed, 09 Sep 2026 17:50:57 +0000
-Message-ID: <561680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: 155.0-1 -> 155.0.1-1
+Date: Wed, 09 Sep 2026 17:50:58 +0000
+Message-ID: <561680.patch.66227d7996af@nixpkgs.nixlore.dev>
+In-Reply-To: <561680@nixpkgs.nixlore.dev>
+References: <561680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561680/commits/66227d7996af9be1b02af859d31fec4cef2a1718
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #560494.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 677760c04b8edbdc683786c62fff6584a90d2e85)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561680
-base-commit: 104a7c61006cd22d11c0379663afee90c62273ab
+ pkgs/by-name/li/librewolf-unwrapped/src.json | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
+index 73bd95bd9cc7..5885fcd34d29 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/src.json
++++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "155.0-1",
++  "packageVersion": "155.0.1-1",
+   "source": {
+-    "rev": "155.0-1",
+-    "hash": "sha256-LPLkMuKnEHJ+jYF5LnitnOzHaokDdRIyxZegWKEJ2wo="
++    "rev": "155.0.1-1",
++    "hash": "sha256-UjGUEDRohgDcNYUnX7EhNvDRPHUcYuC3GsNOpJ3yYFw="
+   },
+   "firefox": {
+-    "version": "155.0",
+-    "hash": "sha512-JCkmgZJO258ElOt3p7GZlAOau8OowLowTw5HK0mpQ4OFZXI96YO8jvCOAZlx4CowFMjSQbuIxkWgamJcis4Nag=="
++    "version": "155.0.1",
++    "hash": "sha512-bRN6ejFcsdCqwaP+MUr4D+KQxJt8Lkf4aHsl1HIJJ7Kg3HGj2p119sq0eQZ9sRTKpnMtF+iIsKv86ZI4qK8POQ=="
+   }
+ }
