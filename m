@@ -2,14 +2,14 @@ From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: OpenFGA Playground Preshared Key Exposure
 Date: Wed, 09 Sep 2026 00:05:25 +0000
-Message-ID: <511438.c5593663569@nixpkgs.nixlore.dev>
+Message-ID: <511438.closed.1788912325@nixpkgs.nixlore.dev>
 In-Reply-To: <511438@nixpkgs.nixlore.dev>
 References: <511438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511438#issuecomment-5593663569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/511438
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is fixed in `openfga` 1.14.0 and the latest bumps are to 1.19.0 by 4b5278f0b6ae on master and 1.14.2 by 2d9613f844ae on release-26.05, both in the channels now, so closing this (also this was filed against nixos-25.11 which is EOL now). reopen if i've missed something
+Closed.
