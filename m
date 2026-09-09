@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] curlMinimal: 8.21.0 -> 8.22.0
-Date: Wed, 09 Sep 2026 17:19:05 +0000
-Message-ID: <560278.closed.1788974345@nixpkgs.nixlore.dev>
-In-Reply-To: <560278@nixpkgs.nixlore.dev>
-References: <560278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 155.0-1 -> 155.0.1-1
+Date: Wed, 09 Sep 2026 17:50:08 +0000
+Message-ID: <560494.merged.1788976208@nixpkgs.nixlore.dev>
+In-Reply-To: <560494@nixpkgs.nixlore.dev>
+References: <560494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560278
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560494
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 5d40203b3a1d280f7df511d8a28bcf38638a3479.
