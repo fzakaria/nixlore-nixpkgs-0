@@ -1,17 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "Parry-97" <Parry-97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nwjs: 0.102.1 -> 0.115.0; remove ia32 & add arm64 target
-Date: Wed, 09 Sep 2026 18:32:07 +0000
-Message-ID: <560847.c5606824874@nixpkgs.nixlore.dev>
-In-Reply-To: <560847@nixpkgs.nixlore.dev>
-References: <560847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsloth-desktop: add updateScript, fix runtime gaps; 0.1.804-beta -> 0.1.806-beta
+Date: Wed, 09 Sep 2026 19:00:51 +0000
+Message-ID: <560589.c5607175178@nixpkgs.nixlore.dev>
+In-Reply-To: <560589@nixpkgs.nixlore.dev>
+References: <560589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560847#issuecomment-5606824874
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560589#issuecomment-5607175178
+X-GitHub-Login: Parry-97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Oh yeah, if you care about this package, could you add yourself to the maintainers? Or else it will just go unmaintained again.
+> I've tried the nix package before the AppImage, so it was a fresh `~/.unsloth`.
+> 
+> In any case, I didn't have to make a fresh one for the AppImage version to work. But yeah, I also tried this PR's build with a fresh one and same issue.
 
-Sure. I was considering it as well.
+When you can, please provide your `~/.unsloth/studio/logs/install-*.log` file and the list of installed packages in the venv via `~/.unsloth/studio/unsloth_studio/bin/python -m pip list` please. Thanks
