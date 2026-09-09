@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pi-coding-agent: build with bun
-Date: Wed, 09 Sep 2026 04:58:44 +0000
-Message-ID: <558575.c5596062179@nixpkgs.nixlore.dev>
-In-Reply-To: <558575@nixpkgs.nixlore.dev>
-References: <558575@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_electron_43.4.1_=E2=86=92_43.5.1?=
+Date: Wed, 09 Sep 2026 09:45:44 +0000
+Message-ID: <558667.closed.1788947144@nixpkgs.nixlore.dev>
+In-Reply-To: <558667@nixpkgs.nixlore.dev>
+References: <558667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558575#issuecomment-5596062179
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558667
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the work done with AI?  If so, please disclose as required in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy.
+Closed.
