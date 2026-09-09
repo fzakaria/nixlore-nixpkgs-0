@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-connect-go: 1.20.0 -> 1.21.0
-Date: Wed, 09 Sep 2026 19:43:23 +0000
-Message-ID: <561394.r5159087316@nixpkgs.nixlore.dev>
-In-Reply-To: <561394@nixpkgs.nixlore.dev>
-References: <561394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-mockery: 3.7.4 -> 3.8.0
+Date: Wed, 09 Sep 2026 19:43:55 +0000
+Message-ID: <561523.merged.1788983035@nixpkgs.nixlore.dev>
+In-Reply-To: <561523@nixpkgs.nixlore.dev>
+References: <561523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561394#pullrequestreview-5159087316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561523
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 6214516ce42d9bc71dfcfabc05eb07aceb6b5dad.
