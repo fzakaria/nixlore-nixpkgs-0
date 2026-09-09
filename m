@@ -1,15 +1,27 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-26.05] godot3: 3.6.2 -> 3.6.3
-Date: Wed, 09 Sep 2026 12:50:01 +0000
-Message-ID: <561397.merged.1788958201@nixpkgs.nixlore.dev>
-In-Reply-To: <561397@nixpkgs.nixlore.dev>
-References: <561397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbedit: preserve code signature by stripping APFS stream files
+Date: Wed, 09 Sep 2026 12:51:09 +0000
+Message-ID: <561545.c5602122827@nixpkgs.nixlore.dev>
+In-Reply-To: <561545@nixpkgs.nixlore.dev>
+References: <561545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561397
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561545#issuecomment-5602122827
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 5439f1f0b54f144e6b21027cc36226cbb5a2c482.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561545`
+Commit: `e0f2e41d20dc71fb5dd620f4c45bc4912f3d49ae`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bbedit
