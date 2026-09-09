@@ -1,33 +1,30 @@
-From: "whoomee" <git@miglix.eu>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pocket-id: specify meta.identifiers.cpeParts
-Date: Wed, 09 Sep 2026 21:28:44 +0000
-Message-ID: <561736.patch.4a1583f6c668@nixpkgs.nixlore.dev>
-In-Reply-To: <561736@nixpkgs.nixlore.dev>
-References: <561736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 152.0.7977.82 -> 153.0.8010.36 (linux), 152.0.7977.83 -> 153.0.8010.37 (darwin)
+Date: Wed, 09 Sep 2026 21:30:06 +0000
+Message-ID: <561733.c5609015050@nixpkgs.nixlore.dev>
+In-Reply-To: <561733@nixpkgs.nixlore.dev>
+References: <561733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561736/commits/4a1583f6c668f49a56350d9e566f00f31648cc6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561733#issuecomment-5609015050
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bce224d8e2aaaacd8639bc51aa222c3e7fced5d4)
----
- pkgs/by-name/po/pocket-id/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
-index b1636237a19a..b2cddcac801f 100644
---- a/pkgs/by-name/po/pocket-id/package.nix
-+++ b/pkgs/by-name/po/pocket-id/package.nix
-@@ -113,5 +113,9 @@ buildGo127Module (finalAttrs: {
-       esch
-     ];
-     platforms = lib.platforms.unix;
-+    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pocket-id" finalAttrs.version // {
-+      # Vendor is pocket-id while product is pocket_id, deviating from pname.
-+      product = "pocket_id";
-+    };
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
