@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-wt: 0.29.1 -> 0.29.2
-Date: Wed, 09 Sep 2026 17:31:29 +0000
-Message-ID: <561675.patch.724fbf28a459@nixpkgs.nixlore.dev>
-In-Reply-To: <561675@nixpkgs.nixlore.dev>
-References: <561675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] moria: init at 0.1.0, mithril: init at 0.1.3
+Date: Wed, 09 Sep 2026 17:32:32 +0000
+Message-ID: <561661.c5606079126@nixpkgs.nixlore.dev>
+In-Reply-To: <561661@nixpkgs.nixlore.dev>
+References: <561661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561675/commits/724fbf28a459624f87d7e9f447b91f8648468daf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561661#issuecomment-5606079126
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-wt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/git-wt/package.nix b/pkgs/by-name/gi/git-wt/package.nix
-index 3fdb94260143..b15a05524674 100644
---- a/pkgs/by-name/gi/git-wt/package.nix
-+++ b/pkgs/by-name/gi/git-wt/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "git-wt";
--  version = "0.29.1";
-+  version = "0.29.2";
- 
-   src = fetchFromGitHub {
-     owner = "k1LoW";
-     repo = "git-wt";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-8WePARXoLC9NV8Z5PSkM2A4UXFxAZOhT6QbSCY+jtaw=";
-+    hash = "sha256-i6wYqbA22ngVWklB1/2OGv8QcCi9qpl3RKK6sVCOPsM=";
-   };
- 
-   vendorHash = "sha256-P8+KiaGZt8j4rRQ4OKP/pQOU8+g2H1snra5dS9Dd8tc=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+
+Command: `nixpkgs-review pr 561661`
+Commit: [`9e306b8f54d6b2b666b364e055432321d9be02f9`](https://github.com/NixOS/nixpkgs/commit/9e306b8f54d6b2b666b364e055432321d9be02f9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9e306b8f54d6b2b666b364e055432321d9be02f9..pull/561661/head))
+Merge: [`223aff1c06c9e0a4cdebb4bfac580cdf91befa9a`](https://github.com/NixOS/nixpkgs/commit/223aff1c06c9e0a4cdebb4bfac580cdf91befa9a)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/34382999774/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- mithril
+- moria
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- mithril
+- moria
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- mithril
+- moria
