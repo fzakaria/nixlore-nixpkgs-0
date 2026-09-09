@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pangolin-cli: 0.15.0 -> 0.15.1
-Date: Wed, 09 Sep 2026 09:22:04 +0000
-Message-ID: <549582.c5599524835@nixpkgs.nixlore.dev>
-In-Reply-To: <549582@nixpkgs.nixlore.dev>
-References: <549582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pandora-launcher: add packages needed for sandboxing support
+Date: Wed, 09 Sep 2026 22:52:42 +0000
+Message-ID: <549761.r5160693688@nixpkgs.nixlore.dev>
+In-Reply-To: <549761@nixpkgs.nixlore.dev>
+References: <549761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549582#issuecomment-5599524835
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549761#pullrequestreview-5160693688
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-549582-to-release-26.05 origin/release-26.05
-cd .worktree/backport-549582-to-release-26.05
-git switch --create backport-549582-to-release-26.05
-git cherry-pick -x ce8f7edcb3b6260f08c9cf631d7123905b68023a
-```
+Reviewed-by: dtomvan <dtomvan@users.noreply.github.com>
