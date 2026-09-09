@@ -1,46 +1,24 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] android-translation-layer: support aarch64 cross compilation
-Date: Wed, 09 Sep 2026 12:33:06 +0000
-Message-ID: <561591.patch.290c28d4a131@nixpkgs.nixlore.dev>
-In-Reply-To: <561591@nixpkgs.nixlore.dev>
-References: <561591@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] scitokens-cpp: 1.3.0 -> 1.4.1
+Date: Wed, 09 Sep 2026 12:35:32 +0000
+Message-ID: <561592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561591/commits/290c28d4a1316ee1aa646000dc6b5d7f5d94b427
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561592
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/android-translation-layer/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #492643.
 
-diff --git a/pkgs/by-name/an/android-translation-layer/package.nix b/pkgs/by-name/an/android-translation-layer/package.nix
-index f3094716ea48..18954d3ea234 100644
---- a/pkgs/by-name/an/android-translation-layer/package.nix
-+++ b/pkgs/by-name/an/android-translation-layer/package.nix
-@@ -24,6 +24,7 @@
-   makeWrapper,
-   nixosTests,
-   bintools,
-+  buildPackages,
- }:
- 
- stdenv.mkDerivation {
-@@ -51,6 +52,15 @@ stdenv.mkDerivation {
-       --replace-fail '@out@' "$out"
-   '';
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  depsBuildBuild = [
-+    buildPackages.glib
-+    buildPackages.wayland-scanner
-+    buildPackages.art-standalone
-+  ];
-+
-   nativeBuildInputs = [
-     makeWrapper
-     meson
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561592
+base-commit: bd1eb101858246e6f70bf7de1df221ef980d5da8
