@@ -1,47 +1,64 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/go-neb: move mkRemovedOptionModule to rename.nix
-Date: Wed, 09 Sep 2026 00:19:21 +0000
-Message-ID: <561461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/go-neb: move mkRemovedOptionModule to rename.nix
+Date: Wed, 09 Sep 2026 00:19:22 +0000
+Message-ID: <561461.patch.78204cf31220@nixpkgs.nixlore.dev>
+In-Reply-To: <561461@nixpkgs.nixlore.dev>
+References: <561461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561461/commits/78204cf312204af06a0e59ca63e7a9c0186c8e43
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561461
-base-commit: 01578902bef53daa6f964378821810d920a7bf38
+ nixos/modules/module-list.nix                |  1 -
+ nixos/modules/rename.nix                     |  4 ++++
+ nixos/modules/services/networking/go-neb.nix | 10 ----------
+ 3 files changed, 4 insertions(+), 11 deletions(-)
+ delete mode 100644 nixos/modules/services/networking/go-neb.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index ad42c9606bc6..dd2a09f305f8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1256,7 +1256,6 @@
+   ./services/networking/gnunet.nix
+   ./services/networking/go-autoconfig.nix
+   ./services/networking/go-camo.nix
+-  ./services/networking/go-neb.nix
+   ./services/networking/go-shadowsocks2.nix
+   ./services/networking/gobgpd.nix
+   ./services/networking/godns.nix
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index 630e88beeb5b..1c59dccae9e1 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -486,6 +486,10 @@ in
+       See https://www.isc.org/blogs/isc-dhcp-eol/ for details.
+       Please switch to a different implementation like kea or dnsmasq.
+     '')
++    (lib.mkRemovedOptionModule [ "services" "go-neb" ] ''
++      The Go-NEB project was discontinued by Matrix.org and archived in June
++      2023. Use matrix-hookshot or another maintained Matrix bot instead.
++    '')
+     (mkRemovedOptionModule [ "services" "gsignond" ] ''
+       The corresponding package was unmaintained, abandoned upstream, used outdated library and thus removed from nixpkgs.
+     '')
+diff --git a/nixos/modules/services/networking/go-neb.nix b/nixos/modules/services/networking/go-neb.nix
+deleted file mode 100644
+index 1e900c729acb..000000000000
+--- a/nixos/modules/services/networking/go-neb.nix
++++ /dev/null
+@@ -1,10 +0,0 @@
+-{ lib, ... }:
+-
+-{
+-  imports = [
+-    (lib.mkRemovedOptionModule [ "services" "go-neb" ] ''
+-      The Go-NEB project was discontinued by Matrix.org and archived in June
+-      2023. Use matrix-hookshot or another maintained Matrix bot instead.
+-    '')
+-  ];
+-}
