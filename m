@@ -1,29 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-intl: 2.3.2 -> 2.4.0
-Date: Wed, 09 Sep 2026 15:54:18 +0000
-Message-ID: <560386.c5604769802@nixpkgs.nixlore.dev>
-In-Reply-To: <560386@nixpkgs.nixlore.dev>
-References: <560386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-09-05
+Date: Wed, 09 Sep 2026 16:09:02 +0000
+Message-ID: <560469.c5604970255@nixpkgs.nixlore.dev>
+In-Reply-To: <560469@nixpkgs.nixlore.dev>
+References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560386#issuecomment-5604769802
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469#issuecomment-5604970255
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@thornycrackers wants to merge this PR.
+> * [ ]  `electron` fails with a `yarn` error
+>       https://hydra.nixos.org/build/344819443/step/2/log/tail
+>       Maintainers: <snippet>
+>       Also observed elsewhere: https://hydra.nixos.org/build/344476652/step/2/log/tail
+>       Maintainers: <snippet>
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: thornycrackers is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-
-:x: Pull Request could not be merged (#305350)
+This seems to be a yarn issue, https://github.com/yarnpkg/berry/issues/7245, pinging maintainers:
+@ryota-ka @pyrox0 @DimitarNestorov
