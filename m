@@ -1,15 +1,15 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gavin-bc: dc symlink is created with mode 0700 on Darwin
-Date: Wed, 09 Sep 2026 01:11:04 +0000
-Message-ID: <555720.c5594226204@nixpkgs.nixlore.dev>
-In-Reply-To: <555720@nixpkgs.nixlore.dev>
-References: <555720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd: don't assume packages will build for platforms other than freebsd by default
+Date: Wed, 09 Sep 2026 04:50:50 +0000
+Message-ID: <555850.merged.1788929450@nixpkgs.nixlore.dev>
+In-Reply-To: <555850@nixpkgs.nixlore.dev>
+References: <555850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555720#issuecomment-5594226204
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555850
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For onlookers, this is a bit more of a nix bug https://github.com/NixOS/nix/issues/16348 on macOS (or any system with modifiable symlink mode bits). If you run into similar issues please comment there.
+Merged into master as facf54a5e759f3b77024c1d5904a576244694546.
