@@ -1,23 +1,30 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.52.0 -> 0.53.0
-Date: Wed, 09 Sep 2026 04:25:26 +0000
-Message-ID: <561295.c5595766820@nixpkgs.nixlore.dev>
-In-Reply-To: <561295@nixpkgs.nixlore.dev>
-References: <561295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim-unwrapped: 2.2.10 -> 2.2.12
+Date: Wed, 09 Sep 2026 04:27:36 +0000
+Message-ID: <561255.c5595784837@nixpkgs.nixlore.dev>
+In-Reply-To: <561255@nixpkgs.nixlore.dev>
+References: <561255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561295#issuecomment-5595766820
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561255#issuecomment-5595784837
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would say that for this package, testing basic functionality would mean running `M-x ghostel` and validating that the shell buffer works.
+@eclairevoyant wants to merge this PR.
 
-> i won't be opening any more emacs-related prs after this.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: eclairevoyant is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: eclairevoyant is a maintainer of all touched packages on the master branch.
 
-Please, @yvnth, don’t be discouraged.  I suggest you take this as a learning opportunity; Nixpkgs is a complex and nuanced system, and the Emacs ecosystem in it even more so. Add to it the fact that English is not the mother tongue for most of us, and you get a high probability of a misunderstanding.
-
-Friendly,
-
-pancho.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
