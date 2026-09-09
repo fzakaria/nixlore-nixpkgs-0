@@ -1,80 +1,15 @@
-From: "justkrysteq" <justkrysteq@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/brave: system-wide brave module/options
-Date: Wed, 09 Sep 2026 01:28:07 +0000
-Message-ID: <469315.c5594367011@nixpkgs.nixlore.dev>
-In-Reply-To: <469315@nixpkgs.nixlore.dev>
-References: <469315@nixpkgs.nixlore.dev>
+Subject: Re: Request to make Steam x86_64-linux package available to download on aarch64-linux
+Date: Wed, 09 Sep 2026 05:02:22 +0000
+Message-ID: <469326.c5596090818@nixpkgs.nixlore.dev>
+In-Reply-To: <469326@nixpkgs.nixlore.dev>
+References: <469326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469315#issuecomment-5594367011
-X-GitHub-Login: justkrysteq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/469326#issuecomment-5596090818
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, just came across this and coincidentally I spent a lot of time configuring brave declaratively today. I hope my insight proves useful on this.
-
-Brave actually supports initial prefs, although the support is not as good as on chromium for example, but it works with a workaround like this:
-```nix
-braveWithPrefs = pkgs.brave-origin.overrideAttrs (old: {
-  postInstall = (old.postInstall or "") + ''
-    install -Dm644 ${./initial_preferences.json} \
-    $out/opt/brave.com/brave-origin/initial_preferences
-  '';
-});
-```
-Of course it is not ideal to be included in the module as a patch to the package provided by a user, but would make things simpler to configure.
-
-Also there is a possibility to make a simple program that on every brave launch sets the preferences to the specified values, so they would always be set, but this definitely should not be included here.
-
-
-> Hi lads, not sure if you guys are receving notifications about this PR but I'd like you guys to see this and let me know if there's anything left to do, its been a while and I'd like to work on this :)
-
-As for things left to do I believe adding search providers would be great, maybe even languages too. Example:
-```nix
-{ pkgs, ... }:
-let
-braveWithPrefs = pkgs.brave-origin.overrideAttrs (old: {
-  postInstall = (old.postInstall or "") + ''
-    install -Dm644 ${./initial_preferences.json} \
-    $out/opt/brave.com/brave-origin/initial_preferences
-  '';
-});
-in
-{
-  programs.brave = {
-    enable = true;
-    package = braveWithPrefs;
-
-    extensions = [
-      "eimadpbcbfnmbkopoojfekhnkhdbieeh;https://clients2.google.com/service/update2/crx" # Dark Reader
-      "dbepggeogbaibhgnhhndojpepiihcmeb;https://clients2.google.com/service/update2/crx" # Vimium
-    ];
-
-    searchProviders = {
-      default = {
-        enable = true;
-        searchURL = "https://search.brave.com/search?q={searchTerms}&source=desktop";
-        suggestURL = "https://search.brave.com/api/suggest?q={searchTerms}&rich=true&source=desktop";
-      };
-
-      siteSearch = [
-        { name = "Nix Packages"; shortcut = ":np"; url = "https://search.nixos.org/packages?channel=unstable&query={searchTerms}"; }
-        { name = "Nix Options"; shortcut = ":no"; url = "https://search.nixos.org/options?channel=unstable&query={searchTerms}"; }
-        { name = "Home Manager"; shortcut = ":hm"; url = "https://home-manager-options.extranix.com/?query={searchTerms}&release=master"; }
-        { name = "YouTube"; shortcut = ":yt"; url = "https://www.youtube.com/results?search_query={searchTerms}"; }
-      ];
-    };
-
-    languages = {
-      spellcheck = {
-        enable = true;
-        languages = [ "en-US" ];
-      };
-
-      allowed = [ "en-US" ];
-      forced = [ "en-US" ];
-    };
-  };
-}
-```
+There is not much information in this repo about this. But https://github.com/nix-community/nixos-apple-silicon/issues/237 got closed and got told to move to nixpkgs to make a discussion on how we could make a nixos module to let any arm64 PC use FEX. This is not just about Steam, but most of the people use it mainly for that i'm guessing.
