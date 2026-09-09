@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] crowdsec: 1.7.7 -> 1.7.8
-Date: Wed, 09 Sep 2026 03:00:53 +0000
-Message-ID: <561488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crowdsec: 1.7.7 -> 1.7.8
+Date: Wed, 09 Sep 2026 03:00:54 +0000
+Message-ID: <561488.patch.215371e0404c@nixpkgs.nixlore.dev>
+In-Reply-To: <561488@nixpkgs.nixlore.dev>
+References: <561488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561488/commits/215371e0404c0476086f68065f4f1e161641ec4a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #519056.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 433cbb426eb6a81b51418fdd4ebdc98050edef77)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561488
-base-commit: 6aefcda9401be8acc2b74244fb3b37520ea1f0a8
+ pkgs/by-name/cr/crowdsec/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
+index 3289a53dbc82..41776f0e0418 100644
+--- a/pkgs/by-name/cr/crowdsec/package.nix
++++ b/pkgs/by-name/cr/crowdsec/package.nix
+@@ -7,16 +7,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "crowdsec";
+-  version = "1.7.7";
++  version = "1.7.8";
+ 
+   src = fetchFromGitHub {
+     owner = "crowdsecurity";
+     repo = "crowdsec";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TG9YRKzht9OAnlDNxLNP8060v0klee6GY7vJCu6MugM=";
++    hash = "sha256-2t9nxuqWNDAUOZHtfNkZ4ZFKXvv8k5LuvKrGNjpdGXc=";
+   };
+ 
+-  vendorHash = "sha256-BjkTMBrQPv8uZzme02WFdobuYdbe1RvRkZ8RjHGubo8=";
++  vendorHash = "sha256-RDkttsV4PNOfjWPr4v+uIwdkmXYH83vkYFQQIO3CYGE=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
