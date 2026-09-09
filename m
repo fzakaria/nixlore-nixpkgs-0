@@ -1,15 +1,15 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "nukdokplex" <nukdokplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fingerd: init at 0.2.2-unstable-2025-11-20 and add NixOS module
-Date: Wed, 09 Sep 2026 05:33:14 +0000
-Message-ID: <515621.c5596346030@nixpkgs.nixlore.dev>
-In-Reply-To: <515621@nixpkgs.nixlore.dev>
-References: <515621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
+Date: Wed, 09 Sep 2026 18:34:27 +0000
+Message-ID: <515601.c5606853562@nixpkgs.nixlore.dev>
+In-Reply-To: <515601@nixpkgs.nixlore.dev>
+References: <515601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515621#issuecomment-5596346030
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-5606853562
+X-GitHub-Login: nukdokplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be resolved! Will likely need to restructure commits, but first want to ensure this satisfies you both!
+hey guys, what is blocking this pr from landing?
