@@ -1,31 +1,24 @@
-From: "Jiatao Liang" <jtliang24@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obsidian: fix startupWMClass
-Date: Wed, 09 Sep 2026 19:36:08 +0000
-Message-ID: <561709.patch.1de4d413928c@nixpkgs.nixlore.dev>
-In-Reply-To: <561709@nixpkgs.nixlore.dev>
-References: <561709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] protoc-gen-grpc-java: 1.83.1 -> 1.84.0
+Date: Wed, 09 Sep 2026 19:39:26 +0000
+Message-ID: <561710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561709/commits/1de4d413928c3bfb58512223230af55b2602c709
-X-GitHub-Login: jtliang24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561710
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ob/obsidian/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #561456.
 
-diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
-index 03142ef5dfbe..e4982edfa1aa 100644
---- a/pkgs/by-name/ob/obsidian/package.nix
-+++ b/pkgs/by-name/ob/obsidian/package.nix
-@@ -65,7 +65,7 @@ let
-   desktopItem = makeDesktopItem {
-     name = "obsidian";
-     desktopName = "Obsidian";
--    startupWMClass = "md.Obsidian";
-+    startupWMClass = "md.obsidian.Obsidian";
-     comment = "Knowledge base";
-     icon = "obsidian";
-     exec = "obsidian %u";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561710
+base-commit: 48fccf09536944ea4cb8524c0568e746b66f53eb
