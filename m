@@ -1,44 +1,70 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] curlMinimal: 8.21.0 -> 8.22.0
-Date: Wed, 09 Sep 2026 17:18:07 +0000
-Message-ID: <561666.patch.4de3fbc76679@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lix: drop curl workaround
+Date: Wed, 09 Sep 2026 17:18:08 +0000
+Message-ID: <561666.patch.e93c6d62045f@nixpkgs.nixlore.dev>
 In-Reply-To: <561666@nixpkgs.nixlore.dev>
 References: <561666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666/commits/4de3fbc76679eac2997a838c34e2362ab32f9256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666/commits/e93c6d62045f2d734cb763170fdeb3a651f1e879
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/ch/8.22.0.html
+Fix landed in 8.22.0
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 815ab909a9ebe484371eb68db414e03c762b168a)
+(cherry picked from commit 25a4b5ebfb0aff34dd787bc424ef14fff17ff5d7)
 ---
- pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../package-management/lix/common-lix.nix     | 25 ++-----------------
+ 1 file changed, 2 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
-index a58bfb134608..9cc5b09f8464 100644
---- a/pkgs/by-name/cu/curlMinimal/package.nix
-+++ b/pkgs/by-name/cu/curlMinimal/package.nix
-@@ -89,7 +89,7 @@ let
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index fdd550e8c8d1..b329a8e5dc93 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -127,27 +127,6 @@ let
+       ''
+         substitute $inputPath $out --replace-fail @deps@ "$(cat ${deps})"
+       '';
+-
+-  # curl 8.21.0 /somehow/ breaks Lix unit tests.
+-  # See https://github.com/NixOS/nixpkgs/issues/534713
+-  # FIXME remove once fixed
+-  curl-fixed = curl.overrideAttrs (
+-    {
+-      patches ? [ ],
+-      ...
+-    }:
+-    {
+-      patches = patches ++ [
+-        # See https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23
+-        (fetchpatch2 {
+-          name = "fix-wakeup-consumption-revert.patch";
+-          url = "https://github.com/curl/curl/commit/2a2104f3cff44bb28bb570a093be52bbeeed8f23.patch";
+-          hash = "sha256-dkwr1ZaR7XB408JxeIKhuHxJrlwf3J01jL6lnOLXo1I=";
+-          revert = true;
+-        })
+-      ];
+-    }
+-  );
  in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.21.0";
-+  version = "8.22.0";
+ # gcc miscompiles coroutines at least until 13.2, possibly longer
+ # do not remove this check unless you are sure you (or your users) will not report bugs to Lix upstream about GCC miscompilations.
+@@ -265,14 +244,14 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ lib.optionals stdenv.hostPlatform.isLinux [ util-linuxMinimal ]
+   ++ lib.optionals (lib.versionAtLeast version "2.94") [ zstd ]
+   ++ lib.optionals (withPlugins && finalAttrs.doInstallCheck) [
+-    curl-fixed
++    curl
+   ];
  
-   src = fetchurl {
-     urls = [
-@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
-       }/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-qhtmpw6s6D3GJFCHRWRsCK5WHeUSq0A63/uTrIf8cuY=";
-+    hash = "sha256-9+866KIuUh8omAP+k1Q+tkwym1iqc6niJN/ZFaKl9Pc=";
-   };
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+   buildInputs = [
+     boost
+     brotli
+     bzip2
+-    curl-fixed
++    curl
+     capnproto
+     editline
+     openssl
