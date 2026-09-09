@@ -1,27 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Wed, 09 Sep 2026 11:15:44 +0000
-Message-ID: <557896.rc3967730237@nixpkgs.nixlore.dev>
-In-Reply-To: <557896.rc3963700344@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev> <557896.rc3963700344@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2026 11:25:03 +0000
+Message-ID: <557896.rc3967801820@nixpkgs.nixlore.dev>
+In-Reply-To: <557896.rc3962964915@nixpkgs.nixlore.dev>
+References: <557896@nixpkgs.nixlore.dev> <557896.rc3962964915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r3967730237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r3967801820
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
-> @@ -0,0 +1,169 @@
+> diff --git a/pkgs/development/compilers/swift/wrapper/wrapper.sh b/pkgs/development/compilers/swift/wrapper/wrapper.sh
+> @@ -1,313 +0,0 @@
 > [...]
-> +    cmake
-> +    ninja
-> +    swift
-> +  ];
-> +
-> +  propagatedBuildInputs = [ swiftpmHook ];
-> +
-> +  buildInputs = [
+> -    case "${extraBefore[i]}" in
+> -    -target)
+> -        i=$((i + 1))
+> -        # On Darwin only, need to change 'aarch64' to 'arm64'.
+> -        extraBefore[i]="${extraBefore[i]/aarch64-apple-/arm64-apple-}"
+> -        # On Darwin, Swift requires the triple to be annotated with a version.
+> -        # TODO: Assumes macOS.
+> -        extraBefore[i]="${extraBefore[i]/-apple-darwin/-apple-macosx${MACOSX_DEPLOYMENT_TARGET:-11.0}}"
 
-In the spirit of this, I dropped oxipng and libtiff as dependencies of Swift Build. If a package needs to do PNG or TIFF stuff, they can include them as dependencies. This reduces the SwiftPM closure size a bit and reduces the amount of stuff needed to build SwiftPM (even if it appears Rust is still a transitive dependency somewhere).
+I added a note to the release notes documenting this and noting the default deployment target in SwiftPM.
