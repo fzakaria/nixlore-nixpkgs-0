@@ -1,19 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nim-unwrapped: 2.2.10 -> 2.2.12
-Date: Wed, 09 Sep 2026 04:24:50 +0000
-Message-ID: <561255.r5149712075@nixpkgs.nixlore.dev>
-In-Reply-To: <561255@nixpkgs.nixlore.dev>
-References: <561255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.52.0 -> 0.53.0
+Date: Wed, 09 Sep 2026 04:25:26 +0000
+Message-ID: <561295.c5595766820@nixpkgs.nixlore.dev>
+In-Reply-To: <561295@nixpkgs.nixlore.dev>
+References: <561295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561255#pullrequestreview-5149712075
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561295#issuecomment-5595766820
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I would say that for this package, testing basic functionality would mean running `M-x ghostel` and validating that the shell buffer works.
 
-@NixOS/nixpkgs-merge-bot merge
+> i won't be opening any more emacs-related prs after this.
 
-Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
+Please, @yvnth, don’t be discouraged.  I suggest you take this as a learning opportunity; Nixpkgs is a complex and nuanced system, and the Emacs ecosystem in it even more so. Add to it the fact that English is not the mother tongue for most of us, and you get a high probability of a misunderstanding.
+
+Friendly,
+
+pancho.
