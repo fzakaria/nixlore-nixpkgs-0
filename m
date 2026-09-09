@@ -1,43 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdsec: 1.7.7 -> 1.7.8
-Date: Wed, 09 Sep 2026 03:00:54 +0000
-Message-ID: <561488.patch.215371e0404c@nixpkgs.nixlore.dev>
-In-Reply-To: <561488@nixpkgs.nixlore.dev>
-References: <561488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atomgit-cli: 0.7.2 -> 0.7.3
+Date: Wed, 09 Sep 2026 03:01:30 +0000
+Message-ID: <561235.c5595110570@nixpkgs.nixlore.dev>
+In-Reply-To: <561235@nixpkgs.nixlore.dev>
+References: <561235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561488/commits/215371e0404c0476086f68065f4f1e161641ec4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561235#issuecomment-5595110570
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 433cbb426eb6a81b51418fdd4ebdc98050edef77)
----
- pkgs/by-name/cr/crowdsec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@silicalet wants to merge this PR.
 
-diff --git a/pkgs/by-name/cr/crowdsec/package.nix b/pkgs/by-name/cr/crowdsec/package.nix
-index 3289a53dbc82..41776f0e0418 100644
---- a/pkgs/by-name/cr/crowdsec/package.nix
-+++ b/pkgs/by-name/cr/crowdsec/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "crowdsec";
--  version = "1.7.7";
-+  version = "1.7.8";
- 
-   src = fetchFromGitHub {
-     owner = "crowdsecurity";
-     repo = "crowdsec";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TG9YRKzht9OAnlDNxLNP8060v0klee6GY7vJCu6MugM=";
-+    hash = "sha256-2t9nxuqWNDAUOZHtfNkZ4ZFKXvv8k5LuvKrGNjpdGXc=";
-   };
- 
--  vendorHash = "sha256-BjkTMBrQPv8uZzme02WFdobuYdbe1RvRkZ8RjHGubo8=";
-+  vendorHash = "sha256-RDkttsV4PNOfjWPr4v+uIwdkmXYH83vkYFQQIO3CYGE=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: silicalet is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: silicalet is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
