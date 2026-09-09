@@ -1,72 +1,35 @@
-From: "zaviro" <zaviro@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tauon: desktop entry fails because tauonmb executable is renamed to tauon
-Date: Wed, 09 Sep 2026 12:32:28 +0000
-Message-ID: <561589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.12.5 -> 0.12.11
+Date: Wed, 09 Sep 2026 12:32:46 +0000
+Message-ID: <561581.c5601883453@nixpkgs.nixlore.dev>
+In-Reply-To: <561581@nixpkgs.nixlore.dev>
+References: <561581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561589
-X-GitHub-Login: zaviro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561581#issuecomment-5601883453
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Describe the bug
+@bengsparks wants to merge this PR.
 
-Launching Tauon through its installed desktop entry does nothing because the desktop entry executes `tauonmb`, while the nixpkgs package renames that executable to `tauon`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages on the master branch.
 
-A desktop launcher such as Noctalia reports:
+:heavy_check_mark: Enabled Auto Merge (#306934)
 
-```
-failed to execute 'tauonmb': No such file or directory
-launcher activate: failed to launch 'tauonmb'
-```
-
-Launching `tauon` directly works.
-
-## Steps to reproduce
-
-With `pkgs.tauon` installed:
-
-```console
-$ ls "$(dirname "$(command -v tauon)")" | grep '^tauon'
-tauon
-
-$ grep '^Exec=' /etc/profiles/per-user/$USER/share/applications/tauonmb.desktop | head -1
-Exec=tauonmb %U
-
-$ command -v tauonmb
-# no output
-```
-
-Then select Tauon from an application launcher that follows the desktop entry.
-
-## Expected behavior
-
-The installed desktop entry should execute an available command and launch Tauon.
-
-## Cause
-
-The package renames the Python-generated executable:
-
-```nix
-mv $out/bin/tauonmb $out/bin/tauon
-```
-
-It then installs upstream's desktop entry unchanged:
-
-```nix
-install -Dm755 extra/tauonmb.desktop $out/share/applications/tauonmb.desktop
-```
-
-Upstream v12.0.0 consistently defines the GUI script as `tauonmb` and uses `Exec=tauonmb %U` in the desktop entry. The nixpkgs-only rename therefore leaves the main desktop action pointing at a nonexistent executable.
-
-Possible fixes include keeping a compatibility symlink named `tauonmb`, or patching the installed desktop entry to use `tauon`.
-
-## Metadata
-
-- NixOS: `26.11.20260903.0968519 (Zokor)`
-- Tauon: `12.0.0`
-- nixpkgs revision: `0954f7ee2f6bb3dc7d4e3d0d8bcb8fd4bde4cfc5`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/561589
+> [!TIP]
+> [Auto Merge](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/automatically-merging-a-pull-request) will queue this PR once required CI checks succeed.
+> If CI fails instead, fixing it needs a new push, which disables Auto Merge and invalidates this command — comment `@NixOS/nixpkgs-merge-bot merge` again once CI is green.
+> If GitHub gets stuck even though CI passed (it sometimes does), leaving another approval should kick off the merge.
