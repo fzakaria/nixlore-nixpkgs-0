@@ -1,29 +1,29 @@
 From: "KangaZero" <samuelyongw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.multiarchive: init at 0.1.4.post1
-Date: Wed, 09 Sep 2026 09:18:32 +0000
-Message-ID: <561542.patch.d6ef787a1354@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.pytrash: init at 0.4.0
+Date: Wed, 09 Sep 2026 09:18:33 +0000
+Message-ID: <561542.patch.449ca46bfaec@nixpkgs.nixlore.dev>
 In-Reply-To: <561542@nixpkgs.nixlore.dev>
 References: <561542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561542/commits/d6ef787a13545542ba9c9add7ac9559d11cb5655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561542/commits/449ca46bfaec174cacf237af7aea53244bf89ee1
 X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/multiarchive/default.nix   | 51 +++++++++++++++++++
+ .../python-modules/pytrash/default.nix        | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/multiarchive/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytrash/default.nix
 
-diff --git a/pkgs/development/python-modules/multiarchive/default.nix b/pkgs/development/python-modules/multiarchive/default.nix
+diff --git a/pkgs/development/python-modules/pytrash/default.nix b/pkgs/development/python-modules/pytrash/default.nix
 new file mode 100644
-index 000000000000..75610a44843f
+index 000000000000..81549671176c
 --- /dev/null
-+++ b/pkgs/development/python-modules/multiarchive/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pytrash/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,26 +34,24 @@ index 000000000000..75610a44843f
 +
 +  # tests
 +  pytestCheckHook,
-+  rarfile,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "multiarchive";
-+  version = "0.1.4.post1";
++  pname = "pytrash";
++  version = "0.4.0";
 +  pyproject = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "NSPC911";
-+    repo = "multiarchive";
++    repo = "pytrash";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-7YOcB0z3ZzYATPAbBZIHOvLDrc/Dl2K9TBQtaG9+58o=";
++    hash = "sha256-a52iwyV8wMzkw9O2ga9vSCbXjqpshd89qTmJbOrOj9k=";
 +  };
 +
-+  #TODO: target uv_build>=0.12.0 when https://github.com/NixOS/nixpkgs/pull/554025
-+  # ([python-updates] major updates 2026-08-18) reaches master
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.12.0,<0.13.0' 'uv_build'
++      --replace-fail 'uv_build>=0.11.28,<0.12.0' 'uv_build>=0.11.28'
 +  '';
 +
 +  build-system = [
@@ -62,29 +60,28 @@ index 000000000000..75610a44843f
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    rarfile
 +  ];
 +
-+  pythonImportsCheck = [ "multiarchive" ];
++  pythonImportsCheck = [ "pytrash" ];
 +
 +  meta = {
-+    changelog = "https://github.com/NSPC911/multiarchive/releases/tag/v${finalAttrs.version}";
-+    homepage = "https://github.com/NSPC911/multiarchive";
-+    description = "Unified interface for reading multiple archive formats";
++    changelog = "https://github.com/NSPC911/pytrash/releases/tag/v${finalAttrs.version}";
++    homepage = "https://github.com/NSPC911/pytrash";
++    description = "High level Cross-platform API for trash and recycle bin library";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ kangazero ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62a7c54cd3e5..060410ed83ea 100644
+index 060410ed83ea..0173706741e8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11297,6 +11297,8 @@ self: super: with self; {
+@@ -17328,6 +17328,8 @@ self: super: with self; {
  
-   multiaddr = callPackage ../development/python-modules/multiaddr { };
+   pytransportnswv2 = callPackage ../development/python-modules/pytransportnswv2 { };
  
-+  multiarchive = callPackage ../development/python-modules/multiarchive { };
++  pytrash = callPackage ../development/python-modules/pytrash { };
 +
-   multidict = callPackage ../development/python-modules/multidict { };
+   pytricia = callPackage ../development/python-modules/pytricia { };
  
-   multimethod = callPackage ../development/python-modules/multimethod { };
+   pytrydan = callPackage ../development/python-modules/pytrydan { };
