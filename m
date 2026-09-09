@@ -1,15 +1,15 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open62541: 1.4.20 -> 1.5.8
-Date: Tue, 08 Sep 2026 21:17:24 +0000
-Message-ID: <486432.closed.1788902244@nixpkgs.nixlore.dev>
-In-Reply-To: <486432@nixpkgs.nixlore.dev>
-References: <486432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux: set CXX for consistency
+Date: Wed, 09 Sep 2026 11:56:22 +0000
+Message-ID: <486298.c5601430325@nixpkgs.nixlore.dev>
+In-Reply-To: <486298@nixpkgs.nixlore.dev>
+References: <486298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486432
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/486298#issuecomment-5601430325
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I currently don't have the time to finish this, unfortunately!
