@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmake: 4.4.2 -> 4.4.3
-Date: Wed, 09 Sep 2026 00:48:33 +0000
-Message-ID: <560301.merged.1788914913@nixpkgs.nixlore.dev>
-In-Reply-To: <560301@nixpkgs.nixlore.dev>
-References: <560301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldb: backport export trie fixes to LLDB 22 and older
+Date: Wed, 09 Sep 2026 01:30:20 +0000
+Message-ID: <560288.c5594384442@nixpkgs.nixlore.dev>
+In-Reply-To: <560288@nixpkgs.nixlore.dev>
+References: <560288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560301
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560288#issuecomment-5594384442
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as a5de2edf4b7bdb223d2fc2fdb2f0c86b256914aa.
+This seems very broken. Have you tried it yourself?
+
+First, all patches fail to apply because of the wrong `sourceRoot`. If this is fixed, 22 still fails for me.
