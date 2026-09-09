@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "randomdude16671" <randomdude16671@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: traefik: security issues < 3.7.12 (backport needed)
-Date: Wed, 09 Sep 2026 13:16:12 +0000
-Message-ID: <560164.c5602473620@nixpkgs.nixlore.dev>
-In-Reply-To: <560164@nixpkgs.nixlore.dev>
-References: <560164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sesh: 2.28.0 -> 2.29.0
+Date: Wed, 09 Sep 2026 15:03:15 +0000
+Message-ID: <560098.c5604051563@nixpkgs.nixlore.dev>
+In-Reply-To: <560098@nixpkgs.nixlore.dev>
+References: <560098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560164#issuecomment-5602473620
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560098#issuecomment-5604051563
+X-GitHub-Login: randomdude16671
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backporting fix to stable #561490
+@NixOS/nixpkgs-merge-bot merge
