@@ -1,61 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioimaplib: fix tests
-Date: Wed, 09 Sep 2026 01:40:46 +0000
-Message-ID: <561478.patch.1762f3a07eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <561478@nixpkgs.nixlore.dev>
-References: <561478@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] zellij[-unwrapped]: 0.45.0 -> 0.45.1
+Date: Wed, 09 Sep 2026 01:41:54 +0000
+Message-ID: <561479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561478/commits/1762f3a07eb162c41da6c4217bdc566bd63fe6a7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561479
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aioimaplib/default.nix     |  2 ++
- .../aioimaplib/python3.14.7-compat.patch      | 22 +++++++++++++++++++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/development/python-modules/aioimaplib/python3.14.7-compat.patch
+Bot-based backport to `release-26.05`, triggered by a label in #557803.
 
-diff --git a/pkgs/development/python-modules/aioimaplib/default.nix b/pkgs/development/python-modules/aioimaplib/default.nix
-index dc7cf465bd5b..886fb94b0bc2 100644
---- a/pkgs/development/python-modules/aioimaplib/default.nix
-+++ b/pkgs/development/python-modules/aioimaplib/default.nix
-@@ -27,6 +27,8 @@ buildPythonPackage rec {
-   patches = [
-     # https://github.com/iroco-co/aioimaplib/issues/125
-     ./event-loop.patch
-+    # https://github.com/iroco-co/aioimaplib/pull/138
-+    ./python3.14.7-compat.patch
-   ];
- 
-   postPatch = ''
-diff --git a/pkgs/development/python-modules/aioimaplib/python3.14.7-compat.patch b/pkgs/development/python-modules/aioimaplib/python3.14.7-compat.patch
-new file mode 100644
-index 000000000000..2b4894e1ff47
---- /dev/null
-+++ b/pkgs/development/python-modules/aioimaplib/python3.14.7-compat.patch
-@@ -0,0 +1,22 @@
-+diff --git a/tests/test_imapserver_imaplib.py b/tests/test_imapserver_imaplib.py
-+index d4f1199..79a4d32 100644
-+--- a/tests/test_imapserver_imaplib.py
-++++ b/tests/test_imapserver_imaplib.py
-+@@ -260,7 +260,7 @@ async def test_store(with_server):
-+     imap_client = await login_user('user', 'pass', select=True)
-+ 
-+     result, data = await asyncio.wait_for(
-+-        asyncio.get_running_loop().run_in_executor(None, functools.partial(imap_client.uid, 'store', '1', '+FLAGS.SILENT (\Seen \Answered)')), 1)
-++        asyncio.get_running_loop().run_in_executor(None, functools.partial(imap_client.uid, 'store', '1', '+FLAGS.SILENT', '(\Seen \Answered)')), 1)
-+     assert 'OK' == result
-+ 
-+     result, data = await asyncio.wait_for(
-+@@ -283,7 +283,7 @@ async def test_store_and_search_by_keyword(with_server):
-+     assert [b''] == data
-+ 
-+     result, data = await asyncio.wait_for(
-+-        asyncio.get_running_loop().run_in_executor(None, functools.partial(imap_client.uid, 'store', '1', '+FLAGS (FOO)')), 1)
-++        asyncio.get_running_loop().run_in_executor(None, functools.partial(imap_client.uid, 'store', '1', '+FLAGS', '(FOO)')), 1)
-+     assert 'OK' == result
-+ 
-+     result, data = await asyncio.wait_for(
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561479
+base-commit: 09ae1c3517b71500082b5fd39d02afb6c9ebfb45
