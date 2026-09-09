@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.rootlyhq_rootly: 5.20.1 -> 5.21.0
-Date: Wed, 09 Sep 2026 11:47:49 +0000
-Message-ID: <561584.patch.2b3509b41c50@nixpkgs.nixlore.dev>
-In-Reply-To: <561584@nixpkgs.nixlore.dev>
-References: <561584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runelite: 2.7.2 -> 2.8.0
+Date: Wed, 09 Sep 2026 11:48:15 +0000
+Message-ID: <561568.c5601337778@nixpkgs.nixlore.dev>
+In-Reply-To: <561568@nixpkgs.nixlore.dev>
+References: <561568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561584/commits/2b3509b41c5093ece9706ecf304d2395ac6c4f64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561568#issuecomment-5601337778
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3e39a18beb51..cc58481f623f 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1148,13 +1148,13 @@
-     "vendorHash": "sha256-WpI4OZ7BUVgHwQY+7ct+K6CnwXFFuiRbI+iTFSJ8a5A="
-   },
-   "rootlyhq_rootly": {
--    "hash": "sha256-cLh7+CsiKTcn5gLCphMuiPz8gePy4ZHOUwApcJZYW0I=",
-+    "hash": "sha256-wfwqPk5D3D3PwzOfA9i6qxaAmN84MjHiNAablIX9iKg=",
-     "homepage": "https://registry.terraform.io/providers/rootlyhq/rootly",
-     "owner": "rootlyhq",
-     "repo": "terraform-provider-rootly",
--    "rev": "v5.20.1",
-+    "rev": "v5.21.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-gVnoWDKmcODtqRUrSuvQQpJEeeFYDGzjBfy0yVCFzcs="
-+    "vendorHash": "sha256-cJVExBKr7kWKzXnBTztNnyUsw/qeKhP+TncCPoPt2Y0="
-   },
-   "rundeck_rundeck": {
-     "hash": "sha256-g8unbz8+UGLiAOJju6E2bLkygvZgHkv173PdMDefmrc=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561568`
+Commit: [`ceb701f84900bfc78c0df9dcd5e10a1b668e5b58`](https://github.com/NixOS/nixpkgs/commit/ceb701f84900bfc78c0df9dcd5e10a1b668e5b58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ceb701f84900bfc78c0df9dcd5e10a1b668e5b58..pull/561568/head))
+Merge: [`e9e59c710683b9e5d012cf4242cab81bdea51b8a`](https://github.com/NixOS/nixpkgs/commit/e9e59c710683b9e5d012cf4242cab81bdea51b8a)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34347073058/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- runelite
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- runelite
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
