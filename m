@@ -1,72 +1,46 @@
 From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] art-standalone: fix aarch64 cross-compilation
-Date: Wed, 09 Sep 2026 12:33:05 +0000
-Message-ID: <561591.patch.2f088fe27910@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] android-translation-layer: support aarch64 cross compilation
+Date: Wed, 09 Sep 2026 12:33:06 +0000
+Message-ID: <561591.patch.290c28d4a131@nixpkgs.nixlore.dev>
 In-Reply-To: <561591@nixpkgs.nixlore.dev>
 References: <561591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561591/commits/2f088fe2791065b1d2eec359c19844dea013ba9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561591/commits/290c28d4a1316ee1aa646000dc6b5d7f5d94b427
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ar/art-standalone/package.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/by-name/an/android-translation-layer/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/ar/art-standalone/package.nix b/pkgs/by-name/ar/art-standalone/package.nix
-index 680100476ce0..467362e860d5 100644
---- a/pkgs/by-name/ar/art-standalone/package.nix
-+++ b/pkgs/by-name/ar/art-standalone/package.nix
-@@ -19,6 +19,7 @@
-   libpng,
+diff --git a/pkgs/by-name/an/android-translation-layer/package.nix b/pkgs/by-name/an/android-translation-layer/package.nix
+index f3094716ea48..18954d3ea234 100644
+--- a/pkgs/by-name/an/android-translation-layer/package.nix
++++ b/pkgs/by-name/an/android-translation-layer/package.nix
+@@ -24,6 +24,7 @@
    makeWrapper,
-   binutils,
-+  vixl,
+   nixosTests,
+   bintools,
++  buildPackages,
  }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "art-standalone";
-@@ -47,6 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
  
-   strictDeps = true;
+ stdenv.mkDerivation {
+@@ -51,6 +52,15 @@ stdenv.mkDerivation {
+       --replace-fail '@out@' "$out"
+   '';
+ 
++  strictDeps = true;
 +  __structuredAttrs = true;
- 
++
++  depsBuildBuild = [
++    buildPackages.glib
++    buildPackages.wayland-scanner
++    buildPackages.art-standalone
++  ];
++
    nativeBuildInputs = [
-     jdk17
-@@ -67,12 +69,20 @@ stdenv.mkDerivation (finalAttrs: {
-     openssl
-     xz
-     zlib
--  ];
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [ vixl ];
- 
-   makeFlags = [
-     "____LIBDIR=lib"
-     "____PREFIX=${placeholder "out"}"
-     "____INSTALL_ETC=${placeholder "out"}/etc"
-+    "ARCH=${stdenv.hostPlatform.uname.processor}"
-+    "HOST_CC=${stdenv.cc.targetPrefix}cc"
-+    "HOST_CXX=${stdenv.cc.targetPrefix}c++"
-+    "HOST_AR=${stdenv.cc.targetPrefix}ar"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isAarch64 [
-+    "C_INCLUDE_PATH=${vixl}/include"
-   ];
- 
-   postFixup = ''
-@@ -86,7 +96,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://gitlab.com/android_translation_layer/art_standalone";
-     # No license specified yet
-     license = lib.licenses.unfree;
--    platforms = [ "x86_64-linux" ];
-+    platforms = [
-+      "aarch64-linux"
-+      "x86_64-linux"
-+    ];
-     maintainers = with lib.maintainers; [ onny ];
-   };
- })
+     makeWrapper
+     meson
