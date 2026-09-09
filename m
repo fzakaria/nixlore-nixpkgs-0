@@ -1,37 +1,24 @@
-From: "Alistair Grant" <alistairgrant@fastmail.com.au>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glamoroustoolkit: 1.1.58 -> 1.1.70
-Date: Wed, 09 Sep 2026 09:12:38 +0000
-Message-ID: <561540.patch.6ccacb301599@nixpkgs.nixlore.dev>
-In-Reply-To: <561540@nixpkgs.nixlore.dev>
-References: <561540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pangolin-cli: 0.8.2 -> 0.8.3
+Date: Wed, 09 Sep 2026 09:13:53 +0000
+Message-ID: <561541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561540/commits/6ccacb3015996e29a452e9daecf67e753e8de87d
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #524244.
 
-diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-index 41ca480ef97d..d8f23d32dfca 100644
---- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
-+++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-@@ -36,12 +36,12 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.1.58";
-+  version = "1.1.70";
- 
-   src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
-     stripRoot = false;
--    hash = "sha256-UVbtUnTEyghbmnWErNmZhZ5/PgiLlmLRjZjVIvzMcYo=";
-+    hash = "sha256-ftMHM+uePoS7CYCSQDwe+rXjpu/HR7G3twbmo5IFuWE=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561541
+base-commit: 9029d7ef16553cbf3512fded53d315119afff2e4
