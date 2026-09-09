@@ -1,15 +1,27 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mint-l-theme: 2.0.7 -> 2.0.8
-Date: Wed, 09 Sep 2026 13:55:10 +0000
-Message-ID: <561104.merged.1788962110@nixpkgs.nixlore.dev>
-In-Reply-To: <561104@nixpkgs.nixlore.dev>
-References: <561104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xgboost: modernize, remove use of `cudatoolkit`
+Date: Wed, 09 Sep 2026 13:56:59 +0000
+Message-ID: <561363.rc3969254653@nixpkgs.nixlore.dev>
+In-Reply-To: <561363.patch.4d8ed510d517@nixpkgs.nixlore.dev>
+References: <561363@nixpkgs.nixlore.dev> <561363.patch.4d8ed510d517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561104
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561363#discussion_r3969254653
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8753b748e906c34422da5965889f47b846e248f6.
+> diff --git a/pkgs/by-name/xg/xgboost/package.nix b/pkgs/by-name/xg/xgboost/package.nix
+> @@ -28,9 +28,7 @@ let
+> [...]
+>    # #226165 rewrites cudaStdenv
+> -  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else inputs.stdenv;
+> -  # Ensures we don't use the stdenv value by accident.
+> -  stdenv = throw "Use effectiveStdenv instead of stdenv in xgboost derivation.";
+> +  effectiveStdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv;
+>  in
+>  
+>  effectiveStdenv.mkDerivation rec {
+
+Can you switch to `finalAttrs` as well pls?
