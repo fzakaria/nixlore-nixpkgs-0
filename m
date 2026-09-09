@@ -1,15 +1,22 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 152.0.7977.82 -> 153.0.8010.36 (linux), 152.0.7977.83 -> 153.0.8010.37 (darwin)
-Date: Wed, 09 Sep 2026 21:22:23 +0000
-Message-ID: <561733.c5608930520@nixpkgs.nixlore.dev>
-In-Reply-To: <561733@nixpkgs.nixlore.dev>
-References: <561733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] electron_{42,43,44}: updates
+Date: Wed, 09 Sep 2026 21:22:59 +0000
+Message-ID: <561596.r5159997341@nixpkgs.nixlore.dev>
+In-Reply-To: <561596@nixpkgs.nixlore.dev>
+References: <561596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561733#issuecomment-5608930520
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561596#pullrequestreview-5159997341
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+The PR's base branch is set to `staging`, but 106 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 4170b86f2004994e13c3f643f6c9062ff2481689 69bdb34679702f77db1e5876f5b14083a6c348bb
+  git push --force-with-lease
+  ```
