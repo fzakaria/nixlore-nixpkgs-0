@@ -1,73 +1,52 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vgmstream txtp txtp_parser.c add_entry resource consumption
-Date: Wed, 09 Sep 2026 13:02:33 +0000
-Message-ID: <561604@nixpkgs.nixlore.dev>
+Subject: OpenIDC/cjose has a heap buffer overflow in AES Key Wrap decryption (A128KW/A192KW/A256KW)
+Date: Wed, 09 Sep 2026 13:02:35 +0000
+Message-ID: <561605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561605
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2543)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2544)
 
-## [CVE-2026-86515](https://nvd.nist.gov/vuln/detail/CVE-2026-86515)
+## [CVE-2026-53938](https://nvd.nist.gov/vuln/detail/CVE-2026-53938)
 
-**2.1 LOW** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P
-- CVSS version (CVSS): 4.0
+**8.2 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:H
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): Low (L)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
-- Exploit Maturity (E): POC (P)
+- User Interaction (UI): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): Low (L)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
+- Modified User Interaction (MUI): None (N)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): High (H)
 
-**vgmstream txtp txtp_parser.c add_entry resource consumption**
-A security vulnerability has been detected in vgmstream up to r2117. Impacted is the function add_entry of the file src/meta/txtp_parser.c of the component txtp. Such manipulation of the argument range_start/range_end leads to resource consumption. The attack may be performed from remote. The exploit has been disclosed publicly and may be used. The name of the patch is 4b6a02dd1aff6428255db912563d77d4cb0a143e. It is advisable to implement a patch to correct this issue.
+**OpenIDC/cjose has a heap buffer overflow in AES Key Wrap decryption (A128KW/A192KW/A256KW)**
+OpenIDC/cjose is a C library implementing the Javascript Object Signing and Encryption (JOSE). Prior to version 0.6.2.5, cjose's JWE decryption path for the AES Key Wrap key-management algorithms (`alg` = `A128KW`, `A192KW`, `A256KW`) does not validate the length of the attacker-supplied `encrypted_key` (JWE Encrypted Key) before unwrapping it into a fixed-size, heap-allocated Content Encryption Key (CEK) buffer. A remote, unauthenticated attacker who can submit a crafted JWE to an application that decrypts it with an AES-KW symmetric key can trigger an out-of-bounds heap write, corrupting the heap. This leads at minimum to a crash (denial of service) and, depending on the heap layout and allocator, may be leverageable for further memory-corruption impact. `cjose_jwe_import()` / `cjose_jwe_decrypt()` are pre-authentication entry points: they parse and process fully attacker-controlled input. Upgrade to cjose 0.6.2.5 to receive a patch. If upgrading is not immediately possible, reject the AES Key Wrap algorithms (`A128KW`/`A192KW`/`A256KW`) for untrusted JWEs at the application layer.
 
 ### References
 
-- [VDB-399669 | vgmstream txtp txtp_parser.c add_entry resource consumption](https://vuldb.com/vuln/399669) (`technical-description`, `vdb-entry`)
-- [VDB-399669 | CTI Indicators (IOB, IOC, TTP, IOA)](https://vuldb.com/vuln/399669/cti) (`permissions-required`, `signature`)
-- [CVE-2026-86515 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-86515) (`third-party-advisory`)
-- [Submit #908370 | vgmstream r2117 Resource Consumption](https://vuldb.com/submit/908370) (`third-party-advisory`)
-- https://github.com/vgmstream/vgmstream/issues/1973 (`issue-tracking`, `exploit`)
-- https://github.com/vgmstream/vgmstream/pull/1965 (`issue-tracking`, `patch`)
-- https://github.com/vgmstream/vgmstream/commit/4b6a02dd1aff6428255db912563d77d4cb0a143e (`patch`)
+- [https://github.com/OpenIDC/cjose/security/advisories/GHSA-75r7-f5cv-g3wj](https://github.com/OpenIDC/cjose/security/advisories/GHSA-75r7-f5cv-g3wj) (`x_refsource_CONFIRM`)
+- [https://github.com/OpenIDC/cjose/commit/8c51d245273583a658f24ef7b08ba22f848a34a5](https://github.com/OpenIDC/cjose/commit/8c51d245273583a658f24ef7b08ba22f848a34a5) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `vgmstream` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vgmstream+in%3Atitle+-%3E+in%3Atitle))
-  - 2117@nixos-26.05
-  - 2117@nixos-unstable
-Affected package maintainers: cc @vs49688
+- `cjose` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cjose+in%3Atitle+-%3E+in%3Atitle))
+  - 0.6.2.2@nixos-26.05
+  - 0.6.2.2@nixos-unstable
+Affected package maintainers: cc @midchildan
 
 # Next steps
 
@@ -75,4 +54,4 @@ Affected package maintainers: cc @vs49688
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/561604
+GitHub: https://github.com/NixOS/nixpkgs/issues/561605
