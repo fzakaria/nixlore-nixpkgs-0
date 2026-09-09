@@ -1,15 +1,17 @@
-From: "superwhiskers" <superwhiskers@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakounePlugins.fzf-kak: 2022-10-11 -> 1.1.0-unstable-2026-05-06
-Date: Fri, 04 Sep 2026 18:57:56 +0000
-Message-ID: <531886.closed.1788548276@nixpkgs.nixlore.dev>
-In-Reply-To: <531886@nixpkgs.nixlore.dev>
-References: <531886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hello: `strictDeps` & `enableParallelBuilding`
+Date: Wed, 09 Sep 2026 06:26:35 +0000
+Message-ID: <531824.r5150530884@nixpkgs.nixlore.dev>
+In-Reply-To: <531824@nixpkgs.nixlore.dev>
+References: <531824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531886
-X-GitHub-Login: superwhiskers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531824#pullrequestreview-5150530884
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: stv0g <stv0g@users.noreply.github.com>
