@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipopt: 3.14.19 -> 3.14.20
-Date: Wed, 09 Sep 2026 10:02:49 +0000
-Message-ID: <560715.merged.1788948169@nixpkgs.nixlore.dev>
-In-Reply-To: <560715@nixpkgs.nixlore.dev>
-References: <560715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nwjs: 0.102.1 -> 0.115.0; remove ia32 & add arm64 target
+Date: Wed, 09 Sep 2026 10:44:45 +0000
+Message-ID: <560847.c5600568876@nixpkgs.nixlore.dev>
+In-Reply-To: <560847@nixpkgs.nixlore.dev>
+References: <560847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560715
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560847#issuecomment-5600568876
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6faa7848e07a5da6f7ba27dd384593300a9fee6.
+Could you please merge this @SuperSandro2000 ?
