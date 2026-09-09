@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runn: 1.9.5 -> 1.10.0
-Date: Wed, 09 Sep 2026 19:38:33 +0000
-Message-ID: <561486.r5159034043@nixpkgs.nixlore.dev>
-In-Reply-To: <561486@nixpkgs.nixlore.dev>
-References: <561486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: 1.83.1 -> 1.84.0
+Date: Wed, 09 Sep 2026 19:38:41 +0000
+Message-ID: <561456.merged.1788982721@nixpkgs.nixlore.dev>
+In-Reply-To: <561456@nixpkgs.nixlore.dev>
+References: <561456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561486#pullrequestreview-5159034043
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561456
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as f4e349304acf609b8812c78c71d815938393fb6e.
