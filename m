@@ -1,47 +1,51 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ki: fix build with gitpython 3.1.57+
-Date: Wed, 09 Sep 2026 13:54:32 +0000
-Message-ID: <561616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ki: fix build with gitpython 3.1.57+
+Date: Wed, 09 Sep 2026 13:54:33 +0000
+Message-ID: <561616.patch.c2dc6671b730@nixpkgs.nixlore.dev>
+In-Reply-To: <561616@nixpkgs.nixlore.dev>
+References: <561616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561616/commits/c2dc6671b7301ecf0083fb1492dbf9a6b3773db0
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561616
-base-commit: 01956d134f4bb564d7d4545ecba25014faee8f70
+ .../ki/ki/fix-gitpython-remote-url-type.patch       | 13 +++++++++++++
+ pkgs/by-name/ki/ki/package.nix                      |  1 +
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch
+
+diff --git a/pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch b/pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch
+new file mode 100644
+index 000000000000..94151fc9f0b5
+--- /dev/null
++++ b/pkgs/by-name/ki/ki/fix-gitpython-remote-url-type.patch
+@@ -0,0 +1,13 @@
++diff --git a/ki/__init__.py b/ki/__init__.py
++index a9e4877..09ea9c1 100644
++--- a/ki/__init__.py
+++++ b/ki/__init__.py
++@@ -1460,7 +1460,7 @@ def _pull2(kirepo: KiRepo, col: Collection) -> Collection:
++ 
++     # Create git remote pointing to `remote_repo`, which represents the current
++     # state of the Anki SQLite3 database, and pull it into `lca_repo`.
++-    anki_remote = lca_repo.create_remote(REMOTE_NAME, F.gitd(remote_repo))
+++    anki_remote = lca_repo.create_remote(REMOTE_NAME, str(F.gitd(remote_repo)))
++     anki_remote.fetch()
++ 
++     # Handle deleted files, preferring `theirs`.
+diff --git a/pkgs/by-name/ki/ki/package.nix b/pkgs/by-name/ki/ki/package.nix
+index 3806ca6a23f3..5905cedee601 100644
+--- a/pkgs/by-name/ki/ki/package.nix
++++ b/pkgs/by-name/ki/ki/package.nix
+@@ -22,6 +22,7 @@ python3Packages.buildPythonApplication {
+     ./fix-beartype-error.patch
+     ./replace-deprecated-distutils-with-setuptools.patch
+     ./update-to-newer-anki-versions.patch
++    ./fix-gitpython-remote-url-type.patch
+   ];
+ 
+   build-system = with python3Packages; [
