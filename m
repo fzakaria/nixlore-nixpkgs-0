@@ -1,51 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansi2html: 1.9.3 -> 1.9.5
-Date: Wed, 09 Sep 2026 14:45:38 +0000
-Message-ID: <561626.patch.aac69eda392e@nixpkgs.nixlore.dev>
-In-Reply-To: <561626@nixpkgs.nixlore.dev>
-References: <561626@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libreoffice_26.2.5.2_=E2=86=92_26.8.0?=
+Date: Wed, 09 Sep 2026 14:46:47 +0000
+Message-ID: <561627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561626/commits/aac69eda392eaa297496574735c0e5ec42750d1e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561627
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansi2html/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/ansi2html/default.nix b/pkgs/development/python-modules/ansi2html/default.nix
-index 634c7730c9ce..440efc3cf27c 100644
---- a/pkgs/development/python-modules/ansi2html/default.nix
-+++ b/pkgs/development/python-modules/ansi2html/default.nix
-@@ -3,25 +3,21 @@
-   buildPythonPackage,
-   fetchPypi,
-   pytestCheckHook,
--  setuptools,
-   setuptools-scm,
--  wheel,
- }:
- 
- buildPythonPackage rec {
-   pname = "ansi2html";
--  version = "1.9.3";
-+  version = "1.9.5";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-GQs/xl8FRf7GRCUn+PVRMZSUEP6XwVrEKkQfHpZyb1c=";
-+    hash = "sha256-rhfpLx1srA5n02fgf7C6iiPayPGT/F16jIpQ/l3dlaQ=";
-   };
- 
--  nativeBuildInputs = [
--    setuptools
-+  build-system = [
-     setuptools-scm
--    wheel
-   ];
- 
-   preCheck = "export PATH=$PATH:$out/bin";
+- Unstable (26.11)
+
+### Package name
+
+libreoffice
+
+### Upstream version
+
+26.8.0
+
+### Nixpkgs version
+
+26.2.5.2
+
+### Changelog
+
+https://blog.documentfoundation.org/blog/2026/08/26/libreoffice-26-8/
+https://wiki.documentfoundation.org/ReleaseNotes/26.8
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+@7c6f434c 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/561627
