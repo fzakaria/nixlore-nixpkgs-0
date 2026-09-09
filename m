@@ -1,17 +1,15 @@
-From: "LambdaP" <LambdaP@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero: crashes while indexing stored HTML attachments
-Date: Wed, 09 Sep 2026 09:20:48 +0000
-Message-ID: <561292.c5599509368@nixpkgs.nixlore.dev>
-In-Reply-To: <561292@nixpkgs.nixlore.dev>
-References: <561292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pangolin-cli: 0.8.2 -> 0.8.3
+Date: Wed, 09 Sep 2026 09:24:20 +0000
+Message-ID: <561541.merged.1788945860@nixpkgs.nixlore.dev>
+In-Reply-To: <561541@nixpkgs.nixlore.dev>
+References: <561541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561292#issuecomment-5599509368
-X-GitHub-Login: LambdaP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561541
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The easiest short-term fix would be to pin Firefox ESR 140.14 when building Zotero 10.0.1. I tried asking Zotero if they would consider patching their blob ingestion code so that this doesn't crash with Firefox ESR 140.15 (my post on the Zotero forums is pending approval), but they explicitly say that they don't accept bug reports for non-standard builds (which is the case of #556757 since it bundles Firefox ESR 140.15 instead of 140.14), so I don't know if they'll do it.
-
-On the long term, I'm not sure what's the best solution. We could ship a patched Zotero, but that's messy, or make sure that `nixpkgs` always ships the canonical Zotero build, or something else.
+Merged into release-26.05 as 39b59cd90b9a247bb40038c122efb050d7dfb9ac.
