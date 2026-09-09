@@ -1,31 +1,30 @@
-From: =?utf-8?q?Mart=C3=ADn_Alpuente?= <git@martinalpuente.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiowaveform: fix changelog URL
-Date: Wed, 09 Sep 2026 22:39:41 +0000
-Message-ID: <561746.patch.aa2d30638629@nixpkgs.nixlore.dev>
-In-Reply-To: <561746@nixpkgs.nixlore.dev>
-References: <561746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devin-desktop: 3.8.20 -> 3.9.19
+Date: Wed, 09 Sep 2026 22:40:46 +0000
+Message-ID: <561738.c5609716360@nixpkgs.nixlore.dev>
+In-Reply-To: <561738@nixpkgs.nixlore.dev>
+References: <561738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561746/commits/aa2d306386295ee19a26f9d8505746a1cc81c191
-X-GitHub-Login: martinalpuente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561738#issuecomment-5609716360
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audiowaveform/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@sarahec wants to merge this PR.
 
-diff --git a/pkgs/by-name/au/audiowaveform/package.nix b/pkgs/by-name/au/audiowaveform/package.nix
-index b03ab73e9b9f..6e9bbc5631c7 100644
---- a/pkgs/by-name/au/audiowaveform/package.nix
-+++ b/pkgs/by-name/au/audiowaveform/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-       Waveform data can be used to produce a visual rendering of the audio, similar in appearance to audio editing applications.
-     '';
-     homepage = "https://github.com/bbc/audiowaveform";
--    changelog = "https://github.com/bbc/audiowaveform/blob/${version}/ChangeLog";
-+    changelog = "https://github.com/bbc/audiowaveform/blob/${version}/CHANGELOG.md";
-     license = lib.licenses.gpl3Plus;
-     platforms = lib.platforms.all;
-     maintainers = with lib.maintainers; [ edbentley ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: sarahec is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: sarahec is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
