@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6Packages.fcitx5-configtool: 5.1.14 -> 5.1.15
-Date: Wed, 09 Sep 2026 00:00:54 +0000
-Message-ID: <560540.merged.1788912054@nixpkgs.nixlore.dev>
-In-Reply-To: <560540@nixpkgs.nixlore.dev>
-References: <560540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmake: 4.4.2 -> 4.4.3
+Date: Wed, 09 Sep 2026 00:48:33 +0000
+Message-ID: <560301.merged.1788914913@nixpkgs.nixlore.dev>
+In-Reply-To: <560301@nixpkgs.nixlore.dev>
+References: <560301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560540
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560301
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fe0c592e3795f41d7cac184a5d95d8d3111378b.
+Merged into staging as a5de2edf4b7bdb223d2fc2fdb2f0c86b256914aa.
