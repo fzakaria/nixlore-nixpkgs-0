@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "kjanat" <kjanat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autoprefixer: 10.5.4 -> 10.5.5
-Date: Wed, 09 Sep 2026 19:57:52 +0000
-Message-ID: <561498.merged.1788983872@nixpkgs.nixlore.dev>
-In-Reply-To: <561498@nixpkgs.nixlore.dev>
-References: <561498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] actionlint: 1.7.12 -> 1.17.0, change fork due to new maintainer
+Date: Wed, 09 Sep 2026 20:02:58 +0000
+Message-ID: <561437.c5607958132@nixpkgs.nixlore.dev>
+In-Reply-To: <561437@nixpkgs.nixlore.dev>
+References: <561437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561498
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#issuecomment-5607958132
+X-GitHub-Login: kjanat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21f370f9ac585435a4718bc52350fa27ecd2ed87.
+Cool cool!
+
+I've prepared two commits adding my maintainer entry and adding me alongside you for actionlint:
+- https://github.com/kjanat/nixpkgs/commit/a18ec1328dca8e7de58db68d4820f0bfaf382865
+- https://github.com/kjanat/nixpkgs/commit/e98a521b2ba9d7fb28593a1cb7e13a096228607e
+
+They're based on your PR branch. Could you include them in this PR?
