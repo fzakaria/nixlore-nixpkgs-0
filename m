@@ -1,55 +1,15 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cisco-packet-tracer_9: 9.0.0 -> 9.0.1
-Date: Wed, 09 Sep 2026 07:36:22 +0000
-Message-ID: <561518.patch.546627746379@nixpkgs.nixlore.dev>
-In-Reply-To: <561518@nixpkgs.nixlore.dev>
-References: <561518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nomadnet: 1.4.0 -> 1.4.1
+Date: Wed, 09 Sep 2026 07:37:15 +0000
+Message-ID: <561516.merged.1788939435@nixpkgs.nixlore.dev>
+In-Reply-To: <561516@nixpkgs.nixlore.dev>
+References: <561516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561518/commits/546627746379662b62a287d515ecd97a4172db00
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561516
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ci/cisco-packet-tracer_9/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix b/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
-index 4dba6142cfc4..48d19debca0c 100644
---- a/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
-+++ b/pkgs/by-name/ci/cisco-packet-tracer_9/package.nix
-@@ -6,7 +6,7 @@
-   libxkbfile,
-   requireFile,
-   stdenvNoCC,
--  version ? "9.0.0",
-+  version ? "9.0.1",
- }:
- 
- let
-@@ -17,9 +17,9 @@ let
-     src =
-       let
-         sources = {
--          "9.0.0" = {
--            name = "CiscoPacketTracer_900_Ubuntu_64bit.deb";
--            hash = "sha256-3ZrA1Mf8N9y2j2J/18fm+m1CAMFEklJuVhi5vRcu2SA=";
-+          "9.0.1" = {
-+            name = "CiscoPacketTracer_901_Ubuntu_64bit.deb";
-+            hash = "sha256-NoPdh+d5iFNyrpo1wabllNEvST5knnxpdAhynBRZR5s=";
-           };
-         };
-       in
-@@ -66,8 +66,8 @@ appimageTools.wrapType2 rec {
-     ''
-       mv $out/bin/${pname} $out/bin/packettracer9
- 
--      install -Dm444 ${contents}/CiscoPacketTracer-9.0.0.desktop $out/share/applications/cisco-packet-tracer-9.desktop
--      install -Dm444 ${contents}/CiscoPacketTracerPtsa-9.0.0.desktop $out/share/applications/cisco-packet-tracer-ptsa-9.desktop
-+      install -Dm444 ${contents}/CiscoPacketTracer-9.0.1.desktop $out/share/applications/cisco-packet-tracer-9.desktop
-+      install -Dm444 ${contents}/CiscoPacketTracerPtsa-9.0.1.desktop $out/share/applications/cisco-packet-tracer-ptsa-9.desktop
-       substituteInPlace $out/share/applications/* \
-         --replace-fail "Exec=@EXEC_PATH@" "Exec=packettracer9" \
-         --replace-fail "Icon=app" "Icon=cisco-packet-tracer-9"
+Merged into master as b4d53388979151ed8e4850c010ec98c022d4f188.
