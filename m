@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deja: 0.4.1 -> 0.4.2
-Date: Wed, 09 Sep 2026 19:59:56 +0000
-Message-ID: <561664.c5607919567@nixpkgs.nixlore.dev>
-In-Reply-To: <561664@nixpkgs.nixlore.dev>
-References: <561664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diskwatch: 0.5.0 -> 0.5.1
+Date: Wed, 09 Sep 2026 19:59:57 +0000
+Message-ID: <561685.c5607919750@nixpkgs.nixlore.dev>
+In-Reply-To: <561685@nixpkgs.nixlore.dev>
+References: <561685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561664#issuecomment-5607919567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561685#issuecomment-5607919750
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
