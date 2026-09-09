@@ -1,22 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "UnluckyParsnip" <UnluckyParsnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/netbird-relay: init module
-Date: Wed, 09 Sep 2026 10:56:01 +0000
-Message-ID: <559588.r5152220909@nixpkgs.nixlore.dev>
-In-Reply-To: <559588@nixpkgs.nixlore.dev>
-References: <559588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.kernels: 0.11.7 -> 0.16.1; python3Packages.kernels-data: init at 0.16.1
+Date: Wed, 09 Sep 2026 11:02:49 +0000
+Message-ID: <559945.closed.1788951769@nixpkgs.nixlore.dev>
+In-Reply-To: <559945@nixpkgs.nixlore.dev>
+References: <559945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559588#pullrequestreview-5152220909
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559945
+X-GitHub-Login: UnluckyParsnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Some miscellaneous improvements but nothing major or imo necessarily blocking.
-LGTM.
-
-The review was aided by AI(GPT-5.6-sol), I have checked everything myself, if I missed anything I am very sorry. All text was written by me.
-
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+Closed without merging.
