@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pangolin-cli: 0.8.2 -> 0.8.3
-Date: Wed, 09 Sep 2026 09:19:05 +0000
-Message-ID: <561541.c5599488975@nixpkgs.nixlore.dev>
-In-Reply-To: <561541@nixpkgs.nixlore.dev>
-References: <561541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bbedit: 15.5.5 -> 16.0.3"
+Date: Wed, 09 Sep 2026 09:19:32 +0000
+Message-ID: <561539.c5599494222@nixpkgs.nixlore.dev>
+In-Reply-To: <561539@nixpkgs.nixlore.dev>
+References: <561539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561541#issuecomment-5599488975
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561539#issuecomment-5599494222
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jackrosenberg wants to merge this PR.
+Maybe we should mark it as broken too? The reported error should affect both 15.5.5 and 16.0.3 under latest OS
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jackrosenberg is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jackrosenberg is a maintainer of all touched packages on the release-26.05 branch.
+Last time that reported error happened, dontFixup fixed it, but since my last review I stepped down as bbedit maintainer and stopped using nix-darwin, so the package is currently orphaned.
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Edit: https://github.com/NixOS/nixpkgs/pull/561545 looks promising, hopefully issue author can review it.
