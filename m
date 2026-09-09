@@ -1,15 +1,15 @@
 From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rancher CLI skips TLS verification on Rancher CLI login command
-Date: Wed, 09 Sep 2026 00:17:50 +0000
-Message-ID: <494746.closed.1788913070@nixpkgs.nixlore.dev>
-In-Reply-To: <494746@nixpkgs.nixlore.dev>
-References: <494746@nixpkgs.nixlore.dev>
+Subject: Re: Apache Airflow: SSTI to Code Execution in Airflow through Shared DB Information
+Date: Wed, 09 Sep 2026 00:18:28 +0000
+Message-ID: <494810.c5593783039@nixpkgs.nixlore.dev>
+In-Reply-To: <494810@nixpkgs.nixlore.dev>
+References: <494810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/494810#issuecomment-5593783039
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+this is fixed in `apache-airflow` 2.11.1 and the latest bumps are to 3.3.1 by bcdfa8feb2a6 on master and 3.3.0 by 92387b86a5fb on release-26.05, both in the channels now, so closing this (also this was filed against nixos-25.11 which is EOL now). reopen if i've missed something
