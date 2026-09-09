@@ -1,28 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.171 -> 3.1.172
-Date: Wed, 09 Sep 2026 18:01:10 +0000
-Message-ID: <561532.c5606436245@nixpkgs.nixlore.dev>
-In-Reply-To: <561532@nixpkgs.nixlore.dev>
-References: <561532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.3
+Date: Wed, 09 Sep 2026 18:01:14 +0000
+Message-ID: <561305.c5606437128@nixpkgs.nixlore.dev>
+In-Reply-To: <561305@nixpkgs.nixlore.dev>
+References: <561305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561532#issuecomment-5606436245
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561305#issuecomment-5606437128
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561532`
-Commit: `10723786c8cc13e69a9eda9e2b4c6a2f9a8b2164`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tencentcloud-sdk-python
-- python314Packages.tencentcloud-sdk-python
+@konradmalik @Br1ght0ne I've updated the description of the PR with all the new changes. I used AI to patch out the code signing stuff in build.rs as I don't have a machine with macOS and I'm not familiar with code signing apps on macOS
