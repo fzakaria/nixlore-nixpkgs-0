@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atmos: 1.227.0 -> 1.228.0
-Date: Wed, 09 Sep 2026 05:38:29 +0000
-Message-ID: <561505.patch.d41649841175@nixpkgs.nixlore.dev>
-In-Reply-To: <561505@nixpkgs.nixlore.dev>
-References: <561505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] runc: 1.4.2 -> 1.4.3
+Date: Wed, 09 Sep 2026 05:44:13 +0000
+Message-ID: <561474.c5596440887@nixpkgs.nixlore.dev>
+In-Reply-To: <561474@nixpkgs.nixlore.dev>
+References: <561474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561505/commits/d41649841175dcebad72f47c8a217369bb8dcc00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561474#issuecomment-5596440887
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/at/atmos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@saschagrunert wants to merge this PR.
 
-diff --git a/pkgs/by-name/at/atmos/package.nix b/pkgs/by-name/at/atmos/package.nix
-index 8a353d6406e1..75732d20534a 100644
---- a/pkgs/by-name/at/atmos/package.nix
-+++ b/pkgs/by-name/at/atmos/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "atmos";
--  version = "1.227.0";
-+  version = "1.228.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloudposse";
-     repo = "atmos";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wFM7jLBEqKFCBSUIghTXbxPmlKHr/ZxAZN1izuTq7Co=";
-+    hash = "sha256-ufYto9s6tFwJVcV5dcY06POU6wTxEVFGhzaoykoVwTI=";
-   };
- 
--  vendorHash = "sha256-Gs90dEuk2uq2MbT/05g4x73FPOmZhJjWBxLmxe37vlg=";
-+  vendorHash = "sha256-G/Ef5I95nBnsY4QWdjA6ly28q8zVhx17MW1fmspI5nw=";
- 
-   env.CGO_ENABLED = 0; # Compiles a pure statically linked Go binary.
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: saschagrunert is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: saschagrunert is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
