@@ -1,19 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 155.0-1 -> 155.0.1-1
-Date: Wed, 09 Sep 2026 08:56:42 +0000
-Message-ID: <560494.r5152044827@nixpkgs.nixlore.dev>
-In-Reply-To: <560494@nixpkgs.nixlore.dev>
-References: <560494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-good: fix build on musl
+Date: Wed, 09 Sep 2026 11:44:59 +0000
+Message-ID: <560357.c5601300519@nixpkgs.nixlore.dev>
+In-Reply-To: <560357@nixpkgs.nixlore.dev>
+References: <560357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560494#pullrequestreview-5152044827
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560357#issuecomment-5601300519
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://github.com/user-attachments/assets/1db8292b-1a85-4e78-9522-41dc8812186e
 
-Diff LGTM. Can't verify the build right now.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+I'm cutting this build short, and instead chose to apply trust. LGTM
