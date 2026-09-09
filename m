@@ -1,19 +1,41 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "remyvv" <remyvv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ddev: 1.25.3 -> 1.25.4
-Date: Wed, 09 Sep 2026 12:25:57 +0000
-Message-ID: <559205.r5154173634@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2026 12:50:46 +0000
+Message-ID: <559205.c5602117529@nixpkgs.nixlore.dev>
 In-Reply-To: <559205@nixpkgs.nixlore.dev>
 References: <559205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559205#pullrequestreview-5154173634
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559205#issuecomment-5602117529
+X-GitHub-Login: remyvv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Tested locally in a project.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+Command: `nixpkgs-review pr 559205`
+Commit: `ec11832f3ae087a867a4dcceee9c4fe69bf188d0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ddev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- ddev
