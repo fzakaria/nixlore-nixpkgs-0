@@ -1,17 +1,15 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "stv0g" <stv0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: 3.47.0 -> 3.47.4
-Date: Wed, 09 Sep 2026 05:02:27 +0000
-Message-ID: <556426.r5149956452@nixpkgs.nixlore.dev>
-In-Reply-To: <556426@nixpkgs.nixlore.dev>
-References: <556426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethercat: 1.6.10 -> 1.6.13
+Date: Wed, 09 Sep 2026 06:24:41 +0000
+Message-ID: <556492.c5596984624@nixpkgs.nixlore.dev>
+In-Reply-To: <556492@nixpkgs.nixlore.dev>
+References: <556492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556426#pullrequestreview-5149956452
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556492#issuecomment-5596984624
+X-GitHub-Login: stv0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: hacker1024 <hacker1024@users.noreply.github.com>
+Upstream has fixed it. Lets wait for the next release
