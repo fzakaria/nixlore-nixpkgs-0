@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] centrifugo: 6.6.2 -> 6.8.4
-Date: Wed, 09 Sep 2026 12:07:58 +0000
-Message-ID: <561571.merged.1788955678@nixpkgs.nixlore.dev>
-In-Reply-To: <561571@nixpkgs.nixlore.dev>
-References: <561571@nixpkgs.nixlore.dev>
+Subject: Re: DMG unpack hook extracts APFS stream files, breaking bundle signatures on macOS
+Date: Wed, 09 Sep 2026 12:08:46 +0000
+Message-ID: <561556.c5601581951@nixpkgs.nixlore.dev>
+In-Reply-To: <561556@nixpkgs.nixlore.dev>
+References: <561556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561571
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561556#issuecomment-5601581951
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as bd1eb101858246e6f70bf7de1df221ef980d5da8.
+It was a solution developed via OP prompting an LLM and happened to work in the case of bbedit (which I tested, since I do have a machine). But this makes me wonder if this is a bug in 7zip, or if it can be prevented with an extraction flag. I haven't heard of "alternate data streams" until today.
