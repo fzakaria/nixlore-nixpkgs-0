@@ -1,46 +1,50 @@
-From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
+From: "chrjabs" <chrjabs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coverage-reporter: 0.6.17 -> 0.6.22
-Date: Wed, 09 Sep 2026 11:08:54 +0000
-Message-ID: <561564.patch.2f719a471f86@nixpkgs.nixlore.dev>
-In-Reply-To: <561564@nixpkgs.nixlore.dev>
-References: <561564@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gungraun-runner: init at 0.20.0
+Date: Wed, 09 Sep 2026 11:11:18 +0000
+Message-ID: <561565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561564/commits/2f719a471f86fc3c443b50e674e65aecac37f434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561565
 X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/coverage-reporter/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Homepage: https://gungraun.github.io/gungraun/latest/html/index.html
+Changelog: https://github.com/gungraun/gungraun/blob/v0.19.4/CHANGELOG.md
 
-diff --git a/pkgs/by-name/co/coverage-reporter/package.nix b/pkgs/by-name/co/coverage-reporter/package.nix
-index 4c268b11167e..61d430b98a05 100644
---- a/pkgs/by-name/co/coverage-reporter/package.nix
-+++ b/pkgs/by-name/co/coverage-reporter/package.nix
-@@ -1,19 +1,19 @@
- {
-   lib,
--  crystal_1_17,
-+  crystal_1_19,
-   fetchFromGitHub,
-   versionCheckHook,
-   ...
- }:
--crystal_1_17.buildCrystalPackage rec {
-+crystal_1_19.buildCrystalPackage rec {
-   pname = "coverage-reporter";
--  version = "0.6.17";
-+  version = "0.6.22";
- 
-   src = fetchFromGitHub {
-     owner = "coverallsapp";
-     repo = "coverage-reporter";
-     tag = "v${version}";
--    hash = "sha256-wbxPjNAUubbL9TJnyqR7aYkMmADkIuD2PF00xI2wa84=";
-+    hash = "sha256-9h7nshdO7qc5XdAMoELwKkFtIwTa5IMi0AvC6lL5fyk=";
-   };
- 
-   shardsFile = ./shards.nix;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561565
+base-commit: 67a2d5cc50168b1b58e88e952ad29fe89e01f461
