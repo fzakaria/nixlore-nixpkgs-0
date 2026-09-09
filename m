@@ -1,51 +1,34 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9ana?= <leana.jiang+git@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages: withPackage should use coq from the scope
-Date: Wed, 09 Sep 2026 08:53:51 +0000
-Message-ID: <561537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages: withPackage should use coq from the scope
+Date: Wed, 09 Sep 2026 08:53:52 +0000
+Message-ID: <561537.patch.31c5e1413b65@nixpkgs.nixlore.dev>
+In-Reply-To: <561537@nixpkgs.nixlore.dev>
+References: <561537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561537/commits/31c5e1413b652ae57bb43d382b349cc0b7e68b46
 X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously if one override the coq package in the coqPackages scope, the withPackages attribute don't follow, and a wrong instance of coq will be used.
-
-This backports #561336 to 26.05.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Previously if one override the coq package in the coqPackages scope, the
+withPackages attribute don't follow, and a wrong instance of coq will be
+used.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561537
-base-commit: 6aefcda9401be8acc2b74244fb3b37520ea1f0a8
+ pkgs/top-level/coq-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index b2cd7f2ada19..b20a8773758d 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -48,7 +48,7 @@ let
+           withPackages =
+             f:
+             (callPackage ../applications/science/logic/coq/with-packages.nix {
+-              inherit coq;
++              inherit (self) coq;
+             })
+               (f self);
+         };
