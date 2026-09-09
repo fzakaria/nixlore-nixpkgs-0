@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whoomee" <git@miglix.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pocket-id: specify meta.identifiers.cpeParts
-Date: Wed, 09 Sep 2026 21:28:43 +0000
-Message-ID: <561736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-id: specify meta.identifiers.cpeParts
+Date: Wed, 09 Sep 2026 21:28:44 +0000
+Message-ID: <561736.patch.4a1583f6c668@nixpkgs.nixlore.dev>
+In-Reply-To: <561736@nixpkgs.nixlore.dev>
+References: <561736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561736/commits/4a1583f6c668f49a56350d9e566f00f31648cc6d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #559906.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit bce224d8e2aaaacd8639bc51aa222c3e7fced5d4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561736
-base-commit: 48fccf09536944ea4cb8524c0568e746b66f53eb
+ pkgs/by-name/po/pocket-id/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index b1636237a19a..b2cddcac801f 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -113,5 +113,9 @@ buildGo127Module (finalAttrs: {
+       esch
+     ];
+     platforms = lib.platforms.unix;
++    identifiers.cpeParts = lib.meta.cpeFullVersionWithVendor "pocket-id" finalAttrs.version // {
++      # Vendor is pocket-id while product is pocket_id, deviating from pname.
++      product = "pocket_id";
++    };
+   };
+ })
