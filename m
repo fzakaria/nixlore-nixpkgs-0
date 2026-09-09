@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django-mfa3: 1.1.0 -> 1.1.1
-Date: Wed, 09 Sep 2026 20:07:41 +0000
-Message-ID: <561715.patch.ef99efdd6f17@nixpkgs.nixlore.dev>
-In-Reply-To: <561715@nixpkgs.nixlore.dev>
-References: <561715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] curlMinimal: 8.21.0 -> 8.22.0
+Date: Wed, 09 Sep 2026 20:08:26 +0000
+Message-ID: <561666.c5608025024@nixpkgs.nixlore.dev>
+In-Reply-To: <561666@nixpkgs.nixlore.dev>
+References: <561666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561715/commits/ef99efdd6f1755c95190bd570317fb8187e9bd02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666#issuecomment-5608025024
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/django-mfa3/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/django-mfa3/default.nix b/pkgs/development/python-modules/django-mfa3/default.nix
-index bace45bf13c9..37ad25ccc63b 100644
---- a/pkgs/development/python-modules/django-mfa3/default.nix
-+++ b/pkgs/development/python-modules/django-mfa3/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "django-mfa3";
--  version = "1.1.0";
-+  version = "1.1.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "xi";
-     repo = "django-mfa3";
-     tag = version;
--    hash = "sha256-J31NiqOysOS6FFDCaCiPAJUBvD0Xu99sIykLxfk0M3U=";
-+    hash = "sha256-uVlDEfkM2+XYHL6hjA/ieuls12fZKzh9ZMSMPZ5O3aY=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561666 --package curlFull.tests --package curl.tests --package curlMinimal.tests --package lix`
+Commit: `e93c6d62045f2d734cb763170fdeb3a651f1e879`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 30 packages built:
+
+- curl.tests.coeurl
+- curl.tests.curlpp
+- curl.tests.fetchpatch
+- curl.tests.haskell-curl
+- curl.tests.nginx-http3.nginx
+- curl.tests.ocaml-curly
+- curl.tests.php-curl
+- curl.tests.pkg-config
+- curl.tests.pycurl
+- curl.tests.static
+- curl.tests.withCheck
+- curlFull.tests.coeurl
+- curlFull.tests.curlpp
+- curlFull.tests.fetchpatch
+- curlFull.tests.haskell-curl
+- curlFull.tests.ocaml-curly
+- curlFull.tests.php-curl
+- curlFull.tests.pkg-config
+- curlFull.tests.pycurl
+- curlFull.tests.withCheck
+- curlMinimal.tests.coeurl
+- curlMinimal.tests.curlpp
+- curlMinimal.tests.fetchpatch
+- curlMinimal.tests.haskell-curl
+- curlMinimal.tests.ocaml-curly
+- curlMinimal.tests.php-curl
+- curlMinimal.tests.pkg-config
+- curlMinimal.tests.pycurl
+- curlMinimal.tests.withCheck
+- lix
