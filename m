@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "daimond113" <daimond113@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.llama-index-node-parser-docling: 0.4.2 -> 0.6.0
-Date: Wed, 09 Sep 2026 19:29:48 +0000
-Message-ID: <561706.patch.6980009b48c8@nixpkgs.nixlore.dev>
-In-Reply-To: <561706@nixpkgs.nixlore.dev>
-References: <561706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pesde: 0.7.3 -> 0.7.4, adopt
+Date: Wed, 09 Sep 2026 19:31:40 +0000
+Message-ID: <561707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561706/commits/6980009b48c8e4e6ce7fb475c2af31afa8eee537
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561707
+X-GitHub-Login: daimond113
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-node-parser-docling/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/pesde-pkg/pesde/compare/v0.7.3+registry.0.2.3...v0.7.4+registry.0.2.3
 
-diff --git a/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix b/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
-index f12acad69449..c2ff3f8015d4 100644
---- a/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
-+++ b/pkgs/development/python-modules/llama-index-node-parser-docling/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "llama-index-node-parser-docling";
--  version = "0.4.2";
-+  version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_node_parser_docling";
-     inherit version;
--    hash = "sha256-CxrHPdNq+7bVfwEbtKzStiqXRGXlOChoeN0ADIjZ7kE=";
-+    hash = "sha256-OOydqIQnD3prz+MLP0ON97ozXc45wtkKWYqQmbpLgMI=";
-   };
- 
-   build-system = [ hatchling ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561707
+base-commit: 891b39ed95bd04ada30c33e192a5ad7e2b0a870b
