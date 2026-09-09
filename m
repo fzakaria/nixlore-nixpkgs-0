@@ -1,12 +1,12 @@
 From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ipu6-camera-hal: fix version
-Date: Wed, 09 Sep 2026 18:02:03 +0000
-Message-ID: <561648.c5606447122@nixpkgs.nixlore.dev>
-In-Reply-To: <561648@nixpkgs.nixlore.dev>
-References: <561648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ivsc-firmware: fix version
+Date: Wed, 09 Sep 2026 18:02:30 +0000
+Message-ID: <561652.c5606452930@nixpkgs.nixlore.dev>
+In-Reply-To: <561652@nixpkgs.nixlore.dev>
+References: <561652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561648#issuecomment-5606447122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561652#issuecomment-5606452930
 X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,23 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-Command: `nixpkgs-review pr 561648`
-Commit: [`9ba2456513b90b44aed72fd32714aad98d678b20`](https://github.com/NixOS/nixpkgs/commit/9ba2456513b90b44aed72fd32714aad98d678b20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ba2456513b90b44aed72fd32714aad98d678b20..pull/561648/head))
-Merge: [`fcbeb640e0b93137ad81f52148182a1e2eed0cfa`](https://github.com/NixOS/nixpkgs/commit/fcbeb640e0b93137ad81f52148182a1e2eed0cfa)
+Command: `nixpkgs-review pr 561652`
+Commit: [`f63a558f6e2f342dc76aa9b5dc54c8ca6ca7228e`](https://github.com/NixOS/nixpkgs/commit/f63a558f6e2f342dc76aa9b5dc54c8ca6ca7228e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f63a558f6e2f342dc76aa9b5dc54c8ca6ca7228e..pull/561652/head))
+Merge: [`a82bce491e1e67d38a0a77db4c576fef37c7ac0b`](https://github.com/NixOS/nixpkgs/commit/a82bce491e1e67d38a0a77db4c576fef37c7ac0b)
 
 Triggered by @preprocessor (5649544)
-Logs: https://github.com/preprocessor/nixpkgs-review-gha/actions/runs/34385941985/attempts/1
+Logs: https://github.com/preprocessor/nixpkgs-review-gha/actions/runs/34385982347/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 6 packages built:
+:white_check_mark: 1 package built:
 
-- gst_all_1.icamerasrc-ipu6
-- gst_all_1.icamerasrc-ipu6ep
-- gst_all_1.icamerasrc-ipu6epmtl
-- ipu6-camera-hal
-- ipu6ep-camera-hal
-- ipu6epmtl-camera-hal
+- ivsc-firmware
 
 ---
 ### `aarch64-linux`
