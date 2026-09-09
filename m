@@ -1,57 +1,113 @@
-From: "kilianar" <kilianar@users.noreply.github.com>
+From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] notonoto: fix build
-Date: Wed, 09 Sep 2026 16:16:58 +0000
-Message-ID: <561650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] notonoto: fix build with recent fonttools
+Date: Wed, 09 Sep 2026 16:16:59 +0000
+Message-ID: <561650.patch.72a1b0a7bc0e@nixpkgs.nixlore.dev>
+In-Reply-To: <561650@nixpkgs.nixlore.dev>
+References: <561650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561650/commits/72a1b0a7bc0efa2505d8008659f9e563a5137cd3
 X-GitHub-Login: kilianar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`notonoto` (and variants) broke in nixpkgs because upstream contains a workaround that is now incompatible with the version of FontTools shipped in nixpkgs. The issue is fixed by removing the call to the Python function that performs the conflicting `cmap` modification. This should probably be fixed properly upstream in the future.
-
-As all the packages are more or less identical and only vary in the parameters passed to the build script and their package names, a second commit replaces the duplicated derivations with one default package that all variants override.
-
-Resolves #561442
-Resolves #561443
-Resolves #561444
-Resolves #561445
-Resolves #561447
-Resolves #561448.
-
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561650
-base-commit: 8f6fd623e73428a803841299a18d0ed1e5b2b228
+ pkgs/by-name/no/notonoto-35/package.nix         | 4 +++-
+ pkgs/by-name/no/notonoto-console/package.nix    | 4 +++-
+ pkgs/by-name/no/notonoto-hs-35/package.nix      | 4 +++-
+ pkgs/by-name/no/notonoto-hs-console/package.nix | 4 +++-
+ pkgs/by-name/no/notonoto-hs/package.nix         | 4 +++-
+ pkgs/by-name/no/notonoto/package.nix            | 4 +++-
+ 6 files changed, 18 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/no/notonoto-35/package.nix b/pkgs/by-name/no/notonoto-35/package.nix
+index 6afc7772cca9..3b34c14628cc 100644
+--- a/pkgs/by-name/no/notonoto-35/package.nix
++++ b/pkgs/by-name/no/notonoto-35/package.nix
+@@ -29,7 +29,9 @@ stdenvNoCC.mkDerivation rec {
+   # ttfautohint: unrecognized option '--epoch'
+   postPatch = ''
+     substituteInPlace fonttools_script.py \
+-      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
++      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)' \
++      --replace-fail 'fix_cmap_table(xml, style, variant)' \
++                     'pass  # FontTools >= 4.58.1 already preserves cmap format 14'
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/no/notonoto-console/package.nix b/pkgs/by-name/no/notonoto-console/package.nix
+index af1ea65fa978..2ef29bc61a58 100644
+--- a/pkgs/by-name/no/notonoto-console/package.nix
++++ b/pkgs/by-name/no/notonoto-console/package.nix
+@@ -29,7 +29,9 @@ stdenvNoCC.mkDerivation rec {
+   # ttfautohint: unrecognized option '--epoch'
+   postPatch = ''
+     substituteInPlace fonttools_script.py \
+-      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
++      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)' \
++      --replace-fail 'fix_cmap_table(xml, style, variant)' \
++                     'pass  # FontTools >= 4.58.1 already preserves cmap format 14'
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/no/notonoto-hs-35/package.nix b/pkgs/by-name/no/notonoto-hs-35/package.nix
+index 8c1075613ace..4385c75544d9 100644
+--- a/pkgs/by-name/no/notonoto-hs-35/package.nix
++++ b/pkgs/by-name/no/notonoto-hs-35/package.nix
+@@ -29,7 +29,9 @@ stdenvNoCC.mkDerivation rec {
+   # ttfautohint: unrecognized option '--epoch'
+   postPatch = ''
+     substituteInPlace fonttools_script.py \
+-      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
++      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)' \
++      --replace-fail 'fix_cmap_table(xml, style, variant)' \
++                     'pass  # FontTools >= 4.58.1 already preserves cmap format 14'
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/no/notonoto-hs-console/package.nix b/pkgs/by-name/no/notonoto-hs-console/package.nix
+index 0d43b7764482..214ab47ea9ae 100644
+--- a/pkgs/by-name/no/notonoto-hs-console/package.nix
++++ b/pkgs/by-name/no/notonoto-hs-console/package.nix
+@@ -29,7 +29,9 @@ stdenvNoCC.mkDerivation rec {
+   # ttfautohint: unrecognized option '--epoch'
+   postPatch = ''
+     substituteInPlace fonttools_script.py \
+-      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
++      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)' \
++      --replace-fail 'fix_cmap_table(xml, style, variant)' \
++                     'pass  # FontTools >= 4.58.1 already preserves cmap format 14'
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/no/notonoto-hs/package.nix b/pkgs/by-name/no/notonoto-hs/package.nix
+index eb680d2da876..e06dd3049c69 100644
+--- a/pkgs/by-name/no/notonoto-hs/package.nix
++++ b/pkgs/by-name/no/notonoto-hs/package.nix
+@@ -29,7 +29,9 @@ stdenvNoCC.mkDerivation rec {
+   # ttfautohint: unrecognized option '--epoch'
+   postPatch = ''
+     substituteInPlace fonttools_script.py \
+-      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
++      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)' \
++      --replace-fail 'fix_cmap_table(xml, style, variant)' \
++                     'pass  # FontTools >= 4.58.1 already preserves cmap format 14'
+   '';
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/by-name/no/notonoto/package.nix b/pkgs/by-name/no/notonoto/package.nix
+index dcc5d175b8bc..5c761b9cf50c 100644
+--- a/pkgs/by-name/no/notonoto/package.nix
++++ b/pkgs/by-name/no/notonoto/package.nix
+@@ -29,7 +29,9 @@ stdenvNoCC.mkDerivation rec {
+   # ttfautohint: unrecognized option '--epoch'
+   postPatch = ''
+     substituteInPlace fonttools_script.py \
+-      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
++      --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)' \
++      --replace-fail 'fix_cmap_table(xml, style, variant)' \
++                     'pass  # FontTools >= 4.58.1 already preserves cmap format 14'
+   '';
+ 
+   nativeBuildInputs = [
