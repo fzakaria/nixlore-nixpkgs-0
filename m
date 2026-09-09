@@ -1,15 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-autocomplete: 26.08.03 -> 26.08.04
-Date: Tue, 08 Sep 2026 02:58:08 +0000
-Message-ID: <549732.merged.1788836288@nixpkgs.nixlore.dev>
-In-Reply-To: <549732@nixpkgs.nixlore.dev>
-References: <549732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: 0.15.0 -> 0.15.1
+Date: Wed, 09 Sep 2026 09:22:04 +0000
+Message-ID: <549582.c5599524835@nixpkgs.nixlore.dev>
+In-Reply-To: <549582@nixpkgs.nixlore.dev>
+References: <549582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549732
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549582#issuecomment-5599524835
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ab3a9f3803f0e4bf2bd68f92f6edfaaed86bc83.
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-549582-to-release-26.05 origin/release-26.05
+cd .worktree/backport-549582-to-release-26.05
+git switch --create backport-549582-to-release-26.05
+git cherry-pick -x ce8f7edcb3b6260f08c9cf631d7123905b68023a
+```
