@@ -1,8 +1,8 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] libmtp: 1.1.22 -> 1.1.23
-Date: Wed, 09 Sep 2026 10:07:40 +0000
-Message-ID: <559432.closed.1788948460@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2026 10:07:44 +0000
+Message-ID: <559432.reopened.1788948464@nixpkgs.nixlore.dev>
 In-Reply-To: <559432@nixpkgs.nixlore.dev>
 References: <559432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
