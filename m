@@ -1,17 +1,20 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldb: backport export trie fixes to LLDB 22 and older
-Date: Wed, 09 Sep 2026 02:37:55 +0000
-Message-ID: <560288.c5594929233@nixpkgs.nixlore.dev>
-In-Reply-To: <560288@nixpkgs.nixlore.dev>
-References: <560288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-09-05
+Date: Wed, 09 Sep 2026 04:38:48 +0000
+Message-ID: <560469.c5595878948@nixpkgs.nixlore.dev>
+In-Reply-To: <560469@nixpkgs.nixlore.dev>
+References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560288#issuecomment-5594929233
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469#issuecomment-5595878948
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That’s what I get for relying on my Swift branch to test this. 🤦🏻‍♂️
-
- I’ll fix the patch and properly test that it builds and works for LLVM 18 through 22.
+- [x] `electron` fails with a `yarn` error
+  https://hydra.nixos.org/build/344819443/step/2/log/tail
+  Maintainers: @TomaSajt @yayayayaka @teutat3s
+  
+  Also observed elsewhere: https://hydra.nixos.org/build/344476652/step/2/log/tail
+  Maintainers: @illdefined
