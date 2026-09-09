@@ -1,24 +1,33 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdf: 6.16.2 -> 6.18.0
-Date: Wed, 09 Sep 2026 23:15:58 +0000
-Message-ID: <560960.c5610036716@nixpkgs.nixlore.dev>
-In-Reply-To: <560960@nixpkgs.nixlore.dev>
-References: <560960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: 2.4.2 -> 2.4.3
+Date: Wed, 09 Sep 2026 23:25:30 +0000
+Message-ID: <561009.c5610152128@nixpkgs.nixlore.dev>
+In-Reply-To: <561009@nixpkgs.nixlore.dev>
+References: <561009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560960#issuecomment-5610036716
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561009#issuecomment-5610152128
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-26.05
-git worktree add -d .worktree/backport-560960-to-release-26.05 origin/release-26.05
-cd .worktree/backport-560960-to-release-26.05
-git switch --create backport-560960-to-release-26.05
-git cherry-pick -x 3dd988fb535b545a79defb3681624c327f42ab2d
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561009`
+Commit: `24e7a0eb2d75acad15dd630ba3872a96ae46f779`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- poetry
+- poetryPlugins.poeblix
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-migrate
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-up
