@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] zellij[-unwrapped]: 0.45.0 -> 0.45.1
-Date: Wed, 09 Sep 2026 01:41:54 +0000
-Message-ID: <561479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zellij-unwrapped: 0.45.0 -> 0.45.1
+Date: Wed, 09 Sep 2026 01:41:55 +0000
+Message-ID: <561479.patch.60994d260233@nixpkgs.nixlore.dev>
+In-Reply-To: <561479@nixpkgs.nixlore.dev>
+References: <561479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561479/commits/60994d2602338979056121feaccbd445b4bf9f76
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557803.
+Diff: https://github.com/zellij-org/zellij/compare/v0.45.0...v0.45.1
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/zellij-org/zellij/blob/v0.45.1/CHANGELOG.md
+(cherry picked from commit 3b633fee10274c41cfff11c15c49e51ac97d195e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561479
-base-commit: 09ae1c3517b71500082b5fd39d02afb6c9ebfb45
+ pkgs/by-name/ze/zellij-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ze/zellij-unwrapped/package.nix b/pkgs/by-name/ze/zellij-unwrapped/package.nix
+index f4274a3a9397..eaa10df82797 100644
+--- a/pkgs/by-name/ze/zellij-unwrapped/package.nix
++++ b/pkgs/by-name/ze/zellij-unwrapped/package.nix
+@@ -14,14 +14,14 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "zellij-unwrapped";
+-  version = "0.45.0";
++  version = "0.45.1";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "zellij-org";
+     repo = "zellij";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1kS0DuF+mO60jf2UZTKhwZuekO31aoXIEytGuljzd08=";
++    hash = "sha256-pp++8CTIM4PuAYOjM7GnzU4TXTaw8XuDMow5k/7KQgY=";
+   };
+ 
+   # Remove the `vendored_curl` feature in order to link against the libcurl from nixpkgs instead of
+@@ -31,7 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --replace-fail ', "vendored_curl"' ""
+   '';
+ 
+-  cargoHash = "sha256-ZwxoqdZ73/HvdkdNWOKW3Av6htI/vCFcJ0zVpSL1SuU=";
++  cargoHash = "sha256-rCK7FyAUIjUq6dxEw9YBaGm29xYvlYjX0b1xHU03XVU=";
+ 
+   env.OPENSSL_NO_VENDOR = 1;
+ 
