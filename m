@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] umami: 3.2.0 -> 3.3.1
-Date: Wed, 09 Sep 2026 09:03:22 +0000
-Message-ID: <561276.c5599271027@nixpkgs.nixlore.dev>
-In-Reply-To: <561276@nixpkgs.nixlore.dev>
-References: <561276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bbedit: 15.5.5 -> 16.0.3"
+Date: Wed, 09 Sep 2026 09:05:36 +0000
+Message-ID: <561539.r5152128054@nixpkgs.nixlore.dev>
+In-Reply-To: <561539@nixpkgs.nixlore.dev>
+References: <561539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561276#issuecomment-5599271027
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561539#pullrequestreview-5152128054
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561276`
-Commit: `da78167cc50f7327fa0e3190c11f18fac55c4494`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- umami
+Reviewed-by: iedame <iedame@users.noreply.github.com>
