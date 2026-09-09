@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rootlyhq_rootly: 5.20.1 -> 5.21.0
-Date: Wed, 09 Sep 2026 21:54:07 +0000
-Message-ID: <561584.merged.1788990847@nixpkgs.nixlore.dev>
-In-Reply-To: <561584@nixpkgs.nixlore.dev>
-References: <561584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.commandparse: migrate to pyproject
+Date: Wed, 09 Sep 2026 21:56:13 +0000
+Message-ID: <561583.r5160292910@nixpkgs.nixlore.dev>
+In-Reply-To: <561583@nixpkgs.nixlore.dev>
+References: <561583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561584
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561583#pullrequestreview-5160292910
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d6ffc06997b889fcc9580d89a9bba6b807dbe94.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
