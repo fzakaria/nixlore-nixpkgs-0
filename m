@@ -1,51 +1,61 @@
-From: "musjj" <musjj@users.noreply.github.com>
+From: "musjj" <72612857+musjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccase: init at 0.5.1
-Date: Wed, 09 Sep 2026 19:14:24 +0000
-Message-ID: <561703@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccase: init at 0.5.1
+Date: Wed, 09 Sep 2026 19:14:25 +0000
+Message-ID: <561703.patch.a184f20a6979@nixpkgs.nixlore.dev>
+In-Reply-To: <561703@nixpkgs.nixlore.dev>
+References: <561703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561703/commits/a184f20a6979f4314ba0cb4d0556fda8420d4bba
 X-GitHub-Login: musjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/stringcase/ccase
-
-Add `ccase`, a command line interface to convert strings into any case.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561703
-base-commit: e4aa6281c94ea4079f28fa92661e162903c54b56
+ pkgs/by-name/cc/ccase/package.nix | 36 +++++++++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/cc/ccase/package.nix
+
+diff --git a/pkgs/by-name/cc/ccase/package.nix b/pkgs/by-name/cc/ccase/package.nix
+new file mode 100644
+index 000000000000..84968e89e839
+--- /dev/null
++++ b/pkgs/by-name/cc/ccase/package.nix
+@@ -0,0 +1,36 @@
++{
++  fetchFromGitHub,
++  lib,
++  nix-update-script,
++  rustPlatform,
++  versionCheckHook,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ccase";
++  version = "0.5.1";
++
++  src = fetchFromGitHub {
++    owner = "stringcase";
++    repo = "ccase";
++    tag = finalAttrs.version;
++    hash = "sha256-VkykOOMHUsJhfktNRfHx+kvB2331PPhT5pW5bX+kLng=";
++  };
++
++  __structuredAttrs = true;
++
++  cargoHash = "sha256-gi7CR5UUD+qUQ6wx0XepzyHHq9RH7SnsMXIKV4JoiQg=";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command line interface to convert strings into any case";
++    homepage = "https://github.com/stringcase/ccase";
++    changelog = "https://github.com/stringcase/ccase/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.mit;
++    mainProgram = "ccase";
++    maintainers = with lib.maintainers; [ musjj ];
++  };
++})
