@@ -1,54 +1,55 @@
 From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] davinci-resolve: fix incorrect libxcrypt
-Date: Wed, 09 Sep 2026 13:11:32 +0000
-Message-ID: <561607.patch.858bbc25e242@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] davinci-resolve: 21.0.4 -> 21.1
+Date: Wed, 09 Sep 2026 13:11:33 +0000
+Message-ID: <561607.patch.3a4ee9fc95e1@nixpkgs.nixlore.dev>
 In-Reply-To: <561607@nixpkgs.nixlore.dev>
 References: <561607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561607/commits/858bbc25e2425a018ab9969bc939b701ce886e89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561607/commits/3a4ee9fc95e1387936219d00760017d356339b2a
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs `libcrypt.so.1`, but libxcrypt provides `libcrypt.so.2`; v1 is
-provided by libxcrypt-legacy, so switch to that. Remove the `ln` as it
-should not be needed, and was likely added because libxcrypt had the API
-change that caused the lib to be missing, but Davinci Resolve bundles
-libcrypt.so.1, so could use that. In the next version, though, it will
-no longer be bundled and that (incorrect) workaround will not work.
+Changelog: https://forum.blackmagicdesign.com/viewtopic.php?f=21&t=239823
+
+New required dir in $out, so add
 ---
- pkgs/by-name/da/davinci-resolve/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/by-name/da/davinci-resolve/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/da/davinci-resolve/package.nix b/pkgs/by-name/da/davinci-resolve/package.nix
-index fa369141cf79..602df885406b 100644
+index 602df885406b..26be7f99cfc8 100644
 --- a/pkgs/by-name/da/davinci-resolve/package.nix
 +++ b/pkgs/by-name/da/davinci-resolve/package.nix
-@@ -39,7 +39,7 @@
-   xkeyboard_config,
-   glib,
-   libarchive,
--  libxcrypt,
-+  libxcrypt-legacy,
-   python3,
-   aprutil,
-   makeDesktopItem,
-@@ -207,7 +207,6 @@ let
-             addDriverRunpath "$program"
-           fi
-         done
--        ln -s $out/libs/libcrypto.so.1.1 $out/libs/libcrypt.so.1
-       '';
+@@ -56,7 +56,7 @@ let
+   davinci = (
+     stdenv.mkDerivation rec {
+       pname = "davinci-resolve${lib.optionalString studioVariant "-studio"}";
+-      version = "21.0.4";
++      version = "21.1";
  
-       desktopItems = [
-@@ -303,7 +302,7 @@ buildFHSEnv {
-       librsvg
-       libtool
-       libuuid
--      libxcrypt # provides libcrypt.so.1
-+      libxcrypt-legacy # provides libcrypt.so.1
-       libxkbcommon
-       nspr
-       ocl-icd
+       nativeBuildInputs = [
+         appimageTools.appimage-exec
+@@ -78,9 +78,9 @@ let
+             outputHashAlgo = "sha256";
+             outputHash =
+               if studioVariant then
+-                "sha256-FwaSnK3DAIRGCz6kiWxE4o0Cd0en2qoyuWCDHat1xHQ="
++                "sha256-D5RjUukwKMpULrDfMJOPsPWW9FxhQ/IUMh76u5JLytA="
+               else
+-                "sha256-oX/abUHhnl1AW3xb53x8l7WIdSKc9e2Ocp0qtGAOv/A=";
++                "sha256-bQ4Yag4xfIF9Fs0UVKaYFhObMsAof5n+Sy4osw35a9g=";
+ 
+             impureEnvVars = lib.fetchers.proxyImpureEnvVars;
+ 
+@@ -171,7 +171,7 @@ let
+           test -e ${lib.escapeShellArg appimageName}
+           appimage-exec.sh -x $out ${lib.escapeShellArg appimageName}
+ 
+-          mkdir -p $out/{"Apple Immersive/Calibration",configs,DolbyVision,easyDCP,Extras,Fairlight,GPUCache,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
++          mkdir -p $out/{"Apple Immersive/Calibration",configs,DolbyVision,easyDCP,Extras,Fairlight,GPUCache,Immersive/Canon/STMap,logs,Media,"Resolve Disk Database",.crashreport,.license,.LUT}
+ 
+           # Install udev rules for Blackmagic hardware (color panels, Speed Editor, Editor Keyboard)
+           mkdir -p $out/lib/udev/rules.d
