@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-neb: drop
-Date: Wed, 09 Sep 2026 00:12:18 +0000
-Message-ID: <516079.closed.1788912738@nixpkgs.nixlore.dev>
-In-Reply-To: <516079@nixpkgs.nixlore.dev>
-References: <516079@nixpkgs.nixlore.dev>
+Subject: Re: Open5GS UDR subscription.c ogs_dbi_subscription_data denial of service
+Date: Wed, 09 Sep 2026 20:19:18 +0000
+Message-ID: <516456.c5608158089@nixpkgs.nixlore.dev>
+In-Reply-To: <516456@nixpkgs.nixlore.dev>
+References: <516456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516079
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/516456#issuecomment-5608158089
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+the upstream report open5gs/open5gs#4412 was fixed by cb628d1cec which is in v2.8.0, and both nixos-unstable and nixos-26.05 are on 2.8.0 now, so closing this. reopen if i've missed something
