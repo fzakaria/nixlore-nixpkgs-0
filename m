@@ -1,56 +1,47 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Myzel394" <Myzel394@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] curlMinimal: 8.21.0 -> 8.22.0
-Date: Wed, 09 Sep 2026 20:08:26 +0000
-Message-ID: <561666.c5608025024@nixpkgs.nixlore.dev>
-In-Reply-To: <561666@nixpkgs.nixlore.dev>
-References: <561666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] quien: init at 0.12.0
+Date: Wed, 09 Sep 2026 20:09:48 +0000
+Message-ID: <561716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666#issuecomment-5608025024
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561716
+X-GitHub-Login: Myzel394
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 561666 --package curlFull.tests --package curl.tests --package curlMinimal.tests --package lix`
-Commit: `e93c6d62045f2d734cb763170fdeb3a651f1e879`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 30 packages built:
-
-- curl.tests.coeurl
-- curl.tests.curlpp
-- curl.tests.fetchpatch
-- curl.tests.haskell-curl
-- curl.tests.nginx-http3.nginx
-- curl.tests.ocaml-curly
-- curl.tests.php-curl
-- curl.tests.pkg-config
-- curl.tests.pycurl
-- curl.tests.static
-- curl.tests.withCheck
-- curlFull.tests.coeurl
-- curlFull.tests.curlpp
-- curlFull.tests.fetchpatch
-- curlFull.tests.haskell-curl
-- curlFull.tests.ocaml-curly
-- curlFull.tests.php-curl
-- curlFull.tests.pkg-config
-- curlFull.tests.pycurl
-- curlFull.tests.withCheck
-- curlMinimal.tests.coeurl
-- curlMinimal.tests.curlpp
-- curlMinimal.tests.fetchpatch
-- curlMinimal.tests.haskell-curl
-- curlMinimal.tests.ocaml-curly
-- curlMinimal.tests.php-curl
-- curlMinimal.tests.pkg-config
-- curlMinimal.tests.pycurl
-- curlMinimal.tests.withCheck
-- lix
+GitHub: https://github.com/NixOS/nixpkgs/pull/561716
+base-commit: 923c6fff659739c10844b8e78d43fd60560d203a
