@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: joserfc PBES2 p2c Unbounded Iteration Count enables Denial of Service (DoS)
-Date: Wed, 09 Sep 2026 00:19:05 +0000
-Message-ID: <496658.closed.1788913145@nixpkgs.nixlore.dev>
-In-Reply-To: <496658@nixpkgs.nixlore.dev>
-References: <496658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] term39: init at 1.5.1
+Date: Wed, 09 Sep 2026 16:55:22 +0000
+Message-ID: <496895.merged.1788972922@nixpkgs.nixlore.dev>
+In-Reply-To: <496895@nixpkgs.nixlore.dev>
+References: <496895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/496658
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/496895
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as a2a5c71f93d002e033ba3ed123801c413be9976d.
