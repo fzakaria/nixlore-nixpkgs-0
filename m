@@ -1,42 +1,15 @@
-From: "BatteredBunny" <ayes2022@protonmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zizmor: 1.30.0 -> 1.30.1
-Date: Wed, 09 Sep 2026 09:39:40 +0000
-Message-ID: <561544.patch.cbde45667377@nixpkgs.nixlore.dev>
-In-Reply-To: <561544@nixpkgs.nixlore.dev>
-References: <561544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zensical: 0.0.59 -> 0.0.60
+Date: Wed, 09 Sep 2026 09:40:34 +0000
+Message-ID: <561450.merged.1788946834@nixpkgs.nixlore.dev>
+In-Reply-To: <561450@nixpkgs.nixlore.dev>
+References: <561450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561544/commits/cbde45667377e059bcc38c5bce5fb5f63b0d6721
-X-GitHub-Login: BatteredBunny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561450
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zi/zizmor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/zi/zizmor/package.nix b/pkgs/by-name/zi/zizmor/package.nix
-index c8c6bad6edd0..8ba92e1329bf 100644
---- a/pkgs/by-name/zi/zizmor/package.nix
-+++ b/pkgs/by-name/zi/zizmor/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zizmor";
--  version = "1.30.0";
-+  version = "1.30.1";
- 
-   src = fetchFromGitHub {
-     owner = "zizmorcore";
-     repo = "zizmor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qJfzQA2MGUDBIj1cYMOcYUYP9bcEyPHcO45AXFUKrBs=";
-+    hash = "sha256-Oay7x5bS85w7bszaUHRyh/PuMA1d4hd7l//HqsV8Z3A=";
-   };
- 
--  cargoHash = "sha256-Y0R47fEGrY6MPHkUjIRM/++IcAkIld/1rCAhuzKbCks=";
-+  cargoHash = "sha256-0cDYV7e9S6r4xF4UTqH3DAKGmwOkJ/DrOJd8Ohr9LwM=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Merged into master as 20f09769a1204b9fa2b3a4603a4f18dbc213e44b.
