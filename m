@@ -1,15 +1,16 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icon-library: 0.0.19 -> 0.0.22
-Date: Sun, 06 Sep 2026 01:20:03 +0000
-Message-ID: <500055.merged.1788657603@nixpkgs.nixlore.dev>
-In-Reply-To: <500055@nixpkgs.nixlore.dev>
-References: <500055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bosh-cli: 7.9.18 -> 7.10.7
+Date: Wed, 09 Sep 2026 13:37:52 +0000
+Message-ID: <499918.c5602793550@nixpkgs.nixlore.dev>
+In-Reply-To: <499918@nixpkgs.nixlore.dev>
+References: <499918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/500055
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/499918#issuecomment-5602793550
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cec382726e1beae3d3118f66e1258bddb0209a4c.
+Successfully created backport PR for `release-26.05`:
+- #561611
