@@ -1,132 +1,113 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.sweeps: init at 0.2.0
-Date: Wed, 09 Sep 2026 08:33:55 +0000
-Message-ID: <561531.patch.e91028b41d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.wandb: 0.29.0 -> 0.30.0
+Date: Wed, 09 Sep 2026 08:33:56 +0000
+Message-ID: <561531.patch.beb0d13c66f1@nixpkgs.nixlore.dev>
 In-Reply-To: <561531@nixpkgs.nixlore.dev>
 References: <561531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561531/commits/e91028b41d9653e59870582e654c3fd71cb82d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561531/commits/beb0d13c66f1128ab5ea9d45e0d8f5cc590ce92a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/sweeps/default.nix         | 93 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 95 insertions(+)
- create mode 100644 pkgs/development/python-modules/sweeps/default.nix
+Diff: https://github.com/wandb/wandb/compare/v0.29.0...v0.30.0
 
-diff --git a/pkgs/development/python-modules/sweeps/default.nix b/pkgs/development/python-modules/sweeps/default.nix
-new file mode 100644
-index 000000000000..5ceb3e7d2d06
---- /dev/null
-+++ b/pkgs/development/python-modules/sweeps/default.nix
-@@ -0,0 +1,93 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  jsonref,
-+  jsonschema,
-+  numpy,
-+  pydantic,
-+  pyyaml,
-+  scikit-learn,
-+  scipy,
-+
-+  # tests
-+  pytest-xdist,
-+  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
-+}:
-+
-+buildPythonPackage (finalAttrs: {
-+  pname = "sweeps";
-+  version = "0.2.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "wandb";
-+    repo = "sweeps";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-QqtyYpPChPNFN+3Rlpp1x1H0FFgxHPO3zFGcY6Pl24A=";
-+  };
-+
-+  # Requires unpackaged pytest-profiling
-+  postPatch = ''
-+    substituteInPlace pytest.ini \
-+      --replace-fail "--profile" ""
-+  '';
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    jsonref
-+    jsonschema
-+    numpy
-+    pydantic
-+    pyyaml
-+    scikit-learn
-+    scipy
-+  ];
-+
-+  pythonImportsCheck = [ "sweeps" ];
-+
-+  nativeCheckInputs = [
-+    pytest-xdist
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  disabledTests = [
-+    # AssertionError: assert [] == [SweepRun(nam...running=None)]
-+    "test_5runs_band1_stop_2"
-+    "test_5runs_band1_stop_2_1stnoband"
-+    "test_eta_3"
-+    "test_eta_3_max"
-+
-+    # AssertionError: assert [] == [10, 6, 1]
-+    "test_skipped_steps"
-+
-+    # ValueError: Cannot extract metric loss from run
-+    "test_runs_bayes_runs2"
-+
-+    # KeyError: 'loss is not a summary metric of this run.'
-+    "test_summary_metric_none"
-+
-+    # AssertionError: Not equal to tolerance rtol=1e-07, atol=0.01
-+    "test_bayes_impute_best"
-+    "test_bayes_impute_latest"
-+  ];
-+
-+  meta = {
-+    description = "W&B Hyperparameter Sweep Engine";
-+    homepage = "https://github.com/wandb/sweeps";
-+    changelog = "https://github.com/wandb/sweeps/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 62a7c54cd3e5..c10ff4f33002 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -20150,6 +20150,8 @@ self: super: with self; {
+Changelog: https://github.com/wandb/wandb/blob/v0.30.0/CHANGELOG.md
+---
+ .../python-modules/wandb/default.nix          | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index 0efde155c5cd..8296857bb556 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -25,13 +25,14 @@
+   # dependencies
+   click,
+   opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
++  opentelemetry-sdk,
+   packaging,
+   platformdirs,
+   protobuf,
+   pydantic,
+   pyyaml,
+   requests,
+-  sentry-sdk,
+   setproctitle,
+   typing-extensions,
+   xxhash,
+@@ -73,6 +74,7 @@
+   responses,
+   scikit-learn,
+   soundfile,
++  sweeps,
+   tenacity,
+   torch,
+   torchvision,
+@@ -80,12 +82,12 @@
+ }:
  
-   swcgeom = callPackage ../development/python-modules/swcgeom { };
+ let
+-  version = "0.29.0";
++  version = "0.30.0";
+   src = fetchFromGitHub {
+     owner = "wandb";
+     repo = "wandb";
+     tag = "v${version}";
+-    hash = "sha256-5YkJB5uS9GalNKL+MPf5GVQX/jgWM62nxMVmdnzOXGs=";
++    hash = "sha256-4ccIM8bXbz8IkZeMBdr5zqoG7IxwwW8lb/VKIOOJWeE=";
+   };
  
-+  sweeps = callPackage ../development/python-modules/sweeps { };
-+
-   swh-auth = callPackage ../development/python-modules/swh-auth { };
+   wandb-xpu = rustPlatform.buildRustPackage {
+@@ -95,7 +97,7 @@ let
  
-   swh-core = callPackage ../development/python-modules/swh-core { };
+     sourceRoot = "${src.name}/xpu";
+ 
+-    cargoHash = "sha256-YKuXtttLam4NmJsJPQH8sFbj1Qs5Gc2uoFJEvTYxkew=";
++    cargoHash = "sha256-arb96ajbju/CeAglgvTjD5/omrEpigEORjXVAVSSV2Q=";
+ 
+     checkFlags = [
+       # fails in sandbox
+@@ -239,13 +241,14 @@ buildPythonPackage (finalAttrs: {
+   dependencies = [
+     click
+     opentelemetry-api
++    opentelemetry-exporter-otlp-proto-http
++    opentelemetry-sdk
+     packaging
+     platformdirs
+     protobuf
+     pydantic
+     pyyaml
+     requests
+-    sentry-sdk
+     setproctitle
+     typing-extensions
+     xxhash
+@@ -291,11 +294,12 @@ buildPythonPackage (finalAttrs: {
+     responses
+     scikit-learn
+     soundfile
++    sweeps
+     tenacity
+-    versionCheckHook
+     torch
+     torchvision
+     tqdm
++    versionCheckHook
+     writableTmpDirAsHomeHook
+   ];
+ 
+@@ -308,9 +312,6 @@ buildPythonPackage (finalAttrs: {
+     # Require docker access
+     "tests/system_tests"
+ 
+-    # broke somewhere between sentry-sdk 2.15.0 and 2.22.0
+-    "tests/unit_tests/test_analytics/test_sentry.py"
+-
+     # Server connection times out under load
+     "tests/unit_tests/test_wandb_login.py"
+ 
