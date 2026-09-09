@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg_25_experimental: init at 2.5.24
-Date: Tue, 08 Sep 2026 20:23:12 +0000
-Message-ID: <515601.c5591366198@nixpkgs.nixlore.dev>
-In-Reply-To: <515601@nixpkgs.nixlore.dev>
-References: <515601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fingerd: init at 0.2.2-unstable-2025-11-20 and add NixOS module
+Date: Wed, 09 Sep 2026 03:59:55 +0000
+Message-ID: <515621.c5595570759@nixpkgs.nixlore.dev>
+In-Reply-To: <515621@nixpkgs.nixlore.dev>
+References: <515621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515601#issuecomment-5591366198
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/515621#issuecomment-5595570759
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please see https://gnupg.org/download/index.html 2.5 is now stable
+About to get up a real fix
