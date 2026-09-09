@@ -1,24 +1,52 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] nettle_4: init at 4.0
-Date: Wed, 09 Sep 2026 05:18:56 +0000
-Message-ID: <561502@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nettle_4: init at 4.0
+Date: Wed, 09 Sep 2026 05:18:57 +0000
+Message-ID: <561502.patch.ad61bf22a1d2@nixpkgs.nixlore.dev>
+In-Reply-To: <561502@nixpkgs.nixlore.dev>
+References: <561502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561502/commits/ad61bf22a1d20e3cf996a8401ea694c2ac783ee0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #525975.
+`neatvnc` in nixpkgs-wayland needs this and presumably other programs will
+too in the near future.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 20aed63e9061b76fb04c4ae221d2a114a4c10e70)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561502
-base-commit: 6aefcda9401be8acc2b74244fb3b37520ea1f0a8
+ pkgs/development/libraries/nettle/4.nix | 10 ++++++++++
+ pkgs/top-level/all-packages.nix         |  1 +
+ 2 files changed, 11 insertions(+)
+ create mode 100644 pkgs/development/libraries/nettle/4.nix
+
+diff --git a/pkgs/development/libraries/nettle/4.nix b/pkgs/development/libraries/nettle/4.nix
+new file mode 100644
+index 000000000000..ec8d44b3d75e
+--- /dev/null
++++ b/pkgs/development/libraries/nettle/4.nix
+@@ -0,0 +1,10 @@
++{ callPackage, fetchurl }:
++
++callPackage ./generic.nix rec {
++  version = "4.0";
++
++  src = fetchurl {
++    url = "mirror://gnu/nettle/nettle-${version}.tar.gz";
++    hash = "sha256-Ot28ANoBhGsjL7O8RTU46lRo2kMDPyG7NFyx6Qc/UJQ=";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5a349d016453..772e69d5b3ff 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6691,6 +6691,7 @@ with pkgs;
+       };
+ 
+   nettle = import ../development/libraries/nettle { inherit callPackage fetchurl; };
++  nettle_4 = import ../development/libraries/nettle/4.nix { inherit callPackage fetchurl; };
+ 
+   libnghttp2 = nghttp2.lib;
+ 
