@@ -1,22 +1,27 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-09-05
-Date: Wed, 09 Sep 2026 16:09:02 +0000
-Message-ID: <560469.c5604970255@nixpkgs.nixlore.dev>
-In-Reply-To: <560469@nixpkgs.nixlore.dev>
-References: <560469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-{css,json}-languageserver: migrate to typescript 7
+Date: Wed, 09 Sep 2026 16:19:43 +0000
+Message-ID: <560523.c5605113571@nixpkgs.nixlore.dev>
+In-Reply-To: <560523@nixpkgs.nixlore.dev>
+References: <560523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469#issuecomment-5604970255
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560523#issuecomment-5605113571
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [ ]  `electron` fails with a `yarn` error
->       https://hydra.nixos.org/build/344819443/step/2/log/tail
->       Maintainers: <snippet>
->       Also observed elsewhere: https://hydra.nixos.org/build/344476652/step/2/log/tail
->       Maintainers: <snippet>
+Hello,
 
-This seems to be a yarn issue, https://github.com/yarnpkg/berry/issues/7245, pinging maintainers:
-@ryota-ka @pyrox0 @DimitarNestorov
+> * Does it work? How was it tested?
+
+I compared the build output with the originals using diffoscope, and the difference is trivial, so if it worked before it should work after this PR.
+
+> * Which TypeScript version does upstream (vscode) use?
+
+I think Microsoft still builds the extensions with TypeScript 6.
+
+> * What about migrating `vscode-html-languageserver` as well?
+
+I did not migrate `vscode-html-languageserver` as it depends on `${typescript_5}/lib/node_modules/typescript` at runtime, which doesn't exist in `typescript_7`, so the update would likely break it. Probably that's one of the reasons why a full TypeScript 7 migration hasn't been done upstream.
