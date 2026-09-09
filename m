@@ -1,33 +1,15 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.spacy: skip failing test on darwin
-Date: Wed, 09 Sep 2026 08:33:57 +0000
-Message-ID: <561531.patch.0568df178818@nixpkgs.nixlore.dev>
-In-Reply-To: <561531@nixpkgs.nixlore.dev>
-References: <561531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] grav: 1.7.53.2 -> 1.7.53.3
+Date: Wed, 09 Sep 2026 08:35:13 +0000
+Message-ID: <561529.merged.1788942913@nixpkgs.nixlore.dev>
+In-Reply-To: <561529@nixpkgs.nixlore.dev>
+References: <561529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561531/commits/0568df1788185aae21539601d5b4e51a269380e7
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561529
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/spacy/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index 0e2f7e63e227..bebf00700a8d 100644
---- a/pkgs/development/python-modules/spacy/default.nix
-+++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -135,6 +135,10 @@ buildPythonPackage (finalAttrs: {
-     #   assert eval["nel_macro_f"] > 0
-     #   assert 0.0 > 0
-     "test_overfitting_IO_with_ner"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # AssertionError: assert 'V' == 'N'
-+    "test_tok2vec_frozen_overfitting"
-   ];
- 
-   pythonImportsCheck = [ "spacy" ];
+Merged into release-26.05 as 0d7dc3441195b09b467857032b07db3f7cc95792.
