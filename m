@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vi-mongo: 0.3.0 -> 0.3.1
-Date: Wed, 09 Sep 2026 21:00:37 +0000
-Message-ID: <561729.patch.900687585d66@nixpkgs.nixlore.dev>
-In-Reply-To: <561729@nixpkgs.nixlore.dev>
-References: <561729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/git-pages: init module
+Date: Wed, 09 Sep 2026 21:01:07 +0000
+Message-ID: <561714.c5608684913@nixpkgs.nixlore.dev>
+In-Reply-To: <561714@nixpkgs.nixlore.dev>
+References: <561714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561729/commits/900687585d660d3b40bd2ce6bffeb8eddcf81c33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561714#issuecomment-5608684913
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vi-mongo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/by-name/vi/vi-mongo/package.nix b/pkgs/by-name/vi/vi-mongo/package.nix
-index c2505dc11158..895497d2c6ef 100644
---- a/pkgs/by-name/vi/vi-mongo/package.nix
-+++ b/pkgs/by-name/vi/vi-mongo/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "vi-mongo";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "kopecmaciej";
-     repo = "vi-mongo";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7fBD5pstRNcRbd3KAKmHyLmwKJa3mp++LzFrYw4e1Ew=";
-+    hash = "sha256-iOYJlrQMYYoe+G8131kcr9okAgBMfvUFSh/7yIk/EZ0=";
-   };
- 
-   vendorHash = "sha256-CuFoH6crS6BOsSj2hNGw7loi4RixHbyJGySfxglUUmg=";
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7536
