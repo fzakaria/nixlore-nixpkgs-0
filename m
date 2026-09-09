@@ -1,25 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nginxModules.otel: init at 0.1.2
-Date: Wed, 09 Sep 2026 12:08:22 +0000
-Message-ID: <561242.rc3968139523@nixpkgs.nixlore.dev>
-In-Reply-To: <561242.rc3966952474@nixpkgs.nixlore.dev>
-References: <561242@nixpkgs.nixlore.dev> <561242.rc3966952474@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ferdium_7.12_=E2=86=92_7.23?=
+Date: Wed, 09 Sep 2026 12:32:14 +0000
+Message-ID: <561266.c5601876554@nixpkgs.nixlore.dev>
+In-Reply-To: <561266@nixpkgs.nixlore.dev>
+References: <561266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561242#discussion_r3968139523
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561266#issuecomment-5601876554
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -204,6 +205,10 @@ stdenv.mkDerivation {
->    }
->    // lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform) {
->      CONFIG_BIG_ENDIAN = if stdenv.hostPlatform.isBigEndian then "y" else "n";
-> +  }
-> +  // lib.optionalAttrs (mapModules "nativeBuildInputs" != [ ]) {
-> +    # cmake's setup hook would replace nginx's configurePhase.
-> +    dontUseCmakeConfigure = true;
-
-I kinda wanted to avoid refactoring generic.nix more, but maybe we should have a way to pass the rest of the args to mkDerivation?
+Hello, pr https://github.com/NixOS/nixpkgs/pull/557767
