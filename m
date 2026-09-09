@@ -1,15 +1,16 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Wagtail: Improper permission handling when comparing revisions
-Date: Wed, 09 Sep 2026 00:10:28 +0000
-Message-ID: <519395.closed.1788912628@nixpkgs.nixlore.dev>
-In-Reply-To: <519395@nixpkgs.nixlore.dev>
-References: <519395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: 1.7.7 -> 1.7.8
+Date: Wed, 09 Sep 2026 03:00:54 +0000
+Message-ID: <519056.c5595105869@nixpkgs.nixlore.dev>
+In-Reply-To: <519056@nixpkgs.nixlore.dev>
+References: <519056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519395
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519056#issuecomment-5595105869
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #561488
