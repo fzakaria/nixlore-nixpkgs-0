@@ -1,62 +1,51 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: DMG unpack hook extracts APFS stream files, breaking bundle signatures on macOS
-Date: Wed, 09 Sep 2026 10:30:22 +0000
-Message-ID: <561556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] modules/image: make inclusion without enable a noop
+Date: Wed, 09 Sep 2026 10:31:46 +0000
+Message-ID: <561557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561556
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561557
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Problem description
+For our internal modules, we impose the rule that inclusion of the module must not change anything on its own in the config without actually enabling/configuring the module. This property is not given for the repart module and this propagates into our CI requiring ugly exceptions.
 
-`7zz` extracts APFS alternate data streams as separate files matching `*:com.apple.*` when unpacking `.dmg` sources. This happens in the shared `_tryUnpackDmg` hook shipped with `_7zz`:
+Add an enable option to guard the config changes of the repart module instead (just like other modules).
 
-```bash
-# pkgs/tools/archivers/7zz/setup-hook.sh
-unpackCmdHooks+=(_tryUnpackDmg)
-_tryUnpackDmg() {
-    if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
-    7zz x "$curSrc"
-}
-```
+## Things done
 
-For macOS `.app` bundles, these stray files break bundle seal validation:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-```
-result/Applications/AppName.app: a sealed resource is missing or invalid
-file added: ...:com.apple.provenance
-```
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Gatekeeper then rejects the app as "damaged" or "modified" on aarch64-darwin. Several packages currently work around this individually with:
-
-```
-postUnpack = "find . -name '*:com.apple.*' -delete";
-```
-
-(see e.g. `bbedit`, fixing #561545 there).
-
-### Proposed solution
-
-Move the cleanup into the shared hook itself, so every `.dmg`-unpacking package benefits automatically:
-
-```bash
-_tryUnpackDmg() {
-    if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
-    7zz x "$curSrc"
-    find . -name '*:com.apple.*' -delete
-}
-```
-
-I also considered passing `-sns-` to `7zz x` to suppress stream extraction outright, but `-sns` is documented as an archive-creation switch (storing NTFS ADS into WIM archives on `a`/`u` commands) — I could not confirm it has any effect on `x`/extract behaviour for APFS streams in a `.dmg`, so I'm not proposing it without someone verifying that empirically.
-
-### Scope / rebuild impact
-
-`grep -rl '_7zz' pkgs/` currently finds **55 packages** depending on `_7zz` as `nativeBuildInput`, all Darwin-only. That falls in the `10.rebuild-darwin: 11-100` range, which per CONTRIBUTING.md doesn't require `staging`. I don't have a Darwin machine myself, so I can't judge whether Darwin CI capacity or any of these 55 packages relies on the current (uncleaned) extraction behaviour in a way that would break.
-
-Would Darwin maintainers prefer this go through `master` directly (with `nixpkgs-review rev HEAD` run beforehand), or should it go through `staging` regardless of the rebuild count, given Darwin runner constraints?
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/561556
+GitHub: https://github.com/NixOS/nixpkgs/pull/561557
+base-commit: 0e44f01c04d8a0f047a5b754efe50c5475b8d1a1
