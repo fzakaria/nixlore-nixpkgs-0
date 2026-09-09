@@ -1,12 +1,12 @@
 From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-grpc-java: 1.83.1 -> 1.84.0
-Date: Wed, 09 Sep 2026 19:29:33 +0000
-Message-ID: <561456.c5607535220@nixpkgs.nixlore.dev>
-In-Reply-To: <561456@nixpkgs.nixlore.dev>
-References: <561456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-release: 1.1.3 -> 1.1.5
+Date: Wed, 09 Sep 2026 19:29:41 +0000
+Message-ID: <561407.c5607536931@nixpkgs.nixlore.dev>
+In-Reply-To: <561407@nixpkgs.nixlore.dev>
+References: <561407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561456#issuecomment-5607535220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561407#issuecomment-5607536931
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
