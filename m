@@ -1,15 +1,15 @@
 From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xapp: 3.2.2 -> 3.2.3
+Subject: Re: [PATCH 0/1] mint-l-theme: 2.0.7 -> 2.0.8
 Date: Wed, 09 Sep 2026 13:55:10 +0000
-Message-ID: <561103.merged.1788962110@nixpkgs.nixlore.dev>
-In-Reply-To: <561103@nixpkgs.nixlore.dev>
-References: <561103@nixpkgs.nixlore.dev>
+Message-ID: <561104.merged.1788962110@nixpkgs.nixlore.dev>
+In-Reply-To: <561104@nixpkgs.nixlore.dev>
+References: <561104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561104
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efbd50cd685aec048761cf53fd53e25d2f4d0ae7.
+Merged into master as 8753b748e906c34422da5965889f47b846e248f6.
