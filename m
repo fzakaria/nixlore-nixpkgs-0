@@ -1,30 +1,19 @@
-From: "jopejoe1" <jopejoe1@missing.ninja>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packahes.fontmake: adopt
-Date: Wed, 09 Sep 2026 09:48:58 +0000
-Message-ID: <561546.patch.5521645b2c11@nixpkgs.nixlore.dev>
-In-Reply-To: <561546@nixpkgs.nixlore.dev>
-References: <561546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbedit: preserve code signature by stripping APFS stream files
+Date: Wed, 09 Sep 2026 09:58:06 +0000
+Message-ID: <561545.r5152680004@nixpkgs.nixlore.dev>
+In-Reply-To: <561545@nixpkgs.nixlore.dev>
+References: <561545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561546/commits/5521645b2c111385e3b6e15263adcc4256b87fa3
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561545#pullrequestreview-5152680004
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fontmake/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Seems to fix the issue
 
-diff --git a/pkgs/development/python-modules/fontmake/default.nix b/pkgs/development/python-modules/fontmake/default.nix
-index d65e80afab85..eb8d3978bc9c 100644
---- a/pkgs/development/python-modules/fontmake/default.nix
-+++ b/pkgs/development/python-modules/fontmake/default.nix
-@@ -66,6 +66,6 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://github.com/googlefonts/fontmake";
-     changelog = "https://github.com/googlefonts/fontmake/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
-   };
- })
+> In the case of LLM‐based AI tooling used for commits, this must be in the form of an `Assisted-by:` Git commit trailer, including at least the tool name and the primary model name and version used for the contribution.
+
+Is there a version number to attach here? I don't use Gemini so I don't know how they expose version #s
