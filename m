@@ -1,16 +1,19 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "kjanat" <kjanat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt6.qtdeclarative: fix host tools for cross compilation
-Date: Wed, 09 Sep 2026 13:09:30 +0000
-Message-ID: <561181.c5602380460@nixpkgs.nixlore.dev>
-In-Reply-To: <561181@nixpkgs.nixlore.dev>
-References: <561181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] actionlint: 1.7.12 -> 1.17.0, change fork due to new maintainer
+Date: Wed, 09 Sep 2026 13:18:02 +0000
+Message-ID: <561437.c5602499794@nixpkgs.nixlore.dev>
+In-Reply-To: <561437@nixpkgs.nixlore.dev>
+References: <561437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561181#issuecomment-5602380460
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#issuecomment-5602499794
+X-GitHub-Login: kjanat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also see https://github.com/NixOS/nixpkgs/pull/550761 
-@doronbehar Functionally the same as https://github.com/NixOS/nixpkgs/pull/550761/changes/3234d295e5cea60ef3c92c4d3dde1e77af5bd119
+Hi @voidlily, thanks for putting this together! I've been testing source packaging in NixOS WSL and opened kjanat/actionlint#151 with a flake, a reusable package recipe, and fixes for running the full test suite without Git metadata.
+
+One detail I found while testing your proposal: the version linker symbol is `actionlint.kjanat.dev.version`. The current symbol leaves `-version` reporting `(devel)`.
+
+Is there anything on the actionlint side that would help with your PR, or anything you'd like me to check?
