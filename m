@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mame2000: 0-unstable-2026-07-28 -> 0-unstable-2026-09-01
-Date: Wed, 09 Sep 2026 01:14:37 +0000
-Message-ID: <561473.patch.4298af328cf4@nixpkgs.nixlore.dev>
-In-Reply-To: <561473@nixpkgs.nixlore.dev>
-References: <561473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.11.6 -> 3.11.7
+Date: Wed, 09 Sep 2026 01:17:35 +0000
+Message-ID: <561421.c5594280833@nixpkgs.nixlore.dev>
+In-Reply-To: <561421@nixpkgs.nixlore.dev>
+References: <561421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561473/commits/4298af328cf453626bc74748613743675ca385b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561421#issuecomment-5594280833
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/mame2000.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/mame2000.nix b/pkgs/by-name/li/libretroPackages/cores/mame2000.nix
-index 90a62b154f71..966ff1422306 100644
---- a/pkgs/by-name/li/libretroPackages/cores/mame2000.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/mame2000.nix
-@@ -6,13 +6,13 @@
- }:
- mkLibretroCore {
-   core = "mame2000";
--  version = "0-unstable-2026-07-28";
-+  version = "0-unstable-2026-09-01";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mame2000-libretro";
--    rev = "f099ba44c7664906fd7e01cbed89d13a7e32dee1";
--    hash = "sha256-6DhPtvN8CzZl+jJ2ygQdvIJjvjA5Bqjho6KWGyJvOwQ=";
-+    rev = "181b42e5da0d2f0c7a2e59244f23633ed594de2e";
-+    hash = "sha256-ahyeOfany3ZiYKblb1e6QtLF+dRPeAPdZVgsudaZudo=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561421 --additional-package postfix.tests`
+Commit: `de85e98b6de31155138a01ebd21873580580380d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- mailman (mailmanPackages.mailman)
+- mailman-hyperkitty (mailmanPackages.mailman-hyperkitty)
+- postfix
+- postfix.tests.postfix
+- postfix.tests.postfix-raise-smtpd-tls-security-level
