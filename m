@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] fetchurl: enable strictDeps, rework mirrorsFile
-Date: Tue, 08 Sep 2026 21:49:13 +0000
-Message-ID: <552662.rc3962569539@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2026 05:43:16 +0000
+Message-ID: <552662.rc3965023815@nixpkgs.nixlore.dev>
 In-Reply-To: <552662.rc3940323148@nixpkgs.nixlore.dev>
 References: <552662@nixpkgs.nixlore.dev> <552662.rc3940323148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#discussion_r3962569539
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552662#discussion_r3965023815
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,11 @@ Content-Transfer-Encoding: 8bit
 > +            IFS=' ' read -r -a mirrorUrls <<< "${!varName}"
 > +        fi
 
-This is at least a FOD derivation - I'd expect the effect of setup hooks or anything else interacting badly with variables in a builder to be much greater if the derivation is input addressed only? I probably lack imagination when it comes to malicious code though :)
+> This is at least a FOD derivation - I'd expect the effect of setup hooks or anything else interacting badly with variables in a builder to be much greater if the derivation is input addressed only? I probably lack imagination when it comes to malicious code though :)
 
-Also: Is it time to squash the commits and rewrite the commit message appropriately to the current implementation?
+In my experience, people tend to trust the hash fetched with `{ hash = ""; }` or `{ hash = lib.fakeHash; }`.
+That's where mlicious action could affect the input address.
+
+> Also: Is it time to squash the commits and rewrite the commit message appropriately to the current implementation?
+
+I think so.
