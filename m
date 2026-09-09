@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "joe-saronic" <joe-saronic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postfix: 3.11.6 -> 3.11.7
-Date: Wed, 09 Sep 2026 01:23:51 +0000
-Message-ID: <561421.merged.1788917031@nixpkgs.nixlore.dev>
-In-Reply-To: <561421@nixpkgs.nixlore.dev>
-References: <561421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcap-cli: 0.0.62 -> 0.4.0
+Date: Wed, 09 Sep 2026 01:23:55 +0000
+Message-ID: <561410.r5148726618@nixpkgs.nixlore.dev>
+In-Reply-To: <561410@nixpkgs.nixlore.dev>
+References: <561410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561421
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561410#pullrequestreview-5148726618
+X-GitHub-Login: joe-saronic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ff12945945f0b06b902df7f45a8865c9ec2b4521.
+Approved.
+
+Reviewed-by: joe-saronic <joe-saronic@users.noreply.github.com>
