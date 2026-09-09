@@ -1,43 +1,41 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpu-viewer: 4.00 -> 4.02
-Date: Wed, 09 Sep 2026 14:57:46 +0000
-Message-ID: <561631.patch.602f75397f15@nixpkgs.nixlore.dev>
-In-Reply-To: <561631@nixpkgs.nixlore.dev>
-References: <561631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.blink-lib: 0-unstable-2026-08-08 -> 0-unstable-2026-09-05
+Date: Wed, 09 Sep 2026 14:58:45 +0000
+Message-ID: <561628.c5603986631@nixpkgs.nixlore.dev>
+In-Reply-To: <561628@nixpkgs.nixlore.dev>
+References: <561628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561631/commits/602f75397f15c2d34551a0336289a95b74876560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561628#issuecomment-5603986631
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/arunsivaramanneo/gpu-viewer/compare/v4.00...v4.02
+## `nixpkgs-review` result
 
-Changelog: https://github.com/arunsivaramanneo/GPU-Viewer/releases/tag/v4.02
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561628 --package vimPlugins.blink-lib`
+Commit: `8ece9e74dcbe160030140791c87e8220ed23a5bc`
+
 ---
- pkgs/by-name/gp/gpu-viewer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/gp/gpu-viewer/package.nix b/pkgs/by-name/gp/gpu-viewer/package.nix
-index 36e55bcfe0ab..77a88315c418 100644
---- a/pkgs/by-name/gp/gpu-viewer/package.nix
-+++ b/pkgs/by-name/gp/gpu-viewer/package.nix
-@@ -29,7 +29,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "gpu-viewer";
--  version = "4.00";
-+  version = "4.02";
-   pyproject = false;
-   __structuredAttrs = true;
- 
-@@ -37,7 +37,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "arunsivaramanneo";
-     repo = "gpu-viewer";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zSPXOWdd962DvwqYiit9wGT6vDxvgkQz91852+h4d7Q=";
-+    hash = "sha256-B9pOpop47KQdTcsHvUIlAIwAthHs4toL/hL0uoKM/Xg=";
-   };
- 
-   nativeBuildInputs = [
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-lib
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.blink-lib
