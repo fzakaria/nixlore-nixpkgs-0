@@ -1,22 +1,50 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voxtype: add HIP variant
-Date: Wed, 09 Sep 2026 21:15:03 +0000
-Message-ID: <557139.rc3973087575@nixpkgs.nixlore.dev>
-In-Reply-To: <557139.rc3968123599@nixpkgs.nixlore.dev>
-References: <557139@nixpkgs.nixlore.dev> <557139.rc3968123599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluffychat: 2.8.0 -> 2.9.4
+Date: Wed, 09 Sep 2026 21:19:24 +0000
+Message-ID: <557524.c5608897972@nixpkgs.nixlore.dev>
+In-Reply-To: <557524@nixpkgs.nixlore.dev>
+References: <557524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#discussion_r3973087575
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557524#issuecomment-5608897972
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vo/voxtype/package.nix b/pkgs/by-name/vo/voxtype/package.nix
-> @@ -54,6 +58,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    pname = "voxtype";
->    version = "0.7.5";
->  
-> +  __structuredAttrs = true;
+## `nixpkgs-review` result
 
-Done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 557524 --checkout commit`
+Commit: `228e99bde091ab69413fa89b777ee8d68d5a56db`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- commet-chat
+- ente-auth
+- fladder
+- fluffychat
+- fluffychat-web
+- interstellar
+- libretrack
+- mhabit
+- plezy
+- vscode-runner
+- windsend
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- commet-chat
+- ente-auth
+- fladder
+- interstellar
+- libretrack
+- vscode-runner
+- windsend
