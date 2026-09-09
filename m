@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] runc: 1.4.2 -> 1.4.3
-Date: Wed, 09 Sep 2026 01:22:36 +0000
-Message-ID: <561474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] runc: 1.4.2 -> 1.4.3
+Date: Wed, 09 Sep 2026 01:22:37 +0000
+Message-ID: <561474.patch.26bf407c29af@nixpkgs.nixlore.dev>
+In-Reply-To: <561474@nixpkgs.nixlore.dev>
+References: <561474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561474/commits/26bf407c29af0eb2639b3c136f2ba785cb558ba5
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #531452.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ececc384a370d51ce029228a072a99e1cbffff0c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561474
-base-commit: 09ae1c3517b71500082b5fd39d02afb6c9ebfb45
+ pkgs/by-name/ru/runc/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ru/runc/package.nix b/pkgs/by-name/ru/runc/package.nix
+index 6776d0da64dc..a70f8cb683b0 100644
+--- a/pkgs/by-name/ru/runc/package.nix
++++ b/pkgs/by-name/ru/runc/package.nix
+@@ -16,13 +16,13 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "runc";
+-  version = "1.4.2";
++  version = "1.4.3";
+ 
+   src = fetchFromGitHub {
+     owner = "opencontainers";
+     repo = "runc";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-bBZEcFr/w8r0pKb0ijONUogCKRMgbMQt3o2NR+zhXrU=";
++    hash = "sha256-I9DruagoSWjrEBB4n+w5rzali5wvD/q3tVQFWPDnLAI=";
+   };
+ 
+   vendorHash = null;
