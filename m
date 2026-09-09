@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] update netbird server modules
-Date: Mon, 24 Aug 2026 13:38:22 +0000
-Message-ID: <487367.c5396019029@nixpkgs.nixlore.dev>
-In-Reply-To: <487367@nixpkgs.nixlore.dev>
-References: <487367@nixpkgs.nixlore.dev>
+Subject: Re: Open5GS VoLTE Cx-Test hss-cx-path.c hss_ogs_diam_cx_mar_cb stack-based overflow
+Date: Wed, 09 Sep 2026 20:12:15 +0000
+Message-ID: <487296.c5608071663@nixpkgs.nixlore.dev>
+In-Reply-To: <487296@nixpkgs.nixlore.dev>
+References: <487296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/487367#issuecomment-5396019029
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487296#issuecomment-5608071663
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I created a Matrix room at `#nixos-netbird:robins.wtf` . We can get it adopted by the project, but creating it is the first step.
+the upstream fix 54dda04121 is in v2.7.7, and both nixos-unstable and nixos-26.05 are on 2.8.0 now, so closing this. reopen if i've missed something
