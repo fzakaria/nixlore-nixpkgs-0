@@ -1,56 +1,37 @@
-From: "daimond113" <contact@daimond113.com>
+From: "stamnostomp" <stamnostomp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pesde: 0.7.3 -> 0.7.4, adopt
-Date: Wed, 09 Sep 2026 19:31:42 +0000
-Message-ID: <561707.patch.480b01709629@nixpkgs.nixlore.dev>
-In-Reply-To: <561707@nixpkgs.nixlore.dev>
-References: <561707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proton-vpn: update to latest versions
+Date: Wed, 09 Sep 2026 19:33:11 +0000
+Message-ID: <561708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561707/commits/480b017096295f907343b78ae9a7fa042a8d2a3c
-X-GitHub-Login: daimond113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561708
+X-GitHub-Login: stamnostomp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pe/pesde/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/pe/pesde/package.nix b/pkgs/by-name/pe/pesde/package.nix
-index 8a40ec39b732..406be6767935 100644
---- a/pkgs/by-name/pe/pesde/package.nix
-+++ b/pkgs/by-name/pe/pesde/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "pesde";
--  version = "0.7.3";
-+  version = "0.7.4";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "pesde-pkg";
-     repo = "pesde";
--    rev = "e57b4c2db9eaf295c8af998212f427ea039ed46e";
--    hash = "sha256-+8SneWw3UQwXg1IV1zn0OM1ySAJpcvMqyoQd7eYAarE=";
-+    rev = "611c484ed26aa6a7151d5f2c85e5048012eefdac";
-+    hash = "sha256-4SF+k14QQGrkrJ0qYGY1khjQmm9gA6aLQjv5bAIe9gY=";
-   };
- 
--  cargoHash = "sha256-1k7bmH4ocF9JK15C7YonCmwDKVh639Nropuzm62roDA=";
-+  cargoHash = "sha256-/jQmlkgWY6tqenwi/ceavGkz8BPwvx+DCzBjKA0w5ZU=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [
-@@ -32,7 +32,10 @@ rustPlatform.buildRustPackage {
-     description = "Package manager for the Luau programming language, supporting multiple runtimes including Roblox and Lune.";
-     homepage = "https://github.com/pesde-pkg/pesde";
-     license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ vokinn ];
-+    maintainers = with lib.maintainers; [
-+      daimond113
-+      vokinn
-+    ];
-     mainProgram = "pesde";
-   };
- }
+Update the ProtonVPN Linux packages to their latest upstream releases:
+
+- `proton-vpn`: 4.16.5 -> 4.18.1
+- `python3Packages.proton-core`: 0.7.0 -> 0.7.4
+- `python3Packages.proton-vpn-api-core`: 5.2.5 -> 5.5.11
+- `python3Packages.proton-vpn-daemon`: 0.13.6 -> 0.13.8
+
+### Build fixes included
+
+- `proton-vpn`: add `gettext` to `nativeBuildInputs` so the application's `.po` translation files compile
+- `proton-vpn`: drop the now-unused `proton-vpn-local-agent` dependency
+- `proton-vpn`: disable `tests/unit/demo` which segfaults when creating GTK demo screens in headless builds
+- `proton-vpn-api-core`: disable tests requiring the Rust extension `proton.vpn.platform`, which upstream's Python build does not produce
+
+## Things done
+
+- Built on platform(s): linux x86_64 (tested locally)
+- Tested execution of all binary files
+- Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561708
+base-commit: 891b39ed95bd04ada30c33e192a5ad7e2b0a870b
