@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Grav - Multiple Remote Code Execution Vulnerabilities via Unsafe Unserialize and Command Injection
-Date: Tue, 08 Sep 2026 18:08:40 +0000
-Message-ID: <537325.closed.1788890920@nixpkgs.nixlore.dev>
-In-Reply-To: <537325@nixpkgs.nixlore.dev>
-References: <537325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.sameduck: init at 0-unstable-2026-04-20
+Date: Wed, 09 Sep 2026 09:20:59 +0000
+Message-ID: <537226.rc3966708601@nixpkgs.nixlore.dev>
+In-Reply-To: <537226.patch.3dcd84250833@nixpkgs.nixlore.dev>
+References: <537226@nixpkgs.nixlore.dev> <537226.patch.3dcd84250833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537325
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537226#discussion_r3966708601
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/li/libretroPackages/cores/sameduck.nix b/pkgs/by-name/li/libretroPackages/cores/sameduck.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  makeFlags = [ "CORE_DIR=." ];
+> +
+> +  extraNativeBuildInputs = [ gitMinimal ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace libretro/Makefile \
+> +      --replace-fail 'include Makefile.common' 'include libretro/Makefile.common' \
+> +      --replace-fail 'MKDIR := $(shell which mkdir)' 'MKDIR := mkdir'
+
+Why not add `which` to `extraNativeBuildInputs` instead?
