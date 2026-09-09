@@ -1,50 +1,47 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nezha: 2.3.7 -> 2.3.8
-Date: Wed, 09 Sep 2026 12:28:44 +0000
-Message-ID: <561588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nezha: 2.3.7 -> 2.3.8
+Date: Wed, 09 Sep 2026 12:28:45 +0000
+Message-ID: <561588.patch.ba55cb585716@nixpkgs.nixlore.dev>
+In-Reply-To: <561588@nixpkgs.nixlore.dev>
+References: <561588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561588/commits/ba55cb5857167367cd712df56e43c57706ee8155
 X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **nezha: 2.3.7 -> 2.3.8**
-- **nezha-theme-admin: 2.3.4 -> 2.3.5**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561588
-base-commit: 7624768955f7736c9c10469b11ac181297020746
+ pkgs/by-name/ne/nezha/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nezha/package.nix b/pkgs/by-name/ne/nezha/package.nix
+index 87542eded19b..65b57e6c3586 100644
+--- a/pkgs/by-name/ne/nezha/package.nix
++++ b/pkgs/by-name/ne/nezha/package.nix
+@@ -49,13 +49,13 @@ let
+ in
+ buildGoModule (finalAttrs: {
+   pname = "nezha";
+-  version = "2.3.7";
++  version = "2.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "nezhahq";
+     repo = "nezha";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-RK6eRKqZtyBDGRfrapAOwpnrEM9cq5qa0Ev958SOcII=";
++    hash = "sha256-MW3DgW9bdWiucwiVQdVojlZ0Sl4Pd+l8SWkMGf929pQ=";
+   };
+ 
+   proxyVendor = true;
+@@ -95,7 +95,7 @@ buildGoModule (finalAttrs: {
+     GOROOT=''${GOROOT-$(go env GOROOT)} swag init --pd -d cmd/dashboard -g main.go -o cmd/dashboard/docs
+   '';
+ 
+-  vendorHash = "sha256-QDWLeQfQOEGxU87PQLZaYQqrY2XyldJtRo59CMAiao8=";
++  vendorHash = "sha256-NpGdVymENUkxW1N3BQGdVPGbp/snMOf22khQ6xEsNuk=";
+ 
+   ldflags = [
+     "-s"
