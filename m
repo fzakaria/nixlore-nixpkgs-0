@@ -1,19 +1,19 @@
-From: "kanywst" <kanywst@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] y509: init at 1.15.0
-Date: Wed, 09 Sep 2026 13:21:43 +0000
-Message-ID: <559182.c5602555193@nixpkgs.nixlore.dev>
-In-Reply-To: <559182@nixpkgs.nixlore.dev>
-References: <559182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: auto migrate database
+Date: Wed, 09 Sep 2026 14:43:38 +0000
+Message-ID: <559092.c5603768397@nixpkgs.nixlore.dev>
+In-Reply-To: <559092@nixpkgs.nixlore.dev>
+References: <559092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559182#issuecomment-5602555193
-X-GitHub-Login: kanywst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559092#issuecomment-5603768397
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on current master and bumped to 1.2.0, which adds STARTTLS for nntp and lmtp, the negotiated TLS version and cipher suite in `--json`, and generated completions for all four shells.
+okay sorry for bothering you. still looking for some wordpress maintainers which could have a look at this.
 
-`go.mod` and `go.sum` are unchanged since 1.0.4, so `vendorHash` is untouched. `nix-build -A y509` passes on aarch64-darwin and `versionCheckPhase` reports 1.2.0.
+> If that's problematic, the concern should probably be raised upstream as well, unless this is nixos-specific?
 
-Still two commits.
+it's recommended to do it right after updating wordpress. in my setup i usually don't bother to make the migration right afterwards, so auto migration of the database would be helpful.
