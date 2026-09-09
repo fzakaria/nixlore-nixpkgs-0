@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wandb: 0.29.0 -> 0.30.0
-Date: Wed, 09 Sep 2026 16:21:35 +0000
-Message-ID: <561531.merged.1788970895@nixpkgs.nixlore.dev>
-In-Reply-To: <561531@nixpkgs.nixlore.dev>
-References: <561531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: 4.9.2 -> 4.9.3
+Date: Wed, 09 Sep 2026 16:27:34 +0000
+Message-ID: <561503.c5605230472@nixpkgs.nixlore.dev>
+In-Reply-To: <561503@nixpkgs.nixlore.dev>
+References: <561503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561531
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561503#issuecomment-5605230472
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 739be4e8dbc067401b40d15bc666f84c4ab0c824.
+Builds and runs for me on aarch64-darwin
