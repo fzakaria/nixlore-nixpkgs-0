@@ -1,31 +1,30 @@
-From: "preprocessor" <5649544+preprocessor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ipu6-camera-bins: fix version
-Date: Wed, 09 Sep 2026 16:10:20 +0000
-Message-ID: <561643.patch.739c532f35da@nixpkgs.nixlore.dev>
-In-Reply-To: <561643@nixpkgs.nixlore.dev>
-References: <561643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: 2.0.11 -> 2.0.12
+Date: Wed, 09 Sep 2026 16:11:12 +0000
+Message-ID: <561634.c5604998993@nixpkgs.nixlore.dev>
+In-Reply-To: <561634@nixpkgs.nixlore.dev>
+References: <561634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561643/commits/739c532f35dae64d1f69b3ddbcfc5f911665ba01
-X-GitHub-Login: preprocessor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561634#issuecomment-5604998993
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ip/ipu6-camera-bins/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@cjshearer wants to merge this PR.
 
-diff --git a/pkgs/by-name/ip/ipu6-camera-bins/package.nix b/pkgs/by-name/ip/ipu6-camera-bins/package.nix
-index 8ab771c47842..eaba2d6f7326 100644
---- a/pkgs/by-name/ip/ipu6-camera-bins/package.nix
-+++ b/pkgs/by-name/ip/ipu6-camera-bins/package.nix
-@@ -9,7 +9,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ipu6-camera-bins";
--  version = "unstable-2025-06-27";
-+  version = "0-unstable-2025-06-27";
- 
-   src = fetchFromGitHub {
-     repo = "ipu6-camera-bins";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cjshearer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cjshearer is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
