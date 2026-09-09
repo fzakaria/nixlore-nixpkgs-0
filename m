@@ -1,39 +1,27 @@
-From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: fix driver output path
-Date: Wed, 09 Sep 2026 01:16:30 +0000
-Message-ID: <560627.c5594271919@nixpkgs.nixlore.dev>
-In-Reply-To: <560627@nixpkgs.nixlore.dev>
-References: <560627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak-builder: 1.4.4 -> 1.4.10
+Date: Wed, 09 Sep 2026 02:51:28 +0000
+Message-ID: <560685.c5595032988@nixpkgs.nixlore.dev>
+In-Reply-To: <560685@nixpkgs.nixlore.dev>
+References: <560685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560627#issuecomment-5594271919
-X-GitHub-Login: SuperSandroBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560685#issuecomment-5595032988
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 560627`
-Commit: [`9ab6c74e84c056077dc49e561664f712ae3ce0ad`](https://github.com/NixOS/nixpkgs/commit/9ab6c74e84c056077dc49e561664f712ae3ce0ad) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9ab6c74e84c056077dc49e561664f712ae3ce0ad..pull/560627/head))
-Merge: [`8eae0fdc4f96b33dffdec8f0f3aab26a1c00e608`](https://github.com/NixOS/nixpkgs/commit/8eae0fdc4f96b33dffdec8f0f3aab26a1c00e608)
-
-Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/34283953706/attempts/1
+Command: `nixpkgs-review pr 560685`
+Commit: `b4934162b8a30deae5229eee942fd5f22e0cda9a`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- generic-sycl-components
-- intel-compute-runtime
-- intel-llvm
-- intelLlvmStdenv
-- oneMath
-- onedpl
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+- flatpak-builder
