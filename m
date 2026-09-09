@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: 3.17.21 -> 3.19.13
-Date: Wed, 09 Sep 2026 21:23:44 +0000
-Message-ID: <561200.merged.1788989024@nixpkgs.nixlore.dev>
-In-Reply-To: <561200@nixpkgs.nixlore.dev>
-References: <561200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lens: 2026.8.270956 -> 2026.9.20601
+Date: Wed, 09 Sep 2026 21:25:23 +0000
+Message-ID: <561202.merged.1788989123@nixpkgs.nixlore.dev>
+In-Reply-To: <561202@nixpkgs.nixlore.dev>
+References: <561202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561202
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 057ea59f9f13c4b46b88c2ca81d951bc73947938.
+Merged into master as 266c06136d412d11cb22d9d5e686aedae1755382.
