@@ -1,50 +1,68 @@
-From: "chrjabs" <chrjabs@users.noreply.github.com>
+From: "Christoph Jabs" <christoph.jabs@helsinki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gungraun-runner: init at 0.20.0
-Date: Wed, 09 Sep 2026 11:11:18 +0000
-Message-ID: <561565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gungraun-runner: init at 0.20.0
+Date: Wed, 09 Sep 2026 11:11:19 +0000
+Message-ID: <561565.patch.b29f9414bded@nixpkgs.nixlore.dev>
+In-Reply-To: <561565@nixpkgs.nixlore.dev>
+References: <561565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561565/commits/b29f9414bdede5c272bbd543e74d5cd4f9eb8ce4
 X-GitHub-Login: chrjabs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Homepage: https://gungraun.github.io/gungraun/latest/html/index.html
-Changelog: https://github.com/gungraun/gungraun/blob/v0.19.4/CHANGELOG.md
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561565
-base-commit: 67a2d5cc50168b1b58e88e952ad29fe89e01f461
+ pkgs/by-name/gu/gungraun-runner/package.nix | 43 +++++++++++++++++++++
+ 1 file changed, 43 insertions(+)
+ create mode 100644 pkgs/by-name/gu/gungraun-runner/package.nix
+
+diff --git a/pkgs/by-name/gu/gungraun-runner/package.nix b/pkgs/by-name/gu/gungraun-runner/package.nix
+new file mode 100644
+index 000000000000..6ca46a00378b
+--- /dev/null
++++ b/pkgs/by-name/gu/gungraun-runner/package.nix
+@@ -0,0 +1,43 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  coreutils,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "gungraun-runner";
++  version = "0.20.0";
++
++  src = fetchFromGitHub {
++    owner = "gungraun";
++    repo = "gungraun";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-sjHAcdBONdMpbpZkgFPeFfE6H46Jr9uPtWVegAPH3BA=";
++  };
++
++  cargoHash = "sha256-+7z3VSBR0o5B5pg/hbVDqaR1/higLPsxfHGygHG6eXg=";
++
++  buildAndTestSubdir = "crates/gungraun-runner";
++
++  postPatch = ''
++    substituteInPlace crates/gungraun-runner/src/runner/args.rs \
++      --replace-fail "/bin/cat" "${lib.getExe' coreutils "cat"}"
++  '';
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "High-precision, one-shot and consistent benchmarking framework/harness for Rust. All Valgrind tools at your fingertips.";
++    mainProgram = "gungraun-runner";
++    homepage = "https://gungraun.github.io/gungraun/latest/html/index.html";
++    changelog = "https://github.com/gungraun/gungraun/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    license = lib.licenses.OR (
++      with lib.licenses;
++      [
++        mit
++        asl20
++      ]
++    );
++    maintainers = with lib.maintainers; [ chrjabs ];
++  };
++})
