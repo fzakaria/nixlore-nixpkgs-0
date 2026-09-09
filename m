@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/11] python3Packages.mypy-boto3-omics: 1.43.50 -> 1.43.90
-Date: Wed, 09 Sep 2026 08:38:39 +0000
-Message-ID: <561533.patch.0e7f9e263ea2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/11] python3Packages.mypy-boto3-pinpoint-sms-voice-v2: 1.43.84 -> 1.43.90
+Date: Wed, 09 Sep 2026 08:38:40 +0000
+Message-ID: <561533.patch.f4a671d8df32@nixpkgs.nixlore.dev>
 In-Reply-To: <561533@nixpkgs.nixlore.dev>
 References: <561533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561533/commits/0e7f9e263ea22162db383c95425e04589533158d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561533/commits/f4a671d8df32c38cf91be146d650b4a051c96859
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index adf0c0dd901a..77140f5756e4 100644
+index 77140f5756e4..7e56e997c412 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -962,8 +962,8 @@ in
-       "sha256-BUl/wnJKR3TB1YsTCLrJdEoH9Lz8DZ6H94STOOX8gkQ=";
+@@ -1038,8 +1038,8 @@ in
+       "sha256-A8/WYxFn06rUXtcIHsKfs7HxvOBges0wDGskm31NIyw=";
  
-   mypy-boto3-omics =
--    buildMypyBoto3Package "omics" "1.43.50"
--      "sha256-ZZkrP2naO2AVonXdkY+ZCQNV1LH0S7F34OuWlpuJ+8c=";
-+    buildMypyBoto3Package "omics" "1.43.90"
-+      "sha256-+gOTCID2Ls2G3YIcw7Us8n3yieOaUDJ2U7W/fzKSDic=";
+   mypy-boto3-pinpoint-sms-voice-v2 =
+-    buildMypyBoto3Package "pinpoint-sms-voice-v2" "1.43.84"
+-      "sha256-XGCMvA6cyzMNrJ6uMVV2xSRmZnPA+Kyfjdr68B8LTU0=";
++    buildMypyBoto3Package "pinpoint-sms-voice-v2" "1.43.90"
++      "sha256-5Rakqq71ubU/k3/AhzIjCh6o9pkBAdzTT//33Xe6o94=";
  
-   mypy-boto3-opensearch =
-     buildMypyBoto3Package "opensearch" "1.43.82"
+   mypy-boto3-pipes =
+     buildMypyBoto3Package "pipes" "1.43.0"
