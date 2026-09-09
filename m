@@ -1,33 +1,24 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] verapdf: use composite OR license
-Date: Wed, 09 Sep 2026 10:45:20 +0000
-Message-ID: <561561.patch.d9c79a1ccdf1@nixpkgs.nixlore.dev>
-In-Reply-To: <561561@nixpkgs.nixlore.dev>
-References: <561561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] netmaker: 1.1.0 -> 1.6.0
+Date: Wed, 09 Sep 2026 10:51:14 +0000
+Message-ID: <561562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561561/commits/d9c79a1ccdf1c7f677c1934a55f0bc31354f8b7b
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/verapdf/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #459402.
 
-diff --git a/pkgs/by-name/ve/verapdf/package.nix b/pkgs/by-name/ve/verapdf/package.nix
-index 893fe71cacb0..694c00d07c94 100644
---- a/pkgs/by-name/ve/verapdf/package.nix
-+++ b/pkgs/by-name/ve/verapdf/package.nix
-@@ -100,9 +100,8 @@ maven.buildMavenPackage rec {
-     changelog = "https://github.com/veraPDF/veraPDF-library/blob/${src.tag}/RELEASENOTES.md";
-     description = "Command line and GUI industry supported PDF/A and PDF/UA Validation";
-     homepage = "https://github.com/veraPDF/veraPDF-apps";
--    license = [
-+    license = lib.licenses.OR [
-       lib.licenses.gpl3Plus
--      # or
-       lib.licenses.mpl20
-     ];
-     maintainers = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561562
+base-commit: 39b59cd90b9a247bb40038c122efb050d7dfb9ac
