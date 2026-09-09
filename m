@@ -1,28 +1,24 @@
-From: "Etienne Robert" <etiennerobert33@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ankama-launcher: 3.14.14 -> 3.15.5
-Date: Wed, 09 Sep 2026 17:30:17 +0000
-Message-ID: <561673.patch.1181bb22b6c4@nixpkgs.nixlore.dev>
-In-Reply-To: <561673@nixpkgs.nixlore.dev>
-References: <561673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] depot-cli: init at 2.101.73
+Date: Wed, 09 Sep 2026 17:30:53 +0000
+Message-ID: <561674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561673/commits/1181bb22b6c4ab780f2aed2619e6410f58bd3316
-X-GitHub-Login: etrobert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ankama now serves 3.15.5, so 3.14.14 finds a newer release on startup and
-tries to self-update by rewriting $APPIMAGE, which does not exist when the
-AppImage is run extracted from the store. It fails with "APPIMAGE env is
-not defined" and puts up a blocking "An anomaly has occurred. The Launcher
-needs to be restarted." modal over the UI.
+Bot-based backport to `release-26.05`, triggered by a label in #541710.
 
-The Wayback Machine archives the download URL again, so this takes a new
-snapshot as the package comment describes.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Assisted-by: Claude Code (claude-opus-5)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
-[nixlore: this commit changes 54245 files, too many to show as a patch.]
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/1181bb22b6c4ab780f2aed2619e6410f58bd3316.patch
+GitHub: https://github.com/NixOS/nixpkgs/pull/561674
+base-commit: 104a7c61006cd22d11c0379663afee90c62273ab
