@@ -1,39 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-roborock: 7.4.2 -> 7.12.0
-Date: Wed, 09 Sep 2026 14:16:41 +0000
-Message-ID: <561620.patch.45844ec8f2df@nixpkgs.nixlore.dev>
-In-Reply-To: <561620@nixpkgs.nixlore.dev>
-References: <561620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.crownstone-core: migrate to pyproject
+Date: Wed, 09 Sep 2026 14:21:20 +0000
+Message-ID: <561574.c5603433928@nixpkgs.nixlore.dev>
+In-Reply-To: <561574@nixpkgs.nixlore.dev>
+References: <561574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561620/commits/45844ec8f2dff35dc5a9019b6ece3dcae8c5542d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561574#issuecomment-5603433928
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 26fb2800402a..0fe31bd81f44 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -27,14 +27,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-roborock";
--  version = "7.4.2";
-+  version = "7.12.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Python-roborock";
-     repo = "python-roborock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dSkIO5XgnT+NsNeiq4wCTsGXrgN/uSnxYMrxcBdFMio=";
-+    hash = "sha256-svgKXclEGIUZT61fnk0u/dV6mSJkMNuC8aXJNH+6D+k=";
-   };
- 
-   pythonRelaxDeps = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 561574`
+Commit: [`287308131c6d9d1e74d5d1bd559d93f8ff72c8dc`](https://github.com/NixOS/nixpkgs/commit/287308131c6d9d1e74d5d1bd559d93f8ff72c8dc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/287308131c6d9d1e74d5d1bd559d93f8ff72c8dc..pull/561574/head))
+Merge: [`d4384987444f6507b8deac07fc545620399b58f8`](https://github.com/NixOS/nixpkgs/commit/d4384987444f6507b8deac07fc545620399b58f8)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34346811625/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.crownstone-core
+- python313Packages.crownstone-uart
+- python314Packages.crownstone-core
+- python314Packages.crownstone-uart
+- tests.home-assistant-components.crownstone
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.crownstone-core
+- python313Packages.crownstone-uart
+- python314Packages.crownstone-core
+- python314Packages.crownstone-uart
+- tests.home-assistant-components.crownstone
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 4 packages built:
+
+- python313Packages.crownstone-core
+- python313Packages.crownstone-uart
+- python314Packages.crownstone-core
+- python314Packages.crownstone-uart
