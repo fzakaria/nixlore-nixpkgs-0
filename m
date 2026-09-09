@@ -1,30 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] easyeffects: 8.2.8 -> 8.2.9
-Date: Wed, 09 Sep 2026 16:53:08 +0000
-Message-ID: <561585.c5605556125@nixpkgs.nixlore.dev>
-In-Reply-To: <561585@nixpkgs.nixlore.dev>
-References: <561585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuda-oxide: init at 0.2.1
+Date: Wed, 09 Sep 2026 16:55:18 +0000
+Message-ID: <561636.rc3970988602@nixpkgs.nixlore.dev>
+In-Reply-To: <561636.rc3970715839@nixpkgs.nixlore.dev>
+References: <561636@nixpkgs.nixlore.dev> <561636.rc3970715839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561585#issuecomment-5605556125
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561636#discussion_r3970988602
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Gliczy wants to merge this PR.
+> diff --git a/pkgs/by-name/cu/cuda-oxide/package.nix b/pkgs/by-name/cu/cuda-oxide/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    # requires nightly features
+> +    RUSTC_BOOTSTRAP = true;
+> +    CUDA_HOME = cudaHome;
+> +    NIX_LDFLAGS = "-L${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs"; # fixes -lcuda not found
+> +  };
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Gliczy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Gliczy is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Fun fact. This is not needed for packages on GitHub. nixpkgs-update will update correctly without this
