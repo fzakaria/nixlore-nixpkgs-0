@@ -1,15 +1,15 @@
 From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Kdenlive_before_26.04.1_allows_dangerous_proxy_parameters_w?= =?utf-8?q?hen_an_attacker-controlled_=E2=80=A6?=
-Date: Wed, 09 Sep 2026 00:09:42 +0000
-Message-ID: <518762.closed.1788912582@nixpkgs.nixlore.dev>
-In-Reply-To: <518762@nixpkgs.nixlore.dev>
-References: <518762@nixpkgs.nixlore.dev>
+Subject: Re: Open5GS NSSF nnssf-handler.c denial of service
+Date: Wed, 09 Sep 2026 20:22:00 +0000
+Message-ID: <518745.c5608190183@nixpkgs.nixlore.dev>
+In-Reply-To: <518745@nixpkgs.nixlore.dev>
+References: <518745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518762
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/518745#issuecomment-5608190183
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+the upstream report open5gs/open5gs#4432 was fixed by f47ef46e94 which is in v2.8.0, and both nixos-unstable and nixos-26.05 are on 2.8.0 now, so closing this. reopen if i've missed something
