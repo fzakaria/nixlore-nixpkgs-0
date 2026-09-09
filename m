@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminal-toys: 0.7.0 -> 0.8.0
-Date: Wed, 09 Sep 2026 05:50:11 +0000
-Message-ID: <561499.merged.1788933011@nixpkgs.nixlore.dev>
-In-Reply-To: <561499@nixpkgs.nixlore.dev>
-References: <561499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jftui: 0.7.5 -> 0.7.6
+Date: Wed, 09 Sep 2026 05:50:26 +0000
+Message-ID: <561466.c5596493606@nixpkgs.nixlore.dev>
+In-Reply-To: <561466@nixpkgs.nixlore.dev>
+References: <561466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561499
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561466#issuecomment-5596493606
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a0b51d036180acc1cb0a9ff8620cf7796282beb.
+@NixOS/nixpkgs-merge-bot merge
