@@ -1,39 +1,44 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xz: 5.8.3 -> 5.8.4
-Date: Wed, 09 Sep 2026 20:38:50 +0000
-Message-ID: <561722.patch.49054352ceaf@nixpkgs.nixlore.dev>
-In-Reply-To: <561722@nixpkgs.nixlore.dev>
-References: <561722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.17.2 -> 1.19.2
+Date: Wed, 09 Sep 2026 20:39:51 +0000
+Message-ID: <561683.c5608414661@nixpkgs.nixlore.dev>
+In-Reply-To: <561683@nixpkgs.nixlore.dev>
+References: <561683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561722/commits/49054352ceaf424a72456dca741b7405c6d7267d
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561683#issuecomment-5608414661
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/tukaani-project/xz/releases/tag/v5.8.4
----
- pkgs/by-name/xz/xz/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/xz/xz/package.nix b/pkgs/by-name/xz/xz/package.nix
-index 1313bc1779a2..83a1358cd2c1 100644
---- a/pkgs/by-name/xz/xz/package.nix
-+++ b/pkgs/by-name/xz/xz/package.nix
-@@ -15,13 +15,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "xz";
--  version = "5.8.3";
-+  version = "5.8.4";
- 
-   src = fetchurl {
-     url =
-       with finalAttrs;
-       "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
--    hash = "sha256-//H/zysNqE0wihTeUToaoj1OmqNGTRfmS5cUv90Lv7Y=";
-+    hash = "sha256-TOJAOP1CIeDRO8Gi3npNtW6QuSs791Mh9sFL5z9l3ks=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561683`
+Commit: [`fc853329a6f971d58448ec0d39c5b0b3b3833489`](https://github.com/NixOS/nixpkgs/commit/fc853329a6f971d58448ec0d39c5b0b3b3833489) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/fc853329a6f971d58448ec0d39c5b0b3b3833489..pull/561683/head))
+Merge: [`9e4c271211ecf6f6346d47e2eb890f5d4f93176f`](https://github.com/NixOS/nixpkgs/commit/9e4c271211ecf6f6346d47e2eb890f5d4f93176f)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/34386143508/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zed-editor
