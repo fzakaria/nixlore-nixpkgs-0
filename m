@@ -1,48 +1,44 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [26.05] curlMinimal: 8.21.0 -> 8.22.0
-Date: Wed, 09 Sep 2026 17:18:06 +0000
-Message-ID: <561666@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] curlMinimal: 8.21.0 -> 8.22.0
+Date: Wed, 09 Sep 2026 17:18:07 +0000
+Message-ID: <561666.patch.4de3fbc76679@nixpkgs.nixlore.dev>
+In-Reply-To: <561666@nixpkgs.nixlore.dev>
+References: <561666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666/commits/4de3fbc76679eac2997a838c34e2362ab32f9256
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://curl.se/ch/8.22.0.html
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
+(cherry picked from commit 815ab909a9ebe484371eb68db414e03c762b168a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561666
-base-commit: a9a4e5cf81b29e6652dc410262f06072908055ed
+ pkgs/by-name/cu/curlMinimal/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cu/curlMinimal/package.nix b/pkgs/by-name/cu/curlMinimal/package.nix
+index a58bfb134608..9cc5b09f8464 100644
+--- a/pkgs/by-name/cu/curlMinimal/package.nix
++++ b/pkgs/by-name/cu/curlMinimal/package.nix
+@@ -89,7 +89,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "curl";
+-  version = "8.21.0";
++  version = "8.22.0";
+ 
+   src = fetchurl {
+     urls = [
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+         builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version
+       }/curl-${finalAttrs.version}.tar.xz"
+     ];
+-    hash = "sha256-qhtmpw6s6D3GJFCHRWRsCK5WHeUSq0A63/uTrIf8cuY=";
++    hash = "sha256-9+866KIuUh8omAP+k1Q+tkwym1iqc6niJN/ZFaKl9Pc=";
+   };
+ 
+   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
