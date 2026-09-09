@@ -1,12 +1,12 @@
 From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.connio: migrate to pyproject
-Date: Wed, 09 Sep 2026 11:51:04 +0000
-Message-ID: <561575.c5601369921@nixpkgs.nixlore.dev>
-In-Reply-To: <561575@nixpkgs.nixlore.dev>
-References: <561575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.crayons: migrate to pyproject
+Date: Wed, 09 Sep 2026 11:52:18 +0000
+Message-ID: <561577.c5601383038@nixpkgs.nixlore.dev>
+In-Reply-To: <561577@nixpkgs.nixlore.dev>
+References: <561577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561575#issuecomment-5601369921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561577#issuecomment-5601383038
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,37 +16,35 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
 
-Command: `nixpkgs-review pr 561575`
-Commit: [`0e3655e98381580dc4c33108eb0be4a461350550`](https://github.com/NixOS/nixpkgs/commit/0e3655e98381580dc4c33108eb0be4a461350550) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0e3655e98381580dc4c33108eb0be4a461350550..pull/561575/head))
-Merge: [`4a8b5e5358e7f7a17f6d19af22d7a3cb3b65d0b7`](https://github.com/NixOS/nixpkgs/commit/4a8b5e5358e7f7a17f6d19af22d7a3cb3b65d0b7)
+Command: `nixpkgs-review pr 561577`
+Commit: [`052b95b792040d679e870471a2f60c19190892c1`](https://github.com/NixOS/nixpkgs/commit/052b95b792040d679e870471a2f60c19190892c1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/052b95b792040d679e870471a2f60c19190892c1..pull/561577/head))
+Merge: [`1e69dc6735dc8f037edd6ee538aff969001459fc`](https://github.com/NixOS/nixpkgs/commit/1e69dc6735dc8f037edd6ee538aff969001459fc)
 
-Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34346884661/attempts/1
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34346996704/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.async-modbus
-- python313Packages.connio
-- python313Packages.nibe
-- python314Packages.async-modbus
-- python314Packages.connio
-- python314Packages.nibe
-- tests.home-assistant-components.nibe_heatpump
+- duden
+- legit
+- python313Packages.crayons
+- python313Packages.duden
+- python314Packages.crayons
+- python314Packages.duden
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 7 packages built:
+  :white_check_mark: 6 packages built:
 
-- python313Packages.async-modbus
-- python313Packages.connio
-- python313Packages.nibe
-- python314Packages.async-modbus
-- python314Packages.connio
-- python314Packages.nibe
-- tests.home-assistant-components.nibe_heatpump
+- duden
+- legit
+- python313Packages.crayons
+- python313Packages.duden
+- python314Packages.crayons
+- python314Packages.duden
 
 ---
 ### `x86_64-darwin`
@@ -57,9 +55,9 @@ Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34346884661/
 
   :white_check_mark: 6 packages built:
 
-- python313Packages.async-modbus
-- python313Packages.connio
-- python313Packages.nibe
-- python314Packages.async-modbus
-- python314Packages.connio
-- python314Packages.nibe
+- duden
+- legit
+- python313Packages.crayons
+- python313Packages.duden
+- python314Packages.crayons
+- python314Packages.duden
