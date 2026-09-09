@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "tomasriveral" <tomasriveral@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdePackages: Frameworks 6.29 -> 6.30
-Date: Wed, 09 Sep 2026 19:52:25 +0000
-Message-ID: <561702.merged.1788983545@nixpkgs.nixlore.dev>
-In-Reply-To: <561702@nixpkgs.nixlore.dev>
-References: <561702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deja: 0.4.1 -> 0.4.2
+Date: Wed, 09 Sep 2026 19:54:14 +0000
+Message-ID: <561664.r5159199537@nixpkgs.nixlore.dev>
+In-Reply-To: <561664@nixpkgs.nixlore.dev>
+References: <561664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561702
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561664#pullrequestreview-5159199537
+X-GitHub-Login: tomasriveral
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5052d7ccbcfb7e4ae1586cb2ecf95a2e3707dce9.
+Approved.
+
+Reviewed-by: tomasriveral <tomasriveral@users.noreply.github.com>
