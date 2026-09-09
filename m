@@ -1,15 +1,15 @@
 From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Open5GS MME esm-build.c memory corruption
-Date: Wed, 09 Sep 2026 20:14:03 +0000
-Message-ID: <491505.c5608093346@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2026 20:14:06 +0000
+Message-ID: <491505.closed.1788984846@nixpkgs.nixlore.dev>
 In-Reply-To: <491505@nixpkgs.nixlore.dev>
 References: <491505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491505#issuecomment-5608093346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/491505
 X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the upstream report open5gs/open5gs#4283 was fixed by bd5f9b567d in v2.7.7, and both nixos-unstable and nixos-26.05 are on 2.8.0 now, so closing this. reopen if i've missed something
+Closed.
