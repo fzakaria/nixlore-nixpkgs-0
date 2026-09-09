@@ -1,50 +1,24 @@
-From: "dish" <pyrox@pyrox.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moon-child-fe: 1.0.5 -> 1.1.1
-Date: Wed, 09 Sep 2026 02:53:21 +0000
-Message-ID: <561487.patch.e47fe0ecebba@nixpkgs.nixlore.dev>
-In-Reply-To: <561487@nixpkgs.nixlore.dev>
-References: <561487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] crowdsec: 1.7.7 -> 1.7.8
+Date: Wed, 09 Sep 2026 03:00:53 +0000
+Message-ID: <561488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561487/commits/e47fe0ecebba51630c8e247c3ea34b34a537e9bf
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561488
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple update, also upstream deciding to make their binary have spaces
-in the name is a choice that is silly. I'm reverting that for us, that's
-just ridiculous frankly.
----
- pkgs/by-name/mo/moon-child-fe/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #519056.
 
-diff --git a/pkgs/by-name/mo/moon-child-fe/package.nix b/pkgs/by-name/mo/moon-child-fe/package.nix
-index a7ee0853f7ff..5db2238e3e87 100644
---- a/pkgs/by-name/mo/moon-child-fe/package.nix
-+++ b/pkgs/by-name/mo/moon-child-fe/package.nix
-@@ -21,13 +21,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "moon-child-fe";
--  version = "1.0.5";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "MorsGames";
-     repo = "MoonChildFE";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SqoCSAFkQKcEbwDwHqicYXnQ8/HC523c+ePQFB+6rus=";
-+    hash = "sha256-aWiLOHDBGIEmQD7HZVOT9yk1QzLsUlhEYLcAPi61aYE=";
-   };
- 
-   __structuredAttrs = true;
-@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mv ./Bin/Release $out/share/MoonChildFE
-     icoFileToHiColorTheme game.ico MoonChildFE $out
- 
--    ln -s $out/share/MoonChildFE/MoonChildFE $out/bin/MoonChildFE
-+    ln -s "$out/share/MoonChildFE/Moon Child FE" $out/bin/MoonChildFE
- 
-     runHook postInstall
-   '';
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561488
+base-commit: 6aefcda9401be8acc2b74244fb3b37520ea1f0a8
