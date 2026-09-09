@@ -1,54 +1,53 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.crayons: modernize
-Date: Wed, 09 Sep 2026 11:42:30 +0000
-Message-ID: <561577.patch.052b95b79204@nixpkgs.nixlore.dev>
-In-Reply-To: <561577@nixpkgs.nixlore.dev>
-References: <561577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.crownstone-uart: migrate to pyproject
+Date: Wed, 09 Sep 2026 11:43:28 +0000
+Message-ID: <561570.c5601282096@nixpkgs.nixlore.dev>
+In-Reply-To: <561570@nixpkgs.nixlore.dev>
+References: <561570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561577/commits/052b95b792040d679e870471a2f60c19190892c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561570#issuecomment-5601282096
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/crayons/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/crayons/default.nix b/pkgs/development/python-modules/crayons/default.nix
-index 5c33368c3997..70c9181836a8 100644
---- a/pkgs/development/python-modules/crayons/default.nix
-+++ b/pkgs/development/python-modules/crayons/default.nix
-@@ -6,23 +6,27 @@
-   colorama,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "crayons";
-   version = "0.4.0";
-   pyproject = true;
- 
-+  __structuredAttrs = true;
-+
-   src = fetchPypi {
--    inherit pname version;
--    sha256 = "bd33b7547800f2cfbd26b38431f9e64b487a7de74a947b0fafc89b45a601813f";
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-vTO3VHgA8s+9JrOEMfnmS0h6fedKlHsPr8ibRaYBgT8=";
-   };
- 
-   build-system = [ setuptools ];
- 
-   dependencies = [ colorama ];
- 
-+  pythonImportsCheck = [ "crayons" ];
-+
-   meta = {
-     description = "TextUI colors for Python";
-     homepage = "https://github.com/kennethreitz/crayons";
-     license = lib.licenses.mit;
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 561570`
+Commit: [`7298e912c8b6f4749a005da8c86c2d90e2d132ae`](https://github.com/NixOS/nixpkgs/commit/7298e912c8b6f4749a005da8c86c2d90e2d132ae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7298e912c8b6f4749a005da8c86c2d90e2d132ae..pull/561570/head))
+Merge: [`e40739f540f9a5244a63bb6c34f5cd0f49cd4476`](https://github.com/NixOS/nixpkgs/commit/e40739f540f9a5244a63bb6c34f5cd0f49cd4476)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/34346497083/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.crownstone-uart
+- python314Packages.crownstone-uart
+- tests.home-assistant-components.crownstone
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.crownstone-uart
+- python314Packages.crownstone-uart
+- tests.home-assistant-components.crownstone
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.crownstone-uart
+- python314Packages.crownstone-uart
