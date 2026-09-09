@@ -1,40 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastfetch-unwrapped: 2.67.1 -> 2.68.1
-Date: Wed, 09 Sep 2026 05:15:15 +0000
-Message-ID: <561501.patch.5365517fef9b@nixpkgs.nixlore.dev>
-In-Reply-To: <561501@nixpkgs.nixlore.dev>
-References: <561501@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nettle_4: init at 4.0
+Date: Wed, 09 Sep 2026 05:18:56 +0000
+Message-ID: <561502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561501/commits/5365517fef9bf5c1897a4d039da0660aa38b4de5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/fastfetch-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #525975.
 
-diff --git a/pkgs/by-name/fa/fastfetch-unwrapped/package.nix b/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-index 2000b8c5f86e..e73f030ddcab 100644
---- a/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-+++ b/pkgs/by-name/fa/fastfetch-unwrapped/package.nix
-@@ -47,7 +47,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fastfetch-unwrapped";
--  version = "2.67.1";
-+  version = "2.68.1";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "fastfetch-cli";
-     repo = "fastfetch";
-     tag = finalAttrs.version;
--    hash = "sha256-o4jjRkwrsfnnKiXxJZhTevw5x5zoXAn3XNprxEFWMmU=";
-+    hash = "sha256-dRzkKWs3wKy2TzyUmqdsok+xfA5SpICOEE6gQ2sIntk=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561502
+base-commit: 6aefcda9401be8acc2b74244fb3b37520ea1f0a8
