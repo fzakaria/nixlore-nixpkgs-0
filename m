@@ -1,27 +1,27 @@
 From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Wed, 09 Sep 2026 02:08:49 +0000
-Message-ID: <557896.rc3964003990@nixpkgs.nixlore.dev>
-In-Reply-To: <557896.rc3963072944@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev> <557896.rc3963072944@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2026 02:09:20 +0000
+Message-ID: <557896.rc3964007001@nixpkgs.nixlore.dev>
+In-Reply-To: <557896.rc3963464979@nixpkgs.nixlore.dev>
+References: <557896@nixpkgs.nixlore.dev> <557896.rc3963464979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r3964003990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r3964007001
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-> @@ -0,0 +1,252 @@
+> @@ -0,0 +1,253 @@
 > [...]
-> +    ln -s ${lib.escapeShellArg (lib.getExe' llvmPackages_upstream.clang "clang")} "$out/bin/clang"
+> +    cp -r ${lib.escapeShellArg docLinks}/* "$doc"
+> +    cp -r ${lib.escapeShellArg manLinks}/* "$man"
 > +
-> +    # Swift has a separate resource root from Clang, but locates the Clang resource root via subdir or symlink.
-> +    #
-> +    # NOTE: We don’t symlink directly here, because that’d add a run-time dep on the full Clang compiler to every
-> +    # Swift executable. We instead symlink compiler-rt and copy the headers from Clang to keep the closure size down.
-> +    mkdir -p "$out/lib/swift/clang"
-> +    ln -s ${lib.escapeShellArg (lib.getBin llvmPackages.compiler-rt)}/resource-root/{lib,share} "$out/lib/swift/clang/"
+> +    # Make writable temporarily to allow for the fixups below to be made to the outputs.
+> +    chmod -R u+w "$out/bin" "$out/lib" "$out/nix-support"
+> +
+> +    # Swift expects to find Clang next to it.
+> +    ln -s ${lib.escapeShellArg (lib.getExe' llvmPackages_upstream.clang "clang")} "$out/bin/clang"
 
-I added a manual invocation of `noBrokenSymlinksInAllOutputs`, which should have caught this error. (I also fixed it.)
+I was wondering whether I needed to include `clang++` in the toolchain. I’ve changed the C++ interop test to rely on Swift to invoke `clang++`, so it should fail when it’s not available. I’m waiting on Linux to finish bootstrapping to confirm.
