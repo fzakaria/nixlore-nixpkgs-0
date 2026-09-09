@@ -1,47 +1,43 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [26.05]: jwx: 4.0.2 -> 4.5.0
-Date: Wed, 09 Sep 2026 10:33:42 +0000
-Message-ID: <561559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] jwx: 4.0.2 -> 4.1.0
+Date: Wed, 09 Sep 2026 10:33:43 +0000
+Message-ID: <561559.patch.8b7393f21628@nixpkgs.nixlore.dev>
+In-Reply-To: <561559@nixpkgs.nixlore.dev>
+References: <561559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561559/commits/8b7393f21628357e1250b4eb0a0c3af59feba3e8
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lestrrat-go/jwx/security/advisories/GHSA-4cf7-xm37-g63h
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit a0d77af5818cdbf54d5f0c2093d9ca3f3c1ddbbe)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561559
-base-commit: 39b59cd90b9a247bb40038c122efb050d7dfb9ac
+ pkgs/by-name/jw/jwx/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/jw/jwx/package.nix b/pkgs/by-name/jw/jwx/package.nix
+index 6ce0302271fa..e43423d5ab58 100644
+--- a/pkgs/by-name/jw/jwx/package.nix
++++ b/pkgs/by-name/jw/jwx/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "jwx";
+-  version = "4.0.2";
++  version = "4.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "lestrrat-go";
+     repo = "jwx";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CGBQF//smVUt1/SQkxvZJ+7zlAhAuxVtO3WWWHCSvII=";
++    hash = "sha256-+u2PR1L66cua6iGer9qYlnPpfYt1j9cZ0PSrWntpYp0=";
+   };
+ 
+-  vendorHash = "sha256-g+kawcxLJdR77kkR6pJoRKe48kV+/kS33gYjOY30pAc=";
++  vendorHash = "sha256-dxC00wr51c48yxdCUWsL44RMmk+pBmqXkUQqjP90GNU=";
+ 
+   sourceRoot = "${finalAttrs.src.name}/cmd/jwx";
+ 
