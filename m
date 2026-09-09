@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.angr: 9.2.154 -> 9.2.194
-Date: Tue, 08 Sep 2026 23:30:42 +0000
-Message-ID: <482447.closed.1788910242@nixpkgs.nixlore.dev>
-In-Reply-To: <482447@nixpkgs.nixlore.dev>
-References: <482447@nixpkgs.nixlore.dev>
+Subject: Re: Open5GS sgwc s11-handler.c sgwc_s11_handle_downlink_data_notification_ack denial of service
+Date: Wed, 09 Sep 2026 20:06:29 +0000
+Message-ID: <482192.c5608000816@nixpkgs.nixlore.dev>
+In-Reply-To: <482192@nixpkgs.nixlore.dev>
+References: <482192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/482447
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/482192#issuecomment-5608000816
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+fixed in 2.7.7, and both nixos-unstable and nixos-26.05 are on 2.8.0 now, so closing this. reopen if i've missed something
