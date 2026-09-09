@@ -1,15 +1,24 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] davinci-resolve: 21.0.4 -> 21.1
-Date: Wed, 09 Sep 2026 13:33:43 +0000
-Message-ID: <561607.merged.1788960823@nixpkgs.nixlore.dev>
-In-Reply-To: <561607@nixpkgs.nixlore.dev>
-References: <561607@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bosh-cli: 7.9.18 -> 7.10.7
+Date: Wed, 09 Sep 2026 13:37:51 +0000
+Message-ID: <561611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561607
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561611
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 323f23a2e8f7c3224cf79e213e15fbeb8d7c1b3b.
+Bot-based backport to `release-26.05`, triggered by a label in #499918.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561611
+base-commit: 5439f1f0b54f144e6b21027cc36226cbb5a2c482
