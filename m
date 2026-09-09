@@ -1,51 +1,32 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 152.0.7977.82 -> 153.0.8010.36 (linux), 152.0.7977.83 -> 153.0.8010.37 (darwin)
-Date: Wed, 09 Sep 2026 06:46:47 +0000
-Message-ID: <561510.c5597370092@nixpkgs.nixlore.dev>
-In-Reply-To: <561510@nixpkgs.nixlore.dev>
-References: <561510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.modules.mapAttrsOfSubmodule: init
+Date: Wed, 09 Sep 2026 06:46:54 +0000
+Message-ID: <561282.rc3965423891@nixpkgs.nixlore.dev>
+In-Reply-To: <561282.rc3959915669@nixpkgs.nixlore.dev>
+References: <561282@nixpkgs.nixlore.dev> <561282.rc3959915669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561510#issuecomment-5597370092
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561282#discussion_r3965423891
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/lib/modules.nix b/lib/modules.nix
+> @@ -1601,6 +1601,78 @@ let
+>      else
+>        f def;
+>  
+> +  /**
+> +    Consume the `options` metadata of the submodules in `attrsOf submodule`.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+`map` is already part of the name, so that is not useful to repeat here.
+"Mapping the `options` metadata" suggests that it's the only input to the user's function, which is not the case.
+"each" is not something that's actually controlled by `mapAttrsOfSubmodule`. It returns an attrset whose values are lazy, so it can not guarantee that each submodule is evaluated. This is the caller's responsibility, if needed at all.
+Technically it's the function that gets mapped.
 
-Command: `nixpkgs-review pr 561510`
-Commit: [`54209c517ce462b6bf128f4602b399c9d0fc0a9f`](https://github.com/NixOS/nixpkgs/commit/54209c517ce462b6bf128f4602b399c9d0fc0a9f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/54209c517ce462b6bf128f4602b399c9d0fc0a9f..pull/561510/head))
-Merge: [`ce6a4682d3576912edd256b0c3e20fdf61dde49a`](https://github.com/NixOS/nixpkgs/commit/ce6a4682d3576912edd256b0c3e20fdf61dde49a)
+"Consume options" is the right emphasis (and vagueness) for this function, because this is what you actually need it for. It's the one thing `mapAttrs f config.foo` doesn't let you do.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34320301237/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
+```suggestion
+    Consume the `options` metadata of the submodules typed by `attrsOf submodule`.
+```
