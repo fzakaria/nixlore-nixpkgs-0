@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] lockbook-desktop: 26.8.4 -> 26.9.3
-Date: Wed, 09 Sep 2026 22:36:33 +0000
-Message-ID: <561745@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lockbook-desktop: 26.8.4 -> 26.9.3
+Date: Wed, 09 Sep 2026 22:36:34 +0000
+Message-ID: <561745.patch.ddab83ef6dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <561745@nixpkgs.nixlore.dev>
+References: <561745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561745/commits/ddab83ef6dfd50374d0963f98c944ca078d23ece
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #559640.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 2de18154524f560360cc1e725f3dd1eebc04e8c1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561745
-base-commit: 3db41eed985513087933d608aff606daad9e960b
+ pkgs/by-name/lo/lockbook-desktop/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lockbook-desktop/package.nix b/pkgs/by-name/lo/lockbook-desktop/package.nix
+index 529bc176d27e..9b2eed94d1df 100644
+--- a/pkgs/by-name/lo/lockbook-desktop/package.nix
++++ b/pkgs/by-name/lo/lockbook-desktop/package.nix
+@@ -18,16 +18,16 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "lockbook-desktop";
+-  version = "26.8.4";
++  version = "26.9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "lockbook";
+     repo = "lockbook";
+     tag = finalAttrs.version;
+-    hash = "sha256-ge6uo54T6sWYn4z2fE3teelkTofSLjMPeBGJ84a6N5c=";
++    hash = "sha256-MSRuvyuq8DxQELJHTKCdfYl4cqd9PTDsnAgmA1xeUiw=";
+   };
+ 
+-  cargoHash = "sha256-KPRlvkhHGiYPTOzNoZ3nDmyJ0VmMESTSLpGvQl+I6Oo=";
++  cargoHash = "sha256-Mo/XO/1/sVRln99Bw1fxtIgn8zkl3s/4OdXI0xcb11c=";
+ 
+   nativeBuildInputs = [
+     pkg-config
