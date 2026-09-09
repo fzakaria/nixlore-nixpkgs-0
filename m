@@ -1,15 +1,80 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "justkrysteq" <justkrysteq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/brave: system-wide brave module/options
-Date: Tue, 08 Sep 2026 09:09:50 +0000
-Message-ID: <469315.c5582372168@nixpkgs.nixlore.dev>
+Date: Wed, 09 Sep 2026 01:28:07 +0000
+Message-ID: <469315.c5594367011@nixpkgs.nixlore.dev>
 In-Reply-To: <469315@nixpkgs.nixlore.dev>
 References: <469315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469315#issuecomment-5582372168
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/469315#issuecomment-5594367011
+X-GitHub-Login: justkrysteq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi lads, not sure if you guys are receving notifications about this PR but I'd like you guys to see this and let me know if there's anything left to do, its been a while and I'd like to work on this :)
+Hey, just came across this and coincidentally I spent a lot of time configuring brave declaratively today. I hope my insight proves useful on this.
+
+Brave actually supports initial prefs, although the support is not as good as on chromium for example, but it works with a workaround like this:
+```nix
+braveWithPrefs = pkgs.brave-origin.overrideAttrs (old: {
+  postInstall = (old.postInstall or "") + ''
+    install -Dm644 ${./initial_preferences.json} \
+    $out/opt/brave.com/brave-origin/initial_preferences
+  '';
+});
+```
+Of course it is not ideal to be included in the module as a patch to the package provided by a user, but would make things simpler to configure.
+
+Also there is a possibility to make a simple program that on every brave launch sets the preferences to the specified values, so they would always be set, but this definitely should not be included here.
+
+
+> Hi lads, not sure if you guys are receving notifications about this PR but I'd like you guys to see this and let me know if there's anything left to do, its been a while and I'd like to work on this :)
+
+As for things left to do I believe adding search providers would be great, maybe even languages too. Example:
+```nix
+{ pkgs, ... }:
+let
+braveWithPrefs = pkgs.brave-origin.overrideAttrs (old: {
+  postInstall = (old.postInstall or "") + ''
+    install -Dm644 ${./initial_preferences.json} \
+    $out/opt/brave.com/brave-origin/initial_preferences
+  '';
+});
+in
+{
+  programs.brave = {
+    enable = true;
+    package = braveWithPrefs;
+
+    extensions = [
+      "eimadpbcbfnmbkopoojfekhnkhdbieeh;https://clients2.google.com/service/update2/crx" # Dark Reader
+      "dbepggeogbaibhgnhhndojpepiihcmeb;https://clients2.google.com/service/update2/crx" # Vimium
+    ];
+
+    searchProviders = {
+      default = {
+        enable = true;
+        searchURL = "https://search.brave.com/search?q={searchTerms}&source=desktop";
+        suggestURL = "https://search.brave.com/api/suggest?q={searchTerms}&rich=true&source=desktop";
+      };
+
+      siteSearch = [
+        { name = "Nix Packages"; shortcut = ":np"; url = "https://search.nixos.org/packages?channel=unstable&query={searchTerms}"; }
+        { name = "Nix Options"; shortcut = ":no"; url = "https://search.nixos.org/options?channel=unstable&query={searchTerms}"; }
+        { name = "Home Manager"; shortcut = ":hm"; url = "https://home-manager-options.extranix.com/?query={searchTerms}&release=master"; }
+        { name = "YouTube"; shortcut = ":yt"; url = "https://www.youtube.com/results?search_query={searchTerms}"; }
+      ];
+    };
+
+    languages = {
+      spellcheck = {
+        enable = true;
+        languages = [ "en-US" ];
+      };
+
+      allowed = [ "en-US" ];
+      forced = [ "en-US" ];
+    };
+  };
+}
+```
