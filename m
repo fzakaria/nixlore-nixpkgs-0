@@ -1,17 +1,15 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "leana8959" <leana8959@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: 4.9.2 -> 4.9.3
-Date: Wed, 09 Sep 2026 06:27:01 +0000
-Message-ID: <561503.r5150534093@nixpkgs.nixlore.dev>
-In-Reply-To: <561503@nixpkgs.nixlore.dev>
-References: <561503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages: {withPackage,rocq-core} should use coq from the scope
+Date: Wed, 09 Sep 2026 06:30:54 +0000
+Message-ID: <561336.c5597097103@nixpkgs.nixlore.dev>
+In-Reply-To: <561336@nixpkgs.nixlore.dev>
+References: <561336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561503#pullrequestreview-5150534093
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561336#issuecomment-5597097103
+X-GitHub-Login: leana8959
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lonerOrz <lonerOrz@users.noreply.github.com>
+For future coqPackages implementation / documentation questions and contributions, is there a place I can communicate with coqPackages maintainers, by the way? Thanks.
