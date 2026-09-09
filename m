@@ -1,51 +1,48 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.connio: migrate to pyproject
-Date: Wed, 09 Sep 2026 11:41:12 +0000
-Message-ID: <561575.patch.26f454a198fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.connio: modernize
+Date: Wed, 09 Sep 2026 11:41:13 +0000
+Message-ID: <561575.patch.0e3655e98381@nixpkgs.nixlore.dev>
 In-Reply-To: <561575@nixpkgs.nixlore.dev>
 References: <561575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561575/commits/26f454a198fd5ad3c5bd234478a100443e8efb26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561575/commits/0e3655e98381580dc4c33108eb0be4a461350550
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/515974
 ---
- pkgs/development/python-modules/connio/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/connio/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/connio/default.nix b/pkgs/development/python-modules/connio/default.nix
-index 3b0d5a2b65a5..e9fd5f353a6d 100644
+index e9fd5f353a6d..be94e342bea0 100644
 --- a/pkgs/development/python-modules/connio/default.nix
 +++ b/pkgs/development/python-modules/connio/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-   serialio,
+@@ -7,15 +7,17 @@
    sockio,
  }:
-@@ -9,7 +10,7 @@
- buildPythonPackage rec {
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "connio";
    version = "0.2.0";
--  format = "setuptools";
-+  pyproject = true;
+   pyproject = true;
  
++  __structuredAttrs = true;
++
    src = fetchFromGitHub {
      owner = "tiagocoutinho";
-@@ -18,7 +19,9 @@ buildPythonPackage rec {
+     repo = "connio";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-fPM7Ya69t0jpZhKM2MTk6BwjvoW3a8SV3k000LB9Ypo=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     serialio
-     sockio
-   ];
+@@ -37,4 +39,4 @@ buildPythonPackage rec {
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
