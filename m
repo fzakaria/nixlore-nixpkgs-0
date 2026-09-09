@@ -1,17 +1,24 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2026-09-03 -> 2026-09-04
-Date: Wed, 09 Sep 2026 17:49:58 +0000
-Message-ID: <561637.r5157940847@nixpkgs.nixlore.dev>
-In-Reply-To: <561637@nixpkgs.nixlore.dev>
-References: <561637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 155.0-1 -> 155.0.1-1
+Date: Wed, 09 Sep 2026 17:50:57 +0000
+Message-ID: <561680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561637#pullrequestreview-5157940847
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561680
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #560494.
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561680
+base-commit: 104a7c61006cd22d11c0379663afee90c62273ab
