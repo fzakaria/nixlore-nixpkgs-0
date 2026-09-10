@@ -1,48 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] music-assistant: skip failing test on aarch64-linux
-Date: Thu, 10 Sep 2026 06:26:37 +0000
-Message-ID: <561825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] music-assistant: skip failing test on aarch64-linux
+Date: Thu, 10 Sep 2026 06:26:38 +0000
+Message-ID: <561825.patch.9d6fe22b5598@nixpkgs.nixlore.dev>
+In-Reply-To: <561825@nixpkgs.nixlore.dev>
+References: <561825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561825/commits/9d6fe22b559849c646cb0140b127dd6ac9fe5023
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561825
-base-commit: 1e951f6f62c6f480366a6d4ce6544b5aed7b5650
+ pkgs/by-name/mu/music-assistant/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/mu/music-assistant/package.nix b/pkgs/by-name/mu/music-assistant/package.nix
+index f588e525b18f..d0815bb8a239 100644
+--- a/pkgs/by-name/mu/music-assistant/package.nix
++++ b/pkgs/by-name/mu/music-assistant/package.nix
+@@ -241,6 +241,7 @@ pythonPackages.buildPythonApplication (finalAttrs: {
+   disabledTests = lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+     # RuntimeError: failed to initialize QNNPACK
+     "test_beat_detection"
++    "test_digital_silence_yields_finite_spectral_centroid"
+     "test_extended_analysis_fields"
+     "test_finalize_returns_audio_analysis_data"
+     "test_finalize_returns_none_on_early_exit"
