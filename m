@@ -1,40 +1,17 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release: drop darwin.linux-builder
-Date: Thu, 10 Sep 2026 05:41:46 +0000
-Message-ID: <561818.patch.342b4358b47d@nixpkgs.nixlore.dev>
-In-Reply-To: <561818@nixpkgs.nixlore.dev>
-References: <561818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyrus-imapd: 3.12.3 -> 3.12.4
+Date: Thu, 10 Sep 2026 05:41:50 +0000
+Message-ID: <561606.r5163154387@nixpkgs.nixlore.dev>
+In-Reply-To: <561606@nixpkgs.nixlore.dev>
+References: <561606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561818/commits/342b4358b47d17438dd554488c004c114b52e84d
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561606#pullrequestreview-5163154387
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It wouldn't eval anymore.  See the discussion on:
-https://github.com/NixOS/nixpkgs/pull/552774
----
- pkgs/top-level/release.nix | 2 --
- 1 file changed, 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index a6b22fba574e..d7112f3d536f 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -138,7 +138,6 @@ let
-             jobs.stdenv.aarch64-darwin
-             jobs.vim.aarch64-darwin
-             jobs.cachix.aarch64-darwin
--            jobs.darwin.linux-builder.aarch64-darwin
- 
-             # UI apps
-             # jobs.firefox-unwrapped.aarch64-darwin
-@@ -221,7 +220,6 @@ let
-         jobs.vim.aarch64-darwin
-         jobs.inkscape.aarch64-darwin
-         jobs.qt5.qtmultimedia.aarch64-darwin
--        jobs.darwin.linux-builder.aarch64-darwin
-         /*
-           jobs.tests.cc-wrapper.default.aarch64-darwin
-           jobs.tests.cc-wrapper.llvmPackages.clang.aarch64-darwin
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>
