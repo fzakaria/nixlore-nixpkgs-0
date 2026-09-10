@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kyverno: 1.19.0 -> 1.19.1
-Date: Thu, 10 Sep 2026 11:21:51 +0000
-Message-ID: <561839.c5617866175@nixpkgs.nixlore.dev>
-In-Reply-To: <561839@nixpkgs.nixlore.dev>
-References: <561839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: skip failing test on aarch64-linux
+Date: Thu, 10 Sep 2026 11:25:00 +0000
+Message-ID: <561825.c5617901362@nixpkgs.nixlore.dev>
+In-Reply-To: <561825@nixpkgs.nixlore.dev>
+References: <561825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561839#issuecomment-5617866175
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561825#issuecomment-5617901362
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@LorenzBischof wants to merge this PR.
+@emilylange greetings, please elaborate on 
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: LorenzBischof is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: LorenzBischof is a maintainer of all touched packages on the master branch.
+ "fill out the pull request template properly,"
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+also on "a buddy of yours who has nothing to do with this" ?
+
+I am also going to use "not cool" card there, we all just doing our best.
