@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autobrr: drop unused typescript
-Date: Thu, 10 Sep 2026 20:37:18 +0000
-Message-ID: <560532.merged.1789072638@nixpkgs.nixlore.dev>
-In-Reply-To: <560532@nixpkgs.nixlore.dev>
-References: <560532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: 2.4.1 -> 2.4.3
+Date: Thu, 10 Sep 2026 20:55:24 +0000
+Message-ID: <560401.closed.1789073724@nixpkgs.nixlore.dev>
+In-Reply-To: <560401@nixpkgs.nixlore.dev>
+References: <560401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560532
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560401
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97406947793ce3dc712f363cdf5ed038b698ff3a.
+Closed without merging.
