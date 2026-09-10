@@ -1,35 +1,36 @@
 From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] tcpcrypt: adjust CC flags to circumvent typecast bug
-Date: Thu, 10 Sep 2026 12:35:28 +0000
-Message-ID: <561903.patch.2da8abdabb70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/tcpcrypt: add group for system user
+Date: Thu, 10 Sep 2026 12:35:29 +0000
+Message-ID: <561903.patch.08eff957e7ee@nixpkgs.nixlore.dev>
 In-Reply-To: <561903@nixpkgs.nixlore.dev>
 References: <561903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561903/commits/2da8abdabb7078c4b3fe58cc0eee23e223f211da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561903/commits/08eff957e7ee14d6134062ac77da04e0b55cecd8
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tc/tcpcrypt/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ nixos/modules/services/networking/tcpcrypt.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/tc/tcpcrypt/package.nix b/pkgs/by-name/tc/tcpcrypt/package.nix
-index 3508dbc4f78b..810c63115c7a 100644
---- a/pkgs/by-name/tc/tcpcrypt/package.nix
-+++ b/pkgs/by-name/tc/tcpcrypt/package.nix
-@@ -41,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
-     libnetfilter_queue
-   ];
+diff --git a/nixos/modules/services/networking/tcpcrypt.nix b/nixos/modules/services/networking/tcpcrypt.nix
+index 374255fec55a..73662eb51143 100644
+--- a/nixos/modules/services/networking/tcpcrypt.nix
++++ b/nixos/modules/services/networking/tcpcrypt.nix
+@@ -37,9 +37,13 @@ in
  
-+  # https://github.com/sorbo/tcpcrypt/blob/b2673e88570d3370e6b37698f58d5ee9bb116d8d/user/src/checksum.c#L64
-+  #
-+  # in_cksum() casts a `struct tcp_ph` through `unsigned short *`, so with
-+  # strict aliasing and optimization enabled, GCC breaks the program.
-+  env.CFLAGS = "-O2 -fno-strict-aliasing";
+     users.users.tcpcryptd = {
+       uid = config.ids.uids.tcpcryptd;
++      group = "tcpcryptd";
++      isSystemUser = true;
+       description = "tcpcrypt daemon user";
+     };
+ 
++    users.groups.tcpcryptd = { };
 +
-   enableParallelBuilding = true;
+     systemd.services.tcpcrypt = {
+       description = "tcpcrypt";
  
-   meta = {
