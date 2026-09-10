@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pesde: 0.7.3 -> 0.7.4, adopt
-Date: Thu, 10 Sep 2026 22:30:43 +0000
-Message-ID: <561707.merged.1789079443@nixpkgs.nixlore.dev>
-In-Reply-To: <561707@nixpkgs.nixlore.dev>
-References: <561707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/komodo-periphery: add docker to the path
+Date: Thu, 10 Sep 2026 22:31:34 +0000
+Message-ID: <561629.closed.1789079494@nixpkgs.nixlore.dev>
+In-Reply-To: <561629@nixpkgs.nixlore.dev>
+References: <561629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561707
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561629
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 61f0fc306e3ea54044c49e35515933fa9bbd588f.
+Closed without merging.
