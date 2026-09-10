@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyzig: init at 2026_03_26
-Date: Thu, 10 Sep 2026 13:19:27 +0000
-Message-ID: <561640.merged.1789046367@nixpkgs.nixlore.dev>
-In-Reply-To: <561640@nixpkgs.nixlore.dev>
-References: <561640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mhcgnomes: 3.39.0 -> 3.64.2
+Date: Thu, 10 Sep 2026 13:22:26 +0000
+Message-ID: <561891.merged.1789046546@nixpkgs.nixlore.dev>
+In-Reply-To: <561891@nixpkgs.nixlore.dev>
+References: <561891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561640
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561891
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b370f0490f09843af48bd36900068cb38682050.
+Merged into master as 694a55a21df27b6f6dcefc854dae1e714b385be8.
