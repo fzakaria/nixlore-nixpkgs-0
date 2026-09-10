@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/16] vimPlugins.neotest-java: 0.38.3 -> 0.38.4
-Date: Thu, 10 Sep 2026 10:55:43 +0000
-Message-ID: <561882.patch.c38ac784ee9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/16] vimPlugins.oklch-color-picker-nvim: 5.0.2 -> 5.0.5
+Date: Thu, 10 Sep 2026 10:55:44 +0000
+Message-ID: <561882.patch.16c3caef1c68@nixpkgs.nixlore.dev>
 In-Reply-To: <561882@nixpkgs.nixlore.dev>
 References: <561882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561882/commits/c38ac784ee9db1d106b27102ef523c9fcd44f956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561882/commits/16c3caef1c6884edfa257c42b80d0d1ae2421d49
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 49347d383063..7cf12a248f80 100644
+index 7cf12a248f80..665abcbd7942 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -11668,12 +11668,12 @@ final: prev: {
+@@ -14461,12 +14461,12 @@ final: prev: {
  
-   neotest-java = buildVimPlugin {
-     pname = "neotest-java";
--    version = "0.38.3";
-+    version = "0.38.4";
+   oklch-color-picker-nvim = buildVimPlugin {
+     pname = "oklch-color-picker.nvim";
+-    version = "5.0.2";
++    version = "5.0.5";
      src = fetchFromGitHub {
-       owner = "rcasia";
-       repo = "neotest-java";
--      tag = "v0.38.3";
--      hash = "sha256-EV2NbpIlGtYS8YvGIlhyuSCzu4b13skfBeXZd/cVqQg=";
-+      tag = "v0.38.4";
-+      hash = "sha256-yXS54cs+Q+zJ4rUMbhwgRTMLNZUptfVWusj2muumyIo=";
+       owner = "eero-lehtinen";
+       repo = "oklch-color-picker.nvim";
+-      tag = "v5.0.2";
+-      hash = "sha256-cFCA/4xoY/P0h4aL2y6ZVdWiizhz1aRplE6RaQoxeYY=";
++      tag = "v5.0.5";
++      hash = "sha256-VWVVD1/ZcGSjABqkCSc6tPjbet1K/WnlY3NJMEBw/kA=";
      };
-     meta.homepage = "https://github.com/rcasia/neotest-java/";
+     meta.homepage = "https://github.com/eero-lehtinen/oklch-color-picker.nvim/";
      meta.license = getLicenseFromSpdxId "MIT";
