@@ -1,13 +1,13 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OpenFGA Improper Policy Enforcement
-Date: Wed, 09 Sep 2026 00:14:35 +0000
-Message-ID: <488033.closed.1788912875@nixpkgs.nixlore.dev>
-In-Reply-To: <488033@nixpkgs.nixlore.dev>
-References: <488033@nixpkgs.nixlore.dev>
+Subject: Re: Libsoup: libsoup: arbitrary code execution via stack-based buffer overflow in ntlm authentication
+Date: Thu, 10 Sep 2026 18:09:28 +0000
+Message-ID: <487561.closed.1789063768@nixpkgs.nixlore.dev>
+In-Reply-To: <487561@nixpkgs.nixlore.dev>
+References: <487561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/488033
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/487561
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
