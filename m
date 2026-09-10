@@ -1,30 +1,49 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] weylus: unstable-2025-10-08 -> unstable-2026-2-16
-Date: Thu, 10 Sep 2026 01:23:35 +0000
-Message-ID: <561775.c5611245696@nixpkgs.nixlore.dev>
-In-Reply-To: <561775@nixpkgs.nixlore.dev>
-References: <561775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [26.05] Backport legendsviewer-next
+Date: Thu, 10 Sep 2026 01:24:31 +0000
+Message-ID: <561778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561775#issuecomment-5611245696
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561778
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Backport of legendsviewer-next to stable 26.05
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+## Things done
 
-Command: `nixpkgs-review pr 561775`
-Commit: [`6007889f40bdf375f66056642db1631c330018be`](https://github.com/NixOS/nixpkgs/commit/6007889f40bdf375f66056642db1631c330018be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6007889f40bdf375f66056642db1631c330018be..pull/561775/head))
-Merge: [`475acb6be8b55f83c692e72d27506102d65ee859`](https://github.com/NixOS/nixpkgs/commit/475acb6be8b55f83c692e72d27506102d65ee859)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @ZainKergaye (62440012)
-Logs: https://github.com/ZainKergaye/nixpkgs-review-gha/actions/runs/34424715112/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- weylus
+GitHub: https://github.com/NixOS/nixpkgs/pull/561778
+base-commit: 3cab78fc1baa66320c23f55f1f0c8153155be888
