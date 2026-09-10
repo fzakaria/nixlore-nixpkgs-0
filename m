@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Open5GS SMF n4-build.c smf_n4_build_qos_flow_to_modify_list denial of service
-Date: Wed, 09 Sep 2026 22:26:31 +0000
-Message-ID: <519101.closed.1788992791@nixpkgs.nixlore.dev>
-In-Reply-To: <519101@nixpkgs.nixlore.dev>
-References: <519101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] audiomoth-{config, live, flash}: init at {1.12.2, 1.1.3, 1.7.1}
+Date: Thu, 10 Sep 2026 21:05:44 +0000
+Message-ID: <519152.closed.1789074344@nixpkgs.nixlore.dev>
+In-Reply-To: <519152@nixpkgs.nixlore.dev>
+References: <519152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/519101
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/519152
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
