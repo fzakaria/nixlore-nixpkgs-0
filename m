@@ -1,223 +1,53 @@
-From: "Lukas Wurzinger" <lukas@wrz.one>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib/cli: add listRepr to toCommandLineGNU
-Date: Thu, 10 Sep 2026 14:46:09 +0000
-Message-ID: <561936.patch.5de79c60fc5d@nixpkgs.nixlore.dev>
-In-Reply-To: <561936@nixpkgs.nixlore.dev>
-References: <561936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] automake: 1.18.1 -> 1.19
+Date: Thu, 10 Sep 2026 14:47:42 +0000
+Message-ID: <561937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561936/commits/5de79c60fc5d03bf03650d807cf6a21a27657f67
-X-GitHub-Login: lukaswrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561937
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/cli.nix        | 82 +++++++++++++++++++++++++++++++++++++++++-----
- lib/tests/misc.nix | 52 ++++++++++++++++++-----------
- 2 files changed, 106 insertions(+), 28 deletions(-)
+https://lists.gnu.org/archive/html/info-gnu/2026-09/msg00000.html
 
-diff --git a/lib/cli.nix b/lib/cli.nix
-index 61342dff0ccc..0d40f1744280 100644
---- a/lib/cli.nix
-+++ b/lib/cli.nix
-@@ -187,6 +187,20 @@ rec {
- 
-     `toCommandLineGNU` returns a list of string arguments.
- 
-+    # Type
-+
-+    ```
-+    toCommandLineGNU ::
-+      {
-+        isLong :: String -> Bool,
-+        explicitBool :: Bool,
-+        formatArg :: Any -> String,
-+        listRepr :: String -> "repeat" | "join" | "spread",
-+        formatList :: [Any] -> String,
-+        splitList :: String -> [Any] -> [[Any]],
-+      } -> [String]
-+    ```
-+
-     # Inputs
- 
-     `options`
-@@ -195,7 +209,7 @@ rec {
- 
-     `attrs`
- 
--    : The attributes to transform into arguments.
-+    : The attributes to convert into arguments.
- 
-     ## Options
- 
-@@ -211,20 +225,66 @@ rec {
- 
-     : A function that turns the option argument into a string.
- 
-+    `listRepr`:
-+
-+    : A function that takes the option name and returns the list representation:
-+
-+      - `"repeat"`:
-+        Repeats the option with different values, e.g.:
-+        `--option=foo --option=bar --option=baz`.
-+      - `"join"`:
-+        Joins option arguments via `formatList`, e.g.: `--option=foo,bar,baz`.
-+      - `"spread"`:
-+        Outputs the option once and spreads the arguments after it, e.g.:
-+        `--option foo bar baz`.
-+        The behavior of this representation can be customized via the
-+        `splitList` function. `sep` is treated as if it were `null`.
-+
-+      Defaults to `_: "repeat"`.
-+      For further reference see `listRepr` in:
-+      [`lib.cli.toCommandLine`](#function-library-lib.cli.toCommandLine)
-+
-+    `formatList`
-+
-+    : Applied to top-level lists when `listRepr` is `"join"`. This function
-+      turns a list of option arguments into a string.
-+      Defaults to `list: join "," (map formatArg list)`.
-+
-+    `splitList`
-+
-+    : This function takes the option name and returns the function that will be
-+      applied to top-level lists when `listRepr` is `"spread"`. This function
-+      can be used to, for example, split the list into lists of 2 elements each
-+      if each use of the option only accepts 2 arguments.
-+      Defaults to `splitList ? _: list: [ list ]`.
-+      For further reference see `splitList` in:
-+      [`lib.cli.toCommandLine`](#function-library-lib.cli.toCommandLine)
-+
-     # Examples
- 
-     :::{.example}
-     ## `lib.cli.toCommandLineGNU` usage example
- 
-     ```nix
--    lib.cli.toCommandLineGNU {} {
-+    lib.cli.toCommandLineGNU { } {
-       v = true;
--      verbose = [true true false null];
-+      verbose = [
-+        true
-+        true
-+        false
-+        null
-+      ];
-       i = ".bak";
--      testsuite = ["unit" "integration"];
--      e = ["s/a/b/" "s/b/c/"];
-+      testsuite = [
-+        "unit"
-+        "integration"
-+      ];
-+      e = [
-+        "s/a/b/"
-+        "s/b/c/"
-+      ];
-       n = false;
--      data = builtins.toJSON {id = 0;};
-+      data = builtins.toJSON { id = 0; };
-     }
-     => [
-       "--data={\"id\":0}"
-@@ -238,7 +298,6 @@ rec {
-       "--verbose"
-     ]
-     ```
--
-     :::
-   */
-   toCommandLineGNU =
-@@ -246,12 +305,19 @@ rec {
-       isLong ? optionName: stringLength optionName > 1,
-       explicitBool ? false,
-       formatArg ? mkValueString,
-+      listRepr ? _: "repeat",
-+      formatList ? list: join "," (map formatArg list),
-+      splitList ? _: list: [ list ],
-     }:
-     let
-       optionFormat = optionName: {
-         option = if isLong optionName then "--${optionName}" else "-${optionName}";
-         sep = if isLong optionName then "=" else "";
--        inherit explicitBool formatArg;
-+        formatArg =
-+          value: if listRepr optionName == "join" && isList value then formatList value else formatArg value;
-+        listRepr = listRepr optionName;
-+        splitList = splitList optionName;
-+        inherit explicitBool;
-       };
-     in
-     toCommandLine optionFormat;
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index a38804a0113f..7810c35fe2cf 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -3454,32 +3454,44 @@ runTests {
-   };
- 
-   testToCommandLineGNU = {
--    expr = cli.toCommandLineGNU { } {
--      v = true;
--      verbose = [
--        true
--        true
--        false
--        null
--      ];
--      i = ".bak";
--      testsuite = [
--        "unit"
--        "integration"
--      ];
--      e = [
--        "s/a/b/"
--        "s/b/c/"
--      ];
--      n = false;
--      data = builtins.toJSON { id = 0; };
--    };
-+    expr =
-+      cli.toCommandLineGNU
-+        {
-+          listRepr = optionName: if optionName == "tags" then "join" else "repeat";
-+        }
-+        {
-+          v = true;
-+          verbose = [
-+            true
-+            true
-+            false
-+            null
-+          ];
-+          i = ".bak";
-+          testsuite = [
-+            "unit"
-+            "integration"
-+          ];
-+          e = [
-+            "s/a/b/"
-+            "s/b/c/"
-+          ];
-+          n = false;
-+          data = builtins.toJSON {
-+            id = 0;
-+          };
-+          tags = [
-+            "foo"
-+            "bar"
-+          ];
-+        };
- 
-     expected = [
-       "--data={\"id\":0}"
-       "-es/a/b/"
-       "-es/b/c/"
-       "-i.bak"
-+      "--tags=foo,bar"
-       "--testsuite=unit"
-       "--testsuite=integration"
-       "-v"
+i don't expect breakage, but i'm kicking some test builds of a few downstream packages anyway on x86_64-linux. a bit of testing on aarch64-darwin would probably be good pre-merge, too; automake updates have broken darwin stdenvs before. (i suppose there is also a chance of breakage for packages which explicitly accept only the 1.18 API version, since the version is part of the outputs. im not sure how likely that is to be a problem.)
+
+also, the first commit moves around the automake derivations a little bit. see the commit message and first three comments below for context.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561937
+base-commit: 29e50316822ceb0c080c9610885ba24f26c0fad0
