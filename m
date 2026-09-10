@@ -1,47 +1,77 @@
-From: "Rucadi" <Rucadi@users.noreply.github.com>
+From: "rucadi" <ruben.cano96@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] activemq-cpp: init at 3.9.5
-Date: Thu, 10 Sep 2026 15:07:24 +0000
-Message-ID: <561940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] activemq-cpp: init at 3.9.5
+Date: Thu, 10 Sep 2026 15:07:25 +0000
+Message-ID: <561940.patch.e06fdc5854c3@nixpkgs.nixlore.dev>
+In-Reply-To: <561940@nixpkgs.nixlore.dev>
+References: <561940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561940/commits/e06fdc5854c3c269381068a897958c92ed55e399
 X-GitHub-Login: Rucadi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561940
-base-commit: 9dd255965c00fe430e238308bdd7a61b602acda9
+ pkgs/by-name/ac/activemq-cpp/package.nix | 52 ++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/ac/activemq-cpp/package.nix
+
+diff --git a/pkgs/by-name/ac/activemq-cpp/package.nix b/pkgs/by-name/ac/activemq-cpp/package.nix
+new file mode 100644
+index 000000000000..6f4094a002f2
+--- /dev/null
++++ b/pkgs/by-name/ac/activemq-cpp/package.nix
+@@ -0,0 +1,52 @@
++{
++  stdenv,
++  lib,
++  fetchurl,
++  autoconf,
++  automake,
++  libtool,
++  pkg-config,
++  boost,
++  libuuid,
++  apr,
++  openssl,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "activemq-cpp";
++  version = "3.9.5";
++
++  src = fetchurl {
++    url = "mirror://apache/activemq/activemq-cpp/${finalAttrs.version}/activemq-cpp-library-${finalAttrs.version}-src.tar.gz";
++    hash = "sha256-WFgQbyG7VB1aOUeQZzGiGHsA3JGHD6TgKGagPpi+opI=";
++  };
++
++  buildInputs = [
++    boost
++    libuuid
++    apr
++    openssl
++  ];
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    libtool
++    pkg-config
++  ];
++
++  postInstall = ''
++    ln -s $out/include/activemq-cpp-${finalAttrs.version}/* $out/include/
++  '';
++
++  meta = {
++    homepage = "https://activemq.apache.org/";
++    description = "ActiveMQ CPP is a messaging library that can use multiple protocols to talk to a MOM (e.g. ActiveMQ).";
++    license = lib.licenses.asl20;
++    mainProgram = "activemqcpp-config";
++    maintainers = [ lib.maintainers.rucadi ];
++    platforms = lib.platforms.unix;
++  };
++
++  strictDeps = true;
++  __structuredAttrs = true;
++})
