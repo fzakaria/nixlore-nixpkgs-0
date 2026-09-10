@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "martinalpuente" <martinalpuente@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-vb: 0-unstable-2026-07-29 -> 0-unstable-2026-08-23
-Date: Thu, 10 Sep 2026 17:38:51 +0000
-Message-ID: <561960.patch.9cba65040098@nixpkgs.nixlore.dev>
-In-Reply-To: <561960@nixpkgs.nixlore.dev>
-References: <561960@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cobra-cli: fix changelog url
+Date: Thu, 10 Sep 2026 17:38:57 +0000
+Message-ID: <561961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561960/commits/9cba65040098b4a1d9c64299463321b9dd8722c6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561961
+X-GitHub-Login: martinalpuente
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+changelog url returned 404, previous url lacked the v prefix of the version so I added it to the url to match the actual changelog url
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix
-index 8b6052e8ba0a..4bcdb8c68117 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-vb.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-vb";
--  version = "0-unstable-2026-07-29";
-+  version = "0-unstable-2026-08-23";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-vb-libretro";
--    rev = "3f53a40bf8aa18777514fd4b220960427e312a3f";
--    hash = "sha256-mIgLMgJnoGmlWSS6Z4x5GfJGV5fZxqFtLT5BdI+rgaI=";
-+    rev = "83ed42608601fb7b01d41e4f8fb2007a37b8c84e";
-+    hash = "sha256-ctjoQHdrZdb0QVxEpcsfhbqYrNp5R8oaC6xNrYxBG7g=";
-   };
- 
-   makefile = "Makefile";
+related to #514132
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561961
+base-commit: 7de9926b004901f172e4fc5a1ea72da556267c3b
