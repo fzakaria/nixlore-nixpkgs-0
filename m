@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.2-unstable-2026-08-25 -> 1.0.0-alpha.3-unstable-2026-09-09
-Date: Thu, 10 Sep 2026 10:22:35 +0000
-Message-ID: <561747.c5617084412@nixpkgs.nixlore.dev>
-In-Reply-To: <561747@nixpkgs.nixlore.dev>
-References: <561747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] chromium,chromedriver: 152.0.7977.82 -> 153.0.8010.36
+Date: Thu, 10 Sep 2026 10:25:29 +0000
+Message-ID: <561824.merged.1789035929@nixpkgs.nixlore.dev>
+In-Reply-To: <561824@nixpkgs.nixlore.dev>
+References: <561824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561747#issuecomment-5617084412
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561824
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 6b8a6a3e099fbdc99458adab3034469440302b81.
