@@ -1,50 +1,49 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cadabra2: fix build
-Date: Thu, 10 Sep 2026 16:23:38 +0000
-Message-ID: <561948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cadabra2: fix build
+Date: Thu, 10 Sep 2026 16:23:39 +0000
+Message-ID: <561948.patch.c4f848b9ec95@nixpkgs.nixlore.dev>
+In-Reply-To: <561948@nixpkgs.nixlore.dev>
+References: <561948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561948/commits/c4f848b9ec9535dd7b00299619e03f42c048ea80
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra error log: https://hydra.nixos.org/build/344945890
-
-The compilation fails because the bundled microtex submodule's Cairo backend uses FcFreeTypeQuery without explicitly including Fontconfig's FreeType header. Recent Fontconfig and toolchain updates no longer provide this via transitive inclusion.
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561948
-base-commit: e57d6d63d25673562025f89f9a5c2b6b4b5796ea
+ pkgs/by-name/ca/cadabra2/package.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/by-name/ca/cadabra2/package.nix b/pkgs/by-name/ca/cadabra2/package.nix
+index d083edc8de9d..09f0411f9d7d 100644
+--- a/pkgs/by-name/ca/cadabra2/package.nix
++++ b/pkgs/by-name/ca/cadabra2/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch2,
+ 
+   cmake,
+   pkg-config,
+@@ -51,6 +52,18 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-Pbk9SmJ64CZ+yxMj53JpxULBQye2ETDi8xNKw38cC9k=";
+   };
+ 
++  patches = [
++    # Backport a MicroTeX fix for fontconfig >= 2.18.
++    # Remove once cadabra2 updates its MicroTeX submodule to 7944eb4 or later.
++    (fetchpatch2 {
++      name = "microtex-fix-recent-fontconfig-build.patch";
++      url = "https://github.com/kpeeters/MicroTeX/commit/7944eb496dec1b7ff8af4c13e0cfee279eea30b8.patch?full_index=1";
++      extraPrefix = "submodules/microtex/";
++      stripLen = 1;
++      hash = "sha256-mobQF8uZGF1bdddYoyAxrZ4XhbMwUuK8kLwjmVrZZh0=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail 'MESSAGE(FATAL_ERROR "Building with -DPACKAGING_MODE=ON also requires -DCMAKE_INSTALL_PREFIX=/usr")' ""
