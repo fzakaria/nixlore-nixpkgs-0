@@ -1,47 +1,53 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] kdePackages: Plasma 6.7.5 -> 6.8
-Date: Thu, 10 Sep 2026 17:07:32 +0000
-Message-ID: <561955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] kdePackages.kquickimageedit: 0.6.1 -> 0.7.0.1
+Date: Thu, 10 Sep 2026 17:07:33 +0000
+Message-ID: <561955.patch.17f06ca2804d@nixpkgs.nixlore.dev>
+In-Reply-To: <561955@nixpkgs.nixlore.dev>
+References: <561955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561955/commits/17f06ca2804d654311f1a3e144406a2257857792
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561955
-base-commit: 396d2754c3f77acc1abfc96f717d6040ace069bd
+ pkgs/development/libraries/kquickimageedit/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/kquickimageedit/default.nix b/pkgs/development/libraries/kquickimageedit/default.nix
+index 561d4cd3d357..2db1b21b8712 100644
+--- a/pkgs/development/libraries/kquickimageedit/default.nix
++++ b/pkgs/development/libraries/kquickimageedit/default.nix
+@@ -6,19 +6,20 @@
+   kdePackages,
+   qtbase,
+   qtdeclarative,
++  libhwy,
+   opencv,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kquickimageeditor";
+-  version = "0.6.1";
++  version = "0.7.0.1";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     owner = "libraries";
+     repo = "kquickimageeditor";
+     rev = "v${version}";
+-    sha256 = "sha256-MluY8nkMtg1uLAStDZFDxyJoeDrcp3smZ4U5IG5sXMk=";
++    sha256 = "sha256-xNMXEVU/fflaHbDSgTwsj1QcH77CUFCgPJI5f60TEEg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -29,6 +30,7 @@ stdenv.mkDerivation rec {
+     kdePackages.kirigami
+     qtbase
+     qtdeclarative
++    libhwy
+     (opencv.override {
+       enableCuda = false; # fails to compile, disabled in case someone sets config.cudaSupport
+       enabledModules = [
