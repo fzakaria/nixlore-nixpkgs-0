@@ -1,44 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gluonts: 0.16.3 -> 0.17.0
-Date: Thu, 10 Sep 2026 13:01:21 +0000
-Message-ID: <561896.c5619090580@nixpkgs.nixlore.dev>
-In-Reply-To: <561896@nixpkgs.nixlore.dev>
-References: <561896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: prefer upstream executable name
+Date: Thu, 10 Sep 2026 13:01:30 +0000
+Message-ID: <561757.r5167392918@nixpkgs.nixlore.dev>
+In-Reply-To: <561757@nixpkgs.nixlore.dev>
+References: <561757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561896#issuecomment-5619090580
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561757#pullrequestreview-5167392918
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changes requested.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+~~In light of the desktop entry next update preferring `tauon`, I think it would be better to not change `mainProgram` (for only a single version).
+It _really_ shouldn't matter, but no reason to break anyone doing things wrong twice unnecessarily.~~
 
-Command: `nixpkgs-review pr 561896`
-Commit: `90cdc4ad06fefc622be0b13fd31e2fbf771b17a9`
+I'll swap/remove the symlink next update if necessary, so that part of the patch should be fine for now.
 
----
-### `x86_64-linux`
+~~Might be best to edit the PR/commit name again too, to something more directly about fixing the desktop entry again, but up to you tbh.~~
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.gluonts
-- python314Packages.gluonts
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.gluonts
-- python314Packages.gluonts
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.gluonts
-- python314Packages.gluonts
+Sorry for the back and forth :(
