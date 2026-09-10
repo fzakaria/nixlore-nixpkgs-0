@@ -1,53 +1,50 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "es-sai-fi" <es-sai-fi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rayfish: init at 0.5.21
-Date: Thu, 10 Sep 2026 04:05:07 +0000
-Message-ID: <561773.c5612818504@nixpkgs.nixlore.dev>
-In-Reply-To: <561773@nixpkgs.nixlore.dev>
-References: <561773@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] seedfiles: init at 1.7.2
+Date: Thu, 10 Sep 2026 04:16:57 +0000
+Message-ID: <561807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561773#issuecomment-5612818504
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561807
+X-GitHub-Login: es-sai-fi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#561773](https://github.com/NixOS/nixpkgs/pull/561773)
+https://codeberg.org/Gardenhouse/seedfiles
+A portable drop-in reimplementation of systemd-tmpfiles.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+## Things done
 
-Command: `nixpkgs-review pr 561773`
-Commit: [`2bf33b46c4542ded7e510f00aa821c5946d5408d`](https://github.com/NixOS/nixpkgs/commit/2bf33b46c4542ded7e510f00aa821c5946d5408d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2bf33b46c4542ded7e510f00aa821c5946d5408d..pull/561773/head))
-Merge: [`a357367683d6cac5d9c3eeb229fa76e90a4b87f3`](https://github.com/NixOS/nixpkgs/commit/a357367683d6cac5d9c3eeb229fa76e90a4b87f3)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/34432357763/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rayfish
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rayfish
-
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561773`
-Commit: `2bf33b46c4542ded7e510f00aa821c5946d5408d`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rayfish
+GitHub: https://github.com/NixOS/nixpkgs/pull/561807
+base-commit: 3636be256612484fbe819a104f92de29c0aa978b
