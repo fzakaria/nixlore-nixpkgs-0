@@ -1,17 +1,15 @@
-From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: prefer upstream executable name
-Date: Thu, 10 Sep 2026 00:05:52 +0000
-Message-ID: <561757.r5161170800@nixpkgs.nixlore.dev>
-In-Reply-To: <561757@nixpkgs.nixlore.dev>
-References: <561757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.actron-neo-api: 0.5.14 -> 0.5.16
+Date: Thu, 10 Sep 2026 00:08:04 +0000
+Message-ID: <561758.merged.1788998884@nixpkgs.nixlore.dev>
+In-Reply-To: <561758@nixpkgs.nixlore.dev>
+References: <561758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561757#pullrequestreview-5161170800
-X-GitHub-Login: alfarelcynthesis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561758
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-See above comment - I think we should prefer the upstream executable name.
+Merged into master as cf5e399729f6d050b1213d35ec966dbe1bda3396.
