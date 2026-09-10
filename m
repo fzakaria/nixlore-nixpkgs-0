@@ -1,30 +1,50 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyrus-imapd: 3.12.3 -> 3.12.4
-Date: Thu, 10 Sep 2026 05:51:19 +0000
-Message-ID: <561606.c5613844341@nixpkgs.nixlore.dev>
-In-Reply-To: <561606@nixpkgs.nixlore.dev>
-References: <561606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.266 -> 2.1.267
+Date: Thu, 10 Sep 2026 05:51:40 +0000
+Message-ID: <561819.c5613847122@nixpkgs.nixlore.dev>
+In-Reply-To: <561819@nixpkgs.nixlore.dev>
+References: <561819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561606#issuecomment-5613844341
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561819#issuecomment-5613847122
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Moraxyc wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 561819`
+Commit: [`d5e0fb96f467074a5b59ce6a749c092eb058c343`](https://github.com/NixOS/nixpkgs/commit/d5e0fb96f467074a5b59ce6a749c092eb058c343) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d5e0fb96f467074a5b59ce6a749c092eb058c343..pull/561819/head))
+Merge: [`aa3c79fb91a2e172121f8b0bed319b894b8b1501`](https://github.com/NixOS/nixpkgs/commit/aa3c79fb91a2e172121f8b0bed319b894b8b1501)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/34442365071/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
