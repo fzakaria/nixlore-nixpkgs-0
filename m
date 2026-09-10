@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gexiv2*: add explicit version suffix to attr, enable structuredAttrs and strictDeps
-Date: Thu, 10 Sep 2026 01:18:21 +0000
-Message-ID: <559679.merged.1789003101@nixpkgs.nixlore.dev>
-In-Reply-To: <559679@nixpkgs.nixlore.dev>
-References: <559679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-shell: 1.5.3 -> 1.6.1
+Date: Thu, 10 Sep 2026 08:05:57 +0000
+Message-ID: <559755.merged.1789027557@nixpkgs.nixlore.dev>
+In-Reply-To: <559755@nixpkgs.nixlore.dev>
+References: <559755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559679
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559755
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a401fe8a11124b5b225782d0e6dc91cc076bd77b.
+Merged into master as 3dc54db9fe63a53612c1cf51937e9cb6580c9f2f.
