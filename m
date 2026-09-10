@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [backport staging-26.05] openexr: 3.4.11 -> 3.4.15
-Date: Thu, 10 Sep 2026 06:10:36 +0000
-Message-ID: <557549.merged.1789020636@nixpkgs.nixlore.dev>
-In-Reply-To: <557549@nixpkgs.nixlore.dev>
-References: <557549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] voxtype: add HIP variant
+Date: Thu, 10 Sep 2026 11:41:36 +0000
+Message-ID: <557139.rc3978663310@nixpkgs.nixlore.dev>
+In-Reply-To: <557139.patch.3bf333d7d465@nixpkgs.nixlore.dev>
+References: <557139@nixpkgs.nixlore.dev> <557139.patch.3bf333d7d465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557549
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#discussion_r3978663310
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as bc906146ad9530f68bc05f3b1c348c2e2e9820be.
+> diff --git a/pkgs/by-name/vo/voxtype-hip/package.nix b/pkgs/by-name/vo/voxtype-hip/package.nix
+> @@ -0,0 +1,6 @@
+> +{
+> +  voxtype,
+> +  ...
+
+```suggestion
+```
