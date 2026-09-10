@@ -1,53 +1,35 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tcpcrypt: fix bug, nixos/tcpcrypt: fix eval, nixos/tests/tcpcrypt: init
-Date: Thu, 10 Sep 2026 12:35:27 +0000
-Message-ID: <561903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tcpcrypt: adjust CC flags to circumvent typecast bug
+Date: Thu, 10 Sep 2026 12:35:28 +0000
+Message-ID: <561903.patch.2da8abdabb70@nixpkgs.nixlore.dev>
+In-Reply-To: <561903@nixpkgs.nixlore.dev>
+References: <561903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561903/commits/2da8abdabb7078c4b3fe58cc0eee23e223f211da
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compilation produced broken code
-
-Module didn't eval anymore after treating the `nogroup` default as an error.
-
-The test ensures that the software works as intended, with automatic encryption for two hosts running tcpcrypt and automatic defaulting back to plaintext when one part does not run tcpcrypt.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561903
-base-commit: a32f51b99bac34106a6053a1b8fdaac9e9cc4007
+ pkgs/by-name/tc/tcpcrypt/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/by-name/tc/tcpcrypt/package.nix b/pkgs/by-name/tc/tcpcrypt/package.nix
+index 3508dbc4f78b..810c63115c7a 100644
+--- a/pkgs/by-name/tc/tcpcrypt/package.nix
++++ b/pkgs/by-name/tc/tcpcrypt/package.nix
+@@ -41,6 +41,12 @@ stdenv.mkDerivation (finalAttrs: {
+     libnetfilter_queue
+   ];
+ 
++  # https://github.com/sorbo/tcpcrypt/blob/b2673e88570d3370e6b37698f58d5ee9bb116d8d/user/src/checksum.c#L64
++  #
++  # in_cksum() casts a `struct tcp_ph` through `unsigned short *`, so with
++  # strict aliasing and optimization enabled, GCC breaks the program.
++  env.CFLAGS = "-O2 -fno-strict-aliasing";
++
+   enableParallelBuilding = true;
+ 
+   meta = {
