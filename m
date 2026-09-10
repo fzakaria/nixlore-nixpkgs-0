@@ -1,61 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cbconvert{,-gui}: 1.1.0 -> 1.2.0
-Date: Thu, 10 Sep 2026 23:43:20 +0000
-Message-ID: <562028.patch.def1cd328319@nixpkgs.nixlore.dev>
-In-Reply-To: <562028@nixpkgs.nixlore.dev>
-References: <562028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hello-cpp: add license
+Date: Thu, 10 Sep 2026 23:43:28 +0000
+Message-ID: <562029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562028/commits/def1cd328319bcc3080dc93245adfb074cc7ea51
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562029
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cb/cbconvert/gui.nix     | 5 ++++-
- pkgs/by-name/cb/cbconvert/package.nix | 8 +++++---
- 2 files changed, 9 insertions(+), 4 deletions(-)
+Inherited from Nixpkgs' license.
 
-diff --git a/pkgs/by-name/cb/cbconvert/gui.nix b/pkgs/by-name/cb/cbconvert/gui.nix
-index eb14c439e305..47f6285be55c 100644
---- a/pkgs/by-name/cb/cbconvert/gui.nix
-+++ b/pkgs/by-name/cb/cbconvert/gui.nix
-@@ -23,7 +23,10 @@ buildGoModule (finalAttrs: {
-   ];
-   buildInputs = cbconvert.buildInputs ++ [ gtk3 ];
- 
--  vendorHash = "sha256-oMW5zfAw2VQSVaB+Z1pE51OtNIFr+PnRMM+oBYNLWxk=";
-+  env.GOWORK = "off";
-+
-+  proxyVendor = true;
-+  vendorHash = "sha256-jG8pQdY01MMCumNLBiHdgZ1pvp653WWaUCXD/gEuSpk=";
-   modRoot = "cmd/cbconvert-gui";
- 
-   ldflags = [
-diff --git a/pkgs/by-name/cb/cbconvert/package.nix b/pkgs/by-name/cb/cbconvert/package.nix
-index 6cdc7255a448..f19a6a1859b9 100644
---- a/pkgs/by-name/cb/cbconvert/package.nix
-+++ b/pkgs/by-name/cb/cbconvert/package.nix
-@@ -13,16 +13,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "cbconvert";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "gen2brain";
-     repo = "cbconvert";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-C2Eox6fpKS0fPB7KFgBn62HKbWYacSVMJK0CkT6+FBU=";
-+    hash = "sha256-fLAVX3AlHUp2jmb8AiFeqB4IhVcWxYk0tkjvwWiKwPc=";
-   };
- 
--  vendorHash = "sha256-uV8aIUKy9HQdZvR3k8CTTrHsh9TyBw21gFTdjR1XJlg=";
-+  env.GOWORK = "off";
-+
-+  vendorHash = "sha256-lR1ZbEDNjJ9+bl8ijdI5/ifC5uIB1rdbnXQh5D2T7NM=";
-   modRoot = "cmd/cbconvert";
- 
-   # The extlib tag forces the github.com/gen2brain/go-unarr module to use external libraries instead of bundled ones.
+Part of #43716.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562029
+base-commit: cc2cbc258fc73063cf74e3a22ba5beb873b012df
