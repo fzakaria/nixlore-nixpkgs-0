@@ -1,12 +1,12 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] vimPlugins.onedarkpro-nvim: 2.28.0-unstable-2026-08-17 -> 2.29.0
-Date: Thu, 10 Sep 2026 10:55:45 +0000
-Message-ID: <561882.patch.32b3f2200cdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] vimPlugins.project-nvim: 6.1.0-1 -> 6.2.0-1
+Date: Thu, 10 Sep 2026 10:55:46 +0000
+Message-ID: <561882.patch.5981484c572a@nixpkgs.nixlore.dev>
 In-Reply-To: <561882@nixpkgs.nixlore.dev>
 References: <561882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561882/commits/32b3f2200cdf994819eef128356eb7026f88c3fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561882/commits/5981484c572a695c3738757265e9e15f90bf2115
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,22 +17,22 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-index 665abcbd7942..a6a0272c6cb6 100644
+index a6a0272c6cb6..bbf00ee605e7 100644
 --- a/pkgs/applications/editors/vim/plugins/generated.nix
 +++ b/pkgs/applications/editors/vim/plugins/generated.nix
-@@ -14587,12 +14587,12 @@ final: prev: {
+@@ -15359,12 +15359,12 @@ final: prev: {
  
-   onedarkpro-nvim = buildVimPlugin {
-     pname = "onedarkpro.nvim";
--    version = "2.28.0-unstable-2026-08-17";
-+    version = "2.29.0";
+   project-nvim = buildVimPlugin {
+     pname = "project.nvim";
+-    version = "6.1.0-1";
++    version = "6.2.0-1";
      src = fetchFromGitHub {
-       owner = "olimorris";
-       repo = "onedarkpro.nvim";
--      rev = "ef009ae60769935a4eced9b3d545ae6013d3d271";
--      hash = "sha256-vjxemHkNBQ6boXLl63BULREuLb3K/k8P5nu14I49Syg=";
-+      tag = "v2.29.0";
-+      hash = "sha256-toBEmNxaNKdQRFyim6vl4YeR15ago5ZF4FFaT8FHh/k=";
+       owner = "DrKJeff16";
+       repo = "project.nvim";
+-      tag = "v6.1.0-1";
+-      hash = "sha256-DqgZIKrsszQTOmrsfnI5Ioqp7QZiT30nKz1rXG9/v5Q=";
++      tag = "v6.2.0-1";
++      hash = "sha256-IeihqzbJQ1sv9aZ0Kk0HzWSM4i00EUEXSIWFwuzuclk=";
      };
-     meta.homepage = "https://github.com/olimorris/onedarkpro.nvim/";
-     meta.license = getLicenseFromSpdxId "MIT";
+     meta.homepage = "https://github.com/DrKJeff16/project.nvim/";
+     meta.license = getLicenseFromSpdxId "Apache-2.0";
