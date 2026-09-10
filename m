@@ -1,132 +1,49 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages: update on 2026-09-10
-Date: Thu, 10 Sep 2026 10:57:37 +0000
-Message-ID: <561883.c5617576737@nixpkgs.nixlore.dev>
-In-Reply-To: <561883@nixpkgs.nixlore.dev>
-References: <561883@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] yaziPlugins: update on 2026-09-10
+Date: Thu, 10 Sep 2026 10:58:56 +0000
+Message-ID: <561884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561883#issuecomment-5617576737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561884
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Updates Yazi plugins for 2026-09-10.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review`
-Commit: `73133ce90eeec9a0fd8b7af4a53ebb8c6864fb89`
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- lua52Packages.rustaceanvim
-- lua53Packages.rustaceanvim
-- lua54Packages.rustaceanvim
-- lua55Packages.http
-- lua55Packages.luaossl
-- lua55Packages.rustaceanvim
-
-  :white_check_mark: 23 packages built:
-
-- knot-resolver-manager_6
-- knot-resolver_5
-- knot-resolver_6
-- lua51Packages.http
-- lua51Packages.lua-resty-openidc
-- lua51Packages.luaossl
-- lua51Packages.rustaceanvim
-- lua52Packages.http
-- lua52Packages.lua-resty-openidc
-- lua52Packages.luaossl
-- lua53Packages.http
-- lua53Packages.lua-resty-openidc
-- lua53Packages.luaossl
-- lua54Packages.http
-- lua54Packages.lua-resty-openidc
-- lua54Packages.luaossl
-- lua55Packages.lua-resty-openidc
-- luajitPackages.http
-- luajitPackages.lua-resty-openidc
-- luajitPackages.luaossl
-- luajitPackages.rustaceanvim
-- pinnacle
-- vimPlugins.rustaceanvim
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- lua52Packages.rustaceanvim
-- lua53Packages.rustaceanvim
-- lua54Packages.rustaceanvim
-- lua55Packages.http
-- lua55Packages.luaossl
-- lua55Packages.rustaceanvim
-
-  :white_check_mark: 22 packages built:
-
-- knot-resolver-manager_6
-- knot-resolver_5
-- knot-resolver_6
-- lua51Packages.http
-- lua51Packages.lua-resty-openidc
-- lua51Packages.luaossl
-- lua51Packages.rustaceanvim
-- lua52Packages.http
-- lua52Packages.lua-resty-openidc
-- lua52Packages.luaossl
-- lua53Packages.http
-- lua53Packages.lua-resty-openidc
-- lua53Packages.luaossl
-- lua54Packages.http
-- lua54Packages.lua-resty-openidc
-- lua54Packages.luaossl
-- lua55Packages.lua-resty-openidc
-- luajitPackages.http
-- luajitPackages.lua-resty-openidc
-- luajitPackages.luaossl
-- luajitPackages.rustaceanvim
-- vimPlugins.rustaceanvim
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 6 packages marked as broken and skipped:
-
-- lua52Packages.rustaceanvim
-- lua53Packages.rustaceanvim
-- lua54Packages.rustaceanvim
-- lua55Packages.http
-- lua55Packages.luaossl
-- lua55Packages.rustaceanvim
-
-  :white_check_mark: 22 packages built:
-
-- knot-resolver-manager_6
-- knot-resolver_5
-- knot-resolver_6
-- lua51Packages.http
-- lua51Packages.lua-resty-openidc
-- lua51Packages.luaossl
-- lua51Packages.rustaceanvim
-- lua52Packages.http
-- lua52Packages.lua-resty-openidc
-- lua52Packages.luaossl
-- lua53Packages.http
-- lua53Packages.lua-resty-openidc
-- lua53Packages.luaossl
-- lua54Packages.http
-- lua54Packages.lua-resty-openidc
-- lua54Packages.luaossl
-- lua55Packages.lua-resty-openidc
-- luajitPackages.http
-- luajitPackages.lua-resty-openidc
-- luajitPackages.luaossl
-- luajitPackages.rustaceanvim
-- vimPlugins.rustaceanvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/561884
+base-commit: 22924d97fe8f338b914b9137a54b76500625dd28
