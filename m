@@ -1,19 +1,23 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-09-05
-Date: Thu, 10 Sep 2026 14:57:37 +0000
-Message-ID: <560469.c5620732217@nixpkgs.nixlore.dev>
-In-Reply-To: <560469@nixpkgs.nixlore.dev>
-References: <560469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autobrr: drop unused typescript
+Date: Thu, 10 Sep 2026 19:32:23 +0000
+Message-ID: <560532.rc3982766667@nixpkgs.nixlore.dev>
+In-Reply-To: <560532.rc3978109620@nixpkgs.nixlore.dev>
+References: <560532@nixpkgs.nixlore.dev> <560532.rc3978109620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469#issuecomment-5620732217
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560532#discussion_r3982766667
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This seems to be a yarn issue, [yarnpkg/berry#7245](https://github.com/yarnpkg/berry/issues/7245)
+> diff --git a/pkgs/by-name/au/autobrr/package.nix b/pkgs/by-name/au/autobrr/package.nix
+> @@ -32,7 +32,7 @@ let
+>        nodejs
+>        pnpmConfigHook
+>        pnpm_11
+> -      typescript_5
+> +      typescript_7
 
-Thank you for finding this issue @teutat3s, someone in the comments there figured out a dependency was the root cause and I was able to patch it: https://github.com/NixOS/nixpkgs/pull/561938
-
-cc @vcunat
+Sure, thanks.
