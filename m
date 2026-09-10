@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "parkr" <parkr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter: fix aapt errors in flake environments
-Date: Tue, 01 Sep 2026 18:22:22 +0000
-Message-ID: <528976.c5498441717@nixpkgs.nixlore.dev>
-In-Reply-To: <528976@nixpkgs.nixlore.dev>
-References: <528976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tailscale: order tailscaled after network-online.target
+Date: Thu, 10 Sep 2026 05:28:20 +0000
+Message-ID: <529035.r5163076587@nixpkgs.nixlore.dev>
+In-Reply-To: <529035@nixpkgs.nixlore.dev>
+References: <529035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528976#issuecomment-5498441717
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529035#pullrequestreview-5163076587
+X-GitHub-Login: parkr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-linux eval will be fixed by #558879
+Approved.
+
+Reviewed-by: parkr <parkr@users.noreply.github.com>
