@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] codex-acp: 0.13.0 -> 1.10.0
-Date: Thu, 10 Sep 2026 12:00:30 +0000
-Message-ID: <551944.rc3978819187@nixpkgs.nixlore.dev>
-In-Reply-To: <551944.rc3948398126@nixpkgs.nixlore.dev>
-References: <551944@nixpkgs.nixlore.dev> <551944.rc3948398126@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 12:07:19 +0000
+Message-ID: <551944.merged.1789042039@nixpkgs.nixlore.dev>
+In-Reply-To: <551944@nixpkgs.nixlore.dev>
+References: <551944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551944#discussion_r3978819187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551944
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codex-acp/package.nix b/pkgs/by-name/co/codex-acp/package.nix
-> @@ -1,74 +1,59 @@
-> [...]
-> -  };
-> -in
-> -rustPlatform.buildRustPackage (finalAttrs: {
-> +
-> +buildNpmPackage (finalAttrs: {
->    pname = "codex-acp";
-> -  version = "0.13.0";
-> +  version = "1.7.0";
-
-👀
+Merged into master as 021fa0cc337598408a83eb25897245c8b7740562.
