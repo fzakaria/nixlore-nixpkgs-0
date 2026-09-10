@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] movim: 0.34.1 -> 0.35
-Date: Thu, 10 Sep 2026 04:52:12 +0000
-Message-ID: <561725.merged.1789015932@nixpkgs.nixlore.dev>
-In-Reply-To: <561725@nixpkgs.nixlore.dev>
-References: <561725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tinyauth: 5.1.3 -> 5.2.0
+Date: Thu, 10 Sep 2026 04:52:22 +0000
+Message-ID: <561812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561812
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 670bda951aa7587f6c7c6f527598dda5f7e8834a.
+Bot-based backport to `release-26.05`, triggered by a label in #561804.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561812
+base-commit: d58a46e3bc02d91ebe04667f8397752a749c0024
