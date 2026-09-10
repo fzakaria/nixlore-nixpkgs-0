@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: fix driver output path
-Date: Thu, 10 Sep 2026 20:39:51 +0000
-Message-ID: <560627.c5625134513@nixpkgs.nixlore.dev>
-In-Reply-To: <560627@nixpkgs.nixlore.dev>
-References: <560627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poetry: 2.4.2 -> 2.4.3
+Date: Thu, 10 Sep 2026 20:55:22 +0000
+Message-ID: <561009.merged.1789073722@nixpkgs.nixlore.dev>
+In-Reply-To: <561009@nixpkgs.nixlore.dev>
+References: <561009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560627#issuecomment-5625134513
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561009
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR can only be on unstable as it was not backported.
+Merged into master as d49c739048561252cc321bf208384890bf3f6db5.
