@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Misaka13514" <Misaka13514@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sq: 0.54.1 -> 0.55.0
-Date: Thu, 10 Sep 2026 04:55:02 +0000
-Message-ID: <561787.c5613390314@nixpkgs.nixlore.dev>
-In-Reply-To: <561787@nixpkgs.nixlore.dev>
-References: <561787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerouting: 2.2.4 -> 2.4.1
+Date: Thu, 10 Sep 2026 04:55:09 +0000
+Message-ID: <561794.c5613391236@nixpkgs.nixlore.dev>
+In-Reply-To: <561794@nixpkgs.nixlore.dev>
+References: <561794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561787#issuecomment-5613390314
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561794#issuecomment-5613391236
+X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iamanaws wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iamanaws is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iamanaws is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 561794`
+Commit: [`81afd6854020f4132d6dc5a6378cb1c4b6f514b9`](https://github.com/NixOS/nixpkgs/commit/81afd6854020f4132d6dc5a6378cb1c4b6f514b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/81afd6854020f4132d6dc5a6378cb1c4b6f514b9..pull/561794/head))
+Merge: [`230804ba37de8a9436886bb3ee2c3d482effa72b`](https://github.com/NixOS/nixpkgs/commit/230804ba37de8a9436886bb3ee2c3d482effa72b)
+
+Logs: https://github.com/Misaka13514/nixpkgs-review-gha/actions/runs/34438572338/attempts/1
+
+Download packages from cache:
+
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://qwq.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    qwq.cachix.org-1:6oLjcmKAkh2QcM2eB4CU7daxcv4N7W28p0mAjZaqZOQ=
+  ' \
+  /nix/store/0in74ca9y7gr4bfj56wyj2m3ph1nxbky-freerouting-2.4.1
+```
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- freerouting
