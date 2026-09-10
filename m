@@ -1,69 +1,61 @@
-From: "Gaetan Pawlowski" <gaetan@gaetinux.com>
+From: "Monavixx" <Monavixx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kdrive: init at 3.8.7.1
-Date: Thu, 10 Sep 2026 20:48:22 +0000
-Message-ID: <561995.patch.ce437d2c369f@nixpkgs.nixlore.dev>
-In-Reply-To: <561995@nixpkgs.nixlore.dev>
-References: <561995@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_amnezia-vpn_5.0.0.5_=E2=86=92_5.0.1.5?=
+Date: Thu, 10 Sep 2026 20:49:38 +0000
+Message-ID: <561996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561995/commits/ce437d2c369fafd3af086be3307f9d3d1b4aa992
-X-GitHub-Login: gaetinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561996
+X-GitHub-Login: Monavixx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT (GPT-5.6 Sol)
----
- pkgs/by-name/kd/kdrive/package.nix | 43 ++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/kd/kdrive/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/kd/kdrive/package.nix b/pkgs/by-name/kd/kdrive/package.nix
-new file mode 100644
-index 000000000000..b1ca9b2ff841
---- /dev/null
-+++ b/pkgs/by-name/kd/kdrive/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+}:
-+
-+appimageTools.wrapType2 rec {
-+  pname = "kdrive";
-+  version = "3.8.7.1";
-+
-+  src = fetchurl {
-+    url = "https://download.storage.infomaniak.com/drive/desktopclient/kDrive-${version}-amd64.AppImage";
-+    name = "kdrive-${version}.AppImage";
-+    hash = "sha256-jWV/D6WKBj4xXtZ2tBaLINMEcKpcy0FgrlsF+hqqQ3o=";
-+  };
-+
-+  extraInstallCommands =
-+    let
-+      contents = appimageTools.extract { inherit pname version src; };
-+    in
-+    ''
-+      install -m 444 -D \
-+        ${contents}/usr/share/applications/kDrive_client.desktop \
-+        $out/share/applications/kDrive_client.desktop
-+
-+      install -m 444 -D \
-+        ${contents}/usr/share/icons/hicolor/64x64/apps/kdrive-win.png \
-+        $out/share/icons/hicolor/64x64/apps/kdrive-win.png
-+
-+      substituteInPlace $out/share/applications/kDrive_client.desktop \
-+        --replace-fail 'Exec=kDrive' 'Exec=kdrive'
-+    '';
-+
-+  meta = {
-+    description = "Desktop synchronization client for Infomaniak cloud storage";
-+    homepage = "https://www.infomaniak.com/en/apps/download-kdrive";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.gaetinux ];
-+    mainProgram = "kdrive";
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+}
+- Unstable (26.11)
+
+### Package name
+
+amnezia-vpn
+
+### Upstream version
+
+5.0.1.5
+
+### Nixpkgs version
+
+5.0.0.5
+
+### Changelog
+
+https://github.com/amnezia-vpn/amnezia-client/releases/tag/5.0.1.5
+
+### Additional context
+
+That is a very important update that added AWG 3.1 support
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/561996
