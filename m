@@ -1,8 +1,8 @@
 From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Open5GS UPF gtp-path.c _gtpv1_u_recv_cb resource consumption
-Date: Wed, 09 Sep 2026 22:52:46 +0000
-Message-ID: <518755.closed.1788994366@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 22:37:06 +0000
+Message-ID: <518755.reopened.1789079826@nixpkgs.nixlore.dev>
 In-Reply-To: <518755@nixpkgs.nixlore.dev>
 References: <518755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.
