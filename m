@@ -1,40 +1,41 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.comfy-aimdo: 0.4.15 -> 0.5.3
-Date: Thu, 10 Sep 2026 15:12:20 +0000
-Message-ID: <561942.patch.7825388f4ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.comfy-kitchen: 0.2.31 -> 0.2.33
+Date: Thu, 10 Sep 2026 15:12:21 +0000
+Message-ID: <561942.patch.9781daf702b3@nixpkgs.nixlore.dev>
 In-Reply-To: <561942@nixpkgs.nixlore.dev>
 References: <561942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561942/commits/7825388f4ffaf99d071186f4c3ee7a886bc1f960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561942/commits/9781daf702b309a351214ec96fb35d0e0938c56b
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Comfy-Org/comfy-aimdo/compare/v0.4.15...v0.5.3
+Diff: https://github.com/Comfy-Org/comfy-kitchen/compare/v0.2.31...v0.2.33
 ---
- pkgs/development/python-modules/comfy-aimdo/default.nix | 4 ++--
+ pkgs/development/python-modules/comfy-kitchen/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/comfy-aimdo/default.nix b/pkgs/development/python-modules/comfy-aimdo/default.nix
-index bbbe0671d715..61d590e4af10 100644
---- a/pkgs/development/python-modules/comfy-aimdo/default.nix
-+++ b/pkgs/development/python-modules/comfy-aimdo/default.nix
-@@ -21,14 +21,14 @@ let
+diff --git a/pkgs/development/python-modules/comfy-kitchen/default.nix b/pkgs/development/python-modules/comfy-kitchen/default.nix
+index dbf5ab8991ec..322db3afb236 100644
+--- a/pkgs/development/python-modules/comfy-kitchen/default.nix
++++ b/pkgs/development/python-modules/comfy-kitchen/default.nix
+@@ -17,7 +17,7 @@ let
  in
  buildPythonPackage (finalAttrs: {
-   pname = "comfy-aimdo";
--  version = "0.4.15";
-+  version = "0.5.3";
+   pname = "comfy-kitchen";
+-  version = "0.2.31";
++  version = "0.2.33";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "Comfy-Org";
-     repo = "comfy-aimdo";
+@@ -25,7 +25,7 @@ buildPythonPackage (finalAttrs: {
+     repo = "comfy-kitchen";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-R16WN7C4TOPVJmrwONNCb9szAUB6qz5Ytj+o2yZ7QDQ=";
-+    hash = "sha256-oHK1+kwPbfhCS5WBo2qCvCWH+t6B6MKvevpcsD9JflE=";
+     fetchSubmodules = true;
+-    hash = "sha256-apa7N9Y0bt4fpbMTP0qRUC0QnMuJvoxoCOeWONWCExo=";
++    hash = "sha256-2wiUIF6zWSn8y/FK0czuKcuH5wD1HWNhyiQ2yC7AFT4=";
    };
  
-   postPatch = ''
+   buildInputs = lib.optionals cudaSupport (
