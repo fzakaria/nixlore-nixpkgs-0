@@ -1,36 +1,121 @@
 From: "barrulus" <b@rry.im>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add barrulus
-Date: Thu, 10 Sep 2026 08:00:34 +0000
-Message-ID: <561835.patch.9078036bf573@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] fantasy-map-generator: init at 1.154.0
+Date: Thu, 10 Sep 2026 08:00:35 +0000
+Message-ID: <561835.patch.bfe226d1ba1d@nixpkgs.nixlore.dev>
 In-Reply-To: <561835@nixpkgs.nixlore.dev>
 References: <561835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561835/commits/9078036bf573b81d7f1783ee8de6847418790c7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561835/commits/bfe226d1ba1de8f1e7fc941577e6be7e96d5431a
 X-GitHub-Login: barrulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (Claude Fable 5.1)
+Assisted-by: Codex (GPT-6)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../fa/fantasy-map-generator/package.nix      | 94 +++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/fa/fantasy-map-generator/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index f4f48e5c3d72..6c37c77c5d63 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -3295,6 +3295,12 @@
-     githubId = 75235;
-     name = "Michael Walker";
-   };
-+  barrulus = {
-+    email = "b@rry.im";
-+    github = "barrulus";
-+    githubId = 201146829;
-+    name = "barrulus";
+diff --git a/pkgs/by-name/fa/fantasy-map-generator/package.nix b/pkgs/by-name/fa/fantasy-map-generator/package.nix
+new file mode 100644
+index 000000000000..d767fe036be8
+--- /dev/null
++++ b/pkgs/by-name/fa/fantasy-map-generator/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  buildNpmPackage,
++  copyDesktopItems,
++  electron_43,
++  fetchFromGitHub,
++  makeDesktopItem,
++  makeWrapper,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "fantasy-map-generator";
++  version = "1.154.0";
++
++  src = fetchFromGitHub {
++    owner = "Azgaar";
++    repo = "Fantasy-Map-Generator";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-g3kn2if44alMMyLwZtcmp8/oabuGcEl8vjN/pave2q4=";
 +  };
-   barsikus007 = {
-     name = "barsikus007";
-     email = "barsikus07@gmail.com";
++
++  npmDepsHash = "sha256-lotD3apcL/oiOQz3UzbXbw34t/7uQ81YmLGMKvFyezs=";
++
++  # `prepare` installs git hooks, electron's postinstall downloads a browser
++  # that is not used, and electron-winstaller only supports Windows
++  npmFlags = [ "--ignore-scripts" ];
++
++  __structuredAttrs = true;
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  # typechecks and bundles the main and renderer processes into dist-electron/,
++  # stopping short of electron-builder, which would download prebuilt binaries
++  npmBuildScript = "electron";
++  npmBuildFlags = [ "build" ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/fantasy-map-generator
++    cp -r dist-electron $out/share/fantasy-map-generator/
++    cp package.json $out/share/fantasy-map-generator/
++
++    install -Dm644 build/icon.png \
++      $out/share/icons/hicolor/512x512/apps/fantasy-map-generator.png
++
++    makeWrapper ${lib.getExe electron_43} $out/bin/fantasy-map-generator \
++      --add-flags "--class=fantasy-map-generator" \
++      --add-flags $out/share/fantasy-map-generator \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
++      --inherit-argv0
++
++    runHook postInstall
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "fantasy-map-generator";
++      exec = "fantasy-map-generator";
++      icon = "fantasy-map-generator";
++      desktopName = "Fantasy Map Generator";
++      genericName = "Fantasy Map Editor";
++      comment = "Generate and edit fantasy maps";
++      categories = [
++        "Graphics"
++        "Education"
++      ];
++      keywords = [
++        "map"
++        "fantasy"
++        "cartography"
++        "worldbuilding"
++      ];
++      startupWMClass = "fantasy-map-generator";
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Web application that helps fantasy writers, game masters, and cartographers create and edit fantasy maps";
++    homepage = "https://github.com/Azgaar/Fantasy-Map-Generator";
++    changelog = "https://github.com/Azgaar/Fantasy-Map-Generator/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ barrulus ];
++    mainProgram = "fantasy-map-generator";
++    # the wrapper starts a bare Electron, which is not a macOS .app bundle
++    platforms = lib.platforms.linux;
++  };
++})
