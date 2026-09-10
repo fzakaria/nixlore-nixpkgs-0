@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saucectl: 0.213.0 -> 0.214.0
-Date: Thu, 10 Sep 2026 08:54:03 +0000
-Message-ID: <561852.patch.f02f69f37f58@nixpkgs.nixlore.dev>
-In-Reply-To: <561852@nixpkgs.nixlore.dev>
-References: <561852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nodejs_26: 26.8.1 -> 26.8.2
+Date: Thu, 10 Sep 2026 08:54:48 +0000
+Message-ID: <561748.merged.1789030488@nixpkgs.nixlore.dev>
+In-Reply-To: <561748@nixpkgs.nixlore.dev>
+References: <561748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561852/commits/f02f69f37f5880e8995bff2ac231cefb785961c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561748
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saucectl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sa/saucectl/package.nix b/pkgs/by-name/sa/saucectl/package.nix
-index 56e8cd7a69c1..2bc35fa1a4ee 100644
---- a/pkgs/by-name/sa/saucectl/package.nix
-+++ b/pkgs/by-name/sa/saucectl/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "saucectl";
--  version = "0.213.0";
-+  version = "0.214.0";
- 
-   src = fetchFromGitHub {
-     owner = "saucelabs";
-     repo = "saucectl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h4NQA9ODSqNg7nds9zp9Gv3iFA5dI+hujcaBa1hLKt8=";
-+    hash = "sha256-xMWNuVDXcg0AXa6x8HujOImTWzDT5YU770Eib7GuD18=";
-   };
- 
-   ldflags = [
+Merged into release-26.05 as ad7911fb0adf185e87b3b51697bcbda505e99ac1.
