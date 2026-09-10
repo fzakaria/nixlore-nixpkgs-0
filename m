@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [backport staging-26.05] fluidsynth: 2.5.3 -> 2.5.6
-Date: Thu, 10 Sep 2026 06:11:28 +0000
-Message-ID: <559270.merged.1789020688@nixpkgs.nixlore.dev>
-In-Reply-To: <559270@nixpkgs.nixlore.dev>
-References: <559270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp-bin: 12.17.0 -> 12.17.2
+Date: Thu, 10 Sep 2026 06:45:07 +0000
+Message-ID: <559104.merged.1789022707@nixpkgs.nixlore.dev>
+In-Reply-To: <559104@nixpkgs.nixlore.dev>
+References: <559104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559270
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559104
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 7dc1caa5bde42aaad67b3875d29794928f873cd6.
+Merged into master as 239ae525fde146f263e3d14852c71f346fd479bf.
