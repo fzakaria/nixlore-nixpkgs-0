@@ -1,30 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lprobe: 0.2.0 -> 0.2.1
-Date: Thu, 10 Sep 2026 14:12:50 +0000
-Message-ID: <561930.c5620083611@nixpkgs.nixlore.dev>
-In-Reply-To: <561930@nixpkgs.nixlore.dev>
-References: <561930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dms-greeter: 1.6.0 -> 1.6.1
+Date: Thu, 10 Sep 2026 14:16:11 +0000
+Message-ID: <561886.merged.1789049771@nixpkgs.nixlore.dev>
+In-Reply-To: <561886@nixpkgs.nixlore.dev>
+References: <561886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561930#issuecomment-5620083611
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561886
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cageyv wants to merge this PR.
-
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: cageyv is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cageyv is a maintainer of all touched packages on the master branch.
-
-:x: Pull Request could not be merged (#305350)
+Merged into master as 926d82c30484fafd1241265a0ce684fded7b7178.
