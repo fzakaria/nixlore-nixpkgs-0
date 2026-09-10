@@ -1,56 +1,75 @@
-From: "Kupac" <Kupac@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A1szl=C3=B3_Kupcsik?= <dev@biobits.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jarl: 0.5.0 -> 0.6.0-unstable-2026-08-30
-Date: Thu, 10 Sep 2026 20:17:54 +0000
-Message-ID: <561991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jarl: 0.5.0 -> 0.6.0-unstable-2026-08-30
+Date: Thu, 10 Sep 2026 20:17:55 +0000
+Message-ID: <561991.patch.25ba6913479b@nixpkgs.nixlore.dev>
+In-Reply-To: <561991@nixpkgs.nixlore.dev>
+References: <561991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561991/commits/25ba6913479b58bbfe6c91c68aa13acdf2d5bb7c
 X-GitHub-Login: Kupac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is intended to upgrade jarl to version 0.6.0. However, the Cargo.lock file had some [inconsistencies](https://github.com/etiennebacher/jarl/issues/704#issue-5408294677) that broke the build in nix, and won't be fixed upstream. I decided to upgrade to a commit beyond 0.6.0 which fixes the lock file. It has very little additional changes after release, so it should be just as good. This means:
-
-- Disabled versionCheckHook
-- Disabled automatic upgrades
-
-These temporary changes in the first commit should be reverted upon new release.
-
-The second commit adds shell completion support, which is new in 0.6.0 (hence the rush to upgrade :) )
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- upgrade to a commit after 0.6.0 where Cargo.lock has no stale pins
+that break the build
+- Disable versioncheckhook
+- Disable automatic upgrades
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561991
-base-commit: 08a4957fc0d5dc1e34c2615e917b791d7a69f464
+ pkgs/by-name/ja/jarl/package.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/ja/jarl/package.nix b/pkgs/by-name/ja/jarl/package.nix
+index d5ea61807399..3055d2718c03 100644
+--- a/pkgs/by-name/ja/jarl/package.nix
++++ b/pkgs/by-name/ja/jarl/package.nix
+@@ -3,19 +3,17 @@
+   rustPlatform,
+   fetchFromGitHub,
+   git,
+-  versionCheckHook,
+-  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "jarl";
+-  version = "0.5.0";
++  version = "0.6.0-unstable-2026-08-30"; # TODO revert unstable with next version
+ 
+   src = fetchFromGitHub {
+     owner = "etiennebacher";
+     repo = "jarl";
+-    tag = finalAttrs.version;
+-    hash = "sha256-MFP1xMNnJ9mfHuUu6hqE9B7nRgI2HfXBpblo3sFnAwo=";
++    rev = "0abcc17f335010419fa9cae463d746ad1343477e";
++    hash = "sha256-zUOCHL/AKDzOmWbnpP6BccEJ+tmtRvI1vQ+T/sCnXvY=";
+   };
+ 
+   postPatch = ''
+@@ -25,7 +23,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+                    '(?:/nix)?/(?:build)/(?:nix[\-0-9]+/)?'
+   '';
+ 
+-  cargoHash = "sha256-Rhv9Wku/bRl28nrXYof+6VAgl2K4ysILRQa1v19r0pU=";
++  cargoHash = "sha256-TnpkGOs8/IFJ1trzMijOTmX3BR2P3GsBhyv0GVCwHsc=";
+ 
+   # integrations test require git at build time (jarl >= 0.5.0)
+   nativeBuildInputs = [ git ];
+@@ -40,16 +38,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     # "--test integration_tests"
+   ];
+ 
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-  versionCheckProgramArg = "--version";
+   doInstallCheck = true;
+ 
+   postInstall = ''
+     rm $out/bin/xtask_codegen
+   '';
+ 
+-  passthru.updateScript = nix-update-script { };
+-
+   meta = {
+     description = "Just another R linter";
+     homepage = "https://jarl.etiennebacher.com";
