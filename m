@@ -1,19 +1,30 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "tetov" <tetov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandora-launcher: add packages needed for sandboxing support
-Date: Thu, 10 Sep 2026 09:29:43 +0000
-Message-ID: <549761.r5165315313@nixpkgs.nixlore.dev>
-In-Reply-To: <549761@nixpkgs.nixlore.dev>
-References: <549761@nixpkgs.nixlore.dev>
+Subject: Re: mixxx: crashes when opened
+Date: Thu, 10 Sep 2026 10:06:46 +0000
+Message-ID: <549635.c5616848936@nixpkgs.nixlore.dev>
+In-Reply-To: <549635@nixpkgs.nixlore.dev>
+References: <549635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549761#pullrequestreview-5165315313
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549635#issuecomment-5616848936
+X-GitHub-Login: tetov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just remembered that I had encountered this.
 
-I can't test for linux, but LGTM for diff and darwin test.
+This works for me:
 
-Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
+```nix
+mixxx = pkgs.mixxx.overrideAttrs (old: {
+        qtWrapperArgs =
+          (old.qtWrapperArgs or [])
+          ++ [
+            "--prefix"
+            "XDG_DATA_DIRS"
+            ":"
+            "${pkgs.gtk3}/share/gsettings-schemas/${pkgs.gtk3.name}"
+          ];
+      });
+```
