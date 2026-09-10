@@ -1,36 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.aliyun_alicloud: 1.290.0 -> 1.292.0
-Date: Thu, 10 Sep 2026 04:02:24 +0000
-Message-ID: <561806.patch.22f422ef3bef@nixpkgs.nixlore.dev>
-In-Reply-To: <561806@nixpkgs.nixlore.dev>
-References: <561806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rayfish: init at 0.5.21
+Date: Thu, 10 Sep 2026 04:05:07 +0000
+Message-ID: <561773.c5612818504@nixpkgs.nixlore.dev>
+In-Reply-To: <561773@nixpkgs.nixlore.dev>
+References: <561773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561806/commits/22f422ef3beff0362a29f29e28ae3559a000170a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561773#issuecomment-5612818504
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result for [#561773](https://github.com/NixOS/nixpkgs/pull/561773)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3e39a18beb51..e1e2a1c56914 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -45,11 +45,11 @@
-     "vendorHash": "sha256-DTPaRkNWitoriOE0G+RctMIHAdSPK4wq410a+XxLnOY="
-   },
-   "aliyun_alicloud": {
--    "hash": "sha256-YxrscU2ukv/lLi0cKeZVza694oLR/duKsPHEvyGaXNQ=",
-+    "hash": "sha256-caOnwD9wXa533I2kUpcbMwAJUUcSzyZNY4LIgJQjdc0=",
-     "homepage": "https://registry.terraform.io/providers/aliyun/alicloud",
-     "owner": "aliyun",
-     "repo": "terraform-provider-alicloud",
--    "rev": "v1.290.0",
-+    "rev": "v1.292.0",
-     "spdx": "MPL-2.0",
-     "vendorHash": "sha256-bJcVf4Yj70VwKn0p6RN+/dc5J+K6xFJcifVei9dK2bA="
-   },
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561773`
+Commit: [`2bf33b46c4542ded7e510f00aa821c5946d5408d`](https://github.com/NixOS/nixpkgs/commit/2bf33b46c4542ded7e510f00aa821c5946d5408d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/2bf33b46c4542ded7e510f00aa821c5946d5408d..pull/561773/head))
+Merge: [`a357367683d6cac5d9c3eeb229fa76e90a4b87f3`](https://github.com/NixOS/nixpkgs/commit/a357367683d6cac5d9c3eeb229fa76e90a4b87f3)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/34432357763/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rayfish
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rayfish
+
+---
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561773`
+Commit: `2bf33b46c4542ded7e510f00aa821c5946d5408d`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rayfish
