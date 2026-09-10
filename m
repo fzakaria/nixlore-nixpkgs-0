@@ -1,67 +1,42 @@
-From: "jfkapcba" <jfkapcba@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netexec: fix broken ldap protocol
-Date: Thu, 10 Sep 2026 20:35:58 +0000
-Message-ID: <561993.patch.2a65409fa3e6@nixpkgs.nixlore.dev>
-In-Reply-To: <561993@nixpkgs.nixlore.dev>
-References: <561993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.3
+Date: Thu, 10 Sep 2026 20:38:25 +0000
+Message-ID: <561927.c5625118216@nixpkgs.nixlore.dev>
+In-Reply-To: <561927@nixpkgs.nixlore.dev>
+References: <561927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561993/commits/2a65409fa3e630f4779abd8e3b68aa83b9cf8eb5
-X-GitHub-Login: jfkapcba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561927#issuecomment-5625118216
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The derivation overrides impacket to fortra/impacket commit caba5fac
-(the revision NetExec 1.5.1 pins in its poetry.lock), which adds the
-`signing` / channel-binding arguments to `LDAPConnection.__init__`
-that NetExec's ldap protocol relies on.
+## :white_check_mark: `nixpkgs-review` result
 
-The recorded `hash` did not match that revision, though. A
-fetchFromGitHub FOD is content-addressed by its hash, and the output
-for the recorded hash is already on cache.nixos.org, so Nix
-substituted a stale impacket 0.13.0 source and never fetched caba5fac.
-Because impacket 0.13.0 still satisfies certipy-ad's `impacket~=0.13.0`
-constraint, the build succeeded, but every `nxc ldap ...` invocation
-crashed at startup in check_ldap_signing:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-    TypeError: LDAPConnection.__init__() got an unexpected keyword
-    argument 'signing'
+Command: `nixpkgs-review pr 561927`
+Commit: [`70ccfb6eab0b2b2b48914e8b5ff7eb9e26c39ae6`](https://github.com/NixOS/nixpkgs/commit/70ccfb6eab0b2b2b48914e8b5ff7eb9e26c39ae6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/70ccfb6eab0b2b2b48914e8b5ff7eb9e26c39ae6..pull/561927/head))
+Merge: [`1ce0d4455c1d4fcb479bc0f764c7dc2d46839e88`](https://github.com/NixOS/nixpkgs/commit/1ce0d4455c1d4fcb479bc0f764c7dc2d46839e88)
 
-Correct the hash to the one produced by rev caba5fac (impacket
-0.14.0). That impacket no longer satisfies certipy-ad's runtime
-dependency check, so also relax certipy-ad's impacket constraint.
+Triggered by @konradmalik (13033392)
+Logs: https://github.com/konradmalik/nixpkgs-review-gha/actions/runs/34491015718/attempts/2
 
-Verified by building the derivation and running `nxc ldap` against a
-test Samba AD DC: authentication and user enumeration now succeed.
-
-Assisted-by: Claude Code (Claude Opus 5)
 ---
- pkgs/by-name/ne/netexec/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/ne/netexec/package.nix b/pkgs/by-name/ne/netexec/package.nix
-index d536b99f6613..e4f0976cdf62 100644
---- a/pkgs/by-name/ne/netexec/package.nix
-+++ b/pkgs/by-name/ne/netexec/package.nix
-@@ -15,7 +15,7 @@ let
-           owner = "fortra";
-           repo = "impacket";
-           rev = "caba5facdd3a01b5d0decc6daf5871839f22f792";
--          hash = "sha256-jyn5qSSAipGYhHm2EROwDHa227mnmW+d+0H0/++i1OY=";
-+          hash = "sha256-W7wXgUq34xzqbi/vEyUoKguaBmKeKGd6u3Oce39JHFc=";
-         };
-         # Fix version to be compliant with Python packaging rules
-         postPatch = ''
-@@ -23,6 +23,11 @@ let
-             --replace 'version="{}.{}.{}.{}{}"' 'version="{}.{}.{}"'
-         '';
-       };
-+      certipy-ad = super.certipy-ad.overridePythonAttrs (old: {
-+        # NetExec pins impacket to a 0.14.0 dev revision; certipy-ad still
-+        # declares impacket~=0.13.0, so relax it to build against 0.14.0.
-+        pythonRelaxDeps = (old.pythonRelaxDeps or [ ]) ++ [ "impacket" ];
-+      });
-     };
-   };
- in
+- mise
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- mise
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- mise
