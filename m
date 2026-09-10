@@ -1,65 +1,43 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "untio11" <untio11@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.redisvl: 0.26.0 -> 0.27.1; python3Packages.redi-om: unbreak
-Date: Thu, 10 Sep 2026 06:13:05 +0000
-Message-ID: <560986.r5163352649@nixpkgs.nixlore.dev>
-In-Reply-To: <560986@nixpkgs.nixlore.dev>
-References: <560986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pulumi: 3.255.0 -> 3.263.0
+Date: Thu, 10 Sep 2026 06:29:34 +0000
+Message-ID: <560902.c5614188202@nixpkgs.nixlore.dev>
+In-Reply-To: <560902@nixpkgs.nixlore.dev>
+References: <560902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560986#pullrequestreview-5163352649
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560902#issuecomment-5614188202
+X-GitHub-Login: untio11
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-## :white_check_mark: `nixpkgs-review` result for [#560986](https://github.com/NixOS/nixpkgs/pull/560986)
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
-
-Command: `nixpkgs-review pr 560986`
-Commit: [`5d9d67cc82917aadc4d36261ebdc3057b1534a39`](https://github.com/NixOS/nixpkgs/commit/5d9d67cc82917aadc4d36261ebdc3057b1534a39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d9d67cc82917aadc4d36261ebdc3057b1534a39..pull/560986/head))
-Merge: [`9588f36a66f9e897ee87154f92d733e67caf5f87`](https://github.com/NixOS/nixpkgs/commit/9588f36a66f9e897ee87154f92d733e67caf5f87)
-
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/34443032615/attempts/1
+Command: `nixpkgs-review pr 560902`
+Commit: `fdbd394a6c675df3c24f4b7da01aeb33e2b50a69`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 17 packages built:
 
-- python313Packages.gptcache
-- python313Packages.redis-om
-- python313Packages.redisvl
-- python314Packages.gptcache
-- python314Packages.redis-om
-- python314Packages.redisvl
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.gptcache
-- python313Packages.redis-om
-- python313Packages.redisvl
-- python314Packages.gptcache
-- python314Packages.redis-om
-- python314Packages.redisvl
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 6 packages built:
-
-- python313Packages.gptcache
-- python313Packages.redis-om
-- python313Packages.redisvl
-- python314Packages.gptcache
-- python314Packages.redis-om
-- python314Packages.redisvl
-
-Reviewed-by: debtquity <debtquity@users.noreply.github.com>
+- pulumi
+- pulumiPackages.pulumi-bun
+- pulumiPackages.pulumi-go
+- pulumiPackages.pulumi-nodejs
+- pulumiPackages.pulumi-python
+- python313Packages.pulumi
+- python313Packages.pulumi-aws
+- python314Packages.pulumi
+- python314Packages.pulumi-aws
+- python314Packages.pulumi-aws-native
+- python314Packages.pulumi-azure-native
+- python314Packages.pulumi-command
+- python314Packages.pulumi-hcloud
+- python314Packages.pulumi-kubernetes
+- python314Packages.pulumi-linode
+- python314Packages.pulumi-random
+- python314Packages.pulumiverse-talos
