@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cyrus-imapd: 3.12.3 -> 3.12.4
-Date: Thu, 10 Sep 2026 05:58:13 +0000
-Message-ID: <561822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cyrus-imapd: 3.12.3 -> 3.12.4
+Date: Thu, 10 Sep 2026 05:58:14 +0000
+Message-ID: <561822.patch.44e7432428d7@nixpkgs.nixlore.dev>
+In-Reply-To: <561822@nixpkgs.nixlore.dev>
+References: <561822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561822/commits/44e7432428d7473b337e808d18aa0042ae9f651f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #561606.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 07261737140fa517ee2db7c14ba8479c611f5642)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561822
-base-commit: 2fbc61d0f45330f2d7c71a2f550b1fcebc8305bc
+ pkgs/by-name/cy/cyrus-imapd/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cy/cyrus-imapd/package.nix b/pkgs/by-name/cy/cyrus-imapd/package.nix
+index 0d777e1251bd..0f208c16a41b 100644
+--- a/pkgs/by-name/cy/cyrus-imapd/package.nix
++++ b/pkgs/by-name/cy/cyrus-imapd/package.nix
+@@ -66,13 +66,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cyrus-imapd";
+-  version = "3.12.3";
++  version = "3.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "cyrusimap";
+     repo = "cyrus-imapd";
+     tag = "cyrus-imapd-${finalAttrs.version}";
+-    hash = "sha256-2HTrFjFlFFqF1TWtClPSOJSCgmomjSgEU7o2UPgd/Cs=";
++    hash = "sha256-kwQ27AQkfYKBB3z4StLdAonpYhAHMZ3PJ4veLMniY/o=";
+   };
+ 
+   nativeBuildInputs = [
