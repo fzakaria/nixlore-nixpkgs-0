@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_opencode_1.18.29_=E2=86=92_1.18.30?=
-Date: Thu, 10 Sep 2026 05:59:42 +0000
-Message-ID: <561551.closed.1789019982@nixpkgs.nixlore.dev>
-In-Reply-To: <561551@nixpkgs.nixlore.dev>
-References: <561551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcachefs-tools: remove RISC-V bindgen workaround
+Date: Thu, 10 Sep 2026 06:04:30 +0000
+Message-ID: <561500.merged.1789020270@nixpkgs.nixlore.dev>
+In-Reply-To: <561500@nixpkgs.nixlore.dev>
+References: <561500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561551
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561500
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as a75253b6ce30eac10e36021573548a9fb72b3a3e.
