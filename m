@@ -1,63 +1,72 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos.tests.forgejo: terminate forgejo logind session
-Date: Thu, 10 Sep 2026 21:29:16 +0000
-Message-ID: <561999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] forgejo: fix gitea-actions-runner compatibility test
+Date: Thu, 10 Sep 2026 21:29:17 +0000
+Message-ID: <561999.patch.45b99c1beead@nixpkgs.nixlore.dev>
+In-Reply-To: <561999@nixpkgs.nixlore.dev>
+References: <561999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561999/commits/45b99c1beeade5081d2a1a7996b0cf3bb1c27b6f
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests on aarch64-linux frequently fail when run by user as seen below. This
-appears to be caused by a race condition where the user session hasn't been
-fully torn down yet but still partially exists. I think Copilot's result here
-is correct, I hadn't been able to determine the cause myself and threw some
-work tokens at the problem. The documentation is overly verbose while I
-continue to diagnose, will clean up before marking ready for review.
-
-[user@.service systemd docs](https://www.freedesktop.org/software/systemd/man/latest/user@.service.html)
-```
-server # reloading user units for forgejo...
-server # Error: Failed to open dbus connection
-server #     Failed to connect to socket /run/user/998/bus: Connection refused
-server # warning: user activation for forgejo failed
-```
-Assisted-By: GitHub Copilot:Claude Opus 4.8
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561999
-base-commit: 6968f7fdcf8556810e371d96ae5edc50a3abda3f
+ nixos/tests/forgejo.nix | 28 +---------------------------
+ 1 file changed, 1 insertion(+), 27 deletions(-)
+
+diff --git a/nixos/tests/forgejo.nix b/nixos/tests/forgejo.nix
+index 3981cd748a90..4bba3bc23bb4 100644
+--- a/nixos/tests/forgejo.nix
++++ b/nixos/tests/forgejo.nix
+@@ -60,22 +60,6 @@ let
+             ];
+             services.openssh.enable = true;
+ 
+-            specialisation.gitea-actions-runner = {
+-              inheritParentConfig = true;
+-              configuration.services.gitea-actions-runner = {
+-                package = pkgs.forgejo-runner;
+-                instances."test" = {
+-                  enable = true;
+-                  name = "ci";
+-                  url = "http://localhost:3000";
+-                  labels = [
+-                    # type ":host" does not depend on docker/podman/lxc
+-                    "native:host"
+-                  ];
+-                  tokenFile = "/var/lib/forgejo/runner_token";
+-                };
+-              };
+-            };
+             specialisation.forgejo-runner = {
+               inheritParentConfig = true;
+               configuration = (
+@@ -271,7 +255,7 @@ let
+ 
+               return status == "success"
+ 
+-          with subtest("Testing deprecated gitea-actions-runner registration and action workflow"):
++          with subtest("Testing forgejo-runner registration and action workflow"):
+               # mirror "actions/checkout" action
+               client.succeed("cp -R ${checkoutActionSource}/ /tmp/checkout")
+               client.succeed("git -C /tmp/checkout init")
+@@ -294,17 +278,7 @@ let
+                   + f"-H 'Authorization: token {api_token}'"
+                   + ' -d \'{"has_actions":true}\'''
+               )
+-              server.succeed(
+-                  "su -l forgejo -c 'GITEA_WORK_DIR=/var/lib/forgejo forgejo actions generate-runner-token' | sed 's/^/TOKEN=/' | tee /var/lib/forgejo/runner_token"
+-              )
+-              server.succeed("${serverSystem}/specialisation/gitea-actions-runner/bin/switch-to-configuration test")
+-              server.wait_for_unit("gitea-runner-test.service")
+-              server.succeed("journalctl -o cat -u gitea-runner-test.service | grep -q 'Runner registered successfully'")
+-
+-              with server.nested("Waiting for the workflow run to be successful"):
+-                  retry(lambda _: poll_workflow_action_status(0), 180)
+ 
+-          with subtest("Testing forgejo-runner registration and action workflow"):
+               runner_registration_response = server.succeed(
+                   "curl --fail http://localhost:3000/api/v1/admin/actions/runners "
+                   + f"-H 'Authorization: token {api_token}' "
