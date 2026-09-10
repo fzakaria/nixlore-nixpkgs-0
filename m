@@ -1,15 +1,31 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_goofcord_2.2.1_=E2=86=92_2.3.0?=
-Date: Tue, 08 Sep 2026 20:07:43 +0000
-Message-ID: <549115.closed.1788898063@nixpkgs.nixlore.dev>
-In-Reply-To: <549115@nixpkgs.nixlore.dev>
-References: <549115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyinfra: 3.9.2 -> 3.10.0, add pyinfra-testing
+Date: Thu, 10 Sep 2026 13:42:28 +0000
+Message-ID: <549338.rc3979687225@nixpkgs.nixlore.dev>
+In-Reply-To: <549338.patch.47d8a4e6f8be@nixpkgs.nixlore.dev>
+References: <549338@nixpkgs.nixlore.dev> <549338.patch.47d8a4e6f8be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/549115
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549338#discussion_r3979687225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/pyinfra-testing/default.nix b/pkgs/development/python-modules/pyinfra-testing/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +  dependencies = [
+> +    freezegun
+> +    pyyaml
+> +  ];
+> +
+> +  pythonImportsCheck = [ "pyinfra_testing" ];
+> +
+> +  # upstream ships no tests in the sdist; its test suite would also need pyinfra itself
+
+```suggestion
+  # the test suite needs pyinfra itself which depends on pyinfra-testing
+```
+
+we usually want to fetch from the primary source anyhow
