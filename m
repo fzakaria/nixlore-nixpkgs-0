@@ -1,12 +1,12 @@
 From: "BohdanTkachenko" <BohdanTkachenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] antigravity-hub: init at 2.12.2
-Date: Thu, 10 Sep 2026 02:04:22 +0000
-Message-ID: <524225.rc3974812335@nixpkgs.nixlore.dev>
-In-Reply-To: <524225.rc3786338520@nixpkgs.nixlore.dev>
-References: <524225@nixpkgs.nixlore.dev> <524225.rc3786338520@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 02:04:46 +0000
+Message-ID: <524225.rc3974813947@nixpkgs.nixlore.dev>
+In-Reply-To: <524225.rc3786355778@nixpkgs.nixlore.dev>
+References: <524225@nixpkgs.nixlore.dev> <524225.rc3786355778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#discussion_r3974812335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/524225#discussion_r3974813947
 X-GitHub-Login: BohdanTkachenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --prefix XDG_DATA_DIRS : "${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name}" \
 > +      --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}"
 
-Partly right, so LD_LIBRARY_PATH is gone. Libraries the main binary only dlopen()s (libnotify, libpulse, libsecret, libpipewire) now go through runtimeDependencies. But the bundled ANGLE libs (libGLESv2.so, libEGL.so) dlopen libGL.so.1 themselves, and runtimeDependencies only reaches executables, so without it the GPU process fell back to SwiftShader. appendRunpaths covers that.
+Done. One catch: wrapGAppsHook3 swaps in makeBinaryWrapper, which does not expand the ${NIXOS_OZONE_WL:+...} flags, so the wrapper is built with makeShellWrapper like goofcord and 1password-gui do.
