@@ -1,71 +1,55 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n8n: 2.36.7 -> 2.37.10
-Date: Thu, 10 Sep 2026 23:39:13 +0000
-Message-ID: <562027.patch.200c19ff03d8@nixpkgs.nixlore.dev>
-In-Reply-To: <562027@nixpkgs.nixlore.dev>
-References: <562027@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cbconvert{,-gui}: 1.1.0 -> 1.2.0
+Date: Thu, 10 Sep 2026 23:43:19 +0000
+Message-ID: <562028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562027/commits/200c19ff03d863a9deaba182875f91248037486b
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562028
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n8/n8n/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Hydra error logs:
+cbconvert-gui: https://hydra.nixos.org/build/343721304
+cbconvert: https://hydra.nixos.org/build/343289676
 
-diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 2ea41e448730..999fc64cc9b3 100644
---- a/pkgs/by-name/n8/n8n/package.nix
-+++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -4,7 +4,7 @@
-   nixosTests,
-   fetchFromGitHub,
-   nodejs,
--  pnpm_10,
-+  pnpm_11,
-   fetchPnpmDeps,
-   pnpmConfigHook,
-   python3,
-@@ -27,25 +27,25 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "n8n";
--  version = "2.36.7";
-+  version = "2.37.10";
- 
-   src = fetchFromGitHub {
-     owner = "n8n-io";
-     repo = "n8n";
-     tag = "n8n@${finalAttrs.version}";
--    hash = "sha256-g0cIcvs3HMypQ0Y52R27GUGH03r6U4p0htLHUh5CIOA=";
-+    hash = "sha256-cEWwXiyBLiZ8MgH5OKe0+hgd9ooYZTDQIuS4Dq0nKos=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
--    pnpm = pnpm_10;
-+    pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-bzYKeZ5ruIef62FnCG0mtnT9ssn/EETmUqGCA8GhkxQ=";
-+    hash = "sha256-T1axKjZT1I8NjXFV8hAKSYa+zCl/Fpyzz2DGM+cmkLQ=";
-   };
- 
-   nativeBuildInputs = [
-     pnpmConfigHook
--    pnpm_10
-+    pnpm_11
-     python3 # required to build sqlite3 bindings
-     node-gyp # required to build sqlite3 bindings
-     makeWrapper
-@@ -88,7 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
-     rm node_modules/.modules.yaml
-     rm packages/nodes-base/dist/types/nodes.json
- 
--    CI=true pnpm --ignore-scripts prune --prod
-+    CI=true pnpm --ignore-scripts prune --prod -w
-     find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-     rm -rf node_modules/.pnpm/{typescript*,prettier*}
-     shopt -s globstar
+Release: https://github.com/gen2brain/cbconvert/releases/tag/v1.2.0
+Diff: https://github.com/gen2brain/cbconvert/compare/v1.1.0...v1.2.0
+
+Tested by converting two comics from `.pdf` to `.cbt` and `.cbz`.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562028
+base-commit: cc2cbc258fc73063cf74e3a22ba5beb873b012df
