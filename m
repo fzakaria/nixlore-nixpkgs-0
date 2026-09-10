@@ -1,32 +1,65 @@
-From: "rudenkornk" <rudenkornk@users.noreply.github.com>
+From: "debtquity" <debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libp11: 0.4.18 -> 0.4.21
-Date: Thu, 10 Sep 2026 06:11:08 +0000
-Message-ID: <560647.c5614016721@nixpkgs.nixlore.dev>
-In-Reply-To: <560647@nixpkgs.nixlore.dev>
-References: <560647@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.redisvl: 0.26.0 -> 0.27.1; python3Packages.redi-om: unbreak
+Date: Thu, 10 Sep 2026 06:13:05 +0000
+Message-ID: <560986.r5163352649@nixpkgs.nixlore.dev>
+In-Reply-To: <560986@nixpkgs.nixlore.dev>
+References: <560986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560647#issuecomment-5614016721
-X-GitHub-Login: rudenkornk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560986#pullrequestreview-5163352649
+X-GitHub-Login: debtquity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 560647 --additional-package libp11.tests.default-pkcs11-module`
-Commit: `12e2ac7e013d9554ff1c62858de82558d441ca5a`
+## :white_check_mark: `nixpkgs-review` result for [#560986](https://github.com/NixOS/nixpkgs/pull/560986)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 560986`
+Commit: [`5d9d67cc82917aadc4d36261ebdc3057b1534a39`](https://github.com/NixOS/nixpkgs/commit/5d9d67cc82917aadc4d36261ebdc3057b1534a39) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5d9d67cc82917aadc4d36261ebdc3057b1534a39..pull/560986/head))
+Merge: [`9588f36a66f9e897ee87154f92d733e67caf5f87`](https://github.com/NixOS/nixpkgs/commit/9588f36a66f9e897ee87154f92d733e67caf5f87)
+
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/34443032615/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 6 packages built:
 
-- immersed
-- libp11
-- libp11.tests.default-pkcs11-module
-- nextcloud-client
-- pam_p11
-- rng-tools
+- python313Packages.gptcache
+- python313Packages.redis-om
+- python313Packages.redisvl
+- python314Packages.gptcache
+- python314Packages.redis-om
+- python314Packages.redisvl
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.gptcache
+- python313Packages.redis-om
+- python313Packages.redisvl
+- python314Packages.gptcache
+- python314Packages.redis-om
+- python314Packages.redisvl
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 6 packages built:
+
+- python313Packages.gptcache
+- python313Packages.redis-om
+- python313Packages.redisvl
+- python314Packages.gptcache
+- python314Packages.redis-om
+- python314Packages.redisvl
+
+Reviewed-by: debtquity <debtquity@users.noreply.github.com>
