@@ -1,17 +1,15 @@
-From: "sjcobb2022" <sjcobb2022@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/hardware/facter: better NVIDIA defaults
-Date: Tue, 08 Sep 2026 14:42:24 +0000
-Message-ID: <498195.c5586943745@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 08:42:40 +0000
+Message-ID: <498195.c5615750023@nixpkgs.nixlore.dev>
 In-Reply-To: <498195@nixpkgs.nixlore.dev>
 References: <498195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498195#issuecomment-5586943745
-X-GitHub-Login: sjcobb2022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498195#issuecomment-5615750023
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there anything that is needed to move this forward? Further testing? I have an Nvidia + amd hybrid laptop that I could test this with.
-
-Also potentially related to #485579
+Well, that's what's needed here. If you can test it and report back that'll help.
