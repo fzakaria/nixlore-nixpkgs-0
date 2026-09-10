@@ -1,47 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyakase" <nyakase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kyverno: 1.19.0 -> 1.19.1
-Date: Thu, 10 Sep 2026 08:16:52 +0000
-Message-ID: <561839.patch.93b38d04c01c@nixpkgs.nixlore.dev>
-In-Reply-To: <561839@nixpkgs.nixlore.dev>
-References: <561839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raycast: 2.2.0.0 -> 2.3.1.0
+Date: Thu, 10 Sep 2026 08:16:53 +0000
+Message-ID: <561840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561839/commits/93b38d04c01cf46e3e01c11865c777d1763a7c83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561840
+X-GitHub-Login: nyakase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ky/kyverno/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ky/kyverno/package.nix b/pkgs/by-name/ky/kyverno/package.nix
-index 22d146b1b261..c91b2123442e 100644
---- a/pkgs/by-name/ky/kyverno/package.nix
-+++ b/pkgs/by-name/ky/kyverno/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kyverno";
--  version = "1.19.0";
-+  version = "1.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "kyverno";
-     repo = "kyverno";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-7uzpUyrqe+nvPp5qI0k7+6uFStr+oJNgEJXsuv+nPLs=";
-+    hash = "sha256-3sFvqB3/18NJWViJynhk5urJ4rdHWrXQkzwNrjIE9iA=";
-   };
- 
-   ldflags = [
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-     "-X github.com/kyverno/kyverno/pkg/version.BuildTime=1970-01-01_00:00:00"
-   ];
- 
--  vendorHash = "sha256-oAZG0UThURyQgENhpSX/jxaA36/iRPkbYCGYilhIQpc=";
-+  vendorHash = "sha256-ytBg7lmOs8Txe2cyaN5FKPxv7GkRi5x2/XRv8EXxPAY=";
- 
-   subPackages = [ "cmd/cli/kubectl-kyverno" ];
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561840
+base-commit: f91ef05a18e509dad346aeb874c736763f604e30
