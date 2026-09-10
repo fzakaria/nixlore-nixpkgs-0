@@ -1,77 +1,60 @@
-From: "stamnostomp" <stamno@pm.me>
+From: "remix7531" <remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] proton-vpn: 4.16.5 -> 4.18.1
-Date: Thu, 10 Sep 2026 19:41:52 +0000
-Message-ID: <561983.patch.265eb7d510bd@nixpkgs.nixlore.dev>
-In-Reply-To: <561983@nixpkgs.nixlore.dev>
-References: <561983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] Leanclient 0.13.2
+Date: Thu, 10 Sep 2026 19:42:00 +0000
+Message-ID: <561984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561983/commits/265eb7d510bd3dc2e9803b82e9ee3e35732c3dd6
-X-GitHub-Login: stamnostomp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561984
+X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/ProtonVPN/proton-vpn-gtk-app/blob/stable/versions.yml
+`python3Packages.leanclient` 0.12.0 -> 0.13.2 ([changelog](https://github.com/oOo0oOo/leanclient/releases/tag/v0.13.2)), plus the `lean-lsp-mcp` changes that only become correct once that bump is in the same tree.
 
-Build fixes:
-- add gettext to nativeBuildInputs to compile .po translation files
-- drop now-unused proton-vpn-local-agent dependency
-- disable tests/unit/demo which segfaults when creating GTK demo screens in headless builds
+0.13.2 adds a runtime dependency on `watchfiles>=1.2.0`, imported at `leanclient/aio/client.py:40`; without it `pythonRuntimeDepsCheckHook` fails. The old `pythonImportsCheck = [ "leanclient" ]` missed it because `__init__.py` never imports the `aio` subpackage, so `leanclient.aio` is now checked too.
 
-Assisted-by: opencode big-pickle
+Both packages had `doCheck = false` despite having a usable Lean-free test subset. Those now run: 104 passed / 4 deselected for `leanclient`, 275 passed / 3 skipped / 3 deselected for `lean-lsp-mcp`. Everything still excluded builds a real Lean project via the test fixtures (elan, `lake exe cache get`, Mathlib).
+
+`lean-lsp-mcp` also gains two runtime dependencies it always needed: `ripgrep`, which `lean_local_search` and `lean_verify` spawn as `rg`, and `anyio`, imported at `src/lean_lsp_mcp/__init__.py:7` and previously only reaching the closure via `mcp`.
+
+The `leanclient` relaxation is dropped: against the current tree it was masking `leanclient>=0.12.1 not satisfied by version 0.12.0`. The `mcp` one stays; dropping it fails with `mcp==1.28.1 not satisfied by version 1.29.0`.
+
+Supersedes #544816, which bumps only to 0.13.0, predating the new dependency.
+
+Note: adding `watchfiles` means `python311Packages.leanclient` stops evaluating, because `python311Packages.watchfiles` does not (`anyio` to `sphinx-9.1.0 not supported for interpreter python3.11`). `anyio`, `httpx`, `sphinx` and `watchfiles` already fail identically on master.
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pr/proton-vpn/linux.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/pr/proton-vpn/linux.nix b/pkgs/by-name/pr/proton-vpn/linux.nix
-index 48ff8f371143..7bd72e072c69 100644
---- a/pkgs/by-name/pr/proton-vpn/linux.nix
-+++ b/pkgs/by-name/pr/proton-vpn/linux.nix
-@@ -3,6 +3,7 @@
-   meta,
-   python3Packages,
-   fetchFromGitHub,
-+  gettext,
-   gobject-introspection,
-   libappindicator,
-   libayatana-appindicator,
-@@ -14,17 +15,19 @@
- }:
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "proton-vpn";
--  version = "4.16.5";
-+  version = "4.18.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "proton-vpn-gtk-app";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wClBUF5bz+bVt9w7LQGfU3mKnEtgax8GXnGNyH2/obU=";
-+    hash = "sha256-2RP1BrqmiCavi2P1qFHnW2fEHA66GzHqw3G6EWxnnxs=";
-   };
- 
-   nativeBuildInputs = [
-+    # Compiles the application's .po translation files
-+    gettext
-     # Needed for the NM namespace
-     gobject-introspection
-     wrapGAppsHook4
-@@ -50,7 +53,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     proton-core
-     proton-keyring-linux
-     proton-vpn-api-core
--    proton-vpn-local-agent
-     pycairo
-     pygobject3
-   ];
-@@ -83,6 +85,8 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   ]);
- 
-   disabledTestPaths = [
-+    # Segmentation fault while creating GTK demo screens in a headless build
-+    "tests/unit/demo"
-     # Segmentation fault during widgets tests
-     "tests/unit/widgets"
-     # Segmentation fault during GObject signal test
+GitHub: https://github.com/NixOS/nixpkgs/pull/561984
+base-commit: 404c164c9747873e517725a0b4a6047e830998de
