@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "aviallon" <aviallon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sparkle: 1.26.7 -> 1.26.8
-Date: Thu, 10 Sep 2026 17:35:44 +0000
-Message-ID: <561954.merged.1789061744@nixpkgs.nixlore.dev>
-In-Reply-To: <561954@nixpkgs.nixlore.dev>
-References: <561954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] whisper-cpp: use ffmpeg-headless
+Date: Thu, 10 Sep 2026 17:37:09 +0000
+Message-ID: <561760.r5170380310@nixpkgs.nixlore.dev>
+In-Reply-To: <561760@nixpkgs.nixlore.dev>
+References: <561760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561954
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561760#pullrequestreview-5170380310
+X-GitHub-Login: aviallon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 823e11003feed7c4ca8c0f3a28ce5a9c8ef76520.
+Approved.
+
+Oops, I believe I was the one to add ffmpeg. Good optimization.
+
+Reviewed-by: aviallon <aviallon@users.noreply.github.com>
