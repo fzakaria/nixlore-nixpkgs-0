@@ -1,27 +1,36 @@
 From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 9router: init at 0.5.75
-Date: Thu, 10 Sep 2026 13:27:54 +0000
-Message-ID: <516830.c5619450521@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 13:34:24 +0000
+Message-ID: <516830.c5619540373@nixpkgs.nixlore.dev>
 In-Reply-To: <516830@nixpkgs.nixlore.dev>
 References: <516830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516830#issuecomment-5619450521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516830#issuecomment-5619540373
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Tried the build locally with some smoke tests.
+```
+[nix-shell:~/.cache/nixpkgs-review/pr-516830-1]$ ./results/_9router-x86_64-linux/bin/9router --help
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Usage: 9router [options]
 
-Command: `nixpkgs-review pr 516830`
-Commit: `a89a500f85fdcc663a0a782ecba3c9b275fb44d9`
+Options:
+  -p, --port <port>   Port to run the server (default: 20128)
+  -H, --host <host>   Host to bind (default: 0.0.0.0)
+  -n, --no-browser    Don't open browser automatically
+  -l, --log           Show server logs (default: hidden)
+  -t, --tray          Run in system tray mode (background)
+  --skip-update       Skip auto-update check
+  -h, --help          Show this help message
+  -v, --version       Show version
 
----
-### `x86_64-linux`
+[nix-shell:~/.cache/nixpkgs-review/pr-516830-1]$ ./results/_9router-x86_64-linux/bin/9router --version
+0.4.18
 
-  :white_check_mark: 1 package built:
-
-- _9router
+[nix-shell:~/.cache/nixpkgs-review/pr-516830-1]$ ./results/_9router-x86_64-linux/bin/9router
+```
+Note it reports the latest version is v0.5.69.
