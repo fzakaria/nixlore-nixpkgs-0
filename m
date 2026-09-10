@@ -1,15 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [Backport release-26.05] bruno: 3.3.0 -> 4.0.0
-Date: Thu, 10 Sep 2026 15:38:34 +0000
-Message-ID: <560961.c5621324738@nixpkgs.nixlore.dev>
-In-Reply-To: <560961@nixpkgs.nixlore.dev>
-References: <560961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] windscribe: init at 2.24.13
+Date: Thu, 10 Sep 2026 16:27:00 +0000
+Message-ID: <560735.rc3981267265@nixpkgs.nixlore.dev>
+In-Reply-To: <560735.patch.0d1eda764b28@nixpkgs.nixlore.dev>
+References: <560735@nixpkgs.nixlore.dev> <560735.patch.0d1eda764b28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560961#issuecomment-5621324738
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560735#discussion_r3981267265
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that, we should hold off on this backport. Once Bruno does fix the CVE it is possible they release a security patch in the `3.x.x` versions which would be a better fit for the stable nixpkgs release than backporting 4.x which contains some relatively minor but definitely real breaking changes.
+> diff --git a/pkgs/by-name/wi/windscribe/package.nix b/pkgs/by-name/wi/windscribe/package.nix
+> @@ -0,0 +1,433 @@
+> [...]
+> +    owner = "Windscribe";
+> +    repo = "ws-vcpkg-registry";
+> +    rev = "ef9b1277cc637891ca2b17638e21aa5d71f8f379";
+> +    hash = "sha256-ZjXPjt1Hv8lXB39v6c50OAfnosKUdpHuzgnbt7d0SUE=";
+> +  };
+> +
+> +  # 1. Skyr URL
+> +  skyr-url = stdenv.mkDerivation {
+
+Should this not be its own package?
