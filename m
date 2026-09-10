@@ -1,62 +1,74 @@
 From: "remix7531" <131352678+remix7531@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.leanclient: 0.12.0 -> 0.13.2
-Date: Thu, 10 Sep 2026 19:42:01 +0000
-Message-ID: <561984.patch.cc91db2cddde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.leanclient: run the Lean-free tests
+Date: Thu, 10 Sep 2026 19:42:02 +0000
+Message-ID: <561984.patch.dda47b0d9826@nixpkgs.nixlore.dev>
 In-Reply-To: <561984@nixpkgs.nixlore.dev>
 References: <561984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561984/commits/cc91db2cddde586638b72117e903444393ccfdc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561984/commits/dda47b0d98262ee89114cf51cc3c2c0163c31d16
 X-GitHub-Login: remix7531
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.13.2 adds a runtime dependency on watchfiles, imported at
-leanclient/aio/client.py:40, so the bump does not build without it.
+tests/unit and the two aio files that need no language server run
+without a Lean toolchain, so enable them rather than skipping every
+test. leanclient.aio joins pythonImportsCheck because __init__.py never
+imports it, so a dependency used only there goes unchecked.
 ---
- pkgs/development/python-modules/leanclient/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../python-modules/leanclient/default.nix     | 33 +++++++++++++++++--
+ 1 file changed, 30 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/leanclient/default.nix b/pkgs/development/python-modules/leanclient/default.nix
-index 2ab16fd05b88..9c858723dadb 100644
+index 9c858723dadb..bdfb882af0c7 100644
 --- a/pkgs/development/python-modules/leanclient/default.nix
 +++ b/pkgs/development/python-modules/leanclient/default.nix
-@@ -10,18 +10,19 @@
-   orjson,
+@@ -11,6 +11,10 @@
    psutil,
    tqdm,
-+  watchfiles,
+   watchfiles,
++
++  # tests
++  pytestCheckHook,
++  pytest-timeout,
  }:
  
  buildPythonPackage (finalAttrs: {
-   pname = "leanclient";
--  version = "0.12.0";
-+  version = "0.13.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "oOo0oOo";
-     repo = "leanclient";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h90AMErcwdmHfIBgFerFEaUwjfRkJMl1iesXjtEpdlA=";
-+    hash = "sha256-CFMOMQ0Ar5+zwTOAm8XG15gsytdrKto8RSA5H0Ms7u0=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -30,6 +31,7 @@ buildPythonPackage (finalAttrs: {
-     orjson
-     psutil
-     tqdm
-+    watchfiles
+@@ -34,10 +38,33 @@ buildPythonPackage (finalAttrs: {
+     watchfiles
    ];
  
-   # Tests require a real Lean toolchain
-@@ -40,6 +42,7 @@ buildPythonPackage (finalAttrs: {
+-  # Tests require a real Lean toolchain
+-  doCheck = false;
++  # pytest-timeout enforces upstream's `timeout = 300`, which matters because
++  # the aio tests spawn subprocesses that could otherwise hang a builder.
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-timeout
++  ];
++
++  # tests/integration and tests/benchmark drive a real Lean project; these do not.
++  enabledTestPaths = [
++    "tests/unit"
++    "tests/aio/test_convert.py"
++    "tests/aio/test_fake_server.py"
++  ];
+ 
+-  pythonImportsCheck = [ "leanclient" ];
++  # These four take the test_project_dir fixture, which runs elan and builds
++  # Mathlib. Nothing else in the enabled paths needs a Lean toolchain.
++  disabledTests = [
++    "test_initial_build"
++    "test_get_env_as_dict"
++    "test_get_env_as_string"
++    "test_needs_mathlib_cache_get_real_project"
++  ];
++
++  pythonImportsCheck = [
++    "leanclient"
++    "leanclient.aio"
++  ];
+ 
    meta = {
      description = "Python client for the Lean theorem prover LSP";
-     homepage = "https://github.com/oOo0oOo/leanclient";
-+    changelog = "https://github.com/oOo0oOo/leanclient/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ remix7531 ];
-   };
