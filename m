@@ -1,39 +1,35 @@
-From: "charlycoste" <charlycoste@users.noreply.github.com>
+From: =?utf-8?q?Charles-=C3=89douard_Coste?= <charles-edouard@coste.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ast-metrics: init at 0.43.1
-Date: Thu, 10 Sep 2026 21:33:42 +0000
-Message-ID: <562000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add charly
+Date: Thu, 10 Sep 2026 21:33:43 +0000
+Message-ID: <562000.patch.667f9e80059b@nixpkgs.nixlore.dev>
+In-Reply-To: <562000@nixpkgs.nixlore.dev>
+References: <562000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000/commits/667f9e80059b8dbd5df42f3d8d6cc33fc53a302d
 X-GitHub-Login: charlycoste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request adds [ast-metrics](https://ast-metrics.dev/), a really fast static code analyzer for multiple languages (that I personally use for PHP).
-
-I didn’t add myself as a maintainer for now because I think @patka-123 might be better suited for this role. But if needed, I can do it.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562000
-base-commit: d70bf2b696340a8a5c860da274b1dd2a5c2d64b6
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 56d5213f45aa..3be3496c3676 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5127,6 +5127,12 @@
+     githubId = 47758554;
+     name = "Charlotte Harludo";
+   };
++  charly = {
++    matrix = "@charlycoste:matrix.org";
++    github = "charlycoste";
++    githubId = 352634;
++    name = "Charles-Édouard Coste";
++  };
+   chayleaf = {
+     email = "chayleaf-nix@pavluk.org";
+     github = "chayleaf";
