@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ayushthoren" <ayushthoren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.crownstone-uart: migrate to pyproject
-Date: Thu, 10 Sep 2026 00:40:04 +0000
-Message-ID: <561570.merged.1789000804@nixpkgs.nixlore.dev>
-In-Reply-To: <561570@nixpkgs.nixlore.dev>
-References: <561570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: prefer upstream executable name
+Date: Thu, 10 Sep 2026 00:40:19 +0000
+Message-ID: <561757.c5610866766@nixpkgs.nixlore.dev>
+In-Reply-To: <561757@nixpkgs.nixlore.dev>
+References: <561757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561570
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561757#issuecomment-5610866766
+X-GitHub-Login: ayushthoren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9ed73105eb71a3301bda1d5964e8168912ce4a1.
+Updated the code to symlink `tauon` instead, so the desktop entry from upstream can function properly without patching it. Updated the PR description accordingly.
