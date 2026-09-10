@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kirocrew: init at 0.11.2
-Date: Thu, 10 Sep 2026 16:43:41 +0000
-Message-ID: <553381.rc3981416175@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 16:43:56 +0000
+Message-ID: <553381.rc3981418269@nixpkgs.nixlore.dev>
 In-Reply-To: <553381.patch.ca17ae732692@nixpkgs.nixlore.dev>
 References: <553381@nixpkgs.nixlore.dev> <553381.patch.ca17ae732692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#discussion_r3981416175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553381#discussion_r3981418269
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ki/kirocrew/package.nix b/pkgs/by-name/ki/kirocrew/package.nix
 > @@ -0,0 +1,170 @@
 > [...]
-> +    hash = "sha256-exWbMt/vfX4pJLUdmtwMlRq+eyfP/QfbbNGiPqPtEHU=";
-> +  };
-> +
-> +  pyproject = true;
-> +
-> +  build-system = with python3.pkgs; [
-> +    setuptools
-> +    wheel
+> +      qrcode
+> +      openpyxl
+> +      cryptography
+> +      requests
+> +      pyyaml
+> +      opentelemetry-api
+> +      opentelemetry-sdk
+> +      uv
 
 ```suggestion
 ```
-That is an error from nix-init
+Is that by accident or for plugin support?
