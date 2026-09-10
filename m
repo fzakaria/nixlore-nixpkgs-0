@@ -1,17 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.18.29 -> 1.18.30
-Date: Thu, 10 Sep 2026 05:53:20 +0000
-Message-ID: <561612.r5163233014@nixpkgs.nixlore.dev>
-In-Reply-To: <561612@nixpkgs.nixlore.dev>
-References: <561612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuda-oxide: init at 0.2.1
+Date: Thu, 10 Sep 2026 05:54:14 +0000
+Message-ID: <561636.rc3975979281@nixpkgs.nixlore.dev>
+In-Reply-To: <561636.rc3970715839@nixpkgs.nixlore.dev>
+References: <561636@nixpkgs.nixlore.dev> <561636.rc3970715839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561612#pullrequestreview-5163233014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561636#discussion_r3975979281
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cu/cuda-oxide/package.nix b/pkgs/by-name/cu/cuda-oxide/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    # requires nightly features
+> +    RUSTC_BOOTSTRAP = true;
+> +    CUDA_HOME = cudaHome;
+> +    NIX_LDFLAGS = "-L${lib.getOutput "stubs" cudaPackages.cuda_cudart}/lib/stubs"; # fixes -lcuda not found
+> +  };
+> +
+> +  nativeInstallCheckInputs = [ versionCheckHook ];
+> +  doInstallCheck = true;
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Oh right true. It's more as a matter of habit. Anyway, thanks for adding it.
