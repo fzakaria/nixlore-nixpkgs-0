@@ -1,19 +1,38 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/cuda: document third-party pre-built CUDA binary cache
+Subject: [PATCH 1/1] ath9k-htc-blobless-firmware{,-unstable}: fix build by switching to gcc14Stdenv
 Date: Thu, 10 Sep 2026 13:35:11 +0000
-Message-ID: <561684.c5619551456@nixpkgs.nixlore.dev>
-In-Reply-To: <561684@nixpkgs.nixlore.dev>
-References: <561684@nixpkgs.nixlore.dev>
+Message-ID: <561916.patch.9653094d395b@nixpkgs.nixlore.dev>
+In-Reply-To: <561916@nixpkgs.nixlore.dev>
+References: <561916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561684#issuecomment-5619551456
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561916/commits/9653094d395b52e97a474818d70159f81778cd2d
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~There is already CUDA Nixos 3rd party cache at `https://cache.nixos-cuda.org` which builds against nixpkgs - see https://nixos.wiki/wiki/CUDA for more info~
+---
+ pkgs/os-specific/linux/firmware/ath9k/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-~Maybe it is just me but I see little utility of 3rd party cache that do not build against nixpkgs.~
-
-Just my 2c, but I am not speaking officially on behalf of Nixos CUDA team.
+diff --git a/pkgs/os-specific/linux/firmware/ath9k/default.nix b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+index 4b70e7e0acd9..1729ecaed4be 100644
+--- a/pkgs/os-specific/linux/firmware/ath9k/default.nix
++++ b/pkgs/os-specific/linux/firmware/ath9k/default.nix
+@@ -8,13 +8,14 @@
+   perl,
+   writeScript,
+   enableUnstable ? false,
++  gcc14Stdenv,
+ }:
+ 
+ let
+   stableVersion = "1.4.0";
+ in
+ 
+-stdenv.mkDerivation (finalAttrs: {
++gcc14Stdenv.mkDerivation (finalAttrs: {
+   pname = "ath9k-htc-blobless-firmware";
+   version = if enableUnstable then "${stableVersion}-unstable-2022-05-22" else stableVersion;
+ 
