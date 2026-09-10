@@ -1,17 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] komikku: 50.11.0 -> 51.0.0
-Date: Thu, 10 Sep 2026 20:23:29 +0000
-Message-ID: <553914.r5171900539@nixpkgs.nixlore.dev>
-In-Reply-To: <553914@nixpkgs.nixlore.dev>
-References: <553914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waylogout: unstable-2023-06-09 -> 0.3
+Date: Thu, 10 Sep 2026 23:32:36 +0000
+Message-ID: <554039.merged.1789083156@nixpkgs.nixlore.dev>
+In-Reply-To: <554039@nixpkgs.nixlore.dev>
+References: <554039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553914#pullrequestreview-5171900539
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554039
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+Merged into master as 82b427f4b1498490f015fd5c5d70378f9210513b.
