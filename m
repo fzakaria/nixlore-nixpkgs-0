@@ -1,53 +1,51 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "Aiden Schembri" <aidsch0605@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-talk-desktop: 2.2.3 -> 2.2.4, fix screenshare issue
-Date: Thu, 10 Sep 2026 16:35:37 +0000
-Message-ID: <561950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-talk-desktop: 2.2.3 -> 2.2.4, fix screenshare issue
+Date: Thu, 10 Sep 2026 16:35:38 +0000
+Message-ID: <561950.patch.cf2e9829e411@nixpkgs.nixlore.dev>
+In-Reply-To: <561950@nixpkgs.nixlore.dev>
+References: <561950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561950/commits/cf2e9829e411991aa53466da2d2ab571798d3a26
 X-GitHub-Login: schembriaiden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/nextcloud/talk-desktop/releases/tag/v2.2.4
-
-Also fixes an issue where the app was not allowing me to sharescreen, adding pipewire fixed that.
-
-Supersedes: https://github.com/NixOS/nixpkgs/pull/553280
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561950
-base-commit: 4597ec550dc2f5c858133f936664526ee9b8b72a
+ pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
+index 57fe460e8d54..2912d4f85ce4 100644
+--- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
++++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
+@@ -29,14 +29,15 @@
+   undmg,
+   makeWrapper,
+   libpulseaudio,
++  pipewire,
+ }:
+ let
+   pname = "nextcloud-talk-desktop";
+-  version = "2.2.3"; # Ensure both hashes (Linux and Darwin) are updated!
++  version = "2.2.4"; # Ensure both hashes (Linux and Darwin) are updated!
+ 
+   hashes = {
+-    linux = "sha256-6YoAlMGKPeSJoXd211cufdE/XgroojH3djwaSEwlBjs=";
+-    darwin = "sha256-BpyVJXyCYC1qH4ecDobHBVLLTeVDx/MPWBsnXgrnKhE=";
++    linux = "sha256-veIuQqxLxhvJuezJ1dL0+ranMrf9p3YEJ2hFhzuZj0I=";
++    darwin = "sha256-YLD4adfWlRRndQMjSXxERK1aCjLUVq0YoV9bJyu+0BA=";
+   };
+ 
+   # Only x86_64-linux is supported with Darwin support being universal
+@@ -113,6 +114,9 @@ let
+ 
+       # Fixes input/output audio device selection
+       libpulseaudio
++
++      # Electron dynamically loads PipeWire for Wayland screen sharing.
++      pipewire
+     ];
+ 
+     desktopItems = [
