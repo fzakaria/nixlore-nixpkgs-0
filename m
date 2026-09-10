@@ -1,15 +1,15 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.inline-snapshot: skip documentation tests
-Date: Thu, 10 Sep 2026 17:40:19 +0000
-Message-ID: <560020.c5622902972@nixpkgs.nixlore.dev>
-In-Reply-To: <560020@nixpkgs.nixlore.dev>
-References: <560020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bolt-launcher: 0.22.0 -> 0.24.0
+Date: Thu, 10 Sep 2026 21:53:29 +0000
+Message-ID: <559959.merged.1789077209@nixpkgs.nixlore.dev>
+In-Reply-To: <559959@nixpkgs.nixlore.dev>
+References: <559959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560020#issuecomment-5622902972
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559959
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, then I have to wait for this pr to get merged. Thank you :+1:
+Merged into master as 6ccbc6ca5b7ac8752593f41bdb13f8b46a2e5769.
