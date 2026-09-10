@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-plugins: 20260829 -> 20260908
-Date: Thu, 10 Sep 2026 07:39:59 +0000
-Message-ID: <561796.c5614939249@nixpkgs.nixlore.dev>
-In-Reply-To: <561796@nixpkgs.nixlore.dev>
-References: <561796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faust-physicalmodeling: 2.85.9 -> 2.88.0
+Date: Thu, 10 Sep 2026 07:40:01 +0000
+Message-ID: <561791.c5614939609@nixpkgs.nixlore.dev>
+In-Reply-To: <561791@nixpkgs.nixlore.dev>
+References: <561791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561796#issuecomment-5614939249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561791#issuecomment-5614939609
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
