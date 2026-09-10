@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] python3Packages.mypy-boto3-mediapackagev2: 1.43.67 -> 1.43.91
-Date: Thu, 10 Sep 2026 08:48:57 +0000
-Message-ID: <561849.patch.3a5016126c92@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] python3Packages.mypy-boto3-mediatailor: 1.43.89 -> 1.43.91
+Date: Thu, 10 Sep 2026 08:48:58 +0000
+Message-ID: <561849.patch.7a840d7be880@nixpkgs.nixlore.dev>
 In-Reply-To: <561849@nixpkgs.nixlore.dev>
 References: <561849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561849/commits/3a5016126c92fe30b9078c09886272c1aa6d6598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561849/commits/7a840d7be8806ae74b557eef923fc1dd7c4ee281
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 2c52237b9889..e67028fc13d2 100644
+index e67028fc13d2..998fb9b9f4a5 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -874,8 +874,8 @@ in
-       "sha256-5AqWiNGz9jemWb8dZkuGQXxPXIruMdDWcoRzbT+ZGro=";
+@@ -886,8 +886,8 @@ in
+       "sha256-8K0Xm6PMo+daS6xt4kBqaVvO2/LruFV7PVvugI7sNDU=";
  
-   mypy-boto3-mediapackagev2 =
--    buildMypyBoto3Package "mediapackagev2" "1.43.67"
--      "sha256-zgO/4TSdGI7TDa1diqAQ7S56T/G7vON5HoTcIxSv/sE=";
-+    buildMypyBoto3Package "mediapackagev2" "1.43.91"
-+      "sha256-oXUKMgfuoA2ZC2NWpsktfzvOYCBFFuc0AeBl9pS2Wc8=";
+   mypy-boto3-mediatailor =
+-    buildMypyBoto3Package "mediatailor" "1.43.89"
+-      "sha256-K3D0CyrJxS4P6avsEq33xhlpp6Tl/mjEiVl46r6aKBc=";
++    buildMypyBoto3Package "mediatailor" "1.43.91"
++      "sha256-qF1kQg21OoQo5jP1D0+TODszZA6fS8bY6brXZ69/skI=";
  
-   mypy-boto3-mediastore =
-     buildMypyBoto3Package "mediastore" "1.43.0"
+   mypy-boto3-medical-imaging =
+     buildMypyBoto3Package "medical-imaging" "1.43.4"
