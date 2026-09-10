@@ -1,42 +1,27 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "svrana" <svrana@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
-Date: Wed, 09 Sep 2026 07:50:53 +0000
-Message-ID: <550774.c5598224616@nixpkgs.nixlore.dev>
-In-Reply-To: <550774@nixpkgs.nixlore.dev>
-References: <550774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxgw-bright: init at 5.528
+Date: Thu, 10 Sep 2026 02:10:22 +0000
+Message-ID: <550851.rc3974840644@nixpkgs.nixlore.dev>
+In-Reply-To: <550851.patch.454e7859397f@nixpkgs.nixlore.dev>
+References: <550851@nixpkgs.nixlore.dev> <550851.patch.454e7859397f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#issuecomment-5598224616
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550851#discussion_r3974840644
+X-GitHub-Login: svrana
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/lx/lxgw-bright/package.nix b/pkgs/by-name/lx/lxgw-bright/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://github.com/lxgw/LxgwBright";
+> +    description = "A merged font of Ysabeau and LXGW WenKai.";
+> +    license = lib.licenses.ofl;
+> +    platforms = lib.platforms.all;
+> +  };
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`00a1ae2`](https://github.com/Defelo/nixpkgs-review-gha/commit/00a1ae218166f61cbae1a21295bc11f602d8c7c3))
-
-Command: `nixpkgs-review pr 550774`
-Commit: [`d4fc0e18fb38f658ec0df9aafe19021978a6da11`](https://github.com/NixOS/nixpkgs/commit/d4fc0e18fb38f658ec0df9aafe19021978a6da11) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d4fc0e18fb38f658ec0df9aafe19021978a6da11..pull/550774/head))
-Merge: [`e831005e0e4d6214b344a40578d68381503d29aa`](https://github.com/NixOS/nixpkgs/commit/e831005e0e4d6214b344a40578d68381503d29aa)
-
-Triggered by @okwilkins (5969778)
-Logs: https://github.com/okwilkins/nixpkgs-review-gha/actions/runs/34325359831/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- prime-agent
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- prime-agent
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- prime-agent
+All new packages must have a maintainer.
