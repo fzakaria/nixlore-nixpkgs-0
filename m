@@ -1,13 +1,13 @@
-From: "arunoruto" <arunoruto@users.noreply.github.com>
+From: "BerriJ" <BerriJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beszel: 0.18.7 -> 0.20.0
-Date: Thu, 10 Sep 2026 18:46:05 +0000
-Message-ID: <561555.rc3982395817@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 19:03:38 +0000
+Message-ID: <561555.rc3982533431@nixpkgs.nixlore.dev>
 In-Reply-To: <561555.rc3982181545@nixpkgs.nixlore.dev>
 References: <561555@nixpkgs.nixlore.dev> <561555.rc3982181545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561555#discussion_r3982395817
-X-GitHub-Login: arunoruto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561555#discussion_r3982533431
+X-GitHub-Login: BerriJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  doCheck = false;
 
-Agree
+Sorry for that. It wasn't meant to be merged in this state. As stated in the PR description I'd be really thankful if I could get some help with fixing these tests. Do you have an Idea where to start?
