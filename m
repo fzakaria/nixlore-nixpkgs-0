@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] txm: add versionCheckHook
-Date: Thu, 10 Sep 2026 22:13:25 +0000
-Message-ID: <560767.merged.1789078405@nixpkgs.nixlore.dev>
-In-Reply-To: <560767@nixpkgs.nixlore.dev>
-References: <560767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf: add `meta.pkgConfigModules`, split outputs
+Date: Thu, 10 Sep 2026 22:13:48 +0000
+Message-ID: <560607.c5626146957@nixpkgs.nixlore.dev>
+In-Reply-To: <560607@nixpkgs.nixlore.dev>
+References: <560607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560767
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560607#issuecomment-5626146957
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a18e3b76092b0dc1d92e4b709032a10848a3280.
+This broke `protobuf.passthru.tests.pkg-config` and `protobufc` (at least on aarch64-linux).
