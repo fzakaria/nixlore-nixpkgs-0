@@ -1,15 +1,29 @@
-From: "skiinganchor" <skiinganchor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] navidromePlugins: refactor to add buildNavidromeRustPlugin; lyrics-plugin: init at 8.1.0
-Date: Thu, 10 Sep 2026 15:57:39 +0000
-Message-ID: <541813.c5621589615@nixpkgs.nixlore.dev>
-In-Reply-To: <541813@nixpkgs.nixlore.dev>
-References: <541813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shdoc: init at 1.4
+Date: Thu, 10 Sep 2026 16:32:18 +0000
+Message-ID: <542050.rc3981311030@nixpkgs.nixlore.dev>
+In-Reply-To: <542050.patch.dc3b0947a213@nixpkgs.nixlore.dev>
+References: <542050@nixpkgs.nixlore.dev> <542050.patch.dc3b0947a213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541813#issuecomment-5621589615
-X-GitHub-Login: skiinganchor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542050#discussion_r3981311030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe @NickCao could help us merge?
+> diff --git a/pkgs/by-name/sh/shdoc/package.nix b/pkgs/by-name/sh/shdoc/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  doInstallCheck = true;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Javadoc documentation generator for shell scripts (bash, sh, zsh)";
+> +    homepage = "https://github.com/reconquest/shdoc";
+> +    changelog = "https://github.com/reconquest/shdoc/releases/tag/v${finalAttrs.version}";
+
+```suggestion
+    changelog = "https://github.com/reconquest/shdoc/releases/tag/${finalAttrs.src.tag}";
+```
