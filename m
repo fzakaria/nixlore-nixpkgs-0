@@ -1,31 +1,40 @@
 From: "Salva HG" <salva.hg@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/28] cosmic-bg: 1.6.0 -> 1.8.0
-Date: Thu, 10 Sep 2026 22:04:00 +0000
-Message-ID: <562003.patch.89ebad7a6237@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/28] cosmic-wallpapers: 1.6.0 -> 1.8.0
+Date: Thu, 10 Sep 2026 22:04:01 +0000
+Message-ID: <562003.patch.ae48ea5d3314@nixpkgs.nixlore.dev>
 In-Reply-To: <562003@nixpkgs.nixlore.dev>
 References: <562003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003/commits/89ebad7a6237da1a1e95801b62c2735bd788407d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003/commits/ae48ea5d3314df8927074e527ad329f8525c3f82
 X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-bg/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-wallpapers/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
-index 5480fce288e5..5ae82d4baa90 100644
---- a/pkgs/by-name/co/cosmic-bg/package.nix
-+++ b/pkgs/by-name/co/cosmic-bg/package.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+index 3c3139315af0..925681ae2dc4 100644
+--- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
++++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
+@@ -7,7 +7,7 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cosmic-bg";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "cosmic-wallpapers";
 -  version = "1.6.0";
 +  version = "1.8.0";
  
    # nixpkgs-update: no auto update
    src = fetchFromGitHub {
+@@ -16,7 +16,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     tag = "epoch-${finalAttrs.version}";
+     forceFetchGit = true;
+     fetchLFS = true;
+-    hash = "sha256-m2cYppfitpBDKK8CC9i/lUrC9rfSYTuqUSZSyIKKGyg=";
++    hash = "sha256-lCgWRtvaso9jKo7A4VepDFK/zc8pQpR1up8yoWS/qfc=";
+   };
+ 
+   __structuredAttrs = true;
