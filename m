@@ -1,27 +1,30 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-dash: init at 0.1.3
-Date: Thu, 10 Sep 2026 05:04:13 +0000
-Message-ID: <561810.c5613461796@nixpkgs.nixlore.dev>
-In-Reply-To: <561810@nixpkgs.nixlore.dev>
-References: <561810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] everest: 6485 -> 6531
+Date: Thu, 10 Sep 2026 05:12:53 +0000
+Message-ID: <561809.c5613530099@nixpkgs.nixlore.dev>
+In-Reply-To: <561809@nixpkgs.nixlore.dev>
+References: <561809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561810#issuecomment-5613461796
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561809#issuecomment-5613530099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@UlyssesZh wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 561810`
-Commit: `a9476d24e5d643d9ce7d28ae8e0e8b3b7895a00c`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- docker-dash
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
