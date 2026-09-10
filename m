@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 16.0.3 -> 16.0.4; forgejo-lts: 15.0.7 -> 15.0.8
-Date: Thu, 10 Sep 2026 15:35:09 +0000
-Message-ID: <561910.c5621274898@nixpkgs.nixlore.dev>
-In-Reply-To: <561910@nixpkgs.nixlore.dev>
-References: <561910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: patch `got` dependency
+Date: Thu, 10 Sep 2026 15:37:20 +0000
+Message-ID: <561938.c5621306909@nixpkgs.nixlore.dev>
+In-Reply-To: <561938@nixpkgs.nixlore.dev>
+References: <561938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561910#issuecomment-5621274898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561938#issuecomment-5621306909
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #561945
+while i don't have the expertise to review it, i will also note that this patch appears to be an effective backport of this (merged and released) change to upstream got: https://github.com/sindresorhus/got/commit/1e49781eff61a568af68a0f328bb245b2effe9cb. yarn berry just isn't on a new enough got version to be able to take advantage of this.
