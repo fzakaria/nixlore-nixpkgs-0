@@ -1,15 +1,27 @@
-From: "LambdaP" <LambdaP@users.noreply.github.com>
+From: "BonusPlay" <BonusPlay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zotero: crashes while indexing stored HTML attachments
-Date: Thu, 10 Sep 2026 17:25:46 +0000
-Message-ID: <561292.c5622725714@nixpkgs.nixlore.dev>
-In-Reply-To: <561292@nixpkgs.nixlore.dev>
-References: <561292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beszel: 0.18.7 -> 0.20.0
+Date: Thu, 10 Sep 2026 18:18:51 +0000
+Message-ID: <561555.rc3982181545@nixpkgs.nixlore.dev>
+In-Reply-To: <561555.patch.d0c51a55b92d@nixpkgs.nixlore.dev>
+References: <561555@nixpkgs.nixlore.dev> <561555.patch.d0c51a55b92d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561292#issuecomment-5622725714
-X-GitHub-Login: LambdaP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561555#discussion_r3982181545
+X-GitHub-Login: BonusPlay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hadn't realized that https://github.com/NixOS/nixpkgs/pull/556757 was merged already, so obviously my previous message needs to adjust to that. The core argument remains.
+> diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
+> @@ -53,22 +52,15 @@ buildGo126Module (finalAttrs: {
+> [...]
+> +  vendorHash = "sha256-HhkqTQpmf8EQ9/fJN56OTovI+Zufxxy/tuNH6Z+mxC4=";
+>  
+>    preBuild = ''
+>      mkdir -p internal/site/dist
+>      cp -r ${finalAttrs.webui}/* internal/site/dist
+>    '';
+>  
+> +  doCheck = false;
+
+How about we do not randomly disable unit tests.
