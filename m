@@ -1,61 +1,15 @@
-From: "silikeite" <silikeite@users.noreply.github.com>
+From: "Adesoji1" <Adesoji1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_ente-desktop_1.7.24_=E2=86=92_1.7.29?=
-Date: Thu, 10 Sep 2026 18:50:00 +0000
-Message-ID: <561973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cuda-oxide: init at 0.2.1
+Date: Thu, 10 Sep 2026 19:00:01 +0000
+Message-ID: <561636.c5623922545@nixpkgs.nixlore.dev>
+In-Reply-To: <561636@nixpkgs.nixlore.dev>
+References: <561636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561973
-X-GitHub-Login: silikeite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561636#issuecomment-5623922545
+X-GitHub-Login: Adesoji1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Package name
-
-ente-desktop
-
-### Upstream version
-
-1.7.29
-
-### Nixpkgs version
-
-1.7.24
-
-### Changelog
-
-https://github.com/ente/photos-desktop/releases/tag/v1.7.29
-
-### Additional context
-
-Current version causes system flake build failure due to dependency on now-insecure electron_41. Please at least bump the electron version if update is not possible.
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/561973
+Cool
