@@ -1,37 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "RumBugen" <RumBugen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makeScriptWriter: use structuredAttrs instead of passAsFile, enable strictDeps
-Date: Fri, 04 Sep 2026 22:00:17 +0000
-Message-ID: <498938.c5546930599@nixpkgs.nixlore.dev>
-In-Reply-To: <498938@nixpkgs.nixlore.dev>
-References: <498938@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: coredns
+Date: Thu, 10 Sep 2026 07:05:13 +0000
+Message-ID: <498770.c5614546154@nixpkgs.nixlore.dev>
+In-Reply-To: <498770@nixpkgs.nixlore.dev>
+References: <498770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/498938#issuecomment-5546930599
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/498770#issuecomment-5614546154
+X-GitHub-Login: RumBugen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 498938 --package tests.writers.bin`
-Commit: `74280b00c82861ddff9dea1a26527deb3857030d`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- tests.writers.bin.babashka
-- tests.writers.bin.bash
-- tests.writers.bin.dash
-- tests.writers.bin.fish
-- tests.writers.bin.guile
-- tests.writers.bin.haskell
-- tests.writers.bin.js
-- tests.writers.bin.nim
-- tests.writers.bin.perl
-- tests.writers.bin.python3
-- tests.writers.bin.rust
+This issue seems to be resolved in the CoreDNS code base: https://github.com/coredns/coredns/pull/8206. The test now uses a dynamic port and retries until the readiness endpoint is available. Nixpkgs currently packages CoreDNS 1.14.6, which incorporates the fix. The update was implemented in https://github.com/NixOS/nixpkgs/pull/542492. Therefore, disabling the TestReloadUnreadyPlugin is no longer necessary. I also rebuilt the current package locally with checks enabled. The reported test failure could not be reproduced with the newer version.
