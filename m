@@ -1,23 +1,51 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: patch `got` dependency
-Date: Thu, 10 Sep 2026 15:38:37 +0000
-Message-ID: <561938.c5621325479@nixpkgs.nixlore.dev>
-In-Reply-To: <561938@nixpkgs.nixlore.dev>
-References: <561938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deepseek-harness: init at 0.1.5-rc.1
+Date: Thu, 10 Sep 2026 15:39:39 +0000
+Message-ID: <561946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561938#issuecomment-5621325479
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561946
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This patch was copied from [yarnpkg/berry#7249](https://github.com/yarnpkg/berry/pull/7249) and upstream has neither merged nor reviewed it yet.
+Continuation of https://github.com/NixOS/nixpkgs/pull/554081
 
-I did not copy that patch. I was inspired by https://github.com/sindresorhus/got/commit/1e49781eff61a568af68a0f328bb245b2effe9cb which was released in got v14.6.0
+/cc @Dietr1ch
 
-I also tested by building `akkoma-admin-fe` locally which is failing for me with the same error without the patch.
+## Things done
 
-I was also able to confirm this fix on GitHub Actions:
-- fail on `staging-next`: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/34495889694
-- success on this PR: https://github.com/DimitarNestorov/nixpkgs-review-gha/actions/runs/34495651482
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561946
+base-commit: 0fc63129a6b1530565538785156fbbfb82bc0022
