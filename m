@@ -1,17 +1,30 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] automake: 1.18.1 -> 1.19
-Date: Thu, 10 Sep 2026 14:53:51 +0000
-Message-ID: <561937.c5620677378@nixpkgs.nixlore.dev>
-In-Reply-To: <561937@nixpkgs.nixlore.dev>
-References: <561937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uftpd: 2.16 -> 2.17
+Date: Thu, 10 Sep 2026 14:55:15 +0000
+Message-ID: <561790.c5620698201@nixpkgs.nixlore.dev>
+In-Reply-To: <561790@nixpkgs.nixlore.dev>
+References: <561790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561937#issuecomment-5620677378
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561790#issuecomment-5620698201
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sigh. nixpkgs-vet doesn't like that this isn't in by-name, but it isn't *really* new and to be outside we'd need to duplicate setup-hook.sh between automake116x and automake119x. maybe we could just ignore the ratchet? or we could move both to by-name and eat the (small) duplicated file. i'll defer to others, though i think this is an ignorable case.
+@vifino wants to merge this PR.
 
-and sorry for the many review requests, this is another case of #516896 pinging the maintainers of git-doc and mame-tools.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: vifino is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: vifino is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
