@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trunk-io: modernize slightly
-Date: Thu, 10 Sep 2026 22:02:57 +0000
-Message-ID: <561982.merged.1789077777@nixpkgs.nixlore.dev>
-In-Reply-To: <561982@nixpkgs.nixlore.dev>
-References: <561982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-swagger: 0.36.5 -> 0.36.6
+Date: Thu, 10 Sep 2026 22:03:04 +0000
+Message-ID: <561913.r5172708235@nixpkgs.nixlore.dev>
+In-Reply-To: <561913@nixpkgs.nixlore.dev>
+References: <561913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561982
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561913#pullrequestreview-5172708235
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d615aa8f72e9cdf7349ced303ab0a786cd2e9d70.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
