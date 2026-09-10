@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/komodo-periphery: fix path issues for docker, git, and system tools
-Date: Thu, 10 Sep 2026 22:37:13 +0000
-Message-ID: <561845.merged.1789079833@nixpkgs.nixlore.dev>
-In-Reply-To: <561845@nixpkgs.nixlore.dev>
-References: <561845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] freeipmi: fix clang build; add booxter as maintainer
+Date: Thu, 10 Sep 2026 22:45:26 +0000
+Message-ID: <562007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561845
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562007
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12fbce90cb453290f8f8e10f1abc0b9c4b2feb43.
+Bot-based backport to `release-26.05`, triggered by a label in #561495.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562007
+base-commit: d2f3c5624038b483f386f2f0138055305fea1042
