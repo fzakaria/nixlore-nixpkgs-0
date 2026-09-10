@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.nestopia: 0-unstable-2026-08-30 -> 0-unstable-2026-09-06
-Date: Thu, 10 Sep 2026 10:41:47 +0000
-Message-ID: <561877.patch.a741364d0ad1@nixpkgs.nixlore.dev>
-In-Reply-To: <561877@nixpkgs.nixlore.dev>
-References: <561877@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cisco-packet-tracer_9: 9.0.0 -> 9.0.1
+Date: Thu, 10 Sep 2026 10:43:31 +0000
+Message-ID: <561878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561877/commits/a741364d0ad13e75a2bd0cc726fafa178aee9503
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561878
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/nestopia.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #561518.
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-index 1464afd12af7..f29c30b98861 100644
---- a/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/nestopia.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "nestopia";
--  version = "0-unstable-2026-08-30";
-+  version = "0-unstable-2026-09-06";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "nestopia";
--    rev = "1200c7c476026eebc8f25a107413e955a39952b6";
--    hash = "sha256-Rh9iah+gjYbtKFoA7e8v70AuDJm0ZxxeXsvPyISt9QE=";
-+    rev = "0a46d231849ecfa3d777b6bf9107d57ce82452cb";
-+    hash = "sha256-vd76pNalU7AqRTvCs/usWFwY6fYPTppJ1PkSapzbcl4=";
-   };
- 
-   makefile = "Makefile";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/561878
+base-commit: eab2e3a4e37c5351f9ecbd056832f2fbdf3a27f9
