@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] civetweb: add configurable build flags, use versionCheckHook at installCheckPhase
-Date: Thu, 10 Sep 2026 17:24:25 +0000
-Message-ID: <561959.c5622708672@nixpkgs.nixlore.dev>
-In-Reply-To: <561959@nixpkgs.nixlore.dev>
-References: <561959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ersatztv: 26.8.1 -> 26.9.0
+Date: Thu, 10 Sep 2026 17:26:30 +0000
+Message-ID: <561801.r5170276016@nixpkgs.nixlore.dev>
+In-Reply-To: <561801@nixpkgs.nixlore.dev>
+References: <561801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561959#issuecomment-5622708672
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561801#pullrequestreview-5170276016
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7544
+Reviewed-by: allout58 <allout58@users.noreply.github.com>
