@@ -1,15 +1,30 @@
-From: "akgrant43" <akgrant43@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.58 -> 1.1.70
-Date: Thu, 10 Sep 2026 09:32:32 +0000
-Message-ID: <561540.c5616388417@nixpkgs.nixlore.dev>
-In-Reply-To: <561540@nixpkgs.nixlore.dev>
-References: <561540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.227.0 -> 1.228.0
+Date: Thu, 10 Sep 2026 10:00:10 +0000
+Message-ID: <561505.c5616753337@nixpkgs.nixlore.dev>
+In-Reply-To: <561505@nixpkgs.nixlore.dev>
+References: <561505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561540#issuecomment-5616388417
-X-GitHub-Login: akgrant43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561505#issuecomment-5616753337
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @c2fc2f & @NickCao !
+@nevivurn wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: nevivurn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nevivurn is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
