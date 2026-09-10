@@ -1,47 +1,278 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] vimPlugins.copilot-lua: fix packaged language server
-Date: Thu, 10 Sep 2026 10:55:50 +0000
-Message-ID: <561882.patch.12c73a6e4a60@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] vimPlugins: update on 2026-09-10
+Date: Thu, 10 Sep 2026 10:56:19 +0000
+Message-ID: <561882.c5617558206@nixpkgs.nixlore.dev>
 In-Reply-To: <561882@nixpkgs.nixlore.dev>
 References: <561882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561882/commits/12c73a6e4a60c26670b9ae8b0cc8de48dea514b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561882#issuecomment-5617558206
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Version 3.1.5 selects the server through server.custom_server_filepath. Set that default to the packaged executable instead of rewriting the old bundled JavaScript path.
----
- .../editors/vim/plugins/overrides.nix           | 17 +++++------------
- 1 file changed, 5 insertions(+), 12 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 8320ae529322..c0e301bfcbe1 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1027,18 +1027,11 @@ assertNoAdditions {
-   };
- 
-   copilot-lua = super.copilot-lua.overrideAttrs {
--    # Avoid copying the bundled 500MB language server into the plugin output.
--    preInstall = ''
--      rm -rf copilot/js
--    '';
--
--    postInstall = ''
--      mkdir -p $target/copilot
--      ln -s ${copilot-language-server}/share/copilot-language-server $target/copilot/js
--
--      substituteInPlace $target/lua/copilot/lsp/nodejs.lua \
--        --replace-fail "copilot/js/language-server.js" "copilot/js/main.js"
--      sed -i 's/version = "[^"]*"/version = "${copilot-language-server.version}"/' $target/lua/copilot/util.lua
-+    # Use the packaged language server instead of the runtime installer.
-+    postPatch = ''
-+      substituteInPlace lua/copilot/config/server.lua \
-+        --replace-fail 'custom_server_filepath = nil,' \
-+        'custom_server_filepath = "${lib.getExe copilot-language-server}",'
-     '';
- 
-     runtimeDeps = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `12c73a6e4a60c26670b9ae8b0cc8de48dea514b9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 80 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.astrocore
+- vimPlugins.astrolsp
+- vimPlugins.astroui
+- vimPlugins.async-nvim
+- vimPlugins.auto-session
+- vimPlugins.avante-nvim
+- vimPlugins.blink-cmp-copilot
+- vimPlugins.blink-indent
+- vimPlugins.coc-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-lualine
+- vimPlugins.coq_nvim
+- vimPlugins.corePlugins
+- vimPlugins.darcubox-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.eva01-vim
+- vimPlugins.friendly-snippets
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-vim
+- vimPlugins.go-nvim
+- vimPlugins.gruber-darker-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.ipynb-nvim
+- vimPlugins.jujutsu-nvim
+- vimPlugins.live-preview-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-java
+- vimPlugins.nvim-dap-lldb
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lsp-file-operations
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.foam
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.kcl
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nginx
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.oklch-color-picker-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.oxocarbon-nvim
+- vimPlugins.papercolor-theme-slim
+- vimPlugins.pi-nvim
+- vimPlugins.project-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.sidekick-nvim
+- vimPlugins.slang-server-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-fern
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-habamax
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-matchup
+- vimPlugins.vim-obsession
+- vimPlugins.vim-zettel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 80 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.astrocore
+- vimPlugins.astrolsp
+- vimPlugins.astroui
+- vimPlugins.async-nvim
+- vimPlugins.auto-session
+- vimPlugins.avante-nvim
+- vimPlugins.blink-cmp-copilot
+- vimPlugins.blink-indent
+- vimPlugins.coc-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-lualine
+- vimPlugins.coq_nvim
+- vimPlugins.corePlugins
+- vimPlugins.darcubox-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.eva01-vim
+- vimPlugins.friendly-snippets
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-vim
+- vimPlugins.go-nvim
+- vimPlugins.gruber-darker-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.ipynb-nvim
+- vimPlugins.jujutsu-nvim
+- vimPlugins.live-preview-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-java
+- vimPlugins.nvim-dap-lldb
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lsp-file-operations
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.foam
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.kcl
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nginx
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.oklch-color-picker-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.oxocarbon-nvim
+- vimPlugins.papercolor-theme-slim
+- vimPlugins.pi-nvim
+- vimPlugins.project-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.sidekick-nvim
+- vimPlugins.slang-server-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-fern
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-habamax
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-matchup
+- vimPlugins.vim-obsession
+- vimPlugins.vim-zettel
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 80 packages built:
+
+- vimPlugins.CopilotChat-nvim
+- vimPlugins.LazyVim
+- vimPlugins.SchemaStore-nvim
+- vimPlugins.astrocore
+- vimPlugins.astrolsp
+- vimPlugins.astroui
+- vimPlugins.async-nvim
+- vimPlugins.auto-session
+- vimPlugins.avante-nvim
+- vimPlugins.blink-cmp-copilot
+- vimPlugins.blink-indent
+- vimPlugins.coc-nvim
+- vimPlugins.copilot-cmp
+- vimPlugins.copilot-lua
+- vimPlugins.copilot-lualine
+- vimPlugins.coq_nvim
+- vimPlugins.corePlugins
+- vimPlugins.darcubox-nvim
+- vimPlugins.demicolon-nvim
+- vimPlugins.easy-dotnet-nvim
+- vimPlugins.eva01-vim
+- vimPlugins.friendly-snippets
+- vimPlugins.fzf-hoogle-vim
+- vimPlugins.fzf-vim
+- vimPlugins.go-nvim
+- vimPlugins.gruber-darker-nvim
+- vimPlugins.guihua-lua
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.indent-tools-nvim
+- vimPlugins.intellitab-nvim
+- vimPlugins.ipynb-nvim
+- vimPlugins.jujutsu-nvim
+- vimPlugins.live-preview-nvim
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-java
+- vimPlugins.nvim-dap-lldb
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-lilypond-suite
+- vimPlugins.nvim-lint
+- vimPlugins.nvim-lsp-file-operations
+- vimPlugins.nvim-test
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-parsers.blade
+- vimPlugins.nvim-treesitter-parsers.c3
+- vimPlugins.nvim-treesitter-parsers.cuda
+- vimPlugins.nvim-treesitter-parsers.foam
+- vimPlugins.nvim-treesitter-parsers.javadoc
+- vimPlugins.nvim-treesitter-parsers.kcl
+- vimPlugins.nvim-treesitter-parsers.mlir
+- vimPlugins.nvim-treesitter-parsers.nginx
+- vimPlugins.nvim-treesitter-parsers.ocaml
+- vimPlugins.nvim-treesitter-parsers.ocaml_interface
+- vimPlugins.nvim-treesitter-parsers.proto
+- vimPlugins.nvim-treesitter-parsers.sql
+- vimPlugins.nvim-treesitter-parsers.swift
+- vimPlugins.nvim-treesitter-parsers.twig
+- vimPlugins.nvim-treesitter-parsers.vhdl
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.oklch-color-picker-nvim
+- vimPlugins.onedarkpro-nvim
+- vimPlugins.oxocarbon-nvim
+- vimPlugins.papercolor-theme-slim
+- vimPlugins.pi-nvim
+- vimPlugins.project-nvim
+- vimPlugins.refactoring-nvim
+- vimPlugins.sidekick-nvim
+- vimPlugins.slang-server-nvim
+- vimPlugins.smart-splits-nvim
+- vimPlugins.treesitter-modules-nvim
+- vimPlugins.vifm-vim
+- vimPlugins.vim-fern
+- vimPlugins.vim-fzf-coauthorship
+- vimPlugins.vim-habamax
+- vimPlugins.vim-just
+- vimPlugins.vim-lsp-settings
+- vimPlugins.vim-matchup
+- vimPlugins.vim-obsession
+- vimPlugins.vim-zettel
