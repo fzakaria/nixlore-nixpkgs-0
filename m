@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alfarelcynthesis" <alfarelcynthesis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] djlint: 1.44.2 -> 1.54.5
-Date: Thu, 10 Sep 2026 00:03:46 +0000
-Message-ID: <561768.patch.308f5a5d1891@nixpkgs.nixlore.dev>
-In-Reply-To: <561768@nixpkgs.nixlore.dev>
-References: <561768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tauon: prefer upstream executable name
+Date: Thu, 10 Sep 2026 00:04:07 +0000
+Message-ID: <561757.c5610510382@nixpkgs.nixlore.dev>
+In-Reply-To: <561757@nixpkgs.nixlore.dev>
+References: <561757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561768/commits/308f5a5d189167f62685078f0d60b05e66c02ac3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561757#issuecomment-5610510382
+X-GitHub-Login: alfarelcynthesis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dj/djlint/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I think my preference would be to prefer the upstream `tauonmb` name, honestly.
 
-diff --git a/pkgs/by-name/dj/djlint/package.nix b/pkgs/by-name/dj/djlint/package.nix
-index 36d9d05a202e..467af7dc705c 100644
---- a/pkgs/by-name/dj/djlint/package.nix
-+++ b/pkgs/by-name/dj/djlint/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "djlint";
--  version = "1.44.2";
-+  version = "1.54.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "djlint";
-     repo = "djlint";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PnTGd5/O66Yq/nP8IYUpSKiBr3ImJaL8XVUv3E/JLY8=";
-+    hash = "sha256-z47Kq4MMj1PyrVfNlF47nx7O3FE7wfOf8kaIOgH6sOA=";
-   };
- 
-   build-system = with python3.pkgs; [
+That would likely mean replacing the `mv` command with an `ln -s`, and changing `meta.mainProgram`.
+If you want to do that instead in this PR, feel free, or I can do it in another PR.
+
+Thanks for the contribution :)
