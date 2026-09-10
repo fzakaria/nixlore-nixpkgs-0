@@ -1,15 +1,15 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cliamp: installed cliamp.desktop and icon
-Date: Thu, 10 Sep 2026 16:30:11 +0000
-Message-ID: <560675.c5622027276@nixpkgs.nixlore.dev>
-In-Reply-To: <560675@nixpkgs.nixlore.dev>
-References: <560675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.exllamav3: 1.4.3 -> 1.4.8; tabbyapi: 0-unstable-2026-08-08 -> 0-unstable-2026-09-07
+Date: Thu, 10 Sep 2026 16:58:43 +0000
+Message-ID: <560664.merged.1789059523@nixpkgs.nixlore.dev>
+In-Reply-To: <560664@nixpkgs.nixlore.dev>
+References: <560664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560675#issuecomment-5622027276
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560664
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, confirmed your PR works on ubuntu with nix.
+Merged into master as 80674889b1a4e0467cee21e6a2dfbff92d8be30a.
