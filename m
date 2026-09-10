@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "akgrant43" <akgrant43@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] theia-ide: init at 1.77.0
-Date: Thu, 10 Sep 2026 07:43:55 +0000
-Message-ID: <561191.c5614985765@nixpkgs.nixlore.dev>
-In-Reply-To: <561191@nixpkgs.nixlore.dev>
-References: <561191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glamoroustoolkit: 1.1.58 -> 1.1.70
+Date: Thu, 10 Sep 2026 09:32:32 +0000
+Message-ID: <561540.c5616388417@nixpkgs.nixlore.dev>
+In-Reply-To: <561540@nixpkgs.nixlore.dev>
+References: <561540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561191#issuecomment-5614985765
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561540#issuecomment-5616388417
+X-GitHub-Login: akgrant43
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7539
+Thanks, @c2fc2f & @NickCao !
