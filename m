@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] babashka-unwrapped: 1.13.219 -> 1.13.220
-Date: Thu, 10 Sep 2026 09:00:09 +0000
-Message-ID: <561755.c5615973368@nixpkgs.nixlore.dev>
-In-Reply-To: <561755@nixpkgs.nixlore.dev>
-References: <561755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudquery: 6.41.1 -> 6.42.2
+Date: Thu, 10 Sep 2026 09:00:10 +0000
+Message-ID: <561843.c5615973529@nixpkgs.nixlore.dev>
+In-Reply-To: <561843@nixpkgs.nixlore.dev>
+References: <561843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561755#issuecomment-5615973368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561843#issuecomment-5615973529
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
