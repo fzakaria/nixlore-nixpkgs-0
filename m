@@ -1,47 +1,30 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tgrep: 1.0.4 -> 1.0.5
-Date: Thu, 10 Sep 2026 05:45:30 +0000
-Message-ID: <561820.patch.4aaf9f6f4b96@nixpkgs.nixlore.dev>
-In-Reply-To: <561820@nixpkgs.nixlore.dev>
-References: <561820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyrus-imapd: 3.12.3 -> 3.12.4
+Date: Thu, 10 Sep 2026 05:51:19 +0000
+Message-ID: <561606.c5613844341@nixpkgs.nixlore.dev>
+In-Reply-To: <561606@nixpkgs.nixlore.dev>
+References: <561606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561820/commits/4aaf9f6f4b9621d0dc0d104d8f16abc209f54f6e
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561606#issuecomment-5613844341
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/microsoft/tgrep/compare/v1.0.4...v1.0.5
+@Moraxyc wants to merge this PR.
 
-Changelog: https://github.com/microsoft/tgrep/releases/tag/v1.0.5
----
- pkgs/by-name/tg/tgrep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
-index 77b5ef5e5f94..fc7926de7f14 100644
---- a/pkgs/by-name/tg/tgrep/package.nix
-+++ b/pkgs/by-name/tg/tgrep/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tgrep";
--  version = "1.0.4";
-+  version = "1.0.5";
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "microsoft";
-     repo = "tgrep";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-t+gtDMpoxuRN2K6xeztNcOJMuc4eGnF8H3sacN21UF4=";
-+    hash = "sha256-Iru2pnpcassf3oKTxfBBzWQ/MbVI6OkUbaQinbNcpXo=";
-   };
- 
--  cargoHash = "sha256-Vtqx76DHnsP6gexjTPj0hfCGHnS5yQ5xM+7RbgwrzAA=";
-+  cargoHash = "sha256-xwZ14In14bvLLs34bUwqCt87Zv1jiXIJCtrqOnwbt8w=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
