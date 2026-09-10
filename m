@@ -1,53 +1,47 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gtkwave: enable strictDeps and __structuredAttrs
-Date: Thu, 10 Sep 2026 07:57:53 +0000
-Message-ID: <561833@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gtkwave: enable strictDeps and __structuredAttrs
+Date: Thu, 10 Sep 2026 07:57:54 +0000
+Message-ID: <561833.patch.c2399bc962f5@nixpkgs.nixlore.dev>
+In-Reply-To: <561833@nixpkgs.nixlore.dev>
+References: <561833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561833/commits/c2399bc962f556f932e574ef25e34eee0511a59b
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#178468 
-
-gperf is only used at build time.
-
-## Things done
-
-Checked output is equivalent using diffoscope
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561833
-base-commit: 4a63f615302a17765f260b35b94f9c5e1d4ce026
+ pkgs/by-name/gt/gtkwave/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gt/gtkwave/package.nix b/pkgs/by-name/gt/gtkwave/package.nix
+index 2f78f76d05a3..f051500afab4 100644
+--- a/pkgs/by-name/gt/gtkwave/package.nix
++++ b/pkgs/by-name/gt/gtkwave/package.nix
+@@ -20,12 +20,16 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "gtkwave";
+   version = "3.3.127";
+ 
++  strictDeps = true;
++  __structuredAttrs = true;
++
+   src = fetchurl {
+     url = "mirror://sourceforge/gtkwave/gtkwave-gtk3-${finalAttrs.version}.tar.gz";
+     sha256 = "sha256-8Z2i20Oye7zGaXJYQ0UZRaaMOkziMlYuNB1vY7gLVeQ=";
+   };
+ 
+   nativeBuildInputs = [
++    gperf
+     pkg-config
+     wrapGAppsHook3
+   ]
+@@ -35,7 +39,6 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs = [
+     bzip2
+     glib
+-    gperf
+     gtk3
+     judy
+     tcl
