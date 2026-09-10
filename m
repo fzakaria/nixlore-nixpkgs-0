@@ -1,45 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensordict: 0.14.1 -> 0.14.2
-Date: Thu, 10 Sep 2026 10:38:40 +0000
-Message-ID: <561848.c5617295342@nixpkgs.nixlore.dev>
-In-Reply-To: <561848@nixpkgs.nixlore.dev>
-References: <561848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dutctl: 1.0.0-alpha.2-unstable-2026-08-25 -> 1.0.0-alpha.3-unstable-2026-09-09
+Date: Thu, 10 Sep 2026 10:39:19 +0000
+Message-ID: <561747.merged.1789036759@nixpkgs.nixlore.dev>
+In-Reply-To: <561747@nixpkgs.nixlore.dev>
+References: <561747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561848#issuecomment-5617295342
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561747
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561848`
-Commit: `673e434ca3725123a965eec518cd0cb2439daccb`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- python313Packages.tensordict
-- python313Packages.torchrl
-- python314Packages.tensordict
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tensordict
-- python314Packages.tensordict
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.tensordict
-- python314Packages.tensordict
+Merged into master as 7d48ddeb0fbf85767e9a1454ad2484977cd7ad0f.
