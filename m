@@ -1,15 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/tdarr: add missing options, fix major propagation bug
-Date: Thu, 10 Sep 2026 13:50:41 +0000
-Message-ID: <506201.c5619767800@nixpkgs.nixlore.dev>
+Date: Thu, 10 Sep 2026 14:48:17 +0000
+Message-ID: <506201.r5168599550@nixpkgs.nixlore.dev>
 In-Reply-To: <506201@nixpkgs.nixlore.dev>
 References: <506201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#issuecomment-5619767800
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/506201#pullrequestreview-5168599550
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem to just generally still function without that, the nodes just aren't pure and deterministic. I haven't tested the script since I wrote this pr and tdarr is going through some major under the hood structural changes atm
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
