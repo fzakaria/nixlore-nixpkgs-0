@@ -1,30 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x42-avldrums: 0.7.5 -> 0.7.6
-Date: Thu, 10 Sep 2026 07:25:08 +0000
-Message-ID: <561792.c5614768715@nixpkgs.nixlore.dev>
-In-Reply-To: <561792@nixpkgs.nixlore.dev>
-References: <561792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x42-plugins: 20260829 -> 20260908
+Date: Thu, 10 Sep 2026 07:28:14 +0000
+Message-ID: <561796.c5614805576@nixpkgs.nixlore.dev>
+In-Reply-To: <561796@nixpkgs.nixlore.dev>
+References: <561796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561792#issuecomment-5614768715
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561796#issuecomment-5614805576
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@magnetophon wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: magnetophon is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: magnetophon is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 561796`
+Commit: [`8ac617badf946ca2cfe1451fff9463e9dc369856`](https://github.com/NixOS/nixpkgs/commit/8ac617badf946ca2cfe1451fff9463e9dc369856) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ac617badf946ca2cfe1451fff9463e9dc369856..pull/561796/head))
+Merge: [`6ee6c0576a7ad82a52739613a038870206950a7b`](https://github.com/NixOS/nixpkgs/commit/6ee6c0576a7ad82a52739613a038870206950a7b)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/34449108196/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- easyeffects
+- gnomeExtensions.easyeffects-preset-selector
+- x42-plugins
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
