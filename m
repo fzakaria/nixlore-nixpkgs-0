@@ -1,51 +1,48 @@
-From: "Aiden Schembri" <aidsch0605@outlook.com>
+From: "frantathefranta" <frantathefranta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nextcloud-talk-desktop: 2.2.3 -> 2.2.4, fix screenshare issue
-Date: Thu, 10 Sep 2026 16:35:38 +0000
-Message-ID: <561950.patch.cf2e9829e411@nixpkgs.nixlore.dev>
-In-Reply-To: <561950@nixpkgs.nixlore.dev>
-References: <561950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] tea-dash: init at 0.3.7
+Date: Thu, 10 Sep 2026 16:36:58 +0000
+Message-ID: <561949.c5622111504@nixpkgs.nixlore.dev>
+In-Reply-To: <561949@nixpkgs.nixlore.dev>
+References: <561949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561950/commits/cf2e9829e411991aa53466da2d2ab571798d3a26
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561949#issuecomment-5622111504
+X-GitHub-Login: frantathefranta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nextcloud-talk-desktop/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-index 57fe460e8d54..2912d4f85ce4 100644
---- a/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-+++ b/pkgs/by-name/ne/nextcloud-talk-desktop/package.nix
-@@ -29,14 +29,15 @@
-   undmg,
-   makeWrapper,
-   libpulseaudio,
-+  pipewire,
- }:
- let
-   pname = "nextcloud-talk-desktop";
--  version = "2.2.3"; # Ensure both hashes (Linux and Darwin) are updated!
-+  version = "2.2.4"; # Ensure both hashes (Linux and Darwin) are updated!
- 
-   hashes = {
--    linux = "sha256-6YoAlMGKPeSJoXd211cufdE/XgroojH3djwaSEwlBjs=";
--    darwin = "sha256-BpyVJXyCYC1qH4ecDobHBVLLTeVDx/MPWBsnXgrnKhE=";
-+    linux = "sha256-veIuQqxLxhvJuezJ1dL0+ranMrf9p3YEJ2hFhzuZj0I=";
-+    darwin = "sha256-YLD4adfWlRRndQMjSXxERK1aCjLUVq0YoV9bJyu+0BA=";
-   };
- 
-   # Only x86_64-linux is supported with Darwin support being universal
-@@ -113,6 +114,9 @@ let
- 
-       # Fixes input/output audio device selection
-       libpulseaudio
-+
-+      # Electron dynamically loads PipeWire for Wayland screen sharing.
-+      pipewire
-     ];
- 
-     desktopItems = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561949`
+Commit: `d678690ace6560728e485b32077fb67fb9afe1ee`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tea-dash
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tea-dash
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tea-dash
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tea-dash
