@@ -1,29 +1,57 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-test-driver: add license
-Date: Thu, 10 Sep 2026 23:06:56 +0000
-Message-ID: <562021.patch.b353992c8533@nixpkgs.nixlore.dev>
-In-Reply-To: <562021@nixpkgs.nixlore.dev>
-References: <562021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.django-mfa3: 1.1.0 -> 1.1.1
+Date: Thu, 10 Sep 2026 23:07:31 +0000
+Message-ID: <561989.c5626632772@nixpkgs.nixlore.dev>
+In-Reply-To: <561989@nixpkgs.nixlore.dev>
+References: <561989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562021/commits/b353992c8533f10eb848dc98e811ca83fc68313d
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561989#issuecomment-5626632772
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/lib/test-driver/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/lib/test-driver/default.nix b/nixos/lib/test-driver/default.nix
-index b2221e06629c..a18aebc44e5a 100644
---- a/nixos/lib/test-driver/default.nix
-+++ b/nixos/lib/test-driver/default.nix
-@@ -89,4 +89,6 @@ buildPythonApplication {
-     echo -e "\x1b[32m## run ruff format\x1b[0m"
-     ruff format --check --diff .
-   '';
-+
-+  meta.license = lib.licenses.mit;
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 561989`
+Commit: [`8ec6f43bf0dd6c487e0909060ee2b88290da1ec6`](https://github.com/NixOS/nixpkgs/commit/8ec6f43bf0dd6c487e0909060ee2b88290da1ec6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8ec6f43bf0dd6c487e0909060ee2b88290da1ec6..pull/561989/head))
+Merge: [`0d6bac11ab47412667023fbf4d666fa728743b01`](https://github.com/NixOS/nixpkgs/commit/0d6bac11ab47412667023fbf4d666fa728743b01)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/34540077145/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- froide
+- froide-govplan
+- python313Packages.django-mfa3
+- python314Packages.django-mfa3
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- froide
+- froide-govplan
+- python313Packages.django-mfa3
+- python314Packages.django-mfa3
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- python313Packages.django-mfa3
+- python314Packages.django-mfa3
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- froide-govplan
+- python313Packages.django-mfa3
+- python314Packages.django-mfa3
