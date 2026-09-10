@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mhcgnomes: 3.39.0 -> 3.64.2
-Date: Thu, 10 Sep 2026 11:27:39 +0000
-Message-ID: <561891.patch.6bff1eb8e4ae@nixpkgs.nixlore.dev>
-In-Reply-To: <561891@nixpkgs.nixlore.dev>
-References: <561891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resonarium: 0.1.0 -> 0.1.1
+Date: Thu, 10 Sep 2026 11:28:45 +0000
+Message-ID: <561887.c5617943622@nixpkgs.nixlore.dev>
+In-Reply-To: <561887@nixpkgs.nixlore.dev>
+References: <561887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561891/commits/6bff1eb8e4aee11f89da75ed0338f928ff616b60
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561887#issuecomment-5617943622
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mhcgnomes/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/mhcgnomes/default.nix b/pkgs/development/python-modules/mhcgnomes/default.nix
-index a44533573456..45e404b56e21 100644
---- a/pkgs/development/python-modules/mhcgnomes/default.nix
-+++ b/pkgs/development/python-modules/mhcgnomes/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mhcgnomes";
--  version = "3.39.0";
-+  version = "3.64.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pirl-unc";
-     repo = "mhcgnomes";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NixJDuZ0yLasDJUnGus/6GIO5MvNwXZSAVrpnXE0gwA=";
-+    hash = "sha256-59Z3AQJNr+jZ035G+st4VB2m60Jb98Qh6omkGm5Mwu0=";
-   };
- 
-   build-system = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561887`
+Commit: [`07e99535c45d7b4bcbb8800e00fd4684a35b2c6c`](https://github.com/NixOS/nixpkgs/commit/07e99535c45d7b4bcbb8800e00fd4684a35b2c6c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/07e99535c45d7b4bcbb8800e00fd4684a35b2c6c..pull/561887/head))
+Merge: [`12a464e0edbbfe5d8e41decd6f744440bc87d821`](https://github.com/NixOS/nixpkgs/commit/12a464e0edbbfe5d8e41decd6f744440bc87d821)
+
+Logs: https://github.com/magnetophon/nixpkgs-review-gha/actions/runs/34470128015/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resonarium
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- resonarium
