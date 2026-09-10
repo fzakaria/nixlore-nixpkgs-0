@@ -1,34 +1,30 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia: 5.0.1 -> 5.1.0
-Date: Thu, 10 Sep 2026 19:18:04 +0000
-Message-ID: <561944.c5624142701@nixpkgs.nixlore.dev>
-In-Reply-To: <561944@nixpkgs.nixlore.dev>
-References: <561944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] automake: 1.18.1 -> 1.19
+Date: Thu, 10 Sep 2026 19:20:16 +0000
+Message-ID: <561937.c5624168646@nixpkgs.nixlore.dev>
+In-Reply-To: <561937@nixpkgs.nixlore.dev>
+References: <561937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561944#issuecomment-5624142701
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561937#issuecomment-5624168646
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dtomvan wants to merge this PR.
+> I think something like this should work:
+> 
+> ```nix
+> # On automake116x
+> {
+>   automake119x,
+>   ...
+> }:
+> stdenv.mkDerivation (finalAttrs: {
+>   inherit (automake119x) setupHook;
+> })
+> ```
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: dtomvan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :x: dtomvan is a maintainer of all touched packages on the master branch.
+oh it does, thanks! so sure, why not. it's mostly just file renames, so let's make it happy.
 
-> [!TIP]
-> Maintainers eligible to merge are:
-> - samiser
-
-:x: Pull Request could not be merged (#305350)
+while doing so, i decided to be even more aggressive and declare that we just have `automake` now. at some point we had like,,,, five versions of automake, but i think that's mostly unnecessary. we have very few users of `automake116x` right now (exactly 1), and i think it Makes Sense to have one just be the default. if folks disagree and would rather us go back to having `automake119x` as the "main" name with `automake = automake119x;` in all-packages.nix, then we can do that too, but personally i like this structure more.
