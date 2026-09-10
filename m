@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snd: 26.6 -> 26.8
-Date: Thu, 10 Sep 2026 01:20:33 +0000
-Message-ID: <561777.patch.f3323ff0f7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <561777@nixpkgs.nixlore.dev>
-References: <561777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] weylus: unstable-2025-10-08 -> unstable-2026-2-16
+Date: Thu, 10 Sep 2026 01:23:35 +0000
+Message-ID: <561775.c5611245696@nixpkgs.nixlore.dev>
+In-Reply-To: <561775@nixpkgs.nixlore.dev>
+References: <561775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561777/commits/f3323ff0f7bf1c9906f15fabddd277d644236c4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561775#issuecomment-5611245696
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sn/snd/package.nix b/pkgs/by-name/sn/snd/package.nix
-index 7c570e94b9da..a931af01cb45 100644
---- a/pkgs/by-name/sn/snd/package.nix
-+++ b/pkgs/by-name/sn/snd/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snd";
--  version = "26.6";
-+  version = "26.8";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/snd/snd-${finalAttrs.version}.tar.gz";
--    hash = "sha256-KTc3QGcrWWNlKmy4HSfiWq6wiu082xpyABITPeu3iEc=";
-+    hash = "sha256-aOk4Dam1im2kikjmu5PWQ36qEp79PiE4Fvh6IxOohkc=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 561775`
+Commit: [`6007889f40bdf375f66056642db1631c330018be`](https://github.com/NixOS/nixpkgs/commit/6007889f40bdf375f66056642db1631c330018be) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6007889f40bdf375f66056642db1631c330018be..pull/561775/head))
+Merge: [`475acb6be8b55f83c692e72d27506102d65ee859`](https://github.com/NixOS/nixpkgs/commit/475acb6be8b55f83c692e72d27506102d65ee859)
+
+Triggered by @ZainKergaye (62440012)
+Logs: https://github.com/ZainKergaye/nixpkgs-review-gha/actions/runs/34424715112/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- weylus
