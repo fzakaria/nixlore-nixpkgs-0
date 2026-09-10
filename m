@@ -1,13 +1,13 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.new_feature: 610.57.04 -> 615.71.09
-Date: Thu, 10 Sep 2026 12:22:11 +0000
-Message-ID: <561660.c5618598525@nixpkgs.nixlore.dev>
-In-Reply-To: <561660@nixpkgs.nixlore.dev>
-References: <561660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alibuild: 1.17.42 -> 1.17.44, fix build
+Date: Thu, 10 Sep 2026 12:25:55 +0000
+Message-ID: <561897.c5618643541@nixpkgs.nixlore.dev>
+In-Reply-To: <561897@nixpkgs.nixlore.dev>
+References: <561897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561660#issuecomment-5618598525
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561897#issuecomment-5618643541
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-Command: `nixpkgs-review pr 561660`
-Commit: [`7ee46d2cd7935e5a27b552b024e1264623e51fe1`](https://github.com/NixOS/nixpkgs/commit/7ee46d2cd7935e5a27b552b024e1264623e51fe1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ee46d2cd7935e5a27b552b024e1264623e51fe1..pull/561660/head))
-Merge: [`c8645b858d720dcfc657bb6e70105521cc284eb6`](https://github.com/NixOS/nixpkgs/commit/c8645b858d720dcfc657bb6e70105521cc284eb6)
+Command: `nixpkgs-review pr 561897`
+Commit: [`d2a867e955b510c1fd4bd69b1cc289a1b0bd0b1c`](https://github.com/NixOS/nixpkgs/commit/d2a867e955b510c1fd4bd69b1cc289a1b0bd0b1c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d2a867e955b510c1fd4bd69b1cc289a1b0bd0b1c..pull/561897/head))
+Merge: [`41a61dda0550cef73e954a602593820cb2c1b438`](https://github.com/NixOS/nixpkgs/commit/41a61dda0550cef73e954a602593820cb2c1b438)
 
-Triggered by @n0099 (13030387)
-Logs: https://github.com/n0099/nixpkgs-review-gha/actions/runs/34474338451/attempts/1
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34476237962/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alibuild
 
 ---
 ### `aarch64-linux`
-:white_check_mark: 8 packages built:
 
-- linuxPackages.nvidia_x11_latest (linuxKernel.packages.linux_6_1.nvidia_x11_latest, linuxPackages_latest.nvidia_x11_latest, linuxPackages_xanmod.nvidia_x11_latest, linuxPackages_xanmod_latest.nvidia_x11_latest, linuxPackages_xanmod_stable.nvidia_x11_latest, linuxPackages_zen.nvidia_x11_latest)
-- linuxKernel.packages.linux_5_10.nvidia_x11_latest_open
-- linuxKernel.packages.linux_5_15.nvidia_x11_latest_open
-- linuxKernel.packages.linux_6_1.nvidia_x11_latest_open
-- linuxKernel.packages.linux_6_12.nvidia_x11_latest_open
-- linuxPackages.nvidia_x11_latest_open (linuxKernel.packages.linux_6_18.nvidia_x11_latest_open)
-- linuxKernel.packages.linux_6_6.nvidia_x11_latest_open
-- linuxPackages_latest.nvidia_x11_latest_open (linuxKernel.packages.linux_7_2.nvidia_x11_latest_open)
+  :white_check_mark: 1 package built:
+
+- alibuild
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- alibuild
