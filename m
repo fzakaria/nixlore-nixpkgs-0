@@ -1,50 +1,132 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] luaPackages.rustaceanvim: 9.2.0-2 -> 9.2.1-2
-Date: Thu, 10 Sep 2026 10:57:04 +0000
-Message-ID: <561883.patch.73133ce90eee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages: update on 2026-09-10
+Date: Thu, 10 Sep 2026 10:57:37 +0000
+Message-ID: <561883.c5617576737@nixpkgs.nixlore.dev>
 In-Reply-To: <561883@nixpkgs.nixlore.dev>
 References: <561883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561883/commits/73133ce90eeec9a0fd8b7af4a53ebb8c6864fb89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561883#issuecomment-5617576737
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index 195ce31fcc9c..89d1ebdda248 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -5905,21 +5905,21 @@ final: prev: {
-     }:
-     buildLuarocksPackage {
-       pname = "rustaceanvim";
--      version = "9.2.0-2";
-+      version = "9.2.1-2";
-       knownRockspec =
-         (fetchurl {
--          url = "mirror://luarocks/rustaceanvim-9.2.0-2.rockspec";
--          sha256 = "0iyhf54r870kfg9j6z18c3x152r4i6b70llyvpzpqaywrqql8qxs";
-+          url = "mirror://luarocks/rustaceanvim-9.2.1-2.rockspec";
-+          sha256 = "10icfi38z1qx9ma7ixj3j3cbkfsfhnbw3zhwjab6p0cv0287yv7p";
-         }).outPath;
-       src = fetchzip {
--        url = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.0.zip";
--        sha256 = "0a2zprnrgqkl8229rapjh3ighlhrbvawr67xg3scpyrj6ccfc7sz";
-+        url = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.1.zip";
-+        sha256 = "182z9nqjd5ycbq0fij2xdwbq2b5xr51wckcks50aiwim31cr52br";
-       };
- 
-       disabled = lua.luaversion != "5.1";
- 
-       meta = {
--        homepage = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.0.zip";
-+        homepage = "https://github.com/mrcjkb/rustaceanvim/archive/refs/tags/v9.2.1.zip";
-         maintainers = with lib.maintainers; [ mrcjkb ];
-         license = lib.licenses.gpl2Only;
-         description = "🦀 Supercharge your Rust experience in Neovim! A heavily modified fork of rust-tools.nvim";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+Commit: `73133ce90eeec9a0fd8b7af4a53ebb8c6864fb89`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.rustaceanvim
+- lua53Packages.rustaceanvim
+- lua54Packages.rustaceanvim
+- lua55Packages.http
+- lua55Packages.luaossl
+- lua55Packages.rustaceanvim
+
+  :white_check_mark: 23 packages built:
+
+- knot-resolver-manager_6
+- knot-resolver_5
+- knot-resolver_6
+- lua51Packages.http
+- lua51Packages.lua-resty-openidc
+- lua51Packages.luaossl
+- lua51Packages.rustaceanvim
+- lua52Packages.http
+- lua52Packages.lua-resty-openidc
+- lua52Packages.luaossl
+- lua53Packages.http
+- lua53Packages.lua-resty-openidc
+- lua53Packages.luaossl
+- lua54Packages.http
+- lua54Packages.lua-resty-openidc
+- lua54Packages.luaossl
+- lua55Packages.lua-resty-openidc
+- luajitPackages.http
+- luajitPackages.lua-resty-openidc
+- luajitPackages.luaossl
+- luajitPackages.rustaceanvim
+- pinnacle
+- vimPlugins.rustaceanvim
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.rustaceanvim
+- lua53Packages.rustaceanvim
+- lua54Packages.rustaceanvim
+- lua55Packages.http
+- lua55Packages.luaossl
+- lua55Packages.rustaceanvim
+
+  :white_check_mark: 22 packages built:
+
+- knot-resolver-manager_6
+- knot-resolver_5
+- knot-resolver_6
+- lua51Packages.http
+- lua51Packages.lua-resty-openidc
+- lua51Packages.luaossl
+- lua51Packages.rustaceanvim
+- lua52Packages.http
+- lua52Packages.lua-resty-openidc
+- lua52Packages.luaossl
+- lua53Packages.http
+- lua53Packages.lua-resty-openidc
+- lua53Packages.luaossl
+- lua54Packages.http
+- lua54Packages.lua-resty-openidc
+- lua54Packages.luaossl
+- lua55Packages.lua-resty-openidc
+- luajitPackages.http
+- luajitPackages.lua-resty-openidc
+- luajitPackages.luaossl
+- luajitPackages.rustaceanvim
+- vimPlugins.rustaceanvim
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- lua52Packages.rustaceanvim
+- lua53Packages.rustaceanvim
+- lua54Packages.rustaceanvim
+- lua55Packages.http
+- lua55Packages.luaossl
+- lua55Packages.rustaceanvim
+
+  :white_check_mark: 22 packages built:
+
+- knot-resolver-manager_6
+- knot-resolver_5
+- knot-resolver_6
+- lua51Packages.http
+- lua51Packages.lua-resty-openidc
+- lua51Packages.luaossl
+- lua51Packages.rustaceanvim
+- lua52Packages.http
+- lua52Packages.lua-resty-openidc
+- lua52Packages.luaossl
+- lua53Packages.http
+- lua53Packages.lua-resty-openidc
+- lua53Packages.luaossl
+- lua54Packages.http
+- lua54Packages.lua-resty-openidc
+- lua54Packages.luaossl
+- lua55Packages.lua-resty-openidc
+- luajitPackages.http
+- luajitPackages.lua-resty-openidc
+- luajitPackages.luaossl
+- luajitPackages.rustaceanvim
+- vimPlugins.rustaceanvim
