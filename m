@@ -1,51 +1,45 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] luaPackages: update on 2026-09-10
-Date: Thu, 10 Sep 2026 10:57:01 +0000
-Message-ID: <561883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] luaPackages.lua-resty-openidc: 1.9.0-1 -> 1.9.1-1
+Date: Thu, 10 Sep 2026 10:57:02 +0000
+Message-ID: <561883.patch.fdcf477ba9cd@nixpkgs.nixlore.dev>
+In-Reply-To: <561883@nixpkgs.nixlore.dev>
+References: <561883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561883/commits/fdcf477ba9cd132cd660849bdf77a46a5fd093b5
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Lua packages for 2026-09-10.
-
-The generated `fallo` update was omitted because the upstream repository does not provide the `v2.3.0` tag.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561883
-base-commit: 22924d97fe8f338b914b9137a54b76500625dd28
+ pkgs/development/lua-modules/generated-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
+index 4b4983d794f4..0e3ca9b3b78d 100644
+--- a/pkgs/development/lua-modules/generated-packages.nix
++++ b/pkgs/development/lua-modules/generated-packages.nix
+@@ -2551,17 +2551,17 @@ final: prev: {
+     }:
+     buildLuarocksPackage {
+       pname = "lua-resty-openidc";
+-      version = "1.9.0-1";
++      version = "1.9.1-1";
+       knownRockspec =
+         (fetchurl {
+-          url = "mirror://luarocks/lua-resty-openidc-1.9.0-1.rockspec";
+-          sha256 = "0s4717scx37crqbnvq752j4n2f773hp0ndd8z0x2iyiwdnw8jjwf";
++          url = "mirror://luarocks/lua-resty-openidc-1.9.1-1.rockspec";
++          sha256 = "1irh9c1v10yx0zdxplbypy2zv2717mh5j2qxsdv5hvwvrp3h2rf4";
+         }).outPath;
+       src = fetchFromGitHub {
+         owner = "zmartzone";
+         repo = "lua-resty-openidc";
+-        tag = "v1.9.0";
+-        hash = "sha256-3dkHUN3Twe1g+oRXD7asMG28GxKzRAEF1SfZ4iuWhwA=";
++        tag = "v1.9.1";
++        hash = "sha256-98b+FmBq+yMnTpnimkLSUEkA0WWO0Ob1h25xwRjBvJY=";
+       };
+ 
+       disabled = luaOlder "5.1";
