@@ -1,19 +1,30 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] forgejo: 16.0.3 -> 16.0.4; forgejo-lts: 15.0.7 -> 15.0.8
-Date: Thu, 10 Sep 2026 15:40:11 +0000
-Message-ID: <561910.c5621347934@nixpkgs.nixlore.dev>
-In-Reply-To: <561910@nixpkgs.nixlore.dev>
-References: <561910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alan_2: fix build error with gcc 15
+Date: Thu, 10 Sep 2026 15:42:40 +0000
+Message-ID: <561889.c5621383628@nixpkgs.nixlore.dev>
+In-Reply-To: <561889@nixpkgs.nixlore.dev>
+References: <561889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561910#issuecomment-5621347934
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561889#issuecomment-5621383628
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looking back at some of the previous PRs, only @emilylange has run these on aarch64-linux.
+@neilmayhew wants to merge this PR.
 
-fwiw I only ever build `aarch64-linux` on [aarch64-build-box.nix-community.org](https://nix-community.org/community-builders/), which is an Ampere Altra Q80-30[^1]. I don't own any meaningful `aarch64-linux` hardware myself.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: neilmayhew is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: neilmayhew is a maintainer of all touched packages on the master branch.
 
-[^1]: https://github.com/nix-community/infra/blob/34349c9ab4271fa790affce402709e1485462bab/docs/infrastructure.md#aarch64-build-boxnix-communityorg---build05
+:x: Pull Request could not be merged (#305350)
