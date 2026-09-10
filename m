@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cuda-pathfinder: 1.8.0 -> 1.8.2
-Date: Thu, 10 Sep 2026 17:20:05 +0000
-Message-ID: <561958.patch.d059a896ae6b@nixpkgs.nixlore.dev>
-In-Reply-To: <561958@nixpkgs.nixlore.dev>
-References: <561958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] forgejo: 16.0.3 -> 16.0.4; forgejo-lts: 15.0.7 -> 15.0.8
+Date: Thu, 10 Sep 2026 17:22:17 +0000
+Message-ID: <561945.c5622682979@nixpkgs.nixlore.dev>
+In-Reply-To: <561945@nixpkgs.nixlore.dev>
+References: <561945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561958/commits/d059a896ae6b8e9402cacac67845d1db29370df0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561945#issuecomment-5622682979
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cuda-pathfinder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/cuda-pathfinder/default.nix b/pkgs/development/python-modules/cuda-pathfinder/default.nix
-index 609d3e5fea34..224181c640ee 100644
---- a/pkgs/development/python-modules/cuda-pathfinder/default.nix
-+++ b/pkgs/development/python-modules/cuda-pathfinder/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cuda-pathfinder";
--  version = "1.8.0";
-+  version = "1.8.2";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "NVIDIA";
-     repo = "cuda-python";
-     tag = "cuda-pathfinder-v${finalAttrs.version}";
--    hash = "sha256-BQstl5FMKuAeaH3cQXrU/+tDM0WYliYvbHeAw3LnaTg=";
-+    hash = "sha256-L+s93pH+tIAReIjRwQEoUHub21/P9WyDKKc6+siVbLs=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/cuda_pathfinder";
+@NixOS/nixpkgs-merge-bot merge
