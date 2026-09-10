@@ -1,60 +1,85 @@
-From: "ChanningHe" <ChanningHe@users.noreply.github.com>
+From: "Channing He" <channinghey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/komodo-periphery: fix path issues for docker, git, and system tools
-Date: Thu, 10 Sep 2026 08:30:15 +0000
-Message-ID: <561845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/komodo-periphery: fix path issues for docker, git, and system tools
+Date: Thu, 10 Sep 2026 08:30:16 +0000
+Message-ID: <561845.patch.f7febd59604c@nixpkgs.nixlore.dev>
+In-Reply-To: <561845@nixpkgs.nixlore.dev>
+References: <561845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561845/commits/f7febd59604cdb23bc4c554aad3e9237c6f9a0b6
 X-GitHub-Login: ChanningHe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periphery runs `docker`, `docker compose` and `git` via `sh -c`, but none of them were on the service PATH.
-
-The module relied on `ExecSearchPath`, which has no effect on `$PATH` on NixOS: every unit already gets `Environment=PATH` from `enableDefaultPath`, and systemd only lets `ExecSearchPath` override `$PATH` when it is not set via `Environment=`.
-
-Fix: replace `ExecSearchPath` with `path`.
-- Always add `git` and `config.virtualisation.docker.package`. The docker CLI honours `DOCKER_HOST`, so remote Docker / Podman setups need it too.
-- Add `/run/current-system/sw` and `/run/wrappers` when terminals are enabled.
-
-Added new NixOS tests for `docker`, `docker compose`, `git`, and `bash`.
-These tests resolve using the PATH provided to the unit by systemd.
-
-Supersedes #561629 , thanks @RustyNova016 for the report.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: RustyNova016
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/561845
-base-commit: 3dc54db9fe63a53612c1cf51937e9cb6580c9f2f
+ nixos/modules/services/admin/komodo-periphery.nix | 15 ++++++++++-----
+ nixos/tests/komodo-periphery.nix                  | 11 +++++++++++
+ 2 files changed, 21 insertions(+), 5 deletions(-)
+
+diff --git a/nixos/modules/services/admin/komodo-periphery.nix b/nixos/modules/services/admin/komodo-periphery.nix
+index d4b0426903da..848409746720 100644
+--- a/nixos/modules/services/admin/komodo-periphery.nix
++++ b/nixos/modules/services/admin/komodo-periphery.nix
+@@ -560,6 +560,16 @@ in
+       ++ lib.optional (cfg.dockerHost == null) "docker.service";
+       wantedBy = [ "multi-user.target" ];
+ 
++      # Periphery shells out to `docker`, `docker compose` and `git` through `sh -c`.
++      path = [
++        pkgs.git
++        config.virtualisation.docker.package
++      ]
++      ++ lib.optionals (!cfg.disableTerminals) [
++        "/run/current-system/sw"
++        "/run/wrappers"
++      ];
++
+       serviceConfig = {
+         Type = "simple";
+         User = cfg.user;
+@@ -604,11 +614,6 @@ in
+           // cfg.environment
+         );
+ 
+-        ExecSearchPath = lib.mkIf (!cfg.disableTerminals) [
+-          "/run/current-system/sw/bin"
+-          "/run/wrappers/bin"
+-        ];
+-
+         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+ 
+         StateDirectory = "komodo-periphery";
+diff --git a/nixos/tests/komodo-periphery.nix b/nixos/tests/komodo-periphery.nix
+index e376ddee6506..1503493c81f0 100644
+--- a/nixos/tests/komodo-periphery.nix
++++ b/nixos/tests/komodo-periphery.nix
+@@ -44,6 +44,11 @@
+   };
+ 
+   testScript = ''
++    def with_unit_path(node, cmd):
++        """Run cmd with the PATH systemd hands to komodo-periphery.service."""
++        unit_path = "$(systemctl show -p Environment --value komodo-periphery | grep -o 'PATH=[^ ]*' | cut -d= -f2)"
++        node.succeed(f"export PATH={unit_path}; {cmd}")
++
+     start_all()
+ 
+     with subtest("Inbound periphery starts and serves /version"):
+@@ -59,9 +64,15 @@
+         periphery.succeed("test -d /var/lib/komodo-periphery/keys")
+         periphery.succeed("test -d /var/lib/komodo-periphery/ssl")
+ 
++    with subtest("Service PATH provides docker, docker compose and git"):
++        with_unit_path(periphery, "command -v docker && command -v git && docker compose version")
++
+     with subtest("Outbound periphery stays active despite unreachable core"):
+         peripheryOutbound.wait_for_unit("komodo-periphery.service")
+         peripheryOutbound.sleep(15)
+         peripheryOutbound.succeed("systemctl is-active komodo-periphery")
++
++    with subtest("Terminal-enabled periphery sees system-wide tools on PATH"):
++        with_unit_path(peripheryOutbound, "command -v bash")
+   '';
+ }
