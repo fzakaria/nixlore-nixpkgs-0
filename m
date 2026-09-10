@@ -1,15 +1,15 @@
-From: "tcmal" <tcmal@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: emacsclient.desktop is broken when run with no file (ie from launcher)
-Date: Thu, 10 Sep 2026 12:49:41 +0000
-Message-ID: <561300.closed.1789044581@nixpkgs.nixlore.dev>
-In-Reply-To: <561300@nixpkgs.nixlore.dev>
-References: <561300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker-{buildx,compose,gc,sbom}: move to by-name
+Date: Thu, 10 Sep 2026 12:52:39 +0000
+Message-ID: <561309.merged.1789044759@nixpkgs.nixlore.dev>
+In-Reply-To: <561309@nixpkgs.nixlore.dev>
+References: <561309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561300
-X-GitHub-Login: tcmal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561309
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 26a4664ef93d4c133ec3f4bc6d499ec379fe4f4e.
