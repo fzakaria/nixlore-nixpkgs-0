@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [staging-26.05] pcre2: 10.46 -> 10.48
-Date: Fri, 11 Sep 2026 06:24:40 +0000
-Message-ID: <560233.c5630388476@nixpkgs.nixlore.dev>
-In-Reply-To: <560233@nixpkgs.nixlore.dev>
-References: <560233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.aiohortos: init at 0.3.1
+Date: Fri, 11 Sep 2026 08:10:51 +0000
+Message-ID: <560082.merged.1789114251@nixpkgs.nixlore.dev>
+In-Reply-To: <560082@nixpkgs.nixlore.dev>
+References: <560082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560233#issuecomment-5630388476
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560082
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, I'm not allowed to update this PR's branch, so I merged and pushed directly afterwards: a0896799ca03 + 7f00070f01ee
+Merged into master as df644e329361c89d03cf273af8c5b830184c6c39.
