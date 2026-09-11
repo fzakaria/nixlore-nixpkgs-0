@@ -1,32 +1,42 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lk-jwt-service:_update_configuration_opti?= =?utf-8?q?ons_to_align_with_upst=E2=80=A6?=
-Date: Fri, 11 Sep 2026 16:23:12 +0000
-Message-ID: <548367.c5637435629@nixpkgs.nixlore.dev>
-In-Reply-To: <548367@nixpkgs.nixlore.dev>
-References: <548367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
+Date: Fri, 11 Sep 2026 16:35:03 +0000
+Message-ID: <548515.c5637580093@nixpkgs.nixlore.dev>
+In-Reply-To: <548515@nixpkgs.nixlore.dev>
+References: <548515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548367#issuecomment-5637435629
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#issuecomment-5637580093
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Marking this PR as a draft for now, as I'm sure there will be more suggested changes.
-> 
-> My main goal is to get a _working_ Element Call on [Tuwunel](https://matrix-construct.github.io/tuwunel/calls/matrix_rtc.html).
+I tested the build using vulkan-headers from nixpkgs. The build was
+successful, and I checked the playback of several videos. As soon as I
+clarify a few details, I will submit a commit. If it's still better not to use vulkan-headers from nixpkgs, I'll roll back this commit.
 
-There hasn't been any further objections so I imagine it can be undrafted (also tbh if you could update this to 0.7.0 which released yesterday at the same time that would be fantastic)
-
-Also might be a bit out of scope but for the livekit module itself (not lk-jwt-service), doesn't have
-```
-systemd.services.livekit = {
-  requires = [
-    "redis-livekit.service"
-  ];
-  after = [
-    "redis-livekit.service"
-  ];
-};
-```
-so might be useful to add that to prevent a startup race too :p
+On 9/11/2026 2:17 AM, Sandro wrote:
+>
+> ***@***.**** commented on this pull request.
+>
+> ------------------------------------------------------------------------
+>
+> In pkgs/by-name/qm/qmplay2/sources.nix
+> <https://github.com/NixOS/nixpkgs/pull/548515#discussion_r3984329694>:
+>
+> > @@ -21,13 +21,13 @@
+>       let
+>         self = {
+>           pname = "vulkan-headers";
+>
+> I would highly prefer using our package for the vulkan headers.
+>
+> —
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/548515?email_source=notifications&email_token=A2FO2RA54VFEIJ5JDUNB3RL5OMZABA5CNFSNUABKM5UWIORPF5TWS5BNNB2WEL2QOVWGYUTFOF2WK43UKJSXM2LFO4XTKMJXGMYTMMJRGU42M4TFMFZW63VGMF2XI2DPOKSWK5TFNZ2KYZTPN52GK4S7MNWGSY3L#discussion_r3984329694>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/A2FO2RFHJZZ6GIMS552IQW35OMZABAVCNFSNUABDKJSXA33TNF2G64TZHM2DKNBSG4YTMO2JONZXKZJ3GUYDINBQGE2TAMJZUF3AE>.
+> You are receiving this because you authored the thread.Message ID:
+> ***@***.***>
+>
