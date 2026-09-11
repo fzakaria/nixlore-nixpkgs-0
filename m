@@ -1,23 +1,49 @@
-From: "leana8959" <leana8959@users.noreply.github.com>
+From: "SuperSandroBot" <SuperSandroBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages: add withPackages to coq, refer to fixpoint in withPackages
-Date: Fri, 11 Sep 2026 20:50:35 +0000
-Message-ID: <561672.c5640475693@nixpkgs.nixlore.dev>
-In-Reply-To: <561672@nixpkgs.nixlore.dev>
-References: <561672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bgutil-ytdlp-pot-provider: 1.3.1 -> 2.0.0
+Date: Fri, 11 Sep 2026 20:57:00 +0000
+Message-ID: <561749.c5640543483@nixpkgs.nixlore.dev>
+In-Reply-To: <561749@nixpkgs.nixlore.dev>
+References: <561749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561672#issuecomment-5640475693
-X-GitHub-Login: leana8959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561749#issuecomment-5640543483
+X-GitHub-Login: SuperSandroBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Then, I have a rocqide binary which I can execute and in which I can run From Equations Require Import Equations. successfully.
+## :white_check_mark: `nixpkgs-review` result
 
-My bad! I tried `coqide` from rocqPackages and then gave up because it was marked broken.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-> However, contrary to your claim, it appears that rocqide does not require the coq compat binaries.
+Command: `nixpkgs-review pr 561749`
+Commit: [`4f63b308f15585f3b8a5cda56dfbb38fa8b7634d`](https://github.com/NixOS/nixpkgs/commit/4f63b308f15585f3b8a5cda56dfbb38fa8b7634d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4f63b308f15585f3b8a5cda56dfbb38fa8b7634d..pull/561749/head))
+Merge: [`742d2727b9c9005fbde02b9ba2f9dad0561ef136`](https://github.com/NixOS/nixpkgs/commit/742d2727b9c9005fbde02b9ba2f9dad0561ef136)
 
-It was a misunderstanding. I didn't know rocqide is now a package on its own.
+Logs: https://github.com/SuperSandro2000/nixpkgs-review-gha/actions/runs/34646292106/attempts/1
 
-Thanks for the clarification, and sorry for the noise!
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- music-assistant
+- python313Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- music-assistant
+- python313Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.bgutil-ytdlp-pot-provider
+- python314Packages.bgutil-ytdlp-pot-provider
