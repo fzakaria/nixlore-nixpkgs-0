@@ -1,17 +1,28 @@
-From: "Thomasdezeeuw" <Thomasdezeeuw@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.11.11 -> 12.0
-Date: Fri, 11 Sep 2026 12:51:43 +0000
-Message-ID: <561130.c5634695923@nixpkgs.nixlore.dev>
-In-Reply-To: <561130@nixpkgs.nixlore.dev>
-References: <561130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-index-readers-s3: 0.6.1 -> 0.7.0
+Date: Fri, 11 Sep 2026 13:22:39 +0000
+Message-ID: <561463.c5635063648@nixpkgs.nixlore.dev>
+In-Reply-To: <561463@nixpkgs.nixlore.dev>
+References: <561463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561130#issuecomment-5634695923
-X-GitHub-Login: Thomasdezeeuw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561463#issuecomment-5635063648
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But at the very least, I would expect users of the previous version should not be forced to upgrade to 12 mid-stream just to get security fixes, hence why I think some backports will have to happen regardless.
+## `nixpkgs-review` result
 
-I agree with that. I like how some packages handle it by giving you the option of different versions, e.g. for the Linux kernel or Unifi (which has/had annoying breaking updates in the past).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561463`
+Commit: `7e2a57ae3ef27209cf6611464fba97e6e0badec1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.llama-index-readers-s3
+- python314Packages.llama-index-readers-s3
