@@ -1,54 +1,52 @@
 From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linphonePackages.linphone-desktop: remove double wrapping
-Date: Fri, 11 Sep 2026 12:48:18 +0000
-Message-ID: <562281.patch.eebba02d6359@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linphonePackages.linphone-desktop: fix crashes on GNOME
+Date: Fri, 11 Sep 2026 12:48:19 +0000
+Message-ID: <562281.patch.02e9e898740d@nixpkgs.nixlore.dev>
 In-Reply-To: <562281@nixpkgs.nixlore.dev>
 References: <562281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562281/commits/eebba02d635926d244132258a96f001ed5a680de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562281/commits/02e9e898740d1b62526248753b38eb7008d17054
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linphone/linphone-desktop/default.nix         | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../linphone/linphone-desktop/default.nix                  | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
-index 3099c238c81c..7be34ac3b0b4 100644
+index 7be34ac3b0b4..0be31b94af5a 100644
 --- a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
-@@ -146,12 +146,17 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
+@@ -24,6 +24,7 @@
+   symlinkJoin,
+   xercesc,
+   zxing-cpp,
++  wrapGAppsHook3,
+ }:
+ let
+   grammars = symlinkJoin {
+@@ -99,8 +100,11 @@ stdenv.mkDerivation (finalAttrs: {
+     qt6Packages.wrapQtAppsHook
+     python3
+     doxygen
++    wrapGAppsHook3
+   ];
  
-   # In order to find mediastreamer plugins, mediastreamer package was patched to
--  # support an environment variable pointing to the plugin directory. Set that
--  # environment variable by wrapping the Linphone executable.
--  #
-+  # support an environment variable pointing to the plugin directory.
-   # It is quite likely that there are some other files still missing and
-   # Linphone will randomly crash when it tries to access those files. Then,
-   # those just need to be linked manually below.
-+  preFixup = ''
-+    qtWrapperArgs+=(
-+      --unset QML2_IMPORT_PATH \
-+      --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
-+    )
-+  '';
++  dontWrapGApps = true;
 +
-   postInstall = ''
-     mkdir -p $out/lib/mediastreamer/plugins
-     ln -s ${msopenh264}/lib/mediastreamer/plugins/* $out/lib/mediastreamer/plugins/
-@@ -166,10 +171,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     mkdir -p $out/share/sounds/linphone/
-     ln -s ${liblinphone}/share/sounds/linphone/rings $out/share/sounds/linphone/rings
--
--    wrapProgram $out/bin/linphone \
+   cmakeFlags = [
+     "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+     "-DBUILD_SHARED_LIBS=ON"
+@@ -152,7 +156,8 @@ stdenv.mkDerivation (finalAttrs: {
+   # those just need to be linked manually below.
+   preFixup = ''
+     qtWrapperArgs+=(
 -      --unset QML2_IMPORT_PATH \
--      --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
++      "''${gappsWrapperArgs[@]}"
++      --unset QML2_IMPORT_PATH
+       --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
+     )
    '';
- 
-   meta = {
