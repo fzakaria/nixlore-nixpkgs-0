@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
-Date: Fri, 11 Sep 2026 16:32:21 +0000
-Message-ID: <562330.closed.1789144341@nixpkgs.nixlore.dev>
+Date: Fri, 11 Sep 2026 16:32:23 +0000
+Message-ID: <562330.reopened.1789144343@nixpkgs.nixlore.dev>
 In-Reply-To: <562330@nixpkgs.nixlore.dev>
 References: <562330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
