@@ -1,38 +1,55 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] {lomiri,lomiri-qt6}.lomiri-thumbnailer: Fix build on newer CMake version
-Date: Fri, 11 Sep 2026 21:08:58 +0000
-Message-ID: <562393.patch.dfed78711219@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] {lomiri,lomiri-qt6}.lomiri-content-hub: Apply patch for compat with gtest 1.18
+Date: Fri, 11 Sep 2026 21:08:59 +0000
+Message-ID: <562393.patch.2e3fcc7faaea@nixpkgs.nixlore.dev>
 In-Reply-To: <562393@nixpkgs.nixlore.dev>
 References: <562393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562393/commits/dfed78711219c43d1091cd3ba484ea50f2310b46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562393/commits/2e3fcc7faaea0cae3c4f0f539f60ce3f956d8146
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default-enabled `skip-dbus-tests` option checks `lsb_release` and `uname` outputs to determine if some tests should be skipped
-due to known-problems with Qt 5.6 on certain archs of Ubuntu Xenial through Zesty. if() code breaks if `lsb_release` is missing,
-which is the case in our `stdenv`... but we're not Ubuntu, and we don't have Qt 5.6, so this whole branch is irrelevant for us
-anyway.
-
-Just disable the option, so we never have to enter the branch.
 ---
- pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../lomiri/services/lomiri-content-hub/default.nix   | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix b/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix
-index 730c2d6b3a77..6038596ece4e 100644
---- a/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix
-+++ b/pkgs/desktops/lomiri/services/lomiri-thumbnailer/default.nix
-@@ -140,6 +140,9 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "GSETTINGS_COMPILE" true)
-     # error: use of old-style cast to 'std::remove_reference<_GstElement*>::type' {aka 'struct _GstElement*'}
-     (lib.cmakeBool "Werror" false)
-+    # This is to work around an issue on old Ubuntu versions, which don't need it.
-+    # Entering that branch errors out unless we add lsb_release. Just don't enter it.
-+    (lib.cmakeBool "skip-dbus-tests" false)
+diff --git a/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix b/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
+index 7765440bb52e..40576bade449 100644
+--- a/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
++++ b/pkgs/desktops/lomiri/services/lomiri-content-hub/default.nix
+@@ -2,6 +2,7 @@
+   stdenv,
+   lib,
+   fetchFromGitLab,
++  fetchpatch,
+   gitUpdater,
+   nixosTests,
+   testers,
+@@ -54,6 +55,15 @@ stdenv.mkDerivation (finalAttrs: {
+     "doc"
    ];
  
-   doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  patches = [
++    # Remove when version > 2.2.3
++    (fetchpatch {
++      name = "0001-lomiri-content-hub-Fix-compatibility-with-gtest-1.18.patch";
++      url = "https://gitlab.com/ubports/development/core/lomiri-content-hub/-/commit/518229b4a08aeab9953dc3f885d156188f2eb5aa.patch";
++      hash = "sha256-3nrlm/zBGwDCJSRqkH0y3evvmsJpGk+uNJxJD6O8Efg=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace import/*/Content/CMakeLists.txt \
+       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}/qt\''${QT_VERSION_MAJOR}/qml" "\''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}"
+@@ -129,8 +139,6 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "ENABLE_WERROR" (!withQt6)) # Known issues on Qt6
+   ];
+ 
+-  env.NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations"; # gtest-1.18
+-
+   preBuild =
+     let
+       listToQtVar =
