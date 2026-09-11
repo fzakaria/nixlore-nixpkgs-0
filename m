@@ -1,48 +1,46 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/45] nixos/tests/qemu-vm-store: check for virtiofs instead of 9p
+Subject: [PATCH 3/9] bcachefs-tools: 1.39.4 -> 1.39.5
 Date: Fri, 11 Sep 2026 10:53:23 +0000
-Message-ID: <562242.patch.97ec03a35edd@nixpkgs.nixlore.dev>
-In-Reply-To: <562242@nixpkgs.nixlore.dev>
-References: <562242@nixpkgs.nixlore.dev>
+Message-ID: <562244.patch.c62142a61fd9@nixpkgs.nixlore.dev>
+In-Reply-To: <562244@nixpkgs.nixlore.dev>
+References: <562244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562242/commits/97ec03a35edd482b9ef688811e6fea1f6878cb29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562244/commits/c62142a61fd94edbbe5f97d0f215362009da3757
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://evilpiepirate.org/git/bcachefs-tools.git/tree/Changelog.mdwn
+(cherry picked from commit c680d785fee7f7fe03b3d8eda7e46fa43aa6b456)
 ---
- nixos/tests/qemu-vm-store.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/qemu-vm-store.nix b/nixos/tests/qemu-vm-store.nix
-index 1824ef559159..00301b6185be 100644
---- a/nixos/tests/qemu-vm-store.nix
-+++ b/nixos/tests/qemu-vm-store.nix
-@@ -51,17 +51,16 @@
-       sharedReadOnly.fail(build_derivation)
-       imageReadOnly.fail(build_derivation)
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 6a0cf473f056..65b70865adee 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -32,18 +32,18 @@
  
--    # Checking whether the fs type is 9P is just a proxy to test whether the
--    # Nix Store is shared. If we switch to a different technology (e.g.
--    # virtiofs) for sharing, we need to adjust these tests.
-+    # Checking whether the fs type is virtiofs is just a proxy to test whether the
-+    # Nix Store is shared.
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcachefs-tools";
+-  version = "1.39.4";
++  version = "1.39.5";
  
--    with subtest("Nix store is shared from the host via 9P"):
--      sharedWritable.succeed("findmnt --kernel --type 9P /nix/.ro-store")
--      sharedReadOnly.succeed("findmnt --kernel --type 9P /nix/.ro-store")
-+    with subtest("Nix store is shared from the host via virtiofs"):
-+      sharedWritable.succeed("findmnt --kernel --type virtiofs /nix/.ro-store")
-+      sharedReadOnly.succeed("findmnt --kernel --type virtiofs /nix/.ro-store")
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-cnSlmUH+1odSO1knyrXrWUf7EjY9U4n2IlxVKMczB3Y=";
++    hash = "sha256-k9JW6GMXFwphkYGcYMwA59uafNj0EV96wTnbzeuVM1w=";
+   };
  
--    with subtest("Nix store is not shared via 9P"):
--      imageWritable.fail("findmnt --kernel --type 9P /nix/.ro-store")
--      imageReadOnly.fail("findmnt --kernel --type 9P /nix/.ro-store")
-+    with subtest("Nix store is not shared via virtiofs"):
-+      imageWritable.fail("findmnt --kernel --type virtiofs /nix/.ro-store")
-+      imageReadOnly.fail("findmnt --kernel --type virtiofs /nix/.ro-store")
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-Jpl4SBSX9M45zFHpckNHMdZGA5y00YfhrPwmZabWj3Q=";
++    hash = "sha256-hbh4+vpZtVpda2yVZK+fkdPXWd5+GYLbWYPfJsYtPfM=";
+   };
  
-     with subtest("Nix store is not mounted separately"):
-       rootDevice = fullDisk.succeed("stat -c %d /")
+   postPatch = ''
