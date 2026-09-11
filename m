@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.uharfbuzz: 0.53.2 -> 0.56.1
-Date: Fri, 11 Sep 2026 01:18:15 +0000
-Message-ID: <562054.closed.1789089495@nixpkgs.nixlore.dev>
+Date: Fri, 11 Sep 2026 01:18:16 +0000
+Message-ID: <562054.reopened.1789089496@nixpkgs.nixlore.dev>
 In-Reply-To: <562054@nixpkgs.nixlore.dev>
 References: <562054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
