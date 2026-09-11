@@ -1,127 +1,15 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/45] nixos/udev: include all udev rules from systemd
+Subject: [PATCH 5/9] Merge release-26.05 into staging-nixos-26.05
 Date: Fri, 11 Sep 2026 10:53:25 +0000
-Message-ID: <562242.patch.ca3961f76815@nixpkgs.nixlore.dev>
-In-Reply-To: <562242@nixpkgs.nixlore.dev>
-References: <562242@nixpkgs.nixlore.dev>
+Message-ID: <562244.patch.99a420217e72@nixpkgs.nixlore.dev>
+In-Reply-To: <562244@nixpkgs.nixlore.dev>
+References: <562244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562242/commits/ca3961f76815ceec20d037448d0d40b15f928f5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562244/commits/99a420217e725bf1aace7fae1bf0b0caffcbee48
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done in preparation for removing
-0003-add-rootprefix-to-lookup-dir-paths.patch which included the path to
-the systemd derivation as a lookup path for udev.
-
-Now, all rules from systemd are added to /etc both in stage 1 and stage
-2. Thus, the patch is unneded now.
----
- nixos/modules/services/hardware/udev.nix | 36 +++++++++++++-----------
- nixos/tests/installer.nix                |  2 +-
- 2 files changed, 21 insertions(+), 17 deletions(-)
-
-diff --git a/nixos/modules/services/hardware/udev.nix b/nixos/modules/services/hardware/udev.nix
-index 1f28286b059d..65ac35d76db5 100644
---- a/nixos/modules/services/hardware/udev.nix
-+++ b/nixos/modules/services/hardware/udev.nix
-@@ -10,13 +10,6 @@ let
- 
-   cfg = config.services.udev;
- 
--  initrdUdevRules = pkgs.runCommand "initrd-udev-rules" { } ''
--    mkdir -p $out/etc/udev/rules.d
--    for f in 60-cdrom_id 60-persistent-storage 75-net-description 80-drivers 80-net-setup-link; do
--      ln -s ${config.boot.initrd.systemd.package}/lib/udev/rules.d/$f.rules $out/etc/udev/rules.d
--    done
--  '';
--
-   extraUdevRules = pkgs.writeTextFile {
-     name = "extra-udev-rules";
-     text = cfg.extraRules;
-@@ -59,8 +52,11 @@ let
-         nativeBuildInputs = [
-           # We only include the out output here to avoid needing to include all
-           # other outputs in the installer tests as well
--          # We only need the udevadm command anyway
--          pkgs.buildPackages.systemdMinimal.out
-+          # We only need the udevadm command anyway.
-+          #
-+          # We cannot use systemdMinimal here because it doesn't contain all
-+          # the udev builtins, most notably uacess.
-+          pkgs.buildPackages.systemd.out
-         ];
-       }
-       ''
-@@ -74,7 +70,7 @@ let
-         # Add the udev rules from other packages.
-         for i in $packages; do
-           echo "Adding rules for package $i"
--          for j in $i/{etc,lib}/udev/rules.d/*; do
-+          for j in $i/{etc,lib}/udev/rules.d/*.rules; do
-             echo "Copying $j to $out/$(basename $j)"
-             cat $j > $out/$(basename $j)
-           done
-@@ -101,7 +97,9 @@ let
-         run_progs=$(grep -v '^[[:space:]]*#' $out/* | grep 'RUN+="[^/$]' |
-           sed -e 's/.*RUN+="\([^ "]*\)[ "].*/\1/' | uniq)
-         for i in $import_progs $run_progs; do
--          if [[ ! -x ${udev}/lib/udev/$i && ! $i =~ socket:.* ]]; then
-+          # Remove the check for tpm2_id when systemd v262 lands where this is
-+          # correctly identified as a builtin.
-+          if [[ ! -x ${udev}/lib/udev/$i && ! $i =~ socket:.* && ! $i == tpm2_id ]]; then
-             echo "FAIL"
-             echo "$i is called in udev rules but not installed by udev"
-             exit 1
-@@ -154,10 +152,15 @@ let
-           exit 1
-         fi
- 
--        # Verify all the udev rules
--        echo "Verifying udev rules using udevadm verify..."
--        udevadm verify --resolve-names=late --no-style $out
--        echo "OK"
-+        # Only run these checks if the systemd used to check is at least as new
-+        # as the one configured to run on the system. This is necessary to be
-+        # able to test newer systemd versions.
-+        ${lib.optionalString (lib.versionAtLeast pkgs.buildPackages.systemdMinimal.version systemd.version) ''
-+          # Verify all the udev rules
-+          echo "Verifying udev rules using udevadm verify..."
-+          udevadm verify --resolve-names=late --no-style $out
-+          echo "OK"
-+        ''}
- 
-         # If auto-configuration is disabled, then remove
-         # udev's 80-drivers.rules file, which contains rules for
-@@ -426,6 +429,7 @@ in
-     services.udev.extraRules = nixosRules;
- 
-     services.udev.packages = [
-+      config.systemd.package
-       extraUdevRules
-       extraHwdbFile
-     ];
-@@ -490,7 +494,7 @@ in
-     };
-     # Insert initrd rules
-     boot.initrd.services.udev.packages = [
--      initrdUdevRules
-+      config.boot.initrd.systemd.package
-       (lib.mkIf (config.boot.initrd.services.udev.rules != "") (
-         pkgs.writeTextFile {
-           name = "initrd-udev-rules";
-diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
-index af8feebd1a1b..735637b4a40a 100644
---- a/nixos/tests/installer.nix
-+++ b/nixos/tests/installer.nix
-@@ -772,7 +772,7 @@ let
-                   # Only the out output is included here, which is what is
-                   # required to build the NixOS udev rules
-                   # See the comment in services/hardware/udev.nix
--                  systemdMinimal.out
-+                  systemd.out
- 
-                   # add curl so that rather than seeing the test attempt to download
-                   # curl's tarball, we see what it's trying to download
+[nixlore: commit 99a420217e725bf1aace7fae1bf0b0caffcbee48 is a merge and has no patch of its own.]
