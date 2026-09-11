@@ -1,19 +1,82 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/cuda: document third-party pre-built CUDA binary cache
-Date: Fri, 11 Sep 2026 08:42:24 +0000
-Message-ID: <561684.c5631797388@nixpkgs.nixlore.dev>
-In-Reply-To: <561684@nixpkgs.nixlore.dev>
-References: <561684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sby: 0.68 -> 0.69
+Date: Fri, 11 Sep 2026 08:42:35 +0000
+Message-ID: <561980.c5631799690@nixpkgs.nixlore.dev>
+In-Reply-To: <561980@nixpkgs.nixlore.dev>
+References: <561980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561684#issuecomment-5631797388
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561980#issuecomment-5631799690
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi there, let me clarify the state of the caches that were mentioned here.
+## `nixpkgs-review` result
 
-- Nix-community's cachix used to be where the CUDA team was sending their artifacts until ~1 year ago. It stopped receiving any store paths from CUDA-related jobsets.
-- https://cache.nixos-cuda.org is the cache hosted by the CUDA team and filled by https://hydra.nixos-cuda.org. However, it's not for public consumption as we're not (yet) cleared to redistribute patched NVIDIA binaries. It's meant for the team's internal development activities.
-- https://cache.flox.dev is the only entity that is officially authorized to redistribute those artifacts to the general public. So this is the one that should really be advertised to the wider audience (see [here](https://flox.dev/blog/the-flox-catalog-now-contains-nvidia-cuda/)).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561980 --systems "x86_64-linux aarch64-darwin"`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- cynthion
+- fusesoc
+- glasgow
+- librelane
+- mcy
+- openroad
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-soc
+- python313Packages.cynthion
+- python313Packages.edalize
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.yosys
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.cynthion
+- python314Packages.edalize
+- python314Packages.luna-soc
+- python314Packages.luna-usb
+- yosys (python314Packages.yosys)
+- sby
+- silice
+- yosys-bluespec
+- yosys-ghdl
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 25 packages built:
+
+- cynthion
+- fusesoc
+- glasgow
+- mcy
+- openroad
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-soc
+- python313Packages.cynthion
+- python313Packages.edalize
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.yosys
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.cynthion
+- python314Packages.edalize
+- python314Packages.luna-soc
+- python314Packages.luna-usb
+- yosys (python314Packages.yosys)
+- sby
+- silice
+- yosys-bluespec
+- yosys-ghdl
