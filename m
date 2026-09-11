@@ -1,51 +1,48 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: do not run unnecessary autoreconf
-Date: Fri, 11 Sep 2026 05:21:25 +0000
-Message-ID: <562148.patch.b1a505fe9642@nixpkgs.nixlore.dev>
-In-Reply-To: <562148@nixpkgs.nixlore.dev>
-References: <562148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgrep: 1.0.5 -> 1.0.7
+Date: Fri, 11 Sep 2026 05:21:50 +0000
+Message-ID: <562145.c5629883261@nixpkgs.nixlore.dev>
+In-Reply-To: <562145@nixpkgs.nixlore.dev>
+References: <562145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562148/commits/b1a505fe964264c673a3c00f926383ec7494aa7a
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562145#issuecomment-5629883261
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-since #402852 (and made unconditional in
-41205c0e6c894e01be1958b323eb015f95076caf), we run autoreconf for
-util-linux. this is because we needed to patch configure.ac. this is no
-longer the case, as the patch for which we did this was accepted
-upstream and we've had it since v2.42:
-https://lore.kernel.org/util-linux/20250501075806.88759-1-hi@alyssa.is/.
-accordingly, we can now remove this
+## :white_check_mark: `nixpkgs-review` result
 
-if we still want to autoreconf for some reason, despite it not being
-needed, we should at least unpin automake116x, as we have no reason to
-require an old automake anymore.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562145`
+Commit: [`ae9cc143260b50673936416a380bc4b576d94f40`](https://github.com/NixOS/nixpkgs/commit/ae9cc143260b50673936416a380bc4b576d94f40) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ae9cc143260b50673936416a380bc4b576d94f40..pull/562145/head))
+Merge: [`7319b14bbff08b061636688b2328c2faf0c206a0`](https://github.com/NixOS/nixpkgs/commit/7319b14bbff08b061636688b2328c2faf0c206a0)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34565041921/attempts/1
+
 ---
- pkgs/by-name/ut/util-linux/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 56ada6d03da3..6daa0d3f3ca6 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -3,8 +3,6 @@
-   stdenv,
-   fetchurl,
-   pkg-config,
--  autoconf,
--  automake116x,
-   zlib,
-   shadow,
-   capabilitiesSupport ? stdenv.hostPlatform.isLinux,
-@@ -160,8 +158,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
--    autoconf
--    automake116x
-     installShellFiles
-     pkg-config
-   ]
+  :white_check_mark: 1 package built:
+
+- tgrep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tgrep
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tgrep
