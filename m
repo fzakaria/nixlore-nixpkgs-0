@@ -1,15 +1,41 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inkycap: init at v26.9.6
-Date: Fri, 11 Sep 2026 18:43:30 +0000
-Message-ID: <558841.merged.1789152210@nixpkgs.nixlore.dev>
-In-Reply-To: <558841@nixpkgs.nixlore.dev>
-References: <558841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflared: 2026.8.2 -> 2026.9.1
+Date: Fri, 11 Sep 2026 20:44:14 +0000
+Message-ID: <558679.c5640411927@nixpkgs.nixlore.dev>
+In-Reply-To: <558679@nixpkgs.nixlore.dev>
+References: <558679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558841
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558679#issuecomment-5640411927
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e59fa875563abf67967aab311ccd6c9dd8c12c62.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 558679`
+Commit: `fdd998ac76b2b7666fb45a52c99fdda722660761`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cloudflared
