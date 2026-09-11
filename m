@@ -1,57 +1,42 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] {_7zz,_7zip-zstd}/setup-hook.sh: allow safe parent symlinks
-Date: Fri, 11 Sep 2026 02:40:55 +0000
-Message-ID: <562093.patch.ce18d9ef805e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] _7zip-zstd: install 7z.so on darwin
+Date: Fri, 11 Sep 2026 02:40:56 +0000
+Message-ID: <562093.patch.5fdf44a457eb@nixpkgs.nixlore.dev>
 In-Reply-To: <562093@nixpkgs.nixlore.dev>
 References: <562093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093/commits/ce18d9ef805ef98ceb23afa6e0d0e4ad09b30e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093/commits/5fdf44a457eb2c9ff56515a278a5798d9de0adc8
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some archives contain relative symlinks with leading `..` components
-that nevertheless resolve within the extracted directory. For some
-reason, 7z rejects these by default.
+On darwin, 7z fails with:
 
-Despite its "kSymLinks_AllowDangerous" name in code, bare -snld only
-relaxes this enforcement. It still rejects links that escape the root;
-bypassing those checks would require -snld20.
+    Codec Load Error: .../lib/7zip/7z.so : errno=2 : No such file or directory
 
-Adding -snld to the DMG and .7z unpack hooks allows us to clean up
-explicit unpack commands in packages that needed it.
+7z is a frontend that dlopens its archive module from 7z.so. Upstream
+names that module 7z.so on all Unix platforms, including darwin.
 ---
- pkgs/by-name/_7/_7zip-zstd/setup-hook.sh | 4 ++--
- pkgs/by-name/_7/_7zz/setup-hook.sh       | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/_7/_7zip-zstd/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/_7/_7zip-zstd/setup-hook.sh b/pkgs/by-name/_7/_7zip-zstd/setup-hook.sh
-index fb1db735eaaa..e1cf7538966b 100644
---- a/pkgs/by-name/_7/_7zip-zstd/setup-hook.sh
-+++ b/pkgs/by-name/_7/_7zip-zstd/setup-hook.sh
-@@ -3,10 +3,10 @@ unpackCmdHooks+=(_tryUnpackDmg)
+diff --git a/pkgs/by-name/_7/_7zip-zstd/package.nix b/pkgs/by-name/_7/_7zip-zstd/package.nix
+index 90af4468662d..e84cc739cc27 100644
+--- a/pkgs/by-name/_7/_7zip-zstd/package.nix
++++ b/pkgs/by-name/_7/_7zip-zstd/package.nix
+@@ -119,11 +119,12 @@ stdenv.mkDerivation (finalAttrs: {
+     ''
+       runHook preInstall
  
- _try7zip() {
-   if ! [[ $curSrc =~ \.7z$ ]]; then return 1; fi
--  7z x "$curSrc"
-+  7z x -snld "$curSrc"
- }
++      # Upstream always names this module 7z.so on Unix, including Darwin.
+       install -Dt "$out/${if isWindows then "bin" else "lib"}/7zip" \
+         CPP/7zip/Bundles/Alone/b/*/7za${extensions.executable} \
+         CPP/7zip/Bundles/Alone2/b/*/7zz${extensions.executable} \
+         CPP/7zip/Bundles/Alone7z/b/*/7zr${extensions.executable} \
+-        CPP/7zip/Bundles/Format7zF/b/*/7z${extensions.sharedLibrary} \
++        CPP/7zip/Bundles/Format7zF/b/*/7z${if isWindows then extensions.sharedLibrary else ".so"} \
+         CPP/7zip/UI/Console/b/*/7z${extensions.executable}
+       install -D CPP/7zip/Bundles/SFXCon/b/*/7zCon${extensions.executable} "$out/lib/7zip/7zCon.sfx"
  
- _tryUnpackDmg() {
-   if ! [[ $curSrc =~ \.dmg$ ]]; then return 1; fi
--  7z x -sns- "$curSrc"
-+  7z x -sns- -snld "$curSrc"
- }
-diff --git a/pkgs/by-name/_7/_7zz/setup-hook.sh b/pkgs/by-name/_7/_7zz/setup-hook.sh
-index 89b81f725660..1ae5bdcef3da 100644
---- a/pkgs/by-name/_7/_7zz/setup-hook.sh
-+++ b/pkgs/by-name/_7/_7zz/setup-hook.sh
-@@ -1,5 +1,5 @@
- unpackCmdHooks+=(_tryUnpackDmg)
- _tryUnpackDmg() {
-     if ! [[ "$curSrc" =~ \.dmg$ ]]; then return 1; fi
--    7zz x -sns- "$curSrc"
-+    7zz x -sns- -snld "$curSrc"
- }
