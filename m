@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homebridge-config-ui-x: 5.24.0 -> 5.29.0
-Date: Thu, 10 Sep 2026 13:31:23 +0000
-Message-ID: <551173.merged.1789047083@nixpkgs.nixlore.dev>
-In-Reply-To: <551173@nixpkgs.nixlore.dev>
-References: <551173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.neopool-modbus: init at 4.5.1
+Date: Fri, 11 Sep 2026 08:04:31 +0000
+Message-ID: <551354.r5176296474@nixpkgs.nixlore.dev>
+In-Reply-To: <551354@nixpkgs.nixlore.dev>
+References: <551354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551173
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551354#pullrequestreview-5176296474
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8d15a5c0076b1fde1513f6d7f5dbf8ea0c892130.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
