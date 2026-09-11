@@ -1,17 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: enable lexical-binding in some files to fix warnings
-Date: Fri, 11 Sep 2026 19:33:05 +0000
-Message-ID: <562210.r5182713306@nixpkgs.nixlore.dev>
-In-Reply-To: <562210@nixpkgs.nixlore.dev>
-References: <562210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] martin: 1.14.0 -> 1.16.1
+Date: Fri, 11 Sep 2026 19:39:23 +0000
+Message-ID: <562269.r5182759887@nixpkgs.nixlore.dev>
+In-Reply-To: <562269@nixpkgs.nixlore.dev>
+References: <562269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562210#pullrequestreview-5182713306
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562269#pullrequestreview-5182759887
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+The PR's base branch is set to `staging`, but 1470 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 3a43353dd57f388cdc8b39ba8140a432fc4d8abf 8d7d1d63da2854f44d8d4ae6e3c064150b6c2271
+  git push --force-with-lease
+  ```
