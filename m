@@ -1,19 +1,50 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "alpblkba" <alpblkba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fish: fix cross-compilation
-Date: Fri, 11 Sep 2026 22:17:26 +0000
-Message-ID: <562388.r5183857498@nixpkgs.nixlore.dev>
-In-Reply-To: <562388@nixpkgs.nixlore.dev>
-References: <562388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki-mac-helper: fix version
+Date: Fri, 11 Sep 2026 22:22:14 +0000
+Message-ID: <562409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562388#pullrequestreview-5183857498
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562409
+X-GitHub-Login: alpblkba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+anki-mac-helper has its own package version, currently 0.1.1, independent of the Anki version.
 
-`buildPackages` is not the correct package set to pull this from, as it is `build->host`. 
+The package currently inherits both `version` and `src` from Anki. This makes the derivation version 26.08 while the generated wheel metadata reports 0.1.1, causing `pythonMetadataCheckPhase` to fail on Darwin.
 
-Splicing does most of this for you, so you do not need to specify the linker flags or package set as you do here. You don't even really need to gate it behind cross as build->build == build->host in native comp. The only thing you do need to manually specify the package set for is the build->build C compiler. Then also do not forget pkg-config for build->build.
+Keep inheriting the source from Anki, but set the helper's actual package version explicitly.
+
+Resolves #561508
+
+Tested on aarch64-darwin:
+- reproduced the existing 26.08 vs. 0.1.1 metadata mismatch
+- `python3Packages.anki-mac-helper` builds successfully after the change
+- `anki` builds successfully with `anki-mac-helper==0.1.1`
+
+AI assistance: ChatGPT (GPT-5.6 Sol) was used during debugging and validation of the version mismatch. I reviewed and tested the final change.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests in `nixos/tests`.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits `CONTRIBUTING.md`, `pkgs/README.md`, `maintainers/README.md` and other READMEs.
+- [x] Follows the automation/AI policy.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562409
+base-commit: b78744cbd479c6c20319f2cde089c1b5ab108d86
