@@ -1,37 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.mirage-crypto: 2.3.0 -> 2.4.1
-Date: Fri, 11 Sep 2026 10:02:44 +0000
-Message-ID: <562227.patch.99f3ef5f50a9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_3/3]_ocamlPackages.httpcats:_0.2.1_=E2=86=92_0.3.1?=
+Date: Fri, 11 Sep 2026 10:02:45 +0000
+Message-ID: <562227.patch.28577ecb66d7@nixpkgs.nixlore.dev>
 In-Reply-To: <562227@nixpkgs.nixlore.dev>
 References: <562227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562227/commits/99f3ef5f50a993f20ae37c54f3e8c149dd8c738a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562227/commits/28577ecb66d755d294e73133296a6b3edd9af848
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d5c312b7663bb2638b91c0b44950ec60b7d32177)
+(cherry picked from commit cded4f5cd4bcf57c7dfcae3b91e349273dcfad90)
 ---
- pkgs/development/ocaml-modules/mirage-crypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../ocaml-modules/httpcats/default.nix        | 20 ++++++-------------
+ 1 file changed, 6 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/mirage-crypto/default.nix b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-index 6d7d489e2c57..728288a7df1d 100644
---- a/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-+++ b/pkgs/development/ocaml-modules/mirage-crypto/default.nix
-@@ -12,11 +12,11 @@ buildDunePackage (finalAttrs: {
-   minimalOCamlVersion = "4.13";
+diff --git a/pkgs/development/ocaml-modules/httpcats/default.nix b/pkgs/development/ocaml-modules/httpcats/default.nix
+index a77e462c19d2..c25d75a3e446 100644
+--- a/pkgs/development/ocaml-modules/httpcats/default.nix
++++ b/pkgs/development/ocaml-modules/httpcats/default.nix
+@@ -1,6 +1,5 @@
+ {
+-  fetchpatch2,
+-  fetchzip,
++  fetchurl,
+   buildDunePackage,
+   lib,
+   logs,
+@@ -12,27 +11,20 @@
+   tls-miou-unix,
+   dns-client-miou-unix,
+   happy-eyeballs-miou-unix,
+-  mirage-crypto-rng-miou-unix,
++  mirage-crypto-rng,
+   alcotest,
+   digestif,
+ }:
  
-   pname = "mirage-crypto";
--  version = "2.3.0";
-+  version = "2.4.1";
+ buildDunePackage (finalAttrs: {
+   pname = "httpcats";
+-  version = "0.2.1";
++  version = "0.3.1";
  
-   src = fetchurl {
-     url = "https://github.com/mirage/mirage-crypto/releases/download/v${finalAttrs.version}/mirage-crypto-${finalAttrs.version}.tbz";
--    hash = "sha256-hA+/QTZgW0ofHdXAYRkyonT+O/l0ZMgqazqXMaaOII4=";
-+    hash = "sha256-MyiGw2XGA1B3485namPaj3UAwVoWKLPAfhObDlUfH28=";
+-  src = fetchzip {
++  src = fetchurl {
+     url = "https://github.com/robur-coop/httpcats/releases/download/v${finalAttrs.version}/httpcats-${finalAttrs.version}.tbz";
+-    hash = "sha256-ehtwxQGHw8igzI0dy2Zzs+VOqvck/tAUuuJl+jSpVU8=";
++    hash = "sha256-5BymoyJS5JykTnSee0HhSKzbHkb8j6COuY7tZtGDGh0=";
    };
  
-   doCheck = true;
+-  patches = [
+-    (fetchpatch2 {
+-      url = "https://github.com/robur-coop/httpcats/commit/d8787555d4831e0488780d42bd2c65de662d1d38.patch";
+-      hash = "sha256-6zXPb+mvw2rcEMv28b0npcL8cKl3CASxDbl7FOAGsXs=";
+-    })
+-  ];
+-
+   propagatedBuildInputs = [
+     h2
+     h1
+@@ -49,7 +41,7 @@ buildDunePackage (finalAttrs: {
+   checkInputs = [
+     logs
+     fmt
+-    mirage-crypto-rng-miou-unix
++    mirage-crypto-rng
+     alcotest
+     digestif
+   ];
