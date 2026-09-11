@@ -1,10 +1,12 @@
-From: "kpbaks" <kpbaks@users.noreply.github.com>
+From: "kpbaks" <kristoffer.pbs@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbml-renderer: init at 1.0.31
-Date: Fri, 11 Sep 2026 07:38:32 +0000
-Message-ID: <562194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbml-renderer: init at 1.0.31
+Date: Fri, 11 Sep 2026 07:38:33 +0000
+Message-ID: <562194.patch.ad10084624f5@nixpkgs.nixlore.dev>
+In-Reply-To: <562194@nixpkgs.nixlore.dev>
+References: <562194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562194/commits/ad10084624f584a34b08120e397338ab1f73fba5
 X-GitHub-Login: kpbaks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,51 @@ Content-Transfer-Encoding: 8bit
 https://github.com/softwaretechnik-berlin/dbml-renderer
 
 Assisted-by: nix-init
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562194
-base-commit: d2eb9418d9037583a904d717cc0e383503f48356
+ pkgs/by-name/db/dbml-renderer/package.nix | 37 +++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbml-renderer/package.nix
+
+diff --git a/pkgs/by-name/db/dbml-renderer/package.nix b/pkgs/by-name/db/dbml-renderer/package.nix
+new file mode 100644
+index 000000000000..beb8d0571405
+--- /dev/null
++++ b/pkgs/by-name/db/dbml-renderer/package.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildNpmPackage,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++buildNpmPackage (finalAttrs: {
++  pname = "dbml-renderer";
++  version = "1.0.31";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "softwaretechnik-berlin";
++    repo = "dbml-renderer";
++    tag = finalAttrs.version;
++    hash = "sha256-2CRdC6IAmnF1s/NfngCJSIl+gtuXA4CfjsM+RBpOmc0=";
++  };
++
++  npmDepsHash = "sha256-Ha0HJTJNZ/+tfszpKkfjDathjxJn3+lTiIncZ97s6LA=";
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "CLI to render DBML files to SVG images";
++    homepage = "https://github.com/softwaretechnik-berlin/dbml-renderer";
++    changelog = "https://github.com/softwaretechnik-berlin/dbml-renderer/releases/tag/${finalAttrs.version}";
++    license = lib.licenses.isc;
++    maintainers = with lib.maintainers; [ kpbaks ];
++    mainProgram = "dbml-renderer";
++    platforms = lib.platforms.all;
++  };
++})
