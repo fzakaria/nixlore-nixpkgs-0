@@ -1,36 +1,17 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-areca: 4.0.3 -> 6.0.1
-Date: Fri, 11 Sep 2026 08:08:24 +0000
-Message-ID: <562201.c5631411359@nixpkgs.nixlore.dev>
-In-Reply-To: <562201@nixpkgs.nixlore.dev>
-References: <562201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps: 1.14.0 -> 1.14.1
+Date: Fri, 11 Sep 2026 08:09:01 +0000
+Message-ID: <562202.r5176329861@nixpkgs.nixlore.dev>
+In-Reply-To: <562202@nixpkgs.nixlore.dev>
+References: <562202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562201#issuecomment-5631411359
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562202#pullrequestreview-5176329861
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
-
-Command: `nixpkgs-review pr 562201`
-Commit: [`24b59629f8d8afd87cd6d5aa234e2467d08dfbd1`](https://github.com/NixOS/nixpkgs/commit/24b59629f8d8afd87cd6d5aa234e2467d08dfbd1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24b59629f8d8afd87cd6d5aa234e2467d08dfbd1..pull/562201/head))
-Merge: [`6fec70f3dae204c35769501fb900b320495debee`](https://github.com/NixOS/nixpkgs/commit/6fec70f3dae204c35769501fb900b320495debee)
-
-Triggered by @justanoobcoder (57614330)
-Logs: https://github.com/justanoobcoder/nixpkgs-review-gha/actions/runs/34577458814/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- fcitx5-areca
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- fcitx5-areca
+Reviewed-by: wineee <wineee@users.noreply.github.com>
