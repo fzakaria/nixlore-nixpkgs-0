@@ -1,15 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "haoren-zhou" <haoren-zhou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] akku: 1.1.0-unstable-2026-07-08 -> 1.1.0-unstable-2026-09-06
-Date: Fri, 11 Sep 2026 15:17:57 +0000
-Message-ID: <562308.c5636624074@nixpkgs.nixlore.dev>
-In-Reply-To: <562308@nixpkgs.nixlore.dev>
-References: <562308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] nixos/limine: avoid rewriting boot order on update
+Date: Fri, 11 Sep 2026 15:19:58 +0000
+Message-ID: <562323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562308#issuecomment-5636624074
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562323
+X-GitHub-Login: haoren-zhou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Backport of #545167.
+
+The automatic backport conflicted due to formatting differences in `limine-install.py`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562323
+base-commit: cc27d2abcae1e5ce82137061a65aef117602d14e
