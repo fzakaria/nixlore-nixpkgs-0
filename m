@@ -1,51 +1,33 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qemu: cache minimal variant
-Date: Fri, 11 Sep 2026 22:39:27 +0000
-Message-ID: <562414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qemu: cache minimal variant
+Date: Fri, 11 Sep 2026 22:39:28 +0000
+Message-ID: <562414.patch.a693442adafc@nixpkgs.nixlore.dev>
+In-Reply-To: <562414@nixpkgs.nixlore.dev>
+References: <562414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562414/commits/a693442adafc4accf36800374ed2e5ac3698ae63
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qemu_test cannot be used as it breaks ownership in 9p shares. The next closest thing is the minimal variant, so lets cache it, too.
-
-Building this in CI also aids to prevent further breakages like https://github.com/NixOS/nixpkgs/pull/547200
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+qemu_test cannot be used as it breaks ownership in 9p shares. The next
+closest thing is the minimal variant, so lets cache it, too.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562414
-base-commit: 1952823b39dc880068ca9eb8e38d153a06b61c9d
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4b81c8526205..119cc3d72592 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7855,7 +7855,7 @@ with pkgs;
+       cephSupport = lib.meta.availableOn stdenv.hostPlatform ceph;
+     }
+   );
+-
++  qemu_minimal = lowPrio (qemu.override { minimal = true; });
+   qemu_test = lowPrio (
+     qemu.override {
+       nixosTestRunner = true;
