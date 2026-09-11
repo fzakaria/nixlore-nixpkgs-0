@@ -1,24 +1,26 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vivaldi: 8.1.4087.75 -> 8.2.4133.47
-Date: Fri, 11 Sep 2026 01:46:55 +0000
-Message-ID: <561963.rc3985211947@nixpkgs.nixlore.dev>
-In-Reply-To: <561963.patch.4495d4bf33f0@nixpkgs.nixlore.dev>
-References: <561963@nixpkgs.nixlore.dev> <561963.patch.4495d4bf33f0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popa3d: add license
+Date: Fri, 11 Sep 2026 01:47:43 +0000
+Message-ID: <562043.rc3985215313@nixpkgs.nixlore.dev>
+In-Reply-To: <562043.patch.c789472d9edc@nixpkgs.nixlore.dev>
+References: <562043@nixpkgs.nixlore.dev> <562043.patch.c789472d9edc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561963#discussion_r3985211947
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562043#discussion_r3985215313
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vivaldi/package.nix b/pkgs/by-name/vi/vivaldi/package.nix
-> @@ -173,7 +173,7 @@ stdenv.mkDerivation rec {
->          opt/vivaldi/$f
->      done
->  
-> -    for f in libGLESv2.so libqt5_shim.so libqt6_shim.so; do
-> +    for f in libqt5_shim.so libqt6_shim.so; do
+> diff --git a/pkgs/by-name/po/popa3d/package.nix b/pkgs/by-name/po/popa3d/package.nix
+> @@ -47,5 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+>      description = "Tiny POP3 daemon with security as the primary goal";
+>      mainProgram = "popa3d";
+>      platforms = lib.platforms.linux;
+> +    license = lib.licenses.bsd0;
 
-I previously discovered that Vivaldi's rpath was set incorrectly （https://github.com/NixOS/nixpkgs/pull/542467
-）. Actually, this code shouldn't be needed anymore; the directory `$out/opt/vivaldi` is already in the rpath.
+bsd0 is close, but we shouldn't approximate, I think.
+
+```suggestion
+    license = lib.licenses.free;
+```
