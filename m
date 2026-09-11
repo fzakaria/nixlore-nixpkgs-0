@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.llama-index-vector-stores-google: 0.5.0 -> 0.6.0
-Date: Fri, 11 Sep 2026 10:49:39 +0000
-Message-ID: <562240.patch.ae77bf3fc779@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.llama-index-vector-stores-google: migrate to finalAttrs
+Date: Fri, 11 Sep 2026 10:49:40 +0000
+Message-ID: <562240.patch.63bbe6db2fa9@nixpkgs.nixlore.dev>
 In-Reply-To: <562240@nixpkgs.nixlore.dev>
 References: <562240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562240/commits/ae77bf3fc779b1779bf5ffc749f2f8048b4bc853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562240/commits/63bbe6db2fa985d3b0d5cd67c5cfcd1d24e21aac
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../llama-index-vector-stores-google/default.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../llama-index-vector-stores-google/default.nix       | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
-index 352c329d565b..2ba4858c6cf6 100644
+index 2ba4858c6cf6..abccba8819c3 100644
 --- a/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
 +++ b/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
-@@ -9,13 +9,13 @@
+@@ -7,22 +7,20 @@
+   hatchling,
+ }:
  
- buildPythonPackage rec {
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
    pname = "llama-index-vector-stores-google";
--  version = "0.5.0";
-+  version = "0.6.0";
+   version = "0.6.0";
    pyproject = true;
  
    src = fetchPypi {
      pname = "llama_index_vector_stores_google";
-     inherit version;
--    hash = "sha256-lf1Wr8l6azfxrokcGilR+IriU465LmFXDiqfHrCdrO0=";
-+    hash = "sha256-bGxsNAE6tC0bOLfjzn3kY1Se17yh6c7jjk/sgyMPdck=";
+-    inherit version;
++    inherit (finalAttrs) version;
+     hash = "sha256-bGxsNAE6tC0bOLfjzn3kY1Se17yh6c7jjk/sgyMPdck=";
    };
  
    pythonRelaxDeps = [ "google-generativeai" ];
+ 
+-  build-system = [
+-    hatchling
+-  ];
++  build-system = [ hatchling ];
+ 
+   dependencies = [
+     google-generativeai
+@@ -37,4 +35,4 @@ buildPythonPackage rec {
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ fab ];
+   };
+-}
++})
