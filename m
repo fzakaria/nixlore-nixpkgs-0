@@ -1,51 +1,29 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-info: add license
-Date: Fri, 11 Sep 2026 01:40:45 +0000
-Message-ID: <562071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-info: add license
+Date: Fri, 11 Sep 2026 01:40:46 +0000
+Message-ID: <562071.patch.3b4a8d549ed6@nixpkgs.nixlore.dev>
+In-Reply-To: <562071@nixpkgs.nixlore.dev>
+References: <562071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562071/commits/3b4a8d549ed684a7ff5ae3ff9f8fc185b9ad3c9a
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inherited from Nixpkgs' license.
-
-Part of #43716.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562071
-base-commit: 2fc927502f7b8ccc67f2ce65b1cca2318d935b20
+ pkgs/tools/nix/info/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/nix/info/default.nix b/pkgs/tools/nix/info/default.nix
+index 00e6821ce7bd..ea8d28827222 100644
+--- a/pkgs/tools/nix/info/default.nix
++++ b/pkgs/tools/nix/info/default.nix
+@@ -56,5 +56,6 @@ stdenv.mkDerivation {
+ 
+   meta = {
+     platforms = lib.platforms.all;
++    license = lib.licenses.mit;
+   };
+ }
