@@ -1,17 +1,26 @@
-From: "Llamato" <Llamato@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm-mos: init at 0-unstable-2026-04-23
-Date: Fri, 11 Sep 2026 02:08:41 +0000
-Message-ID: <541616.rc3985310192@nixpkgs.nixlore.dev>
-In-Reply-To: <541616.rc3966477472@nixpkgs.nixlore.dev>
-References: <541616@nixpkgs.nixlore.dev> <541616.rc3966477472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] blender-oneapi: init
+Date: Fri, 11 Sep 2026 02:16:06 +0000
+Message-ID: <541907.c5628443476@nixpkgs.nixlore.dev>
+In-Reply-To: <541907@nixpkgs.nixlore.dev>
+References: <541907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541616#discussion_r3985310192
-X-GitHub-Login: Llamato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#issuecomment-5628443476
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ll/llvm-mos/package.nix b/pkgs/by-name/ll/llvm-mos/package.nix
+I guess using _that_ ocloc is somehow wrong?
 
-Updated the license metadata following the established pattern used by Nixpkgs for LLVM https://github.com/NixOS/nixpkgs/blob/a22c3bff72bc6964046fa1b6a1f6cba3d7484240/pkgs/development/compilers/llvm/common/common-let.nix#L13-L23
+```
+Command was: /nix/store/5wqf6x0afky8yx0gx4ajacv9ry97lkbj-intel-compute-runtime-26.31.39395.13/bin/ocloc -output /build/kernel-af3901-f05dc7.out -file /build/kernel-025d10-d168e0.spv -output_no_suffix -spirv_input -device dg2 --format zebin -options -cl-fast-relaxed-math -ze-intel-enable-auto-large-GRF-mode -ze-opt-regular-grf-kernel integrator_intersect -ze-opt-large-grf-kernel shade_surface -ze-opt-no-local-to-generic -exclude_ir
+Command was: /nix/store/5wqf6x0afky8yx0gx4ajacv9ry97lkbj-intel-compute-runtime-26.31.39395.13/bin/ocloc -output /build/kernel-af3901-f05dc7.out -file /build/kernel-025d10-d168e0.spv -output_no_suffix -spirv_input -device dg2,mtl,arl-h,bmg,lnl,ptl --format zebin -options "-cl-fast-relaxed-math -ze-intel-enable-auto-large-GRF-mode -ze-opt-regular-grf-kernel integrator_intersect -ze-opt-large-grf-kernel shade_surface -ze-opt-no-local-to-generic"
+llvm-foreach:
+Compilation from IR - skipping loading of FCL
+Error! Loading of IGC library has failed! Filename: libigc.so.2
+Error! IGC initialization failure. Error code = -6
+```
+
+Or I also have to set `IGC_INSTALL_DIR` 🤔
