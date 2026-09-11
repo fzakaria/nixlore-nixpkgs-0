@@ -1,54 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.llama-index-vector-stores-google: migrate to finalAttrs
-Date: Fri, 11 Sep 2026 10:49:40 +0000
-Message-ID: <562240.patch.63bbe6db2fa9@nixpkgs.nixlore.dev>
-In-Reply-To: <562240@nixpkgs.nixlore.dev>
-References: <562240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kernel updates for 2026-09-11
+Date: Fri, 11 Sep 2026 10:50:07 +0000
+Message-ID: <562241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562240/commits/63bbe6db2fa985d3b0d5cd67c5cfcd1d24e21aac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562241
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../llama-index-vector-stores-google/default.nix       | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix b/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
-index 2ba4858c6cf6..abccba8819c3 100644
---- a/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
-+++ b/pkgs/development/python-modules/llama-index-vector-stores-google/default.nix
-@@ -7,22 +7,20 @@
-   hatchling,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "llama-index-vector-stores-google";
-   version = "0.6.0";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "llama_index_vector_stores_google";
--    inherit version;
-+    inherit (finalAttrs) version;
-     hash = "sha256-bGxsNAE6tC0bOLfjzn3kY1Se17yh6c7jjk/sgyMPdck=";
-   };
- 
-   pythonRelaxDeps = [ "google-generativeai" ];
- 
--  build-system = [
--    hatchling
--  ];
-+  build-system = [ hatchling ];
- 
-   dependencies = [
-     google-generativeai
-@@ -37,4 +35,4 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ fab ];
-   };
--}
-+})
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562241
+base-commit: aecf2cbe33cab5ab8afe00b17de2e35144a09d7f
