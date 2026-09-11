@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unrar: 7.2.7 -> 7.3.1
-Date: Fri, 11 Sep 2026 01:06:51 +0000
-Message-ID: <562059.patch.53b5283c88d5@nixpkgs.nixlore.dev>
-In-Reply-To: <562059@nixpkgs.nixlore.dev>
-References: <562059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.88.3 -> 2.90.0
+Date: Fri, 11 Sep 2026 01:08:11 +0000
+Message-ID: <562056.r5173969202@nixpkgs.nixlore.dev>
+In-Reply-To: <562056@nixpkgs.nixlore.dev>
+References: <562056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562059/commits/53b5283c88d569f2b4ae894db258d7ab855f943e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562056#pullrequestreview-5173969202
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/un/unrar/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/un/unrar/package.nix b/pkgs/by-name/un/unrar/package.nix
-index 8023aefa4ae7..40761df48523 100644
---- a/pkgs/by-name/un/unrar/package.nix
-+++ b/pkgs/by-name/un/unrar/package.nix
-@@ -6,12 +6,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unrar";
--  version = "7.2.7";
-+  version = "7.3.1";
- 
-   src = fetchzip {
-     url = "https://www.rarlab.com/rar/unrarsrc-${finalAttrs.version}.tar.gz";
-     stripRoot = false;
--    hash = "sha256-X0MOIbsIL5iczClCLSj8UX0ofLHBu1Asap4EKKbLVnw=";
-+    hash = "sha256-w95Jcz/mT6acO1nfXKG82Z/sYuwGg26QK05KeOSBjM4=";
-   };
- 
-   sourceRoot = finalAttrs.src.name;
+The PR's base branch is set to `master`, but this PR causes 25303 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
