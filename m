@@ -1,33 +1,31 @@
-From: "Ag1O1" <Ag1O1@users.noreply.github.com>
+From: "Amr Hamdi" <77435073+Ag1O1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tlp: fix small typo
-Date: Fri, 11 Sep 2026 19:37:27 +0000
-Message-ID: <562376@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tlp: fix small typo
+Date: Fri, 11 Sep 2026 19:37:28 +0000
+Message-ID: <562376.patch.f4a01482fa55@nixpkgs.nixlore.dev>
+In-Reply-To: <562376@nixpkgs.nixlore.dev>
+References: <562376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562376/commits/f4a01482fa55978c208127a4d971b7da1ab22fa7
 X-GitHub-Login: Ag1O1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562376
-base-commit: cada2b193eef6f523fda3d4cf9057503b6e65811
+ nixos/modules/services/hardware/tlp.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/hardware/tlp.nix b/nixos/modules/services/hardware/tlp.nix
+index 58d6a4f8e569..faf4d18b503e 100644
+--- a/nixos/modules/services/hardware/tlp.nix
++++ b/nixos/modules/services/hardware/tlp.nix
+@@ -27,7 +27,7 @@ in
+       };
+ 
+       pd = {
+-        enable = lib.mkEnableOption "the power-rofiles-daemon like DBus interface for TLP";
++        enable = lib.mkEnableOption "the power-profiles-daemon like DBus interface for TLP";
+ 
+         package = lib.mkPackageOption pkgs "tlp-pd" { };
+       };
