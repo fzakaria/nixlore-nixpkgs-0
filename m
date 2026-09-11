@@ -1,22 +1,30 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] {_7zz,_7zip-zstd}/setup-hook.sh: don't extract alternate streams; allow safe parent symlinks; _7zip-zstd: install 7z.so on darwin
-Date: Fri, 11 Sep 2026 14:22:56 +0000
-Message-ID: <562093.c5635889177@nixpkgs.nixlore.dev>
-In-Reply-To: <562093@nixpkgs.nixlore.dev>
-References: <562093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2026-06-26 -> 0-unstable-2026-09-03
+Date: Fri, 11 Sep 2026 14:23:32 +0000
+Message-ID: <562224.c5635900464@nixpkgs.nixlore.dev>
+In-Reply-To: <562224@nixpkgs.nixlore.dev>
+References: <562224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093#issuecomment-5635889177
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562224#issuecomment-5635900464
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Created relevant issues for all the broken packages:
+@jansol wants to merge this PR.
 
-* #562302 (indirect dep of `voicevox`)
-* #562303
-* #562305
-* #562307
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jansol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jansol is a maintainer of all touched packages on the master branch.
 
-IMO `jprofiler` can be fixed here directly. `isle-portable` I can't test since it's a paid product.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
