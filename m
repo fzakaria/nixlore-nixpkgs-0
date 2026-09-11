@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kde-modernclock: init at 0.2.0-unstable-2024-03-07
-Date: Fri, 11 Sep 2026 08:24:19 +0000
-Message-ID: <556913.merged.1789115059@nixpkgs.nixlore.dev>
-In-Reply-To: <556913@nixpkgs.nixlore.dev>
-References: <556913@nixpkgs.nixlore.dev>
+Subject: Re: nixos/etc: All null bytes for regular files in etc overlay
+Date: Fri, 11 Sep 2026 11:51:32 +0000
+Message-ID: <556559.c5634003294@nixpkgs.nixlore.dev>
+In-Reply-To: <556559@nixpkgs.nixlore.dev>
+References: <556559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556913
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556559#issuecomment-5634003294
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 336dc2bd997ad833ba8bd7892fda8eec8a24f048.
+The metadata image only includes the metadata. The actual files are stored in the basedir. Just mounting the metadata image then of course means that you won't be able to access these files. Have you tried running an actual system? You'd see that you can access the files. We have tests that prove this. Closing this. 
+
+If you find a bug with a running system, of course feel free to open a new issue.
