@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] [Backport release-26.05] telegram-desktop (and forks): 6.8.1 -> 7.1.5
-Date: Fri, 11 Sep 2026 03:02:47 +0000
-Message-ID: <543925.merged.1789095767@nixpkgs.nixlore.dev>
-In-Reply-To: <543925@nixpkgs.nixlore.dev>
-References: <543925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantor: fix dependencies
+Date: Fri, 11 Sep 2026 06:13:28 +0000
+Message-ID: <544033.rc3986402583@nixpkgs.nixlore.dev>
+In-Reply-To: <544033.patch.d1e64daf7486@nixpkgs.nixlore.dev>
+References: <544033@nixpkgs.nixlore.dev> <544033.patch.d1e64daf7486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543925
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544033#discussion_r3986402583
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 1b6da2e06d246685a0b02e1d264d6359507d0750.
+> diff --git a/pkgs/kde/gear/cantor/default.nix b/pkgs/kde/gear/cantor/default.nix
+
+I still don't understand why this is necessary or what is happening here. I can poke around myself, I guess, but not right now.
