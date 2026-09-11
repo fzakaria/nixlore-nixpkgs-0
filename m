@@ -1,29 +1,49 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ictree: add license
-Date: Fri, 11 Sep 2026 02:45:04 +0000
-Message-ID: <562096.patch.2387374facf4@nixpkgs.nixlore.dev>
-In-Reply-To: <562096@nixpkgs.nixlore.dev>
-References: <562096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hickory-dns: 0.26.2 -> 0.26.3
+Date: Fri, 11 Sep 2026 02:45:20 +0000
+Message-ID: <562097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562096/commits/2387374facf4aa4377e0ac6f0e6d71a2a7e207a2
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562097
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ic/ictree/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changelog: https://github.com/hickory-dns/hickory-dns/releases/tag/v0.26.3
 
-diff --git a/pkgs/by-name/ic/ictree/package.nix b/pkgs/by-name/ic/ictree/package.nix
-index e90343b300e1..0fa8ff350254 100644
---- a/pkgs/by-name/ic/ictree/package.nix
-+++ b/pkgs/by-name/ic/ictree/package.nix
-@@ -24,5 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
-     mainProgram = "ictree";
-+    license = lib.licenses.gpl3Plus;
-   };
- })
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562097
+base-commit: 9ed84be80cd555e0db64b9163cd63e9356c4301e
