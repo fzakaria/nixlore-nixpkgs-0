@@ -1,101 +1,58 @@
-From: "misperception" <misperception@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: celeste
-Date: Fri, 11 Sep 2026 18:20:01 +0000
-Message-ID: <562359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium-hsts-preload-list: 153.0.7990.1 -> 155.0.8053.3
+Date: Fri, 11 Sep 2026 18:21:06 +0000
+Message-ID: <562355.c5638882154@nixpkgs.nixlore.dev>
+In-Reply-To: <562355@nixpkgs.nixlore.dev>
+References: <562355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562359
-X-GitHub-Login: misperception
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562355#issuecomment-5638882154
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## :white_check_mark: `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-### Steps to reproduce
+Command: `nixpkgs-review pr 562355`
+Commit: [`552d4b254316b9aa0ac605a91b389f310ed132dd`](https://github.com/NixOS/nixpkgs/commit/552d4b254316b9aa0ac605a91b389f310ed132dd) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/552d4b254316b9aa0ac605a91b389f310ed132dd..pull/562355/head))
+Merge: [`3128ab9884c48c5b490a74bccd01dad7826b1e08`](https://github.com/NixOS/nixpkgs/commit/3128ab9884c48c5b490a74bccd01dad7826b1e08)
 
-1. Attempt to build package
-2. See build error
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/344808937
-
-### Relevant log output
-
-```console
-error: attributes starting with `rustc` are reserved for use by the `rustc` compiler
-  --> /build/celeste-0.8.3-vendor/source-registry-0/rustix-0.37.27/src/backend/linux_raw/io/errno.rs:28:25
-   |
-28 | #[cfg_attr(rustc_attrs, rustc_layout_scalar_valid_range_start(0xf001))]
-   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-error: attributes starting with `rustc` are reserved for use by the `rustc` compiler
-  --> /build/celeste-0.8.3-vendor/source-registry-0/rustix-0.37.27/src/backend/linux_raw/io/errno.rs:29:25
-   |
-29 | #[cfg_attr(rustc_attrs, rustc_layout_scalar_valid_range_end(0xffff))]
-   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-error: cannot find attribute `rustc_layout_scalar_valid_range_start` in this scope
-  --> /build/celeste-0.8.3-vendor/source-registry-0/rustix-0.37.27/src/backend/linux_raw/io/errno.rs:28:25
-   |
-28 | #[cfg_attr(rustc_attrs, rustc_layout_scalar_valid_range_start(0xf001))]
-   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-error: cannot find attribute `rustc_layout_scalar_valid_range_end` in this scope
-  --> /build/celeste-0.8.3-vendor/source-registry-0/rustix-0.37.27/src/backend/linux_raw/io/errno.rs:29:25
-   |
-29 | #[cfg_attr(rustc_attrs, rustc_layout_scalar_valid_range_end(0xffff))]
-   |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-   Compiling tinyvec v1.6.0
-error: could not compile `rustix` (lib) due to 4 previous errors
-warning: build failed, waiting for other jobs to finish...
-error: recipe `build` failed on line 4 with exit code 101
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
- - host os: `Linux 6.18.49, NixOS, 26.11 (Zokor), 26.11.20260905.c043004`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/igrbwnqkyn9z88d3kvwhgfrwh6firl0w-source`
-
-### Notify maintainers
-
-@dotlambda
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/34631769472/attempts/1
 
 ---
+### `x86_64-linux`
+:fast_forward: 1 package marked as broken and skipped:
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+- ladybird
+:white_check_mark: 3 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- chromium-hsts-preload-list
+- libhsts
+- wget2
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/562359
+### `aarch64-linux`
+:fast_forward: 1 package marked as broken and skipped:
+
+- ladybird
+:white_check_mark: 3 packages built:
+
+- chromium-hsts-preload-list
+- libhsts
+- wget2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 3 packages built:
+
+- chromium-hsts-preload-list
+- libhsts
+- wget2
