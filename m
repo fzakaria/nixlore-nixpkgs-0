@@ -1,15 +1,17 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "drew-council" <drew-council@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/nextcloud: add further default settings
-Date: Fri, 11 Sep 2026 17:14:02 +0000
-Message-ID: <552421.c5638022429@nixpkgs.nixlore.dev>
-In-Reply-To: <552421@nixpkgs.nixlore.dev>
-References: <552421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf-language-server: 0.1.4 -> 0.1.8
+Date: Fri, 11 Sep 2026 17:56:01 +0000
+Message-ID: <552063.r5181923031@nixpkgs.nixlore.dev>
+In-Reply-To: <552063@nixpkgs.nixlore.dev>
+References: <552063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552421#issuecomment-5638022429
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552063#pullrequestreview-5181923031
+X-GitHub-Login: drew-council
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still stand by what I said before. Admins need to explicitly decide on these issues until the upstream sets a default.
+Approved.
+
+Reviewed-by: drew-council <drew-council@users.noreply.github.com>
