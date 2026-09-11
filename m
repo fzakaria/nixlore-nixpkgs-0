@@ -1,12 +1,12 @@
 From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fake-nss: add license
-Date: Fri, 11 Sep 2026 15:03:16 +0000
-Message-ID: <562081.r5180182159@nixpkgs.nixlore.dev>
-In-Reply-To: <562081@nixpkgs.nixlore.dev>
-References: <562081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-info: add license
+Date: Fri, 11 Sep 2026 15:03:52 +0000
+Message-ID: <562071.r5180187727@nixpkgs.nixlore.dev>
+In-Reply-To: <562071@nixpkgs.nixlore.dev>
+References: <562071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562081#pullrequestreview-5180182159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562071#pullrequestreview-5180187727
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
