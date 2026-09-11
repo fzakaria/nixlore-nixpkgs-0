@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.databricks-sdk: 0.133.0 -> 0.138.0
-Date: Fri, 11 Sep 2026 08:15:10 +0000
-Message-ID: <562157.r5176377282@nixpkgs.nixlore.dev>
-In-Reply-To: <562157@nixpkgs.nixlore.dev>
-References: <562157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] gitlab: 19.3.1 -> 19.3.2
+Date: Fri, 11 Sep 2026 08:18:32 +0000
+Message-ID: <562181.r5176409711@nixpkgs.nixlore.dev>
+In-Reply-To: <562181@nixpkgs.nixlore.dev>
+References: <562181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562157#pullrequestreview-5176377282
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562181#pullrequestreview-5176409711
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
