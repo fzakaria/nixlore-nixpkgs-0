@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "colin-small" <colin-small@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant-custom-components.homematicip_local: 2.11.0 -> 2.11.1
-Date: Fri, 11 Sep 2026 17:31:12 +0000
-Message-ID: <561997.merged.1789147872@nixpkgs.nixlore.dev>
-In-Reply-To: <561997@nixpkgs.nixlore.dev>
-References: <561997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
+Date: Fri, 11 Sep 2026 17:49:47 +0000
+Message-ID: <562003.c5638528032@nixpkgs.nixlore.dev>
+In-Reply-To: <562003@nixpkgs.nixlore.dev>
+References: <562003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561997
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#issuecomment-5638528032
+X-GitHub-Login: colin-small
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7211ad5d0389af7a4ed41771e3e5be2c2a09a54f.
+The overlay finished compiling and so far so good on 1.8.0 on my laptop.
+
+It is running so much smoother than 1.6.0 on my older Dell XPS 15 9560 with pascal nvidia and intel hybrid graphics. Big improvement!
