@@ -1,17 +1,15 @@
-From: "t-monaghan" <t-monaghan@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sesh: 2.28.0 -> 2.29.0
-Date: Fri, 11 Sep 2026 04:45:18 +0000
-Message-ID: <560098.c5629611218@nixpkgs.nixlore.dev>
-In-Reply-To: <560098@nixpkgs.nixlore.dev>
-References: <560098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging-26.05] pcre2: 10.46 -> 10.48
+Date: Fri, 11 Sep 2026 06:19:08 +0000
+Message-ID: <560233.merged.1789107548@nixpkgs.nixlore.dev>
+In-Reply-To: <560233@nixpkgs.nixlore.dev>
+References: <560233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560098#issuecomment-5629611218
-X-GitHub-Login: t-monaghan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560233
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a little strange, the only option is to give it some time I guess.
-
-It's expected behaviour, if you look in the requirements for the auto merge bot you'll notice we require a committer's approval for this change
+Merged into staging-26.05 as 7cc95f7b241c965f430b079808d9d5c01da3cb11.
