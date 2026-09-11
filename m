@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeipmi: 1.6.18 -> 1.6.19
-Date: Fri, 11 Sep 2026 04:49:24 +0000
-Message-ID: <557693.c5629640634@nixpkgs.nixlore.dev>
-In-Reply-To: <557693@nixpkgs.nixlore.dev>
-References: <557693@nixpkgs.nixlore.dev>
+Subject: Re: nixos/cosmic-greeterr: `XDG_SESSION_TYPE` set to `tty` if using autologin
+Date: Fri, 11 Sep 2026 05:50:36 +0000
+Message-ID: <557915.c5630106061@nixpkgs.nixlore.dev>
+In-Reply-To: <557915@nixpkgs.nixlore.dev>
+References: <557915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557693#issuecomment-5629640634
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/557915#issuecomment-5630106061
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the substitution is not necessary in the newest version. I removed it.
+This is one of those pesky environment variable issue involving a mix of bash and systemd. I'll look into this soon-ish™️.
