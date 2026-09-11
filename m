@@ -1,27 +1,38 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/cuda: document third-party pre-built CUDA binary cache
-Date: Fri, 11 Sep 2026 03:52:03 +0000
-Message-ID: <561684.rc3985769797@nixpkgs.nixlore.dev>
-In-Reply-To: <561684.rc3985747525@nixpkgs.nixlore.dev>
-References: <561684@nixpkgs.nixlore.dev> <561684.rc3985747525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] immich: 3.1.0 -> 3.2.0
+Date: Fri, 11 Sep 2026 03:53:51 +0000
+Message-ID: <561952.c5629193444@nixpkgs.nixlore.dev>
+In-Reply-To: <561952@nixpkgs.nixlore.dev>
+References: <561952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561684#discussion_r3985769797
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561952#issuecomment-5629193444
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/cuda.section.md b/doc/languages-frameworks/cuda.section.md
-> @@ -47,6 +47,27 @@ Certain CUDA capabilities are not targeted by default, including capabilities be
-> [...]
-> +
-> +Flox is [one of the providers](https://discourse.nixos.org/t/nix-flox-nvidia-opening-up-cuda-redistribution-on-nix/69189) that NVIDIA works with to redistribute CUDA libraries and runtime packages. Flox also distributes PyTorch, MAGMA, and other CUDA-enabled packages whose Nix store closures include proprietary NVIDIA software. This agreement allows Flox to publish pre-built store paths that are not normally available from `cache.nixos.org`.
-> +
-> +Flox builds the [release-cuda jobset](https://github.com/nixos/nixpkgs/blob/master/pkgs/top-level/release-cuda.nix) and pushes the store paths to its public binary cache.
-> +
-> +| | |
-> +| --- | --- |
-> +| Cache URL | `https://cache.flox.dev` |
+## `nixpkgs-review` result
 
-nix-community isn't supposed to be building and caching cuda anymore, CC @zowoq . The cuda team also has http://cache.nixos-cuda.org/ but it is not meant for public consumption and only supposed to be used for Nixpkgs development (the Nixpkgs CUDA team). At this time, cache.flox.dev is the only official cache that has NVIDIA's blessing to redistribute prebuilt nvidia packages to consumers.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561952 --additional-package immich.tests`
+Commit: `e13c7b1743a45611345c97b53aefd7baa0387729`
+
+---
+### `x86_64-linux`
+
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
+
+- vips_8_17
+
+  ✅ 2 tests built:
+
+- immich.tests.immich
+- immich.tests.immich-vectorchord-reindex
+
+  ✅ 3 packages built:
+
+- immich-cli
+- immich-machine-learning
+- immich
