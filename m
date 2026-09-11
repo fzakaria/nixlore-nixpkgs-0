@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/etc: All null bytes for regular files in etc overlay
-Date: Fri, 11 Sep 2026 11:51:32 +0000
-Message-ID: <556559.closed.1789127492@nixpkgs.nixlore.dev>
-In-Reply-To: <556559@nixpkgs.nixlore.dev>
-References: <556559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
+Date: Fri, 11 Sep 2026 19:15:31 +0000
+Message-ID: <556957.c5639473382@nixpkgs.nixlore.dev>
+In-Reply-To: <556957@nixpkgs.nixlore.dev>
+References: <556957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556559
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#issuecomment-5639473382
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3316
