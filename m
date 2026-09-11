@@ -1,42 +1,51 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/15] _7zip-zstd: install 7z.so on darwin
+Subject: [PATCH 0/1] hydra-ant-logger: mark unfree due to no license
 Date: Fri, 11 Sep 2026 02:40:56 +0000
-Message-ID: <562093.patch.5fdf44a457eb@nixpkgs.nixlore.dev>
-In-Reply-To: <562093@nixpkgs.nixlore.dev>
-References: <562093@nixpkgs.nixlore.dev>
+Message-ID: <562094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093/commits/5fdf44a457eb2c9ff56515a278a5798d9de0adc8
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562094
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On darwin, 7z fails with:
+Well this is awkward... @rbvermaa do you mind stating a license here so that this doesn't have to get merged?
 
-    Codec Load Error: .../lib/7zip/7z.so : errno=2 : No such file or directory
+Part of #43716.
 
-7z is a frontend that dlopens its archive module from 7z.so. Upstream
-names that module 7z.so on all Unix platforms, including darwin.
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/_7/_7zip-zstd/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/_7/_7zip-zstd/package.nix b/pkgs/by-name/_7/_7zip-zstd/package.nix
-index 90af4468662d..e84cc739cc27 100644
---- a/pkgs/by-name/_7/_7zip-zstd/package.nix
-+++ b/pkgs/by-name/_7/_7zip-zstd/package.nix
-@@ -119,11 +119,12 @@ stdenv.mkDerivation (finalAttrs: {
-     ''
-       runHook preInstall
- 
-+      # Upstream always names this module 7z.so on Unix, including Darwin.
-       install -Dt "$out/${if isWindows then "bin" else "lib"}/7zip" \
-         CPP/7zip/Bundles/Alone/b/*/7za${extensions.executable} \
-         CPP/7zip/Bundles/Alone2/b/*/7zz${extensions.executable} \
-         CPP/7zip/Bundles/Alone7z/b/*/7zr${extensions.executable} \
--        CPP/7zip/Bundles/Format7zF/b/*/7z${extensions.sharedLibrary} \
-+        CPP/7zip/Bundles/Format7zF/b/*/7z${if isWindows then extensions.sharedLibrary else ".so"} \
-         CPP/7zip/UI/Console/b/*/7z${extensions.executable}
-       install -D CPP/7zip/Bundles/SFXCon/b/*/7zCon${extensions.executable} "$out/lib/7zip/7zCon.sfx"
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/562094
+base-commit: 9ed84be80cd555e0db64b9163cd63e9356c4301e
