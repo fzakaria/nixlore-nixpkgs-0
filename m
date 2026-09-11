@@ -1,21 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qmplay2: 26.06.27 -> 26.08.02
-Date: Thu, 10 Sep 2026 23:16:56 +0000
-Message-ID: <548515.rc3984329694@nixpkgs.nixlore.dev>
-In-Reply-To: <548515.rc3789705703@nixpkgs.nixlore.dev>
-References: <548515@nixpkgs.nixlore.dev> <548515.rc3789705703@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/lk-jwt-service:_update_configuration_opti?= =?utf-8?q?ons_to_align_with_upst=E2=80=A6?=
+Date: Fri, 11 Sep 2026 16:23:12 +0000
+Message-ID: <548367.c5637435629@nixpkgs.nixlore.dev>
+In-Reply-To: <548367@nixpkgs.nixlore.dev>
+References: <548367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548515#discussion_r3984329694
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548367#issuecomment-5637435629
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qm/qmplay2/sources.nix b/pkgs/by-name/qm/qmplay2/sources.nix
-> @@ -21,13 +21,13 @@
->      let
->        self = {
->          pname = "vulkan-headers";
+> Marking this PR as a draft for now, as I'm sure there will be more suggested changes.
+> 
+> My main goal is to get a _working_ Element Call on [Tuwunel](https://matrix-construct.github.io/tuwunel/calls/matrix_rtc.html).
 
-I would highly prefer using our package for the vulkan headers.
+There hasn't been any further objections so I imagine it can be undrafted (also tbh if you could update this to 0.7.0 which released yesterday at the same time that would be fantastic)
+
+Also might be a bit out of scope but for the livekit module itself (not lk-jwt-service), doesn't have
+```
+systemd.services.livekit = {
+  requires = [
+    "redis-livekit.service"
+  ];
+  after = [
+    "redis-livekit.service"
+  ];
+};
+```
+so might be useful to add that to prevent a startup race too :p
