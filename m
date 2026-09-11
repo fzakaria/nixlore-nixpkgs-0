@@ -1,29 +1,16 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "florian-sanders-cc" <florian-sanders-cc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: 159.3 -> 160.4
-Date: Fri, 11 Sep 2026 14:30:01 +0000
-Message-ID: <562180.c5635984388@nixpkgs.nixlore.dev>
-In-Reply-To: <562180@nixpkgs.nixlore.dev>
-References: <562180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clever-tools: 4.11.0 -> 5.0.0
+Date: Fri, 11 Sep 2026 14:34:05 +0000
+Message-ID: <562282.c5636037228@nixpkgs.nixlore.dev>
+In-Reply-To: <562282@nixpkgs.nixlore.dev>
+References: <562282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562180#issuecomment-5635984388
-X-GitHub-Login: indium114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562282#issuecomment-5636037228
+X-GitHub-Login: florian-sanders-cc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 562180`
-Commit: `0c40185938c40af1d442214aebc6469a964c3404`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- mindustry
-- mindustry-server
-- mindustry-wayland
+Closing, this one release has a breaking change, we need to bump the Nodejs version used.
+I'll create a PR manually for this version.
