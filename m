@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] birdnet-analyzer: init at 2.4.0-unstable-2026-06-12
-Date: Thu, 10 Sep 2026 21:05:21 +0000
-Message-ID: <520144.closed.1789074321@nixpkgs.nixlore.dev>
-In-Reply-To: <520144@nixpkgs.nixlore.dev>
-References: <520144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssimulacra2: fix linux intel build
+Date: Fri, 11 Sep 2026 10:07:18 +0000
+Message-ID: <520276.c5632862981@nixpkgs.nixlore.dev>
+In-Reply-To: <520276@nixpkgs.nixlore.dev>
+References: <520276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520144
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520276#issuecomment-5632862981
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This kind of override will be fragile over longer term, e.g.
+- [ ] it broken now https://hydra.nixos.org/build/345060850
+  as a part of PR https://github.com/NixOS/nixpkgs/pull/560469
