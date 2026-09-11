@@ -1,15 +1,35 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-server: 4.115.0 -> 4.134.0
-Date: Thu, 10 Sep 2026 22:34:10 +0000
-Message-ID: <556473.merged.1789079650@nixpkgs.nixlore.dev>
-In-Reply-To: <556473@nixpkgs.nixlore.dev>
-References: <556473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OVMF: fix build for -none-elf targets
+Date: Fri, 11 Sep 2026 03:42:06 +0000
+Message-ID: <556454.c5629107787@nixpkgs.nixlore.dev>
+In-Reply-To: <556454@nixpkgs.nixlore.dev>
+References: <556454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556473
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556454#issuecomment-5629107787
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6fd94eecd0dfbdd2336e64f8ed37be2055f2b6f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 556454 --additional-package OVMF.tests`
+Commit: `ff13100ada938dcaf76abe4c00da4bb607c04112`
+
+---
+### `aarch64-linux`
+
+  ✅ 2 tests built:
+
+- OVMF.tests.secureBoot-systemd-boot
+- OVMF.tests.basic-systemd-boot
+
+  ✅ 4 packages built:
+
+- OVMF
+- OVMFFull
+- goldboot
+- quickemu
