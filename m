@@ -1,15 +1,16 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.blockchain: init at 1.4.4
-Date: Fri, 11 Sep 2026 08:16:34 +0000
-Message-ID: <551002.merged.1789114594@nixpkgs.nixlore.dev>
-In-Reply-To: <551002@nixpkgs.nixlore.dev>
-References: <551002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: 0.14.6 -> 0.14.7
+Date: Fri, 11 Sep 2026 14:30:13 +0000
+Message-ID: <550907.c5635986918@nixpkgs.nixlore.dev>
+In-Reply-To: <550907@nixpkgs.nixlore.dev>
+References: <550907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551002
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550907#issuecomment-5635986918
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce4ea2495cb6bd992b9ce85469bd0471ecd6010b.
+Successfully created backport PR for `release-26.05`:
+- #562311
