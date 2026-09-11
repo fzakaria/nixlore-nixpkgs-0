@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "smissingham" <smissingham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_azurerm: 5.3.0 -> 5.5.0
-Date: Fri, 11 Sep 2026 07:00:15 +0000
-Message-ID: <562154.merged.1789110015@nixpkgs.nixlore.dev>
-In-Reply-To: <562154@nixpkgs.nixlore.dev>
-References: <562154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filen-desktop: 3.0.47 -> 3.0.53
+Date: Fri, 11 Sep 2026 07:03:25 +0000
+Message-ID: <562174.c5630748688@nixpkgs.nixlore.dev>
+In-Reply-To: <562174@nixpkgs.nixlore.dev>
+References: <562174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562154
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562174#issuecomment-5630748688
+X-GitHub-Login: smissingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d4bb58c3e73252fd0bfe74791ea7028b86fab9.
+@thedanangineer @rebizzz if you'd like to test updated version, pls do.
+
+Easiest option is from my nixpkgs fork:
+
+`nix run github:smissingham/nixpkgs/filen-desktop#filen-desktop`
