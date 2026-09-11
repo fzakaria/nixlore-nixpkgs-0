@@ -1,48 +1,62 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dexter: modernize
-Date: Fri, 11 Sep 2026 22:33:02 +0000
-Message-ID: <562412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dexter: modernize
+Date: Fri, 11 Sep 2026 22:33:03 +0000
+Message-ID: <562412.patch.78e582b99d3f@nixpkgs.nixlore.dev>
+In-Reply-To: <562412@nixpkgs.nixlore.dev>
+References: <562412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562412/commits/78e582b99d3f26d98b298210e41c4fcc66f0a2bf
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562412
-base-commit: ad6829d3cafb7f7163a92e7c6187fd84208402f4
+ pkgs/by-name/de/dexter/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/de/dexter/package.nix b/pkgs/by-name/de/dexter/package.nix
+index 80bb6459224f..4a32e875895f 100644
+--- a/pkgs/by-name/de/dexter/package.nix
++++ b/pkgs/by-name/de/dexter/package.nix
+@@ -4,12 +4,15 @@
+   installShellFiles,
+   lib,
+   stdenv,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule (finalAttrs: {
+   pname = "dexter";
+   version = "0.7.2";
+ 
++  __structuredAttrs = true;
++
+   src = fetchFromGitHub {
+     owner = "remoteoss";
+     repo = "dexter";
+@@ -22,7 +25,6 @@ buildGoModule (finalAttrs: {
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+@@ -37,10 +39,12 @@ buildGoModule (finalAttrs: {
+       --zsh <($out/bin/dexter completion zsh)
+   '';
+ 
+-  __structuredAttrs = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++  doInstallCheck = true;
+ 
+   meta = {
+-    description = "A fast, full-featured Elixir LSP optimized for large codebases";
++    description = "Fast, full-featured Elixir LSP optimized for large codebases";
+     homepage = "https://github.com/remoteoss/dexter";
+     changelog = "https://github.com/remoteoss/dexter/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     license = lib.licenses.mit;
