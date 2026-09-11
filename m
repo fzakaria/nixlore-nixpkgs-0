@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "tecosaur" <tecosaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: onnxruntime
-Date: Wed, 09 Sep 2026 13:52:29 +0000
-Message-ID: <547055.closed.1788961949@nixpkgs.nixlore.dev>
-In-Reply-To: <547055@nixpkgs.nixlore.dev>
-References: <547055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/dawarich: add environmentSecrets option; other misc env changes
+Date: Fri, 11 Sep 2026 05:55:02 +0000
+Message-ID: <546856.c5630139409@nixpkgs.nixlore.dev>
+In-Reply-To: <546856@nixpkgs.nixlore.dev>
+References: <546856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547055
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546856#issuecomment-5630139409
+X-GitHub-Login: tecosaur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@dasJ perhaps you might be willing to look at this since you approved the merging of Diogo's recent bump PR?
