@@ -1,17 +1,15 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvm-mos: init at 0-unstable-2026-04-23
-Date: Fri, 11 Sep 2026 08:04:17 +0000
-Message-ID: <541616.r5176294784@nixpkgs.nixlore.dev>
-In-Reply-To: <541616@nixpkgs.nixlore.dev>
-References: <541616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Merge coq-modules and rocq-modules derivations
+Date: Fri, 11 Sep 2026 10:08:50 +0000
+Message-ID: <541797.c5632880844@nixpkgs.nixlore.dev>
+In-Reply-To: <541797@nixpkgs.nixlore.dev>
+References: <541797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541616#pullrequestreview-5176294784
-X-GitHub-Login: c2fc2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541797#issuecomment-5632880844
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: c2fc2f <c2fc2f@users.noreply.github.com>
+Agreed. The best solution is probably to just remove the `coqPackages` / `rocqPackages` attribute in the corresponding attribute set.
