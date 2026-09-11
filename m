@@ -1,28 +1,17 @@
-From: "jaspermayone" <jaspermayone@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gh-teacher, gh-student: init at 1.47.0
-Date: Fri, 11 Sep 2026 15:06:08 +0000
-Message-ID: <561754.c5636474822@nixpkgs.nixlore.dev>
-In-Reply-To: <561754@nixpkgs.nixlore.dev>
-References: <561754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perf-linux: add license
+Date: Fri, 11 Sep 2026 15:06:25 +0000
+Message-ID: <562039.r5180215235@nixpkgs.nixlore.dev>
+In-Reply-To: <562039@nixpkgs.nixlore.dev>
+References: <562039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561754#issuecomment-5636474822
-X-GitHub-Login: jaspermayone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562039#pullrequestreview-5180215235
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561754`
-Commit: `ea75100a636cedbc73b761115fc7e3cdba864145`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- gh-student
-- gh-teacher
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
