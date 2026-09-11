@@ -1,58 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bambi: 0.20.0 -> 0.21.0
-Date: Fri, 11 Sep 2026 08:54:50 +0000
-Message-ID: <562217.patch.d5c2847358df@nixpkgs.nixlore.dev>
-In-Reply-To: <562217@nixpkgs.nixlore.dev>
-References: <562217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcitx5-areca: 4.0.3 -> 6.0.1
+Date: Fri, 11 Sep 2026 08:56:33 +0000
+Message-ID: <562201.c5631993456@nixpkgs.nixlore.dev>
+In-Reply-To: <562201@nixpkgs.nixlore.dev>
+References: <562201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562217/commits/d5c2847358df6c1d853e6d940401a54a59cda5b1
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562201#issuecomment-5631993456
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bambinos/bambi/compare/0.20.0...0.21.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/bambinos/bambi/releases/tag/0.21.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562201`
+Commit: [`24b59629f8d8afd87cd6d5aa234e2467d08dfbd1`](https://github.com/NixOS/nixpkgs/commit/24b59629f8d8afd87cd6d5aa234e2467d08dfbd1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/24b59629f8d8afd87cd6d5aa234e2467d08dfbd1..pull/562201/head))
+Merge: [`6fec70f3dae204c35769501fb900b320495debee`](https://github.com/NixOS/nixpkgs/commit/6fec70f3dae204c35769501fb900b320495debee)
+
+Triggered by @airone01 (21955960)
+Logs: https://github.com/airone01/nixpkgs-review-gha/actions/runs/34581343983/attempts/1
+
 ---
- pkgs/development/python-modules/bambi/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/development/python-modules/bambi/default.nix b/pkgs/development/python-modules/bambi/default.nix
-index 4111bab8b64e..77c26e40b298 100644
---- a/pkgs/development/python-modules/bambi/default.nix
-+++ b/pkgs/development/python-modules/bambi/default.nix
-@@ -22,13 +22,14 @@
-   # tests
-   blackjax,
-   numpyro,
-+  pytest-mock,
-   pytestCheckHook,
-   writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage (finalAttrs: {
-   pname = "bambi";
--  version = "0.20.0";
-+  version = "0.21.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -36,7 +37,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "bambinos";
-     repo = "bambi";
-     tag = finalAttrs.version;
--    hash = "sha256-eTqqcVP+ucQ2Sv9mTyMOUdmYYX0pkrsH76DGQKPGO0k=";
-+    hash = "sha256-1+NtsjGjVJLVqKD84IqpOoS2btON3hpHM2YI/pqmEN8=";
-   };
- 
-   build-system = [
-@@ -70,6 +71,7 @@ buildPythonPackage (finalAttrs: {
-     # bayeux-ml
-     blackjax
-     numpyro
-+    pytest-mock
-     pytestCheckHook
-     writableTmpDirAsHomeHook
-   ];
+- fcitx5-areca
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fcitx5-areca
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
