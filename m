@@ -1,42 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lazysql: 0.5.6 -> 0.5.7
-Date: Fri, 11 Sep 2026 20:06:33 +0000
-Message-ID: <562383.patch.c2afa415459b@nixpkgs.nixlore.dev>
-In-Reply-To: <562383@nixpkgs.nixlore.dev>
-References: <562383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.165.0 -> 0.166.0
+Date: Fri, 11 Sep 2026 20:12:25 +0000
+Message-ID: <562382.c5640076809@nixpkgs.nixlore.dev>
+In-Reply-To: <562382@nixpkgs.nixlore.dev>
+References: <562382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562383/commits/c2afa415459b3ddb2d9afea64f0cb7acf334fcb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562382#issuecomment-5640076809
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lazysql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/la/lazysql/package.nix b/pkgs/by-name/la/lazysql/package.nix
-index 53c31adf69ae..b27867a4a1d2 100644
---- a/pkgs/by-name/la/lazysql/package.nix
-+++ b/pkgs/by-name/la/lazysql/package.nix
-@@ -11,16 +11,16 @@
- 
- buildGoModule rec {
-   pname = "lazysql";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "jorgerojas26";
-     repo = "lazysql";
-     rev = "v${version}";
--    hash = "sha256-PWmLJ7Sjt68aYqjGhkQ2ZMU7O2Qer2ECocBQPWL8rNk=";
-+    hash = "sha256-5JGSpA4tAV6/f9y58PfjGOamxRYyCKKZXecRzpvq4E0=";
-   };
- 
--  vendorHash = "sha256-FbAt/HsjoxqAKWQqqWN2xuyyTG2Ic4DcyEU4O0rjpQE=";
-+  vendorHash = "sha256-FyvPTqvlNtU3Yud5Pq9CRLG0xg4LIXb9CDEBvigGow8=";
- 
-   ldflags = [
-     "-X main.version=${version}"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562382`
+Commit: [`d6e59aa07825f74c9e31d119993676d7c552315f`](https://github.com/NixOS/nixpkgs/commit/d6e59aa07825f74c9e31d119993676d7c552315f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d6e59aa07825f74c9e31d119993676d7c552315f..pull/562382/head))
+Merge: [`960ee495025fec90b4b09ed36df8631931b66fb4`](https://github.com/NixOS/nixpkgs/commit/960ee495025fec90b4b09ed36df8631931b66fb4)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34642327822/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- blowfish-tools
+- hugo
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- blowfish-tools
+- hugo
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 2 packages failed to build:
+
+- blowfish-tools
+- hugo
