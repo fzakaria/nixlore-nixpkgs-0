@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qlcplus: 4.14.4 -> 5.2.2
-Date: Fri, 11 Sep 2026 06:45:12 +0000
-Message-ID: <553412.c5630578534@nixpkgs.nixlore.dev>
-In-Reply-To: <553412@nixpkgs.nixlore.dev>
-References: <553412@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_CloudCompare_2.13.2_=E2=86=92_master?=
+Date: Fri, 11 Sep 2026 11:50:13 +0000
+Message-ID: <553490.closed.1789127413@nixpkgs.nixlore.dev>
+In-Reply-To: <553490@nixpkgs.nixlore.dev>
+References: <553490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553412#issuecomment-5630578534
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553490
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7546
+Closed.
