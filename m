@@ -1,15 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glib: 2.88.3 -> 2.90.0
-Date: Fri, 11 Sep 2026 01:18:11 +0000
-Message-ID: <562056.c5627925501@nixpkgs.nixlore.dev>
-In-Reply-To: <562056@nixpkgs.nixlore.dev>
-References: <562056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saucectl: modernize, fix darwin build
+Date: Fri, 11 Sep 2026 01:19:34 +0000
+Message-ID: <562062.c5627936634@nixpkgs.nixlore.dev>
+In-Reply-To: <562062@nixpkgs.nixlore.dev>
+References: <562062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562056#issuecomment-5627925501
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562062#issuecomment-5627936634
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, we're currently on 51.rc but we'll update to 51.0 once that releases, see https://release.gnome.org/calendar/. And glib 2.90.0 should be part of that as it's the latest stable release.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562062`
+Commit: `7ba62d8b15422246861eafe8e7fa48e40c18f913`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- saucectl
