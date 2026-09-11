@@ -1,39 +1,51 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mph-2b-damase: mark unfree due to no license
-Date: Fri, 11 Sep 2026 05:18:19 +0000
-Message-ID: <562147.patch.13eed868a44f@nixpkgs.nixlore.dev>
-In-Reply-To: <562147@nixpkgs.nixlore.dev>
-References: <562147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] util-linux: do not run unnecessary autoreconf
+Date: Fri, 11 Sep 2026 05:21:24 +0000
+Message-ID: <562148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562147/commits/13eed868a44f9262e7aea3b21eec9978cfcc8fe8
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562148
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mph_2b_damase/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+since #402852 (and made unconditional in #429560), we run autoreconf for util-linux. this is because we needed to patch configure.ac. this is no longer the case, as the patch for which we did this was accepted upstream and we've had it since v2.42: https://lore.kernel.org/util-linux/20250501075806.88759-1-hi@alyssa.is/. accordingly, we can now remove this.
 
-diff --git a/pkgs/by-name/mp/mph_2b_damase/package.nix b/pkgs/by-name/mp/mph_2b_damase/package.nix
-index 07601746979a..66211ab719da 100644
---- a/pkgs/by-name/mp/mph_2b_damase/package.nix
-+++ b/pkgs/by-name/mp/mph_2b_damase/package.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenvNoCC,
-   fetchzip,
-   installFonts,
-@@ -15,5 +16,9 @@ stdenvNoCC.mkDerivation {
- 
-   nativeBuildInputs = [ installFonts ];
- 
--  meta = { };
-+  meta = {
-+    # Some other repositories list it as Public Domain; couldn't find evidence for this
-+    license = lib.licenses.unfree;
-+    homepage = "https://www.wazu.jp/gallery/views/View_MPH2BDamase.html";
-+  };
- }
+if we still want to autoreconf for some reason, despite it not being needed, we should at least unpin automake116x, as we have no reason to require an old automake anymore.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562148
+base-commit: 86b171da65ed22dccd71f0bccc021270d9029ea7
