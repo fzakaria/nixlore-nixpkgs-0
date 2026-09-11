@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul-template: 0.42.1 -> 0.43.0
-Date: Fri, 11 Sep 2026 18:59:20 +0000
-Message-ID: <562077.merged.1789153160@nixpkgs.nixlore.dev>
-In-Reply-To: <562077@nixpkgs.nixlore.dev>
-References: <562077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeno: 2.0.26 -> 2.0.27
+Date: Fri, 11 Sep 2026 19:01:15 +0000
+Message-ID: <562266.r5182462951@nixpkgs.nixlore.dev>
+In-Reply-To: <562266@nixpkgs.nixlore.dev>
+References: <562266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562266#pullrequestreview-5182462951
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 202ccb2456fb08e4f855ab92e71034888126a55f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
