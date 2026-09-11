@@ -1,44 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "nolith" <nolith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] immich: 3.1.0 -> 3.2.0
-Date: Fri, 11 Sep 2026 08:45:16 +0000
-Message-ID: <561952.r5176637040@nixpkgs.nixlore.dev>
-In-Reply-To: <561952@nixpkgs.nixlore.dev>
-References: <561952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust/hooks: remap build dir to /build on Darwin
+Date: Fri, 11 Sep 2026 08:49:58 +0000
+Message-ID: <561970.c5631902039@nixpkgs.nixlore.dev>
+In-Reply-To: <561970@nixpkgs.nixlore.dev>
+References: <561970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561952#pullrequestreview-5176637040
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561970#issuecomment-5631902039
+X-GitHub-Login: nolith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I think I've done as much as I can for now, updated about reproducibility via `nixpkgs-review` for darwin are in the description.
 
-Code changes LGTM
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561952 --tests`
-Commit: `e13c7b1743a45611345c97b53aefd7baa0387729`
-
----
-### `x86_64-linux`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- vips_8_17
-
-  ✅ 2 tests built:
-
-- immich.tests.immich (immich-machine-learning.tests.immich)
-- immich.tests.immich-vectorchord-reindex
-
-  ✅ 3 packages built:
-
-- immich-cli
-- immich-machine-learning
-- immich
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+I'm waiting for my x86_64-linux machine to complete the same build and I will report on that before removing the draft status.
