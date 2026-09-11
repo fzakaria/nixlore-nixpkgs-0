@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib.types.nullOr: implement v2 check & merge
-Date: Thu, 10 Sep 2026 22:29:43 +0000
-Message-ID: <525519.c5626298333@nixpkgs.nixlore.dev>
+Date: Fri, 11 Sep 2026 05:33:50 +0000
+Message-ID: <525519.c5629976220@nixpkgs.nixlore.dev>
 In-Reply-To: <525519@nixpkgs.nixlore.dev>
 References: <525519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525519#issuecomment-5626298333
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/525519#issuecomment-5629976220
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any objections to getting this merged?
+> Any objections to getting this merged?
+
+No objections. I see @roberth s comment still open is that resolved by the large performance exploration?
