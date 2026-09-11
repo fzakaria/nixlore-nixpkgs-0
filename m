@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uharfbuzz: 0.53.2 -> 0.56.1
-Date: Fri, 11 Sep 2026 01:18:16 +0000
-Message-ID: <562054.reopened.1789089496@nixpkgs.nixlore.dev>
-In-Reply-To: <562054@nixpkgs.nixlore.dev>
-References: <562054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.*: 2026.2 patch release updates
+Date: Fri, 11 Sep 2026 01:18:36 +0000
+Message-ID: <561966.c5627929134@nixpkgs.nixlore.dev>
+In-Reply-To: <561966@nixpkgs.nixlore.dev>
+References: <561966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562054
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561966#issuecomment-5627929134
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Please do not modify the PR template, it is there for a reason. Make sure you carefully review the guidelines that are listed.
