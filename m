@@ -1,49 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 2.0.3 -> 2.0.4
-Date: Fri, 11 Sep 2026 10:20:31 +0000
-Message-ID: <562234.patch.bf546038f89a@nixpkgs.nixlore.dev>
-In-Reply-To: <562234@nixpkgs.nixlore.dev>
-References: <562234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renpy: 8.5.3.26051504-unstable-2026-05-17 -> 8.5.3.26051504
+Date: Fri, 11 Sep 2026 10:23:19 +0000
+Message-ID: <562231.closed.1789122199@nixpkgs.nixlore.dev>
+In-Reply-To: <562231@nixpkgs.nixlore.dev>
+References: <562231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562234/commits/bf546038f89a0116b479f629f160422b9af06a06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562231
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/consul/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/co/consul/package.nix b/pkgs/by-name/co/consul/package.nix
-index 2e206cf48ab5..9150f840b55d 100644
---- a/pkgs/by-name/co/consul/package.nix
-+++ b/pkgs/by-name/co/consul/package.nix
-@@ -8,7 +8,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-   # vendored. See
-@@ -22,7 +22,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = "consul";
-     tag = "v${version}";
--    hash = "sha256-VhjTMHfsbo9MFw/YkQ3AGcxEIM2Cq4LoTbDI6se0xHY=";
-+    hash = "sha256-vjGlxmruHuIfBjmw/KHOm6xoKMAsZ+fVpfx+93nFJc8=";
-   };
- 
-   # This corresponds to paths with package main - normally unneeded but consul
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     "connect/certgen"
-   ];
- 
--  vendorHash = "sha256-MzbMG9mg/7RsQyAL50ob06Y/PZdF1W30e3Pfe9XAvvo=";
-+  vendorHash = "sha256-rUYjQqEoZ4RzhJIGYot7LXbwLFmfWEie8F7F6Oczh4Q=";
- 
-   doCheck = false;
- 
+Closed without merging.
