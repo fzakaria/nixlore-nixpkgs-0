@@ -1,12 +1,12 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/15] proxyman: use _7zz unpack hook
-Date: Fri, 11 Sep 2026 02:41:01 +0000
-Message-ID: <562093.patch.de6b0d4ffc9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/15] ghostty-bin: use _7zz unpack hook
+Date: Fri, 11 Sep 2026 02:41:02 +0000
+Message-ID: <562093.patch.65fc01905f90@nixpkgs.nixlore.dev>
 In-Reply-To: <562093@nixpkgs.nixlore.dev>
 References: <562093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093/commits/de6b0d4ffc9c16f36458f614bc7b47171e89de08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093/commits/65fc01905f90e9c4b9022887300ebf4ac3f33684
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 The _7zz unpack hook now passes -sns- -snld by default.
 ---
- pkgs/by-name/pr/proxyman/darwin.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/gh/ghostty-bin/package.nix | 8 --------
+ 1 file changed, 8 deletions(-)
 
-diff --git a/pkgs/by-name/pr/proxyman/darwin.nix b/pkgs/by-name/pr/proxyman/darwin.nix
-index e56e0f85f383..fc9d0f1f8059 100644
---- a/pkgs/by-name/pr/proxyman/darwin.nix
-+++ b/pkgs/by-name/pr/proxyman/darwin.nix
-@@ -23,8 +23,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     makeWrapper
-   ];
+diff --git a/pkgs/by-name/gh/ghostty-bin/package.nix b/pkgs/by-name/gh/ghostty-bin/package.nix
+index afae1d74897a..81a171a77889 100644
+--- a/pkgs/by-name/gh/ghostty-bin/package.nix
++++ b/pkgs/by-name/gh/ghostty-bin/package.nix
+@@ -17,14 +17,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
  
--  unpackCmd = "7zz x -snld -xr'!*:com.apple.*' $curSrc";
+   sourceRoot = ".";
+ 
+-  # otherwise fails to unpack with:
+-  # ERROR: Dangerous link path was ignored : Ghostty.app/Contents/Resources/terminfo/67/ghostty : ../78/xterm-ghostty
+-  unpackPhase = lib.optionalString stdenvNoCC.hostPlatform.isDarwin ''
+-    runHook preUnpack
+-    7zz -snld x $src
+-    runHook postUnpack
+-  '';
 -
-   installPhase = ''
-     runHook preInstall
- 
+   nativeBuildInputs = [
+     _7zz
+     makeBinaryWrapper
