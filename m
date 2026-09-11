@@ -1,45 +1,34 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/45] bcachefs-tools: 1.39.4 -> 1.39.5
+Subject: [PATCH 7/9] linux_7_2: 7.2.4 -> 7.2.5
 Date: Fri, 11 Sep 2026 10:53:27 +0000
-Message-ID: <562242.patch.c680d785fee7@nixpkgs.nixlore.dev>
-In-Reply-To: <562242@nixpkgs.nixlore.dev>
-References: <562242@nixpkgs.nixlore.dev>
+Message-ID: <562244.patch.873f4fb116b5@nixpkgs.nixlore.dev>
+In-Reply-To: <562244@nixpkgs.nixlore.dev>
+References: <562244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562242/commits/c680d785fee7f7fe03b3d8eda7e46fa43aa6b456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562244/commits/873f4fb116b57f7e5fa9147f81bb9b7ed422bf9e
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://evilpiepirate.org/git/bcachefs-tools.git/tree/Changelog.mdwn
+(cherry picked from commit a856a94b2cbd19392b8f34b47a2bcc56c1b7386a)
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 6a0cf473f056..65b70865adee 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -32,18 +32,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.39.4";
-+  version = "1.39.5";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cnSlmUH+1odSO1knyrXrWUf7EjY9U4n2IlxVKMczB3Y=";
-+    hash = "sha256-k9JW6GMXFwphkYGcYMwA59uafNj0EV96wTnbzeuVM1w=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-Jpl4SBSX9M45zFHpckNHMdZGA5y00YfhrPwmZabWj3Q=";
-+    hash = "sha256-hbh4+vpZtVpda2yVZK+fkdPXWd5+GYLbWYPfJsYtPfM=";
-   };
- 
-   postPatch = ''
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index bde07a2a15ca..59d2f93f4f7a 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "7.2": {
+-        "version": "7.2.4",
+-        "hash": "sha256:1p98bi0zzk3al2d0i28ms4h8vq2ps3n2prdsy69c9nip2zh0ww81",
++        "version": "7.2.5",
++        "hash": "sha256:0y1bcg3pg6zm59bjfrgh1bsy68kxjy9vvxygdzcxmn95hggz1pam",
+         "lts": false
+     }
+ }
