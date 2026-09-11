@@ -1,50 +1,54 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linphonePackages.linphone-desktop: fix crashes on GNOME
-Date: Fri, 11 Sep 2026 12:48:17 +0000
-Message-ID: <562281@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linphonePackages.linphone-desktop: remove double wrapping
+Date: Fri, 11 Sep 2026 12:48:18 +0000
+Message-ID: <562281.patch.eebba02d6359@nixpkgs.nixlore.dev>
+In-Reply-To: <562281@nixpkgs.nixlore.dev>
+References: <562281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562281
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562281/commits/eebba02d635926d244132258a96f001ed5a680de
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this linphone crashes on GNOME when opening a file chooser.
-#495741
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562281
-base-commit: 33855aedc6501716679ca2aa0d9f259a0bc71625
+ .../linphone/linphone-desktop/default.nix         | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
+index 3099c238c81c..7be34ac3b0b4 100644
+--- a/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/linphone/linphone-desktop/default.nix
+@@ -146,12 +146,17 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   # In order to find mediastreamer plugins, mediastreamer package was patched to
+-  # support an environment variable pointing to the plugin directory. Set that
+-  # environment variable by wrapping the Linphone executable.
+-  #
++  # support an environment variable pointing to the plugin directory.
+   # It is quite likely that there are some other files still missing and
+   # Linphone will randomly crash when it tries to access those files. Then,
+   # those just need to be linked manually below.
++  preFixup = ''
++    qtWrapperArgs+=(
++      --unset QML2_IMPORT_PATH \
++      --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
++    )
++  '';
++
+   postInstall = ''
+     mkdir -p $out/lib/mediastreamer/plugins
+     ln -s ${msopenh264}/lib/mediastreamer/plugins/* $out/lib/mediastreamer/plugins/
+@@ -166,10 +171,6 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     mkdir -p $out/share/sounds/linphone/
+     ln -s ${liblinphone}/share/sounds/linphone/rings $out/share/sounds/linphone/rings
+-
+-    wrapProgram $out/bin/linphone \
+-      --unset QML2_IMPORT_PATH \
+-      --set MEDIASTREAMER_PLUGINS_DIR $out/lib/mediastreamer/plugins
+   '';
+ 
+   meta = {
