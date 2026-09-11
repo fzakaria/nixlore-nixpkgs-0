@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.np2kai: 0-unstable-2026-08-24 -> 0-unstable-2026-09-05
-Date: Fri, 11 Sep 2026 17:08:36 +0000
-Message-ID: <562343.patch.a139c58ffe9a@nixpkgs.nixlore.dev>
-In-Reply-To: <562343@nixpkgs.nixlore.dev>
-References: <562343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typos: 1.50.0 -> 1.50.1
+Date: Fri, 11 Sep 2026 17:09:34 +0000
+Message-ID: <562295.c5637971993@nixpkgs.nixlore.dev>
+In-Reply-To: <562295@nixpkgs.nixlore.dev>
+References: <562295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562343/commits/a139c58ffe9af84eb72e4f343245047bff315e9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562295#issuecomment-5637971993
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/np2kai.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/np2kai.nix b/pkgs/by-name/li/libretroPackages/cores/np2kai.nix
-index 8686bdb93216..e4b2e9c8f97d 100644
---- a/pkgs/by-name/li/libretroPackages/cores/np2kai.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/np2kai.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore rec {
-   core = "np2kai";
--  version = "0-unstable-2026-08-24";
-+  version = "0-unstable-2026-09-05";
- 
-   src = fetchFromGitHub {
-     owner = "AZO234";
-     repo = "NP2kai";
--    rev = "d1a40352e24f943a91966c48211c92e6eb07f3a5";
--    hash = "sha256-3uAXxdaymzDY98eUqZij7YdCjfE5ob9Ug1dNwUUHxIo=";
-+    rev = "5939e0c6d5985c4c08fc70f289a83290e5d3e6f7";
-+    hash = "sha256-b7l/0V9+Wb7ytVCq9oNESLqbZTKJGaICT8A4v/YMXEA=";
-     fetchSubmodules = true;
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562295`
+Commit: [`909f2fad88a8e2b679af9156d62be107f149d70c`](https://github.com/NixOS/nixpkgs/commit/909f2fad88a8e2b679af9156d62be107f149d70c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/909f2fad88a8e2b679af9156d62be107f149d70c..pull/562295/head))
+Merge: [`6ef1f06af6180afff5921d17a6f0c027a65582cd`](https://github.com/NixOS/nixpkgs/commit/6ef1f06af6180afff5921d17a6f0c027a65582cd)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34624965021/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- typos
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- typos
