@@ -1,40 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lance-namespace-urllib3-client: 0.11.1 -> 0.12.0
-Date: Fri, 11 Sep 2026 21:38:08 +0000
-Message-ID: <562401.patch.e6083c2d36c1@nixpkgs.nixlore.dev>
-In-Reply-To: <562401@nixpkgs.nixlore.dev>
-References: <562401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] telegram-desktop: 7.1.5 -> 7.2.8
+Date: Fri, 11 Sep 2026 21:38:23 +0000
+Message-ID: <562377.c5640931881@nixpkgs.nixlore.dev>
+In-Reply-To: <562377@nixpkgs.nixlore.dev>
+References: <562377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562401/commits/e6083c2d36c15a9f88d0598557a97ad3ebf4bc33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562377#issuecomment-5640931881
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/lance-namespace-urllib3-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix b/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
-index c0dbd3f31783..1cc5e0e91b54 100644
---- a/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
-+++ b/pkgs/development/python-modules/lance-namespace-urllib3-client/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "lance-namespace-urllib3-client";
--  version = "0.11.1";
-+  version = "0.12.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -26,7 +26,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "lancedb";
-     repo = "lance-namespace";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-eiuUY207P7rod7hYk+MVDarr+4tk/pWUqwz6jUEO3UY=";
-+    hash = "sha256-EShQE7azLthEOgQUPLPz/kVhdLrYbGnzqEUcGYY9Ve0=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/python/lance_namespace_urllib3_client";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 562377`
+Commit: [`0af3e15276dec22dd76dcb09134989b002de2c46`](https://github.com/NixOS/nixpkgs/commit/0af3e15276dec22dd76dcb09134989b002de2c46) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0af3e15276dec22dd76dcb09134989b002de2c46..pull/562377/head))
+Merge: [`afa9768630b341c81ac9be96ffbcda1e3086373d`](https://github.com/NixOS/nixpkgs/commit/afa9768630b341c81ac9be96ffbcda1e3086373d)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/34643045051/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- telegram-desktop
+- tlottie
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- telegram-desktop
+- tlottie
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- telegram-desktop
+:white_check_mark: 1 package built:
+
+- tlottie
