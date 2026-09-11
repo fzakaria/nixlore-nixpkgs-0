@@ -1,25 +1,15 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] civetweb: add configurable build flags, use versionCheckHook at installCheckPhase
-Date: Fri, 11 Sep 2026 08:03:31 +0000
-Message-ID: <561959.rc3987098844@nixpkgs.nixlore.dev>
-In-Reply-To: <561959.rc3984281659@nixpkgs.nixlore.dev>
-References: <561959@nixpkgs.nixlore.dev> <561959.rc3984281659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lacuscore: 1.25.2 -> 1.26.1
+Date: Fri, 11 Sep 2026 08:05:51 +0000
+Message-ID: <562041.merged.1789113951@nixpkgs.nixlore.dev>
+In-Reply-To: <562041@nixpkgs.nixlore.dev>
+References: <562041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561959#discussion_r3987098844
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562041
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ci/civetweb/package.nix b/pkgs/by-name/ci/civetweb/package.nix
-> @@ -4,6 +4,12 @@
->    fetchFromGitHub,
->    fetchpatch,
->    cmake,
-> +  zlib,
-> +  versionCheckHook,
-> +
-> +  withZlib ? false,
-
-These options are independent of each other. Upstream, they are off by default and must be explicitly enabled (as mimicked here). I see it's a common pattern in other packages to have multiple `with...` options. Do you propose something else?
+Merged into master as 46a695f568f05e6b191de534cceefd839b03528e.
