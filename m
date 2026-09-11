@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yoto-api: 4.3.4 -> 4.4.1
-Date: Fri, 11 Sep 2026 20:27:46 +0000
-Message-ID: <562011.merged.1789158466@nixpkgs.nixlore.dev>
-In-Reply-To: <562011@nixpkgs.nixlore.dev>
-References: <562011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
+Date: Fri, 11 Sep 2026 20:34:42 +0000
+Message-ID: <562003.rc3993180413@nixpkgs.nixlore.dev>
+In-Reply-To: <562003.patch.880ae08cd92f@nixpkgs.nixlore.dev>
+References: <562003@nixpkgs.nixlore.dev> <562003.patch.880ae08cd92f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562011
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#discussion_r3993180413
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f1532e9fd3e7da96998ba99e52d5d35b080c795.
+> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+> @@ -169,8 +169,9 @@ in
+>      services.gnome.gnome-keyring.enable = lib.mkDefault true;
+>      services.gvfs.enable = lib.mkDefault true;
+>      services.orca.enable = lib.mkDefault (notExcluded pkgs.orca);
+> -    services.power-profiles-daemon.enable = lib.mkDefault (
+> -      !config.hardware.system76.power-daemon.enable
+> +    services.system76-scheduler.enable = true;
+
+```suggestion
+    services.system76-scheduler.enable = lib.mkDefault true;
+```
