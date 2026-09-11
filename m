@@ -1,26 +1,19 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: build binary only
-Date: Fri, 11 Sep 2026 13:51:29 +0000
-Message-ID: <562109.c5635417066@nixpkgs.nixlore.dev>
-In-Reply-To: <562109@nixpkgs.nixlore.dev>
-References: <562109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] {_7zz,_7zip-zstd}/setup-hook.sh: don't extract alternate streams; allow safe parent symlinks; _7zip-zstd: install 7z.so on darwin
+Date: Fri, 11 Sep 2026 14:02:56 +0000
+Message-ID: <562093.c5635568270@nixpkgs.nixlore.dev>
+In-Reply-To: <562093@nixpkgs.nixlore.dev>
+References: <562093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562109#issuecomment-5635417066
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093#issuecomment-5635568270
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seems to work fine, whole /lib is gone now.
+`hamrs-pro` and `perlPackages.DBDOracle` are broken before this PR anyway due to some unrelated install phase issues.
 
-```
-❯ du *
-╭#┬───────────────────────────────path───────────────────────────────┬apparent┬physical╮
-│0│/nix/store/2b1kv1vs8sgcks7r66cnmqj55lyx397h-rio-0.5.27/bin        │ 22.0 MB│ 22.0 MB│
-│1│/nix/store/2b1kv1vs8sgcks7r66cnmqj55lyx397h-rio-0.5.27/nix-support│   120 B│  4.0 kB│
-│2│/nix/store/2b1kv1vs8sgcks7r66cnmqj55lyx397h-rio-0.5.27/share      │930.1 kB│942.0 kB│
-╰─┴──────────────────────────────────────────────────────────────────┴────────┴────────╯
-```
+`jprofiler` is too since it's missing the `-snld`:
 
-nixpkgs-review is in progress.
+https://github.com/NixOS/nixpkgs/blob/0ce913b084635abd375d07f54298028f583c9cbb/pkgs/by-name/jp/jprofiler/package.nix#L108
