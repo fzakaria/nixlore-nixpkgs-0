@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "indium114" <indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2026-06-26 -> 0-unstable-2026-09-03
-Date: Fri, 11 Sep 2026 14:29:49 +0000
-Message-ID: <562224.merged.1789136989@nixpkgs.nixlore.dev>
-In-Reply-To: <562224@nixpkgs.nixlore.dev>
-References: <562224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 159.3 -> 160.4
+Date: Fri, 11 Sep 2026 14:30:01 +0000
+Message-ID: <562180.c5635984388@nixpkgs.nixlore.dev>
+In-Reply-To: <562180@nixpkgs.nixlore.dev>
+References: <562180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562224
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562180#issuecomment-5635984388
+X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ceffaf177d1ac98629faec11228b90df91a02c0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562180`
+Commit: `0c40185938c40af1d442214aebc6469a964c3404`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- mindustry
+- mindustry-server
+- mindustry-wayland
