@@ -1,49 +1,38 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 7.1.5 -> 7.2.8
-Date: Fri, 11 Sep 2026 23:37:10 +0000
-Message-ID: <562377.c5641856695@nixpkgs.nixlore.dev>
-In-Reply-To: <562377@nixpkgs.nixlore.dev>
-References: <562377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrct2: 0.5.4 -> 0.5.5
+Date: Fri, 11 Sep 2026 23:44:20 +0000
+Message-ID: <562340.c5641901815@nixpkgs.nixlore.dev>
+In-Reply-To: <562340@nixpkgs.nixlore.dev>
+References: <562340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562377#issuecomment-5641856695
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562340#issuecomment-5641901815
+X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@schrobingus looks like this bump broke Darwin. They appear to be switching from Pascal to Camel case upstream for 2 lines that we're patching... https://github.com/OpenRCT2/OpenRCT2/commit/e103cb11bb7e116bbd48d7bf01c7a8163391b148
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+Pulled your branch and modified the 2 characters
+```
+diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
+index 6ceec0a99ae6..a814b0a15a32 100644
+--- a/pkgs/by-name/op/openrct2/package.nix
++++ b/pkgs/by-name/op/openrct2/package.nix
+@@ -171,8 +171,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # sdl2-compat is the default for SDL2 in Nixpkgs, which has issues on Darwin.
+     # Set OpenGL as the default renderer in Darwin to bypass them.
+     substituteInPlace src/openrct2/config/Config.cpp \
+-        --replace-fail 'DrawingEngine::SoftwareWithHardwareDisplay, Enum_DrawingEngine)' \
+-                       'DrawingEngine::OpenGL, Enum_DrawingEngine)'
++        --replace-fail 'DrawingEngine::softwareWithHardwareDisplay, Enum_DrawingEngine)' \
++                       'DrawingEngine::openGL, Enum_DrawingEngine)'
 
-Command: `nixpkgs-review pr 562377`
-Commit: [`90fa51019f7ba339b0f3b7ebac70b05e0aa41adb`](https://github.com/NixOS/nixpkgs/commit/90fa51019f7ba339b0f3b7ebac70b05e0aa41adb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90fa51019f7ba339b0f3b7ebac70b05e0aa41adb..pull/562377/head))
-Merge: [`74b4ba98b1d3ceb825599712e3a71183df940d89`](https://github.com/NixOS/nixpkgs/commit/74b4ba98b1d3ceb825599712e3a71183df940d89)
+     # Wrapping with --rct*-data-path will not work on Darwin for OpenRCT2.app.
+     # This simply sets that data path as the default in source, if defined.
+```
 
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/34651202154/attempts/1
+seems part of a bigger coding style effort on their side https://github.com/OpenRCT2/OpenRCT2/pull/26876. 
 
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- telegram-desktop
-- tlottie
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- telegram-desktop
-- tlottie
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- telegram-desktop
-- tlottie
+Now it builds, I just don't have rights to push to the source repo.
