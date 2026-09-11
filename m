@@ -1,17 +1,17 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 31.3.2 -> 31.4.5
-Date: Fri, 11 Sep 2026 14:54:34 +0000
-Message-ID: <561899.r5180096280@nixpkgs.nixlore.dev>
-In-Reply-To: <561899@nixpkgs.nixlore.dev>
-References: <561899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nusmv: add license
+Date: Fri, 11 Sep 2026 14:56:17 +0000
+Message-ID: <562031.r5180113583@nixpkgs.nixlore.dev>
+In-Reply-To: <562031@nixpkgs.nixlore.dev>
+References: <562031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561899#pullrequestreview-5180096280
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562031#pullrequestreview-5180113583
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-It builds, but the app fails to launch. I'm working on it (please don't merge ^^).
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>
