@@ -1,72 +1,49 @@
-From: "Daniel Fullmer" <danielrf12@gmail.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ctranslate2: explicitly set nvcc -gencode flags
-Date: Fri, 11 Sep 2026 04:52:21 +0000
-Message-ID: <562136.patch.529639f53259@nixpkgs.nixlore.dev>
-In-Reply-To: <562136@nixpkgs.nixlore.dev>
-References: <562136@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-container: add license
+Date: Fri, 11 Sep 2026 04:54:21 +0000
+Message-ID: <562137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562136/commits/529639f53259cc4889f8f243a4bb50f032ffc566
-X-GitHub-Login: danielfullmer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562137
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes a build failure when using cudaPackages_13:
-> Unsupported gpu architecture 'compute_53'
+Inherited from Nixpkgs.
 
-Verified builds both with and without `cudaPackages = cudaPackages_13`
-override, on x86_64-linux and aarch64-linux
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../ct/ctranslate2/cuda-arch-gencode-flags.patch     | 11 +++++++++++
- pkgs/by-name/ct/ctranslate2/package.nix              | 12 ++++++++++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/ct/ctranslate2/cuda-arch-gencode-flags.patch
-
-diff --git a/pkgs/by-name/ct/ctranslate2/cuda-arch-gencode-flags.patch b/pkgs/by-name/ct/ctranslate2/cuda-arch-gencode-flags.patch
-new file mode 100644
-index 000000000000..1a47dc6c261f
---- /dev/null
-+++ b/pkgs/by-name/ct/ctranslate2/cuda-arch-gencode-flags.patch
-@@ -0,0 +1,11 @@
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -538,8 +538,6 @@
-+     list(REMOVE_DUPLICATES CUDA_ARCH_LIST)
-+   endif()
-+ 
-+-  cuda_select_nvcc_arch_flags(ARCH_FLAGS ${CUDA_ARCH_LIST})
-+-  list(APPEND CUDA_NVCC_FLAGS ${ARCH_FLAGS})
-+   set(CUDA_HOST_COMPILER ${CMAKE_CXX_COMPILER})
-+ 
-+   # flags for flash attention
-diff --git a/pkgs/by-name/ct/ctranslate2/package.nix b/pkgs/by-name/ct/ctranslate2/package.nix
-index 2dc1f3494512..e5a89acd34d8 100644
---- a/pkgs/by-name/ct/ctranslate2/package.nix
-+++ b/pkgs/by-name/ct/ctranslate2/package.nix
-@@ -65,6 +65,15 @@ stdenv'.mkDerivation (finalAttrs: {
-     hash = "sha256-OuN7GTfzqsALu8Qgx7GNERlyCq3cTxhpZo8UA/yDekw=";
-   };
- 
-+  patches = [
-+    # ctranslate2 uses a deprecated cmake FindCUDA cuda_select_nvcc_arch_flags()
-+    # function. This function uses a regex that can not match two-digit
-+    # capabilities such as 10.0 and 12.1, and it's default "Auto" fallback still
-+    # targets compute_53, which CUDA 13 no longer supports, so the patch removes
-+    # its arch selection, and we set CUDA_NVCC_FLAGS ourselves below.
-+    ./cuda-arch-gencode-flags.patch
-+  ];
-+
-   # Fix CMake 4 compatibility
-   postPatch = ''
-     substituteInPlace third_party/cpu_features/CMakeLists.txt \
-@@ -103,6 +112,9 @@ stdenv'.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "WITH_MKL" withMkl)
-     (lib.cmakeBool "WITH_HIP" rocmSupport)
-   ]
-+  ++ lib.optionals withCUDA [
-+    (lib.cmakeFeature "CUDA_NVCC_FLAGS" (lib.concatStringsSep ";" cudaPackages.flags.gencode))
-+  ]
-   ++ lib.optionals rocmSupport [
-     (lib.cmakeBool "CMAKE_SKIP_RPATH" true)
-     (lib.cmakeFeature "CMAKE_C_COMPILER" "amdclang")
+GitHub: https://github.com/NixOS/nixpkgs/pull/562137
+base-commit: 10ed55c65ef370235ad08093997896649f66b2a2
