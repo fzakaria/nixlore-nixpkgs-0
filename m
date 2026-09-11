@@ -1,23 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "RumBugen" <RumBugen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcan-wrapped: add license
-Date: Fri, 11 Sep 2026 15:57:55 +0000
-Message-ID: <562115.rc3990976470@nixpkgs.nixlore.dev>
-In-Reply-To: <562115.rc3986372971@nixpkgs.nixlore.dev>
-References: <562115@nixpkgs.nixlore.dev> <562115.rc3986372971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 2.0.3 -> 2.0.4
+Date: Fri, 11 Sep 2026 15:59:04 +0000
+Message-ID: <562234.r5180762067@nixpkgs.nixlore.dev>
+In-Reply-To: <562234@nixpkgs.nixlore.dev>
+References: <562234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562115#discussion_r3990976470
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562234#pullrequestreview-5180762067
+X-GitHub-Login: RumBugen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arcan/wrapper.nix b/pkgs/by-name/ar/arcan/wrapper.nix
-> @@ -25,6 +25,8 @@ symlinkJoin {
->          --set ARCAN_SCRIPTPATH "${placeholder "out"}/share/arcan/scripts/"
->      done
->    '';
-> +
-> +  meta.license = arcan.meta.license;
+Approved.
 
-yes me too.
+Reviewed-by: RumBugen <RumBugen@users.noreply.github.com>
