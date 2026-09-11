@@ -1,32 +1,27 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "smissingham" <smissingham@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kanidm_1_11: 1.11.1 -> 1.11.2
-Date: Fri, 11 Sep 2026 07:10:35 +0000
-Message-ID: <562182.patch.1f2ce128e45d@nixpkgs.nixlore.dev>
-In-Reply-To: <562182@nixpkgs.nixlore.dev>
-References: <562182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filen-desktop: 3.0.47 -> 3.0.53
+Date: Fri, 11 Sep 2026 07:11:19 +0000
+Message-ID: <562174.c5630828872@nixpkgs.nixlore.dev>
+In-Reply-To: <562174@nixpkgs.nixlore.dev>
+References: <562174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562182/commits/1f2ce128e45dc806fbce862cb1cd2223b95f2e32
-X-GitHub-Login: herbetom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562174#issuecomment-5630828872
+X-GitHub-Login: smissingham
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/kanidm/kanidm/releases/tag/v1.11.2
----
- pkgs/servers/kanidm/1_11.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/kanidm/1_11.nix b/pkgs/servers/kanidm/1_11.nix
-index f32d50c1d5b1..b3c424232fd6 100644
---- a/pkgs/servers/kanidm/1_11.nix
-+++ b/pkgs/servers/kanidm/1_11.nix
-@@ -1,5 +1,5 @@
- import ./generic.nix {
--  version = "1.11.1";
--  hash = "sha256-IQmXHl+Gx7QLuLUCmIh919o+ziCy2q2NvVabwQwhML0=";
--  cargoHash = "sha256-DSYynKWb9jjFp3u3c6z9dFXts8ydgEho7xoFlL6cPXs=";
-+  version = "1.11.2";
-+  hash = "sha256-W7LkbHu2jS5pB63eTvmKsypOzL/bzm/5ssnzlpME6jc=";
-+  cargoHash = "sha256-pn1g0sesG9YtFf/qUvrSHW/m+2rHEyeZGzW1V5XRT+Y=";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562174`
+Commit: `3764cac57aa70c140d3175427e2042f3c80b5c35`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filen-desktop
