@@ -1,27 +1,15 @@
-From: "ornicar" <ornicar@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.14.0 -> 2.15.1
-Date: Fri, 11 Sep 2026 08:57:04 +0000
-Message-ID: <561222.c5632000416@nixpkgs.nixlore.dev>
-In-Reply-To: <561222@nixpkgs.nixlore.dev>
-References: <561222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stamp: 0-unstable-2026-08-24 -> 0-unstable-2026-09-04
+Date: Fri, 11 Sep 2026 08:58:30 +0000
+Message-ID: <561268.merged.1789117110@nixpkgs.nixlore.dev>
+In-Reply-To: <561268@nixpkgs.nixlore.dev>
+References: <561268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561222#issuecomment-5632000416
-X-GitHub-Login: ornicar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561268
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561222`
-Commit: `fcc74c45f7090cf873f6bafb4b4a70f0d3349b0f`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- fishnet
+Merged into master as 09c5254f13e001dc2e51def636e33a778790e083.
