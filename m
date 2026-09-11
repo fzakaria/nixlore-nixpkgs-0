@@ -1,28 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.llama-index-graph-stores-neptune: 0.5.0 -> 0.6.0
-Date: Fri, 11 Sep 2026 13:36:25 +0000
-Message-ID: <561296.c5635230684@nixpkgs.nixlore.dev>
-In-Reply-To: <561296@nixpkgs.nixlore.dev>
-References: <561296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.3
+Date: Fri, 11 Sep 2026 13:43:24 +0000
+Message-ID: <561305.c5635313867@nixpkgs.nixlore.dev>
+In-Reply-To: <561305@nixpkgs.nixlore.dev>
+References: <561305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561296#issuecomment-5635230684
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561305#issuecomment-5635313867
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @konradmalik not sure about your approach, IMO this one is closer to upstream's intention that if the notification helper is not signed, then disable any notifications.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561296`
-Commit: `3cf7f2876aa99c99ad85b73f54e855fd033511b1`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.llama-index-graph-stores-neptune
-- python314Packages.llama-index-graph-stores-neptune
+I was thinking more in terms of what would be easier to maintain. I think the patch can be brittle.
+But I'm also fine with whatever others approve.
