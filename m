@@ -1,43 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/26] python3Packages.zha-quirks: 2.2.1 -> 2.2.2
-Date: Fri, 11 Sep 2026 20:14:17 +0000
-Message-ID: <562386.patch.2d4974f8b443@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/26] python3Packages.zigpy: 2.1.0 -> 2.2.0
+Date: Fri, 11 Sep 2026 20:14:18 +0000
+Message-ID: <562386.patch.dc43495a3e59@nixpkgs.nixlore.dev>
 In-Reply-To: <562386@nixpkgs.nixlore.dev>
 References: <562386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562386/commits/2d4974f8b443fe2f92e95c4ac023c74248d758dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562386/commits/dc43495a3e59ce3db75a8857bdcbb997bcd9a0e0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha-device-handlers/compare/2.2.1...2.2.2
+Diff: https://github.com/zigpy/zigpy/compare/2.1.0...2.2.0
 
-Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/2.2.2
+Changelog: https://github.com/zigpy/zigpy/releases/tag/2.2.0
 ---
- pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ pkgs/development/python-modules/zigpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
-index 1956482e0af6..fcf272b532eb 100644
---- a/pkgs/development/python-modules/zha-quirks/default.nix
-+++ b/pkgs/development/python-modules/zha-quirks/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index dea7adf08bc7..b056b73a460b 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -24,14 +24,14 @@
  
- buildPythonPackage rec {
-   pname = "zha-quirks";
--  version = "2.2.1";
-+  version = "2.2.2";
+ buildPythonPackage (finalAttrs: {
+   pname = "zigpy";
+-  version = "2.1.0";
++  version = "2.2.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "zigpy";
-     repo = "zha-device-handlers";
-     tag = version;
--    hash = "sha256-Goh7xfOkUZVYfpjgXSHk1oTrdX2WUi+sF136D0BkiDc=";
-+    hash = "sha256-3EcRB412I+0yazAXX2qtqhrSzR8D/52b4HZkuAmQaoM=";
+     repo = "zigpy";
+     tag = finalAttrs.version;
+-    hash = "sha256-zmgh+ihNgQMxGoWx3zQ+UWGh04IyXCQUfGf3ybJg3Sc=";
++    hash = "sha256-7HGS3nZ+xse6Hx4oj3iZIjvcjc8vhECz1uJfseYlUUY=";
    };
  
    postPatch = ''
