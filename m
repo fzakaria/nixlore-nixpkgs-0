@@ -1,15 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popa3d: add license
-Date: Fri, 11 Sep 2026 02:05:55 +0000
-Message-ID: <562043.merged.1789092355@nixpkgs.nixlore.dev>
-In-Reply-To: <562043@nixpkgs.nixlore.dev>
-References: <562043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verapdf: use composite OR license
+Date: Fri, 11 Sep 2026 02:08:13 +0000
+Message-ID: <561561.r5174286226@nixpkgs.nixlore.dev>
+In-Reply-To: <561561@nixpkgs.nixlore.dev>
+References: <561561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562043
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561561#pullrequestreview-5174286226
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdc7702b88985bc42526c74795788ee9edd74a27.
+Approved.
+
+Reviewed-by: GraysonTinker <GraysonTinker@users.noreply.github.com>
