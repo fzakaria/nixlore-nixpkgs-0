@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "donottellmetonottellyou" <donottellmetonottellyou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-mpv-jsonipc: 1.3.0 -> 1.4.0
-Date: Fri, 11 Sep 2026 19:15:56 +0000
-Message-ID: <562364.merged.1789154156@nixpkgs.nixlore.dev>
-In-Reply-To: <562364@nixpkgs.nixlore.dev>
-References: <562364@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: security/reproducibility problem with native libraries/java installation
+Date: Fri, 11 Sep 2026 19:16:28 +0000
+Message-ID: <562371.c5639484798@nixpkgs.nixlore.dev>
+In-Reply-To: <562371@nixpkgs.nixlore.dev>
+References: <562371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562364
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562371#issuecomment-5639484798
+X-GitHub-Login: donottellmetonottellyou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e946245625bc2a1bc82739bc83c3be149c7ff92.
+To be clear, this applies to both the global installation (prism-wide) of java/native libraries and per instance overrides. This has caused me hours of debugging only to realize that I forgot to update my java path when I updated the system.
+
+If it doesn't make sense to link to current-system, a simple solution could be to add dummy binaries to the outputs that point to the store versions, and would get updated on a new evaluation.
