@@ -1,25 +1,15 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust/hooks: remap build dir to /build on Darwin
-Date: Fri, 11 Sep 2026 05:53:06 +0000
-Message-ID: <561970.c5630124885@nixpkgs.nixlore.dev>
-In-Reply-To: <561970@nixpkgs.nixlore.dev>
-References: <561970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyprland: 3.4.3 -> 3.4.4
+Date: Fri, 11 Sep 2026 05:57:19 +0000
+Message-ID: <562035.merged.1789106239@nixpkgs.nixlore.dev>
+In-Reply-To: <562035@nixpkgs.nixlore.dev>
+References: <562035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561970#issuecomment-5630124885
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562035
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to myself (and reviewers)
-
-`nixpkgs-review` here is unblund and tries to rebuild 5000+ packages on darwin, I'm testing it with
-
-```bash
-nix run -f . nixpkgs-review -- pr 561970 --systems aarch64-darwin \
-  -p hexyl \                                          # buildRustPackage, the original evidence
-  -p python3Packages.pydantic-core \                  # maturinBuildHook + cargoSetupHook, no buildRustPackage
-  -p tests.rust-hooks.cargoSetupHookRemapBuildDir \   # the new test
-  -p cargo                                            # toolchain built with the hook itself
-```
+Merged into master as 1bad8f3b0c62c865259f87ab675123e7f4bb4d46.
