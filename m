@@ -1,36 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "delikesance" <delikesance@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schemacrawler: 17.14.1 -> 18.0.1
-Date: Fri, 11 Sep 2026 14:46:18 +0000
-Message-ID: <562314.patch.bdb9065c56e5@nixpkgs.nixlore.dev>
-In-Reply-To: <562314@nixpkgs.nixlore.dev>
-References: <562314@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terminus: init at 0.1.0-unstable-2026-09-11
+Date: Fri, 11 Sep 2026 14:47:18 +0000
+Message-ID: <562315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562314/commits/bdb9065c56e5960f03cfbf68aacc5d0610bd7220
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562315
+X-GitHub-Login: delikesance
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/schemacrawler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/sc/schemacrawler/package.nix b/pkgs/by-name/sc/schemacrawler/package.nix
-index e01fe1ac6553..13a4e0c0de9f 100644
---- a/pkgs/by-name/sc/schemacrawler/package.nix
-+++ b/pkgs/by-name/sc/schemacrawler/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "schemacrawler";
--  version = "17.14.1";
-+  version = "18.0.1";
- 
-   src = fetchzip {
-     url = "https://github.com/schemacrawler/SchemaCrawler/releases/download/v${finalAttrs.version}/schemacrawler-${finalAttrs.version}-bin.zip";
--    hash = "sha256-kvI8+fpijubWlSE/1RywGssg8crr1xwiL0/Uw/K1H24=";
-+    hash = "sha256-eo5AfHwtziw5J0HevPceCkVcDV3UN/r/QZqjXFg+FdM=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Add `terminus`, an open-source Termius alternative (SSH/SFTP desktop client built with Rust + Tauri), for Linux.
+
+- Homepage: https://github.com/delikesance/terminus
+- Shared in-tree derivation also lives in the upstream repo as `nix/package.nix`
+- Binary cache / flake: FlakeHub `delikesance/terminus` and Cachix `delikesance-terminus` (published from upstream release CI)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux (local eval of pname/version/meta only so far; full Tauri build is heavy — ofborg welcome)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested via one or more NixOS test(s) if applicable (no module)
+- [ ] Tested compilation of all pkgs that depend on this change (N/A)
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+
+
+Made with [Cursor](https://cursor.com)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562315
+base-commit: ebc4aff2d55dcf4c3c7190cadb00960ed9ad85cf
