@@ -1,49 +1,90 @@
-From: "Loligh" <Loligh@users.noreply.github.com>
+From: "Benjamin" <erdle.benjamin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/esphome: add stateDir option
-Date: Fri, 11 Sep 2026 21:56:31 +0000
-Message-ID: <562404@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/esphome: add stateDir option
+Date: Fri, 11 Sep 2026 21:56:32 +0000
+Message-ID: <562404.patch.69ac3f7de5b2@nixpkgs.nixlore.dev>
+In-Reply-To: <562404@nixpkgs.nixlore.dev>
+References: <562404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562404/commits/69ac3f7de5b2815a41b8e550f813ecd701f2eda4
 X-GitHub-Login: Loligh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changed the state directory path to be an option instead of being hard coded. It gives the user control over where the application state is saved while keeping the original default behavior.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+stateDir was previously hardcoded.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562404
-base-commit: fc8d21f1acfa3d693aa179ecfe427368bceffe03
+ .../services/home-automation/esphome.nix      | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/esphome.nix b/nixos/modules/services/home-automation/esphome.nix
+index 12d5aad46d3b..2e8eab9d6820 100644
+--- a/nixos/modules/services/home-automation/esphome.nix
++++ b/nixos/modules/services/home-automation/esphome.nix
+@@ -18,8 +18,6 @@ let
+ 
+   cfg = config.services.esphome;
+ 
+-  stateDir = "/var/lib/esphome";
+-
+   esphomeHttpParams =
+     if cfg.enableUnixSocket then
+       [ "--socket=/run/esphome/esphome.sock" ]
+@@ -157,6 +155,14 @@ in
+         Extra command line arguments for the ESPHome Device Builder.
+       '';
+     };
++
++    stateDir = mkOption {
++      default = "/var/lib/esphome";
++      type = types.path;
++      description = ''
++        The place where esphome stores its state.
++      '';
++    };
+   };
+ 
+   imports = [
+@@ -179,7 +185,7 @@ in
+     # See: https://github.com/NixOS/nixpkgs/issues/339557
+     users.users.esphome = {
+       isSystemUser = true;
+-      home = stateDir;
++      home = cfg.stateDir;
+       group = "esphome";
+     };
+ 
+@@ -194,27 +200,27 @@ in
+       environment = {
+         # Set PLATFORMIO_CORE_DIR to a real path (not a symlink) so PlatformIO
+         # and its downloaded toolchains can resolve paths correctly.
+-        PLATFORMIO_CORE_DIR = "${stateDir}/.platformio";
++        PLATFORMIO_CORE_DIR = "${cfg.stateDir}/.platformio";
+         # platformio needs a writable HOME for its configuration
+-        HOME = stateDir;
++        HOME = cfg.stateDir;
+       }
+       // cfg.environment;
+ 
+       serviceConfig = {
+         ExecStart = utils.escapeSystemdExecArgs (
+-          [ (lib.getExe cfg.package) ] ++ esphomeParams ++ [ stateDir ]
++          [ (lib.getExe cfg.package) ] ++ esphomeParams ++ [ cfg.stateDir ]
+         );
+         User = "esphome";
+         Group = "esphome";
+-        WorkingDirectory = stateDir;
++        WorkingDirectory = cfg.stateDir;
+         StateDirectory = "esphome";
+         StateDirectoryMode = "0750";
+         Restart = "on-failure";
+         RuntimeDirectory = mkIf cfg.enableUnixSocket "esphome";
+         RuntimeDirectoryMode = "0750";
+         EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+-        ReadWritePaths = [ stateDir ];
+-        ExecPaths = [ stateDir ];
++        ReadWritePaths = [ cfg.stateDir ];
++        ExecPaths = [ cfg.stateDir ];
+ 
+         # Hardening
+         CapabilityBoundingSet = "";
