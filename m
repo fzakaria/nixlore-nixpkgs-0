@@ -1,38 +1,30 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant-custom-components.ha_mcp_tools: add voluptuous-openapi
-Date: Fri, 11 Sep 2026 04:13:03 +0000
-Message-ID: <562129.patch.94eb12e802b9@nixpkgs.nixlore.dev>
-In-Reply-To: <562129@nixpkgs.nixlore.dev>
-References: <562129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.10.9 -> 0.10.10
+Date: Fri, 11 Sep 2026 04:13:25 +0000
+Message-ID: <562083.c5629356665@nixpkgs.nixlore.dev>
+In-Reply-To: <562083@nixpkgs.nixlore.dev>
+References: <562083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562129/commits/94eb12e802b91e63363cb41bf66d1a5ce04c6b15
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562083#issuecomment-5629356665
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../home-assistant/custom-components/ha_mcp_tools/package.nix   | 2 ++
- 1 file changed, 2 insertions(+)
+@Adda0 wants to merge this PR.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-index 3a1a5407bf68..3fe84cf417c0 100644
---- a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
-@@ -3,6 +3,7 @@
-   ha-mcp,
-   nix-update-script,
-   ruamel-yaml,
-+  voluptuous-openapi,
- }:
- 
- buildHomeAssistantComponent {
-@@ -13,6 +14,7 @@ buildHomeAssistantComponent {
-   dependencies = [
-     ha-mcp
-     ruamel-yaml
-+    voluptuous-openapi
-   ];
- 
-   passthru.updateScript = nix-update-script {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Adda0 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Adda0 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
