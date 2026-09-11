@@ -1,42 +1,15 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentyrian: add license
-Date: Fri, 11 Sep 2026 03:00:30 +0000
-Message-ID: <562100.patch.0b3bc660e294@nixpkgs.nixlore.dev>
-In-Reply-To: <562100@nixpkgs.nixlore.dev>
-References: <562100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] {_7zz,_7zip-zstd}/setup-hook.sh: don't extract alternate streams; allow safe parent symlinks; _7zip-zstd: install 7z.so on darwin
+Date: Fri, 11 Sep 2026 03:01:25 +0000
+Message-ID: <562093.c5628800413@nixpkgs.nixlore.dev>
+In-Reply-To: <562093@nixpkgs.nixlore.dev>
+References: <562093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562100/commits/0b3bc660e294157cea31f636545ec301a492c946
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093#issuecomment-5628800413
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opentyrian/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/op/opentyrian/package.nix b/pkgs/by-name/op/opentyrian/package.nix
-index c59e92180b0a..8e9578c0a7e6 100644
---- a/pkgs/by-name/op/opentyrian/package.nix
-+++ b/pkgs/by-name/op/opentyrian/package.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   stdenv,
-   fetchFromGitHub,
-   fetchzip,
-@@ -42,7 +43,11 @@ stdenv.mkDerivation (finalAttrs: {
-     description = ''Open source port of the game "Tyrian"'';
-     mainProgram = "opentyrian";
-     homepage = "https://github.com/opentyrian/opentyrian";
--    # This does not account of Tyrian data.
--    # license = lib.licenses.gpl2;
-+    license =
-+      with lib.licenses;
-+      AND [
-+        gpl2Plus # opentyrian
-+        unfree # First-party assets we bundle
-+      ];
-   };
- })
+Confirmed for each explicitly touched package that their .app bundles have correct signatures. The only one that doesn't is LMStudio - and it has it broken on current master too.
