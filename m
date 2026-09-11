@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 19.3.1 -> 19.3.2
-Date: Fri, 11 Sep 2026 06:40:41 +0000
-Message-ID: <562168.c5630532216@nixpkgs.nixlore.dev>
-In-Reply-To: <562168@nixpkgs.nixlore.dev>
-References: <562168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bant: 0.3.5 -> 0.3.6
+Date: Fri, 11 Sep 2026 06:42:21 +0000
+Message-ID: <562140.merged.1789108941@nixpkgs.nixlore.dev>
+In-Reply-To: <562140@nixpkgs.nixlore.dev>
+References: <562140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562168#issuecomment-5630532216
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@xanderio @yayayayaka @e1mo: there's a small change in gitlab-elasticsearch-indexer, that I couldn't test fully, but I think this is the right solution. Please verify if you have the time, but I want to get the general update out on the road.
+Merged into master as 75958c8009f217623024cb05cdc930644eedabd1.
