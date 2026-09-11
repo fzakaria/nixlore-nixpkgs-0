@@ -1,15 +1,28 @@
-From: "timon-schelling" <timon-schelling@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: build binary only
-Date: Fri, 11 Sep 2026 12:20:37 +0000
-Message-ID: <562109.c5634350665@nixpkgs.nixlore.dev>
-In-Reply-To: <562109@nixpkgs.nixlore.dev>
-References: <562109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.11.0 -> 1.12.0
+Date: Fri, 11 Sep 2026 12:21:14 +0000
+Message-ID: <562261.c5634357631@nixpkgs.nixlore.dev>
+In-Reply-To: <562261@nixpkgs.nixlore.dev>
+References: <562261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562109#issuecomment-5634350665
-X-GitHub-Login: timon-schelling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562261#issuecomment-5634357631
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio is the aarch64-darwin build failure a known issue?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562261`
+Commit: `dcbded4c202ecd36e3025db501c112b896d33a25`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- easyeasm
+- httpx
