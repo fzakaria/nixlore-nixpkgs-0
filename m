@@ -1,10 +1,10 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python314Packages.pyworld
-Date: Fri, 11 Sep 2026 14:10:38 +0000
-Message-ID: <562302@nixpkgs.nixlore.dev>
+Subject: Build failure: hamrs-pro
+Date: Fri, 11 Sep 2026 14:13:47 +0000
+Message-ID: <562303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562303
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,51 +20,37 @@ Content-Transfer-Encoding: 8bit
 
 ### Can Hydra reproduce this build failure?
 
-Yes, Hydra can reproduce this build failure.
+Hydra doesn’t try to build the package.
 
 ### Link to Hydra build job
 
-https://hydra.nixos.org/build/343633277
+_No response_
 
 ### Relevant log output
+
 ```console
-Executing pythonImportsCheckPhase
-Check whether the following modules can be imported: pyworld
-Traceback (most recent call last):
-  File "<string>", line 1, in <module>
-    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
-                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 1, in <lambda>
-    import sys; import importlib; list(map(lambda mod: importlib.import_module(mod), sys.argv[1:]))
-                                                       ~~~~~~~~~~~~~~~~~~~~~~~^^^^^
-  File "/nix/store/b5bpi6zfajzzrwwpgba2q6li3nnya4bs-python3-3.14.7/lib/python3.14/importlib/__init__.py", line 88, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1406, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1371, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1342, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 938, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 759, in exec_module
-  File "<frozen importlib._bootstrap>", line 491, in _call_with_frames_removed
-  File "/nix/store/x7j5pwff7p3y6diw0fcbgaxadnc69z42-python3.14-pyworld-0.3.5/lib/python3.14/site-packages/pyworld/__init__.py", line 13, in <module>
-    import pkg_resources
-ModuleNotFoundError: No module named 'pkg_resources'
+Running phase: installPhase
+@nix { "action": "setPhase", "phase": "installPhase" }
+cp: missing destination file operand after '/nix/store/94pqcm6mpf7i98jwl6blmy5v7hippmla-hamrs-pro-2.52.0/Applications'
+Try 'cp --help' for more information.
 ```
+
 ### Additional context
 
 _No response_
 
 ### System metadata
 
--
+aarch64-darwin
 
 ### Notify maintainers
 
-@Mic92
+@ethancedwards8 @jhollowe
 
 ---
 
 **Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
 
 ### I assert that this issue is relevant for Nixpkgs
 
@@ -81,4 +67,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/562302
+GitHub: https://github.com/NixOS/nixpkgs/issues/562303
