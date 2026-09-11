@@ -1,15 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bant: 0.3.5 -> 0.3.6
-Date: Fri, 11 Sep 2026 06:22:13 +0000
-Message-ID: <562140.c5630367337@nixpkgs.nixlore.dev>
-In-Reply-To: <562140@nixpkgs.nixlore.dev>
-References: <562140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-153-unwrapped: 153.1.1esr -> 153.2.0esr
+Date: Fri, 11 Sep 2026 06:22:14 +0000
+Message-ID: <562124.closed.1789107734@nixpkgs.nixlore.dev>
+In-Reply-To: <562124@nixpkgs.nixlore.dev>
+References: <562124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562140#issuecomment-5630367337
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562124
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Closed without merging.
