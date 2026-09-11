@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.typegist:_init_at_0.0.0;_ocamlPac?= =?utf-8?q?kages.jsont:_0.3.0_=E2=86=92_0.4.0?=
-Date: Fri, 11 Sep 2026 01:43:43 +0000
-Message-ID: <559361.c5628154263@nixpkgs.nixlore.dev>
-In-Reply-To: <559361@nixpkgs.nixlore.dev>
-References: <559361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vikunja-desktop: 2.3.0 -> 2.6.0
+Date: Fri, 11 Sep 2026 03:21:02 +0000
+Message-ID: <559323.c5628951567@nixpkgs.nixlore.dev>
+In-Reply-To: <559323@nixpkgs.nixlore.dev>
+References: <559323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559361#issuecomment-5628154263
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559323#issuecomment-5628951567
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Then I’ll remove the `_latest`s
+I've stripped out the claudese from the commits and squashed them. It's best to reign in its tendency to type useless prose.
