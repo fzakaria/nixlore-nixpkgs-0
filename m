@@ -1,17 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocqPackages: add withPackages to coq, refer to fixpoint in withPackages
-Date: Fri, 11 Sep 2026 10:19:18 +0000
-Message-ID: <561672.c5632993050@nixpkgs.nixlore.dev>
-In-Reply-To: <561672@nixpkgs.nixlore.dev>
-References: <561672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 2.2.0.0 -> 2.3.1.0
+Date: Fri, 11 Sep 2026 10:20:07 +0000
+Message-ID: <561840.c5633001986@nixpkgs.nixlore.dev>
+In-Reply-To: <561840@nixpkgs.nixlore.dev>
+References: <561840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561672#issuecomment-5632993050
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561840#issuecomment-5633001986
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could improve the [documentation of `rocq-core.withPackages`](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/rocq.section.md#creating-custom-coq-environments-with-rocq-corewithpackages-coq-withpackages) to provide an example where one of the packages is the one providing the compat binaries.
-
-In passing, I don't explain why https://nixos.org/manual/nixpkgs/unstable/index.html#sec-language-rocq is outdated compared to the source that I linked above...
+v2.3.0.0 is out
