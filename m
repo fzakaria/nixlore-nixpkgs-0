@@ -1,19 +1,15 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upower: drop unused systemd dependency
-Date: Fri, 11 Sep 2026 15:18:16 +0000
-Message-ID: <561420.r5180327877@nixpkgs.nixlore.dev>
-In-Reply-To: <561420@nixpkgs.nixlore.dev>
-References: <561420@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_ferdium_7.12_=E2=86=92_7.23?=
+Date: Fri, 11 Sep 2026 15:21:06 +0000
+Message-ID: <561266.c5636664288@nixpkgs.nixlore.dev>
+In-Reply-To: <561266@nixpkgs.nixlore.dev>
+References: <561266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561420#pullrequestreview-5180327877
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561266#issuecomment-5636664288
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems OK. I can't reproduce ofborgs failures locally, tests pass for me. Is there any particular reason for this to go through staging?
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+https://github.com/NixOS/nixpkgs/pull/562002
