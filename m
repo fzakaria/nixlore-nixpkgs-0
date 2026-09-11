@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kacper-uminski" <kacper-uminski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefly-iii: 6.6.3 -> 6.6.6
-Date: Fri, 11 Sep 2026 06:43:31 +0000
-Message-ID: <542481.c5630557268@nixpkgs.nixlore.dev>
-In-Reply-To: <542481@nixpkgs.nixlore.dev>
-References: <542481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codechecker: 6.28.0 -> 6.29.1
+Date: Fri, 11 Sep 2026 12:09:41 +0000
+Message-ID: <542462.c5634228154@nixpkgs.nixlore.dev>
+In-Reply-To: <542462@nixpkgs.nixlore.dev>
+References: <542462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542481#issuecomment-5630557268
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542462#issuecomment-5634228154
+X-GitHub-Login: kacper-uminski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #562173
+~@felixsinger I think the crash has fixed itself. I no longer get it when running against the current nixpkgs. :)~
+
+Never mind. I was running against stable again.
