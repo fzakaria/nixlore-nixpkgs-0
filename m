@@ -1,17 +1,17 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: build binary only
-Date: Fri, 11 Sep 2026 18:04:28 +0000
-Message-ID: <562109.r5181994112@nixpkgs.nixlore.dev>
-In-Reply-To: <562109@nixpkgs.nixlore.dev>
-References: <562109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.hickory-dns: add basic zone query test
+Date: Fri, 11 Sep 2026 18:06:12 +0000
+Message-ID: <562104.c5638714263@nixpkgs.nixlore.dev>
+In-Reply-To: <562104@nixpkgs.nixlore.dev>
+References: <562104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562109#pullrequestreview-5181994112
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562104#issuecomment-5638714263
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Neat, I didn't know about that repo for getting an automated invitation re-sent. Thanks.
 
-Reviewed-by: TornaxO7 <TornaxO7@users.noreply.github.com>
+This is a pretty simple test, but I wanted something that could be a basic smoke test of the package we build. Then when updating hickory we can run `nix build -f . hickory-dns.tests` to get a basic validation that the package and module still work as intended at runtime.
