@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "salva09" <salva09@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] curlMinimal: 8.21.0 -> 8.22.0
-Date: Fri, 11 Sep 2026 06:40:01 +0000
-Message-ID: <561666.merged.1789108801@nixpkgs.nixlore.dev>
-In-Reply-To: <561666@nixpkgs.nixlore.dev>
-References: <561666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
+Date: Fri, 11 Sep 2026 06:43:05 +0000
+Message-ID: <562003.c5630553242@nixpkgs.nixlore.dev>
+In-Reply-To: <562003@nixpkgs.nixlore.dev>
+References: <562003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#issuecomment-5630553242
+X-GitHub-Login: salva09
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as efc0f4635059b6f198dabbbc505761a9b85272c7.
+Would the change from ppd to system76-power require a release note change as well?
