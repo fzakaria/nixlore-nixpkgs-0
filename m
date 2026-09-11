@@ -1,64 +1,36 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telegram-desktop: 7.1.5 -> 7.2.8
-Date: Fri, 11 Sep 2026 19:42:06 +0000
-Message-ID: <562377.patch.8b6733072abc@nixpkgs.nixlore.dev>
-In-Reply-To: <562377@nixpkgs.nixlore.dev>
-References: <562377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] hickory-dns: 0.26.2 -> 0.26.3
+Date: Fri, 11 Sep 2026 19:43:32 +0000
+Message-ID: <562367.c5639770578@nixpkgs.nixlore.dev>
+In-Reply-To: <562367@nixpkgs.nixlore.dev>
+References: <562367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562377/commits/8b6733072abc641adaa12313ee3d01c991b81ee8
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562367#issuecomment-5639770578
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/telegramdesktop/tdesktop/compare/v7.1.5...v7.2.8
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/telegramdesktop/tdesktop/releases/tag/v7.2.8
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
+
+Command: `nixpkgs-review pr 562367`
+Commit: [`27b03051d2e05ec069fdb3f0a5a2c9b3d604067f`](https://github.com/NixOS/nixpkgs/commit/27b03051d2e05ec069fdb3f0a5a2c9b3d604067f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/27b03051d2e05ec069fdb3f0a5a2c9b3d604067f..pull/562367/head))
+Merge: [`211591c919d43e8700c03f05c28fabd906c4396a`](https://github.com/NixOS/nixpkgs/commit/211591c919d43e8700c03f05c28fabd906c4396a)
+
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/34638550466/attempts/1
+
 ---
- .../telegram/telegram-desktop/unwrapped.nix          | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-index c06c76e39d3b..7fbbfa8d9e8c 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-@@ -28,6 +28,8 @@
-   microsoft-gsl,
-   boost,
-   ada,
-+  pango,
-+  tlottie,
-   cmark-gfm,
-   libfido2,
-   libavif,
-@@ -47,14 +49,14 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "telegram-desktop-unwrapped";
--  version = "7.1.5";
-+  version = "7.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "telegramdesktop";
-     repo = "tdesktop";
-     rev = "v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-FbenDWiv4fxb6GHHsP0P7VLoMk6h+BYcfpomvS22b/c=";
-+    hash = "sha256-Hhx65dqKlsoLvh7lEWYxnIiXFFd0qrDKpYYsHdhzqnk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -93,6 +95,12 @@ stdenv.mkDerivation (finalAttrs: {
-     kcoreaddons
-     hunspell
-   ]
-+  ++ lib.optionals (finalAttrs.pname == "telegram-desktop-unwrapped" && stdenv.hostPlatform.isLinux) [
-+    pango
-+  ]
-+  ++ lib.optionals (finalAttrs.pname == "telegram-desktop-unwrapped") [
-+    tlottie
-+  ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     apple-sdk_15
-     libicns
+- hickory-dns
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hickory-dns
