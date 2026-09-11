@@ -1,15 +1,23 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/geoclue2: RFC 42 compliance
-Date: Fri, 11 Sep 2026 05:52:22 +0000
-Message-ID: <548689.c5630119175@nixpkgs.nixlore.dev>
-In-Reply-To: <548689@nixpkgs.nixlore.dev>
-References: <548689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] meson: 1.10.2 -> 1.12.0, modernize
+Date: Fri, 11 Sep 2026 06:21:48 +0000
+Message-ID: <548621.c5630363835@nixpkgs.nixlore.dev>
+In-Reply-To: <548621@nixpkgs.nixlore.dev>
+References: <548621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548689#issuecomment-5630119175
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548621#issuecomment-5630363835
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use NixOS, and I don't understand whether the change to lib-formats affects anything. Does it allow nested INI sections? Doesn't it need to change generation somewhere?
+> I have no idea why that would be the case (and staring at the trace for a bit didn't help), but indeed it is. Reverted in [86b171d](https://github.com/NixOS/nixpkgs/commit/86b171da65ed22dccd71f0bccc021270d9029ea7), thanks for reporting.
+
+Could it be because right hand side evaluates unconditionally in `null = rhs` form?
+
+```
+nix-repl> { null = throw 42; }
+error:
+       … while calling the 'throw' builtin
+```
