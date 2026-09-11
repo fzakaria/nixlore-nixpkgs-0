@@ -1,21 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2026-09-05
-Date: Fri, 11 Sep 2026 08:40:42 +0000
-Message-ID: <560469.c5631779188@nixpkgs.nixlore.dev>
-In-Reply-To: <560469@nixpkgs.nixlore.dev>
-References: <560469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: modernize package
+Date: Fri, 11 Sep 2026 12:46:15 +0000
+Message-ID: <560431.rc3989238840@nixpkgs.nixlore.dev>
+In-Reply-To: <560431.patch.6f5d02d92082@nixpkgs.nixlore.dev>
+References: <560431@nixpkgs.nixlore.dev> <560431.patch.6f5d02d92082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469#issuecomment-5631779188
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560431#discussion_r3989238840
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [ ] `lean` itself also and almost all leanPackages
-  https://hydra.nixos.org/build/344538361/step/4/log/tail
-  Maintainers: @thoughtpolice
-- [ ] `lomiri.*` has lots of issues
-  https://hydra.nixos.org/eval/1829052?filter=lomiri&compare=1829047#tabs-now-fail
-  Some might be simple like 58c7c90d692088, some show some cmake stuff (we now had cmake: 4.3.4 -> 4.4.2).
-  Maintainers: @OPNA2608
+> diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+> @@ -38,79 +42,83 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +
+>    postPatch = ''
+> -    grep -q 'inputtino#${inputtino-src.rev}' Cargo.lock || {
+> -      echo "ERROR: inputtino revision needs update (must match Cargo.lock)"
+> -      exit 1
+> -    }
+> +    # Keep the separately fetched C++ tree in lock-step with the git crate.
+> +    grep -Fq "inputtino#${inputtino-src.rev}" Cargo.lock
+
+We want to keep the message here as otherwise the build just fails out of nowhere
