@@ -1,23 +1,15 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
-Date: Fri, 11 Sep 2026 16:44:29 +0000
-Message-ID: <562330.rc3991396689@nixpkgs.nixlore.dev>
-In-Reply-To: <562330.patch.50b8a9f12151@nixpkgs.nixlore.dev>
-References: <562330@nixpkgs.nixlore.dev> <562330.patch.50b8a9f12151@nixpkgs.nixlore.dev>
+Subject: Re: zerobyte: fails to build with Bun 1.4
+Date: Fri, 11 Sep 2026 16:50:49 +0000
+Message-ID: <562299.c5637760094@nixpkgs.nixlore.dev>
+In-Reply-To: <562299@nixpkgs.nixlore.dev>
+References: <562299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r3991396689
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562299#issuecomment-5637760094
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/aotriton/default.nix b/pkgs/development/rocm-modules/aotriton/default.nix
-> @@ -37,13 +37,13 @@ let
->  in
->  stdenv.mkDerivation (finalAttrs: {
->    pname = "aotriton${lib.optionalString (!anySupportedTargets) "-shim"}";
-> -  version = "0.11.1b";
-> +  version = "0.12b";
-
-Aligns with pytorch v2.13.0 expectation. https://github.com/pytorch/pytorch/blob/v2.13.0/cmake/External/aotriton.cmake#L12
+Sure, I'm not in front of a computer currently.
