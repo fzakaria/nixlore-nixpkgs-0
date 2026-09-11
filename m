@@ -1,17 +1,19 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] nixos/limine: avoid rewriting boot order on update
-Date: Fri, 11 Sep 2026 16:37:15 +0000
-Message-ID: <562323.r5181164963@nixpkgs.nixlore.dev>
-In-Reply-To: <562323@nixpkgs.nixlore.dev>
-References: <562323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
+Date: Fri, 11 Sep 2026 16:40:01 +0000
+Message-ID: <562330.rc3991361070@nixpkgs.nixlore.dev>
+In-Reply-To: <562330.patch.50b8a9f12151@nixpkgs.nixlore.dev>
+References: <562330@nixpkgs.nixlore.dev> <562330.patch.50b8a9f12151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562323#pullrequestreview-5181164963
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r3991361070
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/rocm-modules/aotriton/aiter-no-git-checkout.patch b/pkgs/development/rocm-modules/aotriton/aiter-no-git-checkout.patch
+> @@ -0,0 +1,102 @@
+> +diff --git a/v3src/CMakeLists.txt b/v3src/CMakeLists.txt
 
-Reviewed-by: lzcunt <lzcunt@users.noreply.github.com>
+Upstream is 2 releases in the future so this specific patch is unlikely to land upstream.
