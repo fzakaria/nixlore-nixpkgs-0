@@ -1,191 +1,123 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gcc: 15.2.0 -> 15.3.0
-Date: Fri, 11 Sep 2026 07:49:46 +0000
-Message-ID: <562196.patch.ff75c6683f29@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] minimal-bootstrap.gcc_latest: 15.2.0 -> 15.3.0
+Date: Fri, 11 Sep 2026 07:49:47 +0000
+Message-ID: <562196.patch.fc991f662a5b@nixpkgs.nixlore.dev>
 In-Reply-To: <562196@nixpkgs.nixlore.dev>
 References: <562196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562196/commits/ff75c6683f2960c674cfc9e24acb99f14fa1bcf2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562196/commits/fc991f662a5bc2d4c958a574710762b62a632df4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gcc.gnu.org/bugzilla/buglist.cgi?bug_status=RESOLVED&resolution=FIXED&target_milestone=15.3
-(cherry picked from commit 1f0b98a288c57924e7b523f4dfa475b8d22c7e5f)
----
- .../gcc/patches/15/aarch64-sve-rtx.patch      | 87 -------------------
- .../patches/15/libgcc-darwin-detection.patch  | 12 +++
- .../compilers/gcc/patches/default.nix         | 11 +--
- pkgs/development/compilers/gcc/versions.nix   |  4 +-
- 4 files changed, 18 insertions(+), 96 deletions(-)
- delete mode 100644 pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch
- create mode 100644 pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
+Also update mpc at the same time, 1.3.1 -> 1.4.1
 
-diff --git a/pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch b/pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch
-deleted file mode 100644
-index 257c76d735da..000000000000
---- a/pkgs/development/compilers/gcc/patches/15/aarch64-sve-rtx.patch
-+++ /dev/null
-@@ -1,87 +0,0 @@
--Without the change `libhwy-1.3.0` ICEs when built for aarch64-linux as:
--https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-3764400891
--
--Upstream report: http://gcc.gnu.org/PR120718
--Upstream fix: https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff;h=d755aa03db0ad5b71ee7f39b09c92870789f2f00
--Fetched as:
--$ curl -L 'https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d755aa03db0ad5b71ee7f39b09c92870789f2f00' > aarch64-sve-rtx.patch
--
--From: Richard Sandiford <richard.sandiford@arm.com>
--Date: Thu, 14 Aug 2025 16:56:50 +0000 (+0100)
--Subject: Remove MODE_COMPOSITE_P test from simplify_gen_subreg [PR120718]
--X-Git-Url: https://gcc.gnu.org/git/?p=gcc.git;a=commitdiff_plain;h=d755aa03db0ad5b71ee7f39b09c92870789f2f00
--
--Remove MODE_COMPOSITE_P test from simplify_gen_subreg [PR120718]
--
--simplify_gen_subreg rejected subregs of literal constants if
--MODE_COMPOSITE_P.  This was added by the fix for PR96648 in
--g:c0f772894b6b3cd8ed5c5dd09d0c7917f51cf70f.  Jakub said:
--
--  As for the simplify_gen_subreg change, I think it would be desirable
--  to just avoid creating SUBREGs of constants on all targets and for all
--  constants, if simplify_immed_subreg simplified, fine, otherwise punt,
--  but as we are late in GCC11 development, the patch instead guards this
--  behavior on MODE_COMPOSITE_P (outermode) - i.e. only conversions to
--  powerpc{,64,64le} double double long double - and only for the cases where
--  simplify_immed_subreg was called.
--
--I'm not sure about relaxing the codes further, since subregs might
--be wanted for CONST, SYMBOL_REF and LABEL_REF.  But removing the
--MODE_COMPOSITE_P is needed to fix PR120718, where we get an ICE
--from generating a subreg of a V2SI const_vector.
--
--Unlike the trunk version, this backport does not remove the
--VOIDmode test; see PR121501.
--
--gcc/
--	PR rtl-optimization/120718
--	* simplify-rtx.cc (simplify_context::simplify_gen_subreg):
--	Remove MODE_COMPOSITE_P condition.
--
--gcc/testsuite/
--	PR rtl-optimization/120718
--	* gcc.target/aarch64/sve/acle/general/pr120718.c: New test.
-----
--
--diff --git a/gcc/simplify-rtx.cc b/gcc/simplify-rtx.cc
--index 88d31a71c05a..8d4cbf1371a3 100644
----- a/gcc/simplify-rtx.cc
--+++ b/gcc/simplify-rtx.cc
--@@ -8317,14 +8317,11 @@ simplify_context::simplify_gen_subreg (machine_mode outermode, rtx op,
-- 
--   if (GET_CODE (op) == SUBREG
--       || GET_CODE (op) == CONCAT
---      || GET_MODE (op) == VOIDmode)
---    return NULL_RTX;
---
---  if (MODE_COMPOSITE_P (outermode)
---      && (CONST_SCALAR_INT_P (op)
---	  || CONST_DOUBLE_AS_FLOAT_P (op)
---	  || CONST_FIXED_P (op)
---	  || GET_CODE (op) == CONST_VECTOR))
--+      || GET_MODE (op) == VOIDmode
--+      || CONST_SCALAR_INT_P (op)
--+      || CONST_DOUBLE_AS_FLOAT_P (op)
--+      || CONST_FIXED_P (op)
--+      || GET_CODE (op) == CONST_VECTOR)
--     return NULL_RTX;
-- 
--   if (validate_subreg (outermode, innermode, op, byte))
--diff --git a/gcc/testsuite/gcc.target/aarch64/sve/acle/general/pr120718.c b/gcc/testsuite/gcc.target/aarch64/sve/acle/general/pr120718.c
--new file mode 100644
--index 000000000000..9ca0938e36bf
----- /dev/null
--+++ b/gcc/testsuite/gcc.target/aarch64/sve/acle/general/pr120718.c
--@@ -0,0 +1,12 @@
--+/* { dg-options "-O2" } */
--+
--+#include <arm_sve.h>
--+typedef int __attribute__((vector_size(8))) v2si;
--+typedef struct { int x; int y; } A;
--+void bar(A a);
--+void foo()
--+{
--+    A a;
--+    *(v2si *)&a = (v2si){0, (int)svcntd_pat(SV_ALL)};
--+    bar(a);
--+}
-diff --git a/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
-new file mode 100644
-index 000000000000..20965f54be2b
---- /dev/null
-+++ b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
-@@ -0,0 +1,12 @@
-+--- a/libgcc/config.host
-++++ b/libgcc/config.host
-+@@ -236,7 +236,7 @@
-+   esac
-+   tmake_file="$tmake_file t-slibgcc-darwin"
-+   case ${host} in
-+-    *-*-darwin2*)
-+-      tmake_file="t-darwin-min-11 $tmake_file"
-++    *-*-darwin2* | *-*-darwin)
-++      tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
-+       ;;
-+     *-*-darwin1[89]*)
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index e98d1f24b664..e5f9bc270382 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -104,9 +104,6 @@ optionals noSysDirs (
- # c++tools: Don't check --enable-default-pie.
- # --enable-default-pie breaks bootstrap gcc otherwise, because libiberty.a is not found
- ++ optional (is14 || is15) ./c++tools-dont-check-enable-default-pie.patch
--# http://gcc.gnu.org/PR120718 backport (will be inclkuded in 15.3.0) to
--# fix `highway-1.3.0` ICE on aarch64-linux.
--++ optional is15 ./15/aarch64-sve-rtx.patch
- 
- ## 2. Patches relevant on specific platforms ####################################
- 
-@@ -138,14 +135,14 @@ optionals noSysDirs (
-     "15" = [
-       # Fix libgcc_s.1.dylib build on Darwin 11+ by not reexporting unwind symbols that don't exist
-       ./15/libgcc-darwin-fix-reexport.patch
--      # Patches from https://github.com/iains/gcc-15-branch/compare/releases/gcc-15..gcc-15.1-darwin-rc1
-+      # Patches from https://github.com/iains/gcc-15-branch
-       (fetchpatch {
-         name = "gcc-15-darwin-aarch64-support.patch";
--        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a25079204c1cb3d78ba9dd7dd22b8aecce7ce264/gcc/gcc-15.1.0.diff";
--        sha256 = "sha256-MJxSGv6LEP1sIM8cDqbmfUV7byV0bYgADeIBY/Teyu8=";
-+        url = "https://raw.githubusercontent.com/Homebrew/homebrew-core/70e2a9e1d072fa3bc34cf41d97f4b65bede2b01e/Patches/gcc/gcc-15.3.0.diff";
-+        hash = "sha256-PeAloBdUu+zRJlv86Z4x/FI8I7LiR5CJ3JlAJKs1iKU=";
-       })
-       # Fixes detection of Darwin deployment target.
--      ./14/libgcc-darwin-detection.patch
-+      ./15/libgcc-darwin-detection.patch
-     ];
-     "14" = [
-       # Patches from https://github.com/iains/gcc-14-branch
-diff --git a/pkgs/development/compilers/gcc/versions.nix b/pkgs/development/compilers/gcc/versions.nix
-index 571894ccc042..362e24dd2029 100644
---- a/pkgs/development/compilers/gcc/versions.nix
-+++ b/pkgs/development/compilers/gcc/versions.nix
-@@ -1,7 +1,7 @@
- let
-   majorMinorToVersionMap = {
-     "16" = "16.2.0";
--    "15" = "15.2.0";
-+    "15" = "15.3.0";
-     "14" = "14.4.0";
-     "13" = "13.4.0";
+(cherry picked from commit accd3f9567acad581e212f62e10184a5c59c0d13)
+---
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix    |  6 +++---
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix | 10 +++++-----
+ .../os-specific/linux/minimal-bootstrap/gcc/latest.nix | 10 +++++-----
+ .../linux/minimal-bootstrap/gnumake/static.nix         |  2 +-
+ 4 files changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
+index 090b939acd7f..e121481901f4 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/10.nix
+@@ -43,10 +43,10 @@ let
+     hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
    };
-@@ -15,7 +15,7 @@ let
-       # 3 digits: releases (14.2.0)
-       # 4 digits: snapshots (14.2.1.20250322)
-       "16.2.0" = "sha256-5nOOKVl/czJwcxqpBgDzf/3ARQed/CfsfoGSzIEIXD4=";
--      "15.2.0" = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
-+      "15.3.0" = "sha256-+lnBvu+JlfJ8TXHB3yJ1hxiTFdPm+v8btDBuYbDFMOs=";
-       "14.4.0" = "sha256-dStvVnvqyDFZx3p2gLExa914Rzi/+anQcBEsCdqQ9tk=";
-       "13.4.0" = "sha256-nEzm27BAVo/cVFWIrAPFy8lajb8MeqSQFwhDr7WcqPU=";
-     }
+ 
+-  mpcVersion = "1.3.1";
++  mpcVersion = "1.4.1";
+   mpc = fetchurl {
+-    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.gz";
+-    hash = "sha256-q2QkkvXPiCt0qgy3MM1BCoHtzb7IlRg86TDnBsHHWbg=";
++    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.xz";
++    hash = "sha256-kSBM0y8WS9O3yZLUpqjOZRlRGq2rMPeLaYLQv41z6TE=";
+   };
+ 
+   islVersion = "0.24";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
+index 890098aa66b9..23669dae741a 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
+@@ -22,7 +22,7 @@
+ }:
+ let
+   pname = "gcc";
+-  version = "15.2.0";
++  version = "15.3.0";
+   linkerName =
+     {
+       i686-linux = "ld-linux.so.2";
+@@ -32,7 +32,7 @@ let
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
+-    hash = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
++    hash = "sha256-+lnBvu+JlfJ8TXHB3yJ1hxiTFdPm+v8btDBuYbDFMOs=";
+   };
+ 
+   gmpVersion = "6.3.0";
+@@ -47,10 +47,10 @@ let
+     hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
+   };
+ 
+-  mpcVersion = "1.3.1";
++  mpcVersion = "1.4.1";
+   mpc = fetchurl {
+-    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.gz";
+-    hash = "sha256-q2QkkvXPiCt0qgy3MM1BCoHtzb7IlRg86TDnBsHHWbg=";
++    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.xz";
++    hash = "sha256-kSBM0y8WS9O3yZLUpqjOZRlRGq2rMPeLaYLQv41z6TE=";
+   };
+ 
+   islVersion = "0.24";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+index e55acf5caecd..d55cd943a46c 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+@@ -21,11 +21,11 @@
+ }:
+ let
+   pname = "gcc";
+-  version = "15.2.0";
++  version = "15.3.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
+-    hash = "sha256-Q4/ZloJrDIJIWinaA6ctcdbjVBqD7HAt9Ccfb+Al0k4=";
++    hash = "sha256-+lnBvu+JlfJ8TXHB3yJ1hxiTFdPm+v8btDBuYbDFMOs=";
+   };
+ 
+   gmpVersion = "6.3.0";
+@@ -40,10 +40,10 @@ let
+     hash = "sha256-tnugOD736KhWNzTi6InvXsPDuJigHQD6CmhprYHGzgE=";
+   };
+ 
+-  mpcVersion = "1.3.1";
++  mpcVersion = "1.4.1";
+   mpc = fetchurl {
+-    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.gz";
+-    hash = "sha256-q2QkkvXPiCt0qgy3MM1BCoHtzb7IlRg86TDnBsHHWbg=";
++    url = "mirror://gnu/mpc/mpc-${mpcVersion}.tar.xz";
++    hash = "sha256-kSBM0y8WS9O3yZLUpqjOZRlRGq2rMPeLaYLQv41z6TE=";
+   };
+ 
+   islVersion = "0.24";
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
+index 1a7da3f1aff3..aeee5949d8ed 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gnumake/static.nix
+@@ -72,7 +72,7 @@ bash.runCommand "${pname}-${version}"
+ 
+     # Configure
+     #
+-    # Use std=gnu17 to avoid issue GCC 15.2.0 incompatibility.
++    # Use std=gnu17 to avoid issue GCC 15.3.0 incompatibility.
+     # There is no newer release of gnumake available right now.
+     bash ./configure \
+       --prefix=$out \
