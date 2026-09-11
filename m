@@ -1,19 +1,24 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fish: fix cross-compilation
-Date: Fri, 11 Sep 2026 07:06:05 +0000
-Message-ID: <562169.r5175847627@nixpkgs.nixlore.dev>
-In-Reply-To: <562169@nixpkgs.nixlore.dev>
-References: <562169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] gitlab: 19.3.1 -> 19.3.2
+Date: Fri, 11 Sep 2026 07:06:39 +0000
+Message-ID: <562181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562169#pullrequestreview-5175847627
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562181
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Welcome to Nixpkgs. Thank you for this PR.
+Bot-based backport to `release-26.05`, triggered by a label in #562168.
 
-I've noticed you've deleted most of the default PR template. The template contains important information needed for reviews. Please restore the default PR template, and complete the checklist as appropriate. Consult the CONTRIBUTING.md file on the root of the repository for additional information.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Notably, our contributing guidelines require you to disclose the use of automation used in your code, if any. Please consult the AI/Automation policy in the same document, and label your commits appropriately, if any LLM assistance was used.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562181
+base-commit: 1b6da2e06d246685a0b02e1d264d6359507d0750
