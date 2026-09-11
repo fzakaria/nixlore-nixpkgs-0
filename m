@@ -1,22 +1,33 @@
-From: "skowalak" <skowalak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: element-desktop: cannot sign in
-Date: Wed, 09 Sep 2026 06:36:32 +0000
-Message-ID: <550217.c5597191335@nixpkgs.nixlore.dev>
-In-Reply-To: <550217@nixpkgs.nixlore.dev>
-References: <550217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyscorpiontrack: init at 0.1.2
+Date: Fri, 11 Sep 2026 08:08:21 +0000
+Message-ID: <550242.c5631410740@nixpkgs.nixlore.dev>
+In-Reply-To: <550242@nixpkgs.nixlore.dev>
+References: <550242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/550217#issuecomment-5597191335
-X-GitHub-Login: skowalak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550242#issuecomment-5631410740
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, interesting. You mentioned #494847, have you tried probing around your xdg mime stuff?
-`xdg-mime query default x-scheme-handler/io.element.desktop`
-`xdg-open 'io.element.desktop:/vector/webapp/?loginToken=test'   # should focus an Element window`
-`grep -rl io.element.desktop /run/current-system/sw/share/applications/`
+## `nixpkgs-review` result
 
-This is actually why I asked if you were using `nix run` or `nix shell`, since that executes the binaries directly without putting this specific store path's `$out/share/applications` in `XDG_DATA_DIRS`. Have you tried installing element-desktop via `environment`?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I can't make sense of Firefox saying there is no handler for `https://` since firefox itself should handle that protocol if no other handler is registered.
+Command: `nixpkgs-review pr 550242`
+Commit: `0667c55d2f50a9665e116393d16d01a157aa6c87`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- tests.config-nix-unit
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.pyscorpiontrack
+- python314Packages.pyscorpiontrack
+- tests.home-assistant-components.scorpiontrack
