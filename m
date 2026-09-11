@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ha-mcp: 8.4.0 -> 8.4.3
-Date: Fri, 11 Sep 2026 04:13:02 +0000
-Message-ID: <562129.patch.22f1174d310d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant-custom-components.ha_mcp_tools: add voluptuous-openapi
+Date: Fri, 11 Sep 2026 04:13:03 +0000
+Message-ID: <562129.patch.94eb12e802b9@nixpkgs.nixlore.dev>
 In-Reply-To: <562129@nixpkgs.nixlore.dev>
 References: <562129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562129/commits/22f1174d310d10c0ecb1a9d7e00159be64646c1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562129/commits/94eb12e802b91e63363cb41bf66d1a5ce04c6b15
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ha-mcp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../home-assistant/custom-components/ha_mcp_tools/package.nix   | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/ha-mcp/default.nix b/pkgs/development/python-modules/ha-mcp/default.nix
-index c59d5c42ef31..da75c0ebfa23 100644
---- a/pkgs/development/python-modules/ha-mcp/default.nix
-+++ b/pkgs/development/python-modules/ha-mcp/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
+index 3a1a5407bf68..3fe84cf417c0 100644
+--- a/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/ha_mcp_tools/package.nix
+@@ -3,6 +3,7 @@
+   ha-mcp,
+   nix-update-script,
+   ruamel-yaml,
++  voluptuous-openapi,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "ha-mcp";
--  version = "8.4.0";
-+  version = "8.4.3";
-   pyproject = true;
+ buildHomeAssistantComponent {
+@@ -13,6 +14,7 @@ buildHomeAssistantComponent {
+   dependencies = [
+     ha-mcp
+     ruamel-yaml
++    voluptuous-openapi
+   ];
  
-   src = fetchFromGitHub {
-     owner = "homeassistant-ai";
-     repo = "ha-mcp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-S3PdQMG3tz4UDKuteiWXxU4Ord+efGNzQ4DRAWeOZ3U=";
-+    hash = "sha256-VrgMLYi8ZBoAflEqM37pP0V8/ud0/OF3bK6OVPWSrbE=";
-   };
- 
-   build-system = [
+   passthru.updateScript = nix-update-script {
