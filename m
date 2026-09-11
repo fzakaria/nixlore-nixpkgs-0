@@ -1,10 +1,12 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moonshine: 0.15.0 -> 0.16.0
-Date: Fri, 11 Sep 2026 12:56:32 +0000
-Message-ID: <562284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moonshine: 0.15.0 -> 0.16.0
+Date: Fri, 11 Sep 2026 12:56:33 +0000
+Message-ID: <562284.patch.a11c9919cf90@nixpkgs.nixlore.dev>
+In-Reply-To: <562284@nixpkgs.nixlore.dev>
+References: <562284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562284/commits/a11c9919cf906acc2594a1726b63f8fcce5f54e2
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,34 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/hgaiser/moonshine/compare/v0.15.0...v0.16.0
 
 Changelog: https://github.com/hgaiser/moonshine/releases/tag/v0.16.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562284
-base-commit: bc6df09611715cf43e0133b74a16cdf6d3472793
+ pkgs/by-name/mo/moonshine/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moonshine/package.nix b/pkgs/by-name/mo/moonshine/package.nix
+index 4564f66c6f08..43972b89d676 100644
+--- a/pkgs/by-name/mo/moonshine/package.nix
++++ b/pkgs/by-name/mo/moonshine/package.nix
+@@ -29,19 +29,19 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "moonshine";
+-  version = "0.15.0";
++  version = "0.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hgaiser";
+     repo = "moonshine";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TvL3s738wooQwZfBKyCqp0V8qcYFtJL98tsxlSX8fLM=";
++    hash = "sha256-SpDGhIi6FTYAWDzMZwPdNbwPmDEA3w/xOi2z5wRR1Qc=";
+   };
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+-  cargoHash = "sha256-PAC8PcGOXxFNN8Eeiik4JrXeH2H+YcqRaBpJVtUoZ44=";
++  cargoHash = "sha256-GhHjXPx3aEYPO9OsuB1ZAiwvessXoOOQ8MqFwmORJOs=";
+ 
+   # Build Moonshine binary and Vulkan layer
+   cargoBuildFlags = [
