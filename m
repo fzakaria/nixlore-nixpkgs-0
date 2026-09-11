@@ -1,15 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "esteve" <esteve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stamp: 0-unstable-2026-08-24 -> 0-unstable-2026-09-04
-Date: Fri, 11 Sep 2026 08:58:30 +0000
-Message-ID: <561268.merged.1789117110@nixpkgs.nixlore.dev>
-In-Reply-To: <561268@nixpkgs.nixlore.dev>
-References: <561268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.3
+Date: Fri, 11 Sep 2026 09:33:21 +0000
+Message-ID: <561305.c5632465106@nixpkgs.nixlore.dev>
+In-Reply-To: <561305@nixpkgs.nixlore.dev>
+References: <561305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561268
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561305#issuecomment-5632465106
+X-GitHub-Login: esteve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09c5254f13e001dc2e51def636e33a778790e083.
+@konradmalik another approach would be to see if upstream would be ok with an extra option that enables notifications if an adhoc signature is used (i.e. via rcodesign) when `identity = "-"`
