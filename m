@@ -1,65 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "RumBugen" <RumBugen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyjwt: use finalAttrs
-Date: Fri, 11 Sep 2026 15:55:39 +0000
-Message-ID: <562328.patch.409bbcafb75e@nixpkgs.nixlore.dev>
-In-Reply-To: <562328@nixpkgs.nixlore.dev>
-References: <562328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 2.0.3 -> 2.0.4
+Date: Fri, 11 Sep 2026 15:58:41 +0000
+Message-ID: <562327.c5637133571@nixpkgs.nixlore.dev>
+In-Reply-To: <562327@nixpkgs.nixlore.dev>
+References: <562327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562328/commits/409bbcafb75e03c239eea5364254d736ed1bac5b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562327#issuecomment-5637133571
+X-GitHub-Login: RumBugen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyjwt/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+Sorry, I just noticed that @r-ryantm has already created a PR.
 
-diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
-index ae8a5353a84d..d1267cf08628 100644
---- a/pkgs/development/python-modules/pyjwt/default.nix
-+++ b/pkgs/development/python-modules/pyjwt/default.nix
-@@ -11,7 +11,7 @@
-   oauthlib,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "pyjwt";
-   version = "2.14.0";
-   pyproject = true;
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "jpadilla";
-     repo = "pyjwt";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-SxJ2GQt1pfm8iAeTB2RmH2kliGeQ6whkM5nuesI1s/U=";
-   };
- 
-@@ -38,7 +38,10 @@ buildPythonPackage rec {
- 
-   optional-dependencies.crypto = [ cryptography ];
- 
--  nativeCheckInputs = [ pytestCheckHook ] ++ (lib.concatAttrValues optional-dependencies);
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ]
-+  ++ (lib.concatAttrValues finalAttrs.passthru.optional-dependencies);
- 
-   disabledTests = [
-     # requires internet connection
-@@ -52,10 +55,10 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
--    changelog = "https://github.com/jpadilla/pyjwt/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/jpadilla/pyjwt/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     description = "JSON Web Token implementation in Python";
-     homepage = "https://github.com/jpadilla/pyjwt";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ prikhi ];
-   };
--}
-+})
+https://github.com/NixOS/nixpkgs/pull/562234
