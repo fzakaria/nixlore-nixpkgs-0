@@ -1,21 +1,21 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "tlvince" <tlvince@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: 0-unstable-2026-07-11 -> 0-unstable-2026-10-10
-Date: Fri, 11 Sep 2026 18:49:17 +0000
-Message-ID: <554340.c5639189027@nixpkgs.nixlore.dev>
-In-Reply-To: <554340@nixpkgs.nixlore.dev>
-References: <554340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepseek-harness: init at 0.1.6-alpha.1
+Date: Fri, 11 Sep 2026 19:22:56 +0000
+Message-ID: <554081.c5639553391@nixpkgs.nixlore.dev>
+In-Reply-To: <554081@nixpkgs.nixlore.dev>
+References: <554081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554340#issuecomment-5639189027
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554081#issuecomment-5639553391
+X-GitHub-Login: tlvince
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nitter's GitHub repository has been archived and the main Nitter instance can no longer be connected to, as of 11/09/2026 (DD/MM/YYYY).
+I'm seeing [the following](https://github.com/tlvince/nixos-config/actions/runs/34631149359/job/103368008682?pr=526#step:8:1511) on aarch64-linux:
 
-> We really cannot have nice things on the internet anymore… I love this world.
-
-Everyone hates being right from time to time. This is one of these times…
-
-https://github.com/user-attachments/assets/ad227cf9-223d-4535-a62a-0a4b1473857b
+```
+error: hash mismatch in fixed-output derivation '/nix/store/zmkhx8mrqhzhgihfxl2mdfdhd2kyn286-deepseek-harness-pnpm-deps.drv':
+         specified: sha256-9/sSWKnsgS9Owl+TDTqzz+VjFlYo3hOWhaDJ4ReYUMA=
+            got:    sha256-/VnxXqJ3MUXIPB4rXOKu5FtArYVjyEry4ptRNHxYnrc=
+```
