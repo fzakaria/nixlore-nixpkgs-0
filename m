@@ -1,17 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] pnpm_12: init at 12.3.4
-Date: Fri, 11 Sep 2026 11:21:16 +0000
-Message-ID: <547612.c5633675246@nixpkgs.nixlore.dev>
+Date: Fri, 11 Sep 2026 11:22:10 +0000
+Message-ID: <547612.r5178075462@nixpkgs.nixlore.dev>
 In-Reply-To: <547612@nixpkgs.nixlore.dev>
 References: <547612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547612#issuecomment-5633675246
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547612#pullrequestreview-5178075462
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gepbird Seems like I forgot to add the test you asked, will do that quickly now.
+Approved.
 
-I'll not be updating this PR to pnpm 12.4.{0,1} since those are marked as pre-releases on GitHub.
+Diff looks good, in the next commit I'll add a test.
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>
