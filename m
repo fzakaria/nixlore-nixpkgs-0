@@ -1,15 +1,17 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] kanidm_1_11: 1.11.1 -> 1.11.2
-Date: Fri, 11 Sep 2026 16:35:35 +0000
-Message-ID: <562277.merged.1789144535@nixpkgs.nixlore.dev>
-In-Reply-To: <562277@nixpkgs.nixlore.dev>
-References: <562277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish: fix cross-compilation
+Date: Fri, 11 Sep 2026 16:37:20 +0000
+Message-ID: <562169.r5181165724@nixpkgs.nixlore.dev>
+In-Reply-To: <562169@nixpkgs.nixlore.dev>
+References: <562169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562277
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562169#pullrequestreview-5181165724
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 66d0396b6e856e6c1b2c2774de23fa8c6decf072.
+Changes requested.
+
+fix the checklist, follow the llm contribution requirements, get rid of claude's useless comments.
