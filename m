@@ -1,19 +1,17 @@
 From: "hesprs" <hesprs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] bun: 1.3.13 -> 1.4.2 with resolution of downstream package failures
-Date: Fri, 11 Sep 2026 13:36:43 +0000
-Message-ID: <556047.c5635234146@nixpkgs.nixlore.dev>
+Date: Fri, 11 Sep 2026 14:26:07 +0000
+Message-ID: <556047.c5635934993@nixpkgs.nixlore.dev>
 In-Reply-To: <556047@nixpkgs.nixlore.dev>
 References: <556047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047#issuecomment-5635234146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556047#issuecomment-5635934993
 X-GitHub-Login: hesprs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I strongly suggest Nixpkgs enforce this rule:
+`zerobyte` failure explanation:
 
-**All package initialization PRs must run full `nixpkgs-review` on all `platforms` that this package claims in its `meta`.**
-
-[`cyberstrike`](https://github.com/NixOS/nixpkgs/pull/537224) and previously [`pyopenjtalk-plus`](https://github.com/NixOS/nixpkgs/pull/556403) all failed to build on `aarch64-linux` due to not respecting this rule.
+Same as `anytype`: Bun 1.4 defaults to isolated linker when installing `node_modules`. This change shifts `node_modules` shape and causes FOD hash mismatch. This is a true Bun behavior change but is harmless; the package can still build and function normally when the hash is updated. Opened issue #562299 for negotiation.
