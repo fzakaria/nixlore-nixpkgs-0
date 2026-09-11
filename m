@@ -1,49 +1,151 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [26.05] gcc: 15.2.0 -> 15.3.0
-Date: Fri, 11 Sep 2026 07:49:44 +0000
-Message-ID: <562196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gcc: always apply Darwin patches for Darwin targets
+Date: Fri, 11 Sep 2026 07:49:45 +0000
+Message-ID: <562196.patch.896faee8174a@nixpkgs.nixlore.dev>
+In-Reply-To: <562196@nixpkgs.nixlore.dev>
+References: <562196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562196/commits/896faee8174adb390d8ee3343956425fac64449a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taking another subset of PR https://github.com/NixOS/nixpkgs/pull/557566 (for now)
+The upstream issue was fixed, the branch has changes relevant to
+`x86_64-darwin` too, and you don’t really want to target Darwin
+without these patches.
 
-## Things done
+We reorder the deployment target patch after the patches, as they touch
+the same file, and apply it on AArch64 for all versions (but for Darwin
+targets rather than hosts, which should be the relevant case anyway).
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-Authored-By: sempiternal-aurora <78790545+sempiternal-aurora@users.noreply.github.com>
+(cherry picked from commit a6845cb0d606c5b70f7e19534bbfd4609639b563)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562196
-base-commit: e98a6985322132e25f4c20bc0f336768059860f7
+ .../patches/14/libgcc-darwin-detection.patch  | 10 +++---
+ .../patches/15/libgcc-darwin-detection.patch  | 12 -------
+ .../compilers/gcc/patches/default.nix         | 31 ++++++-------------
+ 3 files changed, 13 insertions(+), 40 deletions(-)
+ delete mode 100644 pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
+
+diff --git a/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch
+index b89d258b4f2e..772654cfd971 100644
+--- a/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch
++++ b/pkgs/development/compilers/gcc/patches/14/libgcc-darwin-detection.patch
+@@ -1,11 +1,9 @@
+-diff --git a/libgcc/config.host b/libgcc/config.host
+-index 7332903704..27a8b5bedb 100644
+ --- a/libgcc/config.host
+ +++ b/libgcc/config.host
+-@@ -236,7 +236,7 @@
+-   esac
+-   tmake_file="$tmake_file t-slibgcc-darwin"
+-   case ${host} in
++@@ -239,7 +239,7 @@ case ${host} in
++     x86_64-*-darwin2[0-2]*)
++       tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
++       ;;
+ -    *-*-darwin2*)
+ -      tmake_file="t-darwin-min-11 $tmake_file"
+ +    *-*-darwin2* | *-*-darwin)
+diff --git a/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch b/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
+deleted file mode 100644
+index 41e1c4c89869..000000000000
+--- a/pkgs/development/compilers/gcc/patches/15/libgcc-darwin-detection.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+---- a/libgcc/config.host
+-+++ b/libgcc/config.host
+-@@ -239,8 +239,8 @@ case ${host} in
+-     x86_64-*-darwin2[0-2]*)
+-       tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
+-       ;;
+--    *-*-darwin2*)
+--      tmake_file="t-darwin-min-11 $tmake_file"
+-+    *-*-darwin2* | *-*-darwin)
+-+      tmake_file="t-darwin-min-11 t-darwin-libgccs1 $tmake_file"
+-       ;;
+-     *-*-darwin1[89]*)
+diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
+index 115c47c9b69d..e98d1f24b664 100644
+--- a/pkgs/development/compilers/gcc/patches/default.nix
++++ b/pkgs/development/compilers/gcc/patches/default.nix
+@@ -34,12 +34,6 @@ let
+   is14 = majorVersion == "14";
+   is13 = majorVersion == "13";
+ 
+-  # We only apply these patches when building a native toolchain for
+-  # aarch64-darwin, as it breaks building a foreign one:
+-  # https://github.com/iains/gcc-12-branch/issues/18
+-  canApplyIainsDarwinPatches =
+-    stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64 && buildIsHost && hostIsTarget;
+-
+   inherit (lib) optionals optional;
+ in
+ 
+@@ -106,7 +100,7 @@ optionals noSysDirs (
+ # Needed to build llvm-18 and later
+ # See https://github.com/NixOS/nixpkgs/pull/354107/commits/2de1b4b14e17f42ba8b4bf43a29347c91511e008
+ ++ optional (!atLeast14) ./cfi_startproc-reorder-label-09-1.diff
+-++ optional (atLeast14 && !canApplyIainsDarwinPatches) ./cfi_startproc-reorder-label-14-1.diff
++++ optional (atLeast14 && !targetPlatform.isDarwin) ./cfi_startproc-reorder-label-14-1.diff
+ # c++tools: Don't check --enable-default-pie.
+ # --enable-default-pie breaks bootstrap gcc otherwise, because libiberty.a is not found
+ ++ optional (is14 || is15) ./c++tools-dont-check-enable-default-pie.patch
+@@ -118,18 +112,6 @@ optionals noSysDirs (
+ 
+ ## Darwin
+ 
+-# Fixes detection of Darwin on x86_64-darwin and aarch64-darwin. Otherwise, GCC uses a deployment target of 10.5, which crashes ld64.
+-++ optional (
+-  # this one would conflict with gcc-14-darwin-aarch64-support.patch
+-  is14 && stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64
+-) ../patches/14/libgcc-darwin-detection.patch
+-++ optional (atLeast15 && stdenv.hostPlatform.isDarwin) ../patches/15/libgcc-darwin-detection.patch
+-
+-# Fix libgcc_s.1.dylib build on Darwin 11+ by not reexporting unwind symbols that don't exist
+-++ optional (
+-  atLeast15 && stdenv.hostPlatform.isDarwin
+-) ../patches/15/libgcc-darwin-fix-reexport.patch
+-
+ # Fix detection of bootstrap compiler Ada support (cctools as) on Nix Darwin
+ ++ optional (stdenv.hostPlatform.isDarwin && langAda) ./ada-cctools-as-detection-configure.patch
+ 
+@@ -151,15 +133,19 @@ optionals noSysDirs (
+ # Here we apply patches by Iains (https://github.com/iains)
+ # GitHub's "compare" API produces unstable diffs, so we resort to reusing
+ # diffs from the Homebrew repo.
+-++ optionals canApplyIainsDarwinPatches (
++++ optionals targetPlatform.isDarwin (
+   {
+     "15" = [
++      # Fix libgcc_s.1.dylib build on Darwin 11+ by not reexporting unwind symbols that don't exist
++      ./15/libgcc-darwin-fix-reexport.patch
+       # Patches from https://github.com/iains/gcc-15-branch/compare/releases/gcc-15..gcc-15.1-darwin-rc1
+       (fetchpatch {
+         name = "gcc-15-darwin-aarch64-support.patch";
+         url = "https://raw.githubusercontent.com/Homebrew/formula-patches/a25079204c1cb3d78ba9dd7dd22b8aecce7ce264/gcc/gcc-15.1.0.diff";
+         sha256 = "sha256-MJxSGv6LEP1sIM8cDqbmfUV7byV0bYgADeIBY/Teyu8=";
+       })
++      # Fixes detection of Darwin deployment target.
++      ./14/libgcc-darwin-detection.patch
+     ];
+     "14" = [
+       # Patches from https://github.com/iains/gcc-14-branch
+@@ -168,12 +154,13 @@ optionals noSysDirs (
+         url = "https://raw.githubusercontent.com/Homebrew/homebrew-core/d23df58f83aeb2c3f43bdcc277a9fac0bbe3e896/Patches/gcc/gcc-14.4.0.diff";
+         hash = "sha256-NU95q0xkP4wEi6XLJRWEhcMcL49gDuIHgZubC05QzRE=";
+       })
++      ./14/libgcc-darwin-detection.patch
+     ];
+-    # Patches from https://github.com/iains/gcc-13-branch/compare/b71f1de6e9cf7181a288c0f39f9b1ef6580cf5c8..gcc-13-3-darwin
+     "13" = [
++      # Patches from https://github.com/iains/gcc-13-branch
+       (fetchpatch {
+         name = "gcc-13-darwin-aarch64-support.patch";
+-        url = "https://raw.githubusercontent.com/Homebrew/formula-patches/698885df7f624d0ce15bceb79a4d9760a473b502/gcc/gcc-13.4.0.diff";
++        url = "https://raw.githubusercontent.com/Homebrew/homebrew-core/d23df58f83aeb2c3f43bdcc277a9fac0bbe3e896/Patches/gcc/gcc-13.4.0.diff";
+         hash = "sha256-xqkBDFYZ6fdowtqR3kV7bR8a4Cu11RDokSzGn1k3a1w=";
+       })
+     ];
