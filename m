@@ -1,15 +1,18 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devenv: 2.2.2 -> 2.3.0
-Date: Fri, 11 Sep 2026 14:28:50 +0000
-Message-ID: <560896.merged.1789136930@nixpkgs.nixlore.dev>
-In-Reply-To: <560896@nixpkgs.nixlore.dev>
-References: <560896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] ceph: add riscv64-linux support
+Date: Fri, 11 Sep 2026 15:44:56 +0000
+Message-ID: <560645.c5636966284@nixpkgs.nixlore.dev>
+In-Reply-To: <560645@nixpkgs.nixlore.dev>
+References: <560645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560896
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#issuecomment-5636966284
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6368de039077312248f61b3854bc44a9b2b35b76.
+Hi, thanks for the contribution!
+I'll have a look at this after we get 20.2.4 merged, since that might introduce merge conflicts.
+Sadly I can't give you an ETA of when that'll happen though.
+Just as a heads-up.
