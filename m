@@ -1,15 +1,27 @@
-From: "flacks" <flacks@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deskflow: fix fd leaks in the Wayland wl-clipboard backend
-Date: Fri, 11 Sep 2026 00:12:49 +0000
-Message-ID: <557418.c5627298567@nixpkgs.nixlore.dev>
-In-Reply-To: <557418@nixpkgs.nixlore.dev>
-References: <557418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnut: init at 1.1
+Date: Fri, 11 Sep 2026 01:38:45 +0000
+Message-ID: <557061.rc3985174815@nixpkgs.nixlore.dev>
+In-Reply-To: <557061.rc3885635693@nixpkgs.nixlore.dev>
+References: <557061@nixpkgs.nixlore.dev> <557061.rc3885635693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557418#issuecomment-5627298567
-X-GitHub-Login: flacks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557061#discussion_r3985174815
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't mind machine contributions from competent folks, but I couldn't validate this myself since I used GNOME for testing and was affected by the Deskflow/wl-clipboard focus bug that still exists there. Nevertheless, it builds, doesn't seem to break existing compat, and fixes a real issue for someone where it works. So, if no other objections, and if it makes overlay configs a bit easier for someone, I see no harm here. Hopefully Hyprland gets missing portals implemented or otherwise when 1.27 comes along.
+> diff --git a/pkgs/by-name/pn/pnut/package.nix b/pkgs/by-name/pn/pnut/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    homepage = "https://github.com/udem-dlteam/pnut";
+> +    changelog = "https://github.com/udem-dlteam/pnut/releases/tag/pnut-${finalAttrs.version}";
+> +    license = lib.licenses.bsd2;
+> +    teams = [ lib.teams.ngi ];
+> +    mainProgram = "pnut";
+> +    platforms = [
+> +      "aarch64-darwin"
+> +      "x86_64-linux"
+
+i honestly don't think this is worth it... who still uses i386...
