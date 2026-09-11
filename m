@@ -1,23 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arcan-wrapped: add license
-Date: Fri, 11 Sep 2026 13:46:31 +0000
-Message-ID: <562115.rc3989737820@nixpkgs.nixlore.dev>
-In-Reply-To: <562115.rc3986372971@nixpkgs.nixlore.dev>
-References: <562115@nixpkgs.nixlore.dev> <562115.rc3986372971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-index-vector-stores-google: 0.5.0 -> 0.6.0
+Date: Fri, 11 Sep 2026 13:47:32 +0000
+Message-ID: <562240.merged.1789134452@nixpkgs.nixlore.dev>
+In-Reply-To: <562240@nixpkgs.nixlore.dev>
+References: <562240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562115#discussion_r3989737820
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562240
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arcan/wrapper.nix b/pkgs/by-name/ar/arcan/wrapper.nix
-> @@ -25,6 +25,8 @@ symlinkJoin {
->          --set ARCAN_SCRIPTPATH "${placeholder "out"}/share/arcan/scripts/"
->      done
->    '';
-> +
-> +  meta.license = arcan.meta.license;
-
-Alternatively you can just inherit everything, which achieves the same affect. But I think this is good too and the first time I've seen this 👀
+Merged into master as fc4d0ee4baafd666d0ac67d94daeaa70c5a2b96c.
