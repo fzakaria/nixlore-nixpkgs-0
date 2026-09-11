@@ -1,29 +1,24 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xorg_sys_opengl: add license
-Date: Fri, 11 Sep 2026 01:22:59 +0000
-Message-ID: <562067.patch.989fb6e5f73f@nixpkgs.nixlore.dev>
-In-Reply-To: <562067@nixpkgs.nixlore.dev>
-References: <562067@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_nixfmt:_1.4.0_=E2=86=92_1.?= =?utf-8?q?5.0?=
+Date: Fri, 11 Sep 2026 01:23:13 +0000
+Message-ID: <562068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562067/commits/989fb6e5f73f793fe6aab6ae90e1a2fa219de002
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562068
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xo/xorg_sys_opengl/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-26.05`, triggered by a label in #562045.
 
-diff --git a/pkgs/by-name/xo/xorg_sys_opengl/package.nix b/pkgs/by-name/xo/xorg_sys_opengl/package.nix
-index ddb1b4e7fe8b..c9e3d427dc6c 100644
---- a/pkgs/by-name/xo/xorg_sys_opengl/package.nix
-+++ b/pkgs/by-name/xo/xorg_sys_opengl/package.nix
-@@ -29,5 +29,6 @@ stdenv.mkDerivation {
- 
-   meta = {
-     platforms = lib.platforms.linux;
-+    license = lib.licenses.mit;
-   };
- }
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562068
+base-commit: fdd68625e40623631dff6630085d098c30270de4
