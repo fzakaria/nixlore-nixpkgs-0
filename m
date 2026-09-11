@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] home-assistant: 2026.9.1 -> 2026.9.2
-Date: Fri, 11 Sep 2026 21:44:00 +0000
-Message-ID: <562386.rc3993624876@nixpkgs.nixlore.dev>
-In-Reply-To: <562386@nixpkgs.nixlore.dev>
-References: <562386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: rename zgibberish to 2gibbert
+Date: Fri, 11 Sep 2026 21:44:41 +0000
+Message-ID: <562360.merged.1789163081@nixpkgs.nixlore.dev>
+In-Reply-To: <562360@nixpkgs.nixlore.dev>
+References: <562360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562386#discussion_r3993624876
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562360
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-
-zha still pins 1.1.0
+Merged into master as fab28178e2dd5d7038e50b8b2359b7513d872193.
