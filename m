@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.qh3: 1.9.4 -> 2.0.3
-Date: Fri, 11 Sep 2026 17:03:35 +0000
-Message-ID: <560512.merged.1789146215@nixpkgs.nixlore.dev>
-In-Reply-To: <560512@nixpkgs.nixlore.dev>
-References: <560512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2026-09-05
+Date: Fri, 11 Sep 2026 18:06:00 +0000
+Message-ID: <560469.merged.1789149960@nixpkgs.nixlore.dev>
+In-Reply-To: <560469@nixpkgs.nixlore.dev>
+References: <560469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560512
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560469
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f79c0bcb42bb46a2275d1fa3514d3d412685c4a4.
+Merged into master as 35b1ffc1dc643d1b6a04b2407621b9c60e2797df.
