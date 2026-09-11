@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/8]_ceph:_20.2.3_->_20.2.4_(=E2=84=962)?=
-Date: Fri, 11 Sep 2026 05:14:05 +0000
-Message-ID: <560576.c5629824145@nixpkgs.nixlore.dev>
-In-Reply-To: <560576@nixpkgs.nixlore.dev>
-References: <560576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rkbin: 0-unstable-2025-12-30 -> 0-unstable-2026-06-26
+Date: Fri, 11 Sep 2026 05:38:29 +0000
+Message-ID: <560793.r5175303482@nixpkgs.nixlore.dev>
+In-Reply-To: <560793@nixpkgs.nixlore.dev>
+References: <560793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560576#issuecomment-5629824145
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560793#pullrequestreview-5175303482
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-django tests tend to be somewhat flaky, yes.
+Approved.
+
+It's been a long time since I looker at this package but the diff looks good to me.
+
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>
