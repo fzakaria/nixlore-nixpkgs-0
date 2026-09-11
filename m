@@ -1,17 +1,19 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.18.7 -> 0.20.0
-Date: Fri, 11 Sep 2026 15:14:43 +0000
-Message-ID: <561555.rc3990573959@nixpkgs.nixlore.dev>
-In-Reply-To: <561555.rc3989990282@nixpkgs.nixlore.dev>
-References: <561555@nixpkgs.nixlore.dev> <561555.rc3989990282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upower: drop unused systemd dependency
+Date: Fri, 11 Sep 2026 15:18:16 +0000
+Message-ID: <561420.r5180327877@nixpkgs.nixlore.dev>
+In-Reply-To: <561420@nixpkgs.nixlore.dev>
+References: <561420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561555#discussion_r3990573959
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561420#pullrequestreview-5180327877
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beszel/package.nix b/pkgs/by-name/be/beszel/package.nix
+Approved.
 
-Got it. I reintroduced `"TestServiceUpdateCPUPercent/subsequent_call_calculates_CPU_percentage"` in the `skippedTests` list.
+Seems OK. I can't reproduce ofborgs failures locally, tests pass for me. Is there any particular reason for this to go through staging?
+
+Reviewed-by: Hythera <Hythera@users.noreply.github.com>
