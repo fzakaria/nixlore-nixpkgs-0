@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
-Date: Fri, 11 Sep 2026 18:52:08 +0000
-Message-ID: <562003.c5639219906@nixpkgs.nixlore.dev>
-In-Reply-To: <562003@nixpkgs.nixlore.dev>
-References: <562003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland-proxy-virtwl: 0-unstable-2026-08-22 -> 0-unstable-2026-09-04
+Date: Fri, 11 Sep 2026 18:53:28 +0000
+Message-ID: <562036.merged.1789152808@nixpkgs.nixlore.dev>
+In-Reply-To: <562036@nixpkgs.nixlore.dev>
+References: <562036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#issuecomment-5639219906
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562036
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`android-mic` failed to build but I don't see how that's relevant to COSMIC so ignoring that. Everything else that is related to COSMIC builds.
+Merged into master as c2e44383ecf9fe557f4456f100cc54ed67ed8611.
