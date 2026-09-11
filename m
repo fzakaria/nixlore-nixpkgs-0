@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brettinternet" <brettinternet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] empire-compiler: 2.0.0 -> 2.0.2
-Date: Fri, 11 Sep 2026 19:57:25 +0000
-Message-ID: <562379.patch.f105974aa878@nixpkgs.nixlore.dev>
-In-Reply-To: <562379@nixpkgs.nixlore.dev>
-References: <562379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] hum: init at 0.9.1
+Date: Fri, 11 Sep 2026 19:59:32 +0000
+Message-ID: <562380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562379/commits/f105974aa878130adcfb11ebf3889d9b5bcf3841
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562380
+X-GitHub-Login: brettinternet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/em/empire-compiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds Hum 0.9.1 to nixpkgs using `buildGo127Module`.
 
-diff --git a/pkgs/by-name/em/empire-compiler/package.nix b/pkgs/by-name/em/empire-compiler/package.nix
-index fde8dca7c4cf..9ddb8dff2123 100644
---- a/pkgs/by-name/em/empire-compiler/package.nix
-+++ b/pkgs/by-name/em/empire-compiler/package.nix
-@@ -9,13 +9,13 @@
- 
- buildDotnetModule (finalAttrs: {
-   pname = "empire-compiler";
--  version = "2.0.0";
-+  version = "2.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "bc-security";
-     repo = "empire-compiler";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hquqUEQHdID+2dTWiSkMjcYi4wc6KlSllAD9vUzdH10=";
-+    hash = "sha256-k0y7pk79Az4lyXAcFP260T8WgCJSfxfaAtgsytC3wBw=";
-   };
- 
-   dotnet-sdk = dotnetCorePackages.sdk_10_0;
+- Uses the tagged `brettinternet/hum` v0.9.1 source
+- Sets `CGO_ENABLED=0`
+- Embeds version `0.9.1` and a reproducible build time via ldflags
+- Verifies `hum --version` with `versionCheckHook`
+- Adds Brett (`brettinternet`) to the maintainer list
+
+Validation:
+- `nix build -L .#hum` passed on x86_64-linux and aarch64-darwin
+- `./result/bin/hum --version` printed the expected version and reproducible timestamp
+- `nix run github:Mic92/nixpkgs-review -- wip` passed with one package built: `hum`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562380
+base-commit: 8d7d1d63da2854f44d8d4ae6e3c064150b6c2271
