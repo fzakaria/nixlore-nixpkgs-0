@@ -1,62 +1,37 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dexter: modernize
-Date: Fri, 11 Sep 2026 22:33:03 +0000
-Message-ID: <562412.patch.78e582b99d3f@nixpkgs.nixlore.dev>
-In-Reply-To: <562412@nixpkgs.nixlore.dev>
-References: <562412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 2.59.0 -> 2.60.0
+Date: Fri, 11 Sep 2026 22:38:40 +0000
+Message-ID: <562410.c5641433443@nixpkgs.nixlore.dev>
+In-Reply-To: <562410@nixpkgs.nixlore.dev>
+References: <562410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562412/commits/78e582b99d3f26d98b298210e41c4fcc66f0a2bf
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562410#issuecomment-5641433443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/de/dexter/package.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/de/dexter/package.nix b/pkgs/by-name/de/dexter/package.nix
-index 80bb6459224f..4a32e875895f 100644
---- a/pkgs/by-name/de/dexter/package.nix
-+++ b/pkgs/by-name/de/dexter/package.nix
-@@ -4,12 +4,15 @@
-   installShellFiles,
-   lib,
-   stdenv,
-+  versionCheckHook,
- }:
- 
- buildGoModule (finalAttrs: {
-   pname = "dexter";
-   version = "0.7.2";
- 
-+  __structuredAttrs = true;
-+
-   src = fetchFromGitHub {
-     owner = "remoteoss";
-     repo = "dexter";
-@@ -22,7 +25,6 @@ buildGoModule (finalAttrs: {
- 
-   ldflags = [
-     "-s"
--    "-w"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -37,10 +39,12 @@ buildGoModule (finalAttrs: {
-       --zsh <($out/bin/dexter completion zsh)
-   '';
- 
--  __structuredAttrs = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "version";
-+  doInstallCheck = true;
- 
-   meta = {
--    description = "A fast, full-featured Elixir LSP optimized for large codebases";
-+    description = "Fast, full-featured Elixir LSP optimized for large codebases";
-     homepage = "https://github.com/remoteoss/dexter";
-     changelog = "https://github.com/remoteoss/dexter/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     license = lib.licenses.mit;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562410`
+Commit: `7d2ca47ef9f7eece6439bf59ba19ea433696dacd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- arcanechat-tui
+- deltachat-repl
+- deltachat-rpc-server
+- libdeltachat
+- parla
+- python313Packages.deltachat
+- python313Packages.deltachat-rpc-client
+- python313Packages.deltachat2
+- python314Packages.deltachat
+- python314Packages.deltachat-rpc-client
+- python314Packages.deltachat2
