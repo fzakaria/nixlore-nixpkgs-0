@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosa-backdoor-detector: init at 0.6.0
-Date: Fri, 11 Sep 2026 17:29:40 +0000
-Message-ID: <562347.c5638221950@nixpkgs.nixlore.dev>
-In-Reply-To: <562347@nixpkgs.nixlore.dev>
-References: <562347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mkdocs-build-plantuml-plugin: fix build
+Date: Fri, 11 Sep 2026 17:31:52 +0000
+Message-ID: <562344.c5638256383@nixpkgs.nixlore.dev>
+In-Reply-To: <562344@nixpkgs.nixlore.dev>
+References: <562344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562347#issuecomment-5638221950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562344#issuecomment-5638256383
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,25 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-Command: `nixpkgs-review pr 562347`
-Commit: [`18aafa8aa344816252c1514388d592c37d8dd17a`](https://github.com/NixOS/nixpkgs/commit/18aafa8aa344816252c1514388d592c37d8dd17a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/18aafa8aa344816252c1514388d592c37d8dd17a..pull/562347/head))
-Merge: [`c20f6ca4c1492e405f4aa3f5feff359a8901a463`](https://github.com/NixOS/nixpkgs/commit/c20f6ca4c1492e405f4aa3f5feff359a8901a463)
+Command: `nixpkgs-review pr 562344`
+Commit: [`c56d3046395a0a811d5c092afd23efbb99fdaeb9`](https://github.com/NixOS/nixpkgs/commit/c56d3046395a0a811d5c092afd23efbb99fdaeb9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c56d3046395a0a811d5c092afd23efbb99fdaeb9..pull/562344/head))
+Merge: [`b63c6a95e3ca48ecb3fefca245b67a0871ff2c42`](https://github.com/NixOS/nixpkgs/commit/b63c6a95e3ca48ecb3fefca245b67a0871ff2c42)
 
-Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34627405264/attempts/1
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34627596672/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- rosa-backdoor-detector
+- python313Packages.mkdocs-build-plantuml-plugin
+- python314Packages.mkdocs-build-plantuml-plugin
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- rosa-backdoor-detector
+- python313Packages.mkdocs-build-plantuml-plugin
+- python314Packages.mkdocs-build-plantuml-plugin
 
 ---
 ### `x86_64-darwin`
@@ -43,6 +45,7 @@ Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34627405264/atte
 ---
 ### `aarch64-darwin` (sandbox = relaxed)
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- rosa-backdoor-detector
+- python313Packages.mkdocs-build-plantuml-plugin
+- python314Packages.mkdocs-build-plantuml-plugin
