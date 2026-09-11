@@ -1,19 +1,21 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "jansol" <jansol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] {_7zz,_7zip-zstd}/setup-hook.sh: don't extract alternate streams; allow safe parent symlinks; _7zip-zstd: install 7z.so on darwin
-Date: Fri, 11 Sep 2026 14:02:56 +0000
-Message-ID: <562093.c5635568270@nixpkgs.nixlore.dev>
-In-Reply-To: <562093@nixpkgs.nixlore.dev>
-References: <562093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2026-06-26 -> 0-unstable-2026-09-03
+Date: Fri, 11 Sep 2026 14:13:40 +0000
+Message-ID: <562224.r5179640476@nixpkgs.nixlore.dev>
+In-Reply-To: <562224@nixpkgs.nixlore.dev>
+References: <562224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093#issuecomment-5635568270
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562224#pullrequestreview-5179640476
+X-GitHub-Login: jansol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`hamrs-pro` and `perlPackages.DBDOracle` are broken before this PR anyway due to some unrelated install phase issues.
+Approved.
 
-`jprofiler` is too since it's missing the `-snld`:
+@NixOS/nixpkgs-merge-bot merge
 
-https://github.com/NixOS/nixpkgs/blob/0ce913b084635abd375d07f54298028f583c9cbb/pkgs/by-name/jp/jprofiler/package.nix#L108
+The only upstream change is the addition of an AI policy, no code changes.
+
+Reviewed-by: jansol <jansol@users.noreply.github.com>
