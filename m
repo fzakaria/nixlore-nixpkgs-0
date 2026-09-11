@@ -1,47 +1,51 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "kevinpita" <kevinpita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cbconvert{,-gui}: 1.1.0 -> 1.2.0
-Date: Fri, 11 Sep 2026 00:02:04 +0000
-Message-ID: <562028.c5627192057@nixpkgs.nixlore.dev>
-In-Reply-To: <562028@nixpkgs.nixlore.dev>
-References: <562028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgbot: init at 0.8.1
+Date: Fri, 11 Sep 2026 00:07:47 +0000
+Message-ID: <562037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562028#issuecomment-5627192057
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562037
+X-GitHub-Login: kevinpita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Add [pgbot](https://pgbot.dev) 0.8.1, a command-line tool that connects read-only to PostgreSQL and reports database health, queries, tables, and indexes.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+Build from source with Go 1.27. Include Bash, Fish, and Zsh completions. Set @kevinpita as maintainer.
 
-Command: `nixpkgs-review pr 562028`
-Commit: [`def1cd328319bcc3080dc93245adfb074cc7ea51`](https://github.com/NixOS/nixpkgs/commit/def1cd328319bcc3080dc93245adfb074cc7ea51) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/def1cd328319bcc3080dc93245adfb074cc7ea51..pull/562028/head))
-Merge: [`a0ac8a29c4d1627ee309067a3bee314ae0284b69`](https://github.com/NixOS/nixpkgs/commit/a0ac8a29c4d1627ee309067a3bee314ae0284b69)
+## Things done
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34544391891/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cbconvert
-- cbconvert-gui
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cbconvert
-- cbconvert-gui
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/562037
+base-commit: a22c3bff72bc6964046fa1b6a1f6cba3d7484240
