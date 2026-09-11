@@ -1,15 +1,16 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chemonke" <chemonke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apidog: 2.8.43 -> 2.8.45
-Date: Thu, 10 Sep 2026 20:47:20 +0000
-Message-ID: <558730.merged.1789073240@nixpkgs.nixlore.dev>
-In-Reply-To: <558730@nixpkgs.nixlore.dev>
-References: <558730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.selfies: init at 2.2.0
+Date: Fri, 11 Sep 2026 06:13:20 +0000
+Message-ID: <558766.c5630290177@nixpkgs.nixlore.dev>
+In-Reply-To: <558766@nixpkgs.nixlore.dev>
+References: <558766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558730
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558766#issuecomment-5630290177
+X-GitHub-Login: chemonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d38da512b899a63c079d9c310e9c59e7065d8124.
+Hi @natsukium 
+When I supplied patches for the biopandas nix package you maintain, I noticed that you also work in chemistry. I think you have merge access to nixpkgs, perhaps you are also interested in seeing this package added?
