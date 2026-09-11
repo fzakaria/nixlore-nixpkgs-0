@@ -1,52 +1,53 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hashcat: remove cudatoolkit, modernize
-Date: Fri, 11 Sep 2026 22:08:45 +0000
-Message-ID: <562407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hashcat: cleanup ldpath, remove cudatoolkit
+Date: Fri, 11 Sep 2026 22:08:46 +0000
+Message-ID: <562407.patch.46f165a360e2@nixpkgs.nixlore.dev>
+In-Reply-To: <562407@nixpkgs.nixlore.dev>
+References: <562407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562407/commits/46f165a360e2ef292d1928e49db7548d36a4e528
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **hashcat: cleanup ldpath, remove cudatoolkit**
-- **hashcat: enable strictDeps, structuredAttrs, add versionCheckHook**
-
-Tested with `hashcat -I`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562407
-base-commit: 39321e03b1c6ee1f10ddbdeff0685c1840791995
+ pkgs/by-name/ha/hashcat/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ha/hashcat/package.nix b/pkgs/by-name/ha/hashcat/package.nix
+index e905d0bd94af..e09bf5df8a47 100644
+--- a/pkgs/by-name/ha/hashcat/package.nix
++++ b/pkgs/by-name/ha/hashcat/package.nix
+@@ -12,7 +12,7 @@
+   ocl-icd,
+   perl,
+   python3,
+-  rocmPackages ? { },
++  rocmPackages,
+   rocmSupport ? config.rocmSupport,
+   xxhash,
+   zlib,
+@@ -93,15 +93,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postFixup =
+     let
+-      LD_LIBRARY_PATH = builtins.concatStringsSep ":" (
++      LD_LIBRARY_PATH = lib.makeLibraryPath (
+         [
+-          "${ocl-icd}/lib"
++          ocl-icd
+         ]
+         ++ lib.optionals cudaSupport [
+-          "${cudaPackages.cudatoolkit}/lib"
++          cudaPackages.cuda_nvrtc
++          cudaPackages.cuda_cudart
+         ]
+         ++ lib.optionals rocmSupport [
+-          "${rocmPackages.clr}/lib"
++          rocmPackages.clr
+         ]
+       );
+     in
