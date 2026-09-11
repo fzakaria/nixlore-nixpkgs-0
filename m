@@ -1,50 +1,51 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cadabra2: fix build
-Date: Fri, 11 Sep 2026 22:39:19 +0000
-Message-ID: <562413.patch.7609c0326cd3@nixpkgs.nixlore.dev>
-In-Reply-To: <562413@nixpkgs.nixlore.dev>
-References: <562413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] qemu: cache minimal variant
+Date: Fri, 11 Sep 2026 22:39:27 +0000
+Message-ID: <562414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562413/commits/7609c0326cd30ad9bda6e4573b75d97bad13f15e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562414
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c4f848b9ec9535dd7b00299619e03f42c048ea80)
----
- pkgs/by-name/ca/cadabra2/package.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+qemu_test cannot be used as it breaks ownership in 9p shares. The next closest thing is the minimal variant, so lets cache it, too.
 
-diff --git a/pkgs/by-name/ca/cadabra2/package.nix b/pkgs/by-name/ca/cadabra2/package.nix
-index 8f2db33d4b22..68bf651c7c76 100644
---- a/pkgs/by-name/ca/cadabra2/package.nix
-+++ b/pkgs/by-name/ca/cadabra2/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  fetchpatch2,
- 
-   cmake,
-   pkg-config,
-@@ -51,6 +52,18 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-Pbk9SmJ64CZ+yxMj53JpxULBQye2ETDi8xNKw38cC9k=";
-   };
- 
-+  patches = [
-+    # Backport a MicroTeX fix for fontconfig >= 2.18.
-+    # Remove once cadabra2 updates its MicroTeX submodule to 7944eb4 or later.
-+    (fetchpatch2 {
-+      name = "microtex-fix-recent-fontconfig-build.patch";
-+      url = "https://github.com/kpeeters/MicroTeX/commit/7944eb496dec1b7ff8af4c13e0cfee279eea30b8.patch?full_index=1";
-+      extraPrefix = "submodules/microtex/";
-+      stripLen = 1;
-+      hash = "sha256-mobQF8uZGF1bdddYoyAxrZ4XhbMwUuK8kLwjmVrZZh0=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-       --replace-fail 'MESSAGE(FATAL_ERROR "Building with -DPACKAGING_MODE=ON also requires -DCMAKE_INSTALL_PREFIX=/usr")' ""
+Building this in CI also aids to prevent further breakages like https://github.com/NixOS/nixpkgs/pull/547200
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562414
+base-commit: 1952823b39dc880068ca9eb8e38d153a06b61c9d
