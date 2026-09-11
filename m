@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hickory-dns: 0.26.2 -> 0.26.3
-Date: Fri, 11 Sep 2026 18:53:04 +0000
-Message-ID: <562097.merged.1789152784@nixpkgs.nixlore.dev>
-In-Reply-To: <562097@nixpkgs.nixlore.dev>
-References: <562097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.57 -> 3.24.67
+Date: Fri, 11 Sep 2026 18:53:24 +0000
+Message-ID: <562175.r5182400767@nixpkgs.nixlore.dev>
+In-Reply-To: <562175@nixpkgs.nixlore.dev>
+References: <562175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562175#pullrequestreview-5182400767
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 120012b51458dd573540aa7eccab0ce22600a25a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
