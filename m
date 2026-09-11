@@ -1,54 +1,49 @@
-From: "Florian Sanders" <florian.sanders@clever.cloud>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clever-tools: 4.11.0 -> 5.0.0
-Date: Fri, 11 Sep 2026 22:52:16 +0000
-Message-ID: <562415.patch.ae3b3f898208@nixpkgs.nixlore.dev>
-In-Reply-To: <562415@nixpkgs.nixlore.dev>
-References: <562415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.16.6 -> 0.16.7
+Date: Fri, 11 Sep 2026 22:54:58 +0000
+Message-ID: <562416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562415/commits/ae3b3f898208274c306d72162d32573e974a6b7e
-X-GitHub-Login: florian-sanders-cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562416
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clever-tools/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.16.7
+Diff: https://github.com/astral-sh/ruff/compare/0.16.6...0.16.7
 
-diff --git a/pkgs/by-name/cl/clever-tools/package.nix b/pkgs/by-name/cl/clever-tools/package.nix
-index 44701880bf30..6267edc3a2b5 100644
---- a/pkgs/by-name/cl/clever-tools/package.nix
-+++ b/pkgs/by-name/cl/clever-tools/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   buildNpmPackage,
-   fetchFromGitHub,
--  nodejs_22,
-+  nodejs_24,
-   installShellFiles,
-   makeWrapper,
-   stdenv,
-@@ -11,18 +11,18 @@
- buildNpmPackage rec {
-   pname = "clever-tools";
- 
--  version = "4.11.0";
-+  version = "5.0.0";
- 
--  nodejs = nodejs_22;
-+  nodejs = nodejs_24;
- 
-   src = fetchFromGitHub {
-     owner = "CleverCloud";
-     repo = "clever-tools";
-     rev = version;
--    hash = "sha256-ma1EZL5xuUw8BrECFamSR1I8XJk8PERW7YJSj8JTp4w=";
-+    hash = "sha256-9znQ7AsjYNQ70laoKyV42Avvt4JL3FgVdY/tEhX/nNY=";
-   };
- 
--  npmDepsHash = "sha256-9TPH+jRcM161MhabA9m0GcgAzc+yO1a1zh8vQHjZt7g=";
-+  npmDepsHash = "sha256-q9CfE7ImYLSrDR7uApNmL3/T/IEuOGx4W4VJT9+KFs4=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562416
+base-commit: 08c108de01e5c16ac62c249fada9cf8ca1240874
