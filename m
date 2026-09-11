@@ -1,15 +1,15 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtksourceview: drop unversioned alias
-Date: Fri, 11 Sep 2026 16:36:23 +0000
-Message-ID: <559987.c5637595134@nixpkgs.nixlore.dev>
-In-Reply-To: <559987@nixpkgs.nixlore.dev>
-References: <559987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja-desktop: fix desktop file and actually install it
+Date: Fri, 11 Sep 2026 17:21:50 +0000
+Message-ID: <560054.c5638110444@nixpkgs.nixlore.dev>
+In-Reply-To: <560054@nixpkgs.nixlore.dev>
+References: <560054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559987#issuecomment-5637595134
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560054#issuecomment-5638110444
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Crap, sorry about that. I wonder how I missed that. Looking into it.
+Rebased on top of #559323, nothing changes regarding this PR though.
