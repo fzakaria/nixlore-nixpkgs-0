@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "timon-schelling" <timon-schelling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl3-shadercross: 0-unstable-2026-06-26 -> 0-unstable-2026-09-03
-Date: Fri, 11 Sep 2026 14:23:32 +0000
-Message-ID: <562224.c5635900464@nixpkgs.nixlore.dev>
-In-Reply-To: <562224@nixpkgs.nixlore.dev>
-References: <562224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rio: build binary only
+Date: Fri, 11 Sep 2026 14:25:12 +0000
+Message-ID: <562109.c5635923071@nixpkgs.nixlore.dev>
+In-Reply-To: <562109@nixpkgs.nixlore.dev>
+References: <562109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562224#issuecomment-5635900464
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562109#issuecomment-5635923071
+X-GitHub-Login: timon-schelling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jansol wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: jansol is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: jansol is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 562109`
+Commit: [`0963543d4279f3e99dbdeb235800b3665f1fe944`](https://github.com/NixOS/nixpkgs/commit/0963543d4279f3e99dbdeb235800b3665f1fe944) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0963543d4279f3e99dbdeb235800b3665f1fe944..pull/562109/head))
+Merge: [`859fa4c752475af8d2a30414da18ab09b8129b81`](https://github.com/NixOS/nixpkgs/commit/859fa4c752475af8d2a30414da18ab09b8129b81)
+
+Logs: https://github.com/timon-schelling/run-nixpkgs-review/actions/runs/34607358232/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rio
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rio
+
+---
+### `aarch64-darwin` (sandbox = false)
+
+  :white_check_mark: 1 package built:
+
+- rio
