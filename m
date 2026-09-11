@@ -1,35 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mypy-boto3-*: updates
-Date: Fri, 11 Sep 2026 09:18:34 +0000
-Message-ID: <562211.c5632300643@nixpkgs.nixlore.dev>
-In-Reply-To: <562211@nixpkgs.nixlore.dev>
-References: <562211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.hourly-weather: 7.0.0 -> 7.1.0
+Date: Fri, 11 Sep 2026 09:19:59 +0000
+Message-ID: <562193.r5177030923@nixpkgs.nixlore.dev>
+In-Reply-To: <562193@nixpkgs.nixlore.dev>
+References: <562193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562211#issuecomment-5632300643
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562193#pullrequestreview-5177030923
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 562211`
-Commit: `9760b91b7a7423f0028f37fd3d495b5e30511b48`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-ec2
-- python313Packages.mypy-boto3-outposts
-- python313Packages.mypy-boto3-sagemaker
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-ec2
-- python314Packages.mypy-boto3-outposts
-- python314Packages.mypy-boto3-sagemaker
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
