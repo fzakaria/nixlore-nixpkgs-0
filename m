@@ -1,17 +1,23 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.licenses: improve doc-comments
-Date: Fri, 11 Sep 2026 15:46:08 +0000
-Message-ID: <562286.c5636980755@nixpkgs.nixlore.dev>
-In-Reply-To: <562286@nixpkgs.nixlore.dev>
-References: <562286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arcan-wrapped: add license
+Date: Fri, 11 Sep 2026 15:53:48 +0000
+Message-ID: <562115.rc3990940291@nixpkgs.nixlore.dev>
+In-Reply-To: <562115.rc3986372971@nixpkgs.nixlore.dev>
+References: <562115@nixpkgs.nixlore.dev> <562115.rc3986372971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562286#issuecomment-5636980755
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562115#discussion_r3990940291
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What is the difference between a license and a license expression? If there is none, can we choose to stick to the simpler grammar? (just License )
+> diff --git a/pkgs/by-name/ar/arcan/wrapper.nix b/pkgs/by-name/ar/arcan/wrapper.nix
+> @@ -25,6 +25,8 @@ symlinkJoin {
+>          --set ARCAN_SCRIPTPATH "${placeholder "out"}/share/arcan/scripts/"
+>      done
+>    '';
+> +
+> +  meta.license = arcan.meta.license;
 
-I used license when in was referring to a [simple licenses](https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/#simple-license-expressions) and license expression when it can either be a [composite](https://spdx.github.io/spdx-spec/v3.0.1/annexes/spdx-license-expressions/#composite-license-expressions) or simple license
+I've only recently learned about it, myself (thanks to @jian-lin in https://github.com/NixOS/nixpkgs/pull/559923#discussion_r3959711450). I'm fine with inheriting everything as well. The important thing to me is exposing the same information in the wrapped derivation
