@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openxr-loader: 1.1.62 -> 1.1.65
-Date: Fri, 11 Sep 2026 09:38:23 +0000
-Message-ID: <562222.patch.56e5a838cc25@nixpkgs.nixlore.dev>
-In-Reply-To: <562222@nixpkgs.nixlore.dev>
-References: <562222@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protobuf: add `proto` output to fix `protobufc` build
+Date: Fri, 11 Sep 2026 09:41:40 +0000
+Message-ID: <562223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562222/commits/56e5a838cc25cef83cb8a20c560a4f5d00638e6d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562223
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/openxr-loader/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes: https://github.com/NixOS/nixpkgs/pull/560607#issuecomment-5626754277
+```console
+$ du -sh $(nix-build -A protobuf.all)
+1.8M    /nix/store/jicfp748rsfbyahgbhcvimn6jqd4d71g-protobuf-36.1
+12M     /nix/store/yaw0bfk2vx6ahzwvg6vbif14f4i83h8d-protobuf-36.1-lib
+5.8M    /nix/store/cq7vsbrg50yr4ihmd7i1mzp90zingws8-protobuf-36.1-dev
+204K    /nix/store/4lajsaq9xsvlzh9cr9fxmvrzcr3kh472-protobuf-36.1-proto
+103M    /nix/store/s03gznygfs4gs5gqk02sqxdk67s7pz5p-protobuf-36.1-debug
+```
+## Things done
 
-diff --git a/pkgs/by-name/op/openxr-loader/package.nix b/pkgs/by-name/op/openxr-loader/package.nix
-index 565d15b30a37..bfb3811d19c1 100644
---- a/pkgs/by-name/op/openxr-loader/package.nix
-+++ b/pkgs/by-name/op/openxr-loader/package.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openxr-loader";
--  version = "1.1.62";
-+  version = "1.1.65";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenXR-SDK-Source";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-FEjn42uK27HI50CKxoD08T0LJdH4d3Fc1HLwdnsYRDU=";
-+    hash = "sha256-NFsbjGgraHnvOHkoDbjRJn0bssT4kjUY0srjEvvdapY=";
-   };
- 
-   nativeBuildInputs = [
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562223
+base-commit: 9944c84aed139ce23aa3920382a0e77beaae9ff9
