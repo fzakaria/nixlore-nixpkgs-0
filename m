@@ -1,32 +1,32 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] quba: use default _7zz unpack options
-Date: Fri, 11 Sep 2026 02:41:07 +0000
-Message-ID: <562093.patch.af82473316b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] jprofiler: fix unpackPhase
+Date: Fri, 11 Sep 2026 02:41:08 +0000
+Message-ID: <562093.patch.1434752e6c8d@nixpkgs.nixlore.dev>
 In-Reply-To: <562093@nixpkgs.nixlore.dev>
 References: <562093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093/commits/af82473316b0c5c709ca5962d12f23bf79f1829c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093/commits/1434752e6c8d255575f5d6ab2f4a62a914a884ea
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The _7zz unpack hook now passes -sns- -snld by default.
+Add 7zz -snld to allow symlinks with ../ component.
 ---
- pkgs/by-name/qu/quba/package.nix | 2 +-
+ pkgs/by-name/jp/jprofiler/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/qu/quba/package.nix b/pkgs/by-name/qu/quba/package.nix
-index 05bd32f69404..08f405dcf43c 100644
---- a/pkgs/by-name/qu/quba/package.nix
-+++ b/pkgs/by-name/qu/quba/package.nix
-@@ -66,7 +66,7 @@ let
-       hash = "sha256-dVi4PAOEfIcqgP5ljqvN4X2y4fAuq1p5xDFBUI/YW6I=";
-     };
+diff --git a/pkgs/by-name/jp/jprofiler/package.nix b/pkgs/by-name/jp/jprofiler/package.nix
+index 3e380282639a..b3edb81d81cd 100644
+--- a/pkgs/by-name/jp/jprofiler/package.nix
++++ b/pkgs/by-name/jp/jprofiler/package.nix
+@@ -105,7 +105,7 @@ let
+     unpackPhase = ''
+       runHook preUnpack
  
--    unpackCmd = "7zz x -bd -osource -xr'!*/Applications' -xr'!*com.apple.provenance' $curSrc";
-+    unpackCmd = "7zz x -bd -sns- -snld -osource -xr'!*/Applications' $curSrc";
+-      7zz x $src -x!JProfiler/\[\]
++      7zz x -snld $src -x!JProfiler/\[\]
  
-     nativeBuildInputs = [ _7zz ];
- 
+       runHook postUnpack
+     '';
