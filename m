@@ -1,15 +1,15 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.266 -> 2.1.267
-Date: Fri, 11 Sep 2026 06:26:44 +0000
-Message-ID: <561819.closed.1789108004@nixpkgs.nixlore.dev>
-In-Reply-To: <561819@nixpkgs.nixlore.dev>
-References: <561819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [26.05] curlMinimal: 8.21.0 -> 8.22.0
+Date: Fri, 11 Sep 2026 06:40:01 +0000
+Message-ID: <561666.merged.1789108801@nixpkgs.nixlore.dev>
+In-Reply-To: <561666@nixpkgs.nixlore.dev>
+References: <561666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561819
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561666
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-26.05 as efc0f4635059b6f198dabbbc505761a9b85272c7.
