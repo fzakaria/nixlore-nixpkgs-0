@@ -1,27 +1,111 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojo-bin: init at 1.0.0
-Date: Fri, 11 Sep 2026 07:18:52 +0000
-Message-ID: <559250.rc3986794537@nixpkgs.nixlore.dev>
-In-Reply-To: <559250.patch.4901f45984cc@nixpkgs.nixlore.dev>
-References: <559250@nixpkgs.nixlore.dev> <559250.patch.4901f45984cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yosys: fix `yosys-config` shebang
+Date: Fri, 11 Sep 2026 09:03:51 +0000
+Message-ID: <559059.c5632092825@nixpkgs.nixlore.dev>
+In-Reply-To: <559059@nixpkgs.nixlore.dev>
+References: <559059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559250#discussion_r3986794537
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559059#issuecomment-5632092825
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mojo-bin/package.nix b/pkgs/by-name/mo/mojo-bin/package.nix
-> @@ -0,0 +1,201 @@
-> [...]
-> +      The prebuilt Linux toolchain requires an x86-64-v3 processor on x86_64,
-> +      or an ARM Neoverse N1 processor or newer on aarch64. It includes the MAX
-> +      core runtime needed for accelerator compilation, but not MAX's optional
-> +      distributed multi-GPU SHMEM support.
-> +    '';
-> +    homepage = "https://www.modular.com/mojo";
-> +    license = lib.licenses.unfree;
-> +    maintainers = with lib.maintainers; [ samuela ];
+## :white_check_mark: `nixpkgs-review` result
 
-Can you please add me as well?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 559059`
+Commit: [`21e8b9e814e0f34659e32fa5d8b5bb197fa1bc43`](https://github.com/NixOS/nixpkgs/commit/21e8b9e814e0f34659e32fa5d8b5bb197fa1bc43) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/21e8b9e814e0f34659e32fa5d8b5bb197fa1bc43..pull/559059/head))
+Merge: [`b4633569f4385d89c2beb28f749903ea705b2c69`](https://github.com/NixOS/nixpkgs/commit/b4633569f4385d89c2beb28f749903ea705b2c69)
+
+Triggered by @carlossless (498906)
+Logs: https://github.com/carlossless/nixpkgs-review-gha/actions/runs/34569501524/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 24 packages built:
+
+- cynthion
+- fusesoc
+- glasgow
+- mcy
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-soc
+- python313Packages.cynthion
+- python313Packages.edalize
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.yosys
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.cynthion
+- python314Packages.edalize
+- python314Packages.luna-soc
+- python314Packages.luna-usb
+- yosys (python314Packages.yosys)
+- sby
+- silice
+- yosys-bluespec
+- yosys-ghdl
+
+---
+### `aarch64-linux`
+:white_check_mark: 24 packages built:
+
+- cynthion
+- fusesoc
+- glasgow
+- mcy
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-soc
+- python313Packages.cynthion
+- python313Packages.edalize
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.yosys
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.cynthion
+- python314Packages.edalize
+- python314Packages.luna-soc
+- python314Packages.luna-usb
+- yosys (python314Packages.yosys)
+- sby
+- silice
+- yosys-bluespec
+- yosys-ghdl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 24 packages built:
+
+- cynthion
+- fusesoc
+- glasgow
+- mcy
+- python313Packages.amaranth
+- python313Packages.amaranth-boards
+- python313Packages.amaranth-soc
+- python313Packages.cynthion
+- python313Packages.edalize
+- python313Packages.luna-soc
+- python313Packages.luna-usb
+- python313Packages.yosys
+- python314Packages.amaranth
+- python314Packages.amaranth-boards
+- python314Packages.amaranth-soc
+- python314Packages.cynthion
+- python314Packages.edalize
+- python314Packages.luna-soc
+- python314Packages.luna-usb
+- yosys (python314Packages.yosys)
+- sby
+- silice
+- yosys-bluespec
+- yosys-ghdl
