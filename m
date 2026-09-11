@@ -1,17 +1,15 @@
-From: "thbemme" <thbemme@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] librewolf-unwrapped: 155.0-1 -> 155.0.1-1
-Date: Fri, 11 Sep 2026 16:12:36 +0000
-Message-ID: <561680.r5180911906@nixpkgs.nixlore.dev>
-In-Reply-To: <561680@nixpkgs.nixlore.dev>
-References: <561680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] kdePackages: Plasma 6.7.5 -> 6.8
+Date: Fri, 11 Sep 2026 16:20:41 +0000
+Message-ID: <561955.c5637406993@nixpkgs.nixlore.dev>
+In-Reply-To: <561955@nixpkgs.nixlore.dev>
+References: <561955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561680#pullrequestreview-5180911906
-X-GitHub-Login: thbemme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561955#issuecomment-5637406993
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thbemme <thbemme@users.noreply.github.com>
+Thanks, this actually gave me an idea of I think what's going wrong. Currently running a test build...
