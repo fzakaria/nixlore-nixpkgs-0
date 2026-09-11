@@ -1,38 +1,30 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos-container: add license
-Date: Fri, 11 Sep 2026 04:54:22 +0000
-Message-ID: <562137.patch.79911202e281@nixpkgs.nixlore.dev>
-In-Reply-To: <562137@nixpkgs.nixlore.dev>
-References: <562137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mojoshader: 0-unstable-2026-04-28 -> 0-unstable-2026-09-03
+Date: Fri, 11 Sep 2026 04:55:58 +0000
+Message-ID: <562120.c5629688199@nixpkgs.nixlore.dev>
+In-Reply-To: <562120@nixpkgs.nixlore.dev>
+References: <562120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562137/commits/79911202e2810dad64a806fcfa65142e666a47cb
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562120#issuecomment-5629688199
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/nixos-container/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+@UlyssesZh wants to merge this PR.
 
-diff --git a/pkgs/by-name/ni/nixos-container/package.nix b/pkgs/by-name/ni/nixos-container/package.nix
-index cd6da383696b..5f90f91bf7bc 100644
---- a/pkgs/by-name/ni/nixos-container/package.nix
-+++ b/pkgs/by-name/ni/nixos-container/package.nix
-@@ -1,4 +1,5 @@
- {
-+  lib,
-   replaceVarsWith,
-   perl,
-   shadow,
-@@ -46,5 +47,8 @@ replaceVarsWith {
-       --fish ${./nixos-container-completion.fish}
-   '';
- 
--  meta.mainProgram = "nixos-container";
-+  meta = {
-+    mainProgram = "nixos-container";
-+    license = lib.licenses.mit;
-+  };
- }
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: UlyssesZh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: UlyssesZh is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
