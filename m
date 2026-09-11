@@ -1,17 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] gitlab: 19.3.1 -> 19.3.2
-Date: Fri, 11 Sep 2026 08:18:32 +0000
-Message-ID: <562181.r5176409711@nixpkgs.nixlore.dev>
-In-Reply-To: <562181@nixpkgs.nixlore.dev>
-References: <562181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linyaps: 1.14.0 -> 1.14.1
+Date: Fri, 11 Sep 2026 08:21:03 +0000
+Message-ID: <562202.merged.1789114863@nixpkgs.nixlore.dev>
+In-Reply-To: <562202@nixpkgs.nixlore.dev>
+References: <562202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562181#pullrequestreview-5176409711
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562202
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>
+Merged into master as 3830c591e497632e761c63c37324f277d1371445.
