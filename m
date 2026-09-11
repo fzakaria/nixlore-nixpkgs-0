@@ -1,15 +1,15 @@
-From: "pcboy" <pcboy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzf-rs: 1.3.7 -> 2.0.0
-Date: Fri, 11 Sep 2026 22:55:45 +0000
-Message-ID: <562033.c5641558498@nixpkgs.nixlore.dev>
-In-Reply-To: <562033@nixpkgs.nixlore.dev>
-References: <562033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jabcode: fix version
+Date: Fri, 11 Sep 2026 23:00:29 +0000
+Message-ID: <561654.merged.1789167629@nixpkgs.nixlore.dev>
+In-Reply-To: <561654@nixpkgs.nixlore.dev>
+References: <561654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562033#issuecomment-5641558498
-X-GitHub-Login: pcboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561654
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 216fc99e6d9cfdf6e5a8e21f2cfe20428550a117.
