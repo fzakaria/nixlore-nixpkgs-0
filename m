@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mackup: 0.11.1 -> 0.11.2
+Subject: Re: [PATCH 0/1] setbfree: 0.8.16 -> 0.8.17
 Date: Fri, 11 Sep 2026 19:09:53 +0000
-Message-ID: <562341.merged.1789153793@nixpkgs.nixlore.dev>
-In-Reply-To: <562341@nixpkgs.nixlore.dev>
-References: <562341@nixpkgs.nixlore.dev>
+Message-ID: <562348.merged.1789153793@nixpkgs.nixlore.dev>
+In-Reply-To: <562348@nixpkgs.nixlore.dev>
+References: <562348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562348
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 890f6a4df0e287be2a6653d18da99396b43e5222.
+Merged into master as 397511756296b91c6e786d89d575037cc6e5e69a.
