@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sqlmap: 1.10.8 -> 1.10.9
-Date: Fri, 11 Sep 2026 13:03:42 +0000
-Message-ID: <562016.r5178931911@nixpkgs.nixlore.dev>
-In-Reply-To: <562016@nixpkgs.nixlore.dev>
-References: <562016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.homelink-integration-api: 0.0.5 -> 0.1.0
+Date: Fri, 11 Sep 2026 13:05:34 +0000
+Message-ID: <562048.merged.1789131934@nixpkgs.nixlore.dev>
+In-Reply-To: <562048@nixpkgs.nixlore.dev>
+References: <562048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562016#pullrequestreview-5178931911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562048
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 935059fd76bf284ffe348d2c49d5178a709ed682.
