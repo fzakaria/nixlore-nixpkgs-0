@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.databricks.databricks: 2.15.0 -> 2.17.1
-Date: Fri, 11 Sep 2026 19:27:28 +0000
-Message-ID: <562235.merged.1789154848@nixpkgs.nixlore.dev>
-In-Reply-To: <562235@nixpkgs.nixlore.dev>
-References: <562235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.pcsx-rearmed: 0-unstable-2026-08-27 -> 0-unstable-2026-09-05
+Date: Fri, 11 Sep 2026 19:28:03 +0000
+Message-ID: <562249.merged.1789154883@nixpkgs.nixlore.dev>
+In-Reply-To: <562249@nixpkgs.nixlore.dev>
+References: <562249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562249
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 507ed6ced71d8806a27a1de34d5181e094a7f802.
+Merged into master as f8e6a38cdff641d199fc492909cdac2193b28c82.
