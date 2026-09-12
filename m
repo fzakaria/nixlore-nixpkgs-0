@@ -1,27 +1,30 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qemu-vm: restore 9p support for darwin; add darwin.linux-builder back to release blocker
-Date: Sat, 12 Sep 2026 12:21:47 +0000
-Message-ID: <562444.c5645851236@nixpkgs.nixlore.dev>
-In-Reply-To: <562444@nixpkgs.nixlore.dev>
-References: <562444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0.4.0-unstable-2026-08-28 -> 0.5.0-unstable-2026-09-11
+Date: Sat, 12 Sep 2026 12:29:24 +0000
+Message-ID: <562530.c5645887192@nixpkgs.nixlore.dev>
+In-Reply-To: <562530@nixpkgs.nixlore.dev>
+References: <562530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562444#issuecomment-5645851236
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562530#issuecomment-5645887192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> an [explicitly-documented feature](https://nixos.org/manual/nixos/unstable/#sec-running-nixos-tests-requirements) that impacts people working with and on NixOS
+@phanirithvij wants to merge this PR.
 
-That's true and fair but it also states that it needs some kind of remote builder: 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: phanirithvij is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: phanirithvij is a maintainer of all touched packages on the master branch.
 
-> If you run the tests on a macOS machine, you also need a “remote” builder for Linux; possibly a VM. [nix-darwin](https://daiderd.com/nix-darwin/) users may enable [nix.linux-builder.enable](https://daiderd.com/nix-darwin/manual/index.html#opt-nix.linux-builder.enable) to launch such a VM.
-
-And it's worth noting that make-disk-image (which is used in a large share of our tests) has been using virtiofs since December 2024 and thus has only been able to be used with nested virt on darwin.
-
-However, I think it's fine to go with this for now as a sort of stopgap solution. I do, however, also think that we have a too tight coupling here where the qemu-vm module tries to do too much and is thus very hard to evolve. Ideally we end up in a state where we have different backends that can be managed in a different lifecycle (e.g. one for Darwin & one for Linux).
-
-It's good to know that @booxter is comitted to help maintain this. 
-
-Let me run the systemd tests really quick and then we can get this merged.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
