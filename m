@@ -1,42 +1,42 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "dump247" <dump247@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 10.3.0 -> 10.3.2
-Date: Sat, 12 Sep 2026 20:05:56 +0000
-Message-ID: <562656.c5648362943@nixpkgs.nixlore.dev>
-In-Reply-To: <562656@nixpkgs.nixlore.dev>
-References: <562656@nixpkgs.nixlore.dev>
+Subject: Re: nixos/sd-image-aarch64: console=ttyAMA0 claims the Bluetooth UART on the Raspberry Pi boards the image targets
+Date: Sat, 12 Sep 2026 20:15:49 +0000
+Message-ID: <562651.c5648415583@nixpkgs.nixlore.dev>
+In-Reply-To: <562651@nixpkgs.nixlore.dev>
+References: <562651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562656#issuecomment-5648362943
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562651#issuecomment-5648415583
+X-GitHub-Login: dump247
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Update — I now have the failing-state logs, and they correct the mechanism I inferred above.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+On a Raspberry Pi 3B booted from an `sd-image-aarch64` system still carrying the module's default `console=ttyAMA0,115200n8`:
 
-Command: `nixpkgs-review pr 562656`
-Commit: [`648ab40d8e950e96d02847aef3553da57aac0d69`](https://github.com/NixOS/nixpkgs/commit/648ab40d8e950e96d02847aef3553da57aac0d69) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/648ab40d8e950e96d02847aef3553da57aac0d69..pull/562656/head))
-Merge: [`1ddf1e7a5e669898e11f537cac92297f93cdf1e7`](https://github.com/NixOS/nixpkgs/commit/1ddf1e7a5e669898e11f537cac92297f93cdf1e7)
+```
+$ cat /sys/class/tty/console/active
+ttyAMA0 tty0
 
-Triggered by @iamanaws (78835633)
-Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/34715741775/attempts/1
+$ dmesg | grep -iE 'hci|bcm'
+Bluetooth: HCI UART driver ver 2.3
+Bluetooth: HCI UART protocol H4 registered
+Bluetooth: HCI UART protocol BCSP registered
+Bluetooth: HCI UART protocol LL registered
+Bluetooth: HCI UART protocol Broadcom registered
+Bluetooth: HCI UART protocol QCA registered
+Bluetooth: HCI UART protocol Marvell registered
+hci_uart_bcm serial0-0: supply vbat not found, using dummy regulator
+hci_uart_bcm serial0-0: supply vddio not found, using dummy regulator
+Bluetooth: hci0: BCM: chip id 94
+Bluetooth: hci0: command 0xfc6e tx timeout
+Bluetooth: hci0: BCM: Read controller features failed (-110)
+```
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+The serdev child does bind and `hci_uart_bcm` does attach, contrary to what I wrote in the "Inferred, not directly captured" section above. `hci0` is created, and the initial chip id read even succeeds. What fails is everything after it — HCI commands time out with `-110`, `BCM: Read controller features` fails, and the controller never becomes usable.
 
-- rqlite
+So the corrected mechanism is contention rather than exclusion. The kernel console and the serdev client are both attached to the same PL011, and the controller's responses are not reliably delivered to the HCI layer.
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- rqlite
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- rqlite
+The conclusion and the fix are unchanged. Removing `console=ttyAMA0,115200n8` and changing nothing else gives a working controller on the same hardware, with `hci0` on the same serdev path reporting its address and chip id.
