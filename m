@@ -1,48 +1,49 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rauthy: 0.36.2 -> 0.37.1
-Date: Sat, 12 Sep 2026 13:26:44 +0000
-Message-ID: <562580.c5646172782@nixpkgs.nixlore.dev>
-In-Reply-To: <562580@nixpkgs.nixlore.dev>
-References: <562580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gnome: document that flashback requires xserver
+Date: Sat, 12 Sep 2026 13:32:19 +0000
+Message-ID: <562593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#issuecomment-5646172782
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562593
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This was probably forgotten when GNOME switched to Wayland by default.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 562580`
-Commit: [`bce9ec871578bea2b8a8bfc7f55dd0c8b19bfb12`](https://github.com/NixOS/nixpkgs/commit/bce9ec871578bea2b8a8bfc7f55dd0c8b19bfb12) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bce9ec871578bea2b8a8bfc7f55dd0c8b19bfb12..pull/562580/head))
-Merge: [`e752841f2e4d64a161f852c72157dbbe0abcc3eb`](https://github.com/NixOS/nixpkgs/commit/e752841f2e4d64a161f852c72157dbbe0abcc3eb)
+- Built on platform:
+  - [x] x86_64-linux — `nix-build nixos/release.nix -A manual.x86_64-linux`
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/34696222994
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- rauthy
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- rauthy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- rauthy
+GitHub: https://github.com/NixOS/nixpkgs/pull/562593
+base-commit: 03cae33dc6a08cd363be97e50d92222afd37a2ca
