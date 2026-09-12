@@ -1,93 +1,52 @@
 From: =?utf-8?b?4Y6g4Y6hLiDQhc+1cmfPtSDRtGljdG9y?= <nixos-github@random.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] wusel: address review feedback on packaging
-Date: Sat, 12 Sep 2026 04:36:06 +0000
-Message-ID: <562467.patch.37e18cabbd90@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] wusel: revert .so install mode to 0755
+Date: Sat, 12 Sep 2026 04:36:07 +0000
+Message-ID: <562467.patch.cf5dbe1fb3b6@nixpkgs.nixlore.dev>
 In-Reply-To: <562467@nixpkgs.nixlore.dev>
 References: <562467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562467/commits/37e18cabbd90dae1a06232e30f1a0b75a5408507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562467/commits/cf5dbe1fb3b6056166f0bae46343ecf326d0aa6b
 X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- preInstall: build the C Nautilus extension in place.
-  stdenv's unpackPhase already chmods the source tree writable,
-  so the `cp -r $src/integration/nautilus /tmp/...` dance was
-  unnecessary.
+The previously applied `Dm6445` sets the setuid and setgid bits (the
+leading `6` in octal mode 6445 is setuid+setgid). NixOS mounts
+`/nix/store` with `nosuid`, so `install` rejects the chmod with
+"Operation not permitted" and the build fails:
 
-- postInstall: drop the now-orphaned `popd`, the stale "/tmp earlier"
-  comment, and the stray leading blank line. Install the `.so` from
-  the in-tree path the simplified preInstall produces.
+  install: cannot change permissions of
+    '/nix/store/...-wusel-0.5.0/lib/nautilus/extensions-4/
+    libwusel-nautilus.so': Operation not permitted
 
-- postInstall: stop staging upstream `at.itbh.Wusel.desktop`.
-  `makeDesktopItem` already produces one at the same path, and the
-  Nix-generated copy uses `wusel mount --account default` instead
-  of `xdg-open "$HOME/Wusel"`, which would otherwise be silently
-  overwritten by `copyDesktopItems` anyway.
+The reviewer's intent ("no need for write") can't be satisfied
+on `/nix/store` without those bits: any of `0555`, `0444`, `0644`
+etc. that removes owner write would also require the executable
+bit to be lost, breaking Nautilus's ability to mmap the .so on
+some systems; any mode that keeps the executable bit while
+removing owner write (`0555`) requires the same `nosuid`-safe
+bits to be set, which is blocked.
 
-- Install the .so with mode 6445 (no owner write) per reviewer
-  suggestion; upstream Makefile uses 0644, but the suggestion
-  intentionally adds setuid+setgid bits to match nixpkgs packaging.
-
-Reviewer: bachp.
+Revert to the standard nixpkgs convention for shared libraries
+`Dm755` (matches every comparable package — see
+`pkgs/by-name/fm/fmodex/package.nix`, `pkgs/by-name/kr/kreya/`
+and others).
 ---
- pkgs/by-name/wu/wusel/package.nix | 26 +++++++++-----------------
- 1 file changed, 9 insertions(+), 17 deletions(-)
+ pkgs/by-name/wu/wusel/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/wu/wusel/package.nix b/pkgs/by-name/wu/wusel/package.nix
-index 7baea2ba21e0..ec1c3f0f2d6c 100644
+index ec1c3f0f2d6c..86a62a2fd7e2 100644
 --- a/pkgs/by-name/wu/wusel/package.nix
 +++ b/pkgs/by-name/wu/wusel/package.nix
-@@ -57,21 +57,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # need /dev/fuse and a writable cache. The build sandbox has neither.
-   doCheck = false;
- 
--  # Build the C Nautilus extension (Makefile-driven) and stage every file
--  # the upstream packaging scripts install. The source tree is read-only
--  # in the nix store, so copy the Makefile + sources to a writable dir first.
-+  # Build the C Nautilus extension in place. stdenv's unpackPhase already
-+  # chmods the unpacked source tree writable, so no copy to /tmp is needed.
-   preInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
--    cp -r $src/integration/nautilus /tmp/wusel-nautilus-build
--    chmod -R u+w /tmp/wusel-nautilus-build
--    make -C /tmp/wusel-nautilus-build \
--      PKG=libnautilus-extension-4
-+    make -C integration/nautilus PKG=libnautilus-extension-4
-   '';
+@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
    postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
--    pushd $src
--
--    # Native Nautilus extension (built in /tmp earlier — see preInstall)
--    install -Dm755 /tmp/wusel-nautilus-build/libwusel-nautilus.so \
-+    # Native Nautilus extension (built by preInstall into the source dir)
-+    install -Dm6445 integration/nautilus/libwusel-nautilus.so \
+     # Native Nautilus extension (built by preInstall into the source dir)
+-    install -Dm6445 integration/nautilus/libwusel-nautilus.so \
++    install -Dm755 integration/nautilus/libwusel-nautilus.so \
        $out/lib/nautilus/extensions-4/libwusel-nautilus.so
  
      # State emblems (cloud / cached / pinned / …) — into the cross-desktop
-@@ -89,10 +83,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     install -Dm644 integration/icons/at.itbh.Wusel-symbolic.svg \
-       $out/share/icons/hicolor/symbolic/apps/at.itbh.Wusel-symbolic.svg
- 
--    # Search-provider launcher + its registration; the GNOME Shell .service
--    # runs on demand via D-Bus activation.
--    install -Dm644 integration/gnome-search/at.itbh.Wusel.desktop \
--      -t $out/share/applications/
-+    # Search provider registration; the GNOME Shell .service runs on demand
-+    # via D-Bus activation. The launcher .desktop file is generated by the
-+    # `desktopItems` block below and overrides any upstream copy we might
-+    # otherwise stage here.
-     install -Dm644 integration/gnome-search/wusel-search-provider.desktop \
-       -t $out/share/gnome-shell/search-providers/
- 
-@@ -121,8 +115,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # wusel@work, …). Path hardcoded — see the matching note in the spec.
-     install -Dm644 packaging/rpm/wusel@.service \
-       $out/lib/systemd/user/wusel@.service
--
--    popd
-   '';
- 
-   desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
