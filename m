@@ -1,52 +1,63 @@
-From: =?utf-8?b?4Y6g4Y6hLiDQhc+1cmfPtSDRtGljdG9y?= <nixos-github@random.re>
+From: "Dr Serge" <git@random.re>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] wusel: revert .so install mode to 0755
-Date: Sat, 12 Sep 2026 04:36:07 +0000
-Message-ID: <562467.patch.cf5dbe1fb3b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] wusel: add sqlite to buildInputs
+Date: Sat, 12 Sep 2026 04:36:08 +0000
+Message-ID: <562467.patch.e107847bfc72@nixpkgs.nixlore.dev>
 In-Reply-To: <562467@nixpkgs.nixlore.dev>
 References: <562467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562467/commits/cf5dbe1fb3b6056166f0bae46343ecf326d0aa6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562467/commits/e107847bfc724b037e0967376aa8c6bb5d17c6db
 X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previously applied `Dm6445` sets the setuid and setgid bits (the
-leading `6` in octal mode 6445 is setuid+setgid). NixOS mounts
-`/nix/store` with `nosuid`, so `install` rejects the chmod with
-"Operation not permitted" and the build fails:
+The wusel binary failed to link with "cannot find -lsqlite3".
 
-  install: cannot change permissions of
-    '/nix/store/...-wusel-0.5.0/lib/nautilus/extensions-4/
-    libwusel-nautilus.so': Operation not permitted
+nixpkgs' cargoSetupHook exports LIBSQLITE3_SYS_USE_PKG_CONFIG=1 for every
+Rust build. That makes libsqlite3-sys' build script take the linked code
+path instead of the bundled one, even though rusqlite is used with the
+`bundled` feature: it probes for sqlite3 with pkg-config and, when the
+probe fails, emits a bare `cargo:rustc-link-lib=dylib=sqlite3`. With no
+system sqlite in scope there is no libsqlite3.so to resolve against and
+the final link of the wusel binary fails.
 
-The reviewer's intent ("no need for write") can't be satisfied
-on `/nix/store` without those bits: any of `0555`, `0444`, `0644`
-etc. that removes owner write would also require the executable
-bit to be lost, breaking Nautilus's ability to mmap the .so on
-some systems; any mode that keeps the executable bit while
-removing owner write (`0555`) requires the same `nosuid`-safe
-bits to be set, which is blocked.
-
-Revert to the standard nixpkgs convention for shared libraries
-`Dm755` (matches every comparable package — see
-`pkgs/by-name/fm/fmodex/package.nix`, `pkgs/by-name/kr/kreya/`
-and others).
+Providing the system sqlite makes the pkg-config probe succeed, which
+resolves the link.
 ---
- pkgs/by-name/wu/wusel/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/wu/wusel/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/by-name/wu/wusel/package.nix b/pkgs/by-name/wu/wusel/package.nix
-index ec1c3f0f2d6c..86a62a2fd7e2 100644
+index 86a62a2fd7e2..e04c97284ea9 100644
 --- a/pkgs/by-name/wu/wusel/package.nix
 +++ b/pkgs/by-name/wu/wusel/package.nix
-@@ -65,7 +65,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -11,6 +11,7 @@
+   copyDesktopItems,
+   makeDesktopItem,
+   nix-update-script,
++  sqlite,
+ }:
  
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     # Native Nautilus extension (built by preInstall into the source dir)
--    install -Dm6445 integration/nautilus/libwusel-nautilus.so \
-+    install -Dm755 integration/nautilus/libwusel-nautilus.so \
-       $out/lib/nautilus/extensions-4/libwusel-nautilus.so
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -46,6 +47,20 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     fuse3
+     glib
+     nautilus
++    # The crate graph uses `rusqlite` with the `bundled` feature, so SQLite
++    # itself is compiled from the vendored C amalgamation. However nixpkgs'
++    # cargoSetupHook exports `LIBSQLITE3_SYS_USE_PKG_CONFIG=1` for every Rust
++    # build, which makes libsqlite3-sys' build script take the *linked* code
++    # path instead of the bundled one: it then probes for sqlite3 with
++    # pkg-config and, when that fails, emits a bare
++    # `cargo:rustc-link-lib=dylib=sqlite3`. With no system sqlite in scope
++    # the final link of the `wusel` binary fails with "cannot find
++    # -lsqlite3".
++    #
++    # Providing the system sqlite makes the pkg-config probe succeed, which
++    # both resolves the link and gives the build a real libsqlite3 to link
++    # against.
++    sqlite
+   ];
  
-     # State emblems (cloud / cached / pinned / …) — into the cross-desktop
+   # Linux-only: the FUSE mount, the Nautilus extension and the GNOME Shell
