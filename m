@@ -1,63 +1,96 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixVersions.nix_2_31: fix Cachix build hang on Darwin
-Date: Sat, 12 Sep 2026 15:00:01 +0000
-Message-ID: <562617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixVersions.nix_2_31: fix Cachix build hang on Darwin
+Date: Sat, 12 Sep 2026 15:00:02 +0000
+Message-ID: <562617.patch.7470d1394df4@nixpkgs.nixlore.dev>
+In-Reply-To: <562617@nixpkgs.nixlore.dev>
+References: <562617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562617/commits/7470d1394df4e14d8c0d978f96530a8af5e0c594
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cachix hangs on aarch64-darwin while GHC loads its dependencies for Template Haskell. Its `DYLD_INSERT_LIBRARIES` workaround preloads Nix 2.31.5, whose library initialization probes Rosetta by running `arch` through `PATH`. With GNU `arch` now available after #555317, each child can preload the same library and recursively start another probe.
+Preloading libnixstore with DYLD_INSERT_LIBRARIES makes the Rosetta probe
+recurse when arch resolves to GNU coreutils. This hangs Cachix while GHC
+loads its dependencies for Template Haskell, before the test phase.
 
-Backport https://github.com/NixOS/nix/pull/16067 to check for the Rosetta runtime file instead. The patch is applied only on Darwin. It is vendored because the upstream patch's include context needs adjustment for Nix 2.31; the functional change is unchanged.
+Backport NixOS/nix#16067 to detect Rosetta through its runtime file instead
+of spawning arch. Adjust the include context for Nix 2.31 and apply the
+patch only on Darwin, keeping Linux derivations unchanged.
 
-Fixes #562481.
+Built Cachix on aarch64-darwin: 116 examples, 0 failures. Nix's functional
+suite passed 169 tests with 32 skips. GNU arch also runs successfully with
+the patched libraries preloaded.
 
-Validation:
+Fixes https://github.com/NixOS/nixpkgs/issues/562481
 
-- Full `cachix` build on aarch64-darwin with GHC 9.10.3: 116 examples, 0 failures, with the preload workaround and tests enabled.
-- Nix's bundled functional suite: 169 passed, 32 skipped, 0 failed. This initial dependency build used the builder's default, unsandboxed configuration.
-- GNU coreutils `arch` returned `arm64` with GNU `arch` first on `PATH` and the patched Nix libraries preloaded.
-- The installed executable reports `cachix 1.12.1`.
-- Nix evaluation confirmed unchanged Linux derivations for Nix 2.31 and `hercules-ci-cnix-store`; `nixfmt --check` passed.
-- Fresh sandboxed Cachix build (`sandbox = true`): 116 examples, 0 failures; the installed executable runs. An unused derivation attribute forced fresh output paths to avoid Nix's [signed Mach-O limitation in `--check`](https://github.com/NixOS/nix/issues/6065).
-
-Draft pending final human review. Codex (GPT-6) assisted with the backport, commit and PR text, and verification using `nix-build`, `nix-instantiate`, GNU `patch`, and `nixfmt`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562617
-base-commit: 440792c3a25ce5f11f2f13319df5258b7562bd33
+ pkgs/tools/package-management/nix/default.nix |  8 ++++-
+ .../nix/detect-rosetta-via-runtime-file.patch | 36 +++++++++++++++++++
+ 2 files changed, 43 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/package-management/nix/detect-rosetta-via-runtime-file.patch
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 83280a2a6a4a..d31924e6c384 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -167,7 +167,13 @@ lib.makeExtensible (
+             hash = "sha256-b7fhCXxl9qKTNPQvG8T/+nOxB95kalt9/aSY+ZSRctk=";
+           };
+         }).appendPatches
+-          [ ];
++          (
++            lib.optionals stdenv.hostPlatform.isDarwin [
++              # Avoid recursive arch probes when libnixstore is preloaded by Cachix.
++              # https://github.com/NixOS/nixpkgs/issues/562481
++              ./detect-rosetta-via-runtime-file.patch
++            ]
++          );
+ 
+       nix_2_31 = addTests "nix_2_31" self.nixComponents_2_31.nix-everything;
+ 
+diff --git a/pkgs/tools/package-management/nix/detect-rosetta-via-runtime-file.patch b/pkgs/tools/package-management/nix/detect-rosetta-via-runtime-file.patch
+new file mode 100644
+index 000000000000..e8cf7fc8d88d
+--- /dev/null
++++ b/pkgs/tools/package-management/nix/detect-rosetta-via-runtime-file.patch
+@@ -0,0 +1,36 @@
++Backport of https://github.com/NixOS/nix/pull/16067 to Nix 2.31.
++Upstream commit: 53f62712aa8d66bf7198c78962cd7574e0667a92
++
++Detect Rosetta without spawning arch during static initialization of libnixstore.
++When DYLD_INSERT_LIBRARIES preloads libnixstore, a GNU arch found through PATH
++loads the same library and recursively starts another probe.
++
++The include context is adjusted for Nix 2.31's archive.hh include.
++
++diff --git a/src/libstore/globals.cc b/src/libstore/globals.cc
++--- a/src/libstore/globals.cc
+++++ b/src/libstore/globals.cc
++@@ -2,6 +2,7 @@
++ #include "nix/util/config-global.hh"
++ #include "nix/util/current-process.hh"
++ #include "nix/util/archive.hh"
+++#include "nix/util/file-system.hh"
++ #include "nix/util/args.hh"
++ #include "nix/util/abstract-setting-to-json.hh"
++ #include "nix/util/compute-levels.hh"
++@@ -225,11 +226,11 @@ StringSet Settings::getDefaultExtraPlatforms()
++     // machines. Note that we can’t force processes from executing
++     // x86_64 in aarch64 environments or vice versa since they can
++     // always exec with their own binary preferences.
+++    //
+++    // The runtime file exists iff Rosetta 2 is installed; checking it avoids
+++    // spawning a subprocess during static initialization of `settings`.
++     if (std::string{NIX_LOCAL_SYSTEM} == "aarch64-darwin"
++-        && runProgram(
++-               RunOptions{.program = "arch", .args = {"-arch", "x86_64", "/usr/bin/true"}, .mergeStderrToStdout = true})
++-                   .first
++-               == 0)
+++        && pathExists("/Library/Apple/usr/libexec/oah/libRosettaRuntime"))
++         extraPlatforms.insert("x86_64-darwin");
++ #endif
++ 
