@@ -1,40 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zmx: 0.8.0 -> 0.8.1
-Date: Sat, 12 Sep 2026 12:55:38 +0000
-Message-ID: <562584.patch.35e1eb51b341@nixpkgs.nixlore.dev>
-In-Reply-To: <562584@nixpkgs.nixlore.dev>
-References: <562584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [release-26.05] headscale: 0.28.0 -> 0.29.3, headplane: 0.6.2 -> 0.7.0
+Date: Sat, 12 Sep 2026 12:58:52 +0000
+Message-ID: <562569.c5646032858@nixpkgs.nixlore.dev>
+In-Reply-To: <562569@nixpkgs.nixlore.dev>
+References: <562569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562584/commits/35e1eb51b3419385383ba114a78ba6b9cf3a7e50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562569#issuecomment-5646032858
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/zm/zmx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zm/zmx/package.nix b/pkgs/by-name/zm/zmx/package.nix
-index 4a7d8d63c28f..6cd7bd4002a1 100644
---- a/pkgs/by-name/zm/zmx/package.nix
-+++ b/pkgs/by-name/zm/zmx/package.nix
-@@ -24,7 +24,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zmx";
--  version = "0.8.0";
-+  version = "0.8.1";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "neurosnap";
-     repo = "zmx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5z7XWEZ+6P4AuzagHQdszr8vWoymbmL8TakVz0N/2DU=";
-+    hash = "sha256-0gxaoup7boFMm4NQCQ8mHusX1oS8h/MacFxhSPLi2XM=";
-   };
- 
-   zigDeps = zig.fetchDeps {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562569`
+Commit: [`e680f1d7f32a2c39bd6730a421d0686e6f9b2ca2`](https://github.com/NixOS/nixpkgs/commit/e680f1d7f32a2c39bd6730a421d0686e6f9b2ca2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e680f1d7f32a2c39bd6730a421d0686e6f9b2ca2..pull/562569/head))
+Merge: [`c98659225e708bbbb4d6c84045df58c165b5676c`](https://github.com/NixOS/nixpkgs/commit/c98659225e708bbbb4d6c84045df58c165b5676c)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/34694156834/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- headplane
+- headplane-agent
+- headscale
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 3 packages built:
+
+- headplane
+- headplane-agent
+- headscale
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- headplane
+- headplane-agent
+- headscale
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- headplane
+- headplane-agent
+- headscale
