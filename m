@@ -1,42 +1,53 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.ttp-templates: 0.5.11 -> 0.6.4
-Date: Sat, 12 Sep 2026 08:00:05 +0000
-Message-ID: <562516.patch.733ea83dc87b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.ttn-client: 1.3.0 -> 1.3.1
+Date: Sat, 12 Sep 2026 08:00:06 +0000
+Message-ID: <562516.patch.7f6ab8ba52e0@nixpkgs.nixlore.dev>
 In-Reply-To: <562516@nixpkgs.nixlore.dev>
 References: <562516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562516/commits/733ea83dc87b9acbedcbba97b0ae22e389ffd3c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562516/commits/7f6ab8ba52e03f137965f64cbb7dc5c9541420e7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dmulyalin/ttp_templates/compare/0.5.11...0.6.4
-
-Changelog: https://github.com/dmulyalin/ttp_templates/releases/tag/0.6.4
+Changelog: https://github.com/angelnu/thethingsnetwork_python_client/releases/tag/v1.3.1
 ---
- pkgs/development/python-modules/ttp-templates/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ttn-client/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ttp-templates/default.nix b/pkgs/development/python-modules/ttp-templates/default.nix
-index 107ff75553a3..d926cedba6e4 100644
---- a/pkgs/development/python-modules/ttp-templates/default.nix
-+++ b/pkgs/development/python-modules/ttp-templates/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/ttn-client/default.nix b/pkgs/development/python-modules/ttn-client/default.nix
+index b47da005058e..c37a301b9050 100644
+--- a/pkgs/development/python-modules/ttn-client/default.nix
++++ b/pkgs/development/python-modules/ttn-client/default.nix
+@@ -4,24 +4,27 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   hatchling,
++  pyprojectVersionPatchHook,
+   pytest-asyncio,
+   pytestCheckHook,
+ }:
  
- buildPythonPackage (finalAttrs: {
-   pname = "ttp-templates";
--  version = "0.5.11";
-+  version = "0.6.4";
+ buildPythonPackage rec {
+   pname = "ttn-client";
+-  version = "1.3.0";
++  version = "1.3.1";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "dmulyalin";
-     repo = "ttp_templates";
-     tag = finalAttrs.version;
--    hash = "sha256-0QFo/ZnOLX43oBj9KQoMmXL7SDHYN42K3dWuGTaUNqQ=";
-+    hash = "sha256-MKa1kfo+fw5VTrXaZu5NWD9t3DoJqliMsw1qureO70A=";
+     owner = "angelnu";
+     repo = "thethingsnetwork_python_client";
+     tag = "v${version}";
+-    hash = "sha256-n5AvHE9oe7+vqxUsqqGeVcENU8+I0y0jikbulAHAR3Q=";
++    hash = "sha256-Fh2l3SL72D0yXwOil73VFQjCLli3GZwsatNIYVmOoTA=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [ hatchling ];
+ 
++  nativeBuildInputs = [ pyprojectVersionPatchHook ];
++
+   dependencies = [ aiohttp ];
+ 
+   nativeCheckInputs = [
