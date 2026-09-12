@@ -1,48 +1,52 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "jaads" <jaads@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] rauthy: 0.36.2 -> 0.37.1
-Date: Sat, 12 Sep 2026 13:37:44 +0000
-Message-ID: <562580.c5646227120@nixpkgs.nixlore.dev>
-In-Reply-To: <562580@nixpkgs.nixlore.dev>
-References: <562580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tangleguard: init at 0.15.0
+Date: Sat, 12 Sep 2026 13:39:27 +0000
+Message-ID: <562595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#issuecomment-5646227120
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562595
+X-GitHub-Login: jaads
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+This pull request adds tangleguard CLI - a tool which humans and AI agents can you, see understand the big picture of a codebase. It delivers a dependency graph in markdown format, lettings the user know component depend on each other. The CLI tool can check on codebases so see if user defined dependency rules got violated.
 
-Command: `nixpkgs-review pr 562580`
-Commit: [`f759e050f009468e5bf03b8a9a8bb4b448e7d836`](https://github.com/NixOS/nixpkgs/commit/f759e050f009468e5bf03b8a9a8bb4b448e7d836) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f759e050f009468e5bf03b8a9a8bb4b448e7d836..pull/562580/head))
-Merge: [`9d21c181e673e307b62856614e548e0c4ec09855`](https://github.com/NixOS/nixpkgs/commit/9d21c181e673e307b62856614e548e0c4ec09855)
+More information about can be found here: https://tangleguard.com/
 
-Logs: https://github.com/caniko/nixpkgs-review-gha/actions/runs/34696758765
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- rauthy
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- rauthy
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- rauthy
+GitHub: https://github.com/NixOS/nixpkgs/pull/562595
+base-commit: 03cae33dc6a08cd363be97e50d92222afd37a2ca
