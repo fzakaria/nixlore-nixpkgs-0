@@ -1,30 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] modrinth-app-unwrapped: 0.19.1 -> 0.20.2
-Date: Sat, 12 Sep 2026 10:31:15 +0000
-Message-ID: <562366.c5645338392@nixpkgs.nixlore.dev>
-In-Reply-To: <562366@nixpkgs.nixlore.dev>
-References: <562366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl.tclRequiresCheckHook: move tcl code from heredoc to a separate file
+Date: Sat, 12 Sep 2026 10:33:09 +0000
+Message-ID: <562547.c5645347273@nixpkgs.nixlore.dev>
+In-Reply-To: <562547@nixpkgs.nixlore.dev>
+References: <562547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562366#issuecomment-5645338392
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562547#issuecomment-5645347273
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Hythera wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Hythera is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Hythera is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 562547 -p tcl8Packages.tcllib -p tcl9Packages.tcllib`
+Commit: [`1e7be2c4be9ae34875028594daff4b5fac549646`](https://github.com/NixOS/nixpkgs/commit/1e7be2c4be9ae34875028594daff4b5fac549646) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e7be2c4be9ae34875028594daff4b5fac549646..pull/562547/head))
+Merge: [`87162093d08880af39b47c89ba8d404e700aa08b`](https://github.com/NixOS/nixpkgs/commit/87162093d08880af39b47c89ba8d404e700aa08b)
+
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/34687945343/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- tcl8Packages.tcllib
+- tcl9Packages.tcllib
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- tcl8Packages.tcllib
+- tcl9Packages.tcllib
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- tcl8Packages.tcllib
+- tcl9Packages.tcllib
