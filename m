@@ -1,35 +1,45 @@
-From: "Tom Hunze" <dev@thunze.de>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnome: document that flashback requires xserver
-Date: Sat, 12 Sep 2026 13:32:20 +0000
-Message-ID: <562593.patch.e2d77bcca397@nixpkgs.nixlore.dev>
-In-Reply-To: <562593@nixpkgs.nixlore.dev>
-References: <562593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.16.1 -> 2026.17.1
+Date: Sat, 12 Sep 2026 13:34:56 +0000
+Message-ID: <562585.c5646213244@nixpkgs.nixlore.dev>
+In-Reply-To: <562585@nixpkgs.nixlore.dev>
+References: <562585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562593/commits/e2d77bcca397ec69abc4ea859520092d45833702
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562585#issuecomment-5646213244
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was probably forgotten when GNOME switched to Wayland by default.
----
- nixos/modules/services/desktop-managers/gnome.md | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.0) · ebb039c344917ed8876825807c93281a89219b09 → 602fcde7de51aa8b0eacde68c5a32e6b61895d77
 
-diff --git a/nixos/modules/services/desktop-managers/gnome.md b/nixos/modules/services/desktop-managers/gnome.md
-index 114bd9e63124..f94b0d7f6432 100644
---- a/nixos/modules/services/desktop-managers/gnome.md
-+++ b/nixos/modules/services/desktop-managers/gnome.md
-@@ -69,7 +69,10 @@ You can install GNOME core developer tools with:
- GNOME Flashback provides a desktop environment based on the classic GNOME 2 architecture. You can enable the default GNOME Flashback session, which uses the Metacity window manager, with:
- 
- ```nix
--{ services.desktopManager.gnome.flashback.enableMetacity = true; }
-+{
-+  services.xserver.enable = true;
-+  services.desktopManager.gnome.flashback.enableMetacity = true;
-+}
- ```
- 
- It is also possible to create custom sessions that replace Metacity with a different window manager using [](#opt-services.desktopManager.gnome.flashback.customSessions).
+Expand this for a reproducible command.
+```sh
+npb --base ebb039c344917ed8876825807c93281a89219b09 --head 3a43353dd57f388cdc8b39ba8140a432fc4d8abf --patch 3a43353dd57f388cdc8b39ba8140a432fc4d8abf...602fcde7de51aa8b0eacde68c5a32e6b61895d77 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 2 packages
+- `shader-slang.tests.hello`
+- `shader-slang`
+
+### `aarch64-linux`
+
+✅ → ✅ · 2 packages
+- `shader-slang.tests.hello`
+- `shader-slang`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 2 packages
+- `shader-slang.tests.hello`
+- `shader-slang`
