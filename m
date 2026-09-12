@@ -1,17 +1,15 @@
-From: "workflow" <workflow@users.noreply.github.com>
+From: "poach3r" <poach3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vikunja-desktop: fix desktop file and actually install it
-Date: Fri, 11 Sep 2026 21:24:12 +0000
-Message-ID: <560054.r5183495468@nixpkgs.nixlore.dev>
-In-Reply-To: <560054@nixpkgs.nixlore.dev>
-References: <560054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] me3: fix game launches failing to exec steam-run
+Date: Sat, 12 Sep 2026 02:37:00 +0000
+Message-ID: <559621.c5642911022@nixpkgs.nixlore.dev>
+In-Reply-To: <559621@nixpkgs.nixlore.dev>
+References: <559621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560054#pullrequestreview-5183495468
-X-GitHub-Login: workflow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559621#issuecomment-5642911022
+X-GitHub-Login: poach3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks great to me! Thanks for submitting it. Only thing blocking to me would be the incorrect icon entry.
+@llakala
