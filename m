@@ -1,72 +1,108 @@
-From: "levtoji" <levtoji@users.noreply.github.com>
+From: "Lev" <10231176+levtoji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/jellyfin: fix qsv device path written to encoding.xml
-Date: Sat, 12 Sep 2026 17:05:06 +0000
-Message-ID: <562643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/jellyfin: fix qsv device path written to encoding.xml
+Date: Sat, 12 Sep 2026 17:05:07 +0000
+Message-ID: <562643.patch.95d846d364ce@nixpkgs.nixlore.dev>
+In-Reply-To: <562643@nixpkgs.nixlore.dev>
+References: <562643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562643/commits/95d846d364ceb63c1af0233f5b579cf10e7699f0
 X-GitHub-Login: levtoji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
+The `hardwareAcceleration.type == "qsv"` branch wrote the configured
+device path into an `<OpenclDevice>` XML element. Jellyfin's
+EncodingOptions model (MediaBrowser.Model/Configuration/EncodingOptions.cs)
+has no such property -- only `VaapiDevice` and `QsvDevice` exist for
+device paths -- so the element is silently ignored on load and the
+QSV device is never actually configured, even though
+`hardwareAcceleration.device` is set.
 
-`services.jellyfin.hardwareAcceleration.type = "qsv"` writes the configured
-`device` path into an `<OpenclDevice>` element in the generated `encoding.xml`.
-Jellyfin's own [`EncodingOptions`](https://github.com/jellyfin/jellyfin/blob/master/MediaBrowser.Model/Configuration/EncodingOptions.cs)
-model only has `VaapiDevice` and `QsvDevice` properties for device paths --
-there is no `OpenclDevice` field -- so this element is silently dropped when
-Jellyfin loads the config, and the QSV device path is never actually applied.
+Write `<QsvDevice>` instead, matching the `vaapi` branch's handling
+of `<VaapiDevice>` right above it.
 
-This fixes the branch to write `<QsvDevice>` instead, mirroring the `vaapi`
-branch immediately above it, which correctly writes `<VaapiDevice>`.
+Add a `machineWithQsvTranscoding` node to the jellyfin NixOS test,
+mirroring the existing vaapi coverage, asserting on
+`/System/Configuration/encoding` that `QsvDevice` is actually set --
+this would have caught the bug (the field was previously always
+absent from the response). Ran the full updated test locally
+(`nix build` on `pkgs.testers.runNixOSTest`); all subtests pass,
+including the new one.
 
-Found while setting up `hardwareAcceleration.type = "qsv"` on a real Intel
-QuickSync box and noticing the resulting `encoding.xml` never got a working
-device path.
-
-Also extends `nixos/tests/jellyfin.nix` with a `machineWithQsvTranscoding`
-node mirroring the existing vaapi coverage, asserting via
-`/System/Configuration/encoding` that `QsvDevice` is actually populated.
-This subtest would have failed against the old code (the field was always
-absent from the API response).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests]: ran the full updated `jellyfin` test
-    locally via `pkgs.testers.runNixOSTest` (all nodes, all subtests,
-    including the new `QSV hardware acceleration configuration` one) --
-    passed in ~270s.
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: n/a.
-- NixOS Release Notes
-  - [ ] Module update: this restores intended behaviour of an existing,
-    fairly new option rather than changing documented behaviour -- happy to
-    add a release note if maintainers think it's warranted.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Opening as draft since I'd like a maintainer to weigh in on whether the
-release-notes box above should be checked before marking ready for review.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Sonnet 5, claude-sonnet-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562643
-base-commit: 01d9fdc035beea14ea415a6d6e573be72c005e27
+ nixos/modules/services/misc/jellyfin.nix |  2 +-
+ nixos/tests/jellyfin.nix                 | 38 ++++++++++++++++++++++++
+ 2 files changed, 39 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/jellyfin.nix b/nixos/modules/services/misc/jellyfin.nix
+index 7a6c5dae8536..7859144c81ae 100644
+--- a/nixos/modules/services/misc/jellyfin.nix
++++ b/nixos/modules/services/misc/jellyfin.nix
+@@ -48,7 +48,7 @@ let
+       ) "<VaapiDevice>${escapeXML cfg.hardwareAcceleration.device}</VaapiDevice>"}
+       ${optionalString (
+         cfg.hardwareAcceleration.type == "qsv" && cfg.hardwareAcceleration.device != null
+-      ) "<OpenclDevice>${escapeXML cfg.hardwareAcceleration.device}</OpenclDevice>"}
++      ) "<QsvDevice>${escapeXML cfg.hardwareAcceleration.device}</QsvDevice>"}
+       <EncodingThreadCount>${
+         if cfg.transcoding.threadCount != null then toString cfg.transcoding.threadCount else "-1"
+       }</EncodingThreadCount>
+diff --git a/nixos/tests/jellyfin.nix b/nixos/tests/jellyfin.nix
+index 28862828618d..3c89460ff18c 100644
+--- a/nixos/tests/jellyfin.nix
++++ b/nixos/tests/jellyfin.nix
+@@ -48,6 +48,19 @@
+       virtualisation.diskSize = 3 * 1024;
+     };
+ 
++    machineWithQsvTranscoding = {
++      services.jellyfin = {
++        enable = true;
++        hardwareAcceleration = {
++          enable = true;
++          type = "qsv";
++          device = "/dev/dri/renderD128";
++        };
++      };
++      environment.systemPackages = with pkgs; [ ffmpeg ];
++      virtualisation.diskSize = 3 * 1024;
++    };
++
+     machineWithForceConfig = {
+       services.jellyfin = {
+         enable = true;
+@@ -186,6 +199,31 @@
+           assert "hevc" in decoding_codecs, f"hevc should be in HardwareDecodingCodecs, got {decoding_codecs}"
+           assert "vp9" in decoding_codecs, f"vp9 should be in HardwareDecodingCodecs, got {decoding_codecs}"
+ 
++      # Regression test: the qsv branch used to write the device path to a
++      # nonexistent <OpenclDevice> XML element, which Jellyfin silently
++      # ignores, instead of <QsvDevice> (see MediaBrowser.Model/Configuration/
++      # EncodingOptions.cs upstream, which has no OpenclDevice property).
++      with subtest("QSV hardware acceleration configuration"):
++          wait_for_jellyfin(machineWithQsvTranscoding)
++
++          machineWithQsvTranscoding.succeed("systemctl show jellyfin.service --property=DeviceAllow | grep '/dev/dri/renderD128 rw'")
++
++          machineWithQsvTranscoding.wait_until_succeeds(api_get("/Startup/Configuration"))
++          machineWithQsvTranscoding.succeed(api_get("/Startup/FirstUser"))
++          machineWithQsvTranscoding.succeed(api_post("/Startup/Complete"))
++
++          qsv_auth_result = json.loads(machineWithQsvTranscoding.succeed(
++              api_post("/Users/AuthenticateByName", "${payloads.auth}")
++          ))
++          qsv_token = qsv_auth_result["AccessToken"]
++
++          qsv_config = json.loads(machineWithQsvTranscoding.succeed(
++              f"curl --fail 'http://localhost:8096/System/Configuration/encoding' -H 'Authorization:MediaBrowser Client=\"Test\", DeviceId=\"test\", Token={qsv_token}'"
++          ))
++
++          assert qsv_config.get("HardwareAccelerationType") == "qsv", f"Hardware acceleration type: expected 'qsv', got '{qsv_config.get('HardwareAccelerationType')}'"
++          assert qsv_config.get("QsvDevice") == "/dev/dri/renderD128", f"QSV device: expected '/dev/dri/renderD128', got '{qsv_config.get('QsvDevice')}'"
++
+ 
+       with machine.nested("Wizard completes"):
+           machine.wait_until_succeeds(api_get("/Startup/Configuration"))
