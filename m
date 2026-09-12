@@ -1,27 +1,19 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmx: 0.8.0 -> 0.8.1
-Date: Sat, 12 Sep 2026 13:41:20 +0000
-Message-ID: <562584.c5646245147@nixpkgs.nixlore.dev>
-In-Reply-To: <562584@nixpkgs.nixlore.dev>
-References: <562584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.16.1 -> 2026.17.1
+Date: Sat, 12 Sep 2026 13:41:23 +0000
+Message-ID: <562585.r5186566061@nixpkgs.nixlore.dev>
+In-Reply-To: <562585@nixpkgs.nixlore.dev>
+References: <562585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562584#issuecomment-5646245147
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562585#pullrequestreview-5186566061
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+@NixOS/nixpkgs-merge-bot merge
 
-Command: `nixpkgs-review pr 562584`
-Commit: `35e1eb51b3419385383ba114a78ba6b9cf3a7e50`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- zmx
+Reviewed-by: samestep <samestep@users.noreply.github.com>
