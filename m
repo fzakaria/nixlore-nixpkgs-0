@@ -1,52 +1,62 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [release-26.05] headscale: 0.28.0 -> 0.29.3, headplane: 0.6.2 -> 0.7.0
-Date: Sat, 12 Sep 2026 12:12:02 +0000
-Message-ID: <562569@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] headscale: 0.28.0 -> 0.29.2
+Date: Sat, 12 Sep 2026 12:12:03 +0000
+Message-ID: <562569.patch.b2bba77d66ff@nixpkgs.nixlore.dev>
+In-Reply-To: <562569@nixpkgs.nixlore.dev>
+References: <562569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562569/commits/b2bba77d66ff7b80bc72c6a9e980eeff400c05c5
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport #537545, #547112, #537576, and #538802
+* add self as maintainer
+* changelog: https://github.com/juanfont/headscale/releases/tag/v0.29.2
+* diff: https://github.com/juanfont/headscale/compare/v0.28.0...v0.29.2
 
-Backport headscale and headplane in the same PR, as headplane depends on the headscale update to work on the newer versions.
-Just be careful; the headplane upgrade needs some migration on the service configuration for the end user. I do not know if it complies with the backport policy in NixOS.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Resolves: #534721
+Supercedes: #534746
+(cherry picked from commit 4d3d8455a83b91e61cc0a0c47d859d6d6ad5c27a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562569
-base-commit: 39380e983bfe3100f84ad9ce78e2b336e7c05303
+ pkgs/by-name/he/headscale/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
+index 6eb54176001a..95c7c9e616d5 100644
+--- a/pkgs/by-name/he/headscale/package.nix
++++ b/pkgs/by-name/he/headscale/package.nix
+@@ -11,13 +11,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "headscale";
+-  version = "0.28.0";
++  version = "0.29.2";
+ 
+   src = fetchFromGitHub {
+     owner = "juanfont";
+     repo = "headscale";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gR5kOFv4/+87mOhMYjejBMhZlrwYhABZpG0zjIL5vtI=";
++    hash = "sha256-zQ3dmb96fLhFwZjZUiifI73F+CRvDz6aiVafHaTuU/c=";
+   };
+ 
+   postPatch = ''
+@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
+       --replace-fail 'Commit:    "unknown"' 'Commit: "${finalAttrs.src.tag}"'
+   '';
+ 
+-  vendorHash = "sha256-jkeB9XUTEGt58fPOMpE4/e3+JQoMQTgf0RlthVBmfG0=";
++  vendorHash = "sha256-fzKyXNMw/2yAEhaTZu0n1NXatPO2IP0HFA2ey1vZIYM=";
+ 
+   subPackages = [ "cmd/headscale" ];
+ 
+@@ -76,6 +76,7 @@ buildGoModule (finalAttrs: {
+     maintainers = with lib.maintainers; [
+       kradalby
+       misterio77
++      debtquity
+     ];
+   };
+ })
