@@ -1,17 +1,16 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] rustplatform.cargoSetupHook: force common system libs
-Date: Fri, 11 Sep 2026 08:24:30 +0000
-Message-ID: <537108.c5631601113@nixpkgs.nixlore.dev>
-In-Reply-To: <537108@nixpkgs.nixlore.dev>
-References: <537108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headscale: 0.28.0 -> 0.29.2
+Date: Sat, 12 Sep 2026 02:48:32 +0000
+Message-ID: <537545.c5642963697@nixpkgs.nixlore.dev>
+In-Reply-To: <537545@nixpkgs.nixlore.dev>
+References: <537545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537108#issuecomment-5631601113
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537545#issuecomment-5642963697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there any actual interest in this PR? I can organize merging it to staging, but I'm not going to even try if I have to fight the whole way.
-
-It def would be a nice to have for me personally
+Successfully created backport PR for `release-26.05`:
+- #562455
