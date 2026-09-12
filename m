@@ -1,17 +1,30 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: 1.4.21 -> 1.4.26
-Date: Sat, 12 Sep 2026 15:59:28 +0000
-Message-ID: <562607.c5647000974@nixpkgs.nixlore.dev>
-In-Reply-To: <562607@nixpkgs.nixlore.dev>
-References: <562607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dezoomify-rs: 2.19.0 -> 2.20.0
+Date: Sat, 12 Sep 2026 16:00:17 +0000
+Message-ID: <562567.c5647005591@nixpkgs.nixlore.dev>
+In-Reply-To: <562567@nixpkgs.nixlore.dev>
+References: <562567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562607#issuecomment-5647000974
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562567#issuecomment-5647005591
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is blocked by a regression in BuildStream affected by the update of Buildbox in this PR.
+@kybe236 wants to merge this PR.
 
-Committers and bots are requested not to merge until a fix makes it into BuildStream.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kybe236 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kybe236 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
