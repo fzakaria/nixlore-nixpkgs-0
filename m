@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] androidStudioPackages.canary: 2026.2.1.3 -> 2026.2.1.5
-Date: Sat, 12 Sep 2026 10:17:04 +0000
-Message-ID: <562548.patch.64bb28fc295c@nixpkgs.nixlore.dev>
-In-Reply-To: <562548@nixpkgs.nixlore.dev>
-References: <562548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samloader-rs: 2.0.0 -> 2.1.0
+Date: Sat, 12 Sep 2026 10:18:12 +0000
+Message-ID: <562544.c5645280428@nixpkgs.nixlore.dev>
+In-Reply-To: <562544@nixpkgs.nixlore.dev>
+References: <562544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562548/commits/64bb28fc295c1190def39075c92e7e88c7d5dcb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562544#issuecomment-5645280428
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/android-studio/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/android-studio/default.nix b/pkgs/applications/editors/android-studio/default.nix
-index 6acb3224a2ef..4ddd088a21f0 100644
---- a/pkgs/applications/editors/android-studio/default.nix
-+++ b/pkgs/applications/editors/android-studio/default.nix
-@@ -101,15 +101,15 @@ let
-     };
-   };
-   latestVersion = {
--    version = "2026.2.1.3"; # "Android Studio Rabbit 1 | 2026.2.1 Canary 3"
-+    version = "2026.2.1.5"; # "Android Studio Rabbit 1 | 2026.2.1 Canary 5"
-     sources = {
-       x86_64-linux = {
--        sha256Hash = "sha256-L44Xltg4bqLz3Vpun4rTBnh9HPinWm0rsy4d8U1ZPQE=";
--        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.1.3/android-studio-rabbit1-canary3-linux.tar.gz";
-+        sha256Hash = "sha256-Idrpclm4yiy86SP+hhItMSbquCM8R49NB9n/Q2LXkZc=";
-+        url = "https://edgedl.me.gvt1.com/android/studio/ide-zips/2026.2.1.5/android-studio-rabbit1-canary5-linux.tar.gz";
-       };
-       aarch64-darwin = {
--        sha256Hash = "sha256-QS6YL5CkHykdnsySE+NyILjZAAUtAfGp5n6klOtwbSU=";
--        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.1.3/android-studio-rabbit1-canary3-mac_arm.dmg";
-+        sha256Hash = "sha256-l3S5eFmELeIL30Tn7QoevBfhWLqauZxHtM9FeahpyXk=";
-+        url = "https://edgedl.me.gvt1.com/android/studio/install/2026.2.1.5/android-studio-rabbit1-canary5-mac_arm.dmg";
-       };
-     };
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562544`
+Commit: [`b412f98b660380b5d8730f35fc070c251a3419d3`](https://github.com/NixOS/nixpkgs/commit/b412f98b660380b5d8730f35fc070c251a3419d3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b412f98b660380b5d8730f35fc070c251a3419d3..pull/562544/head))
+Merge: [`c58446a3804fa8e71fc6790aef58f9d017709b11`](https://github.com/NixOS/nixpkgs/commit/c58446a3804fa8e71fc6790aef58f9d017709b11)
+
+Triggered by @ungeskriptet (40729975)
+Logs: https://github.com/ungeskriptet/nixpkgs-review-gha/actions/runs/34687794780/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- samloader-rs
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- samloader-rs
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 1 package built:
+
+- samloader-rs
