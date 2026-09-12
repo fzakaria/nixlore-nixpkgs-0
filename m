@@ -1,19 +1,15 @@
-From: "DuskyElf" <DuskyElf@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voxtype: add HIP variant
-Date: Sat, 12 Sep 2026 04:41:17 +0000
-Message-ID: <557139.r5185212638@nixpkgs.nixlore.dev>
-In-Reply-To: <557139@nixpkgs.nixlore.dev>
-References: <557139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nc_py_api: init at 0.31.0
+Date: Sat, 12 Sep 2026 08:05:28 +0000
+Message-ID: <557391.r5185816381@nixpkgs.nixlore.dev>
+In-Reply-To: <557391@nixpkgs.nixlore.dev>
+References: <557391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#pullrequestreview-5185212638
-X-GitHub-Login: DuskyElf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557391#pullrequestreview-5185816381
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM. Thanks for the contribution. I do not have AMD hardware to test it.
-
-Reviewed-by: DuskyElf <DuskyElf@users.noreply.github.com>
+-DELETED DUPLICATE-
