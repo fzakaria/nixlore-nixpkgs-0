@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/softether: fix ExecStart failing on read-only /nix/store
-Date: Thu, 10 Sep 2026 21:03:41 +0000
-Message-ID: <537675.merged.1789074221@nixpkgs.nixlore.dev>
-In-Reply-To: <537675@nixpkgs.nixlore.dev>
-References: <537675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] headplane: 0.6.2 -> 0.6.3
+Date: Sat, 12 Sep 2026 02:49:40 +0000
+Message-ID: <537576.c5642968754@nixpkgs.nixlore.dev>
+In-Reply-To: <537576@nixpkgs.nixlore.dev>
+References: <537576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537675
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537576#issuecomment-5642968754
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aff8a0b28396750446e5537a96461bc4facdb287.
+Successfully created backport PR for `release-26.05`:
+- #562457
