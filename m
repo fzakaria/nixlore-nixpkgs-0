@@ -1,12 +1,12 @@
 From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.0 -> 1.9.1
-Date: Sat, 12 Sep 2026 16:36:04 +0000
-Message-ID: <562613.rc3996861875@nixpkgs.nixlore.dev>
-In-Reply-To: <562613.patch.e41b3b0baca5@nixpkgs.nixlore.dev>
-References: <562613@nixpkgs.nixlore.dev> <562613.patch.e41b3b0baca5@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 16:36:53 +0000
+Message-ID: <562613.rc3996863916@nixpkgs.nixlore.dev>
+In-Reply-To: <562613.rc3996861875@nixpkgs.nixlore.dev>
+References: <562613@nixpkgs.nixlore.dev> <562613.rc3996861875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562613#discussion_r3996861875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562613#discussion_r3996863916
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    # 2026-06-24: Tuwunel has 16 integration tests. Cargo turns each of these
 
-I think we need one more change.
-
-If we're not running integration tests anymore, we don't need `checkType = "debug"` or the comment.
+I'm talking about the bit that starts with `2026-06-24:` at the end there.
