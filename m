@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "makeev" <makeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tinyssh: 20260601 -> 20261016
-Date: Sat, 12 Sep 2026 06:35:36 +0000
-Message-ID: <562487.patch.f43bf333c539@nixpkgs.nixlore.dev>
-In-Reply-To: <562487@nixpkgs.nixlore.dev>
-References: <562487@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] alphai-tui: init at 0.36.0
+Date: Sat, 12 Sep 2026 06:35:50 +0000
+Message-ID: <562488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562487/commits/f43bf333c53922f00c3559b5c943df329dd479c7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562488
+X-GitHub-Login: makeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tinyssh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds `alphai-tui` 0.36.0, an open-source (MIT) Bloomberg-style stock dashboard for the terminal, a single Rust binary built on ratatui: live quotes and candlestick charts next to AI-scored news, SEC Form 4 insider filings and earnings reads. Homepage: https://github.com/makeev/alphai-tui. I am the upstream author and add myself as maintainer in the first commit.
 
-diff --git a/pkgs/by-name/ti/tinyssh/package.nix b/pkgs/by-name/ti/tinyssh/package.nix
-index 205f71004cec..78696ed2042e 100644
---- a/pkgs/by-name/ti/tinyssh/package.nix
-+++ b/pkgs/by-name/ti/tinyssh/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tinyssh";
--  version = "20260601";
-+  version = "20261016";
- 
-   src = fetchFromGitHub {
-     owner = "janmojzis";
-     repo = "tinyssh";
-     tag = finalAttrs.version;
--    hash = "sha256-/BvJ+y4AaUUmIs+uB9Qlt39N7x/8KyiPUH5pd7IWpRw=";
-+    hash = "sha256-roMjgP5nfMkeenK1yHeAc0dXYgLbVax/f0zMxb5gxG4=";
-   };
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isClang "-Wno-error=implicit-function-declaration";
+Packaging notes: `rustPlatform.buildRustPackage` with `cargoHash`, `versionCheckHook` (`alphai-tui --version` prints `alphai-tui 0.36.0`), `nix-update-script` for updates. No native build inputs were needed on x86_64-linux or aarch64-linux (TLS is rustls with aws-lc-rs, which built without cmake or pkg-config in the sandbox). The upstream test suite (495 tests) runs in `checkPhase` and passes; it needs the CA bundle from `cacert` (`SSL_CERT_FILE` in `preCheck`), and on darwin local networking for its mock servers.
+
+Automation/AI disclosure per CONTRIBUTING.md: both commits were drafted with Claude Code (Claude Fable 5.1; the bump to 0.36.0 with Claude Opus 5.5) and carry the `Assisted-by:` trailer, and this description was drafted with the same tool. I reviewed the package expression. Earlier versions were built on x86_64-linux and aarch64-linux and the binary was run by hand; 0.36.0 was rebuilt in the sandbox on aarch64-linux against current master (495 tests pass, `versionCheckHook` finds 0.36.0).
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`. (`versionCheckHook` runs as installCheck instead.)
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562488
+base-commit: 1e8d9abcdcfa3e99630590209920653cc165a5dc
