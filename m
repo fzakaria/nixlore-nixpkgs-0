@@ -1,21 +1,17 @@
-From: "Riventh" <Riventh@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 3.6.16 -> 3.7.18
-Date: Sat, 12 Sep 2026 18:37:35 +0000
-Message-ID: <562630.c5647892360@nixpkgs.nixlore.dev>
-In-Reply-To: <562630@nixpkgs.nixlore.dev>
-References: <562630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Switch llvmPackages_latest over to 23
+Date: Sat, 12 Sep 2026 18:38:18 +0000
+Message-ID: <562578.r5187548316@nixpkgs.nixlore.dev>
+In-Reply-To: <562578@nixpkgs.nixlore.dev>
+References: <562578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562630#issuecomment-5647892360
-X-GitHub-Login: Riventh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562578#pullrequestreview-5187548316
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for figuring out the build failure. First of all though, the PR template needs to be used, CONTRIBUTING.md followed and AI usage has to be declared.
+Approved.
 
-Hi @fugidev thanks for the review.
-
-I updated what you asked for.
-
-Let me know if there is still some improvements to make.
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
