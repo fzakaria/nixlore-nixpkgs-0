@@ -1,61 +1,77 @@
-From: "wrldspawn" <wrldspawn@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_croc_11.1.0_=E2=86=92_11.5.2?=
-Date: Sat, 12 Sep 2026 21:15:33 +0000
-Message-ID: <562696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] jellyfin: miscellaneous security fixes from 12.0
+Date: Sat, 12 Sep 2026 21:16:24 +0000
+Message-ID: <562686.c5648742632@nixpkgs.nixlore.dev>
+In-Reply-To: <562686@nixpkgs.nixlore.dev>
+References: <562686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562696
-X-GitHub-Login: wrldspawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562686#issuecomment-5648742632
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
+Command: `nixpkgs-review pr 562686 --additional-package jellyfin.tests`
+Commit: `599cbfe8ccdc7029962c8f4ab613fed8774b4481`
 
-croc
+---
+### `x86_64-linux`
 
-### Upstream version
+  :white_check_mark: 1 test built:
 
-11.5.2
+- jellyfin.tests.smoke-test
 
-### Nixpkgs version
+  :white_check_mark: 1 package built:
 
-11.1.0
+- jellyfin
 
-### Changelog
+---
+### `aarch64-linux`
 
-_No response_
+  :white_check_mark: 1 test built:
 
-### Additional context
+- jellyfin.tests.smoke-test
 
-_No response_
+  :white_check_mark: 1 package built:
 
-### Notify maintainers
+- jellyfin
 
-@equirosa @ryan4yin @kaynetik
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- jellyfin.tests.smoke-test
+
+  :white_check_mark: 1 package built:
+
+- jellyfin
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/562696
+jellyfin.tests.smoke-test
+<pre>machine: must succeed: mktemp -d -p /var/lib/jellyfin
+machine: (finished: must succeed: mktemp -d -p /var/lib/jellyfin, in 0.03 seconds)
+machine: must succeed: chmod 755 &#x27;/var/lib/jellyfin/tmp.SzY6pPGBq1&#x27;
+machine: (finished: must succeed: chmod 755 &#x27;/var/lib/jellyfin/tmp.SzY6pPGBq1&#x27;, in 0.02 seconds)
+machine: must succeed: ffmpeg -f lavfi -i testsrc2=duration=5 &#x27;/var/lib/jellyfin/tmp.SzY6pPGBq1/Big Buck Bunny (2008) [1080p].mkv&#x27;
+machine # bash: line 1: /run/current-system/sw/bin/ffmpeg: cannot execute binary file: Exec format error
+machine: output:
+!!! Traceback (most recent call last):
+!!!   File &quot;&lt;string&gt;&quot;, line 141, in &lt;module&gt;
+!!!     machine.succeed(f&quot;ffmpeg -f lavfi -i testsrc2=duration=5 &#x27;{videofile}&#x27;&quot;)
+!!!
+!!! RequestedAssertionFailed: command `ffmpeg -f lavfi -i testsrc2=duration=5 &#x27;/var/lib/jellyfin/tmp.SzY6pPGBq1/Big Buck Bunny (2008) [1080p].mkv&#x27;` failed (exit code 126)
+cleanup
+kill QemuMachine (pid 76390)
+machine # qemu-system-aarch64: terminating on signal 15 from pid 76384 (&lt;unknown process&gt;)
+kill QemuMachine (pid 76545)
+machineWithForceConfig # qemu-system-aarch64: terminating on signal 15 from pid 76384 (&lt;unknown process&gt;)
+kill QemuMachine (pid 76493)
+machineWithTranscoding # qemu-system-aarch64: terminating on signal 15 from pid 76384 (&lt;unknown process&gt;)
+(finished: cleanup, in 0.03 seconds)</pre>
