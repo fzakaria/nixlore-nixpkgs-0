@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openimageio: 3.1.16.0 -> 3.1.17.0
+Subject: [PATCH 1/1] python3Packages.openimageio: 3.1.16.0 -> 3.1.17.0
 Date: Sat, 12 Sep 2026 05:36:45 +0000
-Message-ID: <562476.patch.beedebc10129@nixpkgs.nixlore.dev>
-In-Reply-To: <562476@nixpkgs.nixlore.dev>
-References: <562476@nixpkgs.nixlore.dev>
+Message-ID: <562477.patch.2653b19c8e23@nixpkgs.nixlore.dev>
+In-Reply-To: <562477@nixpkgs.nixlore.dev>
+References: <562477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562476/commits/beedebc101293ce1ecdba3f6bf593725b6ff0871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562477/commits/2653b19c8e2342b9ff5ce1408929eeef0ec9520f
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
