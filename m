@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fishPlugins.forgit: 26.09.0 -> 26.09.1
-Date: Sat, 12 Sep 2026 02:49:31 +0000
-Message-ID: <562456.patch.c34d5caa84f0@nixpkgs.nixlore.dev>
-In-Reply-To: <562456@nixpkgs.nixlore.dev>
-References: <562456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] headplane: 0.6.2 -> 0.6.3
+Date: Sat, 12 Sep 2026 02:49:37 +0000
+Message-ID: <562457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562456/commits/c34d5caa84f0674c164eb79cace585bf4d969263
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562457
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/fish/plugins/forgit.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #537576.
 
-diff --git a/pkgs/shells/fish/plugins/forgit.nix b/pkgs/shells/fish/plugins/forgit.nix
-index 40aa6357f7d3..06e0a55b8af9 100644
---- a/pkgs/shells/fish/plugins/forgit.nix
-+++ b/pkgs/shells/fish/plugins/forgit.nix
-@@ -6,13 +6,13 @@
- 
- buildFishPlugin rec {
-   pname = "forgit";
--  version = "26.09.0";
-+  version = "26.09.1";
- 
-   src = fetchFromGitHub {
-     owner = "wfxr";
-     repo = "forgit";
-     rev = version;
--    hash = "sha256-2fj/nPP0LvDgMlD0s6ikxCSBxb20hohaZASPoljLM/c=";
-+    hash = "sha256-02w+BGrRDEFWLtH6tniiTgs+FHmghiHn9FMxO+U4wrI=";
-   };
- 
-   postInstall = ''
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562457
+base-commit: 8029b6c369415ee1ef02a86f352806348f104db9
