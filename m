@@ -1,61 +1,29 @@
-From: "Ithvr" <Ithvr@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_jellyfin-mpv-shim_2.10.0_=E2=86=92_3.0.0?=
-Date: Sat, 12 Sep 2026 16:34:51 +0000
-Message-ID: <562636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.0 -> 1.9.1
+Date: Sat, 12 Sep 2026 16:36:04 +0000
+Message-ID: <562613.rc3996861875@nixpkgs.nixlore.dev>
+In-Reply-To: <562613.patch.e41b3b0baca5@nixpkgs.nixlore.dev>
+References: <562613@nixpkgs.nixlore.dev> <562613.patch.e41b3b0baca5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562636
-X-GitHub-Login: Ithvr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562613#discussion_r3996861875
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+> @@ -168,7 +170,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  # The check phase reaches /etc/resolv.conf through libredirect, which works
+> +  # by LD_PRELOAD and is therefore inert in a statically linked binary. A
+> +  # static build would run the tests with no resolver configuration at all and
+> +  # fail before reaching them, so it packages without checking; the unit and
+> +  # integ jobs cover that code on the dynamic path
+> +  doCheck = !stdenv.hostPlatform.isStatic;
+>  
+>    # 2026-06-24: Tuwunel has 16 integration tests. Cargo turns each of these
 
-- Unstable (26.11)
+I think we need one more change.
 
-### Package name
-
-jellyfin-mpv-shim
-
-### Upstream version
-
-3.0.0.0
-
-### Nixpkgs version
-
-2.10.0
-
-### Changelog
-
-https://github.com/jellyfin/jellyfin-mpv-shim/releases/tag/v3.0.0
-
-### Additional context
-
-Seems like this version have done a lot of changes that might effect packing.
-
-### Notify maintainers
-
-@jojosch 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/562636
+If we're not running integration tests anymore, we don't need `checkType = "debug"` or the comment.
