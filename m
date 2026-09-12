@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OVMF: fix build for -none-elf targets
-Date: Fri, 11 Sep 2026 04:30:29 +0000
-Message-ID: <556454.merged.1789101029@nixpkgs.nixlore.dev>
-In-Reply-To: <556454@nixpkgs.nixlore.dev>
-References: <556454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imageglass: init at 10.0.5.825
+Date: Sat, 12 Sep 2026 10:05:56 +0000
+Message-ID: <556549.c5645224248@nixpkgs.nixlore.dev>
+In-Reply-To: <556549@nixpkgs.nixlore.dev>
+References: <556549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556454
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556549#issuecomment-5645224248
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41a62776c6b428a6e7bb8a5fc7b6118a3ed80bdb.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7548
