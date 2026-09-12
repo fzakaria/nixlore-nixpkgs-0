@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fastcore: 2.2.16 -> 2.2.23
-Date: Sat, 12 Sep 2026 09:54:11 +0000
-Message-ID: <562538.merged.1789206851@nixpkgs.nixlore.dev>
-In-Reply-To: <562538@nixpkgs.nixlore.dev>
-References: <562538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] headplane: 0.6.2 -> 0.6.3
+Date: Sat, 12 Sep 2026 09:54:21 +0000
+Message-ID: <562457.c5645164327@nixpkgs.nixlore.dev>
+In-Reply-To: <562457@nixpkgs.nixlore.dev>
+References: <562457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562538
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562457#issuecomment-5645164327
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1849a4a363ab934c3af298c9937b17ec5a4ffa8.
+Is this not missing the agent update?
