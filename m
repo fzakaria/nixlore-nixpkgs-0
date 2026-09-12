@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.62.0 -> 2.62.1
-Date: Sat, 12 Sep 2026 09:39:12 +0000
-Message-ID: <562525.c5645069027@nixpkgs.nixlore.dev>
-In-Reply-To: <562525@nixpkgs.nixlore.dev>
-References: <562525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.97.2 -> 3.97.4
+Date: Sat, 12 Sep 2026 09:39:32 +0000
+Message-ID: <562521.c5645070834@nixpkgs.nixlore.dev>
+In-Reply-To: <562521@nixpkgs.nixlore.dev>
+References: <562521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562525#issuecomment-5645069027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562521#issuecomment-5645070834
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 562525`
-Commit: `502bd791197285cb88e14948b9d288eb4ac2ea61`
+Command: `nixpkgs-review pr 562521`
+Commit: `4c8ba4c1f961ea8ce634dd5944936976f45ccde4`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.pyvicare
-- python314Packages.pyvicare
-- tests.home-assistant-components.vicare
+- trufflehog
