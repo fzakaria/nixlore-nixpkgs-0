@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.blink-pairs: 0.7.0 -> 0.7.1
-Date: Sat, 12 Sep 2026 06:40:26 +0000
-Message-ID: <562489.patch.1c74bc292ee0@nixpkgs.nixlore.dev>
-In-Reply-To: <562489@nixpkgs.nixlore.dev>
-References: <562489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llmfit: modernize
+Date: Sat, 12 Sep 2026 06:40:31 +0000
+Message-ID: <562463.c5644252030@nixpkgs.nixlore.dev>
+In-Reply-To: <562463@nixpkgs.nixlore.dev>
+References: <562463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562489/commits/1c74bc292ee0c852b94d8c1892feadb1f88c06b5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562463#issuecomment-5644252030
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vim/plugins/non-generated/blink-pairs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
-index d5e5c5b3d909..d89ea523f5dc 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/blink-pairs/default.nix
-@@ -9,13 +9,13 @@
-   nix-update-script,
- }:
- let
--  version = "0.7.0";
-+  version = "0.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "Saghen";
-     repo = "blink.pairs";
-     tag = "v${version}";
--    hash = "sha256-h5qpbo/SPTstxPUu3/7iRB8Bx3P4TSzQYGbHqN6XwAM=";
-+    hash = "sha256-HrBUKw1qWRmciiPgBkjTArDxmYayKXesQafJixvUpbc=";
-   };
- 
-   blink-pairs-lib = rustPlatform.buildRustPackage {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 562463`
+Commit: [`a49263e7f9fbb5f8ae9319ae86d83549613be30d`](https://github.com/NixOS/nixpkgs/commit/a49263e7f9fbb5f8ae9319ae86d83549613be30d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a49263e7f9fbb5f8ae9319ae86d83549613be30d..pull/562463/head))
+Merge: [`a737427f195ae3da84e4583ef0702fe7f4c6036b`](https://github.com/NixOS/nixpkgs/commit/a737427f195ae3da84e4583ef0702fe7f4c6036b)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/34678332480/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- llmfit
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- llmfit
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- llmfit
