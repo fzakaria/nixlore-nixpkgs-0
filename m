@@ -1,51 +1,35 @@
-From: "ser" <ser@users.noreply.github.com>
+From: =?utf-8?b?4Y6g4Y6hLiDQhc+1cmfPtSDRtGljdG9y?= <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] wusel: init of package and module
-Date: Sat, 12 Sep 2026 04:35:57 +0000
-Message-ID: <562467@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] maintainers: add ser
+Date: Sat, 12 Sep 2026 04:35:58 +0000
+Message-ID: <562467.patch.6391de312d6d@nixpkgs.nixlore.dev>
+In-Reply-To: <562467@nixpkgs.nixlore.dev>
+References: <562467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562467
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562467/commits/6391de312d6db23e54507ebbe2b6a68deb0cb868
 X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# wusel
-
-Wusel makes a Nextcloud appear as an ordinary folder on Linux — VFS-first: files are online-only by default and are fetched on access (on-demand hydration), instead of mirroring everything locally. On top of FUSE it ships a full GNOME desktop integration (Nautilus sidebar + per-file emblems + a pin/unpin context menu) and a GNOME Shell search provider backed by Nextcloud Unified Search.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562467
-base-commit: 20550fc952f71b170c7d07abccccbef363f1b452
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6c00b8b06f14..cff077568631 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26332,6 +26332,12 @@
+     githubId = 5791019;
+     name = "Jiuyang Liu";
+   };
++  ser = {
++    email = "nixos-github@random.re";
++    github = "ser";
++    githubId = 231537;
++    name = "ᎠᎡ. Ѕϵrgϵ Ѵictor";
++  };
+   Sereja313 = {
+     name = "Sergey Gulin";
+     github = "Sereja313";
