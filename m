@@ -1,22 +1,17 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 7.1.5 -> 7.2.8
-Date: Sat, 12 Sep 2026 21:46:18 +0000
-Message-ID: <562377.rc3997751447@nixpkgs.nixlore.dev>
-In-Reply-To: <562377.rc3997735436@nixpkgs.nixlore.dev>
-References: <562377@nixpkgs.nixlore.dev> <562377.rc3997735436@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_lk-jwt-service_0.4.4_=E2=86=92_0.7.0?=
+Date: Sat, 12 Sep 2026 22:33:02 +0000
+Message-ID: <562332.c5649130985@nixpkgs.nixlore.dev>
+In-Reply-To: <562332@nixpkgs.nixlore.dev>
+References: <562332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562377#discussion_r3997751447
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562332#issuecomment-5649130985
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/unwrapped.nix
-> @@ -93,6 +95,12 @@ stdenv.mkDerivation (finalAttrs: {
->      kcoreaddons
->      hunspell
->    ]
-> +  ++ lib.optionals (finalAttrs.pname == "telegram-desktop-unwrapped" && stdenv.hostPlatform.isLinux) [
+> There is already a PR [#527590](https://github.com/NixOS/nixpkgs/pull/527590)
 
-ok...
+Yeah I know but its draft because it failed, in addition if that didn't require manual intervention (which it does because it failed) the Rust rewrite would have required manual intervention.
