@@ -1,71 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] texlyre: 0.10.1 -> 0.12.0
-Date: Sat, 12 Sep 2026 20:49:44 +0000
-Message-ID: <562688.patch.462ae47dd153@nixpkgs.nixlore.dev>
-In-Reply-To: <562688@nixpkgs.nixlore.dev>
-References: <562688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pipeweaver: move icon to spec-compliant location
+Date: Sat, 12 Sep 2026 20:50:34 +0000
+Message-ID: <562689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562688/commits/462ae47dd153dae6ac47888b29a6f6422da84ab6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562689
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/texlyre/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Part of #428824
 
-diff --git a/pkgs/by-name/te/texlyre/package.nix b/pkgs/by-name/te/texlyre/package.nix
-index 923b80f7c458..e6177983f10b 100644
---- a/pkgs/by-name/te/texlyre/package.nix
-+++ b/pkgs/by-name/te/texlyre/package.nix
-@@ -13,16 +13,16 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "texlyre";
--  version = "0.10.1";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "TeXlyre";
-     repo = "texlyre";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HTmHqTvuf8RXWnHYLZY44aWdawpvcat9GytkeKnXGFI=";
-+    hash = "sha256-lMXnlH54V2DEDV23TCSebh+xCzTZHqy5PtIj1FYbRWA=";
-   };
- 
--  npmDepsHash = "sha256-381+vWSEMj5z/K6/av9Tsb9m6XRgffg1upNBD5uHGao=";
-+  npmDepsHash = "sha256-Dvw4RSEWlTJfrNL+pgMsX1a0yihM+bKnRqFqeSSR454=";
- 
-   postPatch = ''
-     sed -i 's/"version": ".*"/"version": "${finalAttrs.version}"/' package.json
-@@ -71,24 +71,24 @@ buildNpmPackage (finalAttrs: {
-     updateScript = ./update.sh;
-     drawioEmbed = stdenvNoCC.mkDerivation (finalAttrs: {
-       pname = "drawio-embed";
--      version = "30.2.2";
-+      version = "31.4.4";
-       src = fetchFromGitHub {
-         owner = "TeXlyre";
-         repo = "drawio-embed-mirror";
-         tag = "v${finalAttrs.version}";
--        hash = "sha256-bdOhviJl0P/+GSJKaHMbGoPf+uEhoX5GeyY6bGBOpCg=";
-+        hash = "sha256-RcaoHnzXJq5ayL6e7vWPECjNbavDvKcRbLmToxsyz8E=";
-       };
-       dontBuild = true;
-       installPhase = "cp -a . $out";
-     });
-     busytexAssets = stdenvNoCC.mkDerivation (finalAttrs: {
-       pname = "busytex-assets";
--      version = "1.2.3";
-+      version = "1.4.0";
-       src = fetchFromGitHub {
-         owner = "TeXlyre";
-         repo = "texlyre-busytex";
-         tag = "assets-v${finalAttrs.version}";
--        hash = "sha256-w7IHHiFNQ2zo010/dxWzM9QV/EBNFcgv63CRHZyY7xI=";
-+        hash = "sha256-TRpfACtq11t1tJ9waavroujgnPLHyNp3i+F4DBYCwuY=";
-       };
-       dontBuild = true;
-       installPhase = "cp -a . $out";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562689
+base-commit: b3725a993ff21896ed1f485b9f01f1609ec275df
