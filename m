@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.65.0 -> 2.66.0
-Date: Sat, 12 Sep 2026 13:17:45 +0000
-Message-ID: <561881.c5646128555@nixpkgs.nixlore.dev>
-In-Reply-To: <561881@nixpkgs.nixlore.dev>
-References: <561881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grav_2: 2.0.24 -> 2.0.25
+Date: Sat, 12 Sep 2026 14:41:59 +0000
+Message-ID: <561780.c5646578054@nixpkgs.nixlore.dev>
+In-Reply-To: <561780@nixpkgs.nixlore.dev>
+References: <561780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561881#issuecomment-5646128555
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561780#issuecomment-5646578054
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #562589
+I'll update in separate PR.
