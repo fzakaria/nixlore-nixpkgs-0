@@ -1,17 +1,19 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "tymscar" <tymscar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nextcloud updates
-Date: Sat, 12 Sep 2026 17:25:20 +0000
-Message-ID: <562616.r5187347001@nixpkgs.nixlore.dev>
-In-Reply-To: <562616@nixpkgs.nixlore.dev>
-References: <562616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daktari: 0.0.353 -> 0.0.354
+Date: Sat, 12 Sep 2026 17:25:24 +0000
+Message-ID: <562621.r5187347118@nixpkgs.nixlore.dev>
+In-Reply-To: <562621@nixpkgs.nixlore.dev>
+References: <562621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562616#pullrequestreview-5187347001
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562621#pullrequestreview-5187347118
+X-GitHub-Login: tymscar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: staticdev <staticdev@users.noreply.github.com>
+Works fine!
+
+Reviewed-by: tymscar <tymscar@users.noreply.github.com>
