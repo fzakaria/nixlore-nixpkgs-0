@@ -1,42 +1,47 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llmfit: modernize
-Date: Sat, 12 Sep 2026 06:40:31 +0000
-Message-ID: <562463.c5644252030@nixpkgs.nixlore.dev>
-In-Reply-To: <562463@nixpkgs.nixlore.dev>
-References: <562463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrgb: 1.0rc3.1 -> 1.0
+Date: Sat, 12 Sep 2026 06:42:50 +0000
+Message-ID: <562479.c5644262423@nixpkgs.nixlore.dev>
+In-Reply-To: <562479@nixpkgs.nixlore.dev>
+References: <562479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562463#issuecomment-5644252030
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562479#issuecomment-5644262423
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`faa9034`](https://github.com/Defelo/nixpkgs-review-gha/commit/faa9034044764273c96229032695339b7b8cc22b))
 
-Command: `nixpkgs-review pr 562463`
-Commit: [`a49263e7f9fbb5f8ae9319ae86d83549613be30d`](https://github.com/NixOS/nixpkgs/commit/a49263e7f9fbb5f8ae9319ae86d83549613be30d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a49263e7f9fbb5f8ae9319ae86d83549613be30d..pull/562463/head))
-Merge: [`a737427f195ae3da84e4583ef0702fe7f4c6036b`](https://github.com/NixOS/nixpkgs/commit/a737427f195ae3da84e4583ef0702fe7f4c6036b)
+Command: `nixpkgs-review pr 562479`
+Commit: [`a7f8bdb440d57e32a85bb5b2de90d5a8c7d9d097`](https://github.com/NixOS/nixpkgs/commit/a7f8bdb440d57e32a85bb5b2de90d5a8c7d9d097) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7f8bdb440d57e32a85bb5b2de90d5a8c7d9d097..pull/562479/head))
+Merge: [`5757634878f6d03b29c97736e39322dfb79d3798`](https://github.com/NixOS/nixpkgs/commit/5757634878f6d03b29c97736e39322dfb79d3798)
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/34678332480/attempts/1
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/34678185313/attempts/1
 
 ---
 ### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- llmfit
+  :white_check_mark: 2 packages built:
+
+- openrgb
+- openrgb-with-all-plugins
 
 ---
 ### `aarch64-linux`
-:x: 1 package failed to build:
 
-- llmfit
+  :white_check_mark: 2 packages built:
+
+- openrgb
+- openrgb-with-all-plugins
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-- llmfit
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
