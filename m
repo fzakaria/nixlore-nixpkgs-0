@@ -1,15 +1,16 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcerf: 3.3 -> 3.6
-Date: Sat, 12 Sep 2026 12:53:13 +0000
-Message-ID: <560137.merged.1789217593@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 12:53:49 +0000
+Message-ID: <560137.c5646006555@nixpkgs.nixlore.dev>
 In-Reply-To: <560137@nixpkgs.nixlore.dev>
 References: <560137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560137#issuecomment-5646006555
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebb039c344917ed8876825807c93281a89219b09.
+Successfully created backport PR for `release-26.05`:
+- #562583
