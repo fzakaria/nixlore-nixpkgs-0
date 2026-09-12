@@ -1,40 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Limosine" <Limosine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patool: 4.0.5 -> 4.1.0
-Date: Sat, 12 Sep 2026 15:44:14 +0000
-Message-ID: <562623.patch.86bceb9effe8@nixpkgs.nixlore.dev>
-In-Reply-To: <562623@nixpkgs.nixlore.dev>
-References: <562623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.0 -> 1.9.1
+Date: Sat, 12 Sep 2026 15:46:23 +0000
+Message-ID: <562613.rc3996721239@nixpkgs.nixlore.dev>
+In-Reply-To: <562613.rc3996670149@nixpkgs.nixlore.dev>
+References: <562613@nixpkgs.nixlore.dev> <562613.rc3996670149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562623/commits/86bceb9effe8e0c1a0014d4e3cff41ff5f460b78
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562613#discussion_r3996721239
+X-GitHub-Login: Limosine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/patool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+> @@ -11,9 +11,6 @@
+>    nix-update-script,
+>    testers,
+>    matrix-tuwunel,
+> -  # upstream tuwunel enables jemalloc by default, so we follow suit
 
-diff --git a/pkgs/development/python-modules/patool/default.nix b/pkgs/development/python-modules/patool/default.nix
-index 72015ea22c5d..59b57e76163f 100644
---- a/pkgs/development/python-modules/patool/default.nix
-+++ b/pkgs/development/python-modules/patool/default.nix
-@@ -41,7 +41,7 @@ let
- in
- buildPythonPackage rec {
-   pname = "patool";
--  version = "4.0.5";
-+  version = "4.1.0";
-   format = "setuptools";
- 
-   #pypi doesn't have test data
-@@ -49,7 +49,7 @@ buildPythonPackage rec {
-     owner = "wummel";
-     repo = "patool";
-     tag = version;
--    hash = "sha256-Vo13tbZpMg8tc9LNBqTE+ypEkobU90hbEVq1bI++pUw=";
-+    hash = "sha256-gLdPh9i8hKiJlQNmn81bP9MP/XBRbR3jhtczQplo1HY=";
-   };
- 
-   postPatch = ''
+Upstream argues that tuwunel doesn't use the 'second' jemalloc and can therefore be removed.
+
+> RocksDB's C++ allocations reach jemalloc by symbol interposition from the unprefixed allocator the Rust build links, so it needs none of its own. A second jemalloc here would serve only the opt-in nodump allocator and malloc-stats, out of a separate heap, and tuwunel uses neither.
+
+https://github.com/matrix-construct/tuwunel/compare/v1.9.0...v1.9.1#diff-b4b08231ad4154725ea223e7749071af5d05f5b2844f0ff1057164045dc48269
