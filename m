@@ -1,21 +1,27 @@
-From: "RumBugen" <RumBugen@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dcpomatic: 2.19.1 -> 2.18.50
-Date: Sat, 12 Sep 2026 22:19:59 +0000
-Message-ID: <562697.r5188295023@nixpkgs.nixlore.dev>
-In-Reply-To: <562697@nixpkgs.nixlore.dev>
-References: <562697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oldstandard: use installFonts
+Date: Sat, 12 Sep 2026 22:20:04 +0000
+Message-ID: <562704.rc3997831249@nixpkgs.nixlore.dev>
+In-Reply-To: <562704.patch.e7bb6bcfed25@nixpkgs.nixlore.dev>
+References: <562704@nixpkgs.nixlore.dev> <562704.patch.e7bb6bcfed25@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562697#pullrequestreview-5188295023
-X-GitHub-Login: RumBugen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562704#discussion_r3997831249
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ol/oldstandard/package.nix b/pkgs/by-name/ol/oldstandard/package.nix
+> @@ -14,11 +15,12 @@ stdenvNoCC.mkDerivation rec {
+> [...]
+> +  nativeBuildInputs = [ installFonts ];
+> +
+>    installPhase = ''
+>      runHook preInstall
+>  
+> -    install -m444 -Dt $out/share/fonts/opentype *.otf
+> -    install -m444 -Dt $out/share/doc/${pname}-${version}    FONTLOG.txt
+> +    install -m444 -Dt $out/share/doc/${pname}-${version} FONTLOG.txt
 
-Yeah, you're right. According to the release notes, it's experimental and not suitable for production. 
-
-https://dcpomatic.com/release-notes?v=2.19.0
-
-Reviewed-by: RumBugen <RumBugen@users.noreply.github.com>
+Why change this line (spacing)?
