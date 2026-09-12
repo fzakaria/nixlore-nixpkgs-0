@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libgcc: turn off executable stack
-Date: Sat, 12 Sep 2026 13:09:24 +0000
-Message-ID: <497678.closed.1789218564@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 13:09:26 +0000
+Message-ID: <497678.reopened.1789218566@nixpkgs.nixlore.dev>
 In-Reply-To: <497678@nixpkgs.nixlore.dev>
 References: <497678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
