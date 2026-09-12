@@ -1,15 +1,17 @@
-From: "Nxllpointer" <Nxllpointer@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rhythia: init at 0-oct31-2024
-Date: Sat, 12 Sep 2026 19:03:31 +0000
-Message-ID: <456538.c5648034575@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 23:01:23 +0000
+Message-ID: <456538.c5649268413@nixpkgs.nixlore.dev>
 In-Reply-To: <456538@nixpkgs.nixlore.dev>
 References: <456538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456538#issuecomment-5648034575
-X-GitHub-Login: Nxllpointer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456538#issuecomment-5649268413
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would be cool if you can attempt packaging it in a usable manner. I also tried packaging the new client, but it crashed quite frequently. Not sure whether this is a problem on my side or whether the new client is just still buggy. I stuck with the unmaintained client for now
+@Nxllpointer I'd love if you checked #562711 out and poked around it a bit :3
+
+@ungeskriptet let me know if I should put this package into my PR, or if you want to continue this, either way I think the best thing to do to avoid the naming conflict is to rename this package to `rhythia-legacy`
