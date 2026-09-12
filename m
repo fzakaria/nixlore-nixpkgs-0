@@ -1,49 +1,58 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "Jamie Magee" <jamie.magee@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dependabot-cli: use new proxy image
-Date: Sat, 12 Sep 2026 06:00:04 +0000
-Message-ID: <562480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dependabot-cli: use new proxy image
+Date: Sat, 12 Sep 2026 06:00:05 +0000
+Message-ID: <562480.patch.18be3e8f2b77@nixpkgs.nixlore.dev>
+In-Reply-To: <562480@nixpkgs.nixlore.dev>
+References: <562480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562480/commits/18be3e8f2b778bc8ce594187f5eb0844653474cd
 X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Switch the bundled proxy image to `ghcr.io/dependabot/proxy`. Dependabot CLI switched to this image in https://github.com/dependabot/cli/pull/538.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562480
-base-commit: 9fd230389a12de467575c1e520c6ff95fe56c6f3
+ pkgs/by-name/de/dependabot-cli/package.nix | 8 ++++----
+ pkgs/by-name/de/dependabot-cli/update.sh   | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/de/dependabot-cli/package.nix b/pkgs/by-name/de/dependabot-cli/package.nix
+index 027506245f55..a8e98d93e3d8 100644
+--- a/pkgs/by-name/de/dependabot-cli/package.nix
++++ b/pkgs/by-name/de/dependabot-cli/package.nix
+@@ -18,9 +18,9 @@ let
+   tag = "nixpkgs-dependabot-cli-${version}";
+ 
+   # Get these hashes from
+-  # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/github/dependabot-update-job-proxy/dependabot-update-job-proxy --image-tag latest --final-image-name dependabot-update-job-proxy --final-image-tag ${tag}
+-  updateJobProxy.imageDigest = "sha256:70cf9a8f006db9cde732faf9e33a4f60af895532bbe803268fc8fd2f70aa3202";
+-  updateJobProxy.hash = "sha256-OHl8/smPQ0PRiDbDwqaJ8ZUqImzzzfOPM1KoaMERK2Y=";
++  # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/dependabot/proxy --image-tag latest --final-image-name dependabot-update-job-proxy --final-image-tag ${tag}
++  updateJobProxy.imageDigest = "sha256:56d8f53a1ea2da7ddd61cc4c36e68cdd0c3ae8dfcc64bdc20979d28be6dbbf92";
++  updateJobProxy.hash = "sha256-wqeihcbVo+x/SXGqvjtccjrFu9seOAoY1zMLiTeVhxw=";
+ 
+   # Get these hashes from
+   # nix run nixpkgs#nix-prefetch-docker -- --image-name ghcr.io/dependabot/dependabot-updater-github-actions --image-tag latest --final-image-name dependabot-updater-github-actions --final-image-tag ${tag}
+@@ -79,7 +79,7 @@ buildGoModule {
+     postBuild =
+       let
+         updateJobProxyImage = dockerTools.pullImage {
+-          imageName = "ghcr.io/github/dependabot-update-job-proxy/dependabot-update-job-proxy";
++          imageName = "ghcr.io/dependabot/proxy";
+           finalImageName = "dependabot-update-job-proxy";
+           finalImageTag = tag;
+           inherit (updateJobProxy) imageDigest hash;
+diff --git a/pkgs/by-name/de/dependabot-cli/update.sh b/pkgs/by-name/de/dependabot-cli/update.sh
+index 6ec4191c948e..0ba1bc9ffe5b 100755
+--- a/pkgs/by-name/de/dependabot-cli/update.sh
++++ b/pkgs/by-name/de/dependabot-cli/update.sh
+@@ -23,7 +23,7 @@ fi
+ SHA256="$(nix-prefetch-url --quiet --unpack https://github.com/dependabot/cli/archive/refs/tags/v${VERSION}.tar.gz)"
+ HASH="$(nix --extra-experimental-features nix-command hash convert --hash-algo sha256 --to sri "$SHA256")"
+ 
+-nix-prefetch-docker --json --quiet --final-image-name dependabot-update-job-proxy --final-image-tag "nixpkgs-dependabot-cli-$VERSION" ghcr.io/github/dependabot-update-job-proxy/dependabot-update-job-proxy latest > "$temp_dir/dependabot-update-job-proxy.json"
++nix-prefetch-docker --json --quiet --final-image-name dependabot-update-job-proxy --final-image-tag "nixpkgs-dependabot-cli-$VERSION" ghcr.io/dependabot/proxy latest > "$temp_dir/dependabot-update-job-proxy.json"
+ 
+ nix-prefetch-docker --json --quiet --final-image-name dependabot-updater-github-actions --final-image-tag "nixpkgs-dependabot-cli-$VERSION" ghcr.io/dependabot/dependabot-updater-github-actions latest > "$temp_dir/dependabot-updater-github-actions.json"
+ 
