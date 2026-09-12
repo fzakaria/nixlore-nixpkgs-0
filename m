@@ -1,19 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "xhalo32" <xhalo32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: add bubblewrap to wrapper PATH
-Date: Sat, 12 Sep 2026 10:45:54 +0000
-Message-ID: <562527.r5186180556@nixpkgs.nixlore.dev>
-In-Reply-To: <562527@nixpkgs.nixlore.dev>
-References: <562527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.plastexdepgraph: fix version
+Date: Sat, 12 Sep 2026 10:48:07 +0000
+Message-ID: <562546.r5186185552@nixpkgs.nixlore.dev>
+In-Reply-To: <562546@nixpkgs.nixlore.dev>
+References: <562546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562527#pullrequestreview-5186180556
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562546#pullrequestreview-5186185552
+X-GitHub-Login: xhalo32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically on behalf of @schembriaiden (81376423) following the successful run of `nixpkgs-review` ([Logs](https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/34684515039/attempts/1))
+Looks good, thanks!
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Reviewed-by: xhalo32 <xhalo32@users.noreply.github.com>
