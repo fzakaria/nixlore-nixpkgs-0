@@ -1,15 +1,17 @@
-From: "Limosine" <Limosine@users.noreply.github.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.0 -> 1.9.1
-Date: Sat, 12 Sep 2026 17:18:30 +0000
-Message-ID: <562613.c5647455925@nixpkgs.nixlore.dev>
-In-Reply-To: <562613@nixpkgs.nixlore.dev>
-References: <562613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hk: 1.57.0 -> 1.58.1
+Date: Sat, 12 Sep 2026 17:23:34 +0000
+Message-ID: <562641.r5187343387@nixpkgs.nixlore.dev>
+In-Reply-To: <562641@nixpkgs.nixlore.dev>
+References: <562641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562613#issuecomment-5647455925
-X-GitHub-Login: Limosine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562641#pullrequestreview-5187343387
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about using `cargoTestFlags = [ "--lib" "--bins" ];`? It is used in cqlsh-rs's derivation for example.
+Approved.
+
+Reviewed-by: typedrat <typedrat@users.noreply.github.com>
