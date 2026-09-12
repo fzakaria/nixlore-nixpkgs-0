@@ -1,43 +1,48 @@
-From: "ajs124" <git@ajs124.de>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tzdata: 2026c -> 2026d
-Date: Sat, 12 Sep 2026 06:12:19 +0000
-Message-ID: <562483.patch.387081f737e9@nixpkgs.nixlore.dev>
-In-Reply-To: <562483@nixpkgs.nixlore.dev>
-References: <562483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plakar: 1.1.5 -> 1.1.6
+Date: Sat, 12 Sep 2026 06:13:27 +0000
+Message-ID: <562474.c5644116985@nixpkgs.nixlore.dev>
+In-Reply-To: <562474@nixpkgs.nixlore.dev>
+References: <562474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562483/commits/387081f737e96db3794ca8459ba5e73930a7efbb
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562474#issuecomment-5644116985
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://lists.iana.org/hyperkitty/list/tz-announce@iana.org/thread/L4IGHJRBUQR53F7RTEHM5IS7ZMBR3YXP/
----
- pkgs/by-name/tz/tzdata/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 7e3f8f38535d..3cab180bbc02 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -8,16 +8,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tzdata";
--  version = "2026c";
-+  version = "2026d";
- 
-   srcs = [
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzdata${finalAttrs.version}.tar.gz";
--      hash = "sha256-5KF4pEd/PQ6nfMMYKP9yqjj+/41hqhPn6Z4ULp2QK+Q=";
-+      hash = "sha256-DLKqjjM8PcBJutxCoMYfIZh7jNROEH+pALrXZKrMd2c=";
-     })
-     (fetchurl {
-       url = "https://data.iana.org/time-zones/releases/tzcode${finalAttrs.version}.tar.gz";
--      hash = "sha256-sc/8Os5MTHzQ77ovet2G7D0LedpIvPA1gmcf08j+rOg=";
-+      hash = "sha256-L1yff+Kea4y4Y1g2Z4hLjOF7CkhTVaBUtZHGvfzYF5E=";
-     })
-   ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`faa9034`](https://github.com/Defelo/nixpkgs-review-gha/commit/faa9034044764273c96229032695339b7b8cc22b))
+
+Command: `nixpkgs-review pr 562474`
+Commit: [`457de455228815f696162fe4c649406d6d9ed3d7`](https://github.com/NixOS/nixpkgs/commit/457de455228815f696162fe4c649406d6d9ed3d7) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/457de455228815f696162fe4c649406d6d9ed3d7..pull/562474/head))
+Merge: [`f73fb8576d70dc180ec46ac40ea29e4368f8098c`](https://github.com/NixOS/nixpkgs/commit/f73fb8576d70dc180ec46ac40ea29e4368f8098c)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/34677225586/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plakar
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- plakar
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- plakar
