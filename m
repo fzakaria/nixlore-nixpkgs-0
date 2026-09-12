@@ -1,32 +1,30 @@
-From: "GabrielDougherty" <GabrielDougherty@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zmx: 0.8.0 -> 0.8.1
-Date: Sat, 12 Sep 2026 13:42:19 +0000
-Message-ID: <562584.r5186568208@nixpkgs.nixlore.dev>
-In-Reply-To: <562584@nixpkgs.nixlore.dev>
-References: <562584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.16.1 -> 2026.17.1
+Date: Sat, 12 Sep 2026 13:43:34 +0000
+Message-ID: <562585.c5646255961@nixpkgs.nixlore.dev>
+In-Reply-To: <562585@nixpkgs.nixlore.dev>
+References: <562585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562584#pullrequestreview-5186568208
-X-GitHub-Login: GabrielDougherty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562585#issuecomment-5646255961
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@samestep wants to merge this PR.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-562584]$ zmx run smoke -d sh -c 'echo hello-from-zmx'
-zmx wait smoke
-zmx history smoke | tail -5
-zmx kill smoke
-session "smoke" created
-command sent!
-[1789220444] waiting task=smoke
-[1789220444] completed task=smoke exit_code=0                                                                                                                                         task(s) completed!                                                                                                                                                                    sh -c 'echo hello-from-zmx'; echo ZMX_TASK_COMPLETED:d0f7:$?
-Gabriels-MacBook-Pro:pr-562584 gabriel$ sh -c 'echo hello-from-zmx'; echo ZMX_TASK_COMPLETED:d0f7:$?
-hello-from-zmx
-ZMX_TASK_COMPLETED:d0f7:0
-Gabriels-MacBook-Pro:pr-562584 gabriel$killed session smoke
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: samestep is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: samestep is a maintainer of all touched packages on the master branch.
 
-[nix-shell:~/.cache/nixpkgs-review/pr-562584]$
-
-Reviewed-by: GabrielDougherty <GabrielDougherty@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
