@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "aliheidary1381" <aliheidary1381@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa-agent-skills: fix hash
-Date: Sat, 12 Sep 2026 22:22:05 +0000
-Message-ID: <562662.merged.1789251725@nixpkgs.nixlore.dev>
-In-Reply-To: <562662@nixpkgs.nixlore.dev>
-References: <562662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: add web assembly engines
+Date: Sat, 12 Sep 2026 22:24:28 +0000
+Message-ID: <562695.c5649087935@nixpkgs.nixlore.dev>
+In-Reply-To: <562695@nixpkgs.nixlore.dev>
+References: <562695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562662
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562695#issuecomment-5649087935
+X-GitHub-Login: aliheidary1381
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51387504e2b7f939e44fa3cd6cf27a1184a51079.
+👆 Added wasmer & wamr too (default off). After the PR gets merged, I'll add Spin too. It needs a little bit more work. crun expects a static spin, but nixpkgs is using a precompiled dynamic build, so I'll have to rewrite spin first.
