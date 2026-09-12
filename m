@@ -1,44 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hk: 1.57.0 -> 1.58.1
-Date: Sat, 12 Sep 2026 16:54:26 +0000
-Message-ID: <562641.patch.bfe08941c5e8@nixpkgs.nixlore.dev>
-In-Reply-To: <562641@nixpkgs.nixlore.dev>
-References: <562641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] silo: 2026-08-06T00-00-00Z -> 2026-09-03T13-18-01Z
+Date: Sat, 12 Sep 2026 17:02:46 +0000
+Message-ID: <562642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562641/commits/bfe08941c5e8e60054b1fe769fca3124e00ce773
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562642
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hk/hk/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The following PR contains the latest update to Silo.
 
-diff --git a/pkgs/by-name/hk/hk/package.nix b/pkgs/by-name/hk/hk/package.nix
-index 8d8fe621294b..1a9cbd24d44a 100644
---- a/pkgs/by-name/hk/hk/package.nix
-+++ b/pkgs/by-name/hk/hk/package.nix
-@@ -15,7 +15,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hk";
--  version = "1.57.0";
-+  version = "1.58.1";
- 
-   __structuredAttrs = true;
- 
-@@ -23,10 +23,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "jdx";
-     repo = "hk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n2u//Gq0MTTAF02ed/ioINxSC/y0J0uC3M04fTudpi0=";
-+    hash = "sha256-XSZy4dbKPDRkGc8BrVCz8H0STb64uJEoJBQ5lwiwsv4=";
-   };
- 
--  cargoHash = "sha256-UyJUIrnnqPAI9Li5DgPgKYFzn+hYW0yRMar+1nTi8eQ=";
-+  cargoHash = "sha256-WQ/ICFoRuZBEXGaLbScnwBv4s6AhdtgoUSxoYwmQT0c=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Release notes: https://github.com/pgsty/silo/releases/tag/RELEASE.2026-09-03T13-18-01Z
+
+Switches to buildGoLatestModule because the upstream go.mod now requires Go 1.27.1 and buildGoModule defaults to 1.26.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562642
+base-commit: 7dbffcdab05c06f14f6e95ab8a441435a913ba2b
