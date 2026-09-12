@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] upower: drop unused systemd dependency
-Date: Sat, 12 Sep 2026 01:23:44 +0000
-Message-ID: <561420.closed.1789176224@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 01:23:45 +0000
+Message-ID: <561420.reopened.1789176225@nixpkgs.nixlore.dev>
 In-Reply-To: <561420@nixpkgs.nixlore.dev>
 References: <561420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
