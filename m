@@ -1,19 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kargo: 1.11.3 -> 1.11.4
-Date: Sat, 12 Sep 2026 03:25:51 +0000
-Message-ID: <562458.r5185016984@nixpkgs.nixlore.dev>
-In-Reply-To: <562458@nixpkgs.nixlore.dev>
-References: <562458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devenv: 2.3.0 -> 2.3.1
+Date: Sat, 12 Sep 2026 03:28:11 +0000
+Message-ID: <562437.c5643155161@nixpkgs.nixlore.dev>
+In-Reply-To: <562437@nixpkgs.nixlore.dev>
+References: <562437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562458#pullrequestreview-5185016984
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562437#issuecomment-5643155161
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This a pretty mundane change.
 
-Builds and runs.
-
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+I'm also genuinely curious why this was closed or what was the missing/incorrect part?
