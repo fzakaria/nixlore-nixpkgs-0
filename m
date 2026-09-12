@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] mediamtx: 1.20.1 -> 1.21.1
-Date: Sat, 12 Sep 2026 11:16:09 +0000
-Message-ID: <562563.patch.c91f1fe4a5d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] mediamtx: update bundled hls.js to 1.7.3
+Date: Sat, 12 Sep 2026 11:16:10 +0000
+Message-ID: <562563.patch.b38ead4a30bc@nixpkgs.nixlore.dev>
 In-Reply-To: <562563@nixpkgs.nixlore.dev>
 References: <562563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562563/commits/c91f1fe4a5d36922937f46071662ddfc38a8f769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562563/commits/b38ead4a30bc12f9984af4bb1c08174563ed1865
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/mediamtx/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/me/mediamtx/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/me/mediamtx/package.nix b/pkgs/by-name/me/mediamtx/package.nix
-index fa073da238ad..5a4fbd0f68f6 100644
+index 5a4fbd0f68f6..59a836d166e6 100644
 --- a/pkgs/by-name/me/mediamtx/package.nix
 +++ b/pkgs/by-name/me/mediamtx/package.nix
-@@ -15,16 +15,16 @@ in
- buildGo126Module (finalAttrs: {
-   pname = "mediamtx";
-   # check for hls.js version updates in internal/servers/hls/hlsjsdownloader/VERSION
--  version = "1.20.1";
-+  version = "1.21.1";
+@@ -8,8 +8,8 @@
  
-   src = fetchFromGitHub {
-     owner = "bluenviron";
-     repo = "mediamtx";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L9dRwOD5JCu3ZczTxeb3a6ShHMXGWNXVN5KAa/7bcjM=";
-+    hash = "sha256-uunpfHEiBpcmzxAeV4GZnIy5sz06dye8glH8DK8DCic=";
+ let
+   hlsJs = fetchurl {
+-    url = "https://cdn.jsdelivr.net/npm/hls.js@v1.6.15/dist/hls.min.js";
+-    hash = "sha256-QTqD4rsMd+0L8L4QXVOdF+9F39mEoLE+zTsUqQE4OTg=";
++    url = "https://cdn.jsdelivr.net/npm/hls.js@v1.7.3/dist/hls.min.js";
++    hash = "sha256-oS5+4c1kpp3NsxQVfkXa/LpwW/sLFEC3k1yyZdN0Qj4=";
    };
- 
--  vendorHash = "sha256-15ERQ4TYJ+atLS3ZrOMtSq5UDWh0Q2xejepQlEJWPL4=";
-+  vendorHash = "sha256-Y07FF3VLPTn1ORI/9XTsm5nVVzRea6L6gjaHUP6GvFI=";
- 
-   postPatch = ''
-     cp ${hlsJs} internal/servers/hls/hls.min.js
+ in
+ buildGo126Module (finalAttrs: {
