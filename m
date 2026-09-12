@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pvz-portable-unwrapped: 0.2.2 -> 0.2.3
-Date: Sat, 12 Sep 2026 07:15:08 +0000
-Message-ID: <562500.patch.7b9b722770bf@nixpkgs.nixlore.dev>
-In-Reply-To: <562500@nixpkgs.nixlore.dev>
-References: <562500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.publicsuffixlist: 1.0.2.20260909 -> 1.0.2.20260910
+Date: Sat, 12 Sep 2026 07:16:05 +0000
+Message-ID: <562498.c5644410634@nixpkgs.nixlore.dev>
+In-Reply-To: <562498@nixpkgs.nixlore.dev>
+References: <562498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562500/commits/7b9b722770bf7008ef37f7c79cec0683ee1a2553
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562498#issuecomment-5644410634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pv/pvz-portable-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-index 3125fc2ca7aa..1d3456214ce2 100644
---- a/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-+++ b/pkgs/by-name/pv/pvz-portable-unwrapped/package.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "pvz-portable-unwrapped";
--  version = "0.2.2";
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "wszqkzqk";
-     repo = "PvZ-Portable";
-     tag = finalAttrs.version;
--    hash = "sha256-S5+tTnF5pYHL7sDUYLiYotg6gGz5yWjT32FNTRzILEQ=";
-+    hash = "sha256-crRtEjVuDWp+tWMx6OaeadFA6nPwh1bwR3WguUvXxAw=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562498`
+Commit: `ca668330dc0317f374abe8f24bfb4f9a78c4be88`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- parsedmarc
+- pretalx
+- python313Packages.checkdmarc
+- python313Packages.parsedmarc
+- python313Packages.publicsuffixlist
+- python314Packages.checkdmarc
+- python314Packages.parsedmarc
+- python314Packages.publicsuffixlist
+- trustymail
