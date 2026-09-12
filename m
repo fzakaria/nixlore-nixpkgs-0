@@ -1,15 +1,19 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "rohan-datar" <rohan-datar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 10.3.0 -> 10.3.2
-Date: Sat, 12 Sep 2026 20:38:47 +0000
-Message-ID: <562656.c5648548751@nixpkgs.nixlore.dev>
-In-Reply-To: <562656@nixpkgs.nixlore.dev>
-References: <562656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.52.0 -> 0.53.0
+Date: Sat, 12 Sep 2026 20:40:32 +0000
+Message-ID: <562673.r5187954964@nixpkgs.nixlore.dev>
+In-Reply-To: <562673@nixpkgs.nixlore.dev>
+References: <562673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562656#issuecomment-5648548751
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562673#pullrequestreview-5187954964
+X-GitHub-Login: rohan-datar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Tested on aarch64-darwin
+
+Reviewed-by: rohan-datar <rohan-datar@users.noreply.github.com>
