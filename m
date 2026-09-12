@@ -1,15 +1,17 @@
-From: "josephst" <josephst@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] recyclarr: 8.7.1 -> 8.7.2
-Date: Sat, 12 Sep 2026 18:10:26 +0000
-Message-ID: <562628.c5647739706@nixpkgs.nixlore.dev>
-In-Reply-To: <562628@nixpkgs.nixlore.dev>
-References: <562628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 3.6.16 -> 3.7.18
+Date: Sat, 12 Sep 2026 18:11:57 +0000
+Message-ID: <562630.r5187462363@nixpkgs.nixlore.dev>
+In-Reply-To: <562630@nixpkgs.nixlore.dev>
+References: <562630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562628#issuecomment-5647739706
-X-GitHub-Login: josephst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562630#pullrequestreview-5187462363
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Changes requested.
+
+Thanks for figuring out the build failure. First of all though, the PR template needs to be used, CONTRIBUTING.md followed and AI usage has to be declared.
