@@ -1,33 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Limosine" <Limosine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-vscode-remote.remote-containers: 0.466.0 -> 0.469.0
-Date: Sat, 12 Sep 2026 15:52:06 +0000
-Message-ID: <562627.patch.d947404d4385@nixpkgs.nixlore.dev>
-In-Reply-To: <562627@nixpkgs.nixlore.dev>
-References: <562627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.0 -> 1.9.1
+Date: Sat, 12 Sep 2026 15:52:37 +0000
+Message-ID: <562613.rc3996738122@nixpkgs.nixlore.dev>
+In-Reply-To: <562613.rc3996665570@nixpkgs.nixlore.dev>
+References: <562613@nixpkgs.nixlore.dev> <562613.rc3996665570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562627/commits/d947404d43851781b28a171bb1e06f86f99ebe62
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562613#discussion_r3996738122
+X-GitHub-Login: Limosine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+> @@ -89,16 +80,17 @@ let
+> [...]
+>      repo = "tuwunel";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-F9zmYanxCZjXBCh3GvSBiPQC6OFyugThq88MLvhLOyA=";
+> +    hash = "sha256-MBHChIMNLrP7u8ECRroGiniRGtZGArrpRPfAdkOaOXg=";
+>    };
+>  
+> -  cargoHash = "sha256-TT+dGr3DD9aPWYDxLTYPK0aZpQu64Ja8z+dJJmZQho8=";
+> +  cargoTestCommand = "cargo test --lib --bins";
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 41a91673ec6f..5fd82b9567ad 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3502,8 +3502,8 @@ let
-         mktplcRef = {
-           name = "remote-containers";
-           publisher = "ms-vscode-remote";
--          version = "0.466.0";
--          hash = "sha256-s2Ks5vhH9q7Io0jmTVGQ9jffy618W5WT1hghQCqoP5M=";
-+          version = "0.469.0";
-+          hash = "sha256-kvmQlazS+Zuubx67b8kvy4P8U3b5WQqRd/GCxW+0gsI=";
-         };
-         meta = {
-           description = "Open any folder or repository inside a Docker container";
+> Only the unit tests run here. The 41 integration targets under src/main/tests each boot a server, which a nix builder cannot support: it has no network, denies io_uring, and offers no resolver configuration. The unit and integ CI jobs run them with those things available. What is left is what the check phase is actually useful for, confirming that the nixpkgs-linked build of our own crates works.
+
+https://github.com/matrix-construct/tuwunel/compare/v1.9.0...v1.9.1#diff-b4b08231ad4154725ea223e7749071af5d05f5b2844f0ff1057164045dc48269
