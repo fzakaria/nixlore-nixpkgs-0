@@ -1,15 +1,29 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rust: enable strictDeps / structuredAttrs in its build infrastructure
-Date: Sat, 12 Sep 2026 20:12:31 +0000
-Message-ID: <559899.merged.1789243951@nixpkgs.nixlore.dev>
-In-Reply-To: <559899@nixpkgs.nixlore.dev>
-References: <559899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.suntime: init at 1.4.0, python3Packages.pyopensprinkler: 0.7.19 -> 0.7.22, home-assistant-custom-components.opensprinkler: 1.6.1 -> 2.2.0
+Date: Sat, 12 Sep 2026 22:01:01 +0000
+Message-ID: <559596.rc3997785448@nixpkgs.nixlore.dev>
+In-Reply-To: <559596.patch.bb440a6aefaa@nixpkgs.nixlore.dev>
+References: <559596@nixpkgs.nixlore.dev> <559596.patch.bb440a6aefaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559899
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559596#discussion_r3997785448
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 80979dc81f9a9ce8242e84c4631ac57c681e5757.
+> diff --git a/pkgs/development/python-modules/suntime/default.nix b/pkgs/development/python-modules/suntime/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  optional-dependencies = {
+> +    dev = [
+> +      pytest
+> +      ruff
+> +    ];
+> +  };
+> +
+
+```suggestion
+```
+we usually omit dev and test like optional-dependencies
