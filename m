@@ -1,27 +1,24 @@
-From: "ToBinio" <ToBinio@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-pretty: init at 0.3.0
-Date: Sat, 12 Sep 2026 11:24:56 +0000
-Message-ID: <562565.c5645586581@nixpkgs.nixlore.dev>
-In-Reply-To: <562565@nixpkgs.nixlore.dev>
-References: <562565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] simplex-chat-desktop: 7.0.1 -> 7.0.2
+Date: Sat, 12 Sep 2026 11:38:00 +0000
+Message-ID: <562566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562565#issuecomment-5645586581
-X-GitHub-Login: ToBinio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #562531.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review`
-Commit: `ad4e146bedca3d7c22a0a058f9f2526f770d4313`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cargo-pretty
+GitHub: https://github.com/NixOS/nixpkgs/pull/562566
+base-commit: a5a93da5e5621df8c5b0678654d09a96b188caea
