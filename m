@@ -1,17 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rocqide & rocqide-server packages
-Date: Fri, 11 Sep 2026 12:44:45 +0000
-Message-ID: <544993.r5178668278@nixpkgs.nixlore.dev>
-In-Reply-To: <544993@nixpkgs.nixlore.dev>
-References: <544993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packges.uni-curses: rename from unicurses, fix build
+Date: Sat, 12 Sep 2026 20:13:55 +0000
+Message-ID: <544661.merged.1789244035@nixpkgs.nixlore.dev>
+In-Reply-To: <544661@nixpkgs.nixlore.dev>
+References: <544661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544993#pullrequestreview-5178668278
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544661
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
+Merged into master as 3de75dcbdb3d6015e931ea3fe9baf41af503b0c9.
