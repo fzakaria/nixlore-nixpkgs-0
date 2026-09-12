@@ -1,63 +1,58 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] worktrunk: use installAgentSkills
-Date: Sat, 12 Sep 2026 04:16:27 +0000
-Message-ID: <562465.patch.150a85d2c6a4@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] installAgentSkills: enable nullglob so packages without SKILL.md build
+Date: Sat, 12 Sep 2026 04:16:28 +0000
+Message-ID: <562465.patch.51650b2c72d6@nixpkgs.nixlore.dev>
 In-Reply-To: <562465@nixpkgs.nixlore.dev>
 References: <562465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562465/commits/150a85d2c6a41b82025f89d87fb843b11fc4b01a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562465/commits/51650b2c72d6991ef19ddbdcfe3705e2097e5c80
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit 59369f752ceaaaece2acdd30f2d1a1160479c69e)
----
- pkgs/by-name/wo/worktrunk/package.nix | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+Also scope shopt to a subshell and only require $pname when no
+skillBase is given.
 
-diff --git a/pkgs/by-name/wo/worktrunk/package.nix b/pkgs/by-name/wo/worktrunk/package.nix
-index 77e6794473e5..87b84973cd96 100644
---- a/pkgs/by-name/wo/worktrunk/package.nix
-+++ b/pkgs/by-name/wo/worktrunk/package.nix
-@@ -5,7 +5,9 @@
-   rustPlatform,
-   gitMinimal,
-   installShellFiles,
-+  installAgentSkills,
-   versionCheckHook,
-+  writableTmpDirAsHomeHook,
-   nix-update-script,
- }:
+(cherry picked from commit 6d1c411f17c9266f13e883d9cd17588280e4ffdb)
+---
+ .../in/installAgentSkills/setup-hook.sh       | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/by-name/in/installAgentSkills/setup-hook.sh b/pkgs/by-name/in/installAgentSkills/setup-hook.sh
+index 6d19a5fd240f..1cb00a73f760 100644
+--- a/pkgs/by-name/in/installAgentSkills/setup-hook.sh
++++ b/pkgs/by-name/in/installAgentSkills/setup-hook.sh
+@@ -37,12 +37,10 @@ installSkill() {
  
-@@ -30,16 +32,24 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   local skillName
+   skillName=$(basename -- "$1")
+-  local skillBase="$2"
++  local base="${2:-${pname-}}"
  
-   nativeBuildInputs = [
-     installShellFiles
-+    installAgentSkills
-+    writableTmpDirAsHomeHook
-   ];
+-  local base="${skillBase:-$pname}"
+-
+-  if [ -z "${pname}" ]; then
+-    nixErrorLog "error: variable pname is unset"
++  if [ -z "$base" ]; then
++    nixErrorLog "error: no skillBase given and \$pname is unset"
+     exit 1
+   fi
  
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    # wt reads config from $HOME; provide a throwaway dir so it doesn't fail.
--    export HOME="$(mktemp -d)"
-+  dontInstallAgentSkills = true;
-+
-+  postInstall = ''
-+    installSkill skills/worktrunk worktrunk
-+    installSkill skills/wt-switch-create worktrunk
-+  ''
-+  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+@@ -71,9 +69,10 @@ installSkill() {
+ installSkills() {
+   if [ "${dontInstallAgentSkills-}" == 1 ]; then return; fi
  
-+    # wt reads config from $HOME; provide a throwaway dir so it doesn't fail.
-     installShellCompletion --cmd wt \
-       --bash <($out/bin/wt config shell completions bash) \
-       --fish <($out/bin/wt config shell completions fish) \
--      --zsh  <($out/bin/wt config shell completions zsh)
-+      --zsh  <($out/bin/wt config shell completions zsh) \
-+      --nushell <($out/bin/wt config shell completions nu)
-   '';
- 
-   nativeCheckInputs = [ gitMinimal ];
+-  # https://unix.stackexchange.com/questions/50692/executing-user-defined-function-in-a-find-exec-call
+-  shopt -s globstar
+-  for skill in **/SKILL.md; do
+-    installSkill "$(dirname "$skill")"
+-  done
++  (
++    shopt -s globstar nullglob
++    for skill in **/SKILL.md; do
++      installSkill "$(dirname -- "$skill")"
++    done
++  )
+ }
