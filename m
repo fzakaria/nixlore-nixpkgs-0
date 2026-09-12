@@ -1,17 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "TerryGarcia" <TerryGarcia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flaresolverr: 3.5.0 -> 3.5.1
-Date: Sat, 12 Sep 2026 10:06:12 +0000
-Message-ID: <562443.r5186104057@nixpkgs.nixlore.dev>
-In-Reply-To: <562443@nixpkgs.nixlore.dev>
-References: <562443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat-desktop: 7.0.1 -> 7.0.2
+Date: Sat, 12 Sep 2026 10:07:19 +0000
+Message-ID: <562531.r5186106045@nixpkgs.nixlore.dev>
+In-Reply-To: <562531@nixpkgs.nixlore.dev>
+References: <562531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562443#pullrequestreview-5186104057
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562531#pullrequestreview-5186106045
+X-GitHub-Login: TerryGarcia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-3.5.1 release was pulled. Let's wait until the bot updates this to 3.5.2: https://github.com/FlareSolverr/FlareSolverr/releases/tag/v3.5.2
+Reviewed-by: TerryGarcia <TerryGarcia@users.noreply.github.com>
