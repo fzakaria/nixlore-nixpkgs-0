@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
-Date: Fri, 11 Sep 2026 19:15:31 +0000
-Message-ID: <556957.c5639473382@nixpkgs.nixlore.dev>
-In-Reply-To: <556957@nixpkgs.nixlore.dev>
-References: <556957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-guppy: 0.17.26 -> 0.18.0
+Date: Sat, 12 Sep 2026 10:46:56 +0000
+Message-ID: <556884.c5645408452@nixpkgs.nixlore.dev>
+In-Reply-To: <556884@nixpkgs.nixlore.dev>
+References: <556884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#issuecomment-5639473382
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556884#issuecomment-5645408452
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+changelog: https://github.com/guppy-rs/guppy/releases/tag/guppy-0.18.0
+diff: https://github.com/guppy-rs/guppy/compare/guppy-0.17.26...guppy-0.18.0
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3316
+@NixOS/nixpkgs-merge-bot merge
