@@ -1,47 +1,66 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "chemonke" <chemonke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrgb: 1.0rc3.1 -> 1.0
-Date: Sat, 12 Sep 2026 06:42:50 +0000
-Message-ID: <562479.c5644262423@nixpkgs.nixlore.dev>
-In-Reply-To: <562479@nixpkgs.nixlore.dev>
-References: <562479@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hmmlearn: fix numpy 2.5 deprecation, modernize
+Date: Sat, 12 Sep 2026 06:43:19 +0000
+Message-ID: <562490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562479#issuecomment-5644262423
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562490
+X-GitHub-Login: chemonke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Numpy 2.5 deprecation error in hydra build https://hydra.nixos.org/build/344997034
+```
+        a_sum = a.sum(axis)
+        if axis and a.ndim > 1:
+            # Make sure we don't divide by zero.
+            a_sum[a_sum == 0] = 1
+            shape = list(a.shape)
+            shape[axis] = 1
+>           a_sum.shape = shape
+            ^^^^^^^^^^^
+E           DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+E           As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+```
+https://numpy.org/devdocs/release/2.5.0-notes.html
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`faa9034`](https://github.com/Defelo/nixpkgs-review-gha/commit/faa9034044764273c96229032695339b7b8cc22b))
+> Setting the shape attribute is deprecated because mutating an array is unsafe if an array is shared, especially by multiple threads. As an alternative, you can create a new view via np.reshape or np.ndarray.reshape. For example: x = np.arange(15); x = np.reshape(x, (3, 5)). To ensure that no copy is made from the data, one can use np.reshape(..., copy=False).
 
-Command: `nixpkgs-review pr 562479`
-Commit: [`a7f8bdb440d57e32a85bb5b2de90d5a8c7d9d097`](https://github.com/NixOS/nixpkgs/commit/a7f8bdb440d57e32a85bb5b2de90d5a8c7d9d097) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a7f8bdb440d57e32a85bb5b2de90d5a8c7d9d097..pull/562479/head))
-Merge: [`5757634878f6d03b29c97736e39322dfb79d3798`](https://github.com/NixOS/nixpkgs/commit/5757634878f6d03b29c97736e39322dfb79d3798)
+## Things done
 
-Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/34678185313/attempts/1
+Fixed the deprecated numpy pattern and modernized according to https://github.com/NixOS/nixpkgs/issues/515974
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openrgb
-- openrgb-with-all-plugins
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- openrgb
-- openrgb-with-all-plugins
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/562490
+base-commit: 99ba0398ef102b46e23b50a5c5c1f80acaaecc6f
