@@ -1,50 +1,24 @@
-From: "[Assassin]" <ShyAssassin@assassin.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] renderdoc: Expose vulkan layer filenames via passthru
-Date: Sat, 12 Sep 2026 12:42:23 +0000
-Message-ID: <562582.patch.dbc93f870869@nixpkgs.nixlore.dev>
-In-Reply-To: <562582@nixpkgs.nixlore.dev>
-References: <562582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] libcerf: 3.3 -> 3.6
+Date: Sat, 12 Sep 2026 12:53:47 +0000
+Message-ID: <562583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582/commits/dbc93f870869f21d8e6cefaa627a39bc5f3cec30
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renderdoc/package.nix | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #560137.
 
-diff --git a/pkgs/by-name/re/renderdoc/package.nix b/pkgs/by-name/re/renderdoc/package.nix
-index 6a0ab872da1d..04c3afe3d92b 100644
---- a/pkgs/by-name/re/renderdoc/package.nix
-+++ b/pkgs/by-name/re/renderdoc/package.nix
-@@ -169,6 +169,27 @@ stdenv.mkDerivation (finalAttrs: {
-   passthru = {
-     inherit custom_swig;
-     updateScript = nix-update-script { };
-+
-+    vulkanLayers = [
-+      "renderdoc_capture.json"
-+    ];
-+
-+    tests = {
-+      vulkanLayersExist = stdenv.mkDerivation {
-+        name = "renderdoc-vulkan-layers-exist";
-+        dontUnpack = true;
-+        buildCommand = ''
-+          touch $out # Dummy file to satisfy the build system
-+          for f in ${lib.concatStringsSep " " finalAttrs.passthru.vulkanLayers}; do
-+            if [ ! -e "${finalAttrs.finalPackage}/share/vulkan/implicit_layer.d/$f" ]; then
-+              echo "error: passthru.vulkanLayers lists '$f' but it wasn't found in" \
-+                   "${finalAttrs.finalPackage}/share/vulkan/implicit_layer.d" >&2
-+              exit 1
-+            fi
-+          done
-+        '';
-+      };
-+    };
-   };
- 
-   meta = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562583
+base-commit: 9a7e1931d818d4fc0207c49919477551ba6580d6
