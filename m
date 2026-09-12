@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkmate: 1.5.1 -> 1.5.3
-Date: Sat, 12 Sep 2026 07:16:45 +0000
-Message-ID: <562396.merged.1789197405@nixpkgs.nixlore.dev>
-In-Reply-To: <562396@nixpkgs.nixlore.dev>
-References: <562396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pvz-portable-unwrapped: 0.2.2 -> 0.2.3
+Date: Sat, 12 Sep 2026 07:16:56 +0000
+Message-ID: <562500.c5644414639@nixpkgs.nixlore.dev>
+In-Reply-To: <562500@nixpkgs.nixlore.dev>
+References: <562500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562396
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562500#issuecomment-5644414639
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 562698ecd49558bf2950df3ce57c7fb2eebda23a.
+@NixOS/nixpkgs-merge-bot merge
