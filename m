@@ -1,39 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] headscale: 0.29.2 -> 0.29.3
-Date: Sat, 12 Sep 2026 12:12:04 +0000
-Message-ID: <562569.patch.ab991a5611ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] headplane: 0.6.2 -> 0.6.3
+Date: Sat, 12 Sep 2026 12:12:05 +0000
+Message-ID: <562569.patch.c842d1d4c536@nixpkgs.nixlore.dev>
 In-Reply-To: <562569@nixpkgs.nixlore.dev>
 References: <562569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562569/commits/ab991a5611ff21ddaf0276c0ddf4922a437529e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562569/commits/c842d1d4c536e7d2911046e4b244e61182724cb5
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6e137121bea1b8468f8bafd71e4eddef093808c5)
+Diff: https://github.com/tale/headplane/compare/v0.6.2...v0.6.3
+
+Changelog: https://github.com/tale/headplane/releases/tag/0.6.3
+(cherry picked from commit a48a99c881a96f160f4286adb5667675ecd2c0fd)
 ---
- pkgs/by-name/he/headscale/package.nix | 4 ++--
+ pkgs/by-name/he/headplane/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/he/headscale/package.nix b/pkgs/by-name/he/headscale/package.nix
-index 95c7c9e616d5..f2ecaace7199 100644
---- a/pkgs/by-name/he/headscale/package.nix
-+++ b/pkgs/by-name/he/headscale/package.nix
-@@ -11,13 +11,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "headscale";
--  version = "0.29.2";
-+  version = "0.29.3";
- 
+diff --git a/pkgs/by-name/he/headplane/package.nix b/pkgs/by-name/he/headplane/package.nix
+index e9ed28435978..860c6c13cbd9 100644
+--- a/pkgs/by-name/he/headplane/package.nix
++++ b/pkgs/by-name/he/headplane/package.nix
+@@ -15,13 +15,13 @@
+ let
+   pname = "headplane";
+   # Note, if you are upgrading this, you should upgrade headplane-agent at the same time
+-  version = "0.6.2";
++  version = "0.6.3";
+   pnpmDepsHash = "sha256-CsmffCo9Se/4oiOqbcuhjPMuGmR2GL+YfcyWgzBTAh8=";
    src = fetchFromGitHub {
-     owner = "juanfont";
-     repo = "headscale";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-zQ3dmb96fLhFwZjZUiifI73F+CRvDz6aiVafHaTuU/c=";
-+    hash = "sha256-ddJHSEqZd++JeG3UjUwzw7i45FlZYggUwhEG/tDkq0s=";
+     owner = "tale";
+     repo = "headplane";
+     tag = "v${version}";
+-    hash = "sha256-2C/Pn2M2aHADtoljSFg9hz6xOaZp6IRI77jjy+LDAgw=";
++    hash = "sha256-zvJUTKRIlHyPMq80teVXBSb7K9Zz44Kuuj2PPi6qIOw=";
    };
  
-   postPatch = ''
+   headplaneSshWasm = buildGoModule {
