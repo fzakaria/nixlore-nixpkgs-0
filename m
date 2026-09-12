@@ -1,40 +1,15 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] brlcad: use tinygltf_2 to fix build
-Date: Sat, 12 Sep 2026 11:22:54 +0000
-Message-ID: <562564.patch.88af8524e534@nixpkgs.nixlore.dev>
-In-Reply-To: <562564@nixpkgs.nixlore.dev>
-References: <562564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.23.0 -> 11.24.0
+Date: Sat, 12 Sep 2026 11:23:43 +0000
+Message-ID: <562559.merged.1789212223@nixpkgs.nixlore.dev>
+In-Reply-To: <562559@nixpkgs.nixlore.dev>
+References: <562559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562564/commits/88af8524e5343242429acec80d58bb2167e3ae19
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562559
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brlcad/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/br/brlcad/package.nix b/pkgs/by-name/br/brlcad/package.nix
-index dbdaee6b2afb..778c2a736045 100644
---- a/pkgs/by-name/br/brlcad/package.nix
-+++ b/pkgs/by-name/br/brlcad/package.nix
-@@ -29,7 +29,7 @@
-   qt6,
-   stepcode,
-   tcl,
--  tinygltf,
-+  tinygltf_2,
-   tk,
-   zlib,
- 
-@@ -224,7 +224,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pugixml
-     stepcode
-     tcl
--    tinygltf
-+    tinygltf_2
-     tk
-     zlib
-   ]
+Merged into master as d8ce62acba4c02a01159efec03ffd7fb880cabc9.
