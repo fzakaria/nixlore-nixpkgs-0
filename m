@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] echoip: 0-unstable-2026-02-28 -> 0-unstable-2026-09-05
-Date: Sat, 12 Sep 2026 08:48:10 +0000
-Message-ID: <562486.merged.1789202890@nixpkgs.nixlore.dev>
-In-Reply-To: <562486@nixpkgs.nixlore.dev>
-References: <562486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devenv: 2.3.0 -> 2.3.1
+Date: Sat, 12 Sep 2026 08:51:31 +0000
+Message-ID: <562437.c5644847983@nixpkgs.nixlore.dev>
+In-Reply-To: <562437@nixpkgs.nixlore.dev>
+References: <562437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562486
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562437#issuecomment-5644847983
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56257f6e9de16c07767bd82aaf613059a64c890d.
+Please read the [Automation Policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy).
+You are not using the PR template, it's missing the "I read the Automation Policy Checkbox" and it still lists x86_64-darwin.
+You also did not correctly mark your commit as AI-assisted according to the Automation Policy.
