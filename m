@@ -1,49 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tcl.tclRequiresCheckHook: move tcl code from heredoc to a separate file
-Date: Sat, 12 Sep 2026 10:33:09 +0000
-Message-ID: <562547.c5645347273@nixpkgs.nixlore.dev>
-In-Reply-To: <562547@nixpkgs.nixlore.dev>
-References: <562547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meilisearch: add riscv64-linux support
+Date: Sat, 12 Sep 2026 10:36:05 +0000
+Message-ID: <562555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562547#issuecomment-5645347273
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562555
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] riscv64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 562547 -p tcl8Packages.tcllib -p tcl9Packages.tcllib`
-Commit: [`1e7be2c4be9ae34875028594daff4b5fac549646`](https://github.com/NixOS/nixpkgs/commit/1e7be2c4be9ae34875028594daff4b5fac549646) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1e7be2c4be9ae34875028594daff4b5fac549646..pull/562547/head))
-Merge: [`87162093d08880af39b47c89ba8d404e700aa08b`](https://github.com/NixOS/nixpkgs/commit/87162093d08880af39b47c89ba8d404e700aa08b)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @fgaz (8182846)
-Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/34687945343/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- tcl8Packages.tcllib
-- tcl9Packages.tcllib
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- tcl8Packages.tcllib
-- tcl9Packages.tcllib
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- tcl8Packages.tcllib
-- tcl9Packages.tcllib
+GitHub: https://github.com/NixOS/nixpkgs/pull/562555
+base-commit: dc8531932bd78bd8a462866e78eece3a07baeca3
