@@ -1,38 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "aktau" <aktau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gocatcli: 1.3.1 -> 1.3.2
-Date: Sat, 12 Sep 2026 19:52:35 +0000
-Message-ID: <562677.patch.69c5c8e357dc@nixpkgs.nixlore.dev>
-In-Reply-To: <562677@nixpkgs.nixlore.dev>
-References: <562677@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pcsx2_2.6.3_=E2=86=92_2.8.2?=
+Date: Sat, 12 Sep 2026 19:59:33 +0000
+Message-ID: <562678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562677/commits/69c5c8e357dcd3bc482d845d8703bf2f91c9f258
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562678
+X-GitHub-Login: aktau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gocatcli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/go/gocatcli/package.nix b/pkgs/by-name/go/gocatcli/package.nix
-index ff4666193c55..6c29345392f4 100644
---- a/pkgs/by-name/go/gocatcli/package.nix
-+++ b/pkgs/by-name/go/gocatcli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gocatcli";
--  version = "1.3.1";
-+  version = "1.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "deadc0de6";
-     repo = "gocatcli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1aAzwwHKST08PIqp1jewx5E+unSXeIRCkJ45XqVd53g=";
-+    hash = "sha256-vHi4VF/rRrJm1GRkWW+NpWhamSHlBecvaqqLcbnBUxs=";
-   };
- 
-   vendorHash = "sha256-Zp9m0v/F4AJ9b3GH3/SoZx1jijHGR854f8KhhcIPjS8=";
+- Unstable (26.11)
+
+### Package name
+
+pcsx2
+
+### Upstream version
+
+2.8.2
+
+### Nixpkgs version
+
+2.6.3
+
+### Changelog
+
+https://pcsx2.net/blog/2026/pcsx2-2.8/
+
+### Additional context
+
+As can be seen in https://pcsx2.net/blog/2026/pcsx2-2.8/, this contains a bunch of improvements for potatoes (like my little unit) that are Vulkan-capable. For Linux users, [2.8.1](https://github.com/PCSX2/pcsx2/releases/tag/v2.8.1) and [2.8.2](https://github.com/PCSX2/pcsx2/releases/tag/v2.8.2) didn't bring any real improvements over 2.8.0, but it's the latest stable so I thought I'd say "2.8.2".
+
+### Notify maintainers
+
+@0david0mp @GovanifY @matteo-pacini 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/562678
