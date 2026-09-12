@@ -1,35 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hydralauncher: 4.1.2 -> 4.1.3
-Date: Sat, 12 Sep 2026 10:41:25 +0000
-Message-ID: <562556.patch.062044076ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <562556@nixpkgs.nixlore.dev>
-References: <562556@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openrgb-plugin-*: 1.0rc2 -> 1.0
+Date: Sat, 12 Sep 2026 10:47:16 +0000
+Message-ID: <562557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562556/commits/062044076ea924a508400b608b634ea04a75be63
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562557
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hy/hydralauncher/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/hy/hydralauncher/package.nix b/pkgs/by-name/hy/hydralauncher/package.nix
-index c21203df8641..655cccbcd3a7 100644
---- a/pkgs/by-name/hy/hydralauncher/package.nix
-+++ b/pkgs/by-name/hy/hydralauncher/package.nix
-@@ -6,10 +6,10 @@
- }:
- let
-   pname = "hydralauncher";
--  version = "4.1.2";
-+  version = "4.1.3";
-   src = fetchurl {
-     url = "https://github.com/hydralauncher/hydra/releases/download/v${version}/hydralauncher-${version}.AppImage";
--    hash = "sha256-X0tifkEj1cBiqLjaIsoHS+EPeJNAPW60PBgOI6kx1Ck=";
-+    hash = "sha256-kyr5ILGB8yovz6QMNq/LTBFddjsGAzXD12cdBzG80zo=";
-   };
- 
-   appimageContents = appimageTools.extract { inherit pname src version; };
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562557
+base-commit: fe2d45125e57a0f82a5a18f20a2ed7296b129e9d
