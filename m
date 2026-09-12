@@ -1,84 +1,48 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "preprocessor" <preprocessor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] doc/guileImportsCheckHook: init hook docs in manual
-Date: Sat, 12 Sep 2026 18:05:46 +0000
-Message-ID: <562657.patch.3564c9c95b13@nixpkgs.nixlore.dev>
-In-Reply-To: <562657@nixpkgs.nixlore.dev>
-References: <562657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mkSaneConfig: use lib.extendMkDerivation
+Date: Sat, 12 Sep 2026 18:08:26 +0000
+Message-ID: <562658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562657/commits/3564c9c95b13eb742c4378d47ed219cc530d0249
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562658
+X-GitHub-Login: preprocessor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- doc/hooks/guileImportsCheckHook.section.md | 28 ++++++++++++++++++++++
- doc/nav.json                               |  3 +++
- doc/redirects.json                         |  3 +++
- 3 files changed, 34 insertions(+)
- create mode 100644 doc/hooks/guileImportsCheckHook.section.md
+- https://github.com/NixOS/nixpkgs/issues/489490
 
-diff --git a/doc/hooks/guileImportsCheckHook.section.md b/doc/hooks/guileImportsCheckHook.section.md
-new file mode 100644
-index 000000000000..5e476df4c63f
---- /dev/null
-+++ b/doc/hooks/guileImportsCheckHook.section.md
-@@ -0,0 +1,28 @@
-+# `guileImportsCheckHook` {#guileImportsCheckHook}
-+
-+This hook checks if a guile package can be imported. The hook is automatically
-+propagated by `guile`, so using it is as simple as:
-+
-+```nix
-+{
-+  lib,
-+  stdenv,
-+  guile,
-+  # ...
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  # ...
-+
-+  nativeBuildInputs = [ guile ];
-+
-+  guileImportsCheck = [
-+    "package"
-+  ];
-+
-+  # ...
-+})
-+```
-+
-+The `guileImportsCheckHook` package can also included manually in
-+`nativeBuildInputs` if one desires.
-diff --git a/doc/nav.json b/doc/nav.json
-index cc361e87593f..56c6c4492a07 100644
---- a/doc/nav.json
-+++ b/doc/nav.json
-@@ -364,6 +364,9 @@
-                 {
-                   "file": "hooks/gnome.section.md"
-                 },
-+                {
-+                  "file": "hooks/guileImportsCheckHook.section.md"
-+                },
-                 {
-                   "file": "hooks/haredo.section.md"
-                 },
-diff --git a/doc/redirects.json b/doc/redirects.json
-index c247c05dcd9b..6a926a0a978f 100644
---- a/doc/redirects.json
-+++ b/doc/redirects.json
-@@ -164,6 +164,9 @@
-   "ghc-deprecation-policy": [
-     "index.html#ghc-deprecation-policy"
-   ],
-+  "guileImportsCheckHook": [
-+    "index.html#guileImportsCheckHook"
-+  ],
-   "how-channels-work": [
-     "index.html#how-channels-work"
-   ],
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562658
+base-commit: 93ca3b18522b72f45209d06460b9d0e005ab7d74
