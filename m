@@ -1,46 +1,51 @@
-From: "whoomee" <git@miglix.eu>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python3Packages.torch: move vulkan-{headers,loader} to buildInputs
-Date: Sat, 12 Sep 2026 22:41:54 +0000
-Message-ID: <562708.patch.04b3e120f79b@nixpkgs.nixlore.dev>
-In-Reply-To: <562708@nixpkgs.nixlore.dev>
-References: <562708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] steel{,-language-server}: use STEEL_SEARCH_PATHS instead of STEEL_HOME
+Date: Sat, 12 Sep 2026 22:44:14 +0000
+Message-ID: <562709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562708/commits/04b3e120f79b8bad1334999927d33b4cc3b75138
-X-GitHub-Login: hesiod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562709
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/torch/source/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Wrap binaries with --prefix STEEL_SEARCH_PATHS so multiple cogs directories can be combined, rather than overwriting STEEL_HOME with --set-default. Also deduplicate the wrapProgram calls using lib.concatMapStringsSep.
 
-diff --git a/pkgs/development/python-modules/torch/source/default.nix b/pkgs/development/python-modules/torch/source/default.nix
-index 7b17e8752b28..723c84c696d7 100644
---- a/pkgs/development/python-modules/torch/source/default.nix
-+++ b/pkgs/development/python-modules/torch/source/default.nix
-@@ -642,6 +642,10 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-   ++ lib.optionals rocmSupport [
-     rocmtoolkit_joined
-     rocmPackages.clr # Added separately so setup hook applies
-+  ]
-+  ++ lib.optionals vulkanSupport [
-+    vulkan-headers
-+    vulkan-loader
-   ];
- 
-   dependencies = [
-@@ -662,11 +666,7 @@ buildPythonPackage.override { inherit stdenv; } (finalAttrs: {
-     six
-     tensorboard
-   ]
--  ++ lib.optionals tritonSupport [ _tritonEffective ]
--  ++ lib.optionals vulkanSupport [
--    vulkan-headers
--    vulkan-loader
--  ];
-+  ++ lib.optionals tritonSupport [ _tritonEffective ];
- 
-   propagatedCxxBuildInputs =
-     [ ] ++ lib.optionals MPISupport [ mpi ] ++ lib.optionals rocmSupport [ rocmtoolkit_joined ];
+Closes #539326
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562709
+base-commit: feeaa289222a6d3c977de5bfbca986e7f30ada9b
