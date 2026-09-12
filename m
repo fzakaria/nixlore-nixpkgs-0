@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philocalyst" <philocalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-glanceclient: 4.11.0 -> 4.12.0
-Date: Tue, 08 Sep 2026 22:08:20 +0000
-Message-ID: <521925.closed.1788905300@nixpkgs.nixlore.dev>
-In-Reply-To: <521925@nixpkgs.nixlore.dev>
-References: <521925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xonotic: add Darwin app bundle support
+Date: Sat, 12 Sep 2026 02:46:43 +0000
+Message-ID: <521771.c5642955280@nixpkgs.nixlore.dev>
+In-Reply-To: <521771@nixpkgs.nixlore.dev>
+References: <521771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521925
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521771#issuecomment-5642955280
+X-GitHub-Login: philocalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Just updated and fixed some things so  better!
