@@ -1,15 +1,24 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anki-mac-helper: fix version
-Date: Sat, 12 Sep 2026 02:48:05 +0000
-Message-ID: <562409.c5642961563@nixpkgs.nixlore.dev>
-In-Reply-To: <562409@nixpkgs.nixlore.dev>
-References: <562409@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] headscale: 0.28.0 -> 0.29.2
+Date: Sat, 12 Sep 2026 02:48:30 +0000
+Message-ID: <562455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562409#issuecomment-5642961563
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562455
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do not just remove the PR template and replace it with whatever chatgpt decided to generate. It makes it harder for reviewers to review your contribution.
+Bot-based backport to `release-26.05`, triggered by a label in #537545.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562455
+base-commit: 8029b6c369415ee1ef02a86f352806348f104db9
