@@ -1,24 +1,43 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] python3Packages.pyjwt: 2.13.0 -> 2.14.0
-Date: Sat, 12 Sep 2026 15:47:32 +0000
-Message-ID: <562624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyjwt: 2.13.0 -> 2.14.0
+Date: Sat, 12 Sep 2026 15:47:33 +0000
+Message-ID: <562624.patch.dc60daf249f8@nixpkgs.nixlore.dev>
+In-Reply-To: <562624@nixpkgs.nixlore.dev>
+References: <562624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562624/commits/dc60daf249f86b896aaab79b5b5d344a77dd82f3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #562328.
+Diff: https://github.com/jpadilla/pyjwt/compare/2.13.0...2.14.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/jpadilla/pyjwt/blob/2.14.0/CHANGELOG.rst
+(cherry picked from commit 70a62b6872a488804d7f63ff8e310f56d9a0b8ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562624
-base-commit: 48e847bba75f0ccbc0aa29cc6213be09d36cd959
+ pkgs/development/python-modules/pyjwt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyjwt/default.nix b/pkgs/development/python-modules/pyjwt/default.nix
+index 74754630a145..ae8a5353a84d 100644
+--- a/pkgs/development/python-modules/pyjwt/default.nix
++++ b/pkgs/development/python-modules/pyjwt/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyjwt";
+-  version = "2.13.0";
++  version = "2.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "jpadilla";
+     repo = "pyjwt";
+     tag = version;
+-    hash = "sha256-q4ynXCJVDsyZh70439dloyWgRTLVm+elDOahUVOT5vA=";
++    hash = "sha256-SxJ2GQt1pfm8iAeTB2RmH2kliGeQ6whkM5nuesI1s/U=";
+   };
+ 
+   outputs = [
