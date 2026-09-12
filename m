@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] {_7zz,_7zip-zstd}/setup-hook.sh: don't extract alternate streams; allow safe parent symlinks; _7zip-zstd: install 7z.so on darwin
-Date: Fri, 11 Sep 2026 22:43:17 +0000
-Message-ID: <562093.c5641467561@nixpkgs.nixlore.dev>
-In-Reply-To: <562093@nixpkgs.nixlore.dev>
-References: <562093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant-desktop: 0.6.5 -> 0.6.8
+Date: Sat, 12 Sep 2026 00:17:21 +0000
+Message-ID: <562267.merged.1789172241@nixpkgs.nixlore.dev>
+In-Reply-To: <562267@nixpkgs.nixlore.dev>
+References: <562267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093#issuecomment-5641467561
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562267
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant Thank you for the incredible help both on the issue and here. Appreciate it!
+Merged into master as 8415b0a8392693fb8e67532a7ef83137c28240a9.
