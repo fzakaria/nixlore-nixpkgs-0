@@ -1,39 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.colcon: 0.21.1 -> 0.21.3
-Date: Sat, 12 Sep 2026 00:51:46 +0000
-Message-ID: <562436.patch.25b92d0d89af@nixpkgs.nixlore.dev>
-In-Reply-To: <562436@nixpkgs.nixlore.dev>
-References: <562436@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] devenv: 2.3.0 -> 2.3.1
+Date: Sat, 12 Sep 2026 00:55:30 +0000
+Message-ID: <562437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562436/commits/25b92d0d89afb8631520a338219a7c806dd70e4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562437
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colcon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Patch release of devenv. Changelog: https://github.com/cachix/devenv/releases/tag/v2.3.1
 
-diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
-index 86d0f0a0ba64..7224b67214d4 100644
---- a/pkgs/development/python-modules/colcon/default.nix
-+++ b/pkgs/development/python-modules/colcon/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "colcon-core";
--  version = "0.21.1";
-+  version = "0.21.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "colcon";
-     repo = "colcon-core";
-     tag = version;
--    hash = "sha256-nIROvz5HdL8s9gCcXGhbygce1M/0O0KXaHDDs2rP1i0=";
-+    hash = "sha256-ZjfOgw/fvRe1WhZTX7FdExsN95PNOrKcy46/m3JeerA=";
-   };
- 
-   # Upstream tracking issue: https://github.com/ros2/ros2/issues/1738
+Only the version, source hash and `cargoHash` change. The pinned cachix/nix revision is unchanged.
+
+Disclosure: this pull request summary and the commit were produced with Claude Code (Claude Fable 5.1), reviewed by me.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562437
+base-commit: 440792c3a25ce5f11f2f13319df5258b7562bd33
