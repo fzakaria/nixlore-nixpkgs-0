@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "voidlily" <voidlily@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] actionlint: 1.7.12 -> 1.17.0, change fork due to new maintainer
-Date: Sat, 12 Sep 2026 03:36:25 +0000
-Message-ID: <561437.rc3994963477@nixpkgs.nixlore.dev>
-In-Reply-To: <561437.patch.ac3c547cfd58@nixpkgs.nixlore.dev>
-References: <561437@nixpkgs.nixlore.dev> <561437.patch.ac3c547cfd58@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 04:45:05 +0000
+Message-ID: <561437.rc3995131761@nixpkgs.nixlore.dev>
+In-Reply-To: <561437.rc3994963477@nixpkgs.nixlore.dev>
+References: <561437@nixpkgs.nixlore.dev> <561437.rc3994963477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#discussion_r3994963477
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#discussion_r3995131761
+X-GitHub-Login: voidlily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-zlBSx7zFUEmTMmCL8J0SSUGN8kQrWPlmq84BzYqsuXw=";
 >    };
 
-Even though PR description considers adding the fork as a separate package, the current PR implementation **replaces** the original package with a fork.
+Thanks, PR description may have been unclear in that regard, the "adding the fork as a separate package" was an alternate option I had called out at the time, noting that's how another distro was currently dealing with this. Current implementation does replace with fork just like you said and why I wanted to be deliberate in establishing a consensus here in the first place.
 
-cc @NixOS/nixpkgs-ci since actionlint is also used in Nixpkgs CI.
+Good point on asking for input from the CI team, hadn't realized that actionlint was being used for those purposes.
