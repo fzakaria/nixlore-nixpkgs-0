@@ -1,17 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] livefaceswap: init at 0.2.7
-Date: Sat, 12 Sep 2026 15:47:04 +0000
-Message-ID: <562601.r5187005168@nixpkgs.nixlore.dev>
-In-Reply-To: <562601@nixpkgs.nixlore.dev>
-References: <562601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] python3Packages.pyjwt: 2.13.0 -> 2.14.0
+Date: Sat, 12 Sep 2026 15:47:32 +0000
+Message-ID: <562624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562601#pullrequestreview-5187005168
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562624
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Bot-based backport to `staging-26.05`, triggered by a label in #562328.
 
-this seems ethically dubious at best and malicious at worst...
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562624
+base-commit: 48e847bba75f0ccbc0aa29cc6213be09d36cd959
