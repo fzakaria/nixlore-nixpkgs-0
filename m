@@ -1,17 +1,18 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] joplin-desktop: 3.6.16 -> 3.7.18
-Date: Sat, 12 Sep 2026 18:11:57 +0000
-Message-ID: <562630.r5187462363@nixpkgs.nixlore.dev>
-In-Reply-To: <562630@nixpkgs.nixlore.dev>
-References: <562630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 2.1.5 -> 2.1.7
+Date: Sat, 12 Sep 2026 18:14:52 +0000
+Message-ID: <562590.c5647765033@nixpkgs.nixlore.dev>
+In-Reply-To: <562590@nixpkgs.nixlore.dev>
+References: <562590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562630#pullrequestreview-5187462363
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562590#issuecomment-5647765033
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+changelog: https://github.com/microsoft/garnet/releases/tag/v2.1.7
+diff: https://github.com/microsoft/garnet/compare/v2.1.5...v2.1.7
 
-Thanks for figuring out the build failure. First of all though, the PR template needs to be used, CONTRIBUTING.md followed and AI usage has to be declared.
+@NixOS/nixpkgs-merge-bot merge
