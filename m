@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/qemu-vm: restore 9p support for darwin; add darwin.linux-builder back to release blocker
-Date: Sat, 12 Sep 2026 13:03:07 +0000
-Message-ID: <562444.r5186480425@nixpkgs.nixlore.dev>
-In-Reply-To: <562444@nixpkgs.nixlore.dev>
-References: <562444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resumed: 4.1.0 -> 7.0.0
+Date: Sat, 12 Sep 2026 13:14:31 +0000
+Message-ID: <562419.merged.1789218871@nixpkgs.nixlore.dev>
+In-Reply-To: <562419@nixpkgs.nixlore.dev>
+References: <562419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562444#pullrequestreview-5186480425
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562419
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Merged into master as d632378ba62323b7b21bee8dbb18ce02ed14b967.
