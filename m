@@ -1,278 +1,96 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] installAgentSkills: add tests for hook
-Date: Sat, 12 Sep 2026 04:55:41 +0000
-Message-ID: <562469.patch.6120b13b5588@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] doc/installAgentSkills: init hook docs in manual
+Date: Sat, 12 Sep 2026 04:55:42 +0000
+Message-ID: <562469.patch.f69cf1356753@nixpkgs.nixlore.dev>
 In-Reply-To: <562469@nixpkgs.nixlore.dev>
 References: <562469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562469/commits/6120b13b55884deeb43b341731188cea4f423b8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562469/commits/f69cf135675306c561d90fb46f856c15a42391bf
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just good software engineering.
-
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
-(cherry picked from commit 64b034d72de3defe2431d12fceb370f0e27e1daa)
+(cherry picked from commit c9c96ac4ff8cdcf7229665aaceae0702f3792f02)
+(cherry picked from commit 87a4588f09aef573b38ef07d6591a286159f0444)
 ---
- .../by-name/in/installAgentSkills/package.nix | 16 +++++-
- .../tests/dont-install-skills.nix             | 50 +++++++++++++++++++
- .../tests/install-skill-skillBase.nix         | 29 +++++++++++
- .../tests/install-skill.nix                   | 26 ++++++++++
- .../tests/install-skills.nix                  | 47 +++++++++++++++++
- .../tests/symlink-install-skills.nix          | 31 ++++++++++++
- 6 files changed, 198 insertions(+), 1 deletion(-)
- create mode 100644 pkgs/by-name/in/installAgentSkills/tests/dont-install-skills.nix
- create mode 100644 pkgs/by-name/in/installAgentSkills/tests/install-skill-skillBase.nix
- create mode 100644 pkgs/by-name/in/installAgentSkills/tests/install-skill.nix
- create mode 100644 pkgs/by-name/in/installAgentSkills/tests/install-skills.nix
- create mode 100644 pkgs/by-name/in/installAgentSkills/tests/symlink-install-skills.nix
+ doc/hooks/installAgentSkills.section.md | 47 +++++++++++++++++++++++++
+ doc/redirects.json                      |  9 +++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 doc/hooks/installAgentSkills.section.md
 
-diff --git a/pkgs/by-name/in/installAgentSkills/package.nix b/pkgs/by-name/in/installAgentSkills/package.nix
-index a8802f3442d7..1956d32e0497 100644
---- a/pkgs/by-name/in/installAgentSkills/package.nix
-+++ b/pkgs/by-name/in/installAgentSkills/package.nix
-@@ -1,13 +1,27 @@
- {
-   lib,
-   callPackage,
--  makeSetupHook
-+  makeSetupHook,
-+  hunk,
-+  worktrunk,
-+  gh-stack,
- }:
- 
- # used installFonts, installShellFiles as reference
- # See the header comment in ./setup-hook.sh for example usage.
- makeSetupHook {
-   name = "install-agent-skills";
-+  passthru = {
-+    tests =
-+      lib.packagesFromDirectoryRecursive {
-+        inherit callPackage;
-+        directory = ./tests;
-+      }
-+      // {
-+        # few consumers that are good to test
-+        inherit worktrunk hunk gh-stack;
-+      };
-+  };
-   meta = {
-     description = "Tools to install Agent skills into the correct directories";
-     license = lib.licenses.mit;
-diff --git a/pkgs/by-name/in/installAgentSkills/tests/dont-install-skills.nix b/pkgs/by-name/in/installAgentSkills/tests/dont-install-skills.nix
+diff --git a/doc/hooks/installAgentSkills.section.md b/doc/hooks/installAgentSkills.section.md
 new file mode 100644
-index 000000000000..f3c9908975a6
+index 000000000000..c86b87a236e0
 --- /dev/null
-+++ b/pkgs/by-name/in/installAgentSkills/tests/dont-install-skills.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  installAgentSkills,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  # explicit pname is rquired for the hook to work but
-+  # name is manually set to keep drvPath consistent across
-+  # tests for installAgentSkills
-+  pname = "test";
-+  name = "install-agent-skills--dont-install-skills";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # src is required to be passed to mkDerivation
-+  src = null;
-+  dontUnpack = true;
-+
-+  nativeBuildInputs = [ installAgentSkills ];
-+
-+  dontInstallAgentSkills = true;
-+
-+  # build phase happens before the hook is called to install the skills
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    mkdir -p test-skill/
-+    touch test-skill/SKILL.md
-+
-+    runHook postBuild
-+  '';
-+
-+  # if the skill file is created then the test should fail
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    if test -f $out/share/skills/$pname/test-skill/SKILL.md; then
-+      exit 1
-+    fi
-+
-+    touch $out
-+
-+    runHook postInstallCheck
-+  '';
-+  doInstallCheck = true;
-+
-+  meta.platforms = lib.platforms.all;
-+}
-diff --git a/pkgs/by-name/in/installAgentSkills/tests/install-skill-skillBase.nix b/pkgs/by-name/in/installAgentSkills/tests/install-skill-skillBase.nix
-new file mode 100644
-index 000000000000..d91fe640b3c1
---- /dev/null
-+++ b/pkgs/by-name/in/installAgentSkills/tests/install-skill-skillBase.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  installAgentSkills,
-+  runCommandLocal,
-+}:
-+
-+runCommandLocal "install-agent-skills--install-skill-skillBase"
-+  {
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-+    nativeBuildInputs = [ installAgentSkills ];
-+    meta.platforms = lib.platforms.all;
-+  }
-+  ''
-+    # required to functions/hook to work. this is a contrived example
-+    # so its fine to manually set here
-+    export pname=test-skillBase
-+    export base=random-base
-+
-+    mkdir -p skill-xyz
-+    echo "This is a test agent skill!" > skill-xyz/SKILL.md
-+
-+    installSkill ./skill-xyz $base
-+    installSkill ./skill-xyz
-+
-+    cmp skill-xyz/SKILL.md $out/share/skills/$base/skill-xyz/SKILL.md
-+    cmp $out/share/skills/$base/skill-xyz/SKILL.md $out/share/skills/$pname/skill-xyz/SKILL.md
-+  ''
-diff --git a/pkgs/by-name/in/installAgentSkills/tests/install-skill.nix b/pkgs/by-name/in/installAgentSkills/tests/install-skill.nix
-new file mode 100644
-index 000000000000..370a6923a103
---- /dev/null
-+++ b/pkgs/by-name/in/installAgentSkills/tests/install-skill.nix
-@@ -0,0 +1,26 @@
-+{
-+  lib,
-+  installAgentSkills,
-+  runCommandLocal,
-+}:
-+
-+runCommandLocal "install-agent-skills--install-skill"
-+  {
-+    strictDeps = true;
-+    __structuredAttrs = true;
-+
-+    nativeBuildInputs = [ installAgentSkills ];
-+    meta.platforms = lib.platforms.all;
-+  }
-+  ''
-+    # required to functions/hook to work. this is a contrived example
-+    # so its fine to manually set here
-+    export pname=test-installSkill
-+
-+    mkdir -p skill-xyz
-+    echo "This is a test agent skill!" > skill-xyz/SKILL.md
-+
-+    installSkill ./skill-xyz
-+
-+    cmp skill-xyz/SKILL.md $out/share/skills/$pname/skill-xyz/SKILL.md
-+  ''
-diff --git a/pkgs/by-name/in/installAgentSkills/tests/install-skills.nix b/pkgs/by-name/in/installAgentSkills/tests/install-skills.nix
-new file mode 100644
-index 000000000000..e6d0cf59ec15
---- /dev/null
-+++ b/pkgs/by-name/in/installAgentSkills/tests/install-skills.nix
++++ b/doc/hooks/installAgentSkills.section.md
 @@ -0,0 +1,47 @@
++# `installAgentSkills` {#installAgentSkills}
++
++This hook automatically installs LLM agent skills into the proper location in `$out/share/skills/($pname|$base)/$skill/`.
++
++Agents do not scan package outputs themselves. Expose skills via `environment.pathsToLink = [ "/share/skills" ];` and symlink the wanted `share/skills/<pname>/<skill>` directories into the agent's skill directory (e.g. `~/.claude/skills/`).
++
++The automatic behavior of the hook can be disabled by setting the `dontInstallAgentSkills` variable to true.
++
++Additionally, it exposes the `installSkill` function that can be used from `postInstall`
++
++## `installSkill` {#installAgentSkills-installSkill}
++
++The `installSkill` function takes one or two arguments: a directory to copy to the install location, and an optional base directory.
++
++NB: passing a SKILL.md file directly as the first argument will fail as skills often contain other examples and tooling within the same directory.
++
++### Example Usage {#installAgentSkills-installSkill-exampleusage}
++
++```nix
 +{
-+  lib,
-+  stdenvNoCC,
-+  installAgentSkills,
-+}:
-+
-+stdenvNoCC.mkDerivation {
-+  # explicit pname is rquired for the hook to work but
-+  # name is manually set to keep drvPath consistent across
-+  # tests for installAgentSkills
-+  pname = "test-installSkills";
-+  name = "install-agent-skills--install-skills";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  # src is required to be passed to mkDerivation
-+  src = null;
-+  dontUnpack = true;
-+
 +  nativeBuildInputs = [ installAgentSkills ];
 +
-+  # build phase happens before the hook is called to install the skills
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    for skill in xyz abc nix; do
-+      mkdir -p "skill-$skill"
-+      echo "This is skill $skill" > "skill-$skill/SKILL.md"
-+    done
-+
-+    runHook postBuild
++  postInstall = ''
++    installSkill skills/skill-xyz
 +  '';
++  # installs to $out/share/skills/$pname/skill-xyz
 +
-+  installCheckPhase = ''
-+    runHook preInstallCheck
++  # OR
 +
-+    for skill in xyz abc nix; do
-+      cmp "skill-$skill/SKILL.md" "$out/share/skills/$pname/skill-$skill/SKILL.md"
-+    done
-+
-+    runHook postInstallCheck
++  postInstall = ''
++    installSkill skills/skill-xyz random-base
 +  '';
-+  doInstallCheck = true;
-+
-+  meta.platforms = lib.platforms.all;
++  # installs to $out/share/skills/random-base/skill-xyz
 +}
-diff --git a/pkgs/by-name/in/installAgentSkills/tests/symlink-install-skills.nix b/pkgs/by-name/in/installAgentSkills/tests/symlink-install-skills.nix
-new file mode 100644
-index 000000000000..8e389b2b5c8d
---- /dev/null
-+++ b/pkgs/by-name/in/installAgentSkills/tests/symlink-install-skills.nix
-@@ -0,0 +1,31 @@
-+{
-+  lib,
-+  installAgentSkills,
-+  runCommandLocal,
-+}:
++```
 +
-+runCommandLocal "install-agent-skills--symlink-install-skill"
-+  {
-+    strictDeps = true;
-+    __structuredAttrs = true;
++Where `skills/skill-xyz` may look like:
 +
-+    nativeBuildInputs = [ installAgentSkills ];
-+    meta.platforms = lib.platforms.all;
-+  }
-+  ''
-+    # required to functions/hook to work. this is a contrived example
-+    # so its fine to manually set here
-+    export pname=test-installSkill
++```
++skills/skill-xyz:
++  - SKILL.md
++  - scripts/
++  - references/
++  - assets/
++  - ...
++```
 +
-+    mkdir -p skill-xyz
-+    echo "This is a test agent skill!" > skill-xyz/SKILL.md
-+
-+    ln -s skill-xyz skill-abc
-+
-+    installSkill ./skill-xyz
-+    installSkill ./skill-abc
-+
-+    cmp skill-xyz/SKILL.md $out/share/skills/$pname/skill-xyz/SKILL.md
-+    cmp $out/share/skills/$pname/skill-xyz/SKILL.md $out/share/skills/$pname/skill-abc/SKILL.md
-+    if [ -L $out/share/skills/$pname/skill-abc ]; then exit 1; fi
-+  ''
+diff --git a/doc/redirects.json b/doc/redirects.json
+index edc4696b1821..e6cba9298107 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -137,6 +137,15 @@
+   "inkscape-plugins": [
+     "index.html#inkscape-plugins"
+   ],
++  "installAgentSkills": [
++    "index.html#installAgentSkills"
++  ],
++  "installAgentSkills-installSkill": [
++    "index.html#installAgentSkills-installSkill"
++  ],
++  "installAgentSkills-installSkill-exampleusage": [
++    "index.html#installAgentSkills-installSkill-exampleusage"
++  ],
+   "installfonts": [
+     "index.html#installfonts"
+   ],
