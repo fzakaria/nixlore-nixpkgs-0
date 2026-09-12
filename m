@@ -1,15 +1,27 @@
-From: "Parry-97" <Parry-97@users.noreply.github.com>
+From: "hesiod" <hesiod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] but: init at 0.22.3
-Date: Sat, 12 Sep 2026 13:46:08 +0000
-Message-ID: <559701.c5646268701@nixpkgs.nixlore.dev>
-In-Reply-To: <559701@nixpkgs.nixlore.dev>
-References: <559701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vikunja-desktop: fix desktop file and actually install it
+Date: Sat, 12 Sep 2026 15:48:09 +0000
+Message-ID: <560054.rc3996727254@nixpkgs.nixlore.dev>
+In-Reply-To: <560054.rc3993463614@nixpkgs.nixlore.dev>
+References: <560054@nixpkgs.nixlore.dev> <560054.rc3993463614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559701#issuecomment-5646268701
-X-GitHub-Login: Parry-97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560054#discussion_r3996727254
+X-GitHub-Login: hesiod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @coolcuber Can you merge this ? Any next steps you can recommend ?
+> diff --git a/pkgs/by-name/vi/vikunja-desktop/package.nix b/pkgs/by-name/vi/vikunja-desktop/package.nix
+> @@ -124,18 +126,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      "Office"
+> -    ];
+> -  };
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      name = "vikunja-desktop";
+> +      exec = "${executableName} %U";
+> +      icon = "vikunja";
+
+thanks, fixed!
