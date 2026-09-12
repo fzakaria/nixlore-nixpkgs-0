@@ -1,19 +1,27 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openrct2: 0.5.4 -> 0.5.5
-Date: Sat, 12 Sep 2026 14:16:13 +0000
-Message-ID: <562475.r5186661937@nixpkgs.nixlore.dev>
-In-Reply-To: <562475@nixpkgs.nixlore.dev>
-References: <562475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acxi: init at 3.6.03
+Date: Sat, 12 Sep 2026 14:18:03 +0000
+Message-ID: <562553.rc3996453912@nixpkgs.nixlore.dev>
+In-Reply-To: <562553.patch.9bc799d9053e@nixpkgs.nixlore.dev>
+References: <562553@nixpkgs.nixlore.dev> <562553.patch.9bc799d9053e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562475#pullrequestreview-5186661937
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562553#discussion_r3996453912
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ac/acxi/package.nix b/pkgs/by-name/ac/acxi/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  buildInputs = [
+> +    perl
+> +  ];
+> +
+> +  installPhase = ''
 
-LGTM
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Should we add runHook preInstall?
