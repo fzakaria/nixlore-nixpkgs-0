@@ -1,23 +1,30 @@
-From: "TheRedstoneDEV-DE" <TheRedstoneDEV-DE@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] drumkv1: 1.4.2 -> 1.4.3
-Date: Sat, 12 Sep 2026 12:21:55 +0000
-Message-ID: <559126.c5645851949@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 12:29:21 +0000
+Message-ID: <559126.c5645886950@nixpkgs.nixlore.dev>
 In-Reply-To: <559126@nixpkgs.nixlore.dev>
 References: <559126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559126#issuecomment-5645851949
-X-GitHub-Login: TheRedstoneDEV-DE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559126#issuecomment-5645886950
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it actually came back to me, I built it based off the wrong reference to nixpkgs. Now everything works as intended.
+@TheRedstoneDEV-DE wants to merge this PR.
 
-Tests (both in standalone and plugin format):
-- [x] Audio Output
-- [x] GUI
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: TheRedstoneDEV-DE is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: TheRedstoneDEV-DE is a maintainer of all touched packages on the master branch.
 
-LGTM
-
-@NixOS/nixpkgs-merge-bot merge
+:x: Pull Request could not be merged (#305350)
