@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.ibm-cloud_ibm: 2.5.0 -> 2.6.1
-Date: Sat, 12 Sep 2026 04:55:44 +0000
-Message-ID: <562470.patch.5aa348d636ec@nixpkgs.nixlore.dev>
-In-Reply-To: <562470@nixpkgs.nixlore.dev>
-References: <562470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] headscale: 0.28.0 -> 0.29.2
+Date: Sat, 12 Sep 2026 04:55:47 +0000
+Message-ID: <562455.c5643582638@nixpkgs.nixlore.dev>
+In-Reply-To: <562455@nixpkgs.nixlore.dev>
+References: <562455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562470/commits/5aa348d636ec551c4c0ba4679257677b203e3a40
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562455#issuecomment-5643582638
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3e39a18beb51..0204083dcd35 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -742,13 +742,13 @@
-     "vendorHash": null
-   },
-   "ibm-cloud_ibm": {
--    "hash": "sha256-r34ih6c5UVovef14tNMkZA/QjJxVDTpfreeJPLE3fP8=",
-+    "hash": "sha256-pTwgU5uf44MHAMOZ/vEWp4rKv6tfVca7U6B0dQRsjCc=",
-     "homepage": "https://registry.terraform.io/providers/IBM-Cloud/ibm",
-     "owner": "IBM-Cloud",
-     "repo": "terraform-provider-ibm",
--    "rev": "v2.5.0",
-+    "rev": "v2.6.1",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-e58CRr7mqENnAoF3eQyaypbsFr1sflrWHkx8U/JxCNA="
-+    "vendorHash": "sha256-+M87BX2FBbqL1AGCIE9uk5E6ySjYLIIxc+E5GYYDODo="
-   },
-   "icinga_icinga2": {
-     "hash": "sha256-Y/Oq0aTzP+oSKPhHiHY9Leal4HJJm7TNDpcdqkUsCmk=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562455`
+Commit: [`4d6af854f1cc29d75d9833978c2fee9e30c07174`](https://github.com/NixOS/nixpkgs/commit/4d6af854f1cc29d75d9833978c2fee9e30c07174) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4d6af854f1cc29d75d9833978c2fee9e30c07174..pull/562455/head))
+Merge: [`483dca1a9437c2538f5d58f4401c8aa8f8fc58b9`](https://github.com/NixOS/nixpkgs/commit/483dca1a9437c2538f5d58f4401c8aa8f8fc58b9)
+
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/34673880898/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- headscale
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- headscale
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- headscale
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- headscale
