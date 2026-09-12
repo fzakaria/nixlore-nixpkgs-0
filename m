@@ -1,27 +1,30 @@
-From: "orzklv" <orzklv@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitte: 0.9.1 -> 0.10.0
-Date: Sat, 12 Sep 2026 13:24:24 +0000
-Message-ID: <562473.c5646161362@nixpkgs.nixlore.dev>
-In-Reply-To: <562473@nixpkgs.nixlore.dev>
-References: <562473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] litestream: 0.5.16 -> 0.5.17
+Date: Sat, 12 Sep 2026 13:24:44 +0000
+Message-ID: <562459.c5646163025@nixpkgs.nixlore.dev>
+In-Reply-To: <562459@nixpkgs.nixlore.dev>
+References: <562459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562473#issuecomment-5646161362
-X-GitHub-Login: orzklv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562459#issuecomment-5646163025
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@konradmalik wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: konradmalik is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: konradmalik is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 562473`
-Commit: `b4a8657b0684bf5a661d9dfcc1324561bbff6991`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gitte
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
