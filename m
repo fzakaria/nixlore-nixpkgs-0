@@ -1,77 +1,50 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intersphinx-registry: 0.2705.27 -> 0.2611.10
-Date: Sat, 12 Sep 2026 05:56:53 +0000
-Message-ID: <562417.c5644031223@nixpkgs.nixlore.dev>
-In-Reply-To: <562417@nixpkgs.nixlore.dev>
-References: <562417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrgb: 1.0rc3.1 -> 1.0
+Date: Sat, 12 Sep 2026 05:59:20 +0000
+Message-ID: <562479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562417#issuecomment-5644031223
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562479
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result for [#562417](https://github.com/NixOS/nixpkgs/pull/562417)
+Diff : https://codeberg.org/OpenRGB/OpenRGB/compare/release_candidate_1.0rc3.1...release_1.0
+Changelog : https://codeberg.org/OpenRGB/OpenRGB/releases/tag/release_1.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 562417`
-Commit: [`e3602ec5f3416192126b70a9ecf4d740da6d23ee`](https://github.com/NixOS/nixpkgs/commit/e3602ec5f3416192126b70a9ecf4d740da6d23ee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e3602ec5f3416192126b70a9ecf4d740da6d23ee..pull/562417/head))
-Merge: [`0ec0ed94179b1c8dc45b772eb6b133c487f38aab`](https://github.com/NixOS/nixpkgs/commit/0ec0ed94179b1c8dc45b772eb6b133c487f38aab)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/34674280446
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- intersphinx-registry
-- intersphinx-registry.dist
-- python313Packages.intersphinx-registry
-- python313Packages.intersphinx-registry.dist
-- python313Packages.sphinx-gallery
-- python313Packages.sphinx-gallery.dist
-- python314Packages.intersphinx-registry
-- python314Packages.intersphinx-registry.dist
-- python314Packages.sphinx-gallery
-- python314Packages.sphinx-gallery.dist
-- sphinx-gallery
-- sphinx-gallery.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- intersphinx-registry
-- intersphinx-registry.dist
-- python313Packages.intersphinx-registry
-- python313Packages.intersphinx-registry.dist
-- python313Packages.sphinx-gallery
-- python313Packages.sphinx-gallery.dist
-- python314Packages.intersphinx-registry
-- python314Packages.intersphinx-registry.dist
-- python314Packages.sphinx-gallery
-- python314Packages.sphinx-gallery.dist
-- sphinx-gallery
-- sphinx-gallery.dist
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 12 packages built:
-
-- intersphinx-registry
-- intersphinx-registry.dist
-- python313Packages.intersphinx-registry
-- python313Packages.intersphinx-registry.dist
-- python313Packages.sphinx-gallery
-- python313Packages.sphinx-gallery.dist
-- python314Packages.intersphinx-registry
-- python314Packages.intersphinx-registry.dist
-- python314Packages.sphinx-gallery
-- python314Packages.sphinx-gallery.dist
-- sphinx-gallery
-- sphinx-gallery.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/562479
+base-commit: 99ba0398ef102b46e23b50a5c5c1f80acaaecc6f
