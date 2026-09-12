@@ -1,29 +1,17 @@
-From: "PadowYT2" <PadowYT2@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pterodactyl-panel: init at 1.15.1, pterodactyl-wings: init at 1.13.3, nixos/pterodactyl-{panel, wings}: init
-Date: Tue, 25 Aug 2026 12:33:04 +0000
-Message-ID: <456521.rc3852971335@nixpkgs.nixlore.dev>
-In-Reply-To: <456521.rc3806073912@nixpkgs.nixlore.dev>
-References: <456521@nixpkgs.nixlore.dev> <456521.rc3806073912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rhythia: init at 0-oct31-2024
+Date: Sat, 12 Sep 2026 18:35:13 +0000
+Message-ID: <456538.c5647879635@nixpkgs.nixlore.dev>
+In-Reply-To: <456538@nixpkgs.nixlore.dev>
+References: <456538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456521#discussion_r3852971335
-X-GitHub-Login: PadowYT2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/456538#issuecomment-5647879635
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pterodactyl-wings.nix b/nixos/modules/services/misc/pterodactyl-wings.nix
-> @@ -0,0 +1,427 @@
-> [...]
-> +        replace-secret '@TOKEN_ID@' ${lib.escapeShellArg cfg.tokenIdFile} ${cfg.rootDir}/config.yml
-> +      ''}
-> +
-> +      ${lib.optionalString (cfg.tokenFile != null) ''
-> +        replace-secret '@TOKEN@' ${lib.escapeShellArg cfg.tokenFile} ${cfg.rootDir}/config.yml
-> +      ''}
-> +    '';
-> +  };
+@ungeskriptet there's a new release: https://github.com/Rhythia/sound-space-plus/releases/tag/jun21-2026
 
-> @PadowYT2 LMK when this adjustment is made or if you need help 🙂
-
-This is done with the freeform options, which I kinda need help with (see your other comment about it)
+I'm currently working on packaging the new rhythia client, willing to pick this up and include it in that PR if you don't wanna work on this anymore
