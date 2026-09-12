@@ -1,49 +1,58 @@
-From: "preprocessor" <preprocessor@users.noreply.github.com>
+From: "preprocessor" <5649544+preprocessor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] oldstandard: use installFonts
-Date: Sat, 12 Sep 2026 22:12:14 +0000
-Message-ID: <562704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] oldstandard: use installFonts
+Date: Sat, 12 Sep 2026 22:12:15 +0000
+Message-ID: <562704.patch.e7bb6bcfed25@nixpkgs.nixlore.dev>
+In-Reply-To: <562704@nixpkgs.nixlore.dev>
+References: <562704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562704/commits/e7bb6bcfed25927babf10c23bf37e611941891ba
 X-GitHub-Login: preprocessor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562704
-base-commit: feeaa289222a6d3c977de5bfbca986e7f30ada9b
+ pkgs/by-name/ol/oldstandard/package.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/ol/oldstandard/package.nix b/pkgs/by-name/ol/oldstandard/package.nix
+index 8b3b6cd02a2e..958a4cf99d8f 100644
+--- a/pkgs/by-name/ol/oldstandard/package.nix
++++ b/pkgs/by-name/ol/oldstandard/package.nix
+@@ -2,23 +2,25 @@
+   lib,
+   stdenvNoCC,
+   fetchzip,
++  installFonts,
+ }:
+ 
+-stdenvNoCC.mkDerivation rec {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "oldstandard";
+   version = "2.2";
+ 
+   src = fetchzip {
+-    url = "https://github.com/akryukov/oldstand/releases/download/v${version}/${pname}-${version}.otf.zip";
++    url = "https://github.com/akryukov/oldstand/releases/download/v${finalAttrs.version}/oldstandard-${finalAttrs.version}.otf.zip";
+     stripRoot = false;
+     hash = "sha256-cDB5KJm87DK+GczZ3Nmn4l5ejqViswVbwrJ9XbhEh8I=";
+   };
+ 
++  nativeBuildInputs = [ installFonts ];
++
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -m444 -Dt $out/share/fonts/opentype *.otf
+-    install -m444 -Dt $out/share/doc/${pname}-${version}    FONTLOG.txt
++    install -m444 -Dt $out/share/doc/oldstandard-${finalAttrs.version}    FONTLOG.txt
+ 
+     runHook postInstall
+   '';
+@@ -30,4 +32,4 @@ stdenvNoCC.mkDerivation rec {
+     license = lib.licenses.ofl;
+     platforms = lib.platforms.all;
+   };
+-}
++})
