@@ -1,49 +1,35 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "Tom Hunze" <dev@thunze.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnome: document that flashback requires xserver
-Date: Sat, 12 Sep 2026 13:32:19 +0000
-Message-ID: <562593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnome: document that flashback requires xserver
+Date: Sat, 12 Sep 2026 13:32:20 +0000
+Message-ID: <562593.patch.e2d77bcca397@nixpkgs.nixlore.dev>
+In-Reply-To: <562593@nixpkgs.nixlore.dev>
+References: <562593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562593/commits/e2d77bcca397ec69abc4ea859520092d45833702
 X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This was probably forgotten when GNOME switched to Wayland by default.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux — `nix-build nixos/release.nix -A manual.x86_64-linux`
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562593
-base-commit: 03cae33dc6a08cd363be97e50d92222afd37a2ca
+ nixos/modules/services/desktop-managers/gnome.md | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/desktop-managers/gnome.md b/nixos/modules/services/desktop-managers/gnome.md
+index 114bd9e63124..f94b0d7f6432 100644
+--- a/nixos/modules/services/desktop-managers/gnome.md
++++ b/nixos/modules/services/desktop-managers/gnome.md
+@@ -69,7 +69,10 @@ You can install GNOME core developer tools with:
+ GNOME Flashback provides a desktop environment based on the classic GNOME 2 architecture. You can enable the default GNOME Flashback session, which uses the Metacity window manager, with:
+ 
+ ```nix
+-{ services.desktopManager.gnome.flashback.enableMetacity = true; }
++{
++  services.xserver.enable = true;
++  services.desktopManager.gnome.flashback.enableMetacity = true;
++}
+ ```
+ 
+ It is also possible to create custom sessions that replace Metacity with a different window manager using [](#opt-services.desktopManager.gnome.flashback.customSessions).
