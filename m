@@ -1,35 +1,78 @@
 From: "Jan Arends" <jan.arends@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] add jaads to list of maintainers
-Date: Sat, 12 Sep 2026 13:39:28 +0000
-Message-ID: <562595.patch.1ca39a200500@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tangleguard: init at 0.15.0
+Date: Sat, 12 Sep 2026 13:39:29 +0000
+Message-ID: <562595.patch.dc97bb246a85@nixpkgs.nixlore.dev>
 In-Reply-To: <562595@nixpkgs.nixlore.dev>
 References: <562595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562595/commits/1ca39a200500912f802f902efd225689445ad57e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562595/commits/dc97bb246a85d1cdf7257fe5e0baa376ec599d3b
 X-GitHub-Login: jaads
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ta/tangleguard/package.nix | 53 +++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/ta/tangleguard/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 4ff10f07d5cd..9a51150e27b1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12620,6 +12620,12 @@
-     githubId = 49811314;
-     keys = [ { fingerprint = "CC36 4CF4 32DD 443F 27FC  033C 3475 AA20 D72F 6A93"; } ];
-   };
-+  jaads = {
-+    name = "Jan Arends";
-+    email = "kontakt@jaads.de";
-+    github = "jaads";
-+    githubId = 34009329;
+diff --git a/pkgs/by-name/ta/tangleguard/package.nix b/pkgs/by-name/ta/tangleguard/package.nix
+new file mode 100644
+index 000000000000..a8a40b50dbaa
+--- /dev/null
++++ b/pkgs/by-name/ta/tangleguard/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  autoPatchelfHook,
++}:
++
++let
++  version = "0.15.0";
++  target = stdenv.hostPlatform.rust.rustcTarget;
++  hashes = {
++    aarch64-apple-darwin = "aaf892452cb20bba2a788fcd5eebfd33b5c2e6408dfc14badec26c3dc1c7dc7b";
++    x86_64-apple-darwin = "04f99dc28efa643147bde828383ebf43bd3c23c35d0c271c768b23498ce10aec";
++    aarch64-unknown-linux-gnu = "7c0d928a865738c0f04312fef93cc0282dadcb083f8cc10f73225acf7060cce9";
++    x86_64-unknown-linux-gnu = "1434f3f1ac4dafc190107eaa72ad9ced49cc9e4a57170f6b3e3ff49b76db8508";
 +  };
-   jaanonim = {
-     name = "Jaanonim";
-     email = "mat8mro@gmail.com";
++in
++stdenv.mkDerivation {
++  pname = "tangleguard";
++  inherit version;
++
++  src = fetchurl {
++    url = "https://tangleguard-cli-builds.s3.eu-central-1.amazonaws.com/v${version}/tangleguard-cli_${version}_${target}.tar.gz";
++    sha256 = hashes.${target} or (throw "tangleguard: unsupported platform ${target}");
++  };
++
++  sourceRoot = ".";
++
++  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [ autoPatchelfHook ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 tangleguard-cli* $out/bin/tangleguard-cli
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "CLI that let's you query your source code from a dependency graph, and validates dependencies against predefined and custom rules. It's a code architecture explorer and linter.";
++    homepage = "https://tangleguard.com/apps/cli";
++    license = lib.licenses.unfreeRedistributable;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = with lib.maintainers; [ jaads ];
++    platforms = [
++      "aarch64-darwin"
++      "x86_64-darwin"
++      "aarch64-linux"
++      "x86_64-linux"
++    ];
++    mainProgram = "tangleguard-cli";
++  };
++}
