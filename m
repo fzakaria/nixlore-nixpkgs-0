@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.beetle-pce: 0-unstable-2026-04-11 -> 0-unstable-2026-09-04
-Date: Sat, 12 Sep 2026 00:35:51 +0000
-Message-ID: <562433.patch.58443976979c@nixpkgs.nixlore.dev>
-In-Reply-To: <562433@nixpkgs.nixlore.dev>
-References: <562433@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] andcli: 2.9.0 -> 2.9.1
+Date: Sat, 12 Sep 2026 00:36:56 +0000
+Message-ID: <562434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562433/commits/58443976979c2a2145e813091202d14a4bd2ca03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562434
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Update andcli to v2.9.1
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix b/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
-index be90baaa2af6..ee0e9440c374 100644
---- a/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/beetle-pce.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "mednafen-pce";
--  version = "0-unstable-2026-04-11";
-+  version = "0-unstable-2026-09-04";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "beetle-pce-libretro";
--    rev = "ae99235c2139c176c1a8d0fde2957bf701d3cab0";
--    hash = "sha256-3bxKLWivTpCmAPYqu5r7AuwvREXRCndq6JQ4hgd18YU=";
-+    rev = "6d6a35eb802e8ff3479f383fff08975842c7376d";
-+    hash = "sha256-X1UB/6Qa+57fr0vXOSuepWIwccSYwaoqjchrQmQ3Y1Q=";
-   };
- 
-   makefile = "Makefile";
+[Changelog](https://github.com/tjblackheart/andcli/releases/tag/v2.9.1)
+Diff: [https://github.com/tjblackheart/andcli/compare/v2.9.0...v2.9.1](https://github.com/tjblackheart/andcli/compare/v2.9.0...v2.9.1)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562434
+base-commit: 8415b0a8392693fb8e67532a7ef83137c28240a9
