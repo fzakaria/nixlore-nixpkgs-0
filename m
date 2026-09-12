@@ -1,17 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_zen: remove
-Date: Sat, 12 Sep 2026 09:10:18 +0000
-Message-ID: <562012.c5644929722@nixpkgs.nixlore.dev>
-In-Reply-To: <562012@nixpkgs.nixlore.dev>
-References: <562012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.473 -> 1.4.478
+Date: Sat, 12 Sep 2026 11:41:33 +0000
+Message-ID: <562040.c5645661115@nixpkgs.nixlore.dev>
+In-Reply-To: <562040@nixpkgs.nixlore.dev>
+References: <562040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562012#issuecomment-5644929722
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562040#issuecomment-5645661115
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am one of the maintainers of zen. The current state is definitely sad especially because me myself doesn't use it anymore, but I would still like to see someone stepping up to maintain it since I know it is a kernel with at least dozens of users (from all the random people that opened a PR bumping or fixing an issue). So I think there is definitely people interested in this at least.
+@jaredmontoya wants to merge this PR.
 
-CC @JerrySM64 since he is the other "main" maintainer of zen.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jaredmontoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jaredmontoya is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
