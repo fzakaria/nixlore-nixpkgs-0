@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gat: 0.30.2 -> 0.31.0
-Date: Sat, 12 Sep 2026 01:44:10 +0000
-Message-ID: <562445.patch.0015e37d8a0d@nixpkgs.nixlore.dev>
-In-Reply-To: <562445@nixpkgs.nixlore.dev>
-References: <562445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/qemu-vm: restore 9p support for darwin; add darwin.linux-builder back to release blocker
+Date: Sat, 12 Sep 2026 01:46:06 +0000
+Message-ID: <562444.r5184684576@nixpkgs.nixlore.dev>
+In-Reply-To: <562444@nixpkgs.nixlore.dev>
+References: <562444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562445/commits/0015e37d8a0d3aa4ce68dc01fa5517379b05eba5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562444#pullrequestreview-5184684576
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ga/gat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/ga/gat/package.nix b/pkgs/by-name/ga/gat/package.nix
-index 5dd61466495f..f364d1b96be9 100644
---- a/pkgs/by-name/ga/gat/package.nix
-+++ b/pkgs/by-name/ga/gat/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gat";
--  version = "0.30.2";
-+  version = "0.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "koki-develop";
-     repo = "gat";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xDzjahtPD53sCmZOFbogrU7/y+YvpVC0l5K2dtTks1o=";
-+    hash = "sha256-EiBaoa4qQeqaFVpRg2kvshQqKoIXjm+4NQlsBqgtAuM=";
-   };
- 
--  vendorHash = "sha256-HHhvJNuoUHjHdQ864YpUWxRHCXeL/cd4EHSFq3N2mo4=";
-+  vendorHash = "sha256-DCG2QWuqt5VJjr2aaqZBSKqD2w6+PWB1JagKPls0OZo=";
- 
-   env.CGO_ENABLED = 0;
- 
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
