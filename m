@@ -1,47 +1,47 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tclPackages.pgtcl: 3.3.0 -> 3.3.1
-Date: Sat, 12 Sep 2026 10:56:21 +0000
-Message-ID: <562562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tclPackages.pgtcl: 3.3.0 -> 3.3.1
+Date: Sat, 12 Sep 2026 10:56:22 +0000
+Message-ID: <562562.patch.27904c2b3ef6@nixpkgs.nixlore.dev>
+In-Reply-To: <562562@nixpkgs.nixlore.dev>
+References: <562562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562562/commits/27904c2b3ef6da6f7d766d11688c434d2241c8e8
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562562
-base-commit: 02dca9f4cf9fcdd9dcaae7d72c3eb878880d8d50
+ .../tcl-modules/by-name/pg/pgtcl/package.nix          | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/tcl-modules/by-name/pg/pgtcl/package.nix b/pkgs/development/tcl-modules/by-name/pg/pgtcl/package.nix
+index 3745883379e9..0c571d62a82e 100644
+--- a/pkgs/development/tcl-modules/by-name/pg/pgtcl/package.nix
++++ b/pkgs/development/tcl-modules/by-name/pg/pgtcl/package.nix
+@@ -8,22 +8,15 @@
+ 
+ mkTclDerivation (finalAttrs: {
+   pname = "pgtcl";
+-  version = "3.3.0";
++  version = "3.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "flightaware";
+     repo = "Pgtcl";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rvGtQRmbWnvMGfPf7azjAdeVppjthTmFLuROBKZaD+A=";
++    hash = "sha256-+1qwU5ukbaeTHoOIIj1xU9XR7AvtkHnssIcNLLFDLjY=";
+   };
+ 
+-  # Fix Tcl9 stubs build
+-  # https://github.com/flightaware/Pgtcl/pull/62
+-  postPatch = ''
+-    substituteInPlace generic/pgtcl.c \
+-      --replace-fail 'Tcl_InitStubs(interp, "8.1"' 'Tcl_InitStubs(interp, "8.1-"'
+-  '';
+-
+   nativeBuildInputs = [
+     autoreconfHook
+   ];
