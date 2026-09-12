@@ -1,52 +1,30 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mediamtx: add hls.js version consistency test
-Date: Sat, 12 Sep 2026 11:16:11 +0000
-Message-ID: <562563.patch.2978818541f2@nixpkgs.nixlore.dev>
-In-Reply-To: <562563@nixpkgs.nixlore.dev>
-References: <562563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zwave-js-ui: 11.23.0 -> 11.24.0
+Date: Sat, 12 Sep 2026 11:18:18 +0000
+Message-ID: <562559.c5645556140@nixpkgs.nixlore.dev>
+In-Reply-To: <562559@nixpkgs.nixlore.dev>
+References: <562559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562563/commits/2978818541f2528a4a728f443d11491059817a7e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562559#issuecomment-5645556140
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mediamtx/package.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+@cdombroski wants to merge this PR.
 
-diff --git a/pkgs/by-name/me/mediamtx/package.nix b/pkgs/by-name/me/mediamtx/package.nix
-index 59a836d166e6..c450a41c5ef7 100644
---- a/pkgs/by-name/me/mediamtx/package.nix
-+++ b/pkgs/by-name/me/mediamtx/package.nix
-@@ -4,11 +4,13 @@
-   fetchFromGitHub,
-   fetchurl,
-   nixosTests,
-+  runCommand,
- }:
- 
- let
-+  hlsJsVersion = "1.7.3";
-   hlsJs = fetchurl {
--    url = "https://cdn.jsdelivr.net/npm/hls.js@v1.7.3/dist/hls.min.js";
-+    url = "https://cdn.jsdelivr.net/npm/hls.js@v${hlsJsVersion}/dist/hls.min.js";
-     hash = "sha256-oS5+4c1kpp3NsxQVfkXa/LpwW/sLFEC3k1yyZdN0Qj4=";
-   };
- in
-@@ -45,6 +47,14 @@ buildGo126Module (finalAttrs: {
- 
-   passthru.tests = {
-     inherit (nixosTests) mediamtx;
-+    hlsjs-version = runCommand "mediamtx-hlsjs-version" { } ''
-+      expectedVersion=$(cat ${finalAttrs.src}/internal/servers/hls/hlsjsdownloader/VERSION)
-+      if [ "$expectedVersion" != "v${hlsJsVersion}" ]; then
-+        echo "hls.js version mismatch: upstream requires $expectedVersion, packaged version is v${hlsJsVersion}" >&2
-+        exit 1
-+      fi
-+      touch "$out"
-+    '';
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cdombroski is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
