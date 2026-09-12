@@ -1,48 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oldstandard: use installFonts
-Date: Sat, 12 Sep 2026 22:47:12 +0000
-Message-ID: <562704.c5649200446@nixpkgs.nixlore.dev>
-In-Reply-To: <562704@nixpkgs.nixlore.dev>
-References: <562704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antigravity-cli: 1.1.24 -> 1.2.3
+Date: Sat, 12 Sep 2026 22:50:33 +0000
+Message-ID: <562710.c5649216218@nixpkgs.nixlore.dev>
+In-Reply-To: <562710@nixpkgs.nixlore.dev>
+References: <562710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562704#issuecomment-5649200446
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562710#issuecomment-5649216218
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@u3kkasha wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: u3kkasha is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: u3kkasha is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 562704`
-Commit: [`e7bb6bcfed25927babf10c23bf37e611941891ba`](https://github.com/NixOS/nixpkgs/commit/e7bb6bcfed25927babf10c23bf37e611941891ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e7bb6bcfed25927babf10c23bf37e611941891ba..pull/562704/head))
-Merge: [`afea68a400e6db62ac2dfbcfaf299fdae97e8e9c`](https://github.com/NixOS/nixpkgs/commit/afea68a400e6db62ac2dfbcfaf299fdae97e8e9c)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34723446207/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oldstandard
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- oldstandard
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- oldstandard
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
