@@ -1,17 +1,15 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] pnpm_10_latest: init at 10.34.5, migrate consumers
-Date: Fri, 11 Sep 2026 18:44:36 +0000
-Message-ID: <558969.c5639138289@nixpkgs.nixlore.dev>
-In-Reply-To: <558969@nixpkgs.nixlore.dev>
-References: <558969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] calamares-nixos-extensions: remove redundant wireplumber default
+Date: Sat, 12 Sep 2026 20:09:59 +0000
+Message-ID: <559035.merged.1789243799@nixpkgs.nixlore.dev>
+In-Reply-To: <559035@nixpkgs.nixlore.dev>
+References: <559035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558969#issuecomment-5639138289
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559035
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you split the init change and the migration change to 2 commits?
-
-Done. Split into initialization and consumer migration commits. Thanks!
+Merged into release-26.05 as a37d613fb992389d693c4ec7869d1a9b5ed268d4.
