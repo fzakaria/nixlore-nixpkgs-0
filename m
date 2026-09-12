@@ -1,17 +1,15 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] broot: 1.59.0 -> 1.60.1
-Date: Sat, 12 Sep 2026 08:33:10 +0000
-Message-ID: <562418.r5185891993@nixpkgs.nixlore.dev>
-In-Reply-To: <562418@nixpkgs.nixlore.dev>
-References: <562418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
+Date: Sat, 12 Sep 2026 08:35:24 +0000
+Message-ID: <562504.merged.1789202124@nixpkgs.nixlore.dev>
+In-Reply-To: <562504@nixpkgs.nixlore.dev>
+References: <562504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562418#pullrequestreview-5185891993
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562504
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dywedir <dywedir@users.noreply.github.com>
+Merged into master as 7bd86cfb23feaaf8ba3e765086ab44f6340ad0a4.
