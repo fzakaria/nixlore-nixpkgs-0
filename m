@@ -1,15 +1,15 @@
-From: "alpblkba" <alpblkba@users.noreply.github.com>
+From: "RumBugen" <RumBugen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wl-clipboard: mark Darwin unsupported
-Date: Sat, 12 Sep 2026 20:48:48 +0000
-Message-ID: <562403.c5648601153@nixpkgs.nixlore.dev>
-In-Reply-To: <562403@nixpkgs.nixlore.dev>
-References: <562403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_lk-jwt-service_0.4.4_=E2=86=92_0.7.0?=
+Date: Sat, 12 Sep 2026 20:53:47 +0000
+Message-ID: <562332.c5648626144@nixpkgs.nixlore.dev>
+In-Reply-To: <562332@nixpkgs.nixlore.dev>
+References: <562332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562403#issuecomment-5648601153
-X-GitHub-Login: alpblkba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562332#issuecomment-5648626144
+X-GitHub-Login: RumBugen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @RossSmyth you're right. I restored the PR template and filled in the relevant checks.
+There is already a PR https://github.com/NixOS/nixpkgs/pull/527590
