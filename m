@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyenphase: 4.0.1 -> 4.0.3
-Date: Sat, 12 Sep 2026 09:38:50 +0000
-Message-ID: <562522.c5645067065@nixpkgs.nixlore.dev>
-In-Reply-To: <562522@nixpkgs.nixlore.dev>
-References: <562522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyvicare: 2.62.0 -> 2.62.1
+Date: Sat, 12 Sep 2026 09:39:12 +0000
+Message-ID: <562525.c5645069027@nixpkgs.nixlore.dev>
+In-Reply-To: <562525@nixpkgs.nixlore.dev>
+References: <562525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562522#issuecomment-5645067065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562525#issuecomment-5645069027
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 562522`
-Commit: `ff05f381382ac8c01bc7cabafc3d8c5992326685`
+Command: `nixpkgs-review pr 562525`
+Commit: `502bd791197285cb88e14948b9d288eb4ac2ea61`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 3 packages built:
 
-- python313Packages.pyenphase
-- python314Packages.pyenphase
-- tests.home-assistant-components.enphase_envoy
+- python313Packages.pyvicare
+- python314Packages.pyvicare
+- tests.home-assistant-components.vicare
