@@ -1,98 +1,45 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
-Date: Sat, 12 Sep 2026 20:27:57 +0000
-Message-ID: <562683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] llvmPackages: llvmPackages_21 -> llvmPackages_23
+Date: Sat, 12 Sep 2026 20:27:58 +0000
+Message-ID: <562683.patch.5bab79e33736@nixpkgs.nixlore.dev>
+In-Reply-To: <562683@nixpkgs.nixlore.dev>
+References: <562683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562683/commits/5bab79e33736dc7fdb8a2b65908e676604a71da0
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces https://github.com/NixOS/nixpkgs/pull/524570 as WIP/tracking for LLVM bump.
-
-Known broken
-- [x] llvm20 (due to `-Werror=c2y-extensions`): https://github.com/NixOS/nixpkgs/pull/575179
-- [x] openshadinglanguage (https://github.com/NixOS/nixpkgs/pull/576221)
-- [ ] pkgsCross.wasi32.libcxx https://github.com/NixOS/nixpkgs/pull/597728
-- [ ] swift https://github.com/NixOS/nixpkgs/pull/593194
-- [x] cargo-c
-- [x] harfbuzz https://github.com/NixOS/nixpkgs/pull/524641
-- [x] llvm23 https://github.com/NixOS/nixpkgs/pull/552246
-- [x] openmp https://github.com/NixOS/nixpkgs/pull/575569
-- [x] pango https://github.com/NixOS/nixpkgs/pull/562056 https://github.com/NixOS/nixpkgs/pull/559510
-- [x] python3Packages.uharfbuzz https://github.com/NixOS/nixpkgs/pull/562054
-- [x] ruby
-- [x] spirv-llvm-translator (https://github.com/NixOS/nixpkgs/pull/575953)
-
-Transitively broken
-- [x] blender (openshadinglanguage)
-- [ ] firefox (openmp, pango, pkgsCross.wasi32.libcxx)
-- [x] mesa (spirv-llvm-translator)
-- [x] nodejs (llvm20)
-
-Been using this kick-the-tires on darwin
-```
-with (import ./. { });
-{
-  inherit
-    hello
-    ispc
-    ghc
-    nodejs
-    boost
-    firefox
-    mesa
-    blender
-    ;
-  inherit (python3Packages)
-    numpy
-    ;
-  inherit (qt6Packages)
-    qtwebengine
-    ;
-  inherit (rubyPackages)
-    cocoapods
-    ;
-  inherit (rustPackages)
-    cargo
-    ;
-}
-```
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562683
-base-commit: cd808d879224026945743fff6bad7f4d9432c32e
+ pkgs/stdenv/darwin/default.nix  | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 5b27be4f2494..d9e16a1218e2 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -25,7 +25,7 @@ let
+   inherit (localSystem) system;
+   genericStdenv = import ../generic { defaultConfig = config; };
+ 
+-  llvmVersion = "21"; # This needs to be updated when the default LLVM version is changed.
++  llvmVersion = "23"; # This needs to be updated when the default LLVM version is changed.
+   sdkMajorVersion = lib.versions.major localSystem.darwinSdkVersion;
+ 
+   commonImpureHostDeps = [
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d5cf0f66f631..aac4e96f07a5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3535,7 +3535,7 @@ with pkgs;
+   libllvm = llvmPackages.libllvm;
+   llvm-manpages = llvmPackages.llvm-manpages;
+ 
+-  llvmPackages = llvmPackages_21;
++  llvmPackages = llvmPackages_23;
+ 
+   inherit
+     (rec {
