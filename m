@@ -1,27 +1,24 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] invoiceplane: 1.7.1 -> 1.7.2
-Date: Sat, 12 Sep 2026 15:46:50 +0000
-Message-ID: <562453.c5646931618@nixpkgs.nixlore.dev>
-In-Reply-To: <562453@nixpkgs.nixlore.dev>
-References: <562453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pypdf: 6.18.0 -> 6.18.1
+Date: Sat, 12 Sep 2026 15:47:03 +0000
+Message-ID: <562334.c5646932952@nixpkgs.nixlore.dev>
+In-Reply-To: <562334@nixpkgs.nixlore.dev>
+References: <562334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562453#issuecomment-5646931618
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562334#issuecomment-5646932952
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-26.05`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 562453 --package nixosTests.invoiceplane`
-Commit: `907be1b528de747aa47088488e685c095636d78f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.invoiceplane
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-26.05
+git worktree add -d .worktree/backport-562334-to-release-26.05 origin/release-26.05
+cd .worktree/backport-562334-to-release-26.05
+git switch --create backport-562334-to-release-26.05
+git cherry-pick -x 22a619cfadb8bce31ea09f99c8c59afecc3ccc69 80afa7a226ca811d3c52c01ed0c71c67ac4d8a36
+```
