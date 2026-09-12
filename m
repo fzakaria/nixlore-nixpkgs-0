@@ -1,31 +1,30 @@
 From: "Hythera" <87016780+Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libcerf: enable tests
-Date: Sat, 12 Sep 2026 13:37:13 +0000
-Message-ID: <562594.patch.3d75b801197d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libcerf: add meta.changelog
+Date: Sat, 12 Sep 2026 13:37:14 +0000
+Message-ID: <562594.patch.a6c15dd05b94@nixpkgs.nixlore.dev>
 In-Reply-To: <562594@nixpkgs.nixlore.dev>
 References: <562594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562594/commits/3d75b801197d074ab30ca9cb3662c9d3b4689db3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562594/commits/a6c15dd05b9442980ef66cc23ed25e0be35f6dfc
 X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcerf/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/li/libcerf/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/li/libcerf/package.nix b/pkgs/by-name/li/libcerf/package.nix
-index e8fa460e36f3..980a17422152 100644
+index 980a17422152..ca4f44d7bfee 100644
 --- a/pkgs/by-name/li/libcerf/package.nix
 +++ b/pkgs/by-name/li/libcerf/package.nix
-@@ -26,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
-     perl
-   ];
+@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
+   };
  
-+  doCheck = true;
-+
-   passthru = {
-     tests = {
-       inherit gnuplot;
+   meta = {
++    changelog = "https://jugit.fz-juelich.de/mlz/lib/cerf/-/blob/${finalAttrs.src.tag}/CHANGELOG";
+     description = "Complex error (erf), Dawson, Faddeeva, and Voigt function library";
+     homepage = "https://jugit.fz-juelich.de/mlz/lib/cerf";
+     license = lib.licenses.mit;
