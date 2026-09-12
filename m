@@ -1,27 +1,17 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silo: 2026-08-06T00-00-00Z -> 2026-09-03T13-18-01Z
-Date: Sat, 12 Sep 2026 17:11:08 +0000
-Message-ID: <562642.c5647413480@nixpkgs.nixlore.dev>
-In-Reply-To: <562642@nixpkgs.nixlore.dev>
-References: <562642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.drf-pydantic: 2.9.1 -> 2.9.2
+Date: Sat, 12 Sep 2026 17:11:44 +0000
+Message-ID: <562634.r5187314563@nixpkgs.nixlore.dev>
+In-Reply-To: <562634@nixpkgs.nixlore.dev>
+References: <562634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562642#issuecomment-5647413480
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562634#pullrequestreview-5187314563
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 562642`
-Commit: `7b1ad89b97cf651c1ab7e5ed45b889932bc85d37`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- silo
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>
