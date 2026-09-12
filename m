@@ -1,53 +1,65 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "justin" <justin@randoneering.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] silo: 2026-08-06T00-00-00Z -> 2026-09-03T13-18-01Z
-Date: Sat, 12 Sep 2026 17:02:46 +0000
-Message-ID: <562642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] silo: 2026-08-06T00-00-00Z -> 2026-09-03T13-18-01Z
+Date: Sat, 12 Sep 2026 17:02:47 +0000
+Message-ID: <562642.patch.fecf376212bb@nixpkgs.nixlore.dev>
+In-Reply-To: <562642@nixpkgs.nixlore.dev>
+References: <562642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562642/commits/fecf376212bb9fb665498f25cc11fd23c6d973d1
 X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The following PR contains the latest update to Silo.
-
 Release notes: https://github.com/pgsty/silo/releases/tag/RELEASE.2026-09-03T13-18-01Z
 
-Switches to buildGoLatestModule because the upstream go.mod now requires Go 1.27.1 and buildGoModule defaults to 1.26.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Switches to buildGo127Module because the upstream go.mod now
+requires Go 1.27.1 and buildGoModule defaults to 1.26.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562642
-base-commit: 7dbffcdab05c06f14f6e95ab8a441435a913ba2b
+ pkgs/by-name/si/silo/package.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/si/silo/package.nix b/pkgs/by-name/si/silo/package.nix
+index 48e5673287e9..00bfd84486e0 100644
+--- a/pkgs/by-name/si/silo/package.nix
++++ b/pkgs/by-name/si/silo/package.nix
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  buildGoModule,
++  buildGo127Module,
+   fetchFromGitHub,
+   testers,
+ }:
+@@ -26,20 +26,26 @@ let
+   #   => "2026"
+   versionToYear = version: builtins.elemAt (lib.splitString "-" version) 0;
+ in
+-buildGoModule (finalAttrs: {
++# Upstream's go.mod requires go 1.27.1 (release notes for 2026-09-03),
++# and buildGoModule defaults to 1.26 which refuses. Pin to buildGo127Module
++# rather than buildGoLatestModule to avoid joining the mass rebuild when
++# buildGoLatestModule tracks Go 1.28. Per pkgs/build-support/go/README.md,
++# this builder auto-bumps to the then-oldest supported toolchain once Go
++# 1.27 reaches EOL, so we won't strand on it forever.
++buildGo127Module (finalAttrs: {
+   __structuredAttrs = true;
+ 
+   pname = "silo";
+-  version = "2026-08-06T00-00-00Z";
++  version = "2026-09-03T13-18-01Z";
+ 
+   src = fetchFromGitHub {
+     owner = "pgsty";
+     repo = "silo";
+     tag = "RELEASE.${finalAttrs.version}";
+-    hash = "sha256-mFHgeetimgSgztA39oP4TcxdlFpI+Usjg7cvhyjsYRI=";
++    hash = "sha256-VweJo3kHv/wdViNlh/B11qxevpOktkj/knkudHr7qQg=";
+   };
+ 
+-  vendorHash = "sha256-7uXfM10x5ouCLNuk204AUi9up5oXVesPdNAbbGFyQ6U=";
++  vendorHash = "sha256-YaZzqV6OL+kft8DcUxhxWlH02nF/Od1l0kdiJSrF8as=";
+ 
+   subPackages = [ "." ];
+ 
