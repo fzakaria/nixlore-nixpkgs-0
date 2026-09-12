@@ -1,29 +1,17 @@
-From: "voidlily" <voidlily@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] actionlint: 1.7.12 -> 1.17.0, change fork due to new maintainer
-Date: Sat, 12 Sep 2026 04:45:05 +0000
-Message-ID: <561437.rc3995131761@nixpkgs.nixlore.dev>
-In-Reply-To: <561437.rc3994963477@nixpkgs.nixlore.dev>
-References: <561437@nixpkgs.nixlore.dev> <561437.rc3994963477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.11.11 -> 12.0
+Date: Sat, 12 Sep 2026 05:05:52 +0000
+Message-ID: <561130.c5643635406@nixpkgs.nixlore.dev>
+In-Reply-To: <561130@nixpkgs.nixlore.dev>
+References: <561130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#discussion_r3995131761
-X-GitHub-Login: voidlily
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561130#issuecomment-5643635406
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actionlint/package.nix b/pkgs/by-name/ac/actionlint/package.nix
-> @@ -5,34 +5,70 @@
-> [...]
->    src = fetchFromGitHub {
-> -    owner = "rhysd";
-> +    owner = "kjanat";
->      repo = "actionlint";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-mACSb3sYQtkijzk10mPi2ndy3zakonW1jlU7D/DV+SM=";
-> +    hash = "sha256-zlBSx7zFUEmTMmCL8J0SSUGN8kQrWPlmq84BzYqsuXw=";
->    };
+> Every [GHSA published by the Jellyfin team](https://github.com/jellyfin/jellyfin/security) has been fixed in Jellyfin 10.11.10
 
-Thanks, PR description may have been unclear in that regard, the "adding the fork as a separate package" was an alternate option I had called out at the time, noting that's how another distro was currently dealing with this. Current implementation does replace with fork just like you said and why I wanted to be deliberate in establishing a consensus here in the first place.
-
-Good point on asking for input from the CI team, hadn't realized that actionlint was being used for those purposes.
+This doesn't mean a lot, since their official disclosure policy [explicitly](https://github.com/jellyfin/jellyfin/security#post-disclosure-process) says: `Once a new version of the server is released, we will wait at least 14 days (2 weeks) to publish our GHSA.` I'm personally aware of at least one security issue not patched in 10.11.11 (I reported it). I see another patch that mentions GHSA in the message - while this GHSA is nowhere to be found in their roster. There are a few more patches worth considering. (Will post something on weekend for consideration.)
