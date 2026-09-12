@@ -1,12 +1,12 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dexter: modernize
-Date: Sat, 12 Sep 2026 00:22:20 +0000
-Message-ID: <562412.c5642135290@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 00:22:31 +0000
+Message-ID: <562412.c5642136390@nixpkgs.nixlore.dev>
 In-Reply-To: <562412@nixpkgs.nixlore.dev>
 References: <562412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562412#issuecomment-5642135290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562412#issuecomment-5642136390
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
