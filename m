@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Deric-W" <Deric-W@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] headplane: 0.6.2 -> 0.6.3
-Date: Sat, 12 Sep 2026 02:49:40 +0000
-Message-ID: <537576.c5642968754@nixpkgs.nixlore.dev>
-In-Reply-To: <537576@nixpkgs.nixlore.dev>
-References: <537576@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: escape paths for scrubbing
+Date: Sat, 12 Sep 2026 03:03:09 +0000
+Message-ID: <537569.c5643035695@nixpkgs.nixlore.dev>
+In-Reply-To: <537569@nixpkgs.nixlore.dev>
+References: <537569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537576#issuecomment-5642968754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537569#issuecomment-5643035695
+X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #562457
+> This means mount points that contain spaces or other characters that need escaping can still be used.
+
+I authored a pull request (#559627) which refactored the autoscrub services, which in turn included escaping and adding a test for exactly this situation. Unless I missed something, this should make this pr obsolete.
