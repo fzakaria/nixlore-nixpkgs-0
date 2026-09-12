@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dataform: 3.0.66 -> 3.0.69
-Date: Sat, 12 Sep 2026 07:37:50 +0000
-Message-ID: <562484.merged.1789198670@nixpkgs.nixlore.dev>
-In-Reply-To: <562484@nixpkgs.nixlore.dev>
-References: <562484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit-stdin-agent: 0.3.2 -> 0.3.3
+Date: Sat, 12 Sep 2026 07:38:28 +0000
+Message-ID: <562374.r5185761218@nixpkgs.nixlore.dev>
+In-Reply-To: <562374@nixpkgs.nixlore.dev>
+References: <562374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562484
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562374#pullrequestreview-5185761218
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f9d04ff1c14c5c1041989b305bfcca478cf0483.
+Approved.
+
+Tests succeeded locally.
+
+Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
