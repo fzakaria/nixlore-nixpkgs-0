@@ -1,37 +1,49 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "ckruse" <ckruse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/syncthing: use requires instead of requisite for syncthing-init
-Date: Sat, 12 Sep 2026 05:08:26 +0000
-Message-ID: <562472.patch.f341cd4a64ce@nixpkgs.nixlore.dev>
-In-Reply-To: <562472@nixpkgs.nixlore.dev>
-References: <562472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitte: 0.9.1 -> 0.10.0
+Date: Sat, 12 Sep 2026 05:13:10 +0000
+Message-ID: <562473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562472/commits/f341cd4a64ce4956e936c29e415c0dcd6ff148cc
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562473
+X-GitHub-Login: ckruse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requisite= races during nixos-rebuild switch, syncthing-init can be
-started before syncthing.service and then fails with result 'dependency'.
-Requires= pulls syncthing.service into the same transaction, so
-After= can order the jobs correctly.
+## Things done
 
-(cherry picked from commit 00031e20b1cd9ea6da5864f8db4095c85530fc3c)
+Updated gitte to version 0.10.0. See updates panel for more at: https://flathub.org/apps/de.wwwtech.gitte
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- nixos/modules/services/networking/syncthing.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 1be493ce312a..0cd018744afc 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -1044,7 +1044,7 @@ in
-       };
-       syncthing-init = mkIf (cleanedConfig != { }) {
-         description = "Syncthing configuration updater";
--        requisite = [ "syncthing.service" ];
-+        requires = [ "syncthing.service" ];
-         after = [ "syncthing.service" ];
-         wantedBy = [ "multi-user.target" ];
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/562473
+base-commit: 2f788abe393b6639416941926d53e106915f269d
