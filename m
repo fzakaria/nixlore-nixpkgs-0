@@ -1,30 +1,24 @@
-From: "ashhhleyyy" <ashhhleyyy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: keycloak: support passing extra arguments to kc.sh build
-Date: Sat, 12 Sep 2026 21:38:27 +0000
-Message-ID: <562698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.3 -> 2.5.4
+Date: Sat, 12 Sep 2026 21:40:42 +0000
+Message-ID: <562699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562698
-X-GitHub-Login: ashhhleyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some keycloak configuration options (eg., [client certificate lookup](https://www.keycloak.org/server/reverseproxy#_enabling_client_certificate_lookup)) require passing additional arguments to the `kc.sh build` command.
+Bot-based backport to `release-26.05`, triggered by a label in #562255.
 
-I'm not sure what the best approach between either a generic buildArguments input:
-```nix
-pkgs.keycloak.override {
-  buildArguments = ["--spi-x509cert-lookup--provider=rfc9440"]
-}
-```
-or some more structured configuration (which would probably be more work to maintain).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-I'm happy to implement a PR for either of these, I just wanted to ask what seems like the better option first.
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-### Notify maintainers
-
-@ngerstle @talyz @NickCao @leona-ya @ap-1 @kritdass @jefferyoo
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/562698
+GitHub: https://github.com/NixOS/nixpkgs/pull/562699
+base-commit: ac7f8b38bfcd0e49e63d84247cd27431262f5fc5
