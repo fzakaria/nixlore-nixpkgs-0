@@ -1,15 +1,24 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojo-bin: init at 1.0.0
-Date: Sat, 12 Sep 2026 18:33:44 +0000
-Message-ID: <559250.c5647871660@nixpkgs.nixlore.dev>
-In-Reply-To: <559250@nixpkgs.nixlore.dev>
-References: <559250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.qtile: run checks in passthru
+Date: Sat, 12 Sep 2026 20:13:56 +0000
+Message-ID: <559192.rc3997417865@nixpkgs.nixlore.dev>
+In-Reply-To: <559192.patch.31813fff895e@nixpkgs.nixlore.dev>
+References: <559192@nixpkgs.nixlore.dev> <559192.patch.31813fff895e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559250#issuecomment-5647871660
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559192#discussion_r3997417865
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ok if you've already tested this, that's fine by me. i applied all suggestions
+> diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
+> @@ -202,7 +205,12 @@ buildPythonPackage (finalAttrs: {
+>    ];
+>  
+>    passthru = {
+> -    tests.qtile = nixosTests.qtile;
+> +    tests = {
+> +      nixosTestSession = nixosTests.qtile;
+
+Why not use finalAttrs.finalPackage?
