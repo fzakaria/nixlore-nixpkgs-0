@@ -1,15 +1,48 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unciv: update to 4.22.11 and add Darwin app bundle support
-Date: Sat, 12 Sep 2026 02:51:48 +0000
-Message-ID: <521745.c5642978731@nixpkgs.nixlore.dev>
+Date: Sat, 12 Sep 2026 22:21:26 +0000
+Message-ID: <521745.c5649072508@nixpkgs.nixlore.dev>
 In-Reply-To: <521745@nixpkgs.nixlore.dev>
 References: <521745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521745#issuecomment-5642978731
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521745#issuecomment-5649072508
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped and fixed conflicts
+## :x: `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 521745`
+Commit: [`5a66fdeb0ebb3eeeb129c4253ee970e38f03e363`](https://github.com/NixOS/nixpkgs/commit/5a66fdeb0ebb3eeeb129c4253ee970e38f03e363) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a66fdeb0ebb3eeeb129c4253ee970e38f03e363..pull/521745/head))
+Merge: [`183a5c482ca5d5d86ee995c19f0263b4ced87300`](https://github.com/NixOS/nixpkgs/commit/183a5c482ca5d5d86ee995c19f0263b4ced87300)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34722247492/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unciv
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- unciv
