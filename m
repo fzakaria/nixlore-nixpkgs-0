@@ -1,53 +1,49 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] devenv: 2.3.0 -> 2.3.1
-Date: Sat, 12 Sep 2026 00:55:30 +0000
-Message-ID: <562437@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] devenv: 2.3.0 -> 2.3.1
+Date: Sat, 12 Sep 2026 00:55:31 +0000
+Message-ID: <562437.patch.4c56f4ab3a09@nixpkgs.nixlore.dev>
+In-Reply-To: <562437@nixpkgs.nixlore.dev>
+References: <562437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562437/commits/4c56f4ab3a09646f27c7c126a77befbf61df6977
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch release of devenv. Changelog: https://github.com/cachix/devenv/releases/tag/v2.3.1
+Changelog: https://github.com/cachix/devenv/releases/tag/v2.3.1
 
-Only the version, source hash and `cargoHash` change. The pinned cachix/nix revision is unchanged.
-
-Disclosure: this pull request summary and the commit were produced with Claude Code (Claude Fable 5.1), reviewed by me.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Fable 5.1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562437
-base-commit: 440792c3a25ce5f11f2f13319df5258b7562bd33
+ pkgs/by-name/de/devenv/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index 02b243b6ebea..052b0152f6e4 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -25,7 +25,7 @@
+ }:
+ 
+ let
+-  version = "2.3.0";
++  version = "2.3.1";
+   devenvNixVersion = "2.35";
+   devenvNixRev = "b9b81726b38469c55b9706d80d37d6c73cc7f76c";
+ 
+@@ -50,11 +50,11 @@ rustPlatform.buildRustPackage {
+   src = fetchFromGitHub {
+     owner = "cachix";
+     repo = "devenv";
+-    tag = "v2.3";
+-    hash = "sha256-ZH5WcgnRjqV1jY4gCHWOv6DlDVgBz+xLIoja/e8cWjw=";
++    tag = "v2.3.1";
++    hash = "sha256-zZB/UVcdL0VWuAPEe/ALY7onj8Q18efSUdL3ZJlUspk=";
+   };
+ 
+-  cargoHash = "sha256-IAmZzN+sj8GZvbW0Q0wEdz+m3ZMrpvGKh1iH8r2LgLQ=";
++  cargoHash = "sha256-oaBQMX8gTj/jFliJnfl+lO4yndSrorJT/Y3p2/YoRas=";
+ 
+   env = {
+     RUSTFLAGS = "--cfg tracing_unstable";
