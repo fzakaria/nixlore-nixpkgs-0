@@ -1,12 +1,12 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kylerisse" <kylerisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openrct2: 0.5.4 -> 0.5.5
-Date: Sat, 12 Sep 2026 05:34:44 +0000
-Message-ID: <562475.patch.1edea9262a90@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openrct2: update darwin patch to match upstream styling change
+Date: Sat, 12 Sep 2026 05:34:45 +0000
+Message-ID: <562475.patch.f6e0ad363648@nixpkgs.nixlore.dev>
 In-Reply-To: <562475@nixpkgs.nixlore.dev>
 References: <562475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562475/commits/1edea9262a906682b1a0b6eed3b2e9592aa8f1ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562475/commits/f6e0ad363648684d2fa1c5ea2d0e2de9a8298dae
 X-GitHub-Login: kylerisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/op/openrct2/package.nix b/pkgs/by-name/op/openrct2/package.nix
-index ba36e9fddf1d..6ceec0a99ae6 100644
+index 6ceec0a99ae6..a814b0a15a32 100644
 --- a/pkgs/by-name/op/openrct2/package.nix
 +++ b/pkgs/by-name/op/openrct2/package.nix
-@@ -44,7 +44,7 @@
+@@ -171,8 +171,8 @@ stdenv.mkDerivation (finalAttrs: {
+     # sdl2-compat is the default for SDL2 in Nixpkgs, which has issues on Darwin.
+     # Set OpenGL as the default renderer in Darwin to bypass them.
+     substituteInPlace src/openrct2/config/Config.cpp \
+-        --replace-fail 'DrawingEngine::SoftwareWithHardwareDisplay, Enum_DrawingEngine)' \
+-                       'DrawingEngine::OpenGL, Enum_DrawingEngine)'
++        --replace-fail 'DrawingEngine::softwareWithHardwareDisplay, Enum_DrawingEngine)' \
++                       'DrawingEngine::openGL, Enum_DrawingEngine)'
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "openrct2";
--  version = "0.5.4";
-+  version = "0.5.5";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "OpenRCT2";
-     repo = "OpenRCT2";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NzPkrPQ8XIekFfTzPwHnR1skhKv530x80YBZ5fvTRqw=";
-+    hash = "sha256-FcZVBhiKLoxVX7rhJEfBqGy+yA8w8twGsVSitVuxbWQ=";
-   };
- 
-   passthru = {
+     # Wrapping with --rct*-data-path will not work on Darwin for OpenRCT2.app.
+     # This simply sets that data path as the default in source, if defined.
