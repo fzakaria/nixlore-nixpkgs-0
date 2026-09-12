@@ -1,49 +1,69 @@
-From: "preprocessor" <preprocessor@users.noreply.github.com>
+From: "preprocessor" <5649544+preprocessor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pretendard: use installFonts
-Date: Sat, 12 Sep 2026 22:38:49 +0000
-Message-ID: <562707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pretendard: use installFonts
+Date: Sat, 12 Sep 2026 22:38:50 +0000
+Message-ID: <562707.patch.c85c4149ef3e@nixpkgs.nixlore.dev>
+In-Reply-To: <562707@nixpkgs.nixlore.dev>
+References: <562707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562707/commits/c85c4149ef3ebc516b1180d0502d2c20e1dac27c
 X-GitHub-Login: preprocessor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/495640
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562707
-base-commit: 96517b063a2a4cf37d35dfcb7f4a4df3036edcb2
+ pkgs/data/fonts/pretendard/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/data/fonts/pretendard/default.nix b/pkgs/data/fonts/pretendard/default.nix
+index bb0d2287a198..c70158da358a 100644
+--- a/pkgs/data/fonts/pretendard/default.nix
++++ b/pkgs/data/fonts/pretendard/default.nix
+@@ -1,7 +1,8 @@
+ {
+   lib,
+-  stdenvNoCC,
+   fetchzip,
++  stdenvNoCC,
++  installFonts,
+ }:
+ 
+ let
+@@ -13,7 +14,7 @@ let
+       typeface,
+       hash,
+     }:
+-    stdenvNoCC.mkDerivation {
++    stdenvNoCC.mkDerivation (finalAttrs: {
+       inherit pname version;
+ 
+       src = fetchzip {
+@@ -22,13 +23,12 @@ let
+         inherit hash;
+       };
+ 
+-      installPhase = ''
+-        runHook preInstall
++      nativeBuildInputs = [ installFonts ];
++      dontInstallFonts = true;
+ 
+-        install -Dm644 public/static/*.otf -t $out/share/fonts/opentype
++      preInstall = ''installFont 'otf' "$out/share/fonts/opentype"'';
+ 
+-        runHook postInstall
+-      '';
++      sourceRoot = "${finalAttrs.src.name}/public/static";
+ 
+       meta = {
+         homepage = "https://github.com/orioncactus/pretendard";
+@@ -37,8 +37,7 @@ let
+         platforms = lib.platforms.all;
+         maintainers = with lib.maintainers; [ sudosubin ];
+       };
+-    };
+-
++    });
+ in
+ {
+   pretendard = mkPretendard {
