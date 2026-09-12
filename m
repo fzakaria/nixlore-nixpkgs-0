@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qemu: cache minimal variant
-Date: Sat, 12 Sep 2026 19:18:06 +0000
-Message-ID: <562414.r5187708653@nixpkgs.nixlore.dev>
-In-Reply-To: <562414@nixpkgs.nixlore.dev>
-References: <562414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] lldb: backport export trie fixes to LLDB 22 and older
+Date: Sat, 12 Sep 2026 19:27:39 +0000
+Message-ID: <562447.c5648165281@nixpkgs.nixlore.dev>
+In-Reply-To: <562447@nixpkgs.nixlore.dev>
+References: <562447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562414#pullrequestreview-5187708653
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562447#issuecomment-5648165281
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+`22` failed because it landed on a macOS 27 machine and those need https://github.com/NixOS/nixpkgs/pull/562652
