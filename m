@@ -1,39 +1,50 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] esphome-device-builder-frontend: pin to pnpm 11
-Date: Sun, 13 Sep 2026 16:01:11 +0000
-Message-ID: <562930.patch.d9aaae32ee6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] matrix-authentication-service: pin to pnpm 11
+Date: Sun, 13 Sep 2026 16:01:12 +0000
+Message-ID: <562930.patch.159c0f52a335@nixpkgs.nixlore.dev>
 In-Reply-To: <562930@nixpkgs.nixlore.dev>
 References: <562930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562930/commits/d9aaae32ee6b396225e4d5a7a76923ae45a1d172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562930/commits/159c0f52a335715e1f31242e5cdfe23d521cff92
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/es/esphome-device-builder/frontend.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ma/matrix-authentication-service/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/es/esphome-device-builder/frontend.nix b/pkgs/by-name/es/esphome-device-builder/frontend.nix
-index 0c7be1eb61ad..949bbc81bce2 100644
---- a/pkgs/by-name/es/esphome-device-builder/frontend.nix
-+++ b/pkgs/by-name/es/esphome-device-builder/frontend.nix
-@@ -4,12 +4,14 @@
-   nodejs,
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 3e3e5d109555..1030f3947e8a 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -3,7 +3,7 @@
+   rustPlatform,
+   fetchFromGitHub,
    fetchPnpmDeps,
-   pnpmConfigHook,
 -  pnpm,
 +  pnpm_11,
-   pyprojectVersionPatchHook,
-   setuptools,
-   meta,
+   pnpmConfigHook,
+   nodejs,
+   python3,
+@@ -18,7 +18,9 @@
+   buildPackages,
+   nixosTests,
  }:
 -
 +let
 +  pnpm = pnpm_11;
 +in
- buildPythonPackage (finalAttrs: {
-   pname = "esphome-device-builder-frontend";
-   version = "0.1.311";
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+   version = "1.24.0";
+@@ -34,6 +36,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   pnpmDeps = fetchPnpmDeps {
+     inherit (finalAttrs) pname version src;
++    inherit pnpm;
+     fetcherVersion = 4;
+     hash = "sha256-DxEjMhYqZGbnobQ/F0WFXq7qaxSkWDcoZ0kmWJsdxEQ=";
+   };
