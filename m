@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] texlyre: 0.9.0 -> 0.10.1
-Date: Sun, 13 Sep 2026 04:01:43 +0000
-Message-ID: <562760.c5651032544@nixpkgs.nixlore.dev>
-In-Reply-To: <562760@nixpkgs.nixlore.dev>
-References: <562760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.ghostel: 0.52.0 -> 0.53.0
+Date: Sun, 13 Sep 2026 04:01:45 +0000
+Message-ID: <562673.merged.1789272105@nixpkgs.nixlore.dev>
+In-Reply-To: <562673@nixpkgs.nixlore.dev>
+References: <562673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562760#issuecomment-5651032544
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562673
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 2eb9a5de2baa424ad6e9d64a90196e8542e1bbf3.
