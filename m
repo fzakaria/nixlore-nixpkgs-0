@@ -1,39 +1,54 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dynacat: init at 3.0.0
-Date: Sun, 13 Sep 2026 06:00:26 +0000
-Message-ID: <562771.r5189772587@nixpkgs.nixlore.dev>
-In-Reply-To: <562771@nixpkgs.nixlore.dev>
-References: <562771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] brave: 1.94.121 -> 1.95.101
+Date: Sun, 13 Sep 2026 06:05:12 +0000
+Message-ID: <562781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562771#pullrequestreview-5189772587
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562781
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://community.brave.app/t/release-channel-1-95-101/658095
 
-welcome to nixpkgs!
+Version bump.
+Testing on nixos-unstable. Looks good.
 
-reviewed points
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on `x86_64-linux`, `aarch64-linux`
-- [x] executables tested on `x86_64-linux`
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set (from `buildGoModule`)
-- [x] `meta.maintainers` is set
-- [x] `meta.mainProgram` is set, if applicable.
-- [ ] ~~build time only dependencies are declared in `nativeBuildInputs`~~
-- [x] source is fetched from an official or trusted location
-- [x] source is fetched using the appropriate function
-- [ ] ~~the motives for any special packaging choices are documented~~
-- [x] the list of `phases` is not overridden
-- [ ] ~~when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.~~
-- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
-- [ ] ~~patches that are remotely available are fetched rather than vendored~~
+Also minor change to `passthru.updateScript`. Missed that last update when I touched the update script.
 
-Reviewed-by: sotormd <sotormd@users.noreply.github.com>
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562781
+base-commit: 88ae3822eb8aec31f12a4a1895cb064413511177
