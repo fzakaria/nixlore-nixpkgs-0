@@ -1,17 +1,25 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/installer/tools: use channel tarball by default instead of GitHub
-Date: Sun, 13 Sep 2026 16:07:19 +0000
-Message-ID: <560768.r5191304158@nixpkgs.nixlore.dev>
-In-Reply-To: <560768@nixpkgs.nixlore.dev>
-References: <560768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nav: split sidebar into {guides,reference}
+Date: Sun, 13 Sep 2026 16:09:35 +0000
+Message-ID: <560900.rc4000105623@nixpkgs.nixlore.dev>
+In-Reply-To: <560900.patch.97198b5e5afe@nixpkgs.nixlore.dev>
+References: <560900@nixpkgs.nixlore.dev> <560900.patch.97198b5e5afe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560768#pullrequestreview-5191304158
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560900#discussion_r4000105623
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/nav.json b/doc/nav.json
+> @@ -20,8 +20,8 @@
+>        ]
+>      },
+>      {
+> -      "label": "Using Nixpkgs",
+> -      "id": "part-using",
+> +      "label": "Guides",
+> +      "id": "guides",
 
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Other IDs like `part-interoperability` have the `part-` prefix, I think this is needed here aswell.
