@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oracledb: 4.0.2 -> 26.0.0
-Date: Sun, 13 Sep 2026 08:35:49 +0000
-Message-ID: <562824.c5652249455@nixpkgs.nixlore.dev>
-In-Reply-To: <562824@nixpkgs.nixlore.dev>
-References: <562824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.12.2 -> 1.12.3
+Date: Sun, 13 Sep 2026 08:35:58 +0000
+Message-ID: <562825.c5652250106@nixpkgs.nixlore.dev>
+In-Reply-To: <562825@nixpkgs.nixlore.dev>
+References: <562825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562824#issuecomment-5652249455
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562825#issuecomment-5652250106
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,35 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 562824`
-Commit: `4515390a649bed55b939fd2002861e9409601b85`
+Command: `nixpkgs-review pr 562825`
+Commit: `489c7d636a74ae83d4c3071902a7618322513875`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 16 packages built:
+  :white_check_mark: 24 packages built:
 
-- glitchtip
-- python313Packages.django-autoslug
-- python313Packages.django-modeltranslation
-- python313Packages.django-organizations
-- python313Packages.django-stubs
-- python313Packages.djangorestframework-stubs
-- python313Packages.oracledb
-- python313Packages.pyngo
-- python314Packages.django-autoslug
-- python314Packages.django-modeltranslation
-- python314Packages.django-organizations
-- python314Packages.django-stubs
-- python314Packages.djangorestframework-stubs
-- python314Packages.oracledb
-- python314Packages.pyngo
-- sqlit-tui
+- authentik
+- parsedmarc
+- prowler
+- python313Packages.microsoft-kiota-abstractions
+- python313Packages.microsoft-kiota-authentication-azure
+- python313Packages.microsoft-kiota-http
+- python313Packages.microsoft-kiota-serialization-form
+- python313Packages.microsoft-kiota-serialization-json
+- python313Packages.microsoft-kiota-serialization-multipart
+- python313Packages.microsoft-kiota-serialization-text
+- python313Packages.msgraph-core
+- python313Packages.msgraph-sdk
+- python313Packages.parsedmarc
+- python314Packages.microsoft-kiota-abstractions
+- python314Packages.microsoft-kiota-authentication-azure
+- python314Packages.microsoft-kiota-http
+- python314Packages.microsoft-kiota-serialization-form
+- python314Packages.microsoft-kiota-serialization-json
+- python314Packages.microsoft-kiota-serialization-multipart
+- python314Packages.microsoft-kiota-serialization-text
+- python314Packages.msgraph-core
+- python314Packages.msgraph-sdk
+- python314Packages.parsedmarc
+- scoutsuite
