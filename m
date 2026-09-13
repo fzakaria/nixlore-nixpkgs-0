@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-rpxy: 0.13.2 -> 0.14.0, adopt
-Date: Sun, 13 Sep 2026 12:58:12 +0000
-Message-ID: <561329.c5653418270@nixpkgs.nixlore.dev>
-In-Reply-To: <561329@nixpkgs.nixlore.dev>
-References: <561329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cleanuparr: init at 2.10.12
+Date: Sun, 13 Sep 2026 13:00:58 +0000
+Message-ID: <561246.rc3999689419@nixpkgs.nixlore.dev>
+In-Reply-To: <561246.rc3999459712@nixpkgs.nixlore.dev>
+References: <561246@nixpkgs.nixlore.dev> <561246.rc3999459712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561329#issuecomment-5653418270
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561246#discussion_r3999689419
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/cl/cleanuparr/transmission-api-rpc.nix b/pkgs/by-name/cl/cleanuparr/transmission-api-rpc.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  dontPublish = true;
+> +  packNupkg = true;
+> +
+> +  meta = {
+> +    description = "Transmission RPC client library (Cleanuparr fork), packed for use as a local NuGet dependency";
+> +    homepage = "https://github.com/Cleanuparr/Transmission.API.RPC";
+> +    license = lib.licenses.free;
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3320
+Oh whoops! Thanks for the catch on that
