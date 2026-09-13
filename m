@@ -1,75 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/39] dart: enable strictDeps, enable structuredAttrs
-Date: Sun, 13 Sep 2026 16:10:23 +0000
-Message-ID: <562933.patch.82ba606e558e@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/39] dart-source: enable strictDeps, enable structuredAttrs
+Date: Sun, 13 Sep 2026 16:10:24 +0000
+Message-ID: <562933.patch.e85db6edf8c2@nixpkgs.nixlore.dev>
 In-Reply-To: <562933@nixpkgs.nixlore.dev>
 References: <562933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933/commits/82ba606e558e83af5280a97e0f82a3de642d3a32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933/commits/e85db6edf8c2368673bd6feb5efd3b4a46e6df14
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/dart/default.nix | 27 +++++++++++++++------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/dart/source/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/compilers/dart/default.nix b/pkgs/development/compilers/dart/default.nix
-index 4df193283938..a410c23a2de2 100644
---- a/pkgs/development/compilers/dart/default.nix
-+++ b/pkgs/development/compilers/dart/default.nix
-@@ -40,6 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/compilers/dart/source/default.nix b/pkgs/development/compilers/dart/source/default.nix
+index fe1cbb1acd83..d5381d48abc7 100644
+--- a/pkgs/development/compilers/dart/source/default.nix
++++ b/pkgs/development/compilers/dart/source/default.nix
+@@ -62,6 +62,8 @@ let
+       writableTmpDirAsHomeHook
+     ];
  
-   nativeBuildInputs = [ unzip ];
- 
-+  strictDeps = true;
++    strictDeps = true;
 +
-   installPhase = ''
-     runHook preInstall
- 
-@@ -64,18 +66,27 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
- 
-+  __structuredAttrs = true;
+     env = {
+       NIX_SSL_CERT_FILE = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+       GIT_SSL_CAINFO = "${cacert}/etc/ssl/certs/ca-bundle.crt";
+@@ -117,6 +119,8 @@ let
+       find . -name "*.pyc" -delete
+       cp --recursive sdk $out
+     '';
 +
-   passthru = {
-     fetchGitHashesScript = ./fetch-git-hashes.py;
-     updateScript = ./update.sh;
-     tests = {
--      testCreate = runCommand "dart-test-create" { nativeBuildInputs = [ finalAttrs.finalPackage ]; } ''
--        PROJECTNAME="dart_test_project"
--        dart create --no-pub $PROJECTNAME
-+      testCreate =
-+        runCommand "dart-test-create"
-+          {
-+            nativeBuildInputs = [ finalAttrs.finalPackage ];
-+            strictDeps = true;
-+            __structuredAttrs = true;
-+          }
-+          ''
-+            PROJECTNAME="dart_test_project"
-+            dart create --no-pub $PROJECTNAME
- 
--        [[ -d $PROJECTNAME ]]
--        [[ -f $PROJECTNAME/bin/$PROJECTNAME.dart ]]
--        touch $out
--      '';
-+            [[ -d $PROJECTNAME ]]
-+            [[ -f $PROJECTNAME/bin/$PROJECTNAME.dart ]]
-+            touch $out
-+          '';
- 
-       testCompile =
-         runCommand "dart-test-compile"
-@@ -87,6 +98,8 @@ stdenv.mkDerivation (finalAttrs: {
-               cctools
-               darwin.sigtool
-             ];
-+            strictDeps = true;
-+            __structuredAttrs = true;
-           }
-           ''
-             HELLO_MESSAGE="Hello, world!"
++    __structuredAttrs = true;
+   });
+ in
+ dart-bin.overrideAttrs (oldAttrs: {
