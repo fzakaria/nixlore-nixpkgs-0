@@ -1,26 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ceph: add riscv64-linux support
-Date: Sun, 13 Sep 2026 09:41:26 +0000
-Message-ID: <560645.rc3999300036@nixpkgs.nixlore.dev>
-In-Reply-To: <560645@nixpkgs.nixlore.dev>
-References: <560645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.25.0 -> 8.26.0
+Date: Sun, 13 Sep 2026 09:43:18 +0000
+Message-ID: <561024.merged.1789292598@nixpkgs.nixlore.dev>
+In-Reply-To: <561024@nixpkgs.nixlore.dev>
+References: <561024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#discussion_r3999300036
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561024
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -64,7 +64,10 @@
->    icu,
->  
->    # JIT
-> -  jitSupport ? stdenv.hostPlatform.canExecute stdenv.buildPlatform,
-> +  jitSupport ? (
-> +    # LLVM JIT crashes the backend on riscv64 (26/230 regress tests fail)
-
-The PostgreSQL build farm has 5 animals running on riscv64: https://buildfarm.postgresql.org/cgi-bin/show_status.pl - unfortunately, none of them has JIT enabled.
-
-Can you provide more information about the errors you are receiving?
+Merged into master as eb43418e1a2504497022146f21b6753d590433b6.
