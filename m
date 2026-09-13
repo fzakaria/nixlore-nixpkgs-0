@@ -1,27 +1,15 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.57 -> 0.1.58
-Date: Sun, 13 Sep 2026 13:30:55 +0000
-Message-ID: <562887.c5653583603@nixpkgs.nixlore.dev>
-In-Reply-To: <562887@nixpkgs.nixlore.dev>
-References: <562887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyworld: 0.3.5 -> 0.3.6 (fix build), modernize
+Date: Sun, 13 Sep 2026 13:31:03 +0000
+Message-ID: <562872.merged.1789306263@nixpkgs.nixlore.dev>
+In-Reply-To: <562872@nixpkgs.nixlore.dev>
+References: <562872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562887#issuecomment-5653583603
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562872
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 562887`
-Commit: `6dab179cc3b1c2ccd7fb4bfccec95f61cce51603`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pgdog
+Merged into master as 645de4f748e5b45e9d702c6341a678ddf8f475c0.
