@@ -1,45 +1,24 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] celf: fix build error
-Date: Sun, 13 Sep 2026 09:43:40 +0000
-Message-ID: <562834.c5652512917@nixpkgs.nixlore.dev>
-In-Reply-To: <562834@nixpkgs.nixlore.dev>
-References: <562834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] signal-desktop: 8.25.0 -> 8.26.0
+Date: Sun, 13 Sep 2026 09:43:47 +0000
+Message-ID: <562840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562834#issuecomment-5652512917
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562840
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #561024.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 562834`
-Commit: [`33e388e8bfc2ff1b3fc746cd9ffe32fb90cb70bf`](https://github.com/NixOS/nixpkgs/commit/33e388e8bfc2ff1b3fc746cd9ffe32fb90cb70bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33e388e8bfc2ff1b3fc746cd9ffe32fb90cb70bf..pull/562834/head))
-Merge: [`66790d1133c21e026f53c1a7ad60e4088a329336`](https://github.com/NixOS/nixpkgs/commit/66790d1133c21e026f53c1a7ad60e4088a329336)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34749937523/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- celf
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- celf
+GitHub: https://github.com/NixOS/nixpkgs/pull/562840
+base-commit: 0dc9dcdf256a0f4a992f251bad5e95e8a91731cc
