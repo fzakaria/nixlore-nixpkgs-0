@@ -1,27 +1,27 @@
-From: "Cameo007" <Cameo007@users.noreply.github.com>
+From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] andcli: 2.9.0 -> 2.9.1
-Date: Sun, 13 Sep 2026 15:19:09 +0000
-Message-ID: <562886.c5654151327@nixpkgs.nixlore.dev>
-In-Reply-To: <562886@nixpkgs.nixlore.dev>
-References: <562886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/renderdoc: Init module
+Date: Sun, 13 Sep 2026 15:21:43 +0000
+Message-ID: <562582.rc3999993706@nixpkgs.nixlore.dev>
+In-Reply-To: <562582.rc3999589475@nixpkgs.nixlore.dev>
+References: <562582@nixpkgs.nixlore.dev> <562582.rc3999589475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562886#issuecomment-5654151327
-X-GitHub-Login: Cameo007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582#discussion_r3999993706
+X-GitHub-Login: ShyAssassin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/renderdoc.nix b/nixos/modules/programs/renderdoc.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
+> +
+> +    environment.etc = lib.mkIf (cfg.installVulkanLayer && cfg.package != null) (
+> +      lib.mapAttrs' (
+> +        name: _: lib.nameValuePair "vulkan/implicit_layer.d/${name}" { source = "${layerDir}/${name}"; }
+> +      ) (builtins.readDir layerDir)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 562886`
-Commit: `07f4b5c46883563c89d86c2a3aa370214ce9f81e`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- andcli
+I am a bit weary of symlinking the entire dir incase other modules want to also register their own vulkan layers
