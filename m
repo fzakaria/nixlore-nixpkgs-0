@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] giflib: fix cross compilation from Darwin
-Date: Sun, 13 Sep 2026 01:35:03 +0000
-Message-ID: <556267.merged.1789263303@nixpkgs.nixlore.dev>
-In-Reply-To: <556267@nixpkgs.nixlore.dev>
-References: <556267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cine: 1.8.2 -> 1.8.4
+Date: Sun, 13 Sep 2026 03:01:49 +0000
+Message-ID: <556122.c5650518670@nixpkgs.nixlore.dev>
+In-Reply-To: <556122@nixpkgs.nixlore.dev>
+References: <556122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556267
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556122#issuecomment-5650518670
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 114c075e9b52c1ce8d81b4ac26bdb295c256727b.
+@NixOS/nixpkgs-merge-bot merge
