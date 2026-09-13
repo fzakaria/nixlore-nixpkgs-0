@@ -1,39 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioghost: 0.4.26 -> 0.4.27
-Date: Sun, 13 Sep 2026 11:09:47 +0000
-Message-ID: <562857.patch.003c2a2b1b0e@nixpkgs.nixlore.dev>
-In-Reply-To: <562857@nixpkgs.nixlore.dev>
-References: <562857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] convos: fix build error
+Date: Sun, 13 Sep 2026 11:11:21 +0000
+Message-ID: <562856.c5652901575@nixpkgs.nixlore.dev>
+In-Reply-To: <562856@nixpkgs.nixlore.dev>
+References: <562856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562857/commits/003c2a2b1b0ea6251e5dbe48e8b9044fb0b8563a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562856#issuecomment-5652901575
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioghost/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aioghost/default.nix b/pkgs/development/python-modules/aioghost/default.nix
-index 095c126d5c1c..d259488ee515 100644
---- a/pkgs/development/python-modules/aioghost/default.nix
-+++ b/pkgs/development/python-modules/aioghost/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioghost";
--  version = "0.4.26";
-+  version = "0.4.27";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TryGhost";
-     repo = "aioghost";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y3Dy+Gtb1u2x286bxScMYVn4D1B0TBCltD8ddeziYic=";
-+    hash = "sha256-3VWHsdFEEVRTSM9R/95xqPcWRNH1MYF+PI9p/tNDPLE=";
-   };
- 
-   build-system = [ hatchling ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562856`
+Commit: [`4116932a37fae983cc9956c5aac4883bea748cc1`](https://github.com/NixOS/nixpkgs/commit/4116932a37fae983cc9956c5aac4883bea748cc1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4116932a37fae983cc9956c5aac4883bea748cc1..pull/562856/head))
+Merge: [`db114bd3187d0c60c0e200d62e9b6f6ed4facc55`](https://github.com/NixOS/nixpkgs/commit/db114bd3187d0c60c0e200d62e9b6f6ed4facc55)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34753521189/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- convos
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- convos
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- convos
