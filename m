@@ -1,27 +1,30 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: fix runtime crashes
-Date: Sun, 13 Sep 2026 19:39:15 +0000
-Message-ID: <562609.rc4000656715@nixpkgs.nixlore.dev>
-In-Reply-To: <562609.patch.9285cdf07290@nixpkgs.nixlore.dev>
-References: <562609@nixpkgs.nixlore.dev> <562609.patch.9285cdf07290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 4.12.2 -> 4.13.0
+Date: Sun, 13 Sep 2026 19:41:27 +0000
+Message-ID: <562962.c5655635785@nixpkgs.nixlore.dev>
+In-Reply-To: <562962@nixpkgs.nixlore.dev>
+References: <562962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562609#discussion_r4000656715
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562962#issuecomment-5655635785
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/canon-cups-ufr2/package.nix b/pkgs/by-name/ca/canon-cups-ufr2/package.nix
-> @@ -101,117 +102,202 @@ let
-> [...]
-> +          --set NIX_REDIRECTS /usr/share/cnpkbidir=$out/share/cnpkbidir
->  
-> -    (
-> -      cd $out/bin
-> -      patchelf --set-interpreter "$(cat ${ld64})" --set-rpath "${lib.makeLibraryPath buildInputs}:${lib.getLib stdenv.cc.cc}/lib:${stdenv.cc.libc}/lib" cnsetuputil2 cnpdfdrv
-> -      patchelf --set-interpreter "$(cat ${ld64})" --set-rpath "${lib.makeLibraryPath buildInputs}:${lib.getLib stdenv.cc.cc}/lib:${stdenv.cc.libc}/lib:$out/lib" cnpkbidir cnrsdrvufr2 cnpkmoduleufr2r cnjbigufr2
->  
-> -      wrapProgram $out/bin/cnrsdrvufr2 \
+@wilhelmines wants to merge this PR.
 
-Why did you remove the wrapping of cnrsdrvufr2?
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: wilhelmines is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: wilhelmines is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
