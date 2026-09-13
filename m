@@ -1,44 +1,39 @@
 From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dynacat: init at 3.0.0
-Date: Sun, 13 Sep 2026 05:59:55 +0000
-Message-ID: <562771.c5651524908@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 06:00:26 +0000
+Message-ID: <562771.r5189772587@nixpkgs.nixlore.dev>
 In-Reply-To: <562771@nixpkgs.nixlore.dev>
 References: <562771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562771#issuecomment-5651524908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562771#pullrequestreview-5189772587
 X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#562771](https://github.com/NixOS/nixpkgs/pull/562771)
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+welcome to nixpkgs!
 
-Command: `nixpkgs-review pr 562771`
-Commit: [`7164c9359dd5854e7d75188ce19e7cc8f7aca662`](https://github.com/NixOS/nixpkgs/commit/7164c9359dd5854e7d75188ce19e7cc8f7aca662) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7164c9359dd5854e7d75188ce19e7cc8f7aca662..pull/562771/head))
-Merge: [`f679433225afbe72bf6ae1d7b9b3f38ae737afb8`](https://github.com/NixOS/nixpkgs/commit/f679433225afbe72bf6ae1d7b9b3f38ae737afb8)
+reviewed points
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`, `aarch64-linux`
+- [x] executables tested on `x86_64-linux`
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set (from `buildGoModule`)
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [ ] ~~build time only dependencies are declared in `nativeBuildInputs`~~
+- [x] source is fetched from an official or trusted location
+- [x] source is fetched using the appropriate function
+- [ ] ~~the motives for any special packaging choices are documented~~
+- [x] the list of `phases` is not overridden
+- [ ] ~~when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.~~
+- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
+- [ ] ~~patches that are remotely available are fetched rather than vendored~~
 
-Logs: https://github.com/sotormd/nixpkgs-review-gha/actions/runs/34741169623/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dynacat
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- dynacat
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- dynacat
+Reviewed-by: sotormd <sotormd@users.noreply.github.com>
