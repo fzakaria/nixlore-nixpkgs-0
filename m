@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "randoneering" <randoneering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Hexyl: install man page & shell completions
-Date: Sat, 12 Sep 2026 20:49:39 +0000
-Message-ID: <553097.merged.1789246179@nixpkgs.nixlore.dev>
-In-Reply-To: <553097@nixpkgs.nixlore.dev>
-References: <553097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neon-cli: init at 9.13.0
+Date: Sun, 13 Sep 2026 01:15:00 +0000
+Message-ID: <553137.c5649888859@nixpkgs.nixlore.dev>
+In-Reply-To: <553137@nixpkgs.nixlore.dev>
+References: <553137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553097
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#issuecomment-5649888859
+X-GitHub-Login: randoneering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3725a993ff21896ed1f485b9f01f1609ec275df.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553137`
+Commit: `98bc759d172edf871d273ab68c65582ad01430ba`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neon-cli
