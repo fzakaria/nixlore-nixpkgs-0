@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.hatasmota: 0.10.1 -> 0.10.2
-Date: Sun, 13 Sep 2026 16:26:52 +0000
-Message-ID: <562545.r5191347380@nixpkgs.nixlore.dev>
-In-Reply-To: <562545@nixpkgs.nixlore.dev>
-References: <562545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bully: adjust license
+Date: Sun, 13 Sep 2026 16:29:55 +0000
+Message-ID: <562541.merged.1789316995@nixpkgs.nixlore.dev>
+In-Reply-To: <562541@nixpkgs.nixlore.dev>
+References: <562541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562545#pullrequestreview-5191347380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562541
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as bf62d8b571c7ad3c61f4c2d1df0de7d21f938ea0.
