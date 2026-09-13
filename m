@@ -1,33 +1,19 @@
 From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc/nav: split sidebar into {guides,reference}
-Date: Sun, 13 Sep 2026 16:19:02 +0000
-Message-ID: <560900.rc4000127353@nixpkgs.nixlore.dev>
-In-Reply-To: <560900.patch.97198b5e5afe@nixpkgs.nixlore.dev>
-References: <560900@nixpkgs.nixlore.dev> <560900.patch.97198b5e5afe@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 16:20:30 +0000
+Message-ID: <560900.r5191308827@nixpkgs.nixlore.dev>
+In-Reply-To: <560900@nixpkgs.nixlore.dev>
+References: <560900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560900#discussion_r4000127353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560900#pullrequestreview-5191308827
 X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/nav.json b/doc/nav.json
-> @@ -40,668 +40,662 @@
-> [...]
-> +          "file": "module-system/module-system.chapter.md"
->          }
->        ]
->      },
->      {
-> -      "label": "Languages and frameworks",
-> -      "id": "chap-language-support",
-> +      "label": "Contributing to Nixpkgs",
+Changes requested.
 
-Most of this section as moved to with https://github.com/NixOS/nixpkgs/pull/245243.
+The diff really is a mess to read, used jq to scroll through it. Good work thanks @hsjobeki!
 
-I'd propose to drop the whole "Contributing to Nixpkgs" tree here for now, since most of it was moved to `pkgs/README.md` anyway.
-
-Can add it back later, maybe in a rephrased and/or lighter way.
-
-I'd like a more general Contributing guide, not nixpkgs specific (this is about the part's title).
+Can you resolve the comments about the IDs? The other two (about Reference wording and if/how to include Contributing section) are not too important.
