@@ -1,15 +1,25 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/prometheus-exporters: Fix ping
-Date: Sun, 13 Sep 2026 17:54:26 +0000
-Message-ID: <558164.merged.1789322066@nixpkgs.nixlore.dev>
-In-Reply-To: <558164@nixpkgs.nixlore.dev>
-References: <558164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elm-land: patch for elm 0.19.2
+Date: Sun, 13 Sep 2026 22:33:24 +0000
+Message-ID: <558151.rc4001113156@nixpkgs.nixlore.dev>
+In-Reply-To: <558151.patch.c14aecc212b4@nixpkgs.nixlore.dev>
+References: <558151@nixpkgs.nixlore.dev> <558151.patch.c14aecc212b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558164
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558151#discussion_r4001113156
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09250e38b593537b1725c94ba049711dee12a1eb.
+> diff --git a/pkgs/by-name/el/elm-land/package.nix b/pkgs/by-name/el/elm-land/package.nix
+> @@ -37,6 +44,15 @@ buildNpmPackage rec {
+>        ln -sf ${lib.getExe elmPackages.elm} node_modules/.bin/elm
+>      '';
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      # TODO change to elm-land/elm-land once discord PR pre-flight process is complete
+> +      url = "https://github.com/jerith666/elm-land/commit/f37535cd054323e3d05e0ff10bd1356f7a3ccd92.patch";
+
+Maybe vendor this patch instead of using own fork/open PR as per https://github.com/NixOS/nixpkgs/issues/476406?
