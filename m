@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dynacat: init at 3.0.0
-Date: Sun, 13 Sep 2026 13:41:32 +0000
-Message-ID: <562771.c5653636655@nixpkgs.nixlore.dev>
-In-Reply-To: <562771@nixpkgs.nixlore.dev>
-References: <562771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-inventory: 2.6.0 -> 2.6.1
+Date: Sun, 13 Sep 2026 13:42:12 +0000
+Message-ID: <562881.r5190911468@nixpkgs.nixlore.dev>
+In-Reply-To: <562881@nixpkgs.nixlore.dev>
+References: <562881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562771#issuecomment-5653636655
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562881#pullrequestreview-5190911468
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3322
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
