@@ -1,34 +1,33 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: use top-level callPackage
-Date: Sun, 13 Sep 2026 16:54:02 +0000
-Message-ID: <560929.c5654672588@nixpkgs.nixlore.dev>
-In-Reply-To: <560929@nixpkgs.nixlore.dev>
-References: <560929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nav: split sidebar into {guides,reference}
+Date: Sun, 13 Sep 2026 16:59:30 +0000
+Message-ID: <560900.rc4000225905@nixpkgs.nixlore.dev>
+In-Reply-To: <560900.rc4000127353@nixpkgs.nixlore.dev>
+References: <560900@nixpkgs.nixlore.dev> <560900.rc4000127353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560929#issuecomment-5654672588
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560900#discussion_r4000225905
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/doc/nav.json b/doc/nav.json
+> @@ -40,668 +40,662 @@
+> [...]
+> +          "file": "module-system/module-system.chapter.md"
+>          }
+>        ]
+>      },
+>      {
+> -      "label": "Languages and frameworks",
+> -      "id": "chap-language-support",
+> +      "label": "Contributing to Nixpkgs",
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+We might need another migration here. Removing it, also removes the URIs leading to dead links.
 
-Command: `nixpkgs-review pr 560929`
-Commit: [`358b0616ca9d208f93000ae7eaec66b09e19aee0`](https://github.com/NixOS/nixpkgs/commit/358b0616ca9d208f93000ae7eaec66b09e19aee0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/358b0616ca9d208f93000ae7eaec66b09e19aee0..pull/560929/head))
-Merge: [`f56e8c74b48ef080157145de2266b482b4b2e1c7`](https://github.com/NixOS/nixpkgs/commit/f56e8c74b48ef080157145de2266b482b4b2e1c7)
-
-Triggered by @wegank (9713184)
-Logs: https://github.com/wegank/nixpkgs-review-gha/actions/runs/34769872197/attempts/1
-
-
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
+The current form is not ideal. Having empty headings for the purpose of a tombstoned contributing section.
+For the legacy compatibility i would like to resolve this in a future PR like this:
+- Bullet list with the old, but invisible anchors.
+- Each bullet point says where the content lives now.
+- A new contributing guide itself should be rendered somehow - but thats a seperate story.
