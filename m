@@ -1,15 +1,15 @@
-From: "RungChungo" <RungChungo@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bolt-launcher: patch to allow nixpkgs-update
-Date: Sat, 12 Sep 2026 19:53:23 +0000
-Message-ID: <554527.c5648297398@nixpkgs.nixlore.dev>
-In-Reply-To: <554527@nixpkgs.nixlore.dev>
-References: <554527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] modemmanager: replace systemd dependency with systemdLibs
+Date: Sun, 13 Sep 2026 15:02:40 +0000
+Message-ID: <554460.merged.1789311760@nixpkgs.nixlore.dev>
+In-Reply-To: <554460@nixpkgs.nixlore.dev>
+References: <554460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554527#issuecomment-5648297398
-X-GitHub-Login: RungChungo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554460
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR is a small change to expose the src of the wrapped software to r-ryantm since the update script fails on it.
+Merged into staging as f8841a29254ea5135db67c4e942e4c455fae5231.
