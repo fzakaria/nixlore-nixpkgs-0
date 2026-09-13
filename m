@@ -1,27 +1,28 @@
 From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cleanuparr: init at 2.10.12
-Date: Sun, 13 Sep 2026 13:00:58 +0000
-Message-ID: <561246.rc3999689419@nixpkgs.nixlore.dev>
-In-Reply-To: <561246.rc3999459712@nixpkgs.nixlore.dev>
-References: <561246@nixpkgs.nixlore.dev> <561246.rc3999459712@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 13:11:16 +0000
+Message-ID: <561246.rc3999708762@nixpkgs.nixlore.dev>
+In-Reply-To: <561246.rc3999459791@nixpkgs.nixlore.dev>
+References: <561246@nixpkgs.nixlore.dev> <561246.rc3999459791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561246#discussion_r3999689419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561246#discussion_r3999708762
 X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cl/cleanuparr/transmission-api-rpc.nix b/pkgs/by-name/cl/cleanuparr/transmission-api-rpc.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/by-name/cl/cleanuparr/package.nix b/pkgs/by-name/cl/cleanuparr/package.nix
+> @@ -0,0 +1,85 @@
 > [...]
 > +
-> +  dontPublish = true;
-> +  packNupkg = true;
-> +
 > +  meta = {
-> +    description = "Transmission RPC client library (Cleanuparr fork), packed for use as a local NuGet dependency";
-> +    homepage = "https://github.com/Cleanuparr/Transmission.API.RPC";
-> +    license = lib.licenses.free;
+> +    description = "Advanced download manager for the Servarr ecosystem";
+> +    homepage = "https://github.com/Cleanuparr/Cleanuparr";
+> +    changelog = "https://github.com/Cleanuparr/Cleanuparr/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ mistyttm ];
+> +    mainProgram = "cleanuparr";
 
-Oh whoops! Thanks for the catch on that
+this has to be the same case as the program output in bin/
+in this case it's `cleanuparr`
