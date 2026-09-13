@@ -1,19 +1,53 @@
-From: "trustytrojan" <trustytrojan@users.noreply.github.com>
+From: "jackboykin" <jackboykin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: add `aarch64-linux` to platforms
-Date: Sun, 13 Sep 2026 22:37:07 +0000
-Message-ID: <562931.r5192540270@nixpkgs.nixlore.dev>
-In-Reply-To: <562931@nixpkgs.nixlore.dev>
-References: <562931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linux_testing: 7.3-rc2 -> 7.3-rc3
+Date: Sun, 13 Sep 2026 22:37:50 +0000
+Message-ID: <563024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562931#pullrequestreview-5192540270
-X-GitHub-Login: trustytrojan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563024
+X-GitHub-Login: jackboykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+bump linux_testing to 7.3-rc3 and enable `AMD_PMF_UTIL_SUPPORT` in common-config.
 
-This works on my Lenovo Yoga Slim 7x (Snapdragon X Elite) laptop, no issues at all.
+The enabling of this option was intended for the first 7.3-rc1 commit (#558246) but deferred because of a link-time build failure; now fixed upstream in 7.3-rc3.
 
-Reviewed-by: trustytrojan <trustytrojan@users.noreply.github.com>
+The bump commit comes first because otherwise 7.3-rc2 would fail to build on the config commit.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563024
+base-commit: 3b4a27936e9b5255cb213bb257ef4ebc57968d44
