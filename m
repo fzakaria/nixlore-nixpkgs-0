@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Sun, 13 Sep 2026 13:19:04 +0000
-Message-ID: <557896.c5653525759@nixpkgs.nixlore.dev>
-In-Reply-To: <557896@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: Fix build of BPF stuff on powerpc64-linux
+Date: Sun, 13 Sep 2026 17:48:01 +0000
+Message-ID: <557570.c5654982446@nixpkgs.nixlore.dev>
+In-Reply-To: <557570@nixpkgs.nixlore.dev>
+References: <557570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#issuecomment-5653525759
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557570#issuecomment-5654982446
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest push does two things:
-1. It rebases on staging as of this morning; and
-2. It removes unnecessary imports that were added to the Swift compiler driver patch for `PATH`. This change will allow the patch to apply cleanly to Swift compiler driver 6.3.3.
+Yup, still fine with me.
