@@ -1,51 +1,49 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "PassiveLemon" <lemonl3mn@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wivrn: 26.6.2 -> 26.9
-Date: Sun, 13 Sep 2026 20:20:43 +0000
-Message-ID: <563003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wivrn: 26.6.2 -> 26.9
+Date: Sun, 13 Sep 2026 20:20:44 +0000
+Message-ID: <563003.patch.7de57366e16e@nixpkgs.nixlore.dev>
+In-Reply-To: <563003@nixpkgs.nixlore.dev>
+References: <563003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563003/commits/7de57366e16edcf1cb8e589d875aedfe36f96353
 X-GitHub-Login: PassiveLemon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped WiVRn and Monado source versions
-
-Fixes https://github.com/NixOS/nixpkgs/issues/562762
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563003
-base-commit: dfea34985cfa2f1c1415ecd8ea40605f7bb2aaa5
+ pkgs/by-name/wi/wivrn/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wi/wivrn/package.nix b/pkgs/by-name/wi/wivrn/package.nix
+index b981a1edcdef..0f55094852da 100644
+--- a/pkgs/by-name/wi/wivrn/package.nix
++++ b/pkgs/by-name/wi/wivrn/package.nix
+@@ -56,13 +56,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "wivrn";
+-  version = "26.6.2";
++  version = "26.9";
+ 
+   src = fetchFromGitHub {
+     owner = "wivrn";
+     repo = "wivrn";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-5e0XeP5DCdVrSQeDgNuCZP5McRbwybnpKuJw9cxHNPI=";
++    hash = "sha256-/kXgbku/4EeYY5YTwtY71csgxOP8bRACLqOvKXolg5g=";
+   };
+ 
+   monado = applyPatches {
+@@ -70,8 +70,8 @@ stdenv.mkDerivation (finalAttrs: {
+       domain = "gitlab.freedesktop.org";
+       owner = "monado";
+       repo = "monado";
+-      rev = "1b526bb3a0ff326ecd05af4c2c541407f53c6d4b";
+-      hash = "sha256-SzuCQ1uX15vFGwGt3gswlVF2Su8sIND4R3tsTJ4T1LY=";
++      rev = "f037264d23e2472a444a157370647fcd601ed81b";
++      hash = "sha256-exHbecudAy57szL7kut7/fBYCoekEs3riZzhMtFWS/c=";
+     };
+ 
+     postPatch = ''
