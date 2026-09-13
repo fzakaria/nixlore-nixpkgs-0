@@ -1,24 +1,36 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-nixos-26.05] nixos/installer/tools: use channel tarball by default instead of GitHub
-Date: Sun, 13 Sep 2026 16:14:02 +0000
-Message-ID: <562935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/installer/tools: use channel tarball by default instead of GitHub
+Date: Sun, 13 Sep 2026 16:14:03 +0000
+Message-ID: <562935.patch.eea794fc58e9@nixpkgs.nixlore.dev>
+In-Reply-To: <562935@nixpkgs.nixlore.dev>
+References: <562935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562935/commits/eea794fc58e9334da3c6fa374257db58a290c1ff
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-nixos-26.05`, triggered by a label in #560768.
+The project-hosted channel tarballs have several benefits, including
+better compression, non-reliance on GitHub, and an included command-not-found
+database helpful for new users. Switch to the better default.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 12287d7ab504fd3a0bd9411888276e37bb3914a2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562935
-base-commit: 7f57216fa69ff39a7c771389f69d19a6fc1479ff
+ nixos/modules/installer/tools/tools.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
+index fb1f5612ad25..d0885bc9046c 100644
+--- a/nixos/modules/installer/tools/tools.nix
++++ b/nixos/modules/installer/tools/tools.nix
+@@ -79,7 +79,7 @@ let
+         # If you prefer a stable release instead, you can change the word unstable to the latest number shown here: https://nixos.org/download
+         # i.e. nixos-24.11
+         # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
+-        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
++        nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
+       };
+       outputs = inputs\@{ self, nixpkgs, ... }: {
+         # NOTE: '${options.networking.hostName.default}' is the default hostname
