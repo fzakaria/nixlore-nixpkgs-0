@@ -1,114 +1,62 @@
-From: "Alp" <67732998+alpblkba@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notonoto: fix builds with newer fonttools
-Date: Sun, 13 Sep 2026 21:59:26 +0000
-Message-ID: <563015.patch.d67f3320fdbd@nixpkgs.nixlore.dev>
-In-Reply-To: <563015@nixpkgs.nixlore.dev>
-References: <563015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_23: 23.1.0 -> 23.1.2
+Date: Sun, 13 Sep 2026 22:07:46 +0000
+Message-ID: <563016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563015/commits/d67f3320fdbd97864e277f07d1729c0fc3a2129f
-X-GitHub-Login: alpblkba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563016
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: ChatGPT (GPT-5.6 Sol)
----
- pkgs/by-name/no/notonoto-35/package.nix         | 4 ++++
- pkgs/by-name/no/notonoto-console/package.nix    | 4 ++++
- pkgs/by-name/no/notonoto-hs-35/package.nix      | 4 ++++
- pkgs/by-name/no/notonoto-hs-console/package.nix | 4 ++++
- pkgs/by-name/no/notonoto-hs/package.nix         | 4 ++++
- pkgs/by-name/no/notonoto/package.nix            | 4 ++++
- 6 files changed, 24 insertions(+)
+https://discourse.llvm.org/t/llvm-23-1-1-released/91760
+https://discourse.llvm.org/t/lvm-23-1-2-released/91895
 
-diff --git a/pkgs/by-name/no/notonoto-35/package.nix b/pkgs/by-name/no/notonoto-35/package.nix
-index 6afc7772cca9..b0ac41a8dddd 100644
---- a/pkgs/by-name/no/notonoto-35/package.nix
-+++ b/pkgs/by-name/no/notonoto-35/package.nix
-@@ -30,6 +30,10 @@ stdenvNoCC.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace fonttools_script.py \
-       --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
-+    # fontTools now preserves cmap format 14 during merging; avoid appending it twice.
-+    substituteInPlace fonttools_script.py \
-+      --replace-fail 'target_cmap.append(source_cmap_format_14)' \
-+        'if target_cmap.find("cmap_format_14") is None: target_cmap.append(source_cmap_format_14)'
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/no/notonoto-console/package.nix b/pkgs/by-name/no/notonoto-console/package.nix
-index af1ea65fa978..21ff25d4c894 100644
---- a/pkgs/by-name/no/notonoto-console/package.nix
-+++ b/pkgs/by-name/no/notonoto-console/package.nix
-@@ -30,6 +30,10 @@ stdenvNoCC.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace fonttools_script.py \
-       --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
-+    # fontTools now preserves cmap format 14 during merging; avoid appending it twice.
-+    substituteInPlace fonttools_script.py \
-+      --replace-fail 'target_cmap.append(source_cmap_format_14)' \
-+        'if target_cmap.find("cmap_format_14") is None: target_cmap.append(source_cmap_format_14)'
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/no/notonoto-hs-35/package.nix b/pkgs/by-name/no/notonoto-hs-35/package.nix
-index 8c1075613ace..679f416bde49 100644
---- a/pkgs/by-name/no/notonoto-hs-35/package.nix
-+++ b/pkgs/by-name/no/notonoto-hs-35/package.nix
-@@ -30,6 +30,10 @@ stdenvNoCC.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace fonttools_script.py \
-       --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
-+    # fontTools now preserves cmap format 14 during merging; avoid appending it twice.
-+    substituteInPlace fonttools_script.py \
-+      --replace-fail 'target_cmap.append(source_cmap_format_14)' \
-+        'if target_cmap.find("cmap_format_14") is None: target_cmap.append(source_cmap_format_14)'
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/no/notonoto-hs-console/package.nix b/pkgs/by-name/no/notonoto-hs-console/package.nix
-index 0d43b7764482..bf6971df8b72 100644
---- a/pkgs/by-name/no/notonoto-hs-console/package.nix
-+++ b/pkgs/by-name/no/notonoto-hs-console/package.nix
-@@ -30,6 +30,10 @@ stdenvNoCC.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace fonttools_script.py \
-       --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
-+    # fontTools now preserves cmap format 14 during merging; avoid appending it twice.
-+    substituteInPlace fonttools_script.py \
-+      --replace-fail 'target_cmap.append(source_cmap_format_14)' \
-+        'if target_cmap.find("cmap_format_14") is None: target_cmap.append(source_cmap_format_14)'
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/no/notonoto-hs/package.nix b/pkgs/by-name/no/notonoto-hs/package.nix
-index eb680d2da876..a6e5ed90ed58 100644
---- a/pkgs/by-name/no/notonoto-hs/package.nix
-+++ b/pkgs/by-name/no/notonoto-hs/package.nix
-@@ -30,6 +30,10 @@ stdenvNoCC.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace fonttools_script.py \
-       --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
-+    # fontTools now preserves cmap format 14 during merging; avoid appending it twice.
-+    substituteInPlace fonttools_script.py \
-+      --replace-fail 'target_cmap.append(source_cmap_format_14)' \
-+        'if target_cmap.find("cmap_format_14") is None: target_cmap.append(source_cmap_format_14)'
-   '';
- 
-   nativeBuildInputs = [
-diff --git a/pkgs/by-name/no/notonoto/package.nix b/pkgs/by-name/no/notonoto/package.nix
-index dcc5d175b8bc..42393e76639b 100644
---- a/pkgs/by-name/no/notonoto/package.nix
-+++ b/pkgs/by-name/no/notonoto/package.nix
-@@ -30,6 +30,10 @@ stdenvNoCC.mkDerivation rec {
-   postPatch = ''
-     substituteInPlace fonttools_script.py \
-       --replace-fail 'print("exec hinting", options_)' 'options_.pop("epoch", None)'
-+    # fontTools now preserves cmap format 14 during merging; avoid appending it twice.
-+    substituteInPlace fonttools_script.py \
-+      --replace-fail 'target_cmap.append(source_cmap_format_14)' \
-+        'if target_cmap.find("cmap_format_14") is None: target_cmap.append(source_cmap_format_14)'
-   '';
- 
-   nativeBuildInputs = [
+failures while building `llvmPackages_23` on x86_64-linux:
+- `llvmPackages_23.flang{,-unwrapped,-rt}`: [preexisting](https://hydra.nixos.org/build/345298058), fix at https://github.com/NixOS/nixpkgs/pull/551239
+- `llvmPackages_23.lldb`: [preexisting](https://hydra.nixos.org/build/345298092), fix at https://github.com/NixOS/nixpkgs/pull/560655
+- `llvmPackages_23.clang-manpages`: [preexisting](https://hydra.nixos.org/build/345298008)
+- `llvmPackages_23.lldb-manpages`: [preexisting](https://hydra.nixos.org/build/345298103)
+- `llvmPackages_23.llvm-manpages`: [preexisting](https://hydra.nixos.org/build/345298107)
+- `llvmPackages_23.openmp`: [preexisting](https://hydra.nixos.org/build/345298115)
+
+thus, no regressions are known.
+
+should probably be backported, but #558187 needs to go first
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563016
+base-commit: 342dd6a52d839cec9073cc87145d9f740f25dccc
