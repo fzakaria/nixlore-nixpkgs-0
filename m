@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pure-magic-rs: 0.4.3 -> 0.5.0
-Date: Sun, 13 Sep 2026 08:22:02 +0000
-Message-ID: <562797.c5652187524@nixpkgs.nixlore.dev>
-In-Reply-To: <562797@nixpkgs.nixlore.dev>
-References: <562797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyais: 3.2.2 -> 3.2.3
+Date: Sun, 13 Sep 2026 08:22:05 +0000
+Message-ID: <562798.c5652187733@nixpkgs.nixlore.dev>
+In-Reply-To: <562798@nixpkgs.nixlore.dev>
+References: <562798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562797#issuecomment-5652187524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562798#issuecomment-5652187733
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,20 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 562797`
-Commit: `83d5336e342662287073f0ab7f804d75dafd4c2b`
+Command: `nixpkgs-review pr 562798`
+Commit: `672629a3adc46adbd43499be107b58ebc55292d1`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 9 packages built:
+  :white_check_mark: 2 packages built:
 
-- lacus
-- python313Packages.lacuscore
-- python313Packages.playwrightcapture
-- python313Packages.pure-magic-rs
-- python313Packages.pymisp
-- python314Packages.lacuscore
-- python314Packages.playwrightcapture
-- python314Packages.pure-magic-rs
-- python314Packages.pymisp
+- python313Packages.pyais
+- python314Packages.pyais
