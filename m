@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Pascal Dietrich" <cameo007@mintux.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] andcli: 2.9.0 -> 2.9.1
-Date: Sun, 13 Sep 2026 13:21:19 +0000
-Message-ID: <562886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] andcli: 2.9.0 -> 2.9.1
+Date: Sun, 13 Sep 2026 13:21:20 +0000
+Message-ID: <562886.patch.07f4b5c46883@nixpkgs.nixlore.dev>
+In-Reply-To: <562886@nixpkgs.nixlore.dev>
+References: <562886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562886/commits/07f4b5c46883563c89d86c2a3aa370214ce9f81e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #562434.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9c36642e5fd1520bcf3af27ddcc1563ab9d47427)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562886
-base-commit: 1c1681d337fc8631ec989bfa1ed9b1b48983e85e
+ pkgs/by-name/an/andcli/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/an/andcli/package.nix b/pkgs/by-name/an/andcli/package.nix
+index f0293cc4a704..d56bdee74157 100644
+--- a/pkgs/by-name/an/andcli/package.nix
++++ b/pkgs/by-name/an/andcli/package.nix
+@@ -9,7 +9,7 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "andcli";
+-  version = "2.9.0";
++  version = "2.9.1";
+ 
+   __structuredAttrs = true;
+ 
+@@ -19,7 +19,7 @@ buildGoModule (finalAttrs: {
+     owner = "tjblackheart";
+     repo = "andcli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ls/QWEAxxnsersk7L3AaRo5jo1Vsao61c2mgjt91sAQ=";
++    hash = "sha256-N/CKAtHLhUhAi6eSyS/tgADYGLeCPcw5BGLJKmqyWyc=";
+   };
+ 
+   vendorHash = "sha256-+qz2vIh4GTkdmhjGvYqJYZ9ZMI9f+yXObmyGHk/5Cyg=";
