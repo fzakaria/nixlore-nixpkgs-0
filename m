@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.sphinx-intl: 2.3.2 -> 2.4.0
-Date: Sun, 13 Sep 2026 17:47:22 +0000
-Message-ID: <560386.merged.1789321642@nixpkgs.nixlore.dev>
-In-Reply-To: <560386@nixpkgs.nixlore.dev>
-References: <560386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.pop-shell: migrate to typescript 7
+Date: Sun, 13 Sep 2026 20:14:24 +0000
+Message-ID: <560511.merged.1789330464@nixpkgs.nixlore.dev>
+In-Reply-To: <560511@nixpkgs.nixlore.dev>
+References: <560511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560386
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560511
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc77f40e2a5ed025f52884ca1058d2ed1df5bdc8.
+Merged into master as 23404966c7c1f44e522843320a3c0eab8b3e9418.
