@@ -1,54 +1,19 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "caveman210" <caveman210@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clevercsv: fix build error
-Date: Sun, 13 Sep 2026 10:04:41 +0000
-Message-ID: <562842.c5652604034@nixpkgs.nixlore.dev>
-In-Reply-To: <562842@nixpkgs.nixlore.dev>
-References: <562842@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.ifcopenshell
+Date: Sun, 13 Sep 2026 10:09:09 +0000
+Message-ID: <562782.c5652624384@nixpkgs.nixlore.dev>
+In-Reply-To: <562782@nixpkgs.nixlore.dev>
+References: <562782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562842#issuecomment-5652604034
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562782#issuecomment-5652624384
+X-GitHub-Login: caveman210
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Seems like it's some sort of error with the `boostlibs` patching?
+https://github.com/NixOS/nixpkgs/pull/560714
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
-
-Command: `nixpkgs-review pr 562842`
-Commit: [`1329745f8927dc0be872c25cf82a562780eda359`](https://github.com/NixOS/nixpkgs/commit/1329745f8927dc0be872c25cf82a562780eda359) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1329745f8927dc0be872c25cf82a562780eda359..pull/562842/head))
-Merge: [`e4a9260009a984960eaf2a307fc7de722b18dcfd`](https://github.com/NixOS/nixpkgs/commit/e4a9260009a984960eaf2a307fc7de722b18dcfd)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34750656573/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- clevercsv
-- python313Packages.clevercsv
-- python314Packages.clevercsv
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- clevercsv
-- python313Packages.clevercsv
-- python314Packages.clevercsv
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- clevercsv
-- python313Packages.clevercsv
-- python314Packages.clevercsv
+Seems like https://github.com/NixOS/nixpkgs/pull/560469 could also be of some slight reference, though I could be very very wrong 
+(I'm just starting out, sorry if I'm wrong)
