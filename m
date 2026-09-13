@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [release-26.05] wordpress_7_1: init at 7.1, wordpressPackages: update plugins and themes, wordpress_6_7: 6.7.5 -> 6.7.8, wordpress_6_8: 6.8.8 -> 6.8.9, wordpress_6_9: 6.9.7 -> 6.9.8, wordpress_7_0: 7.0.4 -> 7.0.5, wordpress_7_1: 7.1 -> 7.1.1
-Date: Sun, 13 Sep 2026 22:58:12 +0000
-Message-ID: <563030.c5656778624@nixpkgs.nixlore.dev>
-In-Reply-To: <563030@nixpkgs.nixlore.dev>
-References: <563030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openbao: 2.6.2 -> 2.7.0, openbaoPlugins: init, nixos/openbao: add plugins option
+Date: Sun, 13 Sep 2026 23:01:11 +0000
+Message-ID: <562994.c5656793882@nixpkgs.nixlore.dev>
+In-Reply-To: <562994@nixpkgs.nixlore.dev>
+References: <562994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563030#issuecomment-5656778624
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562994#issuecomment-5656793882
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Security label because of the plugin updates, cherry pick check should be dismissed.
+I don't care for any of those. Looking for reviews with opinions from humans.
