@@ -1,15 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modemmanager: replace systemd dependency with systemdLibs
-Date: Sun, 13 Sep 2026 15:02:40 +0000
-Message-ID: <554460.merged.1789311760@nixpkgs.nixlore.dev>
-In-Reply-To: <554460@nixpkgs.nixlore.dev>
-References: <554460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: replace systemd dependency with systemdMinimal
+Date: Sun, 13 Sep 2026 15:03:16 +0000
+Message-ID: <554453.merged.1789311796@nixpkgs.nixlore.dev>
+In-Reply-To: <554453@nixpkgs.nixlore.dev>
+References: <554453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554460
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554453
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f8841a29254ea5135db67c4e942e4c455fae5231.
+Merged into staging as 989f6e0e0b6dd0c158747ad035bf0e9acd315016.
