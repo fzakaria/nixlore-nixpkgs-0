@@ -1,56 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] postgresqlPackages.pg_cron: 1.6.7 -> 1.6.8
-Date: Sun, 13 Sep 2026 09:45:44 +0000
-Message-ID: <561823.c5652522296@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 09:52:24 +0000
+Message-ID: <561823.merged.1789293144@nixpkgs.nixlore.dev>
 In-Reply-To: <561823@nixpkgs.nixlore.dev>
 References: <561823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561823#issuecomment-5652522296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561823
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561823`
-Commit: `5e2aaf73cc48bbccbe2cf1419c50522e59790166`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pg_cron
-- postgresql15Packages.pg_cron
-- postgresql16Packages.pg_cron
-- postgresql17Packages.pg_cron
-- postgresqlPackages.pg_cron (postgresql18Packages.pg_cron)
-- postgresql19Packages.pg_cron
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pg_cron
-- postgresql15Packages.pg_cron
-- postgresql16Packages.pg_cron
-- postgresql17Packages.pg_cron
-- postgresqlPackages.pg_cron (postgresql18Packages.pg_cron)
-- postgresql19Packages.pg_cron
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pg_cron
-- postgresql15Packages.pg_cron
-- postgresql16Packages.pg_cron
-- postgresql17Packages.pg_cron
-- postgresqlPackages.pg_cron (postgresql18Packages.pg_cron)
-- postgresql19Packages.pg_cron
+Merged into master as 4654dab344410229b3fa536ce08930a2f27134f6.
