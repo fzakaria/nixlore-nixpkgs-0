@@ -1,31 +1,19 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] workflows/periodic-merge: use correct permissions
-Date: Sun, 13 Sep 2026 18:24:09 +0000
-Message-ID: <562972.patch.b73c356f8dcf@nixpkgs.nixlore.dev>
-In-Reply-To: <562972@nixpkgs.nixlore.dev>
-References: <562972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-alertmanager-receiver: 2026.8.26 -> 2026.9.9
+Date: Sun, 13 Sep 2026 18:25:11 +0000
+Message-ID: <562839.r5191743172@nixpkgs.nixlore.dev>
+In-Reply-To: <562839@nixpkgs.nixlore.dev>
+References: <562839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562972/commits/b73c356f8dcfc2ac5b0c586a47afb56be7435ba2
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562839#pullrequestreview-5191743172
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/periodic-merge.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
-index 225c254c21b0..d84de7d4b26a 100644
---- a/.github/workflows/periodic-merge.yml
-+++ b/.github/workflows/periodic-merge.yml
-@@ -32,7 +32,7 @@ jobs:
-           client-id: ${{ vars.NIXPKGS_CI_CLIENT_ID }}
-           private-key: ${{ secrets.NIXPKGS_CI_APP_PRIVATE_KEY }}
-           permission-contents: write
--          permission-pull-requests: write
-+          permission-issues: write
- 
-       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
-         with:
+LGTM
+
+Reviewed-by: liberodark <liberodark@users.noreply.github.com>
