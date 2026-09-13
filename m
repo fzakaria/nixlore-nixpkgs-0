@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Superredstone" <Superredstone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Pakcages.types-aiobotocore-*: 3.9.0 -> 3.9.1
-Date: Sun, 13 Sep 2026 16:30:56 +0000
-Message-ID: <562830.merged.1789317056@nixpkgs.nixlore.dev>
-In-Reply-To: <562830@nixpkgs.nixlore.dev>
-References: <562830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotiflac: 7.2.0 -> 7.2.2
+Date: Sun, 13 Sep 2026 16:31:46 +0000
+Message-ID: <562938.c5654549852@nixpkgs.nixlore.dev>
+In-Reply-To: <562938@nixpkgs.nixlore.dev>
+References: <562938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562830
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562938#issuecomment-5654549852
+X-GitHub-Login: Superredstone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a74b14dd2c9c84666a845173d0eb20558cfbcd9.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562938`
+Commit: `1c953e26b81debad79a87890ecb32c7527c73cb8`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- spotiflac
