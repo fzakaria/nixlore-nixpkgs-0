@@ -1,33 +1,33 @@
 From: "Jack Boykin" <jtboykin.jb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing: 7.3-rc2 -> 7.3-rc3
-Date: Sun, 13 Sep 2026 23:59:05 +0000
-Message-ID: <563046.patch.792ff925cf10@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux/common-config: enable AMD_PMF_UTIL_SUPPORT on >= 7.3
+Date: Sun, 13 Sep 2026 23:59:06 +0000
+Message-ID: <563046.patch.08c95c8d9df9@nixpkgs.nixlore.dev>
 In-Reply-To: <563046@nixpkgs.nixlore.dev>
 References: <563046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563046/commits/792ff925cf10f898a1fa889afdda1fac179ef7c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563046/commits/08c95c8d9df9d81e37aa8074f2ff9b2bba025e0b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e19bac49e918b10ada6abcec45d09558735c520e)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+AMD_PMF_UTIL_SUPPORT was deferred from the initial 7.3-rc1 commit due to a link-time build failure, now fixed upstream in 7.3-rc3.
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 982ebfb1e54a..5e27f13231c7 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "7.3-rc2",
--        "hash": "sha256:1ysspc93ggydcic9dsg6ibkr1xcfakqjfp9xymma9pwq6wybpwnb",
-+        "version": "7.3-rc3",
-+        "hash": "sha256:0zrdl82lfs3jxbx9gfi9klaq5078r18277bhikxyibx0mq78ykax",
-         "lts": false
-     },
-     "6.1": {
+(cherry picked from commit 9d6cab4c69df33874683bad7aa1d6e1a3c295e2d)
+---
+ pkgs/os-specific/linux/kernel/common-config.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
+index 168ce9176aa3..3965a361637b 100644
+--- a/pkgs/os-specific/linux/kernel/common-config.nix
++++ b/pkgs/os-specific/linux/kernel/common-config.nix
+@@ -185,6 +185,7 @@ let
+       X86_INTEL_LPSS = yes;
+       X86_INTEL_PSTATE = yes;
+       X86_AMD_PSTATE = whenAtLeast "5.17" yes;
++      AMD_PMF_UTIL_SUPPORT = whenAtLeast "7.3" yes;
+       # Intel DPTF (Dynamic Platform and Thermal Framework) Support
+       ACPI_DPTF = yes;
+ 
