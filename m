@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deebot-client: 18.5.1 -> 18.6.0
-Date: Sun, 13 Sep 2026 13:17:49 +0000
-Message-ID: <562795.merged.1789305469@nixpkgs.nixlore.dev>
-In-Reply-To: <562795@nixpkgs.nixlore.dev>
-References: <562795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] joplin-desktop: 3.6.16 -> 3.7.18
+Date: Sun, 13 Sep 2026 13:19:17 +0000
+Message-ID: <562806.r5190812667@nixpkgs.nixlore.dev>
+In-Reply-To: <562806@nixpkgs.nixlore.dev>
+References: <562806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562795
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562806#pullrequestreview-5190812667
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb7f1a3d9bc9fee5849cb8afbefdce5bea5ea72c.
+Changes requested.
+
+Please squash the commits into one doing the version update, one removing only the obsolete workaround in postFetch, and one adding the yarn and installElectron workarounds. ~~Also update the version in the PR title please,~~ then it's good to merge in my eyes!
