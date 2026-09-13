@@ -1,28 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyexploitdb: 0.3.43 -> 0.3.44
-Date: Sun, 13 Sep 2026 07:06:08 +0000
-Message-ID: <562796.c5651844124@nixpkgs.nixlore.dev>
-In-Reply-To: <562796@nixpkgs.nixlore.dev>
-References: <562796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] lazygit: 0.65.0 -> 0.65.1; add ddogfoodd to maintainers
+Date: Sun, 13 Sep 2026 07:09:53 +0000
+Message-ID: <562804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562796#issuecomment-5651844124
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562804
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://github.com/jesseduffield/lazygit/releases/tag/v0.65.1
+Diff: https://github.com/jesseduffield/lazygit/compare/v0.65.0...v0.65.1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Add myself to maintainers
 
-Command: `nixpkgs-review pr 562796`
-Commit: `94b1e96fe81fb8c781f4ff472d97961dd7f12d46`
+## Things done
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python313Packages.pyexploitdb
-- python314Packages.pyexploitdb
+GitHub: https://github.com/NixOS/nixpkgs/pull/562804
+base-commit: f75a30ac5fe854cae1ce69d7b5b657b696e4e86f
