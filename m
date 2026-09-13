@@ -1,51 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coq_8_{7,8,9}: fix build by adding missing camlp5
-Date: Sun, 13 Sep 2026 12:01:29 +0000
-Message-ID: <562865@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coq_8_{7,8,9}: fix build by adding missing camlp5
+Date: Sun, 13 Sep 2026 12:01:30 +0000
+Message-ID: <562865.patch.1892d504a80b@nixpkgs.nixlore.dev>
+In-Reply-To: <562865@nixpkgs.nixlore.dev>
+References: <562865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562865/commits/1892d504a80b224758e935f19dbcaf1ddc4ae273
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra error logs:
-[nixpkgs.coq_8_7.x86_64-linux](https://hydra.nixos.org/build/345083684)
-[nixpkgs.coq_8_8.x86_64-linux](https://hydra.nixos.org/build/345083707)
-[nixpkgs.coq_8_9.x86_64-linux](https://hydra.nixos.org/build/345083755)
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562865
-base-commit: d5c5473433932b41abc83a54e7f7989c15782eb1
+ pkgs/applications/science/logic/coq/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
+index df72fb342d76..463ff27cce26 100644
+--- a/pkgs/applications/science/logic/coq/default.nix
++++ b/pkgs/applications/science/logic/coq/default.nix
+@@ -147,6 +147,7 @@ let
+     ocamlPackages.ocaml
+     ocamlPackages.findlib
+   ]
++  ++ lib.optional (!coqAtLeast "8.10") ocamlPackages.camlp5
+   ++ lib.optional (coqAtLeast "8.14") dune;
+   ocamlBuildInputs = [
+     ocamlPackages.findlib
