@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfs: reduce test compilation resource usage
-Date: Sun, 13 Sep 2026 15:08:11 +0000
-Message-ID: <560081.c5654092915@nixpkgs.nixlore.dev>
-In-Reply-To: <560081@nixpkgs.nixlore.dev>
-References: <560081@nixpkgs.nixlore.dev>
+Subject: Re: traefik: security issues < 3.7.12 (backport needed)
+Date: Sun, 13 Sep 2026 18:51:03 +0000
+Message-ID: <560164.closed.1789325463@nixpkgs.nixlore.dev>
+In-Reply-To: <560164@nixpkgs.nixlore.dev>
+References: <560164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560081#issuecomment-5654092915
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560164
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've incorporated that in the next bump PR in https://github.com/NixOS/nixpkgs/pull/562911
+Closed.
