@@ -1,15 +1,24 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: correctly apply patches
-Date: Sun, 13 Sep 2026 11:59:53 +0000
-Message-ID: <562741.merged.1789300793@nixpkgs.nixlore.dev>
-In-Reply-To: <562741@nixpkgs.nixlore.dev>
-References: <562741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mastodon: correctly apply patches
+Date: Sun, 13 Sep 2026 12:00:25 +0000
+Message-ID: <562864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562741
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562864
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5c5473433932b41abc83a54e7f7989c15782eb1.
+Bot-based backport to `release-26.05`, triggered by a label in #562741.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562864
+base-commit: d2519ef077d7c15ac93191ea9b558dae9ce5696f
