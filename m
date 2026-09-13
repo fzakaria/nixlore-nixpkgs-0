@@ -1,17 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 5.8.8 -> 6.1.4
-Date: Sun, 13 Sep 2026 20:55:52 +0000
-Message-ID: <562693.c5656077177@nixpkgs.nixlore.dev>
-In-Reply-To: <562693@nixpkgs.nixlore.dev>
-References: <562693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xinetd: Remove lib.getExe evaluation warning
+Date: Sun, 13 Sep 2026 20:56:17 +0000
+Message-ID: <563006.c5656080404@nixpkgs.nixlore.dev>
+In-Reply-To: <563006@nixpkgs.nixlore.dev>
+References: <563006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562693#issuecomment-5656077177
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563006#issuecomment-5656080404
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone working on this update yet? Looks massive: packages and modules need adjusting, plus breaking changes from dropping iptables, slirp4netns, CNI, cgroups v1, and BoltDB.
+## `nixpkgs-review` result
 
-Also surprised to see the Podman team is only two people for such a core package.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563006`
+Commit: `cf86db3d7b22e0a2590e9def3f438cb4d05a32ec`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
