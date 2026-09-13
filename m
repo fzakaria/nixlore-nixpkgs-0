@@ -1,49 +1,60 @@
-From: "fkokosinski" <fkokosinski@users.noreply.github.com>
+From: =?utf-8?q?Filip_Kokosi=C5=84ski?= <filip.kokosinski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tonelib-zoom: fix package to work with webkitgtk_4_1; drop broken marker
-Date: Sun, 13 Sep 2026 13:05:24 +0000
-Message-ID: <562876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tonelib-zoom: fix package to work with webkitgtk_4_1; drop broken marker
+Date: Sun, 13 Sep 2026 13:05:25 +0000
+Message-ID: <562876.patch.428967d2b581@nixpkgs.nixlore.dev>
+In-Reply-To: <562876@nixpkgs.nixlore.dev>
+References: <562876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562876/commits/428967d2b581ee155ee5d25da002fc1562d26254
 X-GitHub-Login: fkokosinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make the package work with `webkitgtk_4_1` and drop broken marker. Broken marker was added by: 899fd8a26cb3974bdd63caed554e47c8858e20f7.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Broken marker was added by: 899fd8a26cb3974bdd63caed554e47c8858e20f7.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562876
-base-commit: df0573b636998f149d69314913735828d4e8a477
+ pkgs/by-name/to/tonelib-zoom/package.nix | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/to/tonelib-zoom/package.nix b/pkgs/by-name/to/tonelib-zoom/package.nix
+index 0779842bc772..a1dc82ebf3d6 100644
+--- a/pkgs/by-name/to/tonelib-zoom/package.nix
++++ b/pkgs/by-name/to/tonelib-zoom/package.nix
+@@ -13,6 +13,7 @@
+   libxrandr,
+   libxrender,
+   libjack2,
++  webkitgtk_4_1,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
+     alsa-lib
+     freetype
+     libglvnd
+-    # webkitgtk_4_0
++    webkitgtk_4_1
+   ]
+   ++ runtimeDependencies;
+ 
+@@ -52,11 +53,17 @@ stdenv.mkDerivation rec {
+   installPhase = ''
+     mv usr $out
+     substituteInPlace $out/share/applications/ToneLib-Zoom.desktop --replace /usr/ $out/
++
++    # tonelib-zoom expects libwebkit2gtk-4.0.so.37:
++    #   error: auto-patchelf could not satisfy dependency libwebkit2gtk-4.0.so.37
++    #
++    # webkitgtk_4_0 has been deprecated and consequently removed from nixpkgs; this package
++    # works fine with webkitgtk_4_1, though, so patch it to use webkitgtk_4_1 instead
++    mkdir -p $out/lib/
++    ln -s ${webkitgtk_4_1}/lib/libwebkit2gtk-4.1.so.0 $out/lib/libwebkit2gtk-4.0.so.37
+   '';
+ 
+   meta = {
+-    # webkitgtk_4_0 was removed
+-    broken = true;
+     description = "ToneLib Zoom – change and save all the settings in your Zoom(r) guitar pedal";
+     homepage = "https://tonelib.net/";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
