@@ -1,42 +1,49 @@
-From: "kaynetik" <kaynetik@users.noreply.github.com>
+From: "xoconoch" <xoconoch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] croc: 11.1.0 -> 11.5.2
-Date: Sun, 13 Sep 2026 17:25:57 +0000
-Message-ID: <562700.r5191518976@nixpkgs.nixlore.dev>
-In-Reply-To: <562700@nixpkgs.nixlore.dev>
-References: <562700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plot-function: init at unstable-2025-06-26
+Date: Sun, 13 Sep 2026 17:27:11 +0000
+Message-ID: <562959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562700#pullrequestreview-5191518976
-X-GitHub-Login: kaynetik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562959
+X-GitHub-Login: xoconoch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+We encounter yet another namespace-conflicting library, fortunately we already dealt with it on dotSCAD.
 
-Thanks for the update! I reviewed this and reproduced the aarch64-darwin failure locally.
+Definitely gonna look into making a helper function for OpenSCAD library tests.
+---
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-I think there's a better fix here than skipping the test.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-The diagnosis above is right - `TestWaitingSendExitsPromptlyOnInterrupt` fails because its local relay can't bind inside the sandbox. Two small corrections though:
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
-- The port isn't fixed at 47283. The test uses `basePort := 40000 + os.Getpid()%10000`.
-- The error is `bind: operation not permitted`, not `address already in use`. That's the macOS sandbox refusing the bind, not a port clash.
-- `LC_UUID` is causing non-deterministic build warning, but imho this is not an issue in the current scenario. 
-
-What actually happens: `setupLocalRelay` looks for a free port with `utils.FindOpenPorts("127.0.0.1", ...)`, which counts a port as free if it *can't* dial it. In the darwin sandbox nothing can be dialled, so the first port always looks free. cro then binds it on all interfaces (empty host, so `:PORT`) and the sandbox says no.
-Linux is fine because each build gets its own network namespace.
-
-So instead of skipping, we can just give the build the permission it needs:
-
-```nix
-  __darwinAllowLocalNetworking = true;
-
-  passthru = {
-    tests = {
-```
-
-I tested this on aarch64-darwin: green with the sandbox on, three reruns in a row, and the x86_64-linux `.drv` hash is unchanged so it costs nothing on Linux. It also keeps the test running, which matters here - `subPackages = [ "." ]` means that file is the only thing `checkPhase` executes, so skipping it would leave darwin with no test coverage at all.
-
-@ryan4yin @equirosa would appreciate your take on the local networking bit. It's already used in ~900 packages,
-but I'm not sure how the community feels about it as the go-to answer for this kind of thing.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562959
+base-commit: 7dbffcdab05c06f14f6e95ab8a441435a913ba2b
