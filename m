@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos.prefect: module fixes
-Date: Sun, 13 Sep 2026 09:36:17 +0000
-Message-ID: <560155.c5652478767@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 09:43:30 +0000
+Message-ID: <560155.c5652512091@nixpkgs.nixlore.dev>
 In-Reply-To: <560155@nixpkgs.nixlore.dev>
 References: <560155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560155#issuecomment-5652478767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560155#issuecomment-5652512091
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -27,6 +27,6 @@ Commit: `66fa041f859afc2280950bd8e0ffcdea04eed601`
 - nixos-install-tools
 - tests.nixos-functions.nixos-test
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 test built:
 
 - nixosTests.prefect
