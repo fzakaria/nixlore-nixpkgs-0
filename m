@@ -1,17 +1,37 @@
-From: "ilya-fedin" <ilya-fedin@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kdenlive: fix GTK3 GSettings schema lookup
-Date: Sun, 13 Sep 2026 20:22:43 +0000
-Message-ID: <562963.c5655877573@nixpkgs.nixlore.dev>
-In-Reply-To: <562963@nixpkgs.nixlore.dev>
-References: <562963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] svgo: 4.0.1 -> 4.1.0
+Date: Sun, 13 Sep 2026 20:24:08 +0000
+Message-ID: <562987.r5192121118@nixpkgs.nixlore.dev>
+In-Reply-To: <562987@nixpkgs.nixlore.dev>
+References: <562987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562963#issuecomment-5655877573
-X-GitHub-Login: ilya-fedin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562987#pullrequestreview-5192121118
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I investigate how the Qt platform plugin is built/wrapped and how it should expose GTK3's schema directory at runtime?
+Approved.
 
-Just add `pkgs.glib.getSchemaDataDirPath pkgs.gtk3` to `XDG_DATA_DIRS` in `wrapQtAppsHook`?
+Looks fine.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562987`
+Commit: `47c9009f4f35d88e7bb8860fa65c715c8d4631f5`
+
+---
+### `x86_64-linux`
+
+  ✅ 5 packages built:
+
+- image_optim
+- svgo
+- akkoma-fe
+- discourse
+- discourseAllPlugins
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
