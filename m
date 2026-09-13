@@ -1,13 +1,13 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] yeswiki: 4.4.2 -> 4.6.7
-Date: Sun, 13 Sep 2026 21:16:18 +0000
-Message-ID: <563009.c5656197547@nixpkgs.nixlore.dev>
-In-Reply-To: <563009@nixpkgs.nixlore.dev>
-References: <563009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rtk: 0.47.0 -> 0.49.0
+Date: Sun, 13 Sep 2026 21:20:54 +0000
+Message-ID: <562775.c5656223629@nixpkgs.nixlore.dev>
+In-Reply-To: <562775@nixpkgs.nixlore.dev>
+References: <562775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563009#issuecomment-5656197547
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562775#issuecomment-5656223629
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,26 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 563009`
-Commit: `f6ccbc892e1b39a4c56cc86ca182f8772a1839d2`
+Command: `nixpkgs-review pr 562775`
+Commit: `55e587565d9aeb7b1b2c86cf0da1cef9fe413761`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- yeswiki
+- rtk
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rtk
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rtk
