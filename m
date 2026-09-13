@@ -2,14 +2,14 @@ From: "notklea" <notklea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mobsf: set mainProgram
 Date: Sun, 13 Sep 2026 09:14:06 +0000
-Message-ID: <562832.c5652391722@nixpkgs.nixlore.dev>
+Message-ID: <562832.closed.1789290846@nixpkgs.nixlore.dev>
 In-Reply-To: <562832@nixpkgs.nixlore.dev>
 References: <562832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562832#issuecomment-5652391722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562832
 X-GitHub-Login: notklea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopening because GitHub bork and I can't trigger CI otherwise.
+Closed without merging.
