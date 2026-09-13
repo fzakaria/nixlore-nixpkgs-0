@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.discordpy: 2.6.4 -> 2.7.1
-Date: Sun, 13 Sep 2026 20:51:15 +0000
-Message-ID: <563007.patch.687f408c6c4b@nixpkgs.nixlore.dev>
-In-Reply-To: <563007@nixpkgs.nixlore.dev>
-References: <563007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 5.8.8 -> 6.1.4
+Date: Sun, 13 Sep 2026 20:55:52 +0000
+Message-ID: <562693.c5656077177@nixpkgs.nixlore.dev>
+In-Reply-To: <562693@nixpkgs.nixlore.dev>
+References: <562693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563007/commits/687f408c6c4b5083e63a5b4483b85a01cf0a0919
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562693#issuecomment-5656077177
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/discordpy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Anyone working on this update yet? Looks massive: packages and modules need adjusting, plus breaking changes from dropping iptables, slirp4netns, CNI, cgroups v1, and BoltDB.
 
-diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
-index 5ec1779e8e7e..fe4078f6b043 100644
---- a/pkgs/development/python-modules/discordpy/default.nix
-+++ b/pkgs/development/python-modules/discordpy/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "discord.py";
--  version = "2.6.4";
-+  version = "2.7.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Rapptz";
-     repo = "discord.py";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-glFXgTNdOQ3cG/jlvi/1ASon2HpcoKli45IhLhjpIvA=";
-+    hash = "sha256-WH1HgzJ2pVyxX0/6j8XsBQcEeR88bBrNrOtQOC8ZCWE=";
-   };
- 
-   build-system = [ setuptools ];
+Also surprised to see the Podman team is only two people for such a core package.
