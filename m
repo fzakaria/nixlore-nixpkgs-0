@@ -1,15 +1,24 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhythia: init at 0.2.0
-Date: Sun, 13 Sep 2026 15:38:24 +0000
-Message-ID: <562711.c5654254287@nixpkgs.nixlore.dev>
-In-Reply-To: <562711@nixpkgs.nixlore.dev>
-References: <562711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] tzdata: 2026c -> 2026d
+Date: Sun, 13 Sep 2026 15:38:58 +0000
+Message-ID: <562922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562711#issuecomment-5654254287
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562922
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-repushed to make `export_presets.cfg` match the one from indev: https://github.com/Rhythia/Client/blob/indev/export_presets.cfg
+Bot-based backport to `staging-26.05`, triggered by a label in #562483.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562922
+base-commit: 1bc8e91287b5de37373d6f069a3ee34396c88ad6
