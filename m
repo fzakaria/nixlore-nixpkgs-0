@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LQR471814" <LQR471814@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacetimedb: 2.8.3 -> 2.10.1
-Date: Sun, 13 Sep 2026 21:56:44 +0000
-Message-ID: <562723.merged.1789336604@nixpkgs.nixlore.dev>
-In-Reply-To: <562723@nixpkgs.nixlore.dev>
-References: <562723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canon-cups-ufr2: fix runtime crashes
+Date: Sun, 13 Sep 2026 21:58:33 +0000
+Message-ID: <562609.rc4001034994@nixpkgs.nixlore.dev>
+In-Reply-To: <562609.rc4000656715@nixpkgs.nixlore.dev>
+References: <562609@nixpkgs.nixlore.dev> <562609.rc4000656715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562723
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562609#discussion_r4001034994
+X-GitHub-Login: LQR471814
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc9a6844048688e6e88e9e4ca85368397f775268.
+> diff --git a/pkgs/by-name/ca/canon-cups-ufr2/package.nix b/pkgs/by-name/ca/canon-cups-ufr2/package.nix
+> @@ -101,117 +102,202 @@ let
+> [...]
+> +          --set NIX_REDIRECTS /usr/share/cnpkbidir=$out/share/cnpkbidir
+>  
+> -    (
+> -      cd $out/bin
+> -      patchelf --set-interpreter "$(cat ${ld64})" --set-rpath "${lib.makeLibraryPath buildInputs}:${lib.getLib stdenv.cc.cc}/lib:${stdenv.cc.libc}/lib" cnsetuputil2 cnpdfdrv
+> -      patchelf --set-interpreter "$(cat ${ld64})" --set-rpath "${lib.makeLibraryPath buildInputs}:${lib.getLib stdenv.cc.cc}/lib:${stdenv.cc.libc}/lib:$out/lib" cnpkbidir cnrsdrvufr2 cnpkmoduleufr2r cnjbigufr2
+>  
+> -      wrapProgram $out/bin/cnrsdrvufr2 \
+
+Ah, this was a mistake.
