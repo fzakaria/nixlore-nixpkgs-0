@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unsloth-desktop: add updateScript, fix runtime gaps; 0.1.804-beta -> 0.1.806-beta
-Date: Sun, 13 Sep 2026 07:57:09 +0000
-Message-ID: <560589.merged.1789286229@nixpkgs.nixlore.dev>
-In-Reply-To: <560589@nixpkgs.nixlore.dev>
-References: <560589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 8.25.0 -> 8.26.0
+Date: Sun, 13 Sep 2026 09:36:43 +0000
+Message-ID: <561024.r5190338768@nixpkgs.nixlore.dev>
+In-Reply-To: <561024@nixpkgs.nixlore.dev>
+References: <561024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560589
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561024#pullrequestreview-5190338768
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1428a5f613a825081305c1dd1fe92d836514c1e.
+Approved.
+
+Builds and runs on x86_64-linux
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
