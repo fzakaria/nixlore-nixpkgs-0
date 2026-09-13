@@ -1,17 +1,17 @@
-From: "zinzilulo" <zinzilulo@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojo-bin: init at 1.0.0
-Date: Sun, 13 Sep 2026 04:16:07 +0000
-Message-ID: <559250.r5189488389@nixpkgs.nixlore.dev>
-In-Reply-To: <559250@nixpkgs.nixlore.dev>
-References: <559250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] systemd: 261.3 -> 262
+Date: Sun, 13 Sep 2026 11:03:04 +0000
+Message-ID: <559244.r5190471445@nixpkgs.nixlore.dev>
+In-Reply-To: <559244@nixpkgs.nixlore.dev>
+References: <559244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559250#pullrequestreview-5189488389
-X-GitHub-Login: zinzilulo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559244#pullrequestreview-5190471445
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thanks for the changes. I noticed a mistake in the previous patch, and the lock file didn’t include aarch64-darwin. Fixing these issues should get the CI to green.
+I was just made aware of https://github.com/systemd/systemd/commit/6461c1b017b054a89970048d6f82b1fde76d8c71 / https://github.com/systemd/systemd/pull/42695.
+We may want to move `libgcrypt` to `checkInputs`. When i have time i'll have to go through all our deps and see if they are still needed. This change mostly seems to affect checks and journal. Ty for @Letgamer for noticing and making me aware of it.
+Yes, gcrypt already was optional, but afaict now it isn't needed at all for anything except checks and we should reflect that in our package recipe.
