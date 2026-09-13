@@ -1,62 +1,36 @@
-From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
+From: "Talles Coelho" <talles.hoc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flycast: display package version in Settings > About
-Date: Sun, 13 Sep 2026 15:32:53 +0000
-Message-ID: <562920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flycast: display package version in Settings > About
+Date: Sun, 13 Sep 2026 15:32:54 +0000
+Message-ID: <562920.patch.1ef0c9efb974@nixpkgs.nixlore.dev>
+In-Reply-To: <562920@nixpkgs.nixlore.dev>
+References: <562920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562920/commits/1ef0c9efb97451806ff908cb36a8f48d161b274e
 X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Display the package version in the About section of the Settings page.
-
-Screenshots:
-
-- Before:
-https://github.com/user-attachments/assets/158c1acb-b40d-4b53-9d54-329e3a76cca6
-
-- After:
-https://github.com/user-attachments/assets/e630e5c4-06dd-4894-aa98-b4bacfe0156a
-
-Two observations:
-
-1. I’m new to Nix, and although I don’t see many screenshots in nixpkgs pull requests, I couldn’t find any documentation discouraging their use.
-2. I didn’t change the Git hash or build date. I believe those are more relevant to nightly builds of the upstream project.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562920
-base-commit: 8dd3f9e4a8adde8595d94d0183962eefe4311856
+ pkgs/by-name/fl/flycast/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fl/flycast/package.nix b/pkgs/by-name/fl/flycast/package.nix
+index 77b053bafb7e..6cd6a50a6e0c 100644
+--- a/pkgs/by-name/fl/flycast/package.nix
++++ b/pkgs/by-name/fl/flycast/package.nix
+@@ -55,7 +55,12 @@ stdenv.mkDerivation (finalAttrs: {
+   ]
+   ++ lib.optionals stdenv.hostPlatform.isDarwin [ moltenvk ];
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++  postPatch = ''
++    substituteInPlace core/version.h.in --replace-fail \
++      '@GIT_VERSION@' \
++      '${finalAttrs.version}'
++  ''
++  + lib.optionalString stdenv.hostPlatform.isDarwin ''
+     substituteInPlace CMakeLists.txt \
+       --replace-fail \
+         '"$ENV{VULKAN_SDK}/lib/libMoltenVK.dylib"' \
