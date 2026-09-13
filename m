@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "DerGrumpf" <DerGrumpf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkbin: 0-unstable-2025-12-30 -> 0-unstable-2026-06-26
-Date: Sun, 13 Sep 2026 17:49:25 +0000
-Message-ID: <560793.merged.1789321765@nixpkgs.nixlore.dev>
-In-Reply-To: <560793@nixpkgs.nixlore.dev>
-References: <560793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pumpkin: 0.1.0-unstable-2026-07-25 -> 0.2.0+26.3-26.51
+Date: Sun, 13 Sep 2026 18:20:09 +0000
+Message-ID: <560973.c5655165427@nixpkgs.nixlore.dev>
+In-Reply-To: <560973@nixpkgs.nixlore.dev>
+References: <560973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560793
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560973#issuecomment-5655165427
+X-GitHub-Login: DerGrumpf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59548164e679a66f15f6a254bad23526e15efa09.
+> If upstream has started tagging releases, you'd want to use the release tag, not a pin
+
+Yeah youre right, fixed it.
