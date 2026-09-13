@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openimageio: 3.1.16.0 -> 3.1.17.0
-Date: Sun, 13 Sep 2026 12:53:25 +0000
-Message-ID: <562476.merged.1789304005@nixpkgs.nixlore.dev>
-In-Reply-To: <562476@nixpkgs.nixlore.dev>
-References: <562476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andcli: 2.9.0 -> 2.9.1
+Date: Sun, 13 Sep 2026 13:04:07 +0000
+Message-ID: <562434.merged.1789304647@nixpkgs.nixlore.dev>
+In-Reply-To: <562434@nixpkgs.nixlore.dev>
+References: <562434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562476
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562434
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9108034369cf3eea35a585286319169709c8ceb4.
+Merged into master as df0573b636998f149d69314913735828d4e8a477.
