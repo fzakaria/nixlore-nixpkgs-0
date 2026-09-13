@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] music-assistant: 2.9.13 -> 2.10.3
-Date: Sun, 13 Sep 2026 09:40:15 +0000
-Message-ID: <547702.c5652496867@nixpkgs.nixlore.dev>
-In-Reply-To: <547702@nixpkgs.nixlore.dev>
-References: <547702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pnpm_12: init at 12.3.4
+Date: Sun, 13 Sep 2026 15:44:41 +0000
+Message-ID: <547612.c5654288263@nixpkgs.nixlore.dev>
+In-Reply-To: <547612@nixpkgs.nixlore.dev>
+References: <547612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547702#issuecomment-5652496867
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547612#issuecomment-5654288263
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So the only new failures should be python314Packages.sendspin/python313Packages.sendspin. As upstream hasn't updated its version of aiosendspin yet, we can just leave it as is.
+I was going to backport manually, but one of the crates pnpm_12 uses needs rustc 1.97 and nixos stable only has rustc 1.95 :(
 
-I'll deploy these changes to my real installation and test it that way! :D
+I opened a draft PR anyway, so we can discuss there: https://github.com/NixOS/nixpkgs/pull/562923
