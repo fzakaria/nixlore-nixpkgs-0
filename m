@@ -1,45 +1,39 @@
-From: "Diogo Correia" <me@diogotc.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] pnpm: point alias to pnpm_12
-Date: Sun, 13 Sep 2026 16:01:19 +0000
-Message-ID: <562930.patch.66aa9e1159c0@nixpkgs.nixlore.dev>
-In-Reply-To: <562930@nixpkgs.nixlore.dev>
-References: <562930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.starlette-admin: 0.17.1 -> 1.0.1
+Date: Sun, 13 Sep 2026 16:01:31 +0000
+Message-ID: <562924.c5654380701@nixpkgs.nixlore.dev>
+In-Reply-To: <562924@nixpkgs.nixlore.dev>
+References: <562924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562930/commits/66aa9e1159c0cebd0ef9ab98bd1e0803dc0cd947
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562924#issuecomment-5654380701
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/test/pnpm/pnpm-workspaces/default.nix | 2 +-
- pkgs/top-level/all-packages.nix            | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/test/pnpm/pnpm-workspaces/default.nix b/pkgs/test/pnpm/pnpm-workspaces/default.nix
-index d856d03f6796..a4beae7a283a 100644
---- a/pkgs/test/pnpm/pnpm-workspaces/default.nix
-+++ b/pkgs/test/pnpm/pnpm-workspaces/default.nix
-@@ -18,7 +18,7 @@ let
-         inherit (finalAttrs) src pnpmWorkspaces;
-         inherit pnpm;
-         fetcherVersion = 4;
--        hash = "sha256-dIp6CNh1Kn4aqJWku1G/FUdn/u+epzhqlqwnAkB2uW0=";
-+        hash = "sha256-90OkzjIFr/JnjBBxdpM2sT185Yk+gWlLaxZ+eb64LDQ=";
-       };
- 
-       pnpmWorkspaces = [
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1146b8e5882d..a82aef213d39 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2736,7 +2736,7 @@ with pkgs;
-     pnpm_11
-     pnpm_12
-     ;
--  pnpm = pnpm_11;
-+  pnpm = pnpm_12;
- 
-   inherit (callPackages ../build-support/node/fetch-pnpm-deps { })
-     fetchPnpmDeps
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562924 --extra-nixpkgs-config '{  }'`
+Commit: `d9ec84a6d1dbee9e0ad247ed378a297dfcc43807`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 9 packages built:
+
+- nixpkgs-manual
+- python313Packages.reflex
+- python313Packages.reflex.dist
+- python313Packages.starlette-admin
+- python313Packages.starlette-admin.dist
+- python314Packages.reflex
+- python314Packages.reflex.dist
+- python314Packages.starlette-admin
+- python314Packages.starlette-admin.dist
