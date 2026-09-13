@@ -1,50 +1,39 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.268 -> 2.1.270
-Date: Sun, 13 Sep 2026 08:11:50 +0000
-Message-ID: <562815.c5652142041@nixpkgs.nixlore.dev>
-In-Reply-To: <562815@nixpkgs.nixlore.dev>
-References: <562815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-pretty: init at 0.3.0
+Date: Sun, 13 Sep 2026 08:12:11 +0000
+Message-ID: <562807.r5190188259@nixpkgs.nixlore.dev>
+In-Reply-To: <562807@nixpkgs.nixlore.dev>
+References: <562807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562815#issuecomment-5652142041
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562807#pullrequestreview-5190188259
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+lgtm
 
-Command: `nixpkgs-review pr 562815`
-Commit: [`cc44e20917626d688a29e43e8bc200fd899032bc`](https://github.com/NixOS/nixpkgs/commit/cc44e20917626d688a29e43e8bc200fd899032bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cc44e20917626d688a29e43e8bc200fd899032bc..pull/562815/head))
-Merge: [`c62693e75f1d1f3bab3571f1bed33a10267f4294`](https://github.com/NixOS/nixpkgs/commit/c62693e75f1d1f3bab3571f1bed33a10267f4294)
+reviewed points
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on `x86_64-linux`, `aarch64-linux`
+- [x] executables tested on `x86_64-linux`
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set (from `buildRustPackage`)
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [ ] ~~build time only dependencies are declared in `nativeBuildInputs`~~
+- [x] source is fetched from an official or trusted location
+- [x] source is fetched using the appropriate function
+- [ ] ~~the motives for any special packaging choices are documented~~
+- [x] the list of `phases` is not overridden
+- [ ] ~~when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.~~
+- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
+- [ ] ~~patches that are remotely available are fetched rather than vendored~~
 
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/34746906200/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+Reviewed-by: sotormd <sotormd@users.noreply.github.com>
