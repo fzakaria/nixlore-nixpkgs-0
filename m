@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmux: 0.64.10 -> 0.64.22
-Date: Sun, 13 Sep 2026 17:45:57 +0000
-Message-ID: <555291.merged.1789321557@nixpkgs.nixlore.dev>
-In-Reply-To: <555291@nixpkgs.nixlore.dev>
-References: <555291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] direwolf-unstable: 1.8.1-unstable-2026-08-10 -> 1.8.1-unstable-2026-09-08
+Date: Sun, 13 Sep 2026 19:11:37 +0000
+Message-ID: <555395.c5655456947@nixpkgs.nixlore.dev>
+In-Reply-To: <555395@nixpkgs.nixlore.dev>
+References: <555395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555291
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555395#issuecomment-5655456947
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6788452c04c0c8590b78300fb8072a33f6c704b5.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 555395`
+Commit: `08adbdf87447aec3b952a9f3a2e2ce0a6d699765`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- direwolf-unstable
