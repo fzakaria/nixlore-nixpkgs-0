@@ -1,15 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: 2026.8.1 -> 2026.9.0
-Date: Sun, 13 Sep 2026 16:02:15 +0000
-Message-ID: <562874.c5654384754@nixpkgs.nixlore.dev>
-In-Reply-To: <562874@nixpkgs.nixlore.dev>
-References: <562874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/renderdoc: Init module
+Date: Sun, 13 Sep 2026 16:05:02 +0000
+Message-ID: <562582.rc4000095602@nixpkgs.nixlore.dev>
+In-Reply-To: <562582.rc3999589475@nixpkgs.nixlore.dev>
+References: <562582@nixpkgs.nixlore.dev> <562582.rc3999589475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562874#issuecomment-5654384754
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582#discussion_r4000095602
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/nixos/modules/programs/renderdoc.nix b/nixos/modules/programs/renderdoc.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
+> +
+> +    environment.etc = lib.mkIf (cfg.installVulkanLayer && cfg.package != null) (
+> +      lib.mapAttrs' (
+> +        name: _: lib.nameValuePair "vulkan/implicit_layer.d/${name}" { source = "${layerDir}/${name}"; }
+> +      ) (builtins.readDir layerDir)
+
+perhaps enable this with an additional option and symlinkJoin?
