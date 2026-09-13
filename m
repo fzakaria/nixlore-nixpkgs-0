@@ -1,30 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wiyba" <wiyba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 4.12.2 -> 4.13.0
-Date: Sun, 13 Sep 2026 19:41:27 +0000
-Message-ID: <562962.c5655635785@nixpkgs.nixlore.dev>
-In-Reply-To: <562962@nixpkgs.nixlore.dev>
-References: <562962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] musicpresence: add aarch64-darwin support
+Date: Sun, 13 Sep 2026 19:42:55 +0000
+Message-ID: <562603.r5191994523@nixpkgs.nixlore.dev>
+In-Reply-To: <562603@nixpkgs.nixlore.dev>
+References: <562603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562962#issuecomment-5655635785
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562603#pullrequestreview-5191994523
+X-GitHub-Login: wiyba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wilhelmines wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: wilhelmines is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: wilhelmines is a maintainer of all touched packages on the master branch.
+built and ran on aarch64-darwin, app starts and working as expected. dmg hash matches, linux derivation is unchanged. lgtm
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Reviewed-by: wiyba <wiyba@users.noreply.github.com>
