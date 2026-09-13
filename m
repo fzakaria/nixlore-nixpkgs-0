@@ -1,49 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coq_8_{7,8,9}: fix build by adding missing camlp5
-Date: Sun, 13 Sep 2026 12:16:59 +0000
-Message-ID: <562865.c5653208236@nixpkgs.nixlore.dev>
-In-Reply-To: <562865@nixpkgs.nixlore.dev>
-References: <562865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/renderdoc: Init module
+Date: Sun, 13 Sep 2026 12:17:34 +0000
+Message-ID: <562582.rc3999589475@nixpkgs.nixlore.dev>
+In-Reply-To: <562582.patch.607ae289163f@nixpkgs.nixlore.dev>
+References: <562582@nixpkgs.nixlore.dev> <562582.patch.607ae289163f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562865#issuecomment-5653208236
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582#discussion_r3999589475
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/programs/renderdoc.nix b/nixos/modules/programs/renderdoc.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
+> +
+> +    environment.etc = lib.mkIf (cfg.installVulkanLayer && cfg.package != null) (
+> +      lib.mapAttrs' (
+> +        name: _: lib.nameValuePair "vulkan/implicit_layer.d/${name}" { source = "${layerDir}/${name}"; }
+> +      ) (builtins.readDir layerDir)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
-
-Command: `nixpkgs-review pr 562865`
-Commit: [`1892d504a80b224758e935f19dbcaf1ddc4ae273`](https://github.com/NixOS/nixpkgs/commit/1892d504a80b224758e935f19dbcaf1ddc4ae273) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1892d504a80b224758e935f19dbcaf1ddc4ae273..pull/562865/head))
-Merge: [`659a074908ba0cd66ff85d6f25d45b20c297a657`](https://github.com/NixOS/nixpkgs/commit/659a074908ba0cd66ff85d6f25d45b20c297a657)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34755970360/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- coq_8_7
-- coq_8_8
-- coq_8_9
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- coq_8_7
-- coq_8_8
-- coq_8_9
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+I think this is IFD. Can the `implicit_layer.d` or `vulkan` directory instead be made into a symlink?
