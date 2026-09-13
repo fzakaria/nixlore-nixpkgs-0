@@ -1,15 +1,19 @@
-From: "Superredstone" <Superredstone@users.noreply.github.com>
+From: "voidlily" <voidlily@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotiflac: 7.2.0 -> 7.2.2
-Date: Sun, 13 Sep 2026 16:32:54 +0000
-Message-ID: <562938.c5654555950@nixpkgs.nixlore.dev>
-In-Reply-To: <562938@nixpkgs.nixlore.dev>
-References: <562938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap_ng: disable tests on static
+Date: Sun, 13 Sep 2026 16:33:37 +0000
+Message-ID: <562812.r5191361303@nixpkgs.nixlore.dev>
+In-Reply-To: <562812@nixpkgs.nixlore.dev>
+References: <562812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562938#issuecomment-5654555950
-X-GitHub-Login: Superredstone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562812#pullrequestreview-5191361303
+X-GitHub-Login: voidlily
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+got a working build with this fix, thanks!
+
+Reviewed-by: voidlily <voidlily@users.noreply.github.com>
