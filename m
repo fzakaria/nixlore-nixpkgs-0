@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvpx: 1.16.0 -> 1.17.0
-Date: Sat, 12 Sep 2026 20:26:02 +0000
-Message-ID: <556585.merged.1789244762@nixpkgs.nixlore.dev>
-In-Reply-To: <556585@nixpkgs.nixlore.dev>
-References: <556585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libslirp: 4.9.3 -> 4.9.5
+Date: Sun, 13 Sep 2026 13:41:06 +0000
+Message-ID: <556763.c5653634525@nixpkgs.nixlore.dev>
+In-Reply-To: <556763@nixpkgs.nixlore.dev>
+References: <556763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556763#issuecomment-5653634525
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 34644999939c4198377f7ccade318707095b7755.
+changelog: https://gitlab.freedesktop.org/slirp/libslirp/-/blob/v4.9.4/CHANGELOG.md
+diff: https://gitlab.freedesktop.org/slirp/libslirp/-/compare/v4.9.3...v4.9.4
+
+Changes LGTM.
