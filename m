@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgop: 0.2.3 -> 1.6.0
-Date: Sun, 13 Sep 2026 12:29:26 +0000
-Message-ID: <562787.c5653267446@nixpkgs.nixlore.dev>
-In-Reply-To: <562787@nixpkgs.nixlore.dev>
-References: <562787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsearch: 0.3.2 -> 1.6.0
+Date: Sun, 13 Sep 2026 12:29:27 +0000
+Message-ID: <562788.c5653267546@nixpkgs.nixlore.dev>
+In-Reply-To: <562788@nixpkgs.nixlore.dev>
+References: <562788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562787#issuecomment-5653267446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562788#issuecomment-5653267546
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
