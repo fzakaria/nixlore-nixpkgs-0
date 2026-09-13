@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-wormhole: init at 1.0.2
-Date: Sun, 13 Sep 2026 13:17:06 +0000
-Message-ID: <558446.c5653515958@nixpkgs.nixlore.dev>
-In-Reply-To: <558446@nixpkgs.nixlore.dev>
-References: <558446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] airlock: init at 1.3.0, nixos/airlock: init module
+Date: Sun, 13 Sep 2026 13:17:27 +0000
+Message-ID: <558423.c5653517695@nixpkgs.nixlore.dev>
+In-Reply-To: <558423@nixpkgs.nixlore.dev>
+References: <558423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558446#issuecomment-5653515958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558423#issuecomment-5653517695
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7554
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7555
