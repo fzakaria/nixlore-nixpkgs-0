@@ -1,12 +1,12 @@
 From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos.prefect: module fixes
-Date: Sun, 13 Sep 2026 09:43:30 +0000
-Message-ID: <560155.c5652512091@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 09:57:04 +0000
+Message-ID: <560155.c5652569887@nixpkgs.nixlore.dev>
 In-Reply-To: <560155@nixpkgs.nixlore.dev>
 References: <560155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560155#issuecomment-5652512091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560155#issuecomment-5652569887
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 560155 --additional-package nixosTests.prefect`
-Commit: `66fa041f859afc2280950bd8e0ffcdea04eed601`
+Commit: `03e16a86c57300a354fa51c8a7004ac6c43e37a1`
 
 ---
 ### `x86_64-linux`
