@@ -1,57 +1,57 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] navidrome: 0.63.2 -> 0.64.0
-Date: Sun, 13 Sep 2026 02:29:17 +0000
-Message-ID: <562748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] navidrome: 0.63.2 -> 0.64.0
+Date: Sun, 13 Sep 2026 02:29:18 +0000
+Message-ID: <562748.patch.9f75d06f97ba@nixpkgs.nixlore.dev>
+In-Reply-To: <562748@nixpkgs.nixlore.dev>
+References: <562748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562748/commits/9f75d06f97ba7956e8e254314860fc40cf23c7db
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/navidrome/navidrome/releases/tag/v0.64.0
-
-### Security
-
-- High: https://github.com/navidrome/navidrome/security/advisories/GHSA-hm54-32q6-3rcr
-- High: https://github.com/navidrome/navidrome/security/advisories/GHSA-82gh-4ggp-gfg5
-- Moderate: https://github.com/navidrome/navidrome/security/advisories/GHSA-pr2j-mfc8-qjcc
-- Moderate: https://github.com/navidrome/navidrome/security/advisories/GHSA-f295-6wp9-qqfg
-- High: https://github.com/navidrome/navidrome/security/advisories/GHSA-f22h-6qxh-rqq2
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562748
-base-commit: 5148f6957fbb8cb6da56ac95d32a93e8128f2d35
+ pkgs/by-name/na/navidrome/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
+index 21c404124953..ab47fc3cdd53 100644
+--- a/pkgs/by-name/na/navidrome/package.nix
++++ b/pkgs/by-name/na/navidrome/package.nix
+@@ -1,9 +1,8 @@
+ {
+-  buildGoModule,
++  buildGo127Module,
+   buildPackages,
+   fetchFromGitHub,
+   fetchNpmDeps,
+-  fetchpatch,
+   lib,
+   nodejs_24,
+   npmHooks,
+@@ -19,18 +18,18 @@
+   plugins ? [ ],
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "navidrome";
+-  version = "0.63.2";
++  version = "0.64.0";
+ 
+   src = fetchFromGitHub {
+     owner = "navidrome";
+     repo = "navidrome";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-s0Pd6yT9NX2VFSPbLPX6Zqon8Y3qyDPGCKvqHPxcZ88=";
++    hash = "sha256-2GUAGuwVE3i49g/mGN3zd1J1y9jVhF0g4hKGceSQwD8=";
+   };
+ 
+-  vendorHash = "sha256-lNjOVrlRD6ptDBpmfGYCN3Vkal9ACciOyS1RANzKYK4=";
++  vendorHash = "sha256-1aKih0Xl5OfV4IO/2E0S31rHhRx356zl2QPM96jcFco=";
+ 
+   npmRoot = "ui";
+ 
