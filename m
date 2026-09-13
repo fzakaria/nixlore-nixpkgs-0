@@ -1,47 +1,44 @@
-From: "eveeifyeve" <88671402+Eveeifyeve@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.powerline: use installFonts hook
-Date: Sun, 13 Sep 2026 03:49:10 +0000
-Message-ID: <562765.patch.45d48aad8b60@nixpkgs.nixlore.dev>
-In-Reply-To: <562765@nixpkgs.nixlore.dev>
-References: <562765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] texlyre: 0.9.0 -> 0.10.1
+Date: Sun, 13 Sep 2026 03:51:09 +0000
+Message-ID: <562760.c5650976324@nixpkgs.nixlore.dev>
+In-Reply-To: <562760@nixpkgs.nixlore.dev>
+References: <562760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562765/commits/45d48aad8b601d3addaffcbf1285cae9cc69dda8
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562760#issuecomment-5650976324
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/powerline/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/powerline/default.nix b/pkgs/development/python-modules/powerline/default.nix
-index 794bc93486f6..1e4f881453a9 100644
---- a/pkgs/development/python-modules/powerline/default.nix
-+++ b/pkgs/development/python-modules/powerline/default.nix
-@@ -9,6 +9,7 @@
-   pyuv,
-   i3ipc,
-   stdenv,
-+  installFonts,
- }:
- 
- # TODO: bzr support is missing because nixpkgs switched to `breezy`
-@@ -37,12 +38,13 @@ buildPythonPackage rec {
-   # tests are travis-specific
-   doCheck = false;
- 
-+  nativeBuildInputs = [
-+    installFonts
-+  ];
-+
-   postInstall = ''
--    install -dm755 "$out/share/fonts/OTF/"
-     install -dm755 "$out/etc/fonts/conf.d"
--    install -m644 "font/PowerlineSymbols.otf" "$out/share/fonts/OTF/PowerlineSymbols.otf"
-     install -m644 "font/10-powerline-symbols.conf" "$out/etc/fonts/conf.d/10-powerline-symbols.conf"
--
-     install -dm755 "$out/share/fish/vendor_functions.d"
-     install -m644 "powerline/bindings/fish/powerline-setup.fish" "$out/share/fish/vendor_functions.d/powerline-setup.fish"
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 562760`
+Commit: [`5098a48b732081996e09793d169d242eba9e3efa`](https://github.com/NixOS/nixpkgs/commit/5098a48b732081996e09793d169d242eba9e3efa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5098a48b732081996e09793d169d242eba9e3efa..pull/562760/head))
+Merge: [`102888d051495f0bf2f11a6d6d75fb7ed169aa40`](https://github.com/NixOS/nixpkgs/commit/102888d051495f0bf2f11a6d6d75fb7ed169aa40)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/34736095358/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- texlyre
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- texlyre
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- texlyre
