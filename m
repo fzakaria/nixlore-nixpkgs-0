@@ -1,43 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-alertmanager-receiver: 2026.8.26 -> 2026.9.9
-Date: Sun, 13 Sep 2026 09:41:00 +0000
-Message-ID: <562839.patch.ed1d081a3af4@nixpkgs.nixlore.dev>
-In-Reply-To: <562839@nixpkgs.nixlore.dev>
-References: <562839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celf: fix build error
+Date: Sun, 13 Sep 2026 09:43:40 +0000
+Message-ID: <562834.c5652512917@nixpkgs.nixlore.dev>
+In-Reply-To: <562834@nixpkgs.nixlore.dev>
+References: <562834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562839/commits/ed1d081a3af4b85142e00ccdabe1430b201627cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562834#issuecomment-5652512917
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-index 8f484dc1e881..4c695926a3d7 100644
---- a/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-+++ b/pkgs/by-name/ma/matrix-alertmanager-receiver/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "matrix-alertmanager-receiver";
--  version = "2026.8.26";
-+  version = "2026.9.9";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "metio";
-     repo = "matrix-alertmanager-receiver";
-     tag = finalAttrs.version;
--    hash = "sha256-Qlg3IvfTQ0lzPN+m4usRT5SW4IFWXkvG4PRGIhwukcs=";
-+    hash = "sha256-5lDCIvpQKS4c5+NtsOzf8u/xMUpMXgf3ll7YTJxabiI=";
-   };
- 
--  vendorHash = "sha256-AJ5st9AHf2laZI1hdGa0oFsPA8ulSSUFnSyeNttqem0=";
-+  vendorHash = "sha256-pCmlhtxeikgNm720lkMz10civmo7nDcBINcwMn0wRnM=";
- 
-   env.CGO_ENABLED = "0";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562834`
+Commit: [`33e388e8bfc2ff1b3fc746cd9ffe32fb90cb70bf`](https://github.com/NixOS/nixpkgs/commit/33e388e8bfc2ff1b3fc746cd9ffe32fb90cb70bf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33e388e8bfc2ff1b3fc746cd9ffe32fb90cb70bf..pull/562834/head))
+Merge: [`66790d1133c21e026f53c1a7ad60e4088a329336`](https://github.com/NixOS/nixpkgs/commit/66790d1133c21e026f53c1a7ad60e4088a329336)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34749937523/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- celf
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- celf
