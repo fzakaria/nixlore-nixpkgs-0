@@ -1,38 +1,42 @@
-From: "Marko Muller" <mx2uller@pm.me>
+From: "kaynetik" <kaynetik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sview: 26.07 -> 26.09
-Date: Sun, 13 Sep 2026 17:25:54 +0000
-Message-ID: <562958.patch.a00f8f41d8b4@nixpkgs.nixlore.dev>
-In-Reply-To: <562958@nixpkgs.nixlore.dev>
-References: <562958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] croc: 11.1.0 -> 11.5.2
+Date: Sun, 13 Sep 2026 17:25:57 +0000
+Message-ID: <562700.r5191518976@nixpkgs.nixlore.dev>
+In-Reply-To: <562700@nixpkgs.nixlore.dev>
+References: <562700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562958/commits/a00f8f41d8b4345440a0dc02ed7e96301153ccb1
-X-GitHub-Login: Mx2uller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562700#pullrequestreview-5191518976
+X-GitHub-Login: kaynetik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sv/sview/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/sv/sview/package.nix b/pkgs/by-name/sv/sview/package.nix
-index e2a83a4014ca..40db919232f5 100644
---- a/pkgs/by-name/sv/sview/package.nix
-+++ b/pkgs/by-name/sv/sview/package.nix
-@@ -24,13 +24,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sview";
--  version = "26.07";
-+  version = "26.09";
- 
-   src = fetchFromGitHub {
-     owner = "gkv311";
-     repo = "sview";
-     tag = lib.replaceString "." "_" version;
--    hash = "sha256-Kyz+FHYpBKKAyHMEM0DTKNNIAw4/tORxeCOFOLySspY=";
-+    hash = "sha256-q254Yw7uipeYHwaTYoHlK3hBveWbhtn5zguwCgqEjYE=";
-   };
- 
-   droidSansFallback = fetchurl {
+Thanks for the update! I reviewed this and reproduced the aarch64-darwin failure locally.
+
+I think there's a better fix here than skipping the test.
+
+The diagnosis above is right - `TestWaitingSendExitsPromptlyOnInterrupt` fails because its local relay can't bind inside the sandbox. Two small corrections though:
+
+- The port isn't fixed at 47283. The test uses `basePort := 40000 + os.Getpid()%10000`.
+- The error is `bind: operation not permitted`, not `address already in use`. That's the macOS sandbox refusing the bind, not a port clash.
+- `LC_UUID` is causing non-deterministic build warning, but imho this is not an issue in the current scenario. 
+
+What actually happens: `setupLocalRelay` looks for a free port with `utils.FindOpenPorts("127.0.0.1", ...)`, which counts a port as free if it *can't* dial it. In the darwin sandbox nothing can be dialled, so the first port always looks free. cro then binds it on all interfaces (empty host, so `:PORT`) and the sandbox says no.
+Linux is fine because each build gets its own network namespace.
+
+So instead of skipping, we can just give the build the permission it needs:
+
+```nix
+  __darwinAllowLocalNetworking = true;
+
+  passthru = {
+    tests = {
+```
+
+I tested this on aarch64-darwin: green with the sandbox on, three reruns in a row, and the x86_64-linux `.drv` hash is unchanged so it costs nothing on Linux. It also keeps the test running, which matters here - `subPackages = [ "." ]` means that file is the only thing `checkPhase` executes, so skipping it would leave darwin with no test coverage at all.
+
+@ryan4yin @equirosa would appreciate your take on the local networking bit. It's already used in ~900 packages,
+but I'm not sure how the community feels about it as the go-to answer for this kind of thing.
