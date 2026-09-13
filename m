@@ -1,30 +1,27 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coq_8_{7,8,9}: fix build by adding missing camlp5
-Date: Sun, 13 Sep 2026 12:01:30 +0000
-Message-ID: <562865.patch.1892d504a80b@nixpkgs.nixlore.dev>
-In-Reply-To: <562865@nixpkgs.nixlore.dev>
-References: <562865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-sound-theme: 1.7.0 -> 1.8.0
+Date: Sun, 13 Sep 2026 12:01:38 +0000
+Message-ID: <562863.c5653132598@nixpkgs.nixlore.dev>
+In-Reply-To: <562863@nixpkgs.nixlore.dev>
+References: <562863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562865/commits/1892d504a80b224758e935f19dbcaf1ddc4ae273
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562863#issuecomment-5653132598
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/coq/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/logic/coq/default.nix b/pkgs/applications/science/logic/coq/default.nix
-index df72fb342d76..463ff27cce26 100644
---- a/pkgs/applications/science/logic/coq/default.nix
-+++ b/pkgs/applications/science/logic/coq/default.nix
-@@ -147,6 +147,7 @@ let
-     ocamlPackages.ocaml
-     ocamlPackages.findlib
-   ]
-+  ++ lib.optional (!coqAtLeast "8.10") ocamlPackages.camlp5
-   ++ lib.optional (coqAtLeast "8.14") dune;
-   ocamlBuildInputs = [
-     ocamlPackages.findlib
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562863`
+Commit: `ee2fc65bcfe8bcb2dcb9bbd1f7a86de61116ee8c`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- cosmic-sound-theme
