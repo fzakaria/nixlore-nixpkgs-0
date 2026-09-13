@@ -1,15 +1,27 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] {_7zz,_7zip-zstd}/setup-hook.sh: don't extract alternate streams; allow safe parent symlinks; _7zip-zstd: install 7z.so on darwin
-Date: Sun, 13 Sep 2026 11:47:57 +0000
-Message-ID: <562093.c5653067588@nixpkgs.nixlore.dev>
-In-Reply-To: <562093@nixpkgs.nixlore.dev>
-References: <562093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filen-desktop: 3.0.47 -> 3.0.53
+Date: Sun, 13 Sep 2026 13:06:43 +0000
+Message-ID: <562174.rc3999700334@nixpkgs.nixlore.dev>
+In-Reply-To: <562174.patch.247f916473cd@nixpkgs.nixlore.dev>
+References: <562174@nixpkgs.nixlore.dev> <562174.patch.247f916473cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562093#issuecomment-5653067588
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562174#discussion_r3999700334
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't use Darwin, so I have no objections.
+> diff --git a/pkgs/by-name/fi/filen-desktop/package.nix b/pkgs/by-name/fi/filen-desktop/package.nix
+> @@ -7,16 +7,20 @@
+> [...]
+>  let
+>    packageName = "filen-desktop";
+> -  packageVersion = "3.0.47";
+> +  packageVersion = "3.0.53";
+>    desktopName = "Filen Desktop";
+>    appName = "Filen";
+> +  rcloneArch = if stdenv.hostPlatform.isAarch64 then "arm64" else "amd64";
+> +  rcloneOs = if stdenv.hostPlatform.isDarwin then "osx" else "linux";
+
+meta.platforms permit more than just {x86_64,aarch64}-{linux,darwin}
