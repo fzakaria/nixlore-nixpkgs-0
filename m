@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] space-station-14-launcher: 0.39.1 -> 0.40.1
-Date: Sun, 13 Sep 2026 17:06:03 +0000
-Message-ID: <562941.merged.1789319163@nixpkgs.nixlore.dev>
-In-Reply-To: <562941@nixpkgs.nixlore.dev>
-References: <562941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] consul: 1.22.7 -> 2.0.4
+Date: Sun, 13 Sep 2026 17:06:23 +0000
+Message-ID: <562640.c5654741016@nixpkgs.nixlore.dev>
+In-Reply-To: <562640@nixpkgs.nixlore.dev>
+References: <562640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562941
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562640#issuecomment-5654741016
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 125350d1e890d8ebe580c8814df267ddc993ab6f.
+@RumBugen well thanks instead to whomever added this useful bot check!
