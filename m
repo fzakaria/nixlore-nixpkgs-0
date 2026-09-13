@@ -1,49 +1,56 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] emacs.pkgs.nu-mode: 20250211.1243 -> 20260913.1919
-Date: Sun, 13 Sep 2026 04:10:45 +0000
-Message-ID: <562769.patch.2d56dc88b3ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] emacs.pkgs.hermes: 0.6.0 -> 0.7.0
+Date: Sun, 13 Sep 2026 04:10:46 +0000
+Message-ID: <562769.patch.863ef8e8567d@nixpkgs.nixlore.dev>
 In-Reply-To: <562769@nixpkgs.nixlore.dev>
 References: <562769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562769/commits/2d56dc88b3ca69cedc3e3f675138e65c542cb3a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562769/commits/863ef8e8567d634f0d70523ee6653a7ebe89fdd3
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes[1] build with Emacs 31.
-
-[1]: https://github.com/pyluyten/emacs-nu/issues/40
+We also bump the -devel variant.
 ---
- .../emacs/elisp-packages/recipes-archive-melpa.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../editors/emacs/elisp-packages/nongnu-devel-generated.nix | 6 +++---
+ .../editors/emacs/elisp-packages/nongnu-generated.nix       | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-index 2d524035f342..2e3ad15800d5 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-+++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
-@@ -90859,9 +90859,9 @@
-   "fetcher": "github",
-   "repo": "pyluyten/emacs-nu",
-   "unstable": {
--   "version": [
--    20250211,
--    1243
-+  "version": [
-+    20260913,
-+    1919
-    ],
-    "deps": [
-     "ace-window",
-@@ -90871,8 +90871,8 @@
-     "undo-tree",
-     "which-key"
-    ],
--   "commit": "6510bc3f22e921aeb8ef3190bca1f432acc2870e",
--   "sha256": "0i636xql6s9fg9ggs5a1j70bsn6qgabdhqdic8vmxy1sjggiv2g7"
-+   "commit": "157c414bb451a84fc4add88c328da33ef76058fc",
-+   "sha256": "0rlpazzkxa4jhq0a3gh314sfylc0n030a7m0miblj78hi6h7zw1r"
-   }
-  },
-  {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
+index fefdb6f9dfa9..b35517e940d2 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
+@@ -3032,10 +3032,10 @@
+     elpaBuild {
+       pname = "hermes";
+       ename = "hermes";
+-      version = "0.6.0.0.20260912.4";
++      version = "0.7.0.0.20260914.0";
+       src = fetchurl {
+-        url = "https://elpa.nongnu.org/nongnu-devel/hermes-0.6.0.0.20260912.4.tar";
+-        sha256 = "04l04n9sg7fsz89hfc8vchcjl6hbalv7j3mwblpkiqwa9yryfizc";
++        url = "https://elpa.nongnu.org/nongnu-devel/hermes-0.7.0.0.20260914.0.tar";
++        sha256 = "0py584fqw4qdvwjkn7dcsydnvc9b6hk08b627zb1fj01ysfvqnrm";
+       };
+       packageRequires = [
+         keymap-popup
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+index 5289c6723487..bda6c4f4a2f2 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+@@ -3049,10 +3049,10 @@
+     elpaBuild {
+       pname = "hermes";
+       ename = "hermes";
+-      version = "0.6.0";
++      version = "0.7.0";
+       src = fetchurl {
+-        url = "https://elpa.nongnu.org/nongnu/hermes-0.6.0.tar";
+-        sha256 = "148qm8p0qy3g914hc7nx7wv2n90d4d1mxx4s3q0xxkzv6fi4i9z7";
++        url = "https://elpa.nongnu.org/nongnu/hermes-0.7.0.tar";
++        sha256 = "0g2rqq1r1np0z1f0kqqfnrnixq729v84gq0frhc6d3rmrp6lv0z1";
+       };
+       packageRequires = [
+         keymap-popup
