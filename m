@@ -1,50 +1,53 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] celf: fix build error
-Date: Sun, 13 Sep 2026 09:32:45 +0000
-Message-ID: <562834@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] celf: fix build error
+Date: Sun, 13 Sep 2026 09:32:46 +0000
+Message-ID: <562834.patch.33e388e8bfc2@nixpkgs.nixlore.dev>
+In-Reply-To: <562834@nixpkgs.nixlore.dev>
+References: <562834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562834
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562834/commits/33e388e8bfc2ff1b3fc746cd9ffe32fb90cb70bf
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`celf` is incompatible with the latest version of `smlnj`, so we need to switch to `smlnj-legacy` to fix the build failure.
-
-Hydra error log: https://hydra.nixos.org/build/345080648
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562834
-base-commit: d025c9648767dcfd17bac2c11e11aad77dd7c374
+ pkgs/by-name/ce/celf/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ce/celf/package.nix b/pkgs/by-name/ce/celf/package.nix
+index 678993b613c9..2487f5b36644 100644
+--- a/pkgs/by-name/ce/celf/package.nix
++++ b/pkgs/by-name/ce/celf/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  smlnj,
++  smlnj-legacy,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -16,18 +16,18 @@ stdenv.mkDerivation {
+     sha256 = "0slrwcxglp0sdbp6wr65cdkl5wcap2i0fqxbwqfi1q3cpb6ph6hq";
+   };
+ 
+-  buildInputs = [ smlnj ];
++  buildInputs = [ smlnj-legacy ];
+ 
+   # (can also build with MLton)
+   buildPhase = ''
+-    export SMLNJ_HOME=${smlnj}
++    export SMLNJ_HOME=${smlnj-legacy}
+     sml < main-export.sml
+   '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
+     cp .heap* $out/bin/
+-    ./.mkexec ${smlnj}/bin/sml $out/bin celf
++    ./.mkexec ${smlnj-legacy}/bin/sml $out/bin celf
+   '';
+ 
+   meta = {
