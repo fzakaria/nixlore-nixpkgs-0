@@ -1,31 +1,27 @@
-From: "Jack Boykin" <jtboykin.jb@gmail.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux/common-config: enable AMD_PMF_UTIL_SUPPORT on >= 7.3
-Date: Sun, 13 Sep 2026 22:37:52 +0000
-Message-ID: <563024.patch.9d6cab4c69df@nixpkgs.nixlore.dev>
-In-Reply-To: <563024@nixpkgs.nixlore.dev>
-References: <563024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openbao: 2.6.2 -> 2.7.0, openbaoPlugins: init, nixos/openbao: add plugins option
+Date: Sun, 13 Sep 2026 22:39:54 +0000
+Message-ID: <562994.c5656663149@nixpkgs.nixlore.dev>
+In-Reply-To: <562994@nixpkgs.nixlore.dev>
+References: <562994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563024/commits/9d6cab4c69df33874683bad7aa1d6e1a3c295e2d
-X-GitHub-Login: jackboykin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562994#issuecomment-5656663149
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-AMD_PMF_UTIL_SUPPORT was deferred from the initial 7.3-rc1 commit due to a link-time build failure, now fixed upstream in 7.3-rc3.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+My AI (opencode Big Pickle model) came with the following review:
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index a8197f1c8265..bf7ba4373479 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -185,6 +185,7 @@ let
-       X86_INTEL_LPSS = yes;
-       X86_INTEL_PSTATE = yes;
-       X86_AMD_PSTATE = whenAtLeast "5.17" yes;
-+      AMD_PMF_UTIL_SUPPORT = whenAtLeast "7.3" yes;
-       # Intel DPTF (Dynamic Platform and Thermal Framework) Support
-       ACPI_DPTF = yes;
- 
+Review of nixpkgs PR 562994 (openbao 2.6.2 → 2.7.0-beta + plugins) is complete. The reviewer built everything: all 21 plugin derivations and the NixOS test pass, shared hashes verified legitimate.
+
+Key findings, by severity:
+
+- **Medium — `withHsm` removal breaks existing configs**: dropping the arg makes `pkgs.openbao.override { withHsm = ...; }` hard-eval-error, and Linux users relying on the default silently lose builtin HSM. Suggested keeping it as a deprecated arg with `lib.warn`.
+- **Low — module-injected `settings.plugin_directory`/`plugin`** (openbao.nix:124-134) hard-merge with any pre-existing user stanzas on upgrade; `plugin_directory` could be `lib.mkDefault`.
+- **Low — bind-mount collision check** only keys on `pluginType/pluginName`, not `meta.mainProgram`; no current package collides but it's cheap to add.
+- **Low — `kms` registration and `secrets-gitlab`** are unexercised in the test.
+- **Process — release notes missing** for the breaking bump.
+
+Items 1 and 2 are what will actually affect real users on upgrade; none block the approach. The review didn't generate a written file, so if you'd like I can draft inline review comments for `git review`/GitHub, or address specific findings (e.g., fixing the `withHsm` deprecation).
