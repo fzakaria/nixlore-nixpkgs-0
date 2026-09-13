@@ -1,39 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiomodernforms: 0.2.0 -> 0.3.1
-Date: Sun, 13 Sep 2026 09:24:46 +0000
-Message-ID: <562833.patch.14396a5bef9e@nixpkgs.nixlore.dev>
-In-Reply-To: <562833@nixpkgs.nixlore.dev>
-References: <562833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.12.0 -> 1.13.0
+Date: Sun, 13 Sep 2026 09:27:48 +0000
+Message-ID: <562739.c5652444565@nixpkgs.nixlore.dev>
+In-Reply-To: <562739@nixpkgs.nixlore.dev>
+References: <562739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562833/commits/14396a5bef9e2a71896e88eedb1a45de5f67cd04
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562739#issuecomment-5652444565
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiomodernforms/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiomodernforms/default.nix b/pkgs/development/python-modules/aiomodernforms/default.nix
-index 38d01cb8d4d8..d9d016c8cbed 100644
---- a/pkgs/development/python-modules/aiomodernforms/default.nix
-+++ b/pkgs/development/python-modules/aiomodernforms/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aiomodernforms";
--  version = "0.2.0";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wonderslug";
-     repo = "aiomodernforms";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-KSCADrZJgoXTo6+k3fVd0eQzattKmmT8HYyEAogrGDU=";
-+    hash = "sha256-kLebIcnNOj9XrP7yc5eH7vMd61s5S/JhgPmB60xoRpU=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562739`
+Commit: `04d597a672adbeafa8f45cb452f099cde805c5fc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- haskellPackages.haskell-pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresql17Packages.pgmq
+- postgresqlPackages.pgmq (postgresql18Packages.pgmq)
+- postgresql19Packages.pgmq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- haskellPackages.haskell-pgmq
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresql17Packages.pgmq
+- postgresqlPackages.pgmq (postgresql18Packages.pgmq)
+- postgresql19Packages.pgmq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- postgresql14Packages.pgmq
+- postgresql15Packages.pgmq
+- postgresql16Packages.pgmq
+- postgresql17Packages.pgmq
+- postgresqlPackages.pgmq (postgresql18Packages.pgmq)
+- postgresql19Packages.pgmq
