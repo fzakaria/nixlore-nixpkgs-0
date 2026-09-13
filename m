@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopass-summon-provider: 1.17.0 -> 1.17.2
-Date: Sun, 13 Sep 2026 02:38:41 +0000
-Message-ID: <562751.patch.38963d03d63b@nixpkgs.nixlore.dev>
-In-Reply-To: <562751@nixpkgs.nixlore.dev>
-References: <562751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handy: allow local networking on Darwin
+Date: Sun, 13 Sep 2026 02:40:05 +0000
+Message-ID: <562744.c5650312496@nixpkgs.nixlore.dev>
+In-Reply-To: <562744@nixpkgs.nixlore.dev>
+References: <562744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562751/commits/38963d03d63b404bb66a08f5c5005a5cfb636913
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562744#issuecomment-5650312496
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopass-summon-provider/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gopass-summon-provider/package.nix b/pkgs/by-name/go/gopass-summon-provider/package.nix
-index cefd51634284..f6ffe7c13dd1 100644
---- a/pkgs/by-name/go/gopass-summon-provider/package.nix
-+++ b/pkgs/by-name/go/gopass-summon-provider/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gopass-summon-provider";
--  version = "1.17.0";
-+  version = "1.17.2";
- 
-   src = fetchFromGitHub {
-     owner = "gopasspw";
-     repo = "gopass-summon-provider";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QBulvVbpJCtQ3ay655ic0J9sPR2JfwFlVPzLXEYX79Q=";
-+    hash = "sha256-OWQQXMUKz8EmyowTVRaO8FhskXEGO0asWP7J/Xqd90k=";
-   };
- 
--  vendorHash = "sha256-QShKZLYF3/uMFb7O2MGfLB2cFVQwlVLF/Bi2f0UuCDA=";
-+  vendorHash = "sha256-7wwjPcnAJ/9l8ff2qqqU/Z8l223g0GDogJbf3TwcOaw=";
- 
-   subPackages = [ "." ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 562744`
+Commit: [`cae2a1dd466f0ba4f921b785bd20812017982a58`](https://github.com/NixOS/nixpkgs/commit/cae2a1dd466f0ba4f921b785bd20812017982a58) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cae2a1dd466f0ba4f921b785bd20812017982a58..pull/562744/head))
+Merge: [`382e54d0af5e5203723dffd3c1798c7ca6c41c0c`](https://github.com/NixOS/nixpkgs/commit/382e54d0af5e5203723dffd3c1798c7ca6c41c0c)
+
+Triggered by @sharno (601606)
+Logs: https://github.com/sharno/nixpkgs-review-gha/actions/runs/34732520752/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- handy
