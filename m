@@ -1,17 +1,17 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] joplin-desktop: 3.6.16 -> 3.7.18
+Subject: Re: [PATCH 0/1] beadwork: 0.13.2 -> 0.13.3
 Date: Sun, 13 Sep 2026 10:43:36 +0000
-Message-ID: <562806.rc3999402285@nixpkgs.nixlore.dev>
-In-Reply-To: <562806.patch.29d2812b7e28@nixpkgs.nixlore.dev>
-References: <562806@nixpkgs.nixlore.dev> <562806.patch.29d2812b7e28@nixpkgs.nixlore.dev>
+Message-ID: <562816.r5190439629@nixpkgs.nixlore.dev>
+In-Reply-To: <562816@nixpkgs.nixlore.dev>
+References: <562816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562806#discussion_r3999402285
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562816#pullrequestreview-5190439629
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
+Approved.
 
-this is obsolete now, should be removed
+Reviewed-by: Munksgaard <Munksgaard@users.noreply.github.com>
