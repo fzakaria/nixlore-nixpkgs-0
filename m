@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] woof-doom: 15.3.0 -> 16.0.0, modernize
-Date: Sun, 13 Sep 2026 13:27:05 +0000
-Message-ID: <561240.merged.1789306025@nixpkgs.nixlore.dev>
-In-Reply-To: <561240@nixpkgs.nixlore.dev>
-References: <561240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/spacecookie: fix
+Date: Sun, 13 Sep 2026 13:29:09 +0000
+Message-ID: <561289.merged.1789306149@nixpkgs.nixlore.dev>
+In-Reply-To: <561289@nixpkgs.nixlore.dev>
+References: <561289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561240
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561289
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00f3b62a51aef57251bdcd41771b39fba2e15fdf.
+Merged into master as b7ee2d6668d5402e74a63f82025b663bdd9a438f.
