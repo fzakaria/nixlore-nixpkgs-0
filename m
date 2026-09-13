@@ -1,31 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "maxmosk" <maxmosk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/renderdoc: Init module
-Date: Sun, 13 Sep 2026 12:18:52 +0000
-Message-ID: <562582.rc3999591850@nixpkgs.nixlore.dev>
-In-Reply-To: <562582.patch.607ae289163f@nixpkgs.nixlore.dev>
-References: <562582@nixpkgs.nixlore.dev> <562582.patch.607ae289163f@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kreya
+Date: Sun, 13 Sep 2026 12:21:21 +0000
+Message-ID: <562629.c5653229287@nixpkgs.nixlore.dev>
+In-Reply-To: <562629@nixpkgs.nixlore.dev>
+References: <562629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582#discussion_r3999591850
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562629#issuecomment-5653229287
+X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/renderdoc.nix b/nixos/modules/programs/renderdoc.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    environment.etc = lib.mkIf (cfg.installVulkanLayer && cfg.package != null) (
-> +      lib.mapAttrs' (
-> +        name: _: lib.nameValuePair "vulkan/implicit_layer.d/${name}" { source = "${layerDir}/${name}"; }
-> +      ) (builtins.readDir layerDir)
-> +    );
-> +  };
-> +
-> +  meta.maintainers = with lib.maintainers; [ ShyAssassin ];
-
-```suggestion
-  meta.maintainers = with lib.maintainers; [ ShyAssassin pbsds ];
-```
-
-:+1:
+It was reproduced. It looks like the vendor has removed this version, so i will try resolve the issue by updating the package.
