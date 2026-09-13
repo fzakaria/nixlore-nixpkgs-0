@@ -1,25 +1,48 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] elm-land: patch for elm 0.19.2
-Date: Sun, 13 Sep 2026 22:33:24 +0000
-Message-ID: <558151.rc4001113156@nixpkgs.nixlore.dev>
-In-Reply-To: <558151.patch.c14aecc212b4@nixpkgs.nixlore.dev>
-References: <558151@nixpkgs.nixlore.dev> <558151.patch.c14aecc212b4@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 22:46:08 +0000
+Message-ID: <558151.c5656696829@nixpkgs.nixlore.dev>
+In-Reply-To: <558151@nixpkgs.nixlore.dev>
+References: <558151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558151#discussion_r4001113156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558151#issuecomment-5656696829
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/el/elm-land/package.nix b/pkgs/by-name/el/elm-land/package.nix
-> @@ -37,6 +44,15 @@ buildNpmPackage rec {
->        ln -sf ${lib.getExe elmPackages.elm} node_modules/.bin/elm
->      '';
->  
-> +  patches = [
-> +    (fetchpatch {
-> +      # TODO change to elm-land/elm-land once discord PR pre-flight process is complete
-> +      url = "https://github.com/jerith666/elm-land/commit/f37535cd054323e3d05e0ff10bd1356f7a3ccd92.patch";
+## :white_check_mark: `nixpkgs-review` result
 
-Maybe vendor this patch instead of using own fork/open PR as per https://github.com/NixOS/nixpkgs/issues/476406?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 558151`
+Commit: [`c14aecc212b4ca5177a68af26983d7a669135541`](https://github.com/NixOS/nixpkgs/commit/c14aecc212b4ca5177a68af26983d7a669135541) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c14aecc212b4ca5177a68af26983d7a669135541..pull/558151/head))
+Merge: [`057a9dfbebd8228fdeefd792ede0e0394e9cfab0`](https://github.com/NixOS/nixpkgs/commit/057a9dfbebd8228fdeefd792ede0e0394e9cfab0)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34787048521/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- elm-land
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- elm-land
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- elm-land
