@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf-language-server: 0.1.4 -> 0.1.8
-Date: Sun, 13 Sep 2026 17:26:34 +0000
-Message-ID: <552063.merged.1789320394@nixpkgs.nixlore.dev>
-In-Reply-To: <552063@nixpkgs.nixlore.dev>
-References: <552063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cook-cli: re-add server
+Date: Sun, 13 Sep 2026 18:05:47 +0000
+Message-ID: <552347.c5655082911@nixpkgs.nixlore.dev>
+In-Reply-To: <552347@nixpkgs.nixlore.dev>
+References: <552347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552063
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552347#issuecomment-5655082911
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 535ae9d3303fd394d3900ed82090247e7b32b6b3.
+I forgot to mention, in the last push, i removed the thing to skip the test, as per discussed in this comment https://github.com/NixOS/nixpkgs/pull/552347#issuecomment-5358212092
