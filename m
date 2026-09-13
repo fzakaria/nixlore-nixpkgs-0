@@ -1,15 +1,15 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks: 0.3.1 -> 26.08
-Date: Sun, 13 Sep 2026 13:15:16 +0000
-Message-ID: <556173.closed.1789305316@nixpkgs.nixlore.dev>
-In-Reply-To: <556173@nixpkgs.nixlore.dev>
-References: <556173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-pyroscope-app: 2.2.0 -> 2.3.0
+Date: Sun, 13 Sep 2026 17:17:33 +0000
+Message-ID: <556189.merged.1789319853@nixpkgs.nixlore.dev>
+In-Reply-To: <556189@nixpkgs.nixlore.dev>
+References: <556189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556173
-X-GitHub-Login: thelolcoder2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556189
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as b77ae6d4067620bfcea8f44bde2b512922da6a30.
