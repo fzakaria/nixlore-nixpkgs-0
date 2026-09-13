@@ -1,61 +1,30 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rtk: 0.47.0 -> 0.49.0
-Date: Sun, 13 Sep 2026 05:20:52 +0000
-Message-ID: <562775.patch.b25108892908@nixpkgs.nixlore.dev>
-In-Reply-To: <562775@nixpkgs.nixlore.dev>
-References: <562775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-agent: 2.3.3 -> 2.3.5
+Date: Sun, 13 Sep 2026 05:21:28 +0000
+Message-ID: <562761.c5651361200@nixpkgs.nixlore.dev>
+In-Reply-To: <562761@nixpkgs.nixlore.dev>
+References: <562761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562775/commits/b2510889290875f32b13a623050e582a51cce926
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562761#issuecomment-5651361200
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Skip `signalled_run_still_prints_captured_output`, which waits on a shim
-subprocess that never gets scheduled inside the build sandbox and only
-ever fails on its own 60s timeout.
+@Moraxyc wants to merge this PR.
 
-Assisted-by: Claude Code (claude-opus-5)
----
- pkgs/by-name/rt/rtk/package.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
 
-diff --git a/pkgs/by-name/rt/rtk/package.nix b/pkgs/by-name/rt/rtk/package.nix
-index d2661d1230ff..e8592dc749d6 100644
---- a/pkgs/by-name/rt/rtk/package.nix
-+++ b/pkgs/by-name/rt/rtk/package.nix
-@@ -13,17 +13,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rtk";
--  version = "0.47.0";
-+  version = "0.49.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rtk-ai";
-     repo = "rtk";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-qYVkFLS6G4Tf1NmD9B3kJkyb47XREoVE65EqBtbzzjs=";
-+    hash = "sha256-wlb+yPTsMiZsh3AKzLNM1eFpOvbnLgLb/cCsLG/YrJU=";
-   };
- 
--  cargoHash = "sha256-2lwLPia3v7xagKsrCpayixZMmOqX15qrjsVP8/RQCXE=";
-+  cargoHash = "sha256-cgRtXTd75uKInBnf6dP6e4KHyA2IP9lLEKwVzGq16gg=";
- 
-   nativeBuildInputs = [
-     makeWrapper
-@@ -49,6 +49,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
-+  checkFlags = [
-+    # Waits on a shim subprocess that never gets scheduled inside the build sandbox, so it only ever
-+    # fails on its own 60s timeout.
-+    "--skip=signalled_run_still_prints_captured_output"
-+  ];
-+
-   nativeInstallCheckInputs = [
-     versionCheckHook
-   ];
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
