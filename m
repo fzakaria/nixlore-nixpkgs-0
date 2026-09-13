@@ -1,62 +1,44 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/39] pied: modernize
-Date: Sun, 13 Sep 2026 16:10:52 +0000
-Message-ID: <562933.patch.2416979a4279@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/39] quickgui: modernize
+Date: Sun, 13 Sep 2026 16:10:53 +0000
+Message-ID: <562933.patch.fae219a8b26c@nixpkgs.nixlore.dev>
 In-Reply-To: <562933@nixpkgs.nixlore.dev>
 References: <562933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933/commits/2416979a4279c6ed2a31768339b5da09b4501c18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933/commits/fae219a8b26c16c2a9dee08bf293ae3b7f6ca696
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pi/pied/package.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/by-name/qu/quickgui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pi/pied/package.nix b/pkgs/by-name/pi/pied/package.nix
-index ef1fbe58531b..7fc09d8d45f7 100644
---- a/pkgs/by-name/pi/pied/package.nix
-+++ b/pkgs/by-name/pi/pied/package.nix
-@@ -5,22 +5,20 @@
-   gst_all_1,
+diff --git a/pkgs/by-name/qu/quickgui/package.nix b/pkgs/by-name/qu/quickgui/package.nix
+index 35239765df93..5179fccb9df0 100644
+--- a/pkgs/by-name/qu/quickgui/package.nix
++++ b/pkgs/by-name/qu/quickgui/package.nix
+@@ -6,13 +6,13 @@
+   flutter332,
+   quickemu,
  }:
- 
--flutter347.buildFlutterApplication rec {
-+flutter347.buildFlutterApplication (finalAttrs: {
-   pname = "pied";
-   version = "0.3.2";
- 
+-flutter332.buildFlutterApplication rec {
++flutter332.buildFlutterApplication (finalAttrs: {
+   pname = "quickgui";
+   version = "1.2.10";
    src = fetchFromGitHub {
-     owner = "Elleo";
-     repo = "pied";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-5QnlbhsOmQx8DiKdTLQe0DAmKedHgUWZkEEWuls0Kz4=";
+     owner = "quickemu-project";
+     repo = "quickgui";
+-    rev = version;
++    tag = finalAttrs.version;
+     hash = "sha256-M2Qy66RqsjXg7ZpHwaXCN8qXRIsisnIyaENx3KqmUfQ=";
    };
  
-   pubspecLock = lib.importJSON ./pubspec.lock.json;
-   patches = [ ./patches/add_piper_tts-path.patch ];
- 
--  strictDeps = true;
--
-   buildInputs = [
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-plugins-good
-@@ -35,7 +33,7 @@ flutter347.buildFlutterApplication rec {
-   meta = {
-     description = "Piper text-to-speech voice manager for use with Speech Dispatcher";
-     homepage = "https://github.com/Elleo/pied";
--    changelog = "https://github.com/Elleo/pied/releases/tag/${src.tag}";
-+    changelog = "https://github.com/Elleo/pied/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ genga898 ];
-     mainProgram = "pied";
-@@ -44,4 +42,4 @@ flutter347.buildFlutterApplication rec {
-       lib.systems.inspect.patterns.isDarwin
-     ];
+@@ -65,4 +65,4 @@ flutter332.buildFlutterApplication rec {
+     platforms = [ "x86_64-linux" ];
+     mainProgram = "quickgui";
    };
 -}
 +})
