@@ -1,45 +1,41 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mkdocs-material: 9.7.6 -> 9.7.7
-Date: Sun, 13 Sep 2026 18:41:01 +0000
-Message-ID: <562976.patch.d7553189a15e@nixpkgs.nixlore.dev>
-In-Reply-To: <562976@nixpkgs.nixlore.dev>
-References: <562976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] guileImportsCheckHook: init and convert various
+Date: Sun, 13 Sep 2026 18:42:53 +0000
+Message-ID: <562657.rc4000511654@nixpkgs.nixlore.dev>
+In-Reply-To: <562657.rc3997974801@nixpkgs.nixlore.dev>
+References: <562657@nixpkgs.nixlore.dev> <562657.rc3997974801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562976/commits/d7553189a15e31104731f49869f4e6660e463499
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562657#discussion_r4000511654
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes CVE-2026-73295.
+> diff --git a/doc/hooks/guileImportsCheckHook.section.md b/doc/hooks/guileImportsCheckHook.section.md
+> @@ -0,0 +1,25 @@
+> [...]
+> +  guileImportsCheckHook,
+> +  # ...
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  # ...
+> +
+> +  nativeBuildInputs = [ guileImportsCheckHook ];
 
-https://redirect.github.com/squidfunk/mkdocs-material/releases/tag/9.7.7
+Hmmmmm. I almost wonder if this should just be a `propagatedNativeBuildInputs` of `guile`? then we can do the `stdenv.buildPlatform == stdenv.hostPlatform` check in guile itself? I think I would prefer this:
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-(cherry picked from commit 915103b1a9877c89de7ab8665f4d7863591f560e)
----
- pkgs/development/python-modules/mkdocs-material/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+guile derivation:
+```nix
+propagatedNativeBuildInputs = lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [
+  guileImportsCheckHook
+];
+```
+then in situations where the conditional fails the `guileImportsCheck` list is just ignored. Otherwise this just seems kinda footgun'y and hard to use. 
 
-diff --git a/pkgs/development/python-modules/mkdocs-material/default.nix b/pkgs/development/python-modules/mkdocs-material/default.nix
-index 2b897af4e698..40d1699a70fb 100644
---- a/pkgs/development/python-modules/mkdocs-material/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-material/default.nix
-@@ -28,14 +28,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mkdocs-material";
--  version = "9.7.6";
-+  version = "9.7.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "squidfunk";
-     repo = "mkdocs-material";
-     tag = finalAttrs.version;
--    hash = "sha256-qQtVnWNSh7rJhVyufkebEq6n4lpBI3tZxHRT07AIZFA=";
-+    hash = "sha256-cos0IwQiiDJyodjhHOOpmE1UemsChfLMigRswpqrIA0=";
-   };
- 
-   build-system = [
+This is what python does in its builder: https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/interpreters/python/mk-python-derivation.nix#L349-L352
+
+But given guile doesn't have a builder...
+
+What do you/others think?
