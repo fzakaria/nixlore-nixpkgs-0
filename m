@@ -1,27 +1,25 @@
-From: "randoneering" <randoneering@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neon-cli: init at 9.13.0
-Date: Sun, 13 Sep 2026 01:15:00 +0000
-Message-ID: <553137.c5649888859@nixpkgs.nixlore.dev>
-In-Reply-To: <553137@nixpkgs.nixlore.dev>
-References: <553137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.options: add `optionToDoc`
+Date: Sun, 13 Sep 2026 11:41:45 +0000
+Message-ID: <553364.c5653038483@nixpkgs.nixlore.dev>
+In-Reply-To: <553364@nixpkgs.nixlore.dev>
+References: <553364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553137#issuecomment-5649888859
-X-GitHub-Login: randoneering
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553364#issuecomment-5653038483
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+For the leaf detection, the cleanest way is to preserve a discriminator like `_type = "option"` on every option node, which is already what `mkOption` does.
+If a module has `options.services.myService.type = mkOption ...`, then `doc.services.myService` wouldn't have `_type`, but `doc.services.myService.type` would carry `_type = "option"`.
+So consumers would check `node ? _type` to differentiate an option from their intermediate attrsets
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+For a recursive type, we can do `$defs` / `$ref`.
+If a `fileTree` submodule has a `children` option that accepts more `fileTree` submodules, `fileTree` is placed in `$defs.fileTreeNode`, and `options.fileTree."*".children."*"` would contains `"$ref" = "#/$defs/fileTreeNode"`.
+That's not pretty but that's what JSON schemas does already and it at least breaks the infinite evaluation loop and keeps the schema complete
 
-Command: `nixpkgs-review pr 553137`
-Commit: `98bc759d172edf871d273ab68c65582ad01430ba`
+For `freeformType`, it can be represented alongside `options` at the module level as `freeformType = { type = "..."; description = "..."; }` (= `additionalProperties` in JSON schema)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- neon-cli
+Maybe replicating the full OpenAPI spec is overkill / complex, in which case i wouldn't go further than that because we can get far enough for our use-cases with `_type` discriminators, `$defs`, and exposing `freeformType`
