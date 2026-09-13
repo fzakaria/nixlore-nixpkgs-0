@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spec-kit: 1.0.3 -> 1.0.6
-Date: Sun, 13 Sep 2026 16:30:13 +0000
-Message-ID: <562939.patch.e9921c72e01b@nixpkgs.nixlore.dev>
-In-Reply-To: <562939@nixpkgs.nixlore.dev>
-References: <562939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-language-tools: fix build for Rust 1.98
+Date: Sun, 13 Sep 2026 16:30:25 +0000
+Message-ID: <562940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562939/commits/e9921c72e01bf96166083d8d32c5fc935f7946e1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562940
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sp/spec-kit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR pulls in g-plane/wasm-language-tools@d7cabdba9fa90ec74a461dcc6b470288184d6c86 to account for rust-lang/rust#155527 via #554749.
 
-diff --git a/pkgs/by-name/sp/spec-kit/package.nix b/pkgs/by-name/sp/spec-kit/package.nix
-index 3c2c3e529fcf..ae09f13614d1 100644
---- a/pkgs/by-name/sp/spec-kit/package.nix
-+++ b/pkgs/by-name/sp/spec-kit/package.nix
-@@ -7,13 +7,13 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "spec-kit";
--  version = "1.0.3";
-+  version = "1.0.6";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "spec-kit";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TMe71eazczLdK3FLnfhkIdrrXM+CK3+39y21toD5/s4=";
-+    hash = "sha256-e9/2lc80SLHVLpA1Hs7NceEflNjWACsHIamtuYTYNMQ=";
-   };
- 
-   pyproject = true;
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562940
+base-commit: bf62d8b571c7ad3c61f4c2d1df0de7d21f938ea0
