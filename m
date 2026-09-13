@@ -1,15 +1,17 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] joplin-desktop: 3.6.16 -> 3.7.18
-Date: Sun, 13 Sep 2026 11:46:30 +0000
-Message-ID: <562806.r5190437065@nixpkgs.nixlore.dev>
-In-Reply-To: <562806@nixpkgs.nixlore.dev>
-References: <562806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] compare50: fix build error, use pythonRemoveDeps
+Date: Sun, 13 Sep 2026 11:46:31 +0000
+Message-ID: <562849.r5190585476@nixpkgs.nixlore.dev>
+In-Reply-To: <562849@nixpkgs.nixlore.dev>
+References: <562849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562806#pullrequestreview-5190437065
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562849#pullrequestreview-5190585476
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
