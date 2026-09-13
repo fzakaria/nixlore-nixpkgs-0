@@ -1,15 +1,28 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfs: reduce test compilation resource usage
-Date: Sat, 12 Sep 2026 20:02:41 +0000
-Message-ID: <560081.c5648345415@nixpkgs.nixlore.dev>
-In-Reply-To: <560081@nixpkgs.nixlore.dev>
-References: <560081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos.prefect: module fixes
+Date: Sun, 13 Sep 2026 09:31:02 +0000
+Message-ID: <560155.c5652456304@nixpkgs.nixlore.dev>
+In-Reply-To: <560155@nixpkgs.nixlore.dev>
+References: <560155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560081#issuecomment-5648345415
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560155#issuecomment-5652456304
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: the default for codegen units is 16: https://doc.rust-lang.org/rustc/codegen-options/index.html#codegen-units (rustfs overrides this to one, and we reset it back to the default) - maybe a code comment to explain this?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560155`
+Commit: `66fa041f859afc2280950bd8e0ffcdea04eed601`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
