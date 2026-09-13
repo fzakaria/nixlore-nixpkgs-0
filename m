@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nezha: 2.3.7 -> 2.3.8
-Date: Sun, 13 Sep 2026 05:02:49 +0000
-Message-ID: <561588.closed.1789275769@nixpkgs.nixlore.dev>
-In-Reply-To: <561588@nixpkgs.nixlore.dev>
-References: <561588@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: beanhub-cli
+Date: Sun, 13 Sep 2026 08:03:41 +0000
+Message-ID: <561941.c5652106002@nixpkgs.nixlore.dev>
+In-Reply-To: <561941@nixpkgs.nixlore.dev>
+References: <561941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561588
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561941#issuecomment-5652106002
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thank you for the upstream fix, @fangpenlin! Reopening this issue simply because now that beanhub-cli has merged the fixes and cut a new release, we just need a version bump from 3.0.1 to 3.3.1.
