@@ -1,17 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "lunagl" <lunagl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: 2026c -> 2026d
-Date: Sun, 13 Sep 2026 07:00:29 +0000
-Message-ID: <562483.r5189918807@nixpkgs.nixlore.dev>
-In-Reply-To: <562483@nixpkgs.nixlore.dev>
-References: <562483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tpm2: small improvements
+Date: Sun, 13 Sep 2026 07:55:10 +0000
+Message-ID: <562338.c5652069241@nixpkgs.nixlore.dev>
+In-Reply-To: <562338@nixpkgs.nixlore.dev>
+References: <562338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562483#pullrequestreview-5189918807
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562338#issuecomment-5652069241
+X-GitHub-Login: lunagl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@lschuermann the individual commit messages contain a short explanation, plus of course the comment I added. Let me know if anything is unclear, then I'll expand on that.
 
-Reviewed-by: trofi <trofi@users.noreply.github.com>
+Regarding the log dir permissions, you are correct. As mentioned in the commit message, this is in line with upstream. My understanding was that otherwise nobody (apart from `tssUser`, aka root/tss) would be able to write logs. Does that make sense, or am I missing something about how tss and its logging work?
