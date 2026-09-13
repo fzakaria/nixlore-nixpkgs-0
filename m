@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "trustytrojan" <trustytrojan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprime: fix source url
-Date: Sun, 13 Sep 2026 22:36:28 +0000
-Message-ID: <562866.merged.1789338988@nixpkgs.nixlore.dev>
-In-Reply-To: <562866@nixpkgs.nixlore.dev>
-References: <562866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osu-lazer: add `aarch64-linux` to platforms
+Date: Sun, 13 Sep 2026 22:37:07 +0000
+Message-ID: <562931.r5192540270@nixpkgs.nixlore.dev>
+In-Reply-To: <562931@nixpkgs.nixlore.dev>
+References: <562931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562866
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562931#pullrequestreview-5192540270
+X-GitHub-Login: trustytrojan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6d80c3e7b94609fa2273286e4ceba745f412b6a.
+Approved.
+
+This works on my Lenovo Yoga Slim 7x (Snapdragon X Elite) laptop, no issues at all.
+
+Reviewed-by: trustytrojan <trustytrojan@users.noreply.github.com>
