@@ -1,10 +1,12 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/*: use self-repository syntax
-Date: Sun, 13 Sep 2026 18:47:20 +0000
-Message-ID: <562977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/*: use self-repository syntax
+Date: Sun, 13 Sep 2026 18:47:21 +0000
+Message-ID: <562977.patch.f879435bf48b@nixpkgs.nixlore.dev>
+In-Reply-To: <562977@nixpkgs.nixlore.dev>
+References: <562977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562977/commits/f879435bf48b8a49b88906e1f9be961e2d762cab
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,39 +14,296 @@ Content-Transfer-Encoding: 8bit
 
 See https://github.blog/changelog/2026-07-30-reference-same-repository-actions-with-self-repository-syntax/,
 https://docs.zizmor.sh/audits/#self-repository
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562977
-base-commit: cf7580da2d55e5ad99b60240243a6e5aa53954a6
+ .github/workflows/build.yml               |  6 +-----
+ .github/workflows/check.yml               | 14 ++------------
+ .github/workflows/eval.yml                | 18 +++---------------
+ .github/workflows/lint.yml                | 18 +++---------------
+ .github/workflows/merge-group.yml         |  8 ++++----
+ .github/workflows/periodic-merge-24h.yml  |  2 +-
+ .github/workflows/periodic-merge-6h.yml   |  2 +-
+ .github/workflows/pull-request-target.yml | 10 +++++-----
+ .github/workflows/test.yml                |  4 ++--
+ 9 files changed, 22 insertions(+), 60 deletions(-)
+
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+index b7ba21272be1..c85a3989219e 100644
+--- a/.github/workflows/build.yml
++++ b/.github/workflows/build.yml
+@@ -49,12 +49,8 @@ jobs:
+     runs-on: ${{ matrix.runner }}
+     timeout-minutes: 60
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+       - name: Checkout the merge commit
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+diff --git a/.github/workflows/check.yml b/.github/workflows/check.yml
+index fd3404f07a3b..90030c488a40 100644
+--- a/.github/workflows/check.yml
++++ b/.github/workflows/check.yml
+@@ -140,13 +140,8 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 5
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+-
+       - name: Checkout merge and target commits
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+@@ -169,13 +164,8 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 5
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+-
+       - name: Checkout merge and target commits
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 61d8b60d2bab..f971aa0229da 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -174,12 +174,8 @@ jobs:
+           sudo mkswap /swap
+           sudo swapon /swap
+ 
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+       - name: Check out the PR at merged and target commits
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           # For versioned evals, use the target as the untrusted base and apply the pin-bump commit
+           merged-as-untrusted-at: ${{ matrix.version && inputs.targetSha || inputs.mergedSha }}
+@@ -259,12 +255,8 @@ jobs:
+       statuses: write # creating 'Eval Summary' commit statuses
+     timeout-minutes: 5
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+       - name: Check out the PR at the target commit
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+@@ -477,12 +469,8 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+       - name: Checkout the merge commit
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+diff --git a/.github/workflows/lint.yml b/.github/workflows/lint.yml
+index b90840319c5b..faa978b13227 100644
+--- a/.github/workflows/lint.yml
++++ b/.github/workflows/lint.yml
+@@ -26,12 +26,8 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+       - name: Checkout the merge commit
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+@@ -61,12 +57,8 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+       - name: Checkout the merge commit
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+ 
+@@ -90,12 +82,8 @@ jobs:
+     runs-on: ubuntu-24.04-arm
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+-        with:
+-          persist-credentials: false
+-          sparse-checkout: .github/actions
+       - name: Checkout merge and target commits
+-        uses: ./.github/actions/checkout
++        uses: $/.github/actions/checkout
+         with:
+           merged-as-untrusted-at: ${{ inputs.mergedSha }}
+           target-as-trusted-at: ${{ inputs.targetSha }}
+diff --git a/.github/workflows/merge-group.yml b/.github/workflows/merge-group.yml
+index 1156c2a616eb..e111c35ca7c8 100644
+--- a/.github/workflows/merge-group.yml
++++ b/.github/workflows/merge-group.yml
+@@ -63,7 +63,7 @@ jobs:
+   check:
+     name: Check
+     needs: [prepare]
+-    uses: ./.github/workflows/check.yml
++    uses: $/.github/workflows/check.yml
+     permissions:
+       pull-requests: write # cherry-picks: unused in merge queue but required for check workflow
+     secrets:
+@@ -75,7 +75,7 @@ jobs:
+   lint:
+     name: Lint
+     needs: [prepare]
+-    uses: ./.github/workflows/lint.yml
++    uses: $/.github/workflows/lint.yml
+     secrets:
+       CACHIX_AUTH_TOKEN_GHA: ${{ secrets.CACHIX_AUTH_TOKEN_GHA }}
+     with:
+@@ -85,7 +85,7 @@ jobs:
+   eval:
+     name: Eval
+     needs: [prepare]
+-    uses: ./.github/workflows/eval.yml
++    uses: $/.github/workflows/eval.yml
+     # The eval workflow requests these permissions so we must explicitly allow them,
+     # even though they are unused when working with the merge queue.
+     permissions:
+@@ -103,7 +103,7 @@ jobs:
+   build:
+     name: Build
+     needs: [prepare]
+-    uses: ./.github/workflows/build.yml
++    uses: $/.github/workflows/build.yml
+     secrets:
+       CACHIX_AUTH_TOKEN_GHA: ${{ secrets.CACHIX_AUTH_TOKEN_GHA }}
+     with:
+diff --git a/.github/workflows/periodic-merge-24h.yml b/.github/workflows/periodic-merge-24h.yml
+index d14c482df755..c6e31f737b6e 100644
+--- a/.github/workflows/periodic-merge-24h.yml
++++ b/.github/workflows/periodic-merge-24h.yml
+@@ -40,7 +40,7 @@ jobs:
+           - name: merge-base(master,staging) → haskell-updates
+             from: master staging
+             into: haskell-updates
+-    uses: ./.github/workflows/periodic-merge.yml
++    uses: $/.github/workflows/periodic-merge.yml
+     with:
+       from: ${{ matrix.pairs.from }}
+       into: ${{ matrix.pairs.into }}
+diff --git a/.github/workflows/periodic-merge-6h.yml b/.github/workflows/periodic-merge-6h.yml
+index ad81eb6c9a3b..0da0a3336364 100644
+--- a/.github/workflows/periodic-merge-6h.yml
++++ b/.github/workflows/periodic-merge-6h.yml
+@@ -37,7 +37,7 @@ jobs:
+             into: staging
+           - from: master
+             into: staging-nixos
+-    uses: ./.github/workflows/periodic-merge.yml
++    uses: $/.github/workflows/periodic-merge.yml
+     with:
+       from: ${{ matrix.pairs.from }}
+       into: ${{ matrix.pairs.into }}
+diff --git a/.github/workflows/pull-request-target.yml b/.github/workflows/pull-request-target.yml
+index 48f74b6dd930..61e9007300e4 100644
+--- a/.github/workflows/pull-request-target.yml
++++ b/.github/workflows/pull-request-target.yml
+@@ -75,7 +75,7 @@ jobs:
+   check:
+     name: Check
+     needs: [prepare]
+-    uses: ./.github/workflows/check.yml
++    uses: $/.github/workflows/check.yml
+     permissions:
+       # cherry-picks
+       pull-requests: write
+@@ -91,7 +91,7 @@ jobs:
+   lint:
+     name: Lint
+     needs: [prepare]
+-    uses: ./.github/workflows/lint.yml
++    uses: $/.github/workflows/lint.yml
+     with:
+       mergedSha: ${{ needs.prepare.outputs.mergedSha }}
+       targetSha: ${{ needs.prepare.outputs.targetSha }}
+@@ -99,7 +99,7 @@ jobs:
+   eval:
+     name: Eval
+     needs: [prepare]
+-    uses: ./.github/workflows/eval.yml
++    uses: $/.github/workflows/eval.yml
+     permissions:
+       # compare
+       pull-requests: write
+@@ -118,7 +118,7 @@ jobs:
+   bot:
+     name: Bot
+     needs: [prepare, eval]
+-    uses: ./.github/workflows/bot.yml
++    uses: $/.github/workflows/bot.yml
+     permissions:
+       issues: write
+       pull-requests: write
+@@ -130,7 +130,7 @@ jobs:
+   build:
+     name: Build
+     needs: [prepare]
+-    uses: ./.github/workflows/build.yml
++    uses: $/.github/workflows/build.yml
+     with:
+       artifact-prefix: ${{ inputs.artifact-prefix }}
+       baseBranch: ${{ needs.prepare.outputs.baseBranch }}
+diff --git a/.github/workflows/test.yml b/.github/workflows/test.yml
+index d8ea1194f879..eb8a954a4780 100644
+--- a/.github/workflows/test.yml
++++ b/.github/workflows/test.yml
+@@ -101,7 +101,7 @@ jobs:
+     if: needs.prepare.outputs.merge-group
+     name: Merge Group
+     needs: [prepare]
+-    uses: ./.github/workflows/merge-group.yml
++    uses: $/.github/workflows/merge-group.yml
+     # Those are actually only used on the merge_group event, but will throw an error if not set.
+     permissions:
+       pull-requests: write # unused on pull_request, required by merge-group workflow
+@@ -115,7 +115,7 @@ jobs:
+     if: needs.prepare.outputs.pr
+     name: PR
+     needs: [prepare]
+-    uses: ./.github/workflows/pull-request-target.yml
++    uses: $/.github/workflows/pull-request-target.yml
+     # Those are actually only used on the pull_request_target event, but will throw an error if not set.
+     permissions:
+       issues: write # unused on pull_request, required by bot workflow
