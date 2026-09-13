@@ -1,13 +1,13 @@
-From: "karaolidis" <karaolidis@users.noreply.github.com>
+From: "Mistyttm" <Mistyttm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cleanuparr: init at 2.10.12
-Date: Sun, 13 Sep 2026 13:15:09 +0000
-Message-ID: <561246.rc3999716412@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 13:21:21 +0000
+Message-ID: <561246.rc3999728740@nixpkgs.nixlore.dev>
 In-Reply-To: <561246.rc3999459791@nixpkgs.nixlore.dev>
 References: <561246@nixpkgs.nixlore.dev> <561246.rc3999459791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561246#discussion_r3999716412
-X-GitHub-Login: karaolidis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561246#discussion_r3999728740
+X-GitHub-Login: Mistyttm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ mistyttm ];
 > +    mainProgram = "cleanuparr";
 
-Can you double check on your end whether it's lower- or uppercase? I had to use upper when I pulled this patch: https://git.karaolidis.com/karaolidis/nix/src/commit/fc68ebac13272f938ba1e548e7b84fc16f51d6fa/packages/docker/cleanuparr/entrypoint.sh
+oop, yes, my mistake, it is a capital. I think I was thinking of another PR I have open where I manually lowercase it lol
