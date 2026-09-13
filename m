@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] converseen: 0.15.2.7 -> 0.15.2.8
-Date: Sun, 13 Sep 2026 12:22:56 +0000
-Message-ID: <562869.patch.b1f3df9ef670@nixpkgs.nixlore.dev>
-In-Reply-To: <562869@nixpkgs.nixlore.dev>
-References: <562869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsearch: 0.3.2 -> 1.6.0
+Date: Sun, 13 Sep 2026 12:25:11 +0000
+Message-ID: <562788.c5653247554@nixpkgs.nixlore.dev>
+In-Reply-To: <562788@nixpkgs.nixlore.dev>
+References: <562788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562869/commits/b1f3df9ef67053dc416ddf189cb3682979c12144
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562788#issuecomment-5653247554
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/converseen/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/converseen/package.nix b/pkgs/by-name/co/converseen/package.nix
-index 15ba224da0cf..f599d05f23fc 100644
---- a/pkgs/by-name/co/converseen/package.nix
-+++ b/pkgs/by-name/co/converseen/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "converseen";
--  version = "0.15.2.7";
-+  version = "0.15.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "Faster3ck";
-     repo = "Converseen";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TS6aCq1tH/0+im2pEYe2a+0KChKHhXJoTu0MjHoZJdQ=";
-+    hash = "sha256-YodeOYe4fMOjQ+jrUo0PVdcEvOktZ+MCK+g8ZpIFczI=";
-   };
- 
-   strictDeps = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562788`
+Commit: `1bf412ef6142b8d2d4daed2c8aaac3f45c6af191`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- dsearch
