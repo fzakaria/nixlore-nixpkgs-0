@@ -1,42 +1,39 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/39] sideswap: make extraWrapProgramArgs a list
+Subject: [PATCH 1/1] terraform-providers.auth0_auth0: 1.56.0 -> 1.57.0
 Date: Sun, 13 Sep 2026 16:10:44 +0000
-Message-ID: <562933.patch.dd6f70dd7bdd@nixpkgs.nixlore.dev>
-In-Reply-To: <562933@nixpkgs.nixlore.dev>
-References: <562933@nixpkgs.nixlore.dev>
+Message-ID: <562934.patch.edeffd6609d0@nixpkgs.nixlore.dev>
+In-Reply-To: <562934@nixpkgs.nixlore.dev>
+References: <562934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933/commits/dd6f70dd7bddf0bbfc3fa6635016c3a7d1d8c655
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562934/commits/edeffd6609d0569dc0319f5ad2dc7624bb9e1574
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/si/sideswap/package.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/si/sideswap/package.nix b/pkgs/by-name/si/sideswap/package.nix
-index 188d1b89a4db..b57b8d21f0b0 100644
---- a/pkgs/by-name/si/sideswap/package.nix
-+++ b/pkgs/by-name/si/sideswap/package.nix
-@@ -35,13 +35,12 @@ flutter347.buildFlutterApplication (finalAttrs: {
-   gitHashes = lib.importJSON ./git-hashes.json;
- 
-   # Provide OpenGL and libsideswap_client.so for the Flutter application.
--  extraWrapProgramArgs = ''
--    --prefix LD_LIBRARY_PATH : ${
--      lib.makeLibraryPath [
--        libsideswap-client
--      ]
--    }
--  '';
-+  extraWrapProgramArgs = [
-+    "--prefix"
-+    "LD_LIBRARY_PATH"
-+    ":"
-+    (lib.makeLibraryPath [ libsideswap-client ])
-+  ];
- 
-   # Install icons.
-   postInstall = ''
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 3e39a18beb51..8b7665c5c199 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -82,13 +82,13 @@
+     "vendorHash": "sha256-LvTVRhhgzePYRR98t9pqvRRHcLrZ2lPHbtdzqoxtFYo="
+   },
+   "auth0_auth0": {
+-    "hash": "sha256-t/AdooXhTpu4UXE8u6cvdVPL4HFUQQWOSAjw1RXFs8c=",
++    "hash": "sha256-FKDe46eyXenUHFbTSrJg28fEQfARRgVu0pNMybCC93g=",
+     "homepage": "https://registry.terraform.io/providers/auth0/auth0",
+     "owner": "auth0",
+     "repo": "terraform-provider-auth0",
+-    "rev": "v1.56.0",
++    "rev": "v1.57.0",
+     "spdx": "MPL-2.0",
+-    "vendorHash": "sha256-ydki+y2A6g94xNGVr7xZkBB/grEbOOD4LRwYGAmzLsc="
++    "vendorHash": "sha256-q+s83I2N4+llosb3XnGoTB2tpBLWES4tzsV86wmWbpI="
+   },
+   "aviatrixsystems_aviatrix": {
+     "hash": "sha256-46djOfAj/5kfeoKLQHbeKefzdGbmlBATR+uN/IaAn8I=",
