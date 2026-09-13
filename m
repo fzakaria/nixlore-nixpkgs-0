@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgdog: 0.1.57 -> 0.1.58
-Date: Sun, 13 Sep 2026 17:51:32 +0000
-Message-ID: <562887.merged.1789321892@nixpkgs.nixlore.dev>
-In-Reply-To: <562887@nixpkgs.nixlore.dev>
-References: <562887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdenlive: fix GTK3 GSettings schema lookup
+Date: Sun, 13 Sep 2026 17:51:37 +0000
+Message-ID: <562963.c5655001937@nixpkgs.nixlore.dev>
+In-Reply-To: <562963@nixpkgs.nixlore.dev>
+References: <562963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562887
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562963#issuecomment-5655001937
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 241d35824b187cc7a2a31d3f0379f86f42131542.
+No, we are not doing this for every Qt app that could possibly need it. This needs to be fixed at Qt platform plugin level.
