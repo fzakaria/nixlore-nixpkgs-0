@@ -1,15 +1,24 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] workflows/periodic-merge.yml: use new issue for failure reporting
-Date: Sun, 13 Sep 2026 16:11:43 +0000
-Message-ID: <562918.merged.1789315903@nixpkgs.nixlore.dev>
-In-Reply-To: <562918@nixpkgs.nixlore.dev>
-References: <562918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
+Date: Sun, 13 Sep 2026 16:12:47 +0000
+Message-ID: <562933.rc4000112964@nixpkgs.nixlore.dev>
+In-Reply-To: <562933.patch.3650b5b0e867@nixpkgs.nixlore.dev>
+References: <562933@nixpkgs.nixlore.dev> <562933.patch.3650b5b0e867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562918
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933#discussion_r4000112964
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as be086edee5f19e6c896f3eb6ca9ced9d9b4df962.
+> diff --git a/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh b/pkgs/build-support/dart/build-dart-application/hooks/dart-fixup-hook.sh
+> @@ -18,14 +18,14 @@ dartFixupHook() {
+>          wrapProgramArgs+=(--suffix LD_LIBRARY_PATH : \"$APPLICATION_LD_LIBRARY_PATH\")
+>      fi
+>  
+> -    if [[ ! -z "$extraWrapProgramArgs" ]]; then
+> -        wrapProgramArgs+=("$extraWrapProgramArgs")
+> +    if [ "${#extraWrapProgramArgs[@]}" -ne 0 ]; then
+
+I guess we could do this unconditionally?
