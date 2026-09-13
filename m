@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] vencord: 1.15.4 -> 1.15.5
-Date: Sun, 13 Sep 2026 16:47:51 +0000
-Message-ID: <562946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vencord: 1.15.4 -> 1.15.5
+Date: Sun, 13 Sep 2026 16:47:52 +0000
+Message-ID: <562946.patch.d1692dcafc15@nixpkgs.nixlore.dev>
+In-Reply-To: <562946@nixpkgs.nixlore.dev>
+References: <562946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562946/commits/d1692dcafc152d642e5bf844d171bdb641340a7b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #562001.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Diff: https://github.com/Vendicated/Vencord/compare/v1.15.4...v1.15.5
+(cherry picked from commit 8ca6add8d57cd0140ef308085c9c07fc2b022fda)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562946
-base-commit: be086edee5f19e6c896f3eb6ca9ced9d9b4df962
+ pkgs/by-name/ve/vencord/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
+index e72162b053cd..309c088c1295 100644
+--- a/pkgs/by-name/ve/vencord/package.nix
++++ b/pkgs/by-name/ve/vencord/package.nix
+@@ -22,13 +22,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "vencord";
+-  version = "1.15.4";
++  version = "1.15.5";
+ 
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+     repo = "Vencord";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-GSCTNw4J6tiQ5rB6QURi0FLKzCkmzCJfPWEeGy1yfxQ=";
++    hash = "sha256-AiZjrbx2A3NMkbyKJBGiCB/zq7fIvWlhpAAcyPrtT7Q=";
+   };
+ 
+   patches = [ ./fix-deps.patch ];
+@@ -47,7 +47,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-Zn6No8EyGHUR36Av1VxGWD19tUMBxSUo3QPCPXzlx0U=";
++    hash = "sha256-LiAcWwGmZlpO+rr0tcMNpViBiBRhSHj+wvyHFIe32lw=";
+   };
+ 
+   nativeBuildInputs = [
