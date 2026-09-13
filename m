@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] adguardhome: 0.107.78 -> 0.107.79
-Date: Sun, 13 Sep 2026 10:00:36 +0000
-Message-ID: <562828.merged.1789293636@nixpkgs.nixlore.dev>
-In-Reply-To: <562828@nixpkgs.nixlore.dev>
-References: <562828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] emacs: bump elisp packages
+Date: Sun, 13 Sep 2026 10:00:47 +0000
+Message-ID: <562769.c5652585915@nixpkgs.nixlore.dev>
+In-Reply-To: <562769@nixpkgs.nixlore.dev>
+References: <562769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562828
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562769#issuecomment-5652585915
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d2519ef077d7c15ac93191ea9b558dae9ce5696f.
+There are still 2 packages (to me) to be fixed.  Mark it as ready to get some review.
