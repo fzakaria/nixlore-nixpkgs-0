@@ -1,44 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] datadog-pup: 1.17.0 -> 1.19.1
-Date: Sun, 13 Sep 2026 12:06:21 +0000
-Message-ID: <562867.patch.3efbd01b973e@nixpkgs.nixlore.dev>
-In-Reply-To: <562867@nixpkgs.nixlore.dev>
-References: <562867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mprime: fix source url
+Date: Sun, 13 Sep 2026 12:09:38 +0000
+Message-ID: <562866.c5653172452@nixpkgs.nixlore.dev>
+In-Reply-To: <562866@nixpkgs.nixlore.dev>
+References: <562866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562867/commits/3efbd01b973e9511e4e22f5b0c0267dc4a07f472
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562866#issuecomment-5653172452
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/datadog-pup/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/da/datadog-pup/package.nix b/pkgs/by-name/da/datadog-pup/package.nix
-index e129ff110d5b..b4eb9a5fcdf3 100644
---- a/pkgs/by-name/da/datadog-pup/package.nix
-+++ b/pkgs/by-name/da/datadog-pup/package.nix
-@@ -10,7 +10,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "datadog-pup";
--  version = "1.17.0";
-+  version = "1.19.1";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "DataDog";
-     repo = "pup";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-m3kZ06n+m+09Wj4/KpdMvAxQA4fXx5Q03cL663+EVKo=";
-+    hash = "sha256-iEJ4tycN/WBuFBYe6QRXuNewC4bknfQ4yqt8vlaWu7k=";
-   };
- 
--  cargoHash = "sha256-aqEZEUfOPjNqBTuHok4eYpcY3ltzBuByi8nAlRR6MSU=";
-+  cargoHash = "sha256-EqoHxnkIq6PE1FoXxN9wrsZKMe4iWB/YPTlSZKo1sf0=";
- 
-   checkType = "debug";
-   dontUseCargoParallelTests = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562866`
+Commit: [`6dbd50ca470d2e175cbf419a3e3f0c62922a6a22`](https://github.com/NixOS/nixpkgs/commit/6dbd50ca470d2e175cbf419a3e3f0c62922a6a22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6dbd50ca470d2e175cbf419a3e3f0c62922a6a22..pull/562866/head))
+Merge: [`396537f37fa7d28bad40cb27b811ac7c3f91da47`](https://github.com/NixOS/nixpkgs/commit/396537f37fa7d28bad40cb27b811ac7c3f91da47)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34756172050/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
