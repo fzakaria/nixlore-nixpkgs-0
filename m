@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anthony Wang" <a@unnamed.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mastodon: correctly apply patches
-Date: Sun, 13 Sep 2026 12:00:25 +0000
-Message-ID: <562864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: correctly apply patches
+Date: Sun, 13 Sep 2026 12:00:26 +0000
+Message-ID: <562864.patch.6d14d07157a6@nixpkgs.nixlore.dev>
+In-Reply-To: <562864@nixpkgs.nixlore.dev>
+References: <562864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562864/commits/6d14d07157a63ff6f0ffa1188958afcbdfaa41eb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #562741.
+`inherit patches` would be more idiomatic but this is what the `update.sh` script produces.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Fixes a regression introduced in #558824.
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9256e7614a9ca0e8e551079e47d17b90df9e7c39)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562864
-base-commit: d2519ef077d7c15ac93191ea9b558dae9ce5696f
+ pkgs/by-name/ma/mastodon/source.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
+index 98237d1aee57..cf938f6c2ade 100644
+--- a/pkgs/by-name/ma/mastodon/source.nix
++++ b/pkgs/by-name/ma/mastodon/source.nix
+@@ -19,5 +19,5 @@ applyPatches {
+       yarnMissingHashes = ./missing-hashes.json;
+     };
+   };
+-  patches = [ ];
++  patches = patches ++ [ ];
+ }
