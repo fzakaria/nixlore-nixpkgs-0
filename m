@@ -1,36 +1,60 @@
-From: "Vegard Bieker Matthey" <VegardMatthey@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luit: 20250912 -> 20260907
-Date: Sun, 13 Sep 2026 19:50:27 +0000
-Message-ID: <562995.patch.b66f2ebf229d@nixpkgs.nixlore.dev>
-In-Reply-To: <562995@nixpkgs.nixlore.dev>
-References: <562995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] svgo: 4.0.1 -> 4.1.0
+Date: Sun, 13 Sep 2026 19:52:40 +0000
+Message-ID: <562987.c5655700227@nixpkgs.nixlore.dev>
+In-Reply-To: <562987@nixpkgs.nixlore.dev>
+References: <562987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562995/commits/b66f2ebf229d645cc054c7bdb60268177fe9547d
-X-GitHub-Login: Ar4m1s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562987#issuecomment-5655700227
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lu/luit/package.nix b/pkgs/by-name/lu/luit/package.nix
-index 86cc09527242..8afb64004195 100644
---- a/pkgs/by-name/lu/luit/package.nix
-+++ b/pkgs/by-name/lu/luit/package.nix
-@@ -8,11 +8,11 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "luit";
--  version = "20250912";
-+  version = "20260907";
- 
-   src = fetchurl {
-     url = "https://invisible-mirror.net/archives/luit/luit-${finalAttrs.version}.tgz";
--    hash = "sha256-RpWAYOZvNby4pRuiLaHBPXJtKKhsHPUgURvPeRS+854=";
-+    hash = "sha256-l70T2j46pZeF1kUE03OJYSoyeVO7dYFQjF/qUYL59WE=";
-   };
-   hardeningDisable = [
-     "bindnow"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562987`
+Commit: [`47c9009f4f35d88e7bb8860fa65c715c8d4631f5`](https://github.com/NixOS/nixpkgs/commit/47c9009f4f35d88e7bb8860fa65c715c8d4631f5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47c9009f4f35d88e7bb8860fa65c715c8d4631f5..pull/562987/head))
+Merge: [`7fa2d2a1ae6d8cf875ed5e71375c2b29d9c42377`](https://github.com/NixOS/nixpkgs/commit/7fa2d2a1ae6d8cf875ed5e71375c2b29d9c42377)
+
+Triggered by @ShowhyT (109768004)
+Logs: https://github.com/ShowhyT/nixpkgs-review-gha/actions/runs/34777947642/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- akkoma-fe
+- discourse
+- discourseAllPlugins
+- image_optim
+- svgo
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- akkoma-fe
+- discourse
+- discourseAllPlugins
+- image_optim
+- svgo
+
+---
+### `x86_64-darwin` (sandbox = true)
+:white_check_mark: 3 packages built:
+
+- akkoma-fe
+- image_optim
+- svgo
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 3 packages built:
+
+- akkoma-fe
+- image_optim
+- svgo
