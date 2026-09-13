@@ -1,39 +1,17 @@
-From: "sotormd" <sotormd@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-pretty: init at 0.3.0
-Date: Sun, 13 Sep 2026 08:12:11 +0000
-Message-ID: <562807.r5190188259@nixpkgs.nixlore.dev>
-In-Reply-To: <562807@nixpkgs.nixlore.dev>
-References: <562807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: fix crashes with latest gtk
+Date: Sun, 13 Sep 2026 08:13:27 +0000
+Message-ID: <562818.r5190194501@nixpkgs.nixlore.dev>
+In-Reply-To: <562818@nixpkgs.nixlore.dev>
+References: <562818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562807#pullrequestreview-5190188259
-X-GitHub-Login: sotormd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562818#pullrequestreview-5190194501
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-reviewed points
-- [x] package path fits guidelines
-- [x] package name fits guidelines
-- [x] package version fits guidelines
-- [x] package builds on `x86_64-linux`, `aarch64-linux`
-- [x] executables tested on `x86_64-linux`
-- [x] `meta.description` is set and fits guidelines
-- [x] `meta.license` fits upstream license
-- [x] `meta.platforms` is set (from `buildRustPackage`)
-- [x] `meta.maintainers` is set
-- [x] `meta.mainProgram` is set, if applicable.
-- [ ] ~~build time only dependencies are declared in `nativeBuildInputs`~~
-- [x] source is fetched from an official or trusted location
-- [x] source is fetched using the appropriate function
-- [ ] ~~the motives for any special packaging choices are documented~~
-- [x] the list of `phases` is not overridden
-- [ ] ~~when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.~~
-- [ ] ~~patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed~~
-- [ ] ~~patches that are remotely available are fetched rather than vendored~~
-
-Reviewed-by: sotormd <sotormd@users.noreply.github.com>
+The PR's base branch is set to `master`, but this PR causes 3568 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
