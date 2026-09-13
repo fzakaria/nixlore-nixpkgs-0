@@ -1,31 +1,32 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] emacs.pkgs.mu4e-autotask: add dependency mu4e to fix build
-Date: Sun, 13 Sep 2026 04:10:42 +0000
-Message-ID: <562769.patch.c0688a3abbf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] emacs.pkgs.org-present-remote: ignore comp error of loading elnode
+Date: Sun, 13 Sep 2026 04:10:43 +0000
+Message-ID: <562769.patch.187949bb17cf@nixpkgs.nixlore.dev>
 In-Reply-To: <562769@nixpkgs.nixlore.dev>
 References: <562769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562769/commits/c0688a3abbf10245a3cbf443a9f596e864267502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562769/commits/187949bb17cf84554d28403d3c0c101d42a0231c
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/emacs/elisp-packages/melpa-packages.nix             | 2 ++
- 1 file changed, 2 insertions(+)
+ .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 3b751d53d1fb..ff1f40cfee7e 100644
+index ff1f40cfee7e..16b80c9dbd6b 100644
 --- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
 +++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -1401,6 +1401,8 @@ let
+@@ -1516,6 +1516,9 @@ let
  
-           mu4e-alert = addPackageRequires super.mu4e-alert [ self.mu4e ];
+           org-pdftools = mkHome super.org-pdftools;
  
-+          mu4e-autotask = addPackageRequires super.mu4e-autotask [ self.mu4e ];
++          # elisp error when loading elnode
++          org-present-remote = ignoreCompilationError super.org-present-remote;
 +
-           mu4e-column-faces = addPackageRequires super.mu4e-column-faces [ self.mu4e ];
- 
-           mu4e-conversation = addPackageRequires super.mu4e-conversation [ self.mu4e ];
+           org-projectile = super.org-projectile.overrideAttrs (
+             finalAttrs: previousAttrs: {
+               # https://github.com/melpa/melpa/pull/9150
