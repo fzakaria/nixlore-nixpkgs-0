@@ -1,62 +1,30 @@
-From: "Alejandro Quintanar" <alejandro@quihel.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] term39: add darwin support
-Date: Sun, 13 Sep 2026 15:17:46 +0000
-Message-ID: <562914.patch.06ddc317960f@nixpkgs.nixlore.dev>
-In-Reply-To: <562914@nixpkgs.nixlore.dev>
-References: <562914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.52.1 -> 0.56.0
+Date: Sun, 13 Sep 2026 15:18:46 +0000
+Message-ID: <562734.c5654149306@nixpkgs.nixlore.dev>
+In-Reply-To: <562734@nixpkgs.nixlore.dev>
+References: <562734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562914/commits/06ddc317960f0d9c8218fb869f8352dd24c84e8a
-X-GitHub-Login: alejandroqh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562734#issuecomment-5654149306
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/term39/package.nix | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+@kachick wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/term39/package.nix b/pkgs/by-name/te/term39/package.nix
-index 26e9dac766f3..2b855db21428 100644
---- a/pkgs/by-name/te/term39/package.nix
-+++ b/pkgs/by-name/te/term39/package.nix
-@@ -1,5 +1,6 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-   pkg-config,
-@@ -22,13 +23,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   nativeBuildInputs = [
-     pkg-config
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    # pam-sys (lockscreen) generates its bindings with bindgen; Linux only
-     rustPlatform.bindgenHook
-   ];
- 
--  buildInputs = [
-+  buildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     pam
-   ];
- 
-+  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    # Reads the USER environment variable, which is unset in the sandbox
-+    "--skip=lockscreen::auth::macos_auth::tests::test_get_username"
-+    # Checks for /usr/bin/dscl, which is not visible in the sandbox
-+    "--skip=lockscreen::auth::macos_auth::tests::test_macos_available"
-+  ];
-+
-   meta = {
-     description = "Modern, retro-styled terminal multiplexer with a classic MS-DOS aesthetic";
-     homepage = "https://github.com/alejandroqh/term39";
-@@ -36,6 +47,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ alejandroqh ];
-     mainProgram = "term39";
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-   };
- })
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kachick is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
