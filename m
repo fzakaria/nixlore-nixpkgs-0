@@ -1,19 +1,24 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pimsync: 0.5.11 -> 0.6.0
-Date: Sun, 13 Sep 2026 19:18:50 +0000
-Message-ID: <562847.r5191867476@nixpkgs.nixlore.dev>
-In-Reply-To: <562847@nixpkgs.nixlore.dev>
-References: <562847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] svgo: 4.0.1 -> 4.1.0
+Date: Sun, 13 Sep 2026 19:22:28 +0000
+Message-ID: <562987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562847#pullrequestreview-5191867476
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562987
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #561001.
 
-LGTM. I'm happily using this new version.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: jfly <jfly@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562987
+base-commit: c9fe437beb79c65565b7dcc5e26c179ce8e15381
