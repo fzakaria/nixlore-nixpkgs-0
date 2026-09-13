@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sotormd" <sotormd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prime-agent: init at 0.9.8
-Date: Sat, 12 Sep 2026 13:03:04 +0000
-Message-ID: <550774.c5646054479@nixpkgs.nixlore.dev>
-In-Reply-To: <550774@nixpkgs.nixlore.dev>
-References: <550774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tildefriends: init
+Date: Sun, 13 Sep 2026 09:07:18 +0000
+Message-ID: <550762.rc3999261134@nixpkgs.nixlore.dev>
+In-Reply-To: <550762.patch.62e25ac93145@nixpkgs.nixlore.dev>
+References: <550762@nixpkgs.nixlore.dev> <550762.patch.62e25ac93145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550774#issuecomment-5646054479
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550762#discussion_r3999261134
+X-GitHub-Login: sotormd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ti/tildefriends/package.nix b/pkgs/by-name/ti/tildefriends/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  which,
+> +}:
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "tildefriends";
+> +  version = "0.2026.7";
+> +
+> +  __structuredAttrs = true;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7549
+```suggestion
+  __structuredAttrs = true;
+  strictDeps = true;
+```
+
+`nixpkgs-vet` now requires new packages to have `strictDeps` set to `true`
