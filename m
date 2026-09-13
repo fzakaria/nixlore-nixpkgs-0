@@ -1,17 +1,19 @@
-From: "lschuermann" <lschuermann@users.noreply.github.com>
+From: "i-am-logger" <i-am-logger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tpm2: small improvements
-Date: Sun, 13 Sep 2026 20:45:21 +0000
-Message-ID: <562338.c5656011663@nixpkgs.nixlore.dev>
-In-Reply-To: <562338@nixpkgs.nixlore.dev>
-References: <562338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lenovo-legion: 0.0.22-unstable-2026-08-28 -> 0.0.26-unstable-2026-09-11
+Date: Sun, 13 Sep 2026 21:23:47 +0000
+Message-ID: <562408.r5192289722@nixpkgs.nixlore.dev>
+In-Reply-To: <562408@nixpkgs.nixlore.dev>
+References: <562408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562338#issuecomment-5656011663
-X-GitHub-Login: lschuermann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562408#pullrequestreview-5192289722
+X-GitHub-Login: i-am-logger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lunagl GitHub's UI disincentivizes looking at the actual commits & descriptions; as such I missed it. With those explanations these changes make sense to me, and I agree that bringing it in line with upstream is good.
+Approved.
 
-Again, I won't actually be able to merge this.
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: i-am-logger <i-am-logger@users.noreply.github.com>
