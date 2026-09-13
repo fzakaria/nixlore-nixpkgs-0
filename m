@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/nav: split sidebar into {guides,reference}
-Date: Sun, 13 Sep 2026 17:20:43 +0000
-Message-ID: <560900.merged.1789320043@nixpkgs.nixlore.dev>
-In-Reply-To: <560900@nixpkgs.nixlore.dev>
-References: <560900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kotlin: 2.4.10 -> 2.4.20
+Date: Sun, 13 Sep 2026 17:22:42 +0000
+Message-ID: <560918.merged.1789320162@nixpkgs.nixlore.dev>
+In-Reply-To: <560918@nixpkgs.nixlore.dev>
+References: <560918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560900
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560918
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae2a82d3c0d7574ae46b76a9722d3d0d3646817c.
+Merged into master as bb9c19e95adc6eb360bca4c4bc9179ae30c8d923.
