@@ -1,15 +1,23 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.3 -> 2.5.4
-Date: Sun, 13 Sep 2026 20:36:43 +0000
-Message-ID: <562699.merged.1789331803@nixpkgs.nixlore.dev>
-In-Reply-To: <562699@nixpkgs.nixlore.dev>
-References: <562699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sngrep: fix CVE-2026-90558
+Date: Sun, 13 Sep 2026 20:39:29 +0000
+Message-ID: <562971.rc4000817623@nixpkgs.nixlore.dev>
+In-Reply-To: <562971.rc4000783755@nixpkgs.nixlore.dev>
+References: <562971@nixpkgs.nixlore.dev> <562971.rc4000783755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562699
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562971#discussion_r4000817623
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f09d6451aa04d47f7011a8a6962646bff9aa5f35.
+> diff --git a/pkgs/by-name/sn/sngrep/package.nix b/pkgs/by-name/sn/sngrep/package.nix
+> @@ -46,6 +47,13 @@ stdenv.mkDerivation (finalAttrs: {
+>    ];
+>  
+>    patches = [
+> +    # TODO: Remove this patch when updating to version 1.8.5
+> +    (fetchpatch2 {
+
+Done. Thanks.
