@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] lx-music-desktop: 2.12.2 -> 2.12.4
-Date: Sun, 13 Sep 2026 13:47:55 +0000
-Message-ID: <562890.merged.1789307275@nixpkgs.nixlore.dev>
-In-Reply-To: <562890@nixpkgs.nixlore.dev>
-References: <562890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] maintainers: add yvnth as maintainer
+Date: Sun, 13 Sep 2026 13:51:29 +0000
+Message-ID: <562893.c5653686829@nixpkgs.nixlore.dev>
+In-Reply-To: <562893@nixpkgs.nixlore.dev>
+References: <562893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562890
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562893#issuecomment-5653686829
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 479fc504ded02bfa0c033956ffbd1863fa177168.
+Welcome back!
+
+Are there any specific packages you'd like to pick back up or start maintaining? I noticed a few have been orphaned... let us know if you'd like a co-maintainer for any of them to share the load.
