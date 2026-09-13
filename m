@@ -1,41 +1,49 @@
-From: "BeLeap" <beleap@beleap.dev>
+From: "VZstless" <VZstless@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] joplin-desktop: use nixpkgs Yarn and skip Electron installer
-Date: Sun, 13 Sep 2026 07:22:30 +0000
-Message-ID: <562806.patch.29d2812b7e28@nixpkgs.nixlore.dev>
-In-Reply-To: <562806@nixpkgs.nixlore.dev>
-References: <562806@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cargo-pretty: init at 0.3.0
+Date: Sun, 13 Sep 2026 07:23:23 +0000
+Message-ID: <562807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562806/commits/29d2812b7e28ca93dd829624d85fc13805d73cf9
-X-GitHub-Login: BeLeap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562807
+X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use the patched offline Yarn and avoid Joplin\u2019s networked Electron installer.
+A cargo build wrapper whose aim is give user a pretty output of building process.
 
-Assisted-by: pi 0.85.1 (openai-codex model)
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/jo/joplin-desktop/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/by-name/jo/joplin-desktop/package.nix b/pkgs/by-name/jo/joplin-desktop/package.nix
-index 2e016c1a4083..86c3c59344d5 100644
---- a/pkgs/by-name/jo/joplin-desktop/package.nix
-+++ b/pkgs/by-name/jo/joplin-desktop/package.nix
-@@ -101,9 +101,15 @@ stdenv.mkDerivation (finalAttrs: {
-     # before we can patchShebangs additional paths (see buildPhase).
-     # https://github.com/NixOS/nixpkgs/blob/3cd051861c41df675cee20153bfd7befee120a98/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh#L83
-     YARN_ENABLE_SCRIPTS = 0;
-+
-+    # Use nixpkgs' patched offline Yarn instead of Joplin's vendored Yarn.
-+    YARN_IGNORE_PATH = 1;
-   };
- 
-   postPatch = ''
-+    # Nixpkgs provides Electron; don't run Joplin's networked Electron installer.
-+    sed -i "/^[[:space:]]*'installElectron',$/d" packages/app-desktop/gulpfile.ts
-+
-     # Don't automatically build everything
-     sed -i '/postinstall/d' package.json
-     # Don't install onenote-converter subpackage deps
+GitHub: https://github.com/NixOS/nixpkgs/pull/562807
+base-commit: 6b4a11ea6232c988b3e6dcb2b3ae5ac8ec434c27
