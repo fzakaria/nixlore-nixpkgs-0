@@ -1,32 +1,19 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.mkdocs-material: 9.7.6 -> 9.7.7
-Date: Sun, 13 Sep 2026 20:11:43 +0000
-Message-ID: <562976.r5192090601@nixpkgs.nixlore.dev>
-In-Reply-To: <562976@nixpkgs.nixlore.dev>
-References: <562976@nixpkgs.nixlore.dev>
+Subject: Re: firefox: `firefox --new-instance` fails
+Date: Sun, 13 Sep 2026 20:14:23 +0000
+Message-ID: <562909.c5655829909@nixpkgs.nixlore.dev>
+In-Reply-To: <562909@nixpkgs.nixlore.dev>
+References: <562909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562976#pullrequestreview-5192090601
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562909#issuecomment-5655829909
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`firefox --new-instance` creates a new instance, which will try to lock your profile. If you already run Firefox, that's expected that it will not allow a new instance to start. You would have to pick a different profile (`firefox --new-instance -P other-profile`) to make it work. I don't know why it worked for you before though. So if I'd just consider the title of the issue, I'd say it "works as designed".
 
-## `nixpkgs-review` result
+And Ctrl+Shift+N is not supposed to start a new instance (it reuses the same process), so - again - not sure why it's not working for you.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 562976 --tests --package python313Packages.mkdocs-material --package python314Packages.mkdocs-material`
-Commit: `d7553189a15e31104731f49869f4e6660e463499`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python313Packages.mkdocs-material
-- python314Packages.mkdocs-material
-
-Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
+And I couldn't reproduce it on my machine running Firefox from unstable, so it would be hard for me to help here. Maybe Martin will have better luck to reproduce it.
