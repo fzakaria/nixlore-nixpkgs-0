@@ -1,36 +1,22 @@
-From: "Grayson Tinker" <graysontinker@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/installer/tools: use channel tarball by default instead of GitHub
-Date: Sun, 13 Sep 2026 16:14:03 +0000
-Message-ID: <562935.patch.eea794fc58e9@nixpkgs.nixlore.dev>
-In-Reply-To: <562935@nixpkgs.nixlore.dev>
-References: <562935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
+Date: Sun, 13 Sep 2026 16:14:56 +0000
+Message-ID: <562933.rc4000118095@nixpkgs.nixlore.dev>
+In-Reply-To: <562933@nixpkgs.nixlore.dev>
+References: <562933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562935/commits/eea794fc58e9334da3c6fa374257db58a290c1ff
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933#discussion_r4000118095
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The project-hosted channel tarballs have several benefits, including
-better compression, non-reliance on GitHub, and an included command-not-found
-database helpful for new users. Switch to the better default.
+> diff --git a/pkgs/development/compilers/flutter/wrapper.nix b/pkgs/development/compilers/flutter/wrapper.nix
+> @@ -150,6 +150,10 @@ in
+>      strictDeps = true;
+>      __structuredAttrs = true;
+>  
+> +    depsBuildBuild = lib.optionals supportsLinuxDesktopTarget [
 
-(cherry picked from commit 12287d7ab504fd3a0bd9411888276e37bb3914a2)
----
- nixos/modules/installer/tools/tools.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/installer/tools/tools.nix b/nixos/modules/installer/tools/tools.nix
-index fb1f5612ad25..d0885bc9046c 100644
---- a/nixos/modules/installer/tools/tools.nix
-+++ b/nixos/modules/installer/tools/tools.nix
-@@ -79,7 +79,7 @@ let
-         # If you prefer a stable release instead, you can change the word unstable to the latest number shown here: https://nixos.org/download
-         # i.e. nixos-24.11
-         # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
--        nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-+        nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-       };
-       outputs = inputs\@{ self, nixpkgs, ... }: {
-         # NOTE: '${options.networking.hostName.default}' is the default hostname
+I think this was a misguided attempt to fix things and can be removed after all. `pkg-config` is added to `depsBuildBuild` in the builder to allow libsecret to be found. I'll check this.
