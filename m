@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dgop: 0.2.3 -> 1.6.0
-Date: Sun, 13 Sep 2026 06:36:02 +0000
-Message-ID: <562787.patch.c40094abd0c5@nixpkgs.nixlore.dev>
-In-Reply-To: <562787@nixpkgs.nixlore.dev>
-References: <562787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2026-09-04 -> 2026-09-12
+Date: Sun, 13 Sep 2026 06:36:15 +0000
+Message-ID: <562786.c5651700367@nixpkgs.nixlore.dev>
+In-Reply-To: <562786@nixpkgs.nixlore.dev>
+References: <562786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562787/commits/c40094abd0c5f67cec435c00f6f3534d6d91662f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562786#issuecomment-5651700367
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dg/dgop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dg/dgop/package.nix b/pkgs/by-name/dg/dgop/package.nix
-index e1309e85cbba..daf2d5cfbd23 100644
---- a/pkgs/by-name/dg/dgop/package.nix
-+++ b/pkgs/by-name/dg/dgop/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dgop";
--  version = "0.2.3";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "AvengeMedia";
-     repo = "dgop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wH1A4bg7OSD/vb5r0naaT+5x5oy6wwTRh12a60sXPxU=";
-+    hash = "sha256-5oGojLTg8DjsKn97EurssiZJlpdUD9AvhaM/jXjK3+o=";
-   };
- 
--  vendorHash = "sha256-M46W8rnexs0GR5hahAqCiAX+bsQEmdwTIccUox+oJas=";
-+  vendorHash = "sha256-agVGh6togqHNCU7/3xDnmfF6bNlm2TAnXw5JhhUivgs=";
- 
-   ldflags = [
-     "-w"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562786`
+Commit: `79989253ceeff7f24f94375b42d29035fb3c315c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb
