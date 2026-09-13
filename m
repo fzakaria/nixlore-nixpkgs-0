@@ -1,21 +1,33 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "Seeker0472" <Seeker0472@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dotnetCorePackages: add riscv64-linux support
-Date: Sun, 13 Sep 2026 05:38:44 +0000
-Message-ID: <557475.rc3998851762@nixpkgs.nixlore.dev>
-In-Reply-To: <557475.rc3998641391@nixpkgs.nixlore.dev>
-References: <557475@nixpkgs.nixlore.dev> <557475.rc3998641391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] it87: unstable-2025-12-26 -> unstable-2026-08-25
+Date: Sun, 13 Sep 2026 13:45:46 +0000
+Message-ID: <557115.c5653658022@nixpkgs.nixlore.dev>
+In-Reply-To: <557115@nixpkgs.nixlore.dev>
+References: <557115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557475#discussion_r3998851762
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557115#issuecomment-5653658022
+X-GitHub-Login: Seeker0472
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+> seems two of the builds break compared to hydra
+> 
+>     * https://hydra.nixos.org/build/344260014
+> 
+>     * https://hydra.nixos.org/build/344260232
+> 
+> 
+> is this expected?
 
-Hi,
+I believe this is because the new upstream commit uses `class_create` with a single argument, an API that only exists since Linux 6.4 ([commit](https://github.com/torvalds/linux/commit/1aaba11da9aa7d7d6b52a74d45b31cac118295a1)— the module * parameter was removed there )  On 5.10 there's additionally a duplicate static error from `DEFINE_SIMPLE_DEV_PM_OPS`.
 
-Yes, it is planned, but the two are actually linked.
+maybe I should mark it as broken like below?
 
-Best Regards
+```nix
+  meta = {
+    # ...
+    broken = lib.versionOlder kernel.version "6.4";
+  };
+```
