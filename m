@@ -1,77 +1,84 @@
 From: =?utf-8?q?Nicolas_M=C3=A9meint?= <git@nicomem.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.authelia: Fix asserts always returning True
-Date: Sun, 13 Sep 2026 08:56:16 +0000
-Message-ID: <562831.patch.d9e29a1807c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] authelia: 4.39.22 -> 4.39.27
+Date: Sun, 13 Sep 2026 08:56:17 +0000
+Message-ID: <562831.patch.8726296a6c09@nixpkgs.nixlore.dev>
 In-Reply-To: <562831@nixpkgs.nixlore.dev>
 References: <562831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562831/commits/d9e29a1807c1da3f41086c1043e9f6fa33b51f22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562831/commits/8726296a6c095a1b7c65e495a6a4a365bc8025ad
 X-GitHub-Login: nicomem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/authelia.nix | 31 +++++++++++++++++++++++++------
- 1 file changed, 25 insertions(+), 6 deletions(-)
+ pkgs/by-name/au/authelia/package.nix | 4 ++--
+ pkgs/by-name/au/authelia/sources.nix | 8 ++++----
+ pkgs/by-name/au/authelia/web.nix     | 4 ++--
+ 3 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/tests/authelia.nix b/nixos/tests/authelia.nix
-index 256c92cd706e..685ae5965347 100644
---- a/nixos/tests/authelia.nix
-+++ b/nixos/tests/authelia.nix
-@@ -151,6 +151,8 @@
+diff --git a/pkgs/by-name/au/authelia/package.nix b/pkgs/by-name/au/authelia/package.nix
+index 1f2ae3f8ea85..a4f95f0a5729 100644
+--- a/pkgs/by-name/au/authelia/package.nix
++++ b/pkgs/by-name/au/authelia/package.nix
+@@ -4,7 +4,7 @@
+   nodejs,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_11,
++  pnpm_12,
+   fetchFromGitHub,
+   buildGo127Module,
+   installShellFiles,
+@@ -15,7 +15,7 @@
+       nodejs
+       fetchPnpmDeps
+       pnpmConfigHook
+-      pnpm_11
++      pnpm_12
+       fetchFromGitHub
+       ;
+   },
+diff --git a/pkgs/by-name/au/authelia/sources.nix b/pkgs/by-name/au/authelia/sources.nix
+index 5f08fe65c925..43e0fc76746f 100644
+--- a/pkgs/by-name/au/authelia/sources.nix
++++ b/pkgs/by-name/au/authelia/sources.nix
+@@ -1,14 +1,14 @@
+ { fetchFromGitHub }:
+ rec {
+   pname = "authelia";
+-  version = "4.39.22";
++  version = "4.39.27";
+ 
+   src = fetchFromGitHub {
+     owner = "authelia";
+     repo = "authelia";
+     rev = "v${version}";
+-    hash = "sha256-6mKS+U0Leac2vcHRTMIAKfqr78NQUCMBiW76z4H/STw=";
++    hash = "sha256-lN8KH3JvL1s1q6crlHzGt43v278VUpvuUF+IVfW5m60=";
    };
- 
-   testScript = ''
-+    from datetime import timedelta
-+
-     start_all()
- 
-     authelia.wait_for_unit("simplehttp.service")
-@@ -159,14 +161,28 @@
-     authelia.wait_for_open_port(443)
-     authelia.wait_for_unit("multi-user.target")
- 
-+    # FIXME: Authelia currently does not notify systemd of its readiness.
-+    # Set the service with Type=notify and remove this when the following PR is merged
-+    # and available in a release: https://github.com/authelia/authelia/pull/12772
-+    authelia.wait_until_succeeds(
-+      "curl --insecure -sSf -H Host:auth.example.com https://authelia:443/",
-+      timeout=timedelta(seconds=10)
-+    )
-+
-     with subtest("Check for authelia"):
-       # expect the login page
--      assert "Login - Authelia", "could not reach authelia" in \
--        authelia.succeed("curl --insecure -sSf -H Host:auth.example.com https://authelia:443/")
-+      t.assertIn(
-+        "<noscript>You need to enable JavaScript to run this app.</noscript>",
-+        authelia.succeed("curl --insecure -sSf -H Host:auth.example.com https://authelia:443/"),
-+        "Login - Authelia"
-+      )
- 
-     with subtest("Check contacting basic http server via traefik with https works"):
--      assert "hello", "could not reach raw static site" in \
--        authelia.succeed("curl --insecure -sSf -H Host:static.example.com https://authelia:443/")
-+      t.assertIn(
-+        "hello",
-+        authelia.succeed("curl --insecure -sSf -H Host:static.example.com https://authelia:443/"),
-+        "could not reach raw static site"
-+      )
- 
-     with subtest("Test traefik and authelia"):
-       with subtest("No details fail"):
-@@ -175,7 +191,10 @@
-         authelia.fail("curl --insecure -sSf -u 'bob:wordpass' -H Host:static-basic-auth.example.com https://authelia:443/")
-         authelia.fail("curl --insecure -sSf -u 'alice:password' -H Host:static-basic-auth.example.com https://authelia:443/")
-       with subtest("Correct details pass"):
--        assert "hello", "could not reach authed static site with valid credentials" in \
--          authelia.succeed("curl --insecure -sSf -u 'bob:password' -H Host:static-basic-auth.example.com https://authelia:443/")
-+        t.assertIn(
-+          "hello",
-+          authelia.succeed("curl --insecure -sSf -u 'bob:password' -H Host:static-basic-auth.example.com https://authelia:443/"),
-+          "could not reach authed static site with valid credentials"
-+        )
-   '';
+-  vendorHash = "sha256-8ftsYIEMkoM3emW0d6E3cOv3hUQDLZcSBDEy8NvwNcY=";
+-  pnpmDepsHash = "sha256-ngHVlFIQuUY+D54CDZ7FIlu13UjGr3zcdTvKryntVhQ=";
++  vendorHash = "sha256-Bi3cAkcVP1ZWFBuy0RfpqW7yqyV5DxSsa6gmtfLgxEA=";
++  pnpmDepsHash = "sha256-uX7+TtZSiVheK7JoZ3mhX2/vcddPezgQ0vY22NF7gNI=";
  }
+diff --git a/pkgs/by-name/au/authelia/web.nix b/pkgs/by-name/au/authelia/web.nix
+index 0cb4a5747a5d..f09aba596180 100644
+--- a/pkgs/by-name/au/authelia/web.nix
++++ b/pkgs/by-name/au/authelia/web.nix
+@@ -3,12 +3,12 @@
+   nodejs,
+   fetchPnpmDeps,
+   pnpmConfigHook,
+-  pnpm_11,
++  pnpm_12,
+   fetchFromGitHub,
+ }:
+ 
+ let
+-  pnpm = pnpm_11;
++  pnpm = pnpm_12;
+ 
+   inherit (import ./sources.nix { inherit fetchFromGitHub; })
+     pname
