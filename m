@@ -1,15 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.defcon: migrate to pyproject
-Date: Sun, 13 Sep 2026 07:03:18 +0000
-Message-ID: <560844.reopened.1789282998@nixpkgs.nixlore.dev>
-In-Reply-To: <560844@nixpkgs.nixlore.dev>
-References: <560844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsloth-desktop: add updateScript, fix runtime gaps; 0.1.804-beta -> 0.1.806-beta
+Date: Sun, 13 Sep 2026 07:50:23 +0000
+Message-ID: <560589.rc3999121344@nixpkgs.nixlore.dev>
+In-Reply-To: <560589.patch.4f6865a0b251@nixpkgs.nixlore.dev>
+References: <560589@nixpkgs.nixlore.dev> <560589.patch.4f6865a0b251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560844
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560589#discussion_r3999121344
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/un/unsloth-desktop/package.nix b/pkgs/by-name/un/unsloth-desktop/package.nix
+> @@ -60,11 +62,15 @@ buildFHSEnv {
+>        libnghttp2
+>        nodejs_24
+>        cacert
+> +      gcc
+
+Why do we need a C compiler at runtime?
