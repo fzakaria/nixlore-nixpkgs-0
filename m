@@ -1,58 +1,50 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgmq: 1.12.0 -> 1.13.0
-Date: Sun, 13 Sep 2026 09:27:48 +0000
-Message-ID: <562739.c5652444565@nixpkgs.nixlore.dev>
-In-Reply-To: <562739@nixpkgs.nixlore.dev>
-References: <562739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] celf: fix build error
+Date: Sun, 13 Sep 2026 09:32:45 +0000
+Message-ID: <562834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562739#issuecomment-5652444565
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562834
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`celf` is incompatible with the latest version of `smlnj`, so we need to switch to `smlnj-legacy` to fix the build failure.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hydra error log: https://hydra.nixos.org/build/345080648
+## Things done
 
-Command: `nixpkgs-review pr 562739`
-Commit: `04d597a672adbeafa8f45cb452f099cde805c5fc`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- haskellPackages.haskell-pgmq
-- postgresql14Packages.pgmq
-- postgresql15Packages.pgmq
-- postgresql16Packages.pgmq
-- postgresql17Packages.pgmq
-- postgresqlPackages.pgmq (postgresql18Packages.pgmq)
-- postgresql19Packages.pgmq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- haskellPackages.haskell-pgmq
-- postgresql14Packages.pgmq
-- postgresql15Packages.pgmq
-- postgresql16Packages.pgmq
-- postgresql17Packages.pgmq
-- postgresqlPackages.pgmq (postgresql18Packages.pgmq)
-- postgresql19Packages.pgmq
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- postgresql14Packages.pgmq
-- postgresql15Packages.pgmq
-- postgresql16Packages.pgmq
-- postgresql17Packages.pgmq
-- postgresqlPackages.pgmq (postgresql18Packages.pgmq)
-- postgresql19Packages.pgmq
+GitHub: https://github.com/NixOS/nixpkgs/pull/562834
+base-commit: d025c9648767dcfd17bac2c11e11aad77dd7c374
