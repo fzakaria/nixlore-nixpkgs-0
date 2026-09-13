@@ -1,36 +1,31 @@
 From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixosTests.redis: drop version suffix from test name
-Date: Sun, 13 Sep 2026 07:16:23 +0000
-Message-ID: <562805.patch.50ba83bd2de7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] valkey: rename passthru test attribute to valkey
+Date: Sun, 13 Sep 2026 07:16:24 +0000
+Message-ID: <562805.patch.405a54987e36@nixpkgs.nixlore.dev>
 In-Reply-To: <562805@nixpkgs.nixlore.dev>
 References: <562805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562805/commits/50ba83bd2de73fb0dbb3b946eb14fbeaccaeded3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562805/commits/405a54987e365d47bd23a89d1b0947c94b9673d2
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/redis.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/by-name/va/valkey/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/redis.nix b/nixos/tests/redis.nix
-index f0f0e790b731..c0903f3837ff 100644
---- a/nixos/tests/redis.nix
-+++ b/nixos/tests/redis.nix
-@@ -4,12 +4,8 @@
-   package,
-   ...
- }:
--let
--  mkTestName =
--    pkg: "${pkg.pname}_${builtins.replaceStrings [ "." ] [ "" ] (lib.versions.majorMinor pkg.version)}";
--in
- {
--  name = mkTestName package;
-+  name = package.pname;
-   meta.maintainers = lib.teams.redis.members;
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index 2ebe9558beb6..b6cfce9139d4 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
+@@ -112,7 +112,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-   nodes = {
+   passthru = {
+     tests = {
+-      redis = nixosTests.valkey;
++      valkey = nixosTests.valkey;
+       unitTests = finalAttrs.finalPackage.overrideAttrs { doCheck = true; };
+       valkey-python = python3Packages.valkey;
+     };
