@@ -1,15 +1,15 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.powerline: use installFonts hook
-Date: Sun, 13 Sep 2026 04:25:39 +0000
-Message-ID: <562765.reopened.1789273539@nixpkgs.nixlore.dev>
-In-Reply-To: <562765@nixpkgs.nixlore.dev>
-References: <562765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] texlyre: 0.9.0 -> 0.10.1
+Date: Sun, 13 Sep 2026 04:31:39 +0000
+Message-ID: <562760.merged.1789273899@nixpkgs.nixlore.dev>
+In-Reply-To: <562760@nixpkgs.nixlore.dev>
+References: <562760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562765
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562760
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into release-26.05 as b39391e129158897d8dac9eb189db98b65b5852e.
