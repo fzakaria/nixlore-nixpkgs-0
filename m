@@ -1,27 +1,51 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/renderdoc: Init module
-Date: Sun, 13 Sep 2026 16:07:56 +0000
-Message-ID: <562582.rc4000101869@nixpkgs.nixlore.dev>
-In-Reply-To: <562582.rc3999589475@nixpkgs.nixlore.dev>
-References: <562582@nixpkgs.nixlore.dev> <562582.rc3999589475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dawarich: 1.14.4 -> 1.14.5
+Date: Sun, 13 Sep 2026 16:08:25 +0000
+Message-ID: <562932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582#discussion_r4000101869
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562932
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/renderdoc.nix b/nixos/modules/programs/renderdoc.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
-> +
-> +    environment.etc = lib.mkIf (cfg.installVulkanLayer && cfg.package != null) (
-> +      lib.mapAttrs' (
-> +        name: _: lib.nameValuePair "vulkan/implicit_layer.d/${name}" { source = "${layerDir}/${name}"; }
-> +      ) (builtins.readDir layerDir)
+https://github.com/Freika/dawarich/releases/tag/1.14.5
 
-ah, wait. That would make `programs.renderdoc` effectively claim ownership of `etc."vulkan/implicit_layer.d"`. Should we instead perhaps hardcode it and enumerate the layers provided by renderdoc as a simple list of strings? We could put that list in `package.passthru.something` and validate it at build time.
+Fixes unauthenticated registration bypass: https://github.com/Freika/dawarich/security/advisories/GHSA-x483-3xv3-vp52
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/562932
+base-commit: 6e28acef2382335671d7d4f513f4bc2f6a8058eb
