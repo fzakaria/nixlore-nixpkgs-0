@@ -1,17 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.102.3 -> 1.102.4
-Date: Sun, 13 Sep 2026 12:02:31 +0000
-Message-ID: <562013.r5190623431@nixpkgs.nixlore.dev>
-In-Reply-To: <562013@nixpkgs.nixlore.dev>
-References: <562013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fittrackee: 1.3.4 -> 1.3.5
+Date: Sun, 13 Sep 2026 12:55:34 +0000
+Message-ID: <561711.c5653401220@nixpkgs.nixlore.dev>
+In-Reply-To: <561711@nixpkgs.nixlore.dev>
+References: <561711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562013#pullrequestreview-5190623431
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561711#issuecomment-5653401220
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mfrw <mfrw@users.noreply.github.com>
+should this be backported?
