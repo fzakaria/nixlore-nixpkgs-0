@@ -1,17 +1,15 @@
-From: "DominicWrege" <DominicWrege@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pocketbase: 0.39.10 -> 0.39.11
-Date: Sun, 13 Sep 2026 17:17:31 +0000
-Message-ID: <552526.c5654811013@nixpkgs.nixlore.dev>
-In-Reply-To: <552526@nixpkgs.nixlore.dev>
-References: <552526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf-language-server: 0.1.4 -> 0.1.8
+Date: Sun, 13 Sep 2026 17:26:34 +0000
+Message-ID: <552063.merged.1789320394@nixpkgs.nixlore.dev>
+In-Reply-To: <552063@nixpkgs.nixlore.dev>
+References: <552063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552526#issuecomment-5654811013
-X-GitHub-Login: DominicWrege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552063
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI 
-
-https://github.com/pocketbase/pocketbase/releases
+Merged into master as 535ae9d3303fd394d3900ed82090247e7b32b6b3.
