@@ -1,39 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] gobgp: 4.8.0 -> 4.9.0
-Date: Sun, 13 Sep 2026 19:54:20 +0000
-Message-ID: <562996.patch.d3304f290979@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] gobgpd: 4.5.0 -> 4.6.0
+Date: Sun, 13 Sep 2026 19:54:21 +0000
+Message-ID: <562996.patch.5c9791257207@nixpkgs.nixlore.dev>
 In-Reply-To: <562996@nixpkgs.nixlore.dev>
 References: <562996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562996/commits/d3304f2909799a747207ca1df16c9bae56c811ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562996/commits/5c97912572078913b164e1e27dd847de7d902ba0
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 03192a1ad238d5093b25938d24ba419e310e215a)
+(cherry picked from commit 46c66ce6c32efa3517102f63291546ac37a7264f)
 ---
- pkgs/by-name/go/gobgp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/go/gobgpd/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/go/gobgp/package.nix b/pkgs/by-name/go/gobgp/package.nix
-index 6d26953e8377..7f974cda8684 100644
---- a/pkgs/by-name/go/gobgp/package.nix
-+++ b/pkgs/by-name/go/gobgp/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/go/gobgpd/package.nix b/pkgs/by-name/go/gobgpd/package.nix
+index cf7f3a44af39..ca13175dfadf 100644
+--- a/pkgs/by-name/go/gobgpd/package.nix
++++ b/pkgs/by-name/go/gobgpd/package.nix
+@@ -7,16 +7,16 @@
  
  buildGoModule (finalAttrs: {
-   pname = "gobgp";
--  version = "4.8.0";
-+  version = "4.9.0";
+   pname = "gobgpd";
+-  version = "4.5.0";
++  version = "4.6.0";
  
    src = fetchFromGitHub {
      owner = "osrg";
      repo = "gobgp";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-nU/HjHi0nKQy8SelwKSHneRjaRVNfvif4dljhPpUZrI=";
-+    sha256 = "sha256-52eJtAQfDF76vvLQMxnttPgXppaumZcZ/toOoLeYBu8=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XbErKP/F7E/e03b1rNTfpnAqkqcu2TwPtj2rV65HCnI=";
++    hash = "sha256-O+jKCckHAM7KCPvWpC0ZofJx2RR+GwAK8qz8tJXtsZQ=";
    };
  
-   vendorHash = "sha256-9r8LZlCF4sr8VTyJfDktjhk32afc8ep7GXtqxUnAleE=";
+-  vendorHash = "sha256-XZIcjBMNZbNDYmZLiH5s5kFoSi62n5JruqnsnlQFP4I=";
++  vendorHash = "sha256-fGDjeWmIe0GNZTDCXDBU4b286rMdCnPgRBInLZsFWxQ=";
+ 
+   postConfigure = ''
+     export CGO_ENABLED=0
