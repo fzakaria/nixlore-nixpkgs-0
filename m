@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xokdvium" <xokdvium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix: port over packaging patches from nix repo
-Date: Sun, 13 Sep 2026 18:53:55 +0000
-Message-ID: <562702.reopened.1789325635@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 18:54:02 +0000
+Message-ID: <562702.c5655357773@nixpkgs.nixlore.dev>
 In-Reply-To: <562702@nixpkgs.nixlore.dev>
 References: <562702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562702#issuecomment-5655357773
+X-GitHub-Login: xokdvium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@zowoq retargeted now.
