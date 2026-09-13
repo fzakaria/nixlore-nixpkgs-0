@@ -1,15 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.auth0_auth0: 1.56.0 -> 1.57.0
-Date: Sun, 13 Sep 2026 21:46:25 +0000
-Message-ID: <562934.merged.1789335985@nixpkgs.nixlore.dev>
-In-Reply-To: <562934@nixpkgs.nixlore.dev>
-References: <562934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacetimedb: 2.8.3 -> 2.10.1
+Date: Sun, 13 Sep 2026 21:51:14 +0000
+Message-ID: <562723.c5656395178@nixpkgs.nixlore.dev>
+In-Reply-To: <562723@nixpkgs.nixlore.dev>
+References: <562723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562934
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562723#issuecomment-5656395178
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3db892a0fd0c58dc2132874c0938b1f33ea053e4.
+@akotro wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: akotro is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: akotro is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
