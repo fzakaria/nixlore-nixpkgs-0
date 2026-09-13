@@ -1,15 +1,15 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cook-cli: re-add server
-Date: Sun, 13 Sep 2026 18:05:47 +0000
-Message-ID: <552347.c5655082911@nixpkgs.nixlore.dev>
-In-Reply-To: <552347@nixpkgs.nixlore.dev>
-References: <552347@nixpkgs.nixlore.dev>
+Subject: Re: Material for MkDocs: DOM XSS in search suggestions via query parameter
+Date: Sun, 13 Sep 2026 18:40:28 +0000
+Message-ID: <552194.closed.1789324828@nixpkgs.nixlore.dev>
+In-Reply-To: <552194@nixpkgs.nixlore.dev>
+References: <552194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552347#issuecomment-5655082911
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/552194
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to mention, in the last push, i removed the thing to skip the test, as per discussed in this comment https://github.com/NixOS/nixpkgs/pull/552347#issuecomment-5358212092
+Closed.
