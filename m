@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "jwillikers" <jwillikers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caelestia-shell: 2.3.0 -> 2.4.0
-Date: Sun, 13 Sep 2026 13:03:31 +0000
-Message-ID: <561830.merged.1789304611@nixpkgs.nixlore.dev>
-In-Reply-To: <561830@nixpkgs.nixlore.dev>
-References: <561830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cbconvert{,-gui}: 1.1.0 -> 1.2.0
+Date: Sun, 13 Sep 2026 13:35:31 +0000
+Message-ID: <562028.r5190891418@nixpkgs.nixlore.dev>
+In-Reply-To: <562028@nixpkgs.nixlore.dev>
+References: <562028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561830
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562028#pullrequestreview-5190891418
+X-GitHub-Login: jwillikers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00f07564296c2a1ec2cfd889de7893cd2260f314.
+Approved.
+
+LGTM!
+
+Reviewed-by: jwillikers <jwillikers@users.noreply.github.com>
