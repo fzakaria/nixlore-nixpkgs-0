@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alan_2: fix build error with gcc 15
-Date: Sun, 13 Sep 2026 17:54:43 +0000
-Message-ID: <561889.merged.1789322083@nixpkgs.nixlore.dev>
-In-Reply-To: <561889@nixpkgs.nixlore.dev>
-References: <561889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virtnbdbackup: 2.49 -> 2.53
+Date: Sun, 13 Sep 2026 17:56:49 +0000
+Message-ID: <561797.merged.1789322209@nixpkgs.nixlore.dev>
+In-Reply-To: <561797@nixpkgs.nixlore.dev>
+References: <561797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561889
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef6b6d1b7b05f21e5e81d7928385f186d1a890c9.
+Merged into master as de6781557ee46cbb2119a56f0666eb51ec0d576d.
