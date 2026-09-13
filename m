@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_testing: 7.3-rc2 -> 7.3-rc3
-Date: Sun, 13 Sep 2026 23:58:36 +0000
-Message-ID: <563024.merged.1789343916@nixpkgs.nixlore.dev>
-In-Reply-To: <563024@nixpkgs.nixlore.dev>
-References: <563024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] linux_testing: 7.3-rc2 -> 7.3-rc3
+Date: Sun, 13 Sep 2026 23:59:04 +0000
+Message-ID: <563046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563024
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563046
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f2058b7b6c4ed633173b8f2083e635bf551d2e4a.
+Bot-based backport to `release-26.05`, triggered by a label in #563024.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563046
+base-commit: f39f594e4cb2c822de6a92e1641b47ab135a0501
