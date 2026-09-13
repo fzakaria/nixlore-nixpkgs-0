@@ -1,69 +1,45 @@
-From: =?utf-8?q?Andr=C3=A9s_Zambrano?= <andreszb@me.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dynacat: init at 3.0.0
-Date: Sun, 13 Sep 2026 04:45:07 +0000
-Message-ID: <562771.patch.7164c9359dd5@nixpkgs.nixlore.dev>
-In-Reply-To: <562771@nixpkgs.nixlore.dev>
-References: <562771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.powerline: use installFonts hook
+Date: Sun, 13 Sep 2026 04:47:20 +0000
+Message-ID: <562765.c5651216287@nixpkgs.nixlore.dev>
+In-Reply-To: <562765@nixpkgs.nixlore.dev>
+References: <562765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562771/commits/7164c9359dd5854e7d75188ce19e7cc8f7aca662
-X-GitHub-Login: andreszb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562765#issuecomment-5651216287
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Opus 5)
----
- pkgs/by-name/dy/dynacat/package.nix | 43 +++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/dy/dynacat/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dy/dynacat/package.nix b/pkgs/by-name/dy/dynacat/package.nix
-new file mode 100644
-index 000000000000..b349e6455c42
---- /dev/null
-+++ b/pkgs/by-name/dy/dynacat/package.nix
-@@ -0,0 +1,43 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "dynacat";
-+  version = "3.0.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Panonim";
-+    repo = "dynacat";
-+    tag = finalAttrs.version;
-+    hash = "sha256-rsZTIEXxyLYYqyoy8NGUN6jOWTx1WPDyom56D1mevbI=";
-+  };
-+
-+  vendorHash = "sha256-mpEeOPYhqJABNxheSHYWngyYJQJJTqtiW7dlm+O4LpI=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/Panonim/dynacat/internal/dynacat.buildVersion=${finalAttrs.version}"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Self-hosted dashboard focused on dynamic updates and integrations, forked from Glance";
-+    homepage = "https://github.com/Panonim/dynacat";
-+    changelog = "https://github.com/Panonim/dynacat/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ andreszb ];
-+    mainProgram = "dynacat";
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 562765`
+Commit: [`45d48aad8b601d3addaffcbf1285cae9cc69dda8`](https://github.com/NixOS/nixpkgs/commit/45d48aad8b601d3addaffcbf1285cae9cc69dda8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/45d48aad8b601d3addaffcbf1285cae9cc69dda8..pull/562765/head))
+Merge: [`f9d94b6243c236151adfd7cd855217e437c24883`](https://github.com/NixOS/nixpkgs/commit/f9d94b6243c236151adfd7cd855217e437c24883)
+
+Triggered by @eveeifyeve (88671402)
+Logs: https://github.com/eveeifyeve/nixpkgs-review-gha/actions/runs/34738533166/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- powerline (python314Packages.powerline)
+- python313Packages.powerline
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- powerline (python314Packages.powerline)
+- python313Packages.powerline
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 2 packages built:
+
+- powerline (python314Packages.powerline)
+- python313Packages.powerline
