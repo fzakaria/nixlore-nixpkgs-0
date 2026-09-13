@@ -1,86 +1,298 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/39] dart / flutter: enable strictDeps, enable structuredAttrs, modernize packages
-Date: Sun, 13 Sep 2026 16:10:21 +0000
-Message-ID: <562933@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/39] dart/flutter: enable strictDeps / structuredAttrs for helper derivations
+Date: Sun, 13 Sep 2026 16:10:22 +0000
+Message-ID: <562933.patch.36ccd97ef2be@nixpkgs.nixlore.dev>
+In-Reply-To: <562933@nixpkgs.nixlore.dev>
+References: <562933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562933/commits/36ccd97ef2be185a1ee84fd5fc093dd15907010c
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possible more in-depth replacement for https://github.com/NixOS/nixpkgs/pull/553331 .
-
-I'm admittedly not very familiar with the Dart/Flutter ecosystem, but from a `structuredAttrs` point of view, I don't like how that PR removes `passAsFile` (as would be necessary to allow for `structuredAttrs`), but then re-introduces the implementation detail of `...Path` into env.
-
-This - rather large - PR takes a more holistic approach and tries to move the complete ecosystem forward into the `strictDeps` / `structuredAttrs` world. As a precedent, tcl, a package set of similar size, [has been updated in one big sweep as well](https://github.com/NixOS/nixpkgs/pull/551143).
-
-Walking through the commits:
-
-* [dart/flutter: enable strictDeps / structuredAttrs for helper derivations](https://github.com/NixOS/nixpkgs/pull/562933/changes/b909a626ca042512c82497ccb0ef9dc26fcd5f23) These should be instances of trivially enabling `strictDeps` and `structuredAttrs` on simple `runCommand` or `mkDerivation` derivations, where the *Inputs are fixed and limited.
-* [dart: enable strictDeps, enable structuredAttrs](https://github.com/NixOS/nixpkgs/pull/562933/changes/1ded8188f876c60b0af196c726429eec39ff2433) This enables `strictDeps` and `structuredAttrs` for the dart compiler itself. This should also be relatively safe since it doesn't affect any packages transitively.
-* [dart-source: enable strictDeps, enable structuredAttrs](https://github.com/NixOS/nixpkgs/pull/562933/changes/42904ba631523c5b18a027c67abcacd715aa733b) Same, but for `dart-source`.
-* Then three more somewhat trivial PRs for helpers
-* [build{Dart,Flutter}Application: enable strictDeps, use structuredAttrs instead …](https://github.com/NixOS/nixpkgs/pull/562933/changes/086908a67ec786eba61eb5d4bd423ad3deb95cbc) This is the part where `passAsFile` gets removed and `strictDeps` and `structuredAttrs` are enabled for the builder. This is a potentially breaking change for out-of-tree packages (and thus gets a release note) but the in-tree packages don't seem to mind (subject to some more in-depth checking).
-* [build{Dart,Flutter}Application: make extraWrapProgramArgs a list and …](https://github.com/NixOS/nixpkgs/pull/562933/changes/ec43675a59e7374ca3576371e8629e476a2e2616) In the spirit of `structuredAttrs`, the `extraWrapProgramArgs` argument should be a list to match other wrapper arguments.
-* [build{Dart,Flutter}Application: add backward compatibility for extraW…](https://github.com/NixOS/nixpkgs/pull/562933/changes/a4b08b8140108bf0bfd3f2fb5f4dc3ac3dcdecb1) Try to provide some grace period for out of tree packages; this could be dropped.
-* Migrate all in-tree packages to use the list and clean up explicit `strictDeps`/`structuredAttrs` that are now set in the builder.
-* Various small modernizations for packages that use `buildFlutterApplication`.
-
-I've noticed that for my test package `butterfly`, the output of the build does change: apparently the wrapper processed the `GIO_EXTRA_MODULES` variable twice (possibly related to the `eval`?), so removing that seems like an improvement as well.
-
-I.e., on `master`, the `butterfly` wrapper starts with:
-```
-#! /nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/bash -e
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES:+':'$GIO_EXTRA_MODULES':'}
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES/':''/nix/store/w70g5ji1q5wrgq8m3jc5rbw555wkanqi-dconf-0.49.0-lib/lib/gio/modules'':'/':'}
-GIO_EXTRA_MODULES='/nix/store/w70g5ji1q5wrgq8m3jc5rbw555wkanqi-dconf-0.49.0-lib/lib/gio/modules'$GIO_EXTRA_MODULES
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES#':'}
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES%':'}
-export GIO_EXTRA_MODULES
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES:+':'$GIO_EXTRA_MODULES':'}
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES/':''/nix/store/w70g5ji1q5wrgq8m3jc5rbw555wkanqi-dconf-0.49.0-lib/lib/gio/modules'':'/':'}
-GIO_EXTRA_MODULES='/nix/store/w70g5ji1q5wrgq8m3jc5rbw555wkanqi-dconf-0.49.0-lib/lib/gio/modules'$GIO_EXTRA_MODULES
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES#':'}
-GIO_EXTRA_MODULES=${GIO_EXTRA_MODULES%':'}
-export GIO_EXTRA_MODULES
-[...]
-```
-After this PR only one set remains.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562933
-base-commit: 63fb804bb6bff33b29e2574a88ff0499a1c7147a
+ .../dart/build-dart-application/default.nix   | 32 +++++---
+ .../dart/pub2nix/package-config.nix           |  2 +
+ .../dart/pub2nix/pubspec-lock.nix             | 19 +++--
+ .../build-flutter-application.nix             | 76 ++++++++++++-------
+ .../compilers/flutter/engine/tools.nix        | 15 +++-
+ .../compilers/flutter/flutter-tools.nix       | 30 +++++---
+ 6 files changed, 112 insertions(+), 62 deletions(-)
+
+diff --git a/pkgs/build-support/dart/build-dart-application/default.nix b/pkgs/build-support/dart/build-dart-application/default.nix
+index a1233007414c..d86a3255430e 100644
+--- a/pkgs/build-support/dart/build-dart-application/default.nix
++++ b/pkgs/build-support/dart/build-dart-application/default.nix
+@@ -75,6 +75,8 @@ lib.extendMkDerivation {
+           lib.importJSON (
+             runCommand "${lib.getName args}-pubspec-lock-json" {
+               nativeBuildInputs = [ yq ];
++              strictDeps = true;
++              __structuredAttrs = true;
+             } ''yq . '${autoPubspecLock}' > "$out"''
+           ),
+       ...
+@@ -95,19 +97,25 @@ lib.extendMkDerivation {
+           # https://github.com/dart-lang/pub/blob/e1fbda73d1ac597474b82882ee0bf6ecea5df108/lib/src/sdk/dart.dart#L80
+           "dart" =
+             name:
+-            runCommand "dart-sdk-${name}" { passthru.packageRoot = "."; } ''
+-              for path in '${dart}/pkg/${name}'; do
+-                if [ -d "$path" ]; then
+-                  ln -s "$path" "$out"
+-                  break
++            runCommand "dart-sdk-${name}"
++              {
++                strictDeps = true;
++                __structuredAttrs = true;
++                passthru.packageRoot = ".";
++              }
++              ''
++                for path in '${dart}/pkg/${name}'; do
++                  if [ -d "$path" ]; then
++                    ln -s "$path" "$out"
++                    break
++                  fi
++                done
++
++                if[ ! -e "$out" ]; then
++                  echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
++                  exit 1
+                 fi
+-              done
+-
+-              if[ ! -e "$out" ]; then
+-                echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
+-                exit 1
+-              fi
+-            '';
++              '';
+         }
+         // sdkSourceBuilders;
+       };
+diff --git a/pkgs/build-support/dart/pub2nix/package-config.nix b/pkgs/build-support/dart/pub2nix/package-config.nix
+index b38917f97eb6..d03e059656f8 100644
+--- a/pkgs/build-support/dart/pub2nix/package-config.nix
++++ b/pkgs/build-support/dart/pub2nix/package-config.nix
+@@ -29,6 +29,8 @@ in
+     yq
+   ];
+ 
++  strictDeps = true;
++
+   __structuredAttrs = true;
+ })
+   ''
+diff --git a/pkgs/build-support/dart/pub2nix/pubspec-lock.nix b/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
+index 2a6973c90043..11041dc0e030 100644
+--- a/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
++++ b/pkgs/build-support/dart/pub2nix/pubspec-lock.nix
+@@ -65,10 +65,16 @@ let
+         sha256 = details.description.sha256;
+       };
+     in
+-    runCommand "pub-${name}-${details.version}" { passthru.packageRoot = "."; } ''
+-      mkdir -p "$out"
+-      tar xf '${archive}' -C "$out"
+-    '';
++    runCommand "pub-${name}-${details.version}"
++      {
++        strictDeps = true;
++        __structuredAttrs = true;
++        passthru.packageRoot = ".";
++      }
++      ''
++        mkdir -p "$out"
++        tar xf '${archive}' -C "$out"
++      '';
+ 
+   mkGitDependencySource =
+     name: details:
+@@ -101,7 +107,10 @@ let
+       if lib.isDerivation src then
+         src
+       else
+-        (runCommand "pub-${name}-${details.version}" { } ''cp -r '${src}' "$out"'')
++        (runCommand "pub-${name}-${details.version}" {
++          strictDeps = true;
++          __structuredAttrs = true;
++        } ''cp -r '${src}' "$out"'')
+     ).overrideAttrs
+       (
+         {
+diff --git a/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix b/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
+index 53ad58b8b303..956189896700 100644
+--- a/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
++++ b/pkgs/development/compilers/flutter/build-support/build-flutter-application.nix
+@@ -88,11 +88,17 @@ lib.extendMkDerivation {
+           # Instead, Flutter is patched to allow the path to the Dart binary used for
+           # Pub commands to be overriden.
+           export NIX_FLUTTER_PUB_DART="${
+-            runCommand "dart-with-certs" { nativeBuildInputs = [ makeWrapper ]; } ''
+-              mkdir -p "$out/bin"
+-              makeWrapper ${flutter.dart}/bin/dart "$out/bin/dart" \
+-                --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
+-            ''
++            runCommand "dart-with-certs"
++              {
++                nativeBuildInputs = [ makeWrapper ];
++                strictDeps = true;
++                __structuredAttrs = true;
++              }
++              ''
++                mkdir -p "$out/bin"
++                makeWrapper ${flutter.dart}/bin/dart "$out/bin/dart" \
++                  --add-flags "--root-certs-file=${cacert}/etc/ssl/certs/ca-bundle.crt"
++              ''
+           }/bin/dart"
+ 
+           export HOME="$NIX_BUILD_TOP"
+@@ -108,35 +114,47 @@ lib.extendMkDerivation {
+           # https://github.com/dart-lang/pub/blob/68dc2f547d0a264955c1fa551fa0a0e158046494/lib/src/sdk/flutter.dart#L81
+           "flutter" =
+             name:
+-            runCommand "flutter-sdk-${name}" { passthru.packageRoot = "."; } ''
+-              for path in '${flutter}/packages/${name}' '${flutter}/bin/cache/pkg/${name}'; do
+-                if [ -d "$path" ]; then
+-                  ln -s "$path" "$out"
+-                  break
++            runCommand "flutter-sdk-${name}"
++              {
++                strictDeps = true;
++                __structuredAttrs = true;
++                passthru.packageRoot = ".";
++              }
++              ''
++                for path in '${flutter}/packages/${name}' '${flutter}/bin/cache/pkg/${name}'; do
++                  if [ -d "$path" ]; then
++                    ln -s "$path" "$out"
++                    break
++                  fi
++                done
++
++                if [ ! -e "$out" ]; then
++                  echo 1>&2 'The Flutter SDK does not contain the requested package: ${name}!'
++                  exit 1
+                 fi
+-              done
+-
+-              if [ ! -e "$out" ]; then
+-                echo 1>&2 'The Flutter SDK does not contain the requested package: ${name}!'
+-                exit 1
+-              fi
+-            '';
++              '';
+           # https://github.com/dart-lang/pub/blob/e1fbda73d1ac597474b82882ee0bf6ecea5df108/lib/src/sdk/dart.dart#L80
+           "dart" =
+             name:
+-            runCommand "dart-sdk-${name}" { passthru.packageRoot = "."; } ''
+-              for path in '${flutter.dart}/pkg/${name}'; do
+-                if [ -d "$path" ]; then
+-                  ln -s "$path" "$out"
+-                  break
++            runCommand "dart-sdk-${name}"
++              {
++                strictDeps = true;
++                __structuredAttrs = true;
++                passthru.packageRoot = ".";
++              }
++              ''
++                for path in '${flutter.dart}/pkg/${name}'; do
++                  if [ -d "$path" ]; then
++                    ln -s "$path" "$out"
++                    break
++                  fi
++                done
++
++                if [ ! -e "$out" ]; then
++                  echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
++                  exit 1
+                 fi
+-              done
+-
+-              if [ ! -e "$out" ]; then
+-                echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
+-                exit 1
+-              fi
+-            '';
++              '';
+         };
+ 
+         # https://github.com/flutter/flutter/blob/edada7c56edf4a183c1735310e123c7f923584f1/packages/flutter_tools/lib/src/dart/pub.dart#L804
+diff --git a/pkgs/development/compilers/flutter/engine/tools.nix b/pkgs/development/compilers/flutter/engine/tools.nix
+index 4716324fe59b..789c57e8e6fb 100644
+--- a/pkgs/development/compilers/flutter/engine/tools.nix
++++ b/pkgs/development/compilers/flutter/engine/tools.nix
+@@ -112,6 +112,8 @@ in
+               url = "https://chrome-infra-packages.appspot.com/client?platform=${stdenv-constants.platform}&version=git_revision:${cipdCommit}";
+               hash = cipdHashes.${stdenv-constants.platform};
+             };
++            strictDeps = true;
++            __structuredAttrs = true;
+           }
+           ''
+             mkdir --parents $out/bin
+@@ -149,10 +151,15 @@ in
+ 
+   vpython =
+     pythonPkg:
+-    runCommand "vpython3" { } ''
+-      mkdir --parents $out/bin
+-      ln --symbolic ${pythonPkg}/bin/python $out/bin/vpython3
+-    '';
++    runCommand "vpython3"
++      {
++        strictDeps = true;
++        __structuredAttrs = true;
++      }
++      ''
++        mkdir --parents $out/bin
++        ln --symbolic ${pythonPkg}/bin/python $out/bin/vpython3
++      '';
+ 
+   xcode-select = writeShellScriptBin "xcode-select" ''
+     echo ${darwin.xcode}/Contents/Developer
+diff --git a/pkgs/development/compilers/flutter/flutter-tools.nix b/pkgs/development/compilers/flutter/flutter-tools.nix
+index e99b347c69af..c92f7fe576a7 100644
+--- a/pkgs/development/compilers/flutter/flutter-tools.nix
++++ b/pkgs/development/compilers/flutter/flutter-tools.nix
+@@ -87,19 +87,25 @@ buildDartApplication.override { inherit dart; } {
+     # https://github.com/dart-lang/pub/blob/e1fbda73d1ac597474b82882ee0bf6ecea5df108/lib/src/sdk/dart.dart#L80
+     "dart" =
+       name:
+-      runCommand "dart-sdk-${name}" { passthru.packageRoot = "."; } ''
+-        for path in '${dart}/pkg/${name}'; do
+-          if [ -d "$path" ]; then
+-            ln -s "$path" "$out"
+-            break
+-          fi
+-        done
++      runCommand "dart-sdk-${name}"
++        {
++          strictDeps = true;
++          __structuredAttrs = true;
++          passthru.packageRoot = ".";
++        }
++        ''
++          for path in '${dart}/pkg/${name}'; do
++            if [ -d "$path" ]; then
++              ln -s "$path" "$out"
++              break
++            fi
++          done
+ 
+-        if [ ! -e "$out" ]; then
+-          echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
+-          exit 1
+-        fi
+-      '';
++          if [ ! -e "$out" ]; then
++            echo 1>&2 'The Dart SDK does not contain the requested package: ${name}!'
++            exit 1
++          fi
++        '';
+   };
+ 
+   inherit pubspecLock;
