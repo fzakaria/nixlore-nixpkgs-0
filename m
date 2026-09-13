@@ -1,45 +1,28 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] creek: 0.4.3 -> 0.4.4
-Date: Sun, 13 Sep 2026 14:36:49 +0000
-Message-ID: <546467.c5653923375@nixpkgs.nixlore.dev>
-In-Reply-To: <546467@nixpkgs.nixlore.dev>
-References: <546467@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 17:38:26 +0000
+Message-ID: <546467.rc4000335985@nixpkgs.nixlore.dev>
+In-Reply-To: <546467.patch.535fbed729c3@nixpkgs.nixlore.dev>
+References: <546467@nixpkgs.nixlore.dev> <546467.patch.535fbed729c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546467#issuecomment-5653923375
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546467#discussion_r4000335985
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/creek/package.nix b/pkgs/by-name/cr/creek/package.nix
+> @@ -12,19 +13,27 @@
+> [...]
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      name = "0000-consume-status-line-delimiter-and-reset-the-status-buffer.patch";
+> +      url = "https://github.com/nmeum/creek/commit/037d2d0a3b382743e5fd0a1a913b9c7df0921b81.patch";
+> +      hash = "sha256-eJ30s1QS/v+g8VjxXkrCGaXkOEyw3EfpBngIHoGfML0=";
+> +    })
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
-
-Command: `nixpkgs-review pr 546467`
-Commit: [`b3512ffe28535b77d68a7b4a8e30da529384f5e3`](https://github.com/NixOS/nixpkgs/commit/b3512ffe28535b77d68a7b4a8e30da529384f5e3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b3512ffe28535b77d68a7b4a8e30da529384f5e3..pull/546467/head))
-Merge: [`c23dcb50673f2fc6544682414516c226405b0830`](https://github.com/NixOS/nixpkgs/commit/c23dcb50673f2fc6544682414516c226405b0830)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34762758477/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- creek
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- creek
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+since this is unmerged the url is prone to go 404.
+Consider vendoring the patch and link to the PR. (is it https://github.com/nmeum/creek/pull/14)?
