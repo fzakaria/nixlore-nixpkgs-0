@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helio-workstation: 3.17 -> 3.18
+Subject: Re: [PATCH 0/1] omp: 18.1.17 -> 18.1.19
 Date: Sun, 13 Sep 2026 10:38:45 +0000
-Message-ID: <562728.merged.1789295925@nixpkgs.nixlore.dev>
-In-Reply-To: <562728@nixpkgs.nixlore.dev>
-References: <562728@nixpkgs.nixlore.dev>
+Message-ID: <562770.r5190432146@nixpkgs.nixlore.dev>
+In-Reply-To: <562770@nixpkgs.nixlore.dev>
+References: <562770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562728
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562770#pullrequestreview-5190432146
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8f2cc54df1b3d05bfb2a9c33205131526d60961.
+Approved.
+
+Reviewed-by: Malix-Labs <Malix-Labs@users.noreply.github.com>
