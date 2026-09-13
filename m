@@ -1,27 +1,45 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] guileImportsCheckHook: init and convert various
-Date: Sun, 13 Sep 2026 18:34:21 +0000
-Message-ID: <562657.rc4000489272@nixpkgs.nixlore.dev>
-In-Reply-To: <562657.rc3997963537@nixpkgs.nixlore.dev>
-References: <562657@nixpkgs.nixlore.dev> <562657.rc3997963537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] finit: 4.17 -> 5.0-rc1
+Date: Sun, 13 Sep 2026 18:34:51 +0000
+Message-ID: <562966.c5655249330@nixpkgs.nixlore.dev>
+In-Reply-To: <562966@nixpkgs.nixlore.dev>
+References: <562966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562657#discussion_r4000489272
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562966#issuecomment-5655249330
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gu/guileImportsCheckHook/guileImportsCheckHook.sh b/pkgs/by-name/gu/guileImportsCheckHook/guileImportsCheckHook.sh
-> @@ -0,0 +1,20 @@
-> [...]
-> +
-> +  if [[ -n "${guileImportsCheck[*]-}" ]]; then
-> +    echo "Check whether the following modules can be imported: ${guileImportsCheck[*]}"
-> +    for i in "${guileImportsCheck[@]}"
-> +    do
-> +      # prevent guile from trying to AOT compile during import
-> +      # guile can't find the library to import unless we set this
-> +     GUILE_LOAD_PATH="$out/share/guile/site/@gversion@" GUILE_AUTO_COMPILE=0 @guile@ -c "(use-modules (${i}))"
+## :white_check_mark: `nixpkgs-review` result
 
-Ah nice catch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`faa9034`](https://github.com/Defelo/nixpkgs-review-gha/commit/faa9034044764273c96229032695339b7b8cc22b))
+
+Command: `nixpkgs-review pr 562966`
+Commit: [`ff7ade26eeb6ba4d5db25b52ae55abf15238356c`](https://github.com/NixOS/nixpkgs/commit/ff7ade26eeb6ba4d5db25b52ae55abf15238356c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff7ade26eeb6ba4d5db25b52ae55abf15238356c..pull/562966/head))
+Merge: [`3cc839df8fe388bb0f9cd8af59651780dce47a21`](https://github.com/NixOS/nixpkgs/commit/3cc839df8fe388bb0f9cd8af59651780dce47a21)
+
+Logs: https://github.com/liberodark/nixpkgs-review-gha/actions/runs/34774804190/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- finit
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- finit
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
