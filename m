@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pixi: 0.78.0 -> 0.80.0
-Date: Sun, 13 Sep 2026 08:33:06 +0000
-Message-ID: <562829.patch.5485f5ec44ff@nixpkgs.nixlore.dev>
-In-Reply-To: <562829@nixpkgs.nixlore.dev>
-References: <562829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sshfs: 2025.11.0 -> 2026.8.0
+Date: Sun, 13 Sep 2026 08:35:39 +0000
+Message-ID: <562822.c5652248696@nixpkgs.nixlore.dev>
+In-Reply-To: <562822@nixpkgs.nixlore.dev>
+References: <562822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562829/commits/5485f5ec44ff7ebb55d4bc115f52e21ea5dc217d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562822#issuecomment-5652248696
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/pixi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
-index 2a3e7ed0b61e..2fcf832303df 100644
---- a/pkgs/by-name/pi/pixi/package.nix
-+++ b/pkgs/by-name/pi/pixi/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pixi";
--  version = "0.78.0";
-+  version = "0.80.0";
- 
-   src = fetchFromGitHub {
-     owner = "prefix-dev";
-     repo = "pixi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FWSsfv8q+XpiyQHpDI7Vg3w2y2BWOgjqnTUiv+aTIIA=";
-+    hash = "sha256-PeTSCk6b8GaEXlMWmHMGczIXpj72twXRd3vb8Sb0ZWs=";
-   };
- 
--  cargoHash = "sha256-kOsAn851rYIbmNGEgFyaFjkz+ia52JUE1QkJ9dw60jc=";
-+  cargoHash = "sha256-M6pP4xGeuJMzjKLbH3uIfLkfs6M0uztoea4GPTiDQ1E=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562822`
+Commit: `5ebf0497efd8da035aa8aacb42f80729016e096a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- dvc-with-remotes
+- python313Packages.dvc-ssh
+- python313Packages.sshfs
+- python314Packages.dvc-ssh
+- python314Packages.sshfs
