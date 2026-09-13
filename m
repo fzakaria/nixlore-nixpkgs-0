@@ -1,27 +1,27 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.suntime: init at 1.4.0, python3Packages.pyopensprinkler: 0.7.19 -> 0.7.22, home-assistant-custom-components.opensprinkler: 1.6.1 -> 2.2.0
-Date: Sun, 13 Sep 2026 16:42:07 +0000
-Message-ID: <559596.rc4000180444@nixpkgs.nixlore.dev>
-In-Reply-To: <559596.rc3997785448@nixpkgs.nixlore.dev>
-References: <559596@nixpkgs.nixlore.dev> <559596.rc3997785448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] git-pages.services.default: add expiration support
+Date: Sun, 13 Sep 2026 16:45:17 +0000
+Message-ID: <559642.rc4000192437@nixpkgs.nixlore.dev>
+In-Reply-To: <559642.patch.8e38e4de421c@nixpkgs.nixlore.dev>
+References: <559642@nixpkgs.nixlore.dev> <559642.patch.8e38e4de421c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559596#discussion_r4000180444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559642#discussion_r4000192437
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/suntime/default.nix b/pkgs/development/python-modules/suntime/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/by-name/gi/git-pages/package.nix b/pkgs/by-name/gi/git-pages/package.nix
+> @@ -12,15 +12,19 @@
 > [...]
-> +
-> +  optional-dependencies = {
-> +    dev = [
-> +      pytest
-> +      ruff
-> +    ];
-> +  };
-> +
+> +      owner = "git-pages";
+> +      repo = "git-pages";
+> +      rev = "017649481612cfe12b6127ac8cac3afdcd7ab796";
+> +      hash = "sha256-QUtWbPQzyiRN1wSlekoly4H8cTKvUP/egLAc+mBQOk8=";
+> +    })
+> +    // {
+> +      tag = "0.9.1-unstable-2026-08-27";
+> +    };
 
-Done. Also PTAL at https://github.com/nix-community/nix-init/pull/878
+I don't understand what we're doing here. This tag doesn't exist, right?
