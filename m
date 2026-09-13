@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.holidays: 0.103 -> 0.104
-Date: Sun, 13 Sep 2026 16:28:54 +0000
-Message-ID: <561197.merged.1789316934@nixpkgs.nixlore.dev>
-In-Reply-To: <561197@nixpkgs.nixlore.dev>
-References: <561197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ansible-core: 2.21.3 -> 2.21.4
+Date: Sun, 13 Sep 2026 17:28:05 +0000
+Message-ID: <561472.merged.1789320485@nixpkgs.nixlore.dev>
+In-Reply-To: <561472@nixpkgs.nixlore.dev>
+References: <561472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561197
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561472
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c11c1531cf17d5c369a771856ca62601c7b7522.
+Merged into master as 874a37af4deb40e74d556de49163acca9f1eaf8f.
