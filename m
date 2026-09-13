@@ -1,29 +1,34 @@
-From: "ShyAssassin" <ShyAssassin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/renderdoc: Init module
-Date: Sun, 13 Sep 2026 17:35:39 +0000
-Message-ID: <562582.rc4000329627@nixpkgs.nixlore.dev>
-In-Reply-To: <562582.rc3999589475@nixpkgs.nixlore.dev>
-References: <562582@nixpkgs.nixlore.dev> <562582.rc3999589475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spotiflac: 7.2.0 -> 7.2.2
+Date: Sun, 13 Sep 2026 17:35:53 +0000
+Message-ID: <562938.c5654916307@nixpkgs.nixlore.dev>
+In-Reply-To: <562938@nixpkgs.nixlore.dev>
+References: <562938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562582#discussion_r4000329627
-X-GitHub-Login: ShyAssassin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562938#issuecomment-5654916307
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/renderdoc.nix b/nixos/modules/programs/renderdoc.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
-> +
-> +    environment.etc = lib.mkIf (cfg.installVulkanLayer && cfg.package != null) (
-> +      lib.mapAttrs' (
-> +        name: _: lib.nameValuePair "vulkan/implicit_layer.d/${name}" { source = "${layerDir}/${name}"; }
-> +      ) (builtins.readDir layerDir)
+## `nixpkgs-review` result
 
-I have added `renderdoc.passthru.vulkanLayers` that the module uses aswell as a test to ensure the layers exist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-I have a feeling CI may fail for now since the passthru didnt exist prior, but i have tested locally and it seems fine
+Command: `nixpkgs-review pr 562938`
+Commit: `1c953e26b81debad79a87890ecb32c7527c73cb8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotiflac
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- spotiflac
