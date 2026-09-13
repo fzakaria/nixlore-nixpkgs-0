@@ -1,17 +1,17 @@
-From: "arcartis" <arcartis@users.noreply.github.com>
+From: "bubylou" <bubylou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/gitea-actions-runner: fails to register runner
-Date: Sun, 13 Sep 2026 15:30:41 +0000
-Message-ID: <560912.c5654212599@nixpkgs.nixlore.dev>
-In-Reply-To: <560912@nixpkgs.nixlore.dev>
-References: <560912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vintagestory: use installFonts
+Date: Sun, 13 Sep 2026 15:49:36 +0000
+Message-ID: <561045.r5191244928@nixpkgs.nixlore.dev>
+In-Reply-To: <561045@nixpkgs.nixlore.dev>
+References: <561045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560912#issuecomment-5654212599
-X-GitHub-Login: arcartis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561045#pullrequestreview-5191244928
+X-GitHub-Login: bubylou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ubeF Could you check if the Forgejo instance that you are trying to connnect to is running v15 and up? I am having the same issue and it is because Forgejo changed their registration flow to require the Token + UUID, which the Forgejo package in nixpkgs does not yet support it seems. 
+Approved.
 
-The current workaround is to generate one of the deprecated registration tokens in your Forgejo instance, or to hack the pre-configured yaml file onto your runner machine, so it contains both, the token and the uuid.
+Reviewed-by: bubylou <bubylou@users.noreply.github.com>
