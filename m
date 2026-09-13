@@ -1,15 +1,15 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensplat: replace `cudatoolkit` with `cuda_nvcc`
-Date: Sun, 13 Sep 2026 14:02:53 +0000
-Message-ID: <561412.c5653745267@nixpkgs.nixlore.dev>
-In-Reply-To: <561412@nixpkgs.nixlore.dev>
-References: <561412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunar-client: 3.7.16 -> 3.7.17
+Date: Sun, 13 Sep 2026 14:06:13 +0000
+Message-ID: <561083.c5653762549@nixpkgs.nixlore.dev>
+In-Reply-To: <561083@nixpkgs.nixlore.dev>
+References: <561083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561412#issuecomment-5653745267
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561083#issuecomment-5653762549
+X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing this means that upstream named the variable CUDA_TOOLKIT but doesn't require the full thing but only nvcc? (And the toolkit is somehow bad? Or just bigger?)
+@NixOS/nixpkgs-merge-bot merge
