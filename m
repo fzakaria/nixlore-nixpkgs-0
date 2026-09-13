@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plasma-applet-resources-monitor: init at 3.1.1
-Date: Wed, 22 Jul 2026 18:29:20 +0000
-Message-ID: <443059.c5049915566@nixpkgs.nixlore.dev>
-In-Reply-To: <443059@nixpkgs.nixlore.dev>
-References: <443059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmopolitan: 2.2 -> 4.0.2
+Date: Sun, 13 Sep 2026 13:44:25 +0000
+Message-ID: <443198.r5190916306@nixpkgs.nixlore.dev>
+In-Reply-To: <443198@nixpkgs.nixlore.dev>
+References: <443198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443059#issuecomment-5049915566
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/443198#pullrequestreview-5190916306
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please run nixfmt and squash the last two commits
+Approved.
+
+Diff LGTM and builds fine. I also tested cosmocc and cosmoc++ with simple C and C++ programs, and both compiled and ran successfully.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
