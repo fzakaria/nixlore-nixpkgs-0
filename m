@@ -1,22 +1,42 @@
-From: "imnotpoz" <imnotpoz@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: godot-mono: allow overriding the dotnet version
-Date: Sun, 13 Sep 2026 16:56:26 +0000
-Message-ID: <562950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] croc: 11.1.0 -> 11.5.2
+Date: Sun, 13 Sep 2026 16:57:19 +0000
+Message-ID: <562700.c5654690049@nixpkgs.nixlore.dev>
+In-Reply-To: <562700@nixpkgs.nixlore.dev>
+References: <562700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562950
-X-GitHub-Login: imnotpoz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562700#issuecomment-5654690049
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-trying to package rhythia for nixpkgs, which uses godot 4.6 (4.7 on the indev branch and in the next release) and dotnet 10.0 as per the readme: https://github.com/Rhythia/Client#prerequisites
+## :x: `nixpkgs-review` result
 
-those versions are currently incompatible in nixpkgs, as the package hardcodes dotnet 8_0 and 9_0: https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/tools/godot/common.nix#L97-L98 with the only overridable dotnet-related argument being `dotnetCorePackages`
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-ideally I could use `godot_4_7-mono.override { dotnet-sdk = dotnetCorePackages.sdk_10_0; dotnet-runtime = dotnetCorePackages.runtime_10_0; }`, is that something we could do?
+Command: `nixpkgs-review pr 562700`
+Commit: [`26fdfc76a086a2062cd37e6bf1d273551816ca22`](https://github.com/NixOS/nixpkgs/commit/26fdfc76a086a2062cd37e6bf1d273551816ca22) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/26fdfc76a086a2062cd37e6bf1d273551816ca22..pull/562700/head))
+Merge: [`2c0d26ec0d4152e39913c481b065994b313b3ba1`](https://github.com/NixOS/nixpkgs/commit/2c0d26ec0d4152e39913c481b065994b313b3ba1)
 
-@corngood @shiryel
+Triggered by @kaynetik (48174247)
+Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/34769861095/attempts/1
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/562950
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- croc
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- croc
+
+---
+### `aarch64-darwin` (sandbox = true)
+:x: 1 package failed to build:
+
+- croc
