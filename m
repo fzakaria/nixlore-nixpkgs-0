@@ -1,15 +1,16 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jetbrains.goland: 2026.2.0.1 -> 2026.2.2.1
-Date: Sun, 13 Sep 2026 18:47:06 +0000
-Message-ID: <554168.merged.1789325226@nixpkgs.nixlore.dev>
+Date: Sun, 13 Sep 2026 18:47:43 +0000
+Message-ID: <554168.c5655322047@nixpkgs.nixlore.dev>
 In-Reply-To: <554168@nixpkgs.nixlore.dev>
 References: <554168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554168
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554168#issuecomment-5655322047
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf7580da2d55e5ad99b60240243a6e5aa53954a6.
+Successfully created backport PR for `release-26.05`:
+- #562978
