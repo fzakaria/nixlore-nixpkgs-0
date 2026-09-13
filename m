@@ -1,49 +1,59 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "VZstless" <i@vzstless.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-pretty: init at 0.3.0
-Date: Sun, 13 Sep 2026 07:23:23 +0000
-Message-ID: <562807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-pretty: init at 0.3.0
+Date: Sun, 13 Sep 2026 07:23:24 +0000
+Message-ID: <562807.patch.bb3e38656fea@nixpkgs.nixlore.dev>
+In-Reply-To: <562807@nixpkgs.nixlore.dev>
+References: <562807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562807/commits/bb3e38656fea083add83757865046643d27cada7
 X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A cargo build wrapper whose aim is give user a pretty output of building process.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/562807
-base-commit: 6b4a11ea6232c988b3e6dcb2b3ae5ac8ec434c27
+ pkgs/by-name/ca/cargo-pretty/package.nix | 34 ++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
+ create mode 100644 pkgs/by-name/ca/cargo-pretty/package.nix
+
+diff --git a/pkgs/by-name/ca/cargo-pretty/package.nix b/pkgs/by-name/ca/cargo-pretty/package.nix
+new file mode 100644
+index 000000000000..a52fa0d0b460
+--- /dev/null
++++ b/pkgs/by-name/ca/cargo-pretty/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "cargo-pretty";
++  version = "0.3.0";
++
++  src = fetchFromGitHub {
++    owner = "romancitodev";
++    repo = "cargo-pretty";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6Nv/Yo2Z10YbEnqYGWwN3AxnJfv1aXPvn/JAcZ87Y4k=";
++  };
++
++  cargoHash = "sha256-d9u8pyxzx+SNvQiCobTMul+KSuXMkGc//GAtBKIWd6k=";
++
++  __structuredAttrs = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cargo build wrapper with a live, animated status view";
++    homepage = "https://crates.io/crates/cargo-pretty-build";
++    downloadPage = "https://github.com/romancitodev/cargo-pretty/releases";
++    changelog = "https://github.com/romancitodev/cargo-pretty/releases/tag/v${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ VZstless ];
++    mainProgram = "cargo-pretty";
++  };
++})
