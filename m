@@ -1,15 +1,15 @@
-From: "samiser" <samiser@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Authentication bypass for certain API calls
-Date: Wed, 09 Sep 2026 00:31:33 +0000
-Message-ID: <513918.closed.1788913893@nixpkgs.nixlore.dev>
-In-Reply-To: <513918@nixpkgs.nixlore.dev>
-References: <513918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: init meta.teams
+Date: Sun, 13 Sep 2026 10:56:55 +0000
+Message-ID: <513598.c5652837206@nixpkgs.nixlore.dev>
+In-Reply-To: <513598@nixpkgs.nixlore.dev>
+References: <513598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/513918
-X-GitHub-Login: samiser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/513598#issuecomment-5652837206
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superseded by #540388 I assume.
