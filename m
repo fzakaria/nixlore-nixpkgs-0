@@ -1,49 +1,155 @@
-From: "tsirysndr" <tsirysndr@users.noreply.github.com>
+From: "Tsiry Sandratraina" <tsiry.sndr@rocksky.app>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] smolsonic: init at 0.10.0
-Date: Mon, 14 Sep 2026 22:58:17 +0000
-Message-ID: <563369@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] smolsonic: init at 0.10.0
+Date: Mon, 14 Sep 2026 22:58:18 +0000
+Message-ID: <563369.patch.5fc365319ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <563369@nixpkgs.nixlore.dev>
+References: <563369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563369/commits/5fc365319ae56ce347260cd58dab76384b08c48f
 X-GitHub-Login: tsirysndr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add https://github.com/tsirysndr/smolsonic
+smolsonic: init at 0.10.0
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+smolsonic: init at 0.10.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563369
-base-commit: 46db878db6357f2d2bb98ed2dcf74ef9b302b04a
+ pkgs/by-name/sm/smolsonic/package.nix | 127 ++++++++++++++++++++++++++
+ 1 file changed, 127 insertions(+)
+ create mode 100644 pkgs/by-name/sm/smolsonic/package.nix
+
+diff --git a/pkgs/by-name/sm/smolsonic/package.nix b/pkgs/by-name/sm/smolsonic/package.nix
+new file mode 100644
+index 000000000000..d9e4ee0759e7
+--- /dev/null
++++ b/pkgs/by-name/sm/smolsonic/package.nix
+@@ -0,0 +1,127 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  bun,
++  nodejs,
++  nix-update-script,
++}:
++
++let
++  version = "0.10.0";
++
++  src = fetchFromGitHub {
++    owner = "tsirysndr";
++    repo = "smolsonic";
++    tag = "v${version}";
++    hash = "sha256-RzvhjLfJHVOTnwCEdSzZz/JoGU4HeGy813G1DUDGi8Q=";
++  };
++
++  s3webuiNodeModules = stdenv.mkDerivation {
++    pname = "smolsonic-s3webui-node-modules";
++    inherit version src;
++
++    sourceRoot = "${src.name}/s3webui";
++
++    nativeBuildInputs = [ bun ];
++
++    dontConfigure = true;
++
++    buildPhase = ''
++      runHook preBuild
++      export HOME=$(mktemp -d)
++      bun install --frozen-lockfile --no-progress --ignore-scripts
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mv node_modules $out
++      runHook postInstall
++    '';
++
++    dontFixup = true;
++
++    outputHashMode = "recursive";
++    outputHashAlgo = "sha256";
++    outputHash =
++      {
++        x86_64-linux = "sha256-yKUGN1F8I1S6M5GgXeVA5y/u2gm8vYjyKxGLNO1nB90=";
++        aarch64-linux = "sha256-RApkHwuTtdLTo+2lgA9Z/47QTwwiE9WJlZ0Y+NI5Bqo=";
++        aarch64-darwin = "sha256-VuAM4wkTAL8kIE0KseAC79F4+qLbLzR4g3AWiQjwaT0=";
++      }
++      .${stdenv.hostPlatform.system}
++        or (throw "smolsonic: unsupported system ${stdenv.hostPlatform.system}");
++  };
++
++  s3webui = stdenv.mkDerivation {
++    pname = "smolsonic-s3webui";
++    inherit version src;
++
++    sourceRoot = "${src.name}/s3webui";
++
++    nativeBuildInputs = [
++      bun
++      nodejs
++    ];
++
++    configurePhase = ''
++      runHook preConfigure
++      cp -r ${s3webuiNodeModules} node_modules
++      chmod -R u+w node_modules
++      patchShebangs node_modules
++      export HOME=$(mktemp -d)
++      runHook postConfigure
++    '';
++
++    buildPhase = ''
++      runHook preBuild
++      bun run build
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      cp -r dist $out
++      runHook postInstall
++    '';
++  };
++in
++rustPlatform.buildRustPackage {
++  pname = "smolsonic";
++  inherit version src;
++
++  __structuredAttrs = true;
++
++  cargoHash = "sha256-dgM0VpSnCiIPOx/JZ+SrjRgnYxQ5hhObsBU5nn6wZ+0=";
++
++  preBuild = ''
++    cp -r ${s3webui} s3webui/dist
++    chmod -R u+w s3webui/dist
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tiny self-hosted music and video server speaking the Subsonic and Jellyfin APIs";
++    longDescription = ''
++      smolsonic is a single-binary music and video server. Point it at a folder
++      of media, set a username and password in one TOML file, and any Subsonic
++      or Jellyfin-compatible client can browse and stream your library. It
++      stores its index in SQLite and needs no external services. Optional
++      extras include an S3-compatible upload API with a web admin UI, UPnP/DLNA
++      discovery, mDNS/Zeroconf announcement, and ListenBrainz scrobbling.
++    '';
++    homepage = "https://github.com/tsirysndr/smolsonic";
++    changelog = "https://github.com/tsirysndr/smolsonic/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = [ ];
++    mainProgram = "smolsonic";
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++      "aarch64-darwin"
++    ];
++  };
++}
