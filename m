@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bittner" <bittner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.asn1-combinators: 0.3.2 -> 0.3.3
-Date: Mon, 14 Sep 2026 14:45:51 +0000
-Message-ID: <563240.patch.bbfa504a6ad2@nixpkgs.nixlore.dev>
-In-Reply-To: <563240@nixpkgs.nixlore.dev>
-References: <563240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus-python: 4.1.0 -> 4.2.0
+Date: Mon, 14 Sep 2026 14:45:59 +0000
+Message-ID: <563131.c5665826109@nixpkgs.nixlore.dev>
+In-Reply-To: <563131@nixpkgs.nixlore.dev>
+References: <563131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563240/commits/bbfa504a6ad24a84908c85dde9db6035a53ac7eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563131#issuecomment-5665826109
+X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/asn1-combinators/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sure! I'm totally with you, I also prefer having the fix in upstream and only bump the version here. I'm fine to have us wait. :hourglass: 
 
-diff --git a/pkgs/development/ocaml-modules/asn1-combinators/default.nix b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
-index c40db11752c8..0a2f4a34f6fe 100644
---- a/pkgs/development/ocaml-modules/asn1-combinators/default.nix
-+++ b/pkgs/development/ocaml-modules/asn1-combinators/default.nix
-@@ -11,11 +11,11 @@ buildDunePackage (finalAttrs: {
-   minimalOCamlVersion = "4.13.0";
- 
-   pname = "asn1-combinators";
--  version = "0.3.2";
-+  version = "0.3.3";
- 
-   src = fetchurl {
-     url = "https://github.com/mirleft/ocaml-asn1-combinators/releases/download/v${finalAttrs.version}/asn1-combinators-${finalAttrs.version}.tbz";
--    hash = "sha256-KyaYX24nIgc9zZ+ENVvWdX4SZDtaSOMLPAf/fPsNin8=";
-+    hash = "sha256-9NFZqL2nw7GGpIAUSOh5zO0TZ5nGiuxR+zc85OEoSxE=";
-   };
- 
-   propagatedBuildInputs = [ ptime ];
+For me personally, I have the problem solved (with an overlay). Just wanted to make sure the problem and the fix get the visibility they deserve, so everyone can benefit. :chart_with_upwards_trend:
