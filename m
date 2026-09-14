@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grav_2: 2.1.2 -> 2.1.3
-Date: Mon, 14 Sep 2026 09:41:27 +0000
-Message-ID: <563129.merged.1789378887@nixpkgs.nixlore.dev>
-In-Reply-To: <563129@nixpkgs.nixlore.dev>
-References: <563129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-branchstack: drop
+Date: Mon, 14 Sep 2026 09:43:04 +0000
+Message-ID: <563142.r5196191198@nixpkgs.nixlore.dev>
+In-Reply-To: <563142@nixpkgs.nixlore.dev>
+References: <563142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563129
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563142#pullrequestreview-5196191198
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 205216cc1490ffd8959df9a85a58ba82bc527d4a.
+Approved.
+
+Reviewed-by: yvnth <yvnth@users.noreply.github.com>
