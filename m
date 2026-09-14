@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ron-lsp: 0.1.3 -> 0.1.4
-Date: Mon, 14 Sep 2026 09:43:53 +0000
-Message-ID: <563149.patch.c7a763ece72c@nixpkgs.nixlore.dev>
-In-Reply-To: <563149@nixpkgs.nixlore.dev>
-References: <563149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.65.0 -> 3.69.0
+Date: Mon, 14 Sep 2026 09:44:32 +0000
+Message-ID: <563150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563149/commits/c7a763ece72c77b7f9b3edf501493a1c9bdea77a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563150
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/ron-lsp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #563145.
 
-diff --git a/pkgs/by-name/ro/ron-lsp/package.nix b/pkgs/by-name/ro/ron-lsp/package.nix
-index 6574ebe385c2..a7eb22d36fc8 100644
---- a/pkgs/by-name/ro/ron-lsp/package.nix
-+++ b/pkgs/by-name/ro/ron-lsp/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ron-lsp";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "jasonjmcghee";
-     repo = "ron-lsp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-+fMV2J6S6+vRmdSsS6TtrCGxxOw+dgL4dEJWsJpB5bY=";
-+    hash = "sha256-7mmwoAvUVf86xxTXuI6Zc44nrPJ4yRz+rmwJ61/Wil8=";
-   };
- 
--  cargoHash = "sha256-vJ0+M0Mg2ONfGcKqGs2hffMAdcgawra1cHWPeaqpo1w=";
-+  cargoHash = "sha256-oysc13+FNF+IHVGYFV5MP5smaK9TtXXgDOhn7QmMPqs=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563150
+base-commit: f5fea15f391c6d1ffe0476e4c2502c3d31dba940
