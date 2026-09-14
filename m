@@ -1,17 +1,24 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rocqPackages.vsrocq-language-server: 2.4.3 -> 2.5.1
-Date: Thu, 10 Dec 2026 08:50:14 +0000
-Message-ID: <599824.c7580497980@nixpkgs.nixlore.dev>
-In-Reply-To: <599824@nixpkgs.nixlore.dev>
-References: <599824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] lix: use `mesonCheckPhase` for `installCheckPhase`
+Date: Mon, 14 Sep 2026 01:27:46 +0000
+Message-ID: <563056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/599824#issuecomment-7580497980
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563056
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Right, TBH I didn't see your PR at first and wrote mine independently, then made them converge manually.
+Bot-based backport to `release-26.05`, triggered by a label in #538275.
 
-Same for me with the PR that my PR subsumed :laughing:
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563056
+base-commit: c3eea5b2156db11c7eeeada3dc737711255b253e
