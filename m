@@ -1,49 +1,62 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] planify: 4.19.4 -> 4.20.0
-Date: Mon, 14 Sep 2026 11:42:33 +0000
-Message-ID: <563181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] planify: 4.19.4 -> 4.20.0
+Date: Mon, 14 Sep 2026 11:42:34 +0000
+Message-ID: <563181.patch.78377c2cd990@nixpkgs.nixlore.dev>
+In-Reply-To: <563181@nixpkgs.nixlore.dev>
+References: <563181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563181/commits/78377c2cd9907de50240660ceffef0a5d1ffd5ae
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Also disable the auto update check which is useless for nixpkgs users.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563181
-base-commit: 5a44b023e3d6f2268c6a41bca5135f3b9100a067
+ pkgs/by-name/pl/planify/package.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pl/planify/package.nix b/pkgs/by-name/pl/planify/package.nix
+index 3ececb7f0c93..0920d9c47646 100644
+--- a/pkgs/by-name/pl/planify/package.nix
++++ b/pkgs/by-name/pl/planify/package.nix
+@@ -11,6 +11,7 @@
+   evolution-data-server-gtk4,
+   glib,
+   glib-networking,
++  gnome-online-accounts,
+   gst_all_1,
+   gtk4,
+   gtksourceview5,
+@@ -29,15 +30,21 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "planify";
+-  version = "4.19.4";
++  version = "4.20.0";
+ 
+   src = fetchFromGitHub {
+     owner = "alainm23";
+     repo = "planify";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-TUtaz0dYy4j6WBcHCLJR5+Rh6PwcU51PfxvdgEUM+vU=";
++    hash = "sha256-0d5EzbPs2MIdnIjLGBY6JRmXJ/NFjO4DPom0WY989mQ=";
++    fetchSubmodules = true;
+   };
+ 
++  postPatch = ''
++    # Don't check updates
++    sed -i -e '/check_for_updates.begin/d' src/Layouts/Sidebar.vala
++  '';
++
+   nativeBuildInputs = [
+     desktop-file-utils
+     meson
+@@ -51,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     evolution-data-server-gtk4
+     glib
+     glib-networking
++    gnome-online-accounts
+     # Needed for GtkMediaStream creation with success.ogg, see #311295.
+     gst_all_1.gst-plugins-base
+     gst_all_1.gst-plugins-good
