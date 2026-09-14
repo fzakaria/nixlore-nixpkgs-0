@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "imcvampire" <imcvampire@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] 9router: init at 0.5.75
-Date: Thu, 10 Sep 2026 20:57:44 +0000
-Message-ID: <516830.rc3983430936@nixpkgs.nixlore.dev>
-In-Reply-To: <516830.patch.b1413adfd038@nixpkgs.nixlore.dev>
-References: <516830@nixpkgs.nixlore.dev> <516830.patch.b1413adfd038@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 11:58:25 +0000
+Message-ID: <516830.rc4004889376@nixpkgs.nixlore.dev>
+In-Reply-To: <516830.rc3983430936@nixpkgs.nixlore.dev>
+References: <516830@nixpkgs.nixlore.dev> <516830.rc3983430936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516830#discussion_r3983430936
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/516830#discussion_r4004889376
+X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "9router";
 > +  version = "0.4.18";
 
-Can we update to the latest version?
+@SuperSandro2000 it have been changed to the latest version 0.5.75
