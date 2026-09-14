@@ -1,15 +1,15 @@
-From: "marienz" <marienz@users.noreply.github.com>
+From: "rachalaraj" <rachalaraj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lispy: restore package requirements
-Date: Mon, 14 Sep 2026 03:30:04 +0000
-Message-ID: <562889.c5658582391@nixpkgs.nixlore.dev>
-In-Reply-To: <562889@nixpkgs.nixlore.dev>
-References: <562889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitcomet: 0.2.1 -> 0.2.3
+Date: Mon, 14 Sep 2026 03:36:55 +0000
+Message-ID: <563018.c5658628647@nixpkgs.nixlore.dev>
+In-Reply-To: <563018@nixpkgs.nixlore.dev>
+References: <563018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562889#issuecomment-5658582391
-X-GitHub-Login: marienz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563018#issuecomment-5658628647
+X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, opened https://github.com/enzuru/lispy/issues/20 to get explicit confirmation from the fork's maintainer (and then either they or me can send a PR to MELPA).
+@NixOS/nixpkgs-merge-bot merge
