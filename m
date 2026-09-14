@@ -1,15 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/30] ruff: 0.16.6 -> 0.16.7 (#562416)
-Date: Mon, 14 Sep 2026 12:16:35 +0000
-Message-ID: <563195.patch.0fcae4537f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/30] linux_7_2: 7.2.5 -> 7.2.6
+Date: Mon, 14 Sep 2026 12:16:36 +0000
+Message-ID: <563195.patch.4af150a52ed3@nixpkgs.nixlore.dev>
 In-Reply-To: <563195@nixpkgs.nixlore.dev>
 References: <563195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563195/commits/0fcae4537f35bf7a10608515aa546712f86b3292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563195/commits/4af150a52ed39e0e94717cf7376d4b5ac94cea14
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0fcae4537f35bf7a10608515aa546712f86b3292 is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 5e27f13231c7..16a1407ea2b8 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -35,8 +35,8 @@
+         "lts": true
+     },
+     "7.2": {
+-        "version": "7.2.5",
+-        "hash": "sha256:0y1bcg3pg6zm59bjfrgh1bsy68kxjy9vvxygdzcxmn95hggz1pam",
++        "version": "7.2.6",
++        "hash": "sha256:01pnc344dx239hkfl84hpfdpm7gc08yzrz7llgnlm6dhya2fz6h3",
+         "lts": false
+     }
+ }
