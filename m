@@ -1,19 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonshine: 0.16.0 -> 0.16.1
-Date: Mon, 14 Sep 2026 11:21:08 +0000
-Message-ID: <563172.r5196991273@nixpkgs.nixlore.dev>
-In-Reply-To: <563172@nixpkgs.nixlore.dev>
-References: <563172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/apparmor: use structuredAttrs instead of passAsFile
+Date: Mon, 14 Sep 2026 11:22:59 +0000
+Message-ID: <563167.r5197007041@nixpkgs.nixlore.dev>
+In-Reply-To: <563167@nixpkgs.nixlore.dev>
+References: <563167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563172#pullrequestreview-5196991273
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563167#pullrequestreview-5197007041
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
