@@ -1,19 +1,33 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitify: 7.7.0 -> 7.8.0
-Date: Mon, 14 Sep 2026 08:11:41 +0000
-Message-ID: <563099.r5195346020@nixpkgs.nixlore.dev>
-In-Reply-To: <563099@nixpkgs.nixlore.dev>
-References: <563099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/rsnapshot: init
+Date: Mon, 14 Sep 2026 08:14:21 +0000
+Message-ID: <563092.c5661013216@nixpkgs.nixlore.dev>
+In-Reply-To: <563092@nixpkgs.nixlore.dev>
+References: <563092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563099#pullrequestreview-5195346020
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563092#issuecomment-5661013216
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Do you have the logs for the failure? I'm not able to reproduce it
+> 
+> You'll likely have to do the setup required for nspawn container based nixos tests if you haven't already: https://nixos.org/manual/nixos/unstable/#sec-running-nixos-tests-requirements
 
-Approved automatically on behalf of @pineapplehunter (8869894) following the successful run of `nixpkgs-review` ([Logs](https://github.com/pineapplehunter/nixpkgs-review-gha/actions/runs/34819448980/attempts/1))
+Hi,
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+That what have do : 
+
+
+`nix-build -A nixosTests.rsnapshot`
+
+```
+error: Cannot build '/nix/store/z20a9dzl2cdh86y9dsb258f03kxjdhl5-container-test-run-rsnapshot.drv'.
+       Reason: missing system features
+       Required features: {nixos-test, uid-range}
+       Available features: {benchmark, big-parallel, kvm, nixos-test}
+```
+
+Best Regards
