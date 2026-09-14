@@ -1,19 +1,38 @@
-From: "CameronCandau" <CameronCandau@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
-Date: Mon, 14 Sep 2026 06:15:02 +0000
-Message-ID: <530138.c5659805647@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 06:22:01 +0000
+Message-ID: <530138.c5659873665@nixpkgs.nixlore.dev>
 In-Reply-To: <530138@nixpkgs.nixlore.dev>
 References: <530138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#issuecomment-5659805647
-X-GitHub-Login: CameronCandau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138#issuecomment-5659873665
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Apparently there is still the same issue as I described [here](https://github.com/NixOS/nixpkgs/pull/530138#issuecomment-4745289292)... `nix-build -A proton-drive-cli` works for me locally and also consistently gives the same hash as is committed in the pr. So I'm confused why `nixpkgs-review` is 'seeing' a different hash.
+## :x: `nixpkgs-review` result
 
-Sorry for the long delay, but I believe this is fixed in my latest push! 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-I rebased on to master to check, and it seemed that my change to maintainers.nix had a conflict against master. `nixpkgs-review` is passing for me again now.
+Command: `nixpkgs-review pr 530138`
+Commit: [`731003ec407876b0971caa761a1441ed2bb09f9b`](https://github.com/NixOS/nixpkgs/commit/731003ec407876b0971caa761a1441ed2bb09f9b) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/731003ec407876b0971caa761a1441ed2bb09f9b..pull/530138/head))
+Merge: [`6f2a5f8109cbe9e745b51a42b568e45fb537c40b`](https://github.com/NixOS/nixpkgs/commit/6f2a5f8109cbe9e745b51a42b568e45fb537c40b)
+
+Triggered by @CameronCandau (121522527)
+Logs: https://github.com/CameronCandau/nixpkgs-review-gha/actions/runs/34812870865/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- proton-drive-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
