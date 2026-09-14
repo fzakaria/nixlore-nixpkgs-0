@@ -1,32 +1,15 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/polkit: add `packages` option
-Date: Mon, 14 Sep 2026 15:06:27 +0000
-Message-ID: <481862.rc4006566984@nixpkgs.nixlore.dev>
-In-Reply-To: <481862.patch.8615daad62ea@nixpkgs.nixlore.dev>
-References: <481862@nixpkgs.nixlore.dev> <481862.patch.8615daad62ea@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 15:06:45 +0000
+Message-ID: <481862.r5199055933@nixpkgs.nixlore.dev>
+In-Reply-To: <481862@nixpkgs.nixlore.dev>
+References: <481862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481862#discussion_r4006566984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/481862#pullrequestreview-5199055933
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/polkit.nix b/nixos/modules/security/polkit.nix
-> @@ -162,16 +184,29 @@ in
-> [...]
-> +    };
-> +
->      # PolKit rules for NixOS.
-> -    environment.etc."polkit-1/rules.d/10-nixos.rules".text = ''
-> -      polkit.addAdminRule(function(action, subject) {
-> -        return [${lib.concatStringsSep ", " (map (i: "\"${i}\"") cfg.adminIdentities)}];
-> -      });
-> +    security.polkit.packages = [
-
-```suggestion
-    security.polkit.packages = [
-      cfg.package.out
-```
-
-There is a bunch of polkit rules in polkit package that may make sense to move over already, though i suspect we'll have to be careful with collisions of `polkitd.conf`
+I do wonder whether `symlinkJoin` is the most rubust solution, especially if we want to eventually deprecate the `/run/current-system/sw/share` approach. But i am looking forward to this, reading the polkit stuff this'll allow us to clean up a bunch of things.
