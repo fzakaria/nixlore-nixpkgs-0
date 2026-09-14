@@ -1,149 +1,67 @@
 From: "Celio Grand" <celiogrand@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] todesk: 4.7.2.0 -> 4.9.6.0
-Date: Mon, 14 Sep 2026 06:40:06 +0000
-Message-ID: <563106.patch.a82b6862b1de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/todesk: create the daemon log directory, document the dependency
+Date: Mon, 14 Sep 2026 06:40:07 +0000
+Message-ID: <563106.patch.0ba9ad01f1ad@nixpkgs.nixlore.dev>
 In-Reply-To: <563106@nixpkgs.nixlore.dev>
 References: <563106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563106/commits/a82b6862b1de15d5cdeb10da993f556abf447299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563106/commits/0ba9ad01f1ad261d7827b332a1e179f6eb8d47d0
 X-GitHub-Login: c31io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to the current upstream release. This needs more than a version and
-hash bump: the 4.9.6.0 binaries no longer start with the existing wrapper.
+Two changes to the module:
 
-- Add libgbm, libpng, libxcb, libxcb-util, libxcb-keysyms and libxcb-wm to
-  targetPkgs. 4.9.6.0 links against libgbm.so.1, libpng16.so.16 and a number
-  of xcb libraries that 4.7.2.0 did not.
-- Copy libzulerLog.so from $out/bin to $out/lib. It is a new vendored
-  library that only exists in opt/todesk/bin, which is not part of the FHS
-  environment's ld search path. Same reason the existing libmfx.so.1 and
-  libglut.so.3 copies exist.
-- Copy libigdgmm.so.12 the same way. The bundled Intel VA-API driver
-  (iHD_drv_video.so) has an empty RUNPATH and needs it to be findable, so
-  without the copy libva cannot load the driver and falls back to software
-  video. This one is pre-existing and not caused by the update.
-- Export GDK_BACKEND=x11. Under the Wayland backend the GUI aborts with
-  "xkbcommon: ERROR: failed to add default include path /usr/share/X11/xkb"
-  followed by "Gdk-ERROR: Failed to create XKB context". The FHS environment
-  has no /usr/share/X11/xkb to point libxkbcommon at. Upstream's own launcher
-  (usr/local/bin/todesk) forces the X11 backend for this reason.
-- Drop the unused bash, coreutils, glibc and procps. buildFHSEnv already
-  provides the first three from its base package list, and nothing in the
-  package links against a library from procps or calls one of its binaries.
-  Verified by building and running the package without them.
+1. The ToDesk daemon writes its own logs to /var/log/todesk. Because this
+   module sets ProtectSystem = "strict", that path is read-only, so the daemon
+   logs 18 "boost exception (ignored)" errors on every start and no log file is
+   written. This surfaces now because 4.9.6.0 is the first version to ship the
+   libzulerLog.so logging library. LogsDirectory = "todesk" creates the
+   directory and makes it writable.
 
-Verified on x86_64-linux: both `todesk` (GUI window renders) and
-`todesk service` (daemon listens on 127.0.0.1:35600, writes config.ini and
-reg.conf to /var/lib/todesk and registers a client ID) start successfully.
+2. Document in the option description that enabling this service is what
+   provides /var/lib/todesk. The client's wrapper bind-mounts that path and
+   bwrap treats a missing --bind source as a fatal error, so the graphical
+   client cannot start without it.
 
-Refs: #523167
+Refs: #563106
 ---
- pkgs/by-name/to/todesk/package.nix | 33 +++++++++++++++++++-----------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+ nixos/modules/services/monitoring/todesk.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
-index af90b505eaae..8be26ff3281d 100644
---- a/pkgs/by-name/to/todesk/package.nix
-+++ b/pkgs/by-name/to/todesk/package.nix
-@@ -1,7 +1,6 @@
+diff --git a/nixos/modules/services/monitoring/todesk.nix b/nixos/modules/services/monitoring/todesk.nix
+index 807d924abfcf..343d634aa077 100644
+--- a/nixos/modules/services/monitoring/todesk.nix
++++ b/nixos/modules/services/monitoring/todesk.nix
+@@ -10,7 +10,20 @@ let
+ in
  {
-   stdenv,
-   lib,
--  procps,
-   fetchurl,
-   dpkg,
-   writeShellScript,
-@@ -14,14 +13,17 @@
-   libxext,
-   libx11,
-   libxrandr,
--  glibc,
-   cairo,
-   libva,
-+  libgbm,
-+  libpng,
-+  libxcb,
-+  libxcb-util,
-+  libxcb-keysyms,
-+  libxcb-wm,
-   libdrm,
--  coreutils,
-   libxi,
-   libGL,
--  bash,
-   libxcomposite,
-   libxdamage,
-   libxfixes,
-@@ -36,13 +38,13 @@
- }:
+   options = {
+-    services.todesk.enable = lib.mkEnableOption "ToDesk daemon";
++    services.todesk.enable = lib.mkEnableOption "ToDesk daemon" // {
++      description = ''
++        Whether to enable the ToDesk daemon.
++
++        This is also needed by the graphical client in `pkgs.todesk`: its
++        wrapper bind-mounts `/var/lib/todesk` into the FHS environment, and
++        this module is what creates that directory, through the service's
++        systemd `StateDirectory`. Without it the client does not start:
++
++        ```
++        bwrap: Can't find source path /var/lib/todesk: No such file or directory
++        ```
++      '';
++    };
+     services.todesk.package = lib.mkPackageOption pkgs "todesk" { };
+   };
  
- let
--  version = "4.7.2.0";
-+  version = "4.9.6.0";
-   todesk-unwrapped = stdenv.mkDerivation (finalAttrs: {
-     pname = "todesk-unwrapped";
-     version = version;
-     src = fetchurl {
--      url = "https://web.archive.org/web/20250302114501if_/https://newdl.todesk.com/linux/todesk-v4.7.2.0-amd64.deb";
--      hash = "sha256-v7VpXXFVaKI99RpzUWfAc6eE7NHGJeFrNeUTbVuX+yg=";
-+      url = "https://web.archive.org/web/20260908130616if_/https://dl.todesk.com/linux/todesk-v4.9.6.0-amd64.deb";
-+      hash = "sha256-t+KgiUmW7k40/LPd+zlpLHKUPAWxM6c69J9IBD19rBY=";
-     };
-     nativeBuildInputs = [ dpkg ];
- 
-@@ -60,6 +62,8 @@ let
-       mv "$out/opt/todesk/bin" "$out/bin"
-       cp "$out/bin/libmfx.so.1" "$out/lib"
-       cp "$out/bin/libglut.so.3" "$out/lib"
-+      cp "$out/bin/libzulerLog.so" "$out/lib"
-+      cp "$out/bin/libigdgmm.so.12" "$out/lib"
-       mkdir "$out/opt/todesk/config"
-       mkdir "$out/opt/todesk/bin"
-       mkdir -p "$out/share/applications"
-@@ -82,15 +86,11 @@ buildFHSEnv {
-     systemdMinimal
-     glib
-     libz
--    bash
--    coreutils
-     libx11
-     libxext
-     libxrandr
--    glibc
-     libdrm
-     libGL
--    procps
-     cairo
-     libxcomposite
-     libxdamage
-@@ -102,16 +102,25 @@ buildFHSEnv {
-     gdk-pixbuf
-     pango
-     libva
-+    libgbm
-+    libpng
-+    libxcb
-+    libxcb-util
-+    libxcb-keysyms
-+    libxcb-wm
-   ];
-   extraBwrapArgs = [
-     "--tmpfs /opt/todesk"
--    "--bind /var/lib/todesk /opt/todesk/config" # create the folder before bind to avoid permission denided.
-+    # /var/lib/todesk must already exist: bwrap treats a missing --bind source
-+    # as a fatal error. On NixOS, services.todesk creates it via StateDirectory.
-+    "--bind /var/lib/todesk /opt/todesk/config"
-     "--bind ${todesk-unwrapped}/bin /opt/todesk/bin"
-     "--bind /var/lib/todesk /etc/todesk" # service write uuid here. Such a pain!
-   ]; # soft link doesn't work so that we should bind ourselves
-   runScript = writeShellScript "ToDesk.sh" ''
-     export LIBVA_DRIVER_NAME=iHD
-     export LIBVA_DRIVERS_PATH=${todesk-unwrapped}/bin
-+    export GDK_BACKEND=x11
-     if [ "''${1}" = 'service' ]
-     then
-         /opt/todesk/bin/ToDesk_Service
+@@ -36,6 +49,7 @@ in
+         PrivateTmp = true;
+         StateDirectory = "todesk";
+         StateDirectoryMode = "0777"; # Desktop application read and write /opt/todesk/config/config.ini. Such a pain!
++        LogsDirectory = "todesk"; # The daemon writes its own logs to /var/log/todesk, which ProtectSystem would otherwise deny.
+         ProtectSystem = "strict";
+         ProtectHome = "read-only";
+         RemoveIPC = "yes";
