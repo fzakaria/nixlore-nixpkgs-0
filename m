@@ -1,43 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdschema: 0.15.2 -> 0.15.3
-Date: Mon, 14 Sep 2026 02:24:29 +0000
-Message-ID: <563068.patch.009b59b3c14e@nixpkgs.nixlore.dev>
-In-Reply-To: <563068@nixpkgs.nixlore.dev>
-References: <563068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lgogdownloader: 3.18 -> 3.19, modernize
+Date: Mon, 14 Sep 2026 02:25:30 +0000
+Message-ID: <563063.c5658152411@nixpkgs.nixlore.dev>
+In-Reply-To: <563063@nixpkgs.nixlore.dev>
+References: <563063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563068/commits/009b59b3c14ef81f0d6fc247c717900e0256f8a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563063#issuecomment-5658152411
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/md/mdschema/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/md/mdschema/package.nix b/pkgs/by-name/md/mdschema/package.nix
-index 1770a9502030..3ffc15991f4d 100644
---- a/pkgs/by-name/md/mdschema/package.nix
-+++ b/pkgs/by-name/md/mdschema/package.nix
-@@ -8,17 +8,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mdschema";
--  version = "0.15.2";
-+  version = "0.15.3";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "jackchuka";
-     repo = "mdschema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-T7sBYkdxqp8VDRyhWZqP/giKJYjnsywWegSkE4cR02M=";
-+    hash = "sha256-XI7KsxfPgVKSYjUOoVXLU6SIhYMVjlJyq05FgrLPL0k=";
-   };
- 
--  vendorHash = "sha256-lfmzPOu/OJ7wWnO2upkMmai9iI7HMEpAj7fSZU0jdUs=";
-+  vendorHash = "sha256-m2nwsdYab7w+aT7a4eXXKjnTRCaddm5z9aJRk2KTyN4=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563063`
+Commit: [`0ef6beb46b9347e711ab15e1db98463e18190a73`](https://github.com/NixOS/nixpkgs/commit/0ef6beb46b9347e711ab15e1db98463e18190a73) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0ef6beb46b9347e711ab15e1db98463e18190a73..pull/563063/head))
+Merge: [`a15ff1890f079ddd568a4d154491f52e690dc55d`](https://github.com/NixOS/nixpkgs/commit/a15ff1890f079ddd568a4d154491f52e690dc55d)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/34798816223/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- lgogdownloader
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- lgogdownloader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- lgogdownloader
