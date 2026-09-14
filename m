@@ -1,35 +1,34 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] openssl_3_6: 3.6.3 -> 3.6.4
-Date: Mon, 14 Sep 2026 05:06:39 +0000
-Message-ID: <563094.patch.58a18be1bb6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] nodejs_24: 24.19.0 -> 24.20.0
+Date: Mon, 14 Sep 2026 05:06:40 +0000
+Message-ID: <563094.patch.566c24a2d4b2@nixpkgs.nixlore.dev>
 In-Reply-To: <563094@nixpkgs.nixlore.dev>
 References: <563094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/58a18be1bb6a7edbad74de4c0e8f9cbdd5e1765a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/566c24a2d4b2032b7265e09106da5a9d2d7cd9d1
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/openssl/openssl/releases/tag/openssl-3.6.4
-(cherry picked from commit 5f817cd55152dbca0c05fbcded883b56f65dd8f5)
+(cherry picked from commit fb6b42590c3f1d541a9c91e81e709276ef5dab69)
 ---
- pkgs/development/libraries/openssl/default.nix | 4 ++--
+ pkgs/development/web/nodejs/v24.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 7b9a221cc2d1..2bb1de3f6d61 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -506,8 +506,8 @@ in
-   };
- 
-   openssl_3_6 = common {
--    version = "3.6.3";
--    hash = "sha256-JDqGZJz28j7rai/yRW4J5dd92QGKVNPZawxr3Wumx/E=";
-+    version = "3.6.4";
-+    hash = "sha256-m/+qGtHgezVMIb0zJOwC+hVXn0Wn0ElLPnS8RJtzM+8=";
- 
-     patches = [
-       # Support for NIX_SSL_CERT_FILE, motivation:
+diff --git a/pkgs/development/web/nodejs/v24.nix b/pkgs/development/web/nodejs/v24.nix
+index 578c94262c53..e9ee10657104 100644
+--- a/pkgs/development/web/nodejs/v24.nix
++++ b/pkgs/development/web/nodejs/v24.nix
+@@ -29,8 +29,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "24.19.0";
+-  sha256 = "f6d95e10a0431ee1067fc6aabe9f762908b4716dd35324e1ddb4b1466b76659f";
++  version = "24.20.0";
++  sha256 = "2732fc3f588dd335cd6779c06864f7cd424bb1b5ff9a1743059a66c54f9ca4a1";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
