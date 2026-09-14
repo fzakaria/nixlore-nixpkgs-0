@@ -1,46 +1,42 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] bcachefs-tools: 1.39.5 -> 1.39.6
-Date: Mon, 14 Sep 2026 12:16:19 +0000
-Message-ID: <563196.patch.c95310958548@nixpkgs.nixlore.dev>
-In-Reply-To: <563196@nixpkgs.nixlore.dev>
-References: <563196@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/30] Revert "release: drop darwin.linux-builder"
+Date: Mon, 14 Sep 2026 12:16:20 +0000
+Message-ID: <563195.patch.8d006d71b618@nixpkgs.nixlore.dev>
+In-Reply-To: <563195@nixpkgs.nixlore.dev>
+References: <563195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563196/commits/c953109585486c77fd32acebc28fcd8e918e2ac0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563195/commits/8d006d71b618d5f9af818e1b89752fd79864fa99
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://evilpiepirate.org/git/bcachefs-tools.git/tree/Changelog.mdwn
-(cherry picked from commit e298b1286eb2229299d24dc51064fda9ecb78f1f)
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This reverts commit 342b4358b47d17438dd554488c004c114b52e84d.
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 65b70865adee..343033d99541 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -32,18 +32,18 @@
+Darwin support in qemu-vm.nix is restored and the qemu builder can,
+again, be evaluated.
+---
+ pkgs/top-level/release.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index d7112f3d536f..a6b22fba574e 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -138,6 +138,7 @@ let
+             jobs.stdenv.aarch64-darwin
+             jobs.vim.aarch64-darwin
+             jobs.cachix.aarch64-darwin
++            jobs.darwin.linux-builder.aarch64-darwin
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.39.5";
-+  version = "1.39.6";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-k9JW6GMXFwphkYGcYMwA59uafNj0EV96wTnbzeuVM1w=";
-+    hash = "sha256-cBYn/g6eLT5rTumo4Y24rWSHS2Sc7gFthPuCg1AQ22k=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) src;
--    hash = "sha256-hbh4+vpZtVpda2yVZK+fkdPXWd5+GYLbWYPfJsYtPfM=";
-+    hash = "sha256-djiIwZie9HjQ/+bCEGniMFkJA66oI0n+9y9Iax4GHOM=";
-   };
- 
-   postPatch = ''
+             # UI apps
+             # jobs.firefox-unwrapped.aarch64-darwin
+@@ -220,6 +221,7 @@ let
+         jobs.vim.aarch64-darwin
+         jobs.inkscape.aarch64-darwin
+         jobs.qt5.qtmultimedia.aarch64-darwin
++        jobs.darwin.linux-builder.aarch64-darwin
+         /*
+           jobs.tests.cc-wrapper.default.aarch64-darwin
+           jobs.tests.cc-wrapper.llvmPackages.clang.aarch64-darwin
