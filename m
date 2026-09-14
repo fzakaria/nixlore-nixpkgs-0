@@ -1,67 +1,94 @@
 From: "Celio Grand" <celiogrand@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nixos/todesk: create the daemon log directory, document the dependency
-Date: Mon, 14 Sep 2026 06:40:07 +0000
-Message-ID: <563106.patch.0ba9ad01f1ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] todesk: 4.9.6.0 -> 4.9.8.1
+Date: Mon, 14 Sep 2026 06:40:08 +0000
+Message-ID: <563106.patch.077da78d3edc@nixpkgs.nixlore.dev>
 In-Reply-To: <563106@nixpkgs.nixlore.dev>
 References: <563106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563106/commits/0ba9ad01f1ad261d7827b332a1e179f6eb8d47d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563106/commits/077da78d3edc9bf0697f79d2c11c02c0139495f5
 X-GitHub-Login: c31io
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two changes to the module:
+https://www.todesk.com/linux.html
 
-1. The ToDesk daemon writes its own logs to /var/log/todesk. Because this
-   module sets ProtectSystem = "strict", that path is read-only, so the daemon
-   logs 18 "boost exception (ignored)" errors on every start and no log file is
-   written. This surfaces now because 4.9.6.0 is the first version to ship the
-   libzulerLog.so logging library. LogsDirectory = "todesk" creates the
-   directory and makes it writable.
+Add D-Bus and PipeWire for the new direct ELF dependencies. Fetch from
+upstream with a browser user agent to avoid the CDN's JavaScript challenge.
 
-2. Document in the option description that enabling this service is what
-   provides /var/lib/todesk. The client's wrapper bind-mounts that path and
-   bwrap treats a missing --bind source as a fatal error, so the graphical
-   client cannot start without it.
+Restore procps: incoming sessions run ps to discover Xorg's -auth file.
+Without it, the daemon logs missing ps and X authorization errors, then
+falls back to a fake capturer. GUI startup and outgoing sessions did not
+exercise this path.
 
-Refs: #563106
+Built on x86_64-linux. Checked 25 regular ELF files in the FHS environment
+with no unresolved dependencies. Verified Xauthority discovery and root
+window capture under the service's sandbox settings; the user confirmed
+outgoing and incoming video/mouse control on Xorg/Xfce after restoring ps.
+
+Assisted-by: omp (openai-codex/gpt-6-astra)
 ---
- nixos/modules/services/monitoring/todesk.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ pkgs/by-name/to/todesk/package.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/todesk.nix b/nixos/modules/services/monitoring/todesk.nix
-index 807d924abfcf..343d634aa077 100644
---- a/nixos/modules/services/monitoring/todesk.nix
-+++ b/nixos/modules/services/monitoring/todesk.nix
-@@ -10,7 +10,20 @@ let
- in
+diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
+index 8be26ff3281d..725d00ad2613 100644
+--- a/pkgs/by-name/to/todesk/package.nix
++++ b/pkgs/by-name/to/todesk/package.nix
+@@ -1,6 +1,7 @@
  {
-   options = {
--    services.todesk.enable = lib.mkEnableOption "ToDesk daemon";
-+    services.todesk.enable = lib.mkEnableOption "ToDesk daemon" // {
-+      description = ''
-+        Whether to enable the ToDesk daemon.
-+
-+        This is also needed by the graphical client in `pkgs.todesk`: its
-+        wrapper bind-mounts `/var/lib/todesk` into the FHS environment, and
-+        this module is what creates that directory, through the service's
-+        systemd `StateDirectory`. Without it the client does not start:
-+
-+        ```
-+        bwrap: Can't find source path /var/lib/todesk: No such file or directory
-+        ```
-+      '';
-+    };
-     services.todesk.package = lib.mkPackageOption pkgs "todesk" { };
-   };
+   stdenv,
+   lib,
++  procps,
+   fetchurl,
+   dpkg,
+   writeShellScript,
+@@ -9,6 +10,8 @@
+   kmod,
+   systemdMinimal,
+   glib,
++  dbus,
++  pipewire,
+   pulseaudio,
+   libxext,
+   libx11,
+@@ -38,13 +41,18 @@
+ }:
  
-@@ -36,6 +49,7 @@ in
-         PrivateTmp = true;
-         StateDirectory = "todesk";
-         StateDirectoryMode = "0777"; # Desktop application read and write /opt/todesk/config/config.ini. Such a pain!
-+        LogsDirectory = "todesk"; # The daemon writes its own logs to /var/log/todesk, which ProtectSystem would otherwise deny.
-         ProtectSystem = "strict";
-         ProtectHome = "read-only";
-         RemoveIPC = "yes";
+ let
+-  version = "4.9.6.0";
++  version = "4.9.8.1";
+   todesk-unwrapped = stdenv.mkDerivation (finalAttrs: {
+     pname = "todesk-unwrapped";
+     version = version;
+     src = fetchurl {
+-      url = "https://web.archive.org/web/20260908130616if_/https://dl.todesk.com/linux/todesk-v4.9.6.0-amd64.deb";
+-      hash = "sha256-t+KgiUmW7k40/LPd+zlpLHKUPAWxM6c69J9IBD19rBY=";
++      url = "https://dl.todesk.com/linux/todesk-v${version}-amd64.deb";
++      hash = "sha256-oleRbDLKeSgm3RAnWWOVJ4JZBQ/uQsqP0KCqqIUZQOE=";
++      # The upstream CDN returns a JavaScript challenge for curl's default user agent.
++      curlOptsList = [
++        "--user-agent"
++        "Mozilla"
++      ];
+     };
+     nativeBuildInputs = [ dpkg ];
+ 
+@@ -79,12 +87,16 @@ buildFHSEnv {
+   pname = "todesk";
+   targetPkgs = pkgs: [
+     todesk-unwrapped
++    # Incoming sessions use ps to discover Xorg's -auth file.
++    procps
+     pulseaudio
+     nspr
+     kmod
+     libxi
+     systemdMinimal
+     glib
++    dbus
++    pipewire
+     libz
+     libx11
+     libxext
