@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scooby: 0.11.2 -> 0.12.0
+Subject: Re: [PATCH 0/1] python3Packages.types-tqdm: 4.70.0.20260827 -> 4.70.0.20260906
 Date: Mon, 14 Sep 2026 14:22:48 +0000
-Message-ID: <563074.merged.1789395768@nixpkgs.nixlore.dev>
-In-Reply-To: <563074@nixpkgs.nixlore.dev>
-References: <563074@nixpkgs.nixlore.dev>
+Message-ID: <563173.merged.1789395768@nixpkgs.nixlore.dev>
+In-Reply-To: <563173@nixpkgs.nixlore.dev>
+References: <563173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563074
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563173
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3681316a67f8a2e5f45a69f6c8792cd4db5fc52c.
+Merged into master as 02175daa4954ba628bf992ba14bf19089328b450.
