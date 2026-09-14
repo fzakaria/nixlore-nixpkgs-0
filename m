@@ -1,19 +1,15 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opensmtpd-filter-rspamd: 0.1.8 -> 0.1.9
-Date: Mon, 14 Sep 2026 09:22:58 +0000
-Message-ID: <562754.r5196028329@nixpkgs.nixlore.dev>
-In-Reply-To: <562754@nixpkgs.nixlore.dev>
-References: <562754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] rauthy: 0.36.2 -> 0.37.1
+Date: Mon, 14 Sep 2026 09:29:30 +0000
+Message-ID: <562580.c5661887775@nixpkgs.nixlore.dev>
+In-Reply-To: <562580@nixpkgs.nixlore.dev>
+References: <562580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562754#pullrequestreview-5196028329
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562580#issuecomment-5661887775
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+this is just a test, ignore
