@@ -1,44 +1,27 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux_zen: 7.2.6-zen1 -> 7.2.6-zen2
-Date: Mon, 14 Sep 2026 23:10:17 +0000
-Message-ID: <563370.patch.dd8e10c1a72c@nixpkgs.nixlore.dev>
-In-Reply-To: <563370@nixpkgs.nixlore.dev>
-References: <563370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xkcd-font: 2017-08-24 -> 2026.2
+Date: Mon, 14 Sep 2026 23:24:27 +0000
+Message-ID: <563296.rc4010470709@nixpkgs.nixlore.dev>
+In-Reply-To: <563296.patch.7617a09a6f8c@nixpkgs.nixlore.dev>
+References: <563296@nixpkgs.nixlore.dev> <563296.patch.7617a09a6f8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563370/commits/dd8e10c1a72c0d85ae8ed46cd30a3caf1457e7a8
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563296#discussion_r4010470709
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog:
-https://github.com/zen-kernel/zen-kernel/releases/tag/v7.2.6-zen2
-- Diff:
-https://github.com/zen-kernel/zen-kernel/compare/v7.2.6-zen1...v7.2.6-zen2
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/xk/xkcd-font/package.nix b/pkgs/by-name/xk/xkcd-font/package.nix
+> @@ -5,15 +5,15 @@
+> [...]
+> +  version = "2026.2";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ipython";
+>      repo = "xkcd-font";
+> -    rev = "5632fde618845dba5c22f14adc7b52bf6c52d46d";
+> -    hash = "sha256-1DgSx2L+OpXuPVSXbbl/hcZUyBK9ikPyGWuk6wNzlwc=";
+> +    rev = "v${finalAttrs.version}";
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index f9a338dc45be..870877708037 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -12,7 +12,7 @@ let
-   # override options if they need using lib.mkForce (that has 50 priority)
-   mkKernelOverride = lib.mkOverride 90;
- 
--  suffix = "zen1";
-+  suffix = "zen2";
- in
- 
- buildLinux (
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "1kfd4rlzwniq87lkk4dl4bvx4dq0wfxpr6fqaz2aqkyl1wncmgmn";
-+      sha256 = "0m3nfsyg7gsyfj5zbww62vrz90kaqhg6wds7xpjz65331ssdz0q1";
-     };
- 
-     # This is based on the following source:
+this should use `tag` now that we have a release
