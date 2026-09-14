@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: 0.63.2 -> 0.64.0
-Date: Mon, 14 Sep 2026 14:20:40 +0000
-Message-ID: <562748.c5665472145@nixpkgs.nixlore.dev>
-In-Reply-To: <562748@nixpkgs.nixlore.dev>
-References: <562748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openbao: 2.6.2 -> 2.7.0, openbaoPlugins: init, nixos/openbao: add plugins option
+Date: Mon, 14 Sep 2026 14:20:48 +0000
+Message-ID: <562994.rc4006136477@nixpkgs.nixlore.dev>
+In-Reply-To: <562994.rc4005442666@nixpkgs.nixlore.dev>
+References: <562994@nixpkgs.nixlore.dev> <562994.rc4005442666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562748#issuecomment-5665472145
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562994#discussion_r4006136477
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #563229
+> diff --git a/pkgs/by-name/op/openbao/plugins/kms-pkcs11/package.nix b/pkgs/by-name/op/openbao/plugins/kms-pkcs11/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-8hmws5BlE9nHYR2zPku0iavF57Q0IdH/Hobrmg0lNVU=";
+> +
+> +  meta = {
+> +    description = "OpenBao KMS plugin for Auto Unseal and External Keys via PKCS#11";
+> +    maintainers = with lib.maintainers; [ kranzes ];
+> +    platforms = lib.platforms.linux;
+
+Hmmm, do you run an OpenBao server on darwin? Never thought anyone does that, especially not with pkcs11
