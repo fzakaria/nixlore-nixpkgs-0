@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.56.1 -> 1.56.2
-Date: Mon, 14 Sep 2026 19:33:41 +0000
-Message-ID: <562369.merged.1789414421@nixpkgs.nixlore.dev>
-In-Reply-To: <562369@nixpkgs.nixlore.dev>
-References: <562369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazysql: 0.5.6 -> 0.5.7
+Date: Mon, 14 Sep 2026 19:34:00 +0000
+Message-ID: <562383.merged.1789414440@nixpkgs.nixlore.dev>
+In-Reply-To: <562383@nixpkgs.nixlore.dev>
+References: <562383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562383
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b8dafa91e4fc9046c83e5f6070b2db44a06cced.
+Merged into master as 118a32d3fd8084d1f5c0f81fbb8debaa15408316.
