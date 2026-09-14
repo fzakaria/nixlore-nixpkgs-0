@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jim-ww" <jim-ww@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.goland: 2026.2.0.1 -> 2026.2.2.1
-Date: Sun, 13 Sep 2026 18:47:43 +0000
-Message-ID: <554168.c5655322047@nixpkgs.nixlore.dev>
-In-Reply-To: <554168@nixpkgs.nixlore.dev>
-References: <554168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kage: init at 0.7.0
+Date: Mon, 14 Sep 2026 09:46:56 +0000
+Message-ID: <554077.c5662090732@nixpkgs.nixlore.dev>
+In-Reply-To: <554077@nixpkgs.nixlore.dev>
+References: <554077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554168#issuecomment-5655322047
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554077#issuecomment-5662090732
+X-GitHub-Login: jim-ww
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #562978
+@SandaruKasa, can we get this merged?
