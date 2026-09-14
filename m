@@ -2,26 +2,26 @@ From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] crun: add web assembly engines
 Date: Mon, 14 Sep 2026 06:28:25 +0000
-Message-ID: <562695.rc4002693553@nixpkgs.nixlore.dev>
+Message-ID: <562695.rc4002693557@nixpkgs.nixlore.dev>
 In-Reply-To: <562695.patch.b609e0d63998@nixpkgs.nixlore.dev>
 References: <562695@nixpkgs.nixlore.dev> <562695.patch.b609e0d63998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562695#discussion_r4002693553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562695#discussion_r4002693557
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/cr/crun/package.nix b/pkgs/by-name/cr/crun/package.nix
-> @@ -15,8 +15,16 @@
+> @@ -80,17 +88,44 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
-> +  wasmer,
-> +  wasmtime,
->    withLibkrun ? lib.meta.availableOn stdenv.hostPlatform libkrun,
->    withLibkrunSEV ? false,
-> +  withWamr ? false,
-> +  withWasmedge ? true,
-> +  withWasmer ? false,
-> +  withWasmtime ? true,
+> +    ];
+>  
+>    enableParallelBuilding = true;
+>    strictDeps = true;
+>  
+>    env = {
+> -    NIX_LDFLAGS = "-lcriu";
+> +    NIX_LDFLAGS = "-lcriu" + lib.optionalString withWamr " -liwasm";
 
-Same as wasmedge: upstream marks this `(EXPERIMENTAL)`, and defaulting `true` pulls in three outputs (`wasmtime`, `wasmtime.dev`, `wasmtime.lib` at lines 93-95) for every default crun build. Should default to `false` or at minimum use `lib.meta.availableOn` like libkrun.
+The other three engines (wasmedge, wasmer, wasmtime) don't add a `-l` flag here because they're purely dlopen'd at runtime. Upstream's `wamr.c` also uses dlopen/dlsym exclusively (line 50: `dlopen("libiwasm.so", RTLD_NOW)`), and `configure.ac` only does `AC_CHECK_HEADERS([wasm_export.h])` for wamr, not `AC_CHECK_LIB`. Is `-liwasm` actually needed? If the build succeeds without it, this should be removed for consistency with the other engines.
