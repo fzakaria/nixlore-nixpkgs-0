@@ -1,71 +1,25 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.minari: 0.5.3 -> 0.5.4
-Date: Mon, 14 Sep 2026 08:04:35 +0000
-Message-ID: <563128.patch.2058f9efcc30@nixpkgs.nixlore.dev>
-In-Reply-To: <563128@nixpkgs.nixlore.dev>
-References: <563128@nixpkgs.nixlore.dev>
+Subject: Re: krita: nixpkgs ships unstable version
+Date: Mon, 14 Sep 2026 08:10:38 +0000
+Message-ID: <563105.c5660967665@nixpkgs.nixlore.dev>
+In-Reply-To: <563105@nixpkgs.nixlore.dev>
+References: <563105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563128/commits/2058f9efcc300ce4abb738b1e22bcd72428f027a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563105#issuecomment-5660967665
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Farama-Foundation/Minari/compare/v0.5.3...v0.5.4
+See https://github.com/NixOS/nixpkgs/pull/487214#issuecomment-3858164896 and https://github.com/NixOS/nixpkgs/pull/487214#issuecomment-4118031842
 
-Changelog: https://github.com/Farama-Foundation/Minari/releases/tag/v0.5.4
----
- .../development/python-modules/minari/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+It's unfortunate that Krita 6 is currently lagging behind, but I'd recommend opening bug reports directly upstream and contributing if possible. Krita 6 is the path forward: Qt 5 was released way back in 2012, so the migration is unavoidable. I know dealing with buggy software is frustrating, but upstream clearly needs a hand right now, so contributing in whatever way you can is the best way to support a project you love.
 
-diff --git a/pkgs/development/python-modules/minari/default.nix b/pkgs/development/python-modules/minari/default.nix
-index e71d3f557ec5..fe8357ec1e3a 100644
---- a/pkgs/development/python-modules/minari/default.nix
-+++ b/pkgs/development/python-modules/minari/default.nix
-@@ -29,16 +29,17 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "minari";
--  version = "0.5.3";
-+  version = "0.5.4";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "Farama-Foundation";
-     repo = "Minari";
--    tag = "v${version}";
--    hash = "sha256-LvJwp2dZdGPazJPWQtrk+v7zaPjOlomBu5j9avVdCcA=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-bLOlhc87Ew1tq9bQA9nfTLznXuOogZoE4mcjJeMQbU0=";
-   };
- 
-   build-system = [
-@@ -80,7 +81,7 @@ buildPythonPackage rec {
-     jaxlib
-     pytestCheckHook
-   ]
--  ++ lib.concatAttrValues optional-dependencies;
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
- 
-   disabledTests = [
-     # Require internet access
-@@ -101,7 +102,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Standard format for offline reinforcement learning datasets, with popular reference datasets and related utilities";
-     homepage = "https://github.com/Farama-Foundation/Minari";
--    changelog = "https://github.com/Farama-Foundation/Minari/releases/tag/v${version}";
-+    changelog = "https://github.com/Farama-Foundation/Minari/releases/tag/${finalAttrs.src.tag}";
-     license = with lib.licenses; [
-       asl20
-       mit
-@@ -109,4 +110,4 @@ buildPythonPackage rec {
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     mainProgram = "minari";
-   };
--}
-+})
+From the developers website:
+
+> Krita 6 is our Qt6 port of Krita, that is, when you build Krita 5.3 with Qt5, you get Krita 5.3, but when it is build with Qt6, you get Krita 6.
+There are also so many changes between Qt5 to Qt6 that it is inevitable that there will be bugs in Krita 6 that are not present in Krita 5. Our focus will from now on be on making Krita 6 as stable as possible.
+https://krita.org/en/release-notes/krita-5-3-release-notes/
+
+It's also worth noting that almost all other major Linux distros have already made the switch to Krita 6.
