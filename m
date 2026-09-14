@@ -1,13 +1,13 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] garnet: 2.1.5 -> 2.1.7
-Date: Mon, 14 Sep 2026 09:07:44 +0000
-Message-ID: <562891.c5661606883@nixpkgs.nixlore.dev>
-In-Reply-To: <562891@nixpkgs.nixlore.dev>
-References: <562891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dysk: 3.6.1 -> 3.7.0
+Date: Mon, 14 Sep 2026 09:13:47 +0000
+Message-ID: <562906.c5661681666@nixpkgs.nixlore.dev>
+In-Reply-To: <562906@nixpkgs.nixlore.dev>
+References: <562906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562891#issuecomment-5661606883
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562906#issuecomment-5661681666
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
