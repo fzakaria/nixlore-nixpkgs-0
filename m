@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitcomet: 0.2.1 -> 0.2.3
-Date: Mon, 14 Sep 2026 03:55:56 +0000
-Message-ID: <563018.merged.1789358156@nixpkgs.nixlore.dev>
-In-Reply-To: <563018@nixpkgs.nixlore.dev>
-References: <563018@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cargo-semver-checks
+Date: Mon, 14 Sep 2026 04:09:48 +0000
+Message-ID: <562952.c5658878798@nixpkgs.nixlore.dev>
+In-Reply-To: <562952@nixpkgs.nixlore.dev>
+References: <562952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563018
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562952#issuecomment-5658878798
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6755b49ad47ab1cb35562eeaef0cfa5aef454533.
+This is a tad weirder than I expected looking at the logs. Doing a bisect overnight.
