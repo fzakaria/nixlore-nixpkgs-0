@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alienarena: 7.72.1 -> 7.72.3
-Date: Mon, 14 Sep 2026 19:32:04 +0000
-Message-ID: <562400.r5201982192@nixpkgs.nixlore.dev>
-In-Reply-To: <562400@nixpkgs.nixlore.dev>
-References: <562400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.56.1 -> 1.56.2
+Date: Mon, 14 Sep 2026 19:33:41 +0000
+Message-ID: <562369.merged.1789414421@nixpkgs.nixlore.dev>
+In-Reply-To: <562369@nixpkgs.nixlore.dev>
+References: <562369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562400#pullrequestreview-5201982192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562369
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2b8dafa91e4fc9046c83e5f6070b2db44a06cced.
