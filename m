@@ -1,19 +1,15 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] devpi-* fix build errors
-Date: Mon, 14 Sep 2026 14:42:27 +0000
-Message-ID: <563117.c5665775768@nixpkgs.nixlore.dev>
-In-Reply-To: <563117@nixpkgs.nixlore.dev>
-References: <563117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] sngrep: 1.8.3 -> 1.8.4, fix CVE-2026-90558
+Date: Mon, 14 Sep 2026 14:42:38 +0000
+Message-ID: <563160.merged.1789396958@nixpkgs.nixlore.dev>
+In-Reply-To: <563160@nixpkgs.nixlore.dev>
+References: <563160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563117#issuecomment-5665775768
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563160
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Any chance someone could test that on aarch? We had troubles with that in the past.
-
-i have a rpi4 but i will probably get a response within a week or so and `aarch64.nixos.community` seems to be down right now ...
-
-edit: i've started nixpkgs-review pr on the rpi4, lets hope for the best
+Merged into release-26.05 as 95619bd4fcadb289fe38fe57feb2f4d458735c0b.
