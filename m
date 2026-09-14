@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fcitx5-mcbopomofo: 3.1 -> 3.1.1
-Date: Mon, 14 Sep 2026 19:48:59 +0000
-Message-ID: <562742.r5202147879@nixpkgs.nixlore.dev>
-In-Reply-To: <562742@nixpkgs.nixlore.dev>
-References: <562742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helmfile: 1.7.4 -> 1.8.0
+Date: Mon, 14 Sep 2026 19:52:23 +0000
+Message-ID: <562746.r5202185734@nixpkgs.nixlore.dev>
+In-Reply-To: <562746@nixpkgs.nixlore.dev>
+References: <562746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562742#pullrequestreview-5202147879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562746#pullrequestreview-5202185734
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
