@@ -1,49 +1,17 @@
-From: "Matthias J. Kannwischer" <matthias@zerorisc.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ledit: 2.06 -> 2.08
-Date: Mon, 14 Sep 2026 13:59:33 +0000
-Message-ID: <563220.patch.404499eebd08@nixpkgs.nixlore.dev>
-In-Reply-To: <563220@nixpkgs.nixlore.dev>
-References: <563220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-toolkit: 3.7.1 -> 3.7.1-4, fix hash mismatch
+Date: Mon, 14 Sep 2026 13:59:39 +0000
+Message-ID: <563218.c5665172905@nixpkgs.nixlore.dev>
+In-Reply-To: <563218@nixpkgs.nixlore.dev>
+References: <563218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563220/commits/404499eebd0898b770e2efb137906acb5d54cd68
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563218#issuecomment-5665172905
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matthias J. Kannwischer <matthias@zerorisc.com>
----
- pkgs/by-name/le/ledit/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Also note that `leaveDotGit = true;` without later extracting the necessary git revision data and cleaning up the rest is discouraged. Over multiple releases the .git serialisation format is not guaranteed to be stable, introducing potential impurities. Changes in the repo itself can also introduce side-effect impurities.
 
-diff --git a/pkgs/by-name/le/ledit/package.nix b/pkgs/by-name/le/ledit/package.nix
-index 3527dfa1c25e..ee2949e0266c 100644
---- a/pkgs/by-name/le/ledit/package.nix
-+++ b/pkgs/by-name/le/ledit/package.nix
-@@ -5,15 +5,15 @@
-   ocamlPackages,
- }:
- 
--stdenv.mkDerivation {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "ledit";
--  version = "2.06";
-+  version = "2.08";
- 
-   src = fetchFromGitHub {
-     owner = "chetmurthy";
-     repo = "ledit";
--    rev = "3dbd668d9c69aab5ccd61f6b906c14122ae3271d";
--    hash = "sha256-9+isvwOw5Iw5OToztqZ5PiQPj6Pxl2ZqAC7UMF+tCM4=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-45Y7lzm/KMsSAtnCwYNwIiRPYXNpfMN0UQbkEW9/7aQ=";
-   };
- 
-   preBuild = ''
-@@ -51,4 +51,4 @@ stdenv.mkDerivation {
-     maintainers = [ lib.maintainers.delta ];
-     mainProgram = "ledit";
-   };
--}
-+})
+I did not feel like diving deep into the build system right now, to figure out *which* parts require .git to be present. Leaving this for the next time a failure occurs, for the near future we should be fine.
