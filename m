@@ -1,22 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Mon, 14 Sep 2026 14:41:50 +0000
-Message-ID: <563175.rc4006333860@nixpkgs.nixlore.dev>
-In-Reply-To: <563175.patch.569e3181317d@nixpkgs.nixlore.dev>
-References: <563175@nixpkgs.nixlore.dev> <563175.patch.569e3181317d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] devpi-* fix build errors
+Date: Mon, 14 Sep 2026 14:42:27 +0000
+Message-ID: <563117.c5665775768@nixpkgs.nixlore.dev>
+In-Reply-To: <563117@nixpkgs.nixlore.dev>
+References: <563117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4006333860
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563117#issuecomment-5665775768
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
-> @@ -41,6 +42,9 @@ let
->    inherit (self) emacs;
->    withNativeCompilation = emacs.withNativeCompilation or false;
->    withTreeSitter = emacs.withTreeSitter or false;
-> +  fontconfigFile = makeFontsConf {
+> Any chance someone could test that on aarch? We had troubles with that in the past.
 
-Does this PR work for Emacs on darwin?  In other words, does Emacs on darwin also use fontconfig?
+i have a rpi4 but i will probably get a response within a week or so and `aarch64.nixos.community` seems to be down right now ...
+
+edit: i've started nixpkgs-review pr on the rpi4, lets hope for the best
