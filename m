@@ -1,79 +1,48 @@
-From: "kpbaks" <kristoffer.pbs@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kcwarden: init at 0.18.1
-Date: Mon, 14 Sep 2026 10:53:18 +0000
-Message-ID: <563170.patch.df04dffedbc9@nixpkgs.nixlore.dev>
-In-Reply-To: <563170@nixpkgs.nixlore.dev>
-References: <563170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-privacy: fix build error pkg_resources is deprecated
+Date: Mon, 14 Sep 2026 10:59:09 +0000
+Message-ID: <563153.c5662894842@nixpkgs.nixlore.dev>
+In-Reply-To: <563153@nixpkgs.nixlore.dev>
+References: <563153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563170/commits/df04dffedbc9632f39f175bb28f2bc06c2d19a45
-X-GitHub-Login: kpbaks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563153#issuecomment-5662894842
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/iteratec/kcwarden
+## :white_check_mark: `nixpkgs-review` result
 
-Assisted-by: nix-init
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563153`
+Commit: [`17d8e181afac068180a96037e41ccad6cc5911ac`](https://github.com/NixOS/nixpkgs/commit/17d8e181afac068180a96037e41ccad6cc5911ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/17d8e181afac068180a96037e41ccad6cc5911ac..pull/563153/head))
+Merge: [`8daa1fb054c281d6f60527aeb7331049c35728c0`](https://github.com/NixOS/nixpkgs/commit/8daa1fb054c281d6f60527aeb7331049c35728c0)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34835521621/attempts/1
+
 ---
- pkgs/by-name/kc/kcwarden/package.nix | 51 ++++++++++++++++++++++++++++
- 1 file changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/kc/kcwarden/package.nix
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/kc/kcwarden/package.nix b/pkgs/by-name/kc/kcwarden/package.nix
-new file mode 100644
-index 000000000000..225a0a38ad4f
---- /dev/null
-+++ b/pkgs/by-name/kc/kcwarden/package.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+python3Packages.buildPythonApplication (finalAttrs: {
-+  pname = "kcwarden";
-+  version = "0.18.1";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "iteratec";
-+    repo = "kcwarden";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-tQ3bc8IuVY/39xwWbXvUyMniTZlfe0A7hkam4Tg90p8=";
-+  };
-+
-+  build-system = [
-+    python3Packages.hatchling
-+    python3Packages.uv-dynamic-versioning
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    pyyaml
-+    requests
-+    rich
-+  ];
-+
-+  pythonImportsCheck = [
-+    "kcwarden"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Automatically audit your Keycloak configuration for security issues";
-+    downloadPage = "https://github.com/iteratec/kcwarden";
-+    homepage = "https://iteratec.github.io/kcwarden/";
-+    changelog = "https://github.com/iteratec/kcwarden/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ kpbaks ];
-+    mainProgram = "kcwarden";
-+  };
-+})
+  :white_check_mark: 1 package built:
+
+- git-privacy
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- git-privacy
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- git-privacy
