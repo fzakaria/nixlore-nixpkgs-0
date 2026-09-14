@@ -1,27 +1,17 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openbao: 2.6.2 -> 2.7.0, openbaoPlugins: init, nixos/openbao: add plugins option
-Date: Mon, 14 Sep 2026 14:41:23 +0000
-Message-ID: <562994.rc4006329902@nixpkgs.nixlore.dev>
-In-Reply-To: <562994.rc4005442666@nixpkgs.nixlore.dev>
-References: <562994@nixpkgs.nixlore.dev> <562994.rc4005442666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnord: 0.2.1 -> 0.2.2
+Date: Mon, 14 Sep 2026 14:41:38 +0000
+Message-ID: <562767.c5665764449@nixpkgs.nixlore.dev>
+In-Reply-To: <562767@nixpkgs.nixlore.dev>
+References: <562767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562994#discussion_r4006329902
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562767#issuecomment-5665764449
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openbao/plugins/kms-pkcs11/package.nix b/pkgs/by-name/op/openbao/plugins/kms-pkcs11/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-8hmws5BlE9nHYR2zPku0iavF57Q0IdH/Hobrmg0lNVU=";
-> +
-> +  meta = {
-> +    description = "OpenBao KMS plugin for Auto Unseal and External Keys via PKCS#11";
-> +    maintainers = with lib.maintainers; [ kranzes ];
-> +    platforms = lib.platforms.linux;
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah, sure, I enabled it for Darwin again, thx for the info.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7563
