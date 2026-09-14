@@ -1,19 +1,17 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fluux-messenger: fix darwin build
-Date: Mon, 14 Sep 2026 19:42:47 +0000
-Message-ID: <563288.r5202083669@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 19:49:45 +0000
+Message-ID: <563288.c5669870144@nixpkgs.nixlore.dev>
 In-Reply-To: <563288@nixpkgs.nixlore.dev>
 References: <563288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563288#pullrequestreview-5202083669
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563288#issuecomment-5669870144
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+looks like aarch64-linux has been broken for a while https://hydra.nixos.org/job/nixos/unstable/nixpkgs.fluux-messenger.aarch64-linux
 
-I can only confirm that it builds and runs on Linux x86_64. I'm able to join a room with a test account. If you quickly need a test XMPP address for testing, https://jabber.foo/ is very frictionless.
-
-Reviewed-by: haansn08 <haansn08@users.noreply.github.com>
+My build on darwin succeeds, but I don't use sandbox=relaxed. Hydra doesn't either, so this isn't a fatal problem. Either way, it can't build at all on darwin without this PR because of the linux-only deps.
