@@ -1,48 +1,72 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-fast-export: 231118 -> 260405, fix pname
-Date: Mon, 14 Sep 2026 10:59:32 +0000
-Message-ID: <563146.c5662898686@nixpkgs.nixlore.dev>
-In-Reply-To: <563146@nixpkgs.nixlore.dev>
-References: <563146@nixpkgs.nixlore.dev>
+Subject: Build failure: groestlcoin
+Date: Mon, 14 Sep 2026 11:02:44 +0000
+Message-ID: <563171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563146#issuecomment-5662898686
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563171
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 563146`
-Commit: [`c24b04e6bd9934ea5548b6221567b9afd2b739ea`](https://github.com/NixOS/nixpkgs/commit/c24b04e6bd9934ea5548b6221567b9afd2b739ea) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c24b04e6bd9934ea5548b6221567b9afd2b739ea..pull/563146/head))
-Merge: [`0c0f2ba2f59496e429b30b618b63ead08e48bf09`](https://github.com/NixOS/nixpkgs/commit/0c0f2ba2f59496e429b30b618b63ead08e48bf09)
+### Steps to reproduce
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34835501680/attempts/1
+nix-build -A groestlcoin
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/345096437
+
+### Relevant log output
+
+```console
+Too long, see Hydra logs
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- host os: `Linux 6.18.51, NixOS, 26.11 (Zokor), 26.11.20260911.eaad089`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"home-manager, nixos"`
+ - nixpkgs: `/nix/store/jr0crp0if9q7yxisyzx7nzx53ay7p2bz-source`
+
+### Notify maintainers
+
+@gruve-p
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- git-fast-export
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- git-fast-export
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- git-fast-export
+GitHub: https://github.com/NixOS/nixpkgs/issues/563171
