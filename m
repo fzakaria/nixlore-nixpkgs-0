@@ -1,155 +1,46 @@
-From: "Tsiry Sandratraina" <tsiry.sndr@rocksky.app>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smolsonic: init at 0.10.0
-Date: Mon, 14 Sep 2026 22:58:18 +0000
-Message-ID: <563369.patch.5fc365319ae5@nixpkgs.nixlore.dev>
-In-Reply-To: <563369@nixpkgs.nixlore.dev>
-References: <563369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.rangav.vscode-thunder-client: 2.41.1 -> 2.41.3
+Date: Mon, 14 Sep 2026 23:01:14 +0000
+Message-ID: <563367.c5671971535@nixpkgs.nixlore.dev>
+In-Reply-To: <563367@nixpkgs.nixlore.dev>
+References: <563367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563369/commits/5fc365319ae56ce347260cd58dab76384b08c48f
-X-GitHub-Login: tsirysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563367#issuecomment-5671971535
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-smolsonic: init at 0.10.0
+## :white_check_mark: `nixpkgs-review` result
 
-smolsonic: init at 0.10.0
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563367`
+Commit: [`f4213ec378afc85a41ccac42b43fa985e7bd3ca3`](https://github.com/NixOS/nixpkgs/commit/f4213ec378afc85a41ccac42b43fa985e7bd3ca3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f4213ec378afc85a41ccac42b43fa985e7bd3ca3..pull/563367/head))
+Merge: [`d3a12f9ee2cc9575132ecb40324611324fc52c61`](https://github.com/NixOS/nixpkgs/commit/d3a12f9ee2cc9575132ecb40324611324fc52c61)
+
+Triggered by @AlexAntonik (55547934)
+Logs: https://github.com/AlexAntonik/nixpkgs-review-gha/actions/runs/34906534471/attempts/1
+
 ---
- pkgs/by-name/sm/smolsonic/package.nix | 127 ++++++++++++++++++++++++++
- 1 file changed, 127 insertions(+)
- create mode 100644 pkgs/by-name/sm/smolsonic/package.nix
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/sm/smolsonic/package.nix b/pkgs/by-name/sm/smolsonic/package.nix
-new file mode 100644
-index 000000000000..d9e4ee0759e7
---- /dev/null
-+++ b/pkgs/by-name/sm/smolsonic/package.nix
-@@ -0,0 +1,127 @@
-+{
-+  lib,
-+  stdenv,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  bun,
-+  nodejs,
-+  nix-update-script,
-+}:
-+
-+let
-+  version = "0.10.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "tsirysndr";
-+    repo = "smolsonic";
-+    tag = "v${version}";
-+    hash = "sha256-RzvhjLfJHVOTnwCEdSzZz/JoGU4HeGy813G1DUDGi8Q=";
-+  };
-+
-+  s3webuiNodeModules = stdenv.mkDerivation {
-+    pname = "smolsonic-s3webui-node-modules";
-+    inherit version src;
-+
-+    sourceRoot = "${src.name}/s3webui";
-+
-+    nativeBuildInputs = [ bun ];
-+
-+    dontConfigure = true;
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      export HOME=$(mktemp -d)
-+      bun install --frozen-lockfile --no-progress --ignore-scripts
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mv node_modules $out
-+      runHook postInstall
-+    '';
-+
-+    dontFixup = true;
-+
-+    outputHashMode = "recursive";
-+    outputHashAlgo = "sha256";
-+    outputHash =
-+      {
-+        x86_64-linux = "sha256-yKUGN1F8I1S6M5GgXeVA5y/u2gm8vYjyKxGLNO1nB90=";
-+        aarch64-linux = "sha256-RApkHwuTtdLTo+2lgA9Z/47QTwwiE9WJlZ0Y+NI5Bqo=";
-+        aarch64-darwin = "sha256-VuAM4wkTAL8kIE0KseAC79F4+qLbLzR4g3AWiQjwaT0=";
-+      }
-+      .${stdenv.hostPlatform.system}
-+        or (throw "smolsonic: unsupported system ${stdenv.hostPlatform.system}");
-+  };
-+
-+  s3webui = stdenv.mkDerivation {
-+    pname = "smolsonic-s3webui";
-+    inherit version src;
-+
-+    sourceRoot = "${src.name}/s3webui";
-+
-+    nativeBuildInputs = [
-+      bun
-+      nodejs
-+    ];
-+
-+    configurePhase = ''
-+      runHook preConfigure
-+      cp -r ${s3webuiNodeModules} node_modules
-+      chmod -R u+w node_modules
-+      patchShebangs node_modules
-+      export HOME=$(mktemp -d)
-+      runHook postConfigure
-+    '';
-+
-+    buildPhase = ''
-+      runHook preBuild
-+      bun run build
-+      runHook postBuild
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      cp -r dist $out
-+      runHook postInstall
-+    '';
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "smolsonic";
-+  inherit version src;
-+
-+  __structuredAttrs = true;
-+
-+  cargoHash = "sha256-dgM0VpSnCiIPOx/JZ+SrjRgnYxQ5hhObsBU5nn6wZ+0=";
-+
-+  preBuild = ''
-+    cp -r ${s3webui} s3webui/dist
-+    chmod -R u+w s3webui/dist
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tiny self-hosted music and video server speaking the Subsonic and Jellyfin APIs";
-+    longDescription = ''
-+      smolsonic is a single-binary music and video server. Point it at a folder
-+      of media, set a username and password in one TOML file, and any Subsonic
-+      or Jellyfin-compatible client can browse and stream your library. It
-+      stores its index in SQLite and needs no external services. Optional
-+      extras include an S3-compatible upload API with a web admin UI, UPnP/DLNA
-+      discovery, mDNS/Zeroconf announcement, and ListenBrainz scrobbling.
-+    '';
-+    homepage = "https://github.com/tsirysndr/smolsonic";
-+    changelog = "https://github.com/tsirysndr/smolsonic/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = [ ];
-+    mainProgram = "smolsonic";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+      "aarch64-darwin"
-+    ];
-+  };
-+}
+- vscode-extensions.rangav.vscode-thunder-client
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- vscode-extensions.rangav.vscode-thunder-client
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- vscode-extensions.rangav.vscode-thunder-client
