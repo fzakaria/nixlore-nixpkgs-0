@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] electron_44-bin: fix build
-Date: Mon, 14 Sep 2026 15:48:56 +0000
-Message-ID: <563260.r5199850359@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 15:50:33 +0000
+Message-ID: <563260.c5666723813@nixpkgs.nixlore.dev>
 In-Reply-To: <563260@nixpkgs.nixlore.dev>
 References: <563260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563260#pullrequestreview-5199850359
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563260#issuecomment-5666723813
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-looking good to me, but the formatter is not happy yet.
+> looking good to me, but the formatter is not happy yet.
+
+Done :slightly_smiling_face:
