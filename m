@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RumBugen" <RumBugen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pkgs/by-name/co*: use installFonts hook
-Date: Sat, 29 Aug 2026 22:43:16 +0000
-Message-ID: <502765.merged.1788043396@nixpkgs.nixlore.dev>
-In-Reply-To: <502765@nixpkgs.nixlore.dev>
-References: <502765@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: resticprofile
+Date: Mon, 14 Sep 2026 05:10:39 +0000
+Message-ID: <502783.c5659317038@nixpkgs.nixlore.dev>
+In-Reply-To: <502783@nixpkgs.nixlore.dev>
+References: <502783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/502765
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/502783#issuecomment-5659317038
+X-GitHub-Login: RumBugen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5060a719272ead7b73bcf57c6d127e3221976bd3.
+This has already been fixed upstream (and in unstable via updates). 26.05 branch still contains version 0.31.0 and have the build failure.
