@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubedock: 0.22.0 -> 0.23.0
-Date: Mon, 14 Sep 2026 07:47:04 +0000
-Message-ID: <563124.patch.462a104ccb5d@nixpkgs.nixlore.dev>
-In-Reply-To: <563124@nixpkgs.nixlore.dev>
-References: <563124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/resolvconf: don't restart nsncd on resolv.conf changes
+Date: Mon, 14 Sep 2026 07:49:52 +0000
+Message-ID: <563122.r5195144173@nixpkgs.nixlore.dev>
+In-Reply-To: <563122@nixpkgs.nixlore.dev>
+References: <563122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563124/commits/462a104ccb5d81f8b4fc55eaa04f25e632211f00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563122#pullrequestreview-5195144173
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubedock/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
 
-diff --git a/pkgs/by-name/ku/kubedock/package.nix b/pkgs/by-name/ku/kubedock/package.nix
-index 7c3fad9533d5..82d0aef7fd5a 100644
---- a/pkgs/by-name/ku/kubedock/package.nix
-+++ b/pkgs/by-name/ku/kubedock/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubedock";
--  version = "0.22.0";
-+  version = "0.23.0";
- 
-   src = fetchFromGitHub {
-     owner = "joyrex2001";
-     repo = "kubedock";
-     rev = finalAttrs.version;
--    hash = "sha256-BaQT1UWHejcVkvQs88hKZdfyouUcGaghAlI2u/2kv9s=";
-+    hash = "sha256-Mdgs0PIHXWFHr/C/iyStHzBsjnpW17zeQn4bhrF5AU8=";
-   };
- 
--  vendorHash = "sha256-2kr0nYKCRjHJkyp8/fdxssoDY6jJ03Bnc21Dw34GvB8=";
-+  vendorHash = "sha256-P2s8bKHohZ4CAATdYFoep6NZwHxBJYOc6+fAUyhFR3I=";
- 
-   # config.Build not defined as it would break r-ryantm
-   ldflags = [
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
