@@ -1,67 +1,47 @@
-From: "Oleksandr Usov" <a.s.usov@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: fix interpreter paths in contrib scripts
-Date: Mon, 14 Sep 2026 12:14:56 +0000
-Message-ID: <563192.patch.9c490c4f4778@nixpkgs.nixlore.dev>
-In-Reply-To: <563192@nixpkgs.nixlore.dev>
-References: <563192@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] kernel updates for 2026-09-14
+Date: Mon, 14 Sep 2026 12:15:40 +0000
+Message-ID: <563193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563192/commits/9c490c4f47789cd4af338251b9728cd7e239520d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563193
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1e8e68e5a934df7f6591f969aae9918a59d0ff4b)
----
- pkgs/by-name/gi/git/package.nix | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
-index bf2f58e2b90e..75a1dd0a6345 100644
---- a/pkgs/by-name/gi/git/package.nix
-+++ b/pkgs/by-name/gi/git/package.nix
-@@ -85,6 +85,11 @@ let
-     AuthenSASL
-     DigestHMAC
-   ];
-+  gitJumpBinPath = lib.makeBinPath [
-+    "$out"
-+    perlPackages.perl
-+    coreutils
-+  ];
- in
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -207,6 +212,7 @@ stdenv.mkDerivation (finalAttrs: {
-     (if stdenv.hostPlatform.isFreeBSD then libiconvReal else libiconv)
-     bash
-   ]
-+  ++ lib.optionals pythonSupport [ python3 ]
-   ++ lib.optionals perlSupport [ perlPackages.perl ]
-   ++ lib.optionals guiSupport [
-     tcl
-@@ -393,9 +399,11 @@ stdenv.mkDerivation (finalAttrs: {
-     # Also put git-http-backend into $PATH, so that we can use smart
-     # HTTP(s) transports for pushing
-     ln -s $out/libexec/git-core/git-http-backend${stdenv.hostPlatform.extensions.executable} $out/bin/git-http-backend
--    ln -s $out/share/git/contrib/git-jump/git-jump $out/bin/git-jump
-   ''
-   + lib.optionalString perlSupport ''
-+    makeWrapper $out/share/git/contrib/git-jump/git-jump $out/bin/git-jump \
-+      --prefix PATH : "${gitJumpBinPath}"
-+
-     # wrap perl commands
-     makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc.perl" $out/libexec/git-core/git-credential-netrc \
-                 --set PERL5LIB   "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
-@@ -422,6 +430,10 @@ stdenv.mkDerivation (finalAttrs: {
-     done
-   ''
- 
-+  + lib.optionalString pythonSupport ''
-+    patchShebangs $out/share/git/contrib/fast-import/import-zips.py
-+  ''
-+
-   + (
-     if svnSupport then
-       ''
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563193
+base-commit: 79cf54e4f8fc0969e9fda0338389b9d78f36776b
