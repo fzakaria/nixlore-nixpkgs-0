@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: `firefox --new-instance` fails
-Date: Mon, 14 Sep 2026 00:51:44 +0000
-Message-ID: <562909.c5657534074@nixpkgs.nixlore.dev>
-In-Reply-To: <562909@nixpkgs.nixlore.dev>
-References: <562909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23: 23.1.0 -> 23.1.2
+Date: Mon, 14 Sep 2026 00:52:33 +0000
+Message-ID: <563016.c5657539212@nixpkgs.nixlore.dev>
+In-Reply-To: <563016@nixpkgs.nixlore.dev>
+References: <563016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562909#issuecomment-5657534074
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563016#issuecomment-5657539212
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot reproduce with `--new-window` either. Tried both Wayland and X11 (just in case it would matter). That `--new-window` doesn't work probably means that your `firefox` call can't communicate to the running instance via dbus. Try: `MOZ_LOG=nsDBusRemoteClient:5 firefox --new-window` and see if it gives more info. (Any dbus related warnings / logs in journal?)
+i forgot, `compiler-rt-no-libc` is also already broken on aarch64-linux. see https://hydra.nixos.org/build/345298051. should be fixed, but not a regression. i think that's where all of the failures i didn't call out in the description came from.
