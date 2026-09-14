@@ -1,15 +1,29 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Qubasa" <Qubasa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jagex-launcher: init at 0.1.8
-Date: Sun, 13 Sep 2026 20:11:09 +0000
-Message-ID: <547255.c5655811278@nixpkgs.nixlore.dev>
-In-Reply-To: <547255@nixpkgs.nixlore.dev>
-References: <547255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] (Draft) NixOS vars
+Date: Mon, 14 Sep 2026 12:19:46 +0000
+Message-ID: <547171.c5663785214@nixpkgs.nixlore.dev>
+In-Reply-To: <547171@nixpkgs.nixlore.dev>
+References: <547171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547255#issuecomment-5655811278
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547171#issuecomment-5663785214
+X-GitHub-Login: Qubasa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is definitely possible to use the Nixpkgs `runelite` package; the main question is figuring out the best "Nixpkgs way" to handle it. I can share this NixOS snippet that another user posted in the official OSRS Discord server, which uses the Nixpkgs version and have some interesting comments: https://gist.github.com/iedame/37504a1a0eef39134702c239d4b53af4
+Currently we cannot detect if a generator without dependents (a root generator) fails regenerating.
+
+To solve this we could instead do:
+
+Before generating, delete the metadata file, after it finished generating update the secret with a meta file containing a transaction ID. 
+
+```
+if secret.meta is None then stale()
+```
+
+- Dependent secrets can detect staleness because they track their parent transaction id in their meta file.
+
+```
+if parent.tid != secret.tid then stale()
+```
