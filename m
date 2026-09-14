@@ -1,19 +1,34 @@
-From: "vdemeester" <vdemeester@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 2.3.4 -> 2.3.5
-Date: Mon, 14 Sep 2026 10:22:56 +0000
-Message-ID: <561965.r5196520121@nixpkgs.nixlore.dev>
-In-Reply-To: <561965@nixpkgs.nixlore.dev>
-References: <561965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] activemq-cpp: init at 3.9.5
+Date: Mon, 14 Sep 2026 10:24:13 +0000
+Message-ID: <561940.rc4004233992@nixpkgs.nixlore.dev>
+In-Reply-To: <561940.patch.e06fdc5854c3@nixpkgs.nixlore.dev>
+References: <561940@nixpkgs.nixlore.dev> <561940.patch.e06fdc5854c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561965#pullrequestreview-5196520121
-X-GitHub-Login: vdemeester
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561940#discussion_r4004233992
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ac/activemq-cpp/package.nix b/pkgs/by-name/ac/activemq-cpp/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    autoconf
+> +    automake
+> +    libtool
+> +    pkg-config
+> +  ];
+> +
 
-@NixOS/nixpkgs-merge-bot merge
+```suggestion
+env = lib.optionalAttrs stdenv.cc.isClang {
+  CFLAGS = "-std=gnu11";
+  CXXFLAGS = "-std=gnu++11";
+};
+```
 
-Reviewed-by: vdemeester <vdemeester@users.noreply.github.com>
+Looks like C11/C++11 is required to build this package. These flags are therefore needed to build it on Darwin with Clang.
