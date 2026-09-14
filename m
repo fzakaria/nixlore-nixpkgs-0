@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.llama-cloud: 2.15.0 -> 2.16.0
-Date: Mon, 14 Sep 2026 21:53:48 +0000
-Message-ID: <563140.r5203292379@nixpkgs.nixlore.dev>
-In-Reply-To: <563140@nixpkgs.nixlore.dev>
-References: <563140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-fast-export: 231118 -> 260405, fix pname
+Date: Mon, 14 Sep 2026 21:53:53 +0000
+Message-ID: <563146.rc4009948734@nixpkgs.nixlore.dev>
+In-Reply-To: <563146.rc4009430987@nixpkgs.nixlore.dev>
+References: <563146@nixpkgs.nixlore.dev> <563146.rc4009430987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563140#pullrequestreview-5203292379
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563146#discussion_r4009948734
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gi/git-fast-export/package.nix b/pkgs/by-name/gi/git-fast-export/package.nix
+> @@ -10,23 +10,16 @@
+> [...]
+> -  version = "231118";
+> +  pname = "git-fast-export";
+> +  version = "260405";
+>  
+>    src = fetchFromGitHub {
+>      owner = "frej";
+>      repo = "fast-export";
+>      rev = "v${finalAttrs.version}";
 
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Thank you, I missed that one! :-D
