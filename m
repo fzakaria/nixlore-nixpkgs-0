@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] turtle-build: 0.4.9 -> 0.5.1
-Date: Mon, 14 Sep 2026 21:00:14 +0000
-Message-ID: <563335.patch.e0e203e09c6e@nixpkgs.nixlore.dev>
-In-Reply-To: <563335@nixpkgs.nixlore.dev>
-References: <563335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] multica-cli: 0.4.39 -> 0.4.43
+Date: Mon, 14 Sep 2026 21:02:13 +0000
+Message-ID: <563326.c5670762065@nixpkgs.nixlore.dev>
+In-Reply-To: <563326@nixpkgs.nixlore.dev>
+References: <563326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563335/commits/e0e203e09c6e73f81364a0629e8611dcd094b025
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563326#issuecomment-5670762065
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/turtle-build/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@AkosSeres wants to merge this PR.
 
-diff --git a/pkgs/by-name/tu/turtle-build/package.nix b/pkgs/by-name/tu/turtle-build/package.nix
-index 03962bdf8073..65ce7f1146a9 100644
---- a/pkgs/by-name/tu/turtle-build/package.nix
-+++ b/pkgs/by-name/tu/turtle-build/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "turtle-build";
--  version = "0.4.9";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "raviqqe";
-     repo = "turtle-build";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-sbYDp4r/M6GvCYEshccJ331mVNeN85wwf9TKHiYFv7I=";
-+    hash = "sha256-0WqFflD6WgCyKREOfAdx+NDrFhQlGMhNmEjf9dBdtNo=";
-   };
- 
--  cargoHash = "sha256-JZU0Xam4NPiOHdXDtJsTBjOQnaDWReSZMD33sQxeUzQ=";
-+  cargoHash = "sha256-DCZZHkg+mk10aGpgz/XvE1hyl+qDR2KELqxxjVeP0ps=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AkosSeres is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AkosSeres is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
