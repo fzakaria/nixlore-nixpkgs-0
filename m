@@ -1,100 +1,30 @@
-From: "h7x4" <h7x4@nani.wtf>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/autofs: init
-Date: Mon, 14 Sep 2026 07:18:12 +0000
-Message-ID: <563118.patch.930a1eae22c3@nixpkgs.nixlore.dev>
-In-Reply-To: <563118@nixpkgs.nixlore.dev>
-References: <563118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proxyauth: 1.2.0 -> 1.2.7
+Date: Mon, 14 Sep 2026 07:18:58 +0000
+Message-ID: <563116.c5660432278@nixpkgs.nixlore.dev>
+In-Reply-To: <563116@nixpkgs.nixlore.dev>
+References: <563116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563118/commits/930a1eae22c3c67d181fc1dbfce99d9138633b15
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563116#issuecomment-5660432278
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix           |  1 +
- nixos/tests/autofs.nix              | 40 +++++++++++++++++++++++++++++
- pkgs/by-name/au/autofs5/package.nix |  3 +++
- 3 files changed, 44 insertions(+)
- create mode 100644 nixos/tests/autofs.nix
+@liberodark wants to merge this PR.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f62042715f11..64c660c514bd 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -305,6 +305,7 @@ in
-   authelia = runTest ./authelia.nix;
-   auto-cpufreq = runTest ./auto-cpufreq.nix;
-   autobrr = runTest ./autobrr.nix;
-+  autofs = runTest ./autofs.nix;
-   autopush-rs = runTest ./autopush-rs.nix;
-   autosuspend = runTest ./autosuspend.nix;
-   avahi = runTest {
-diff --git a/nixos/tests/autofs.nix b/nixos/tests/autofs.nix
-new file mode 100644
-index 000000000000..2c6af12a15d0
---- /dev/null
-+++ b/nixos/tests/autofs.nix
-@@ -0,0 +1,40 @@
-+{ lib, pkgs, ... }:
-+let
-+  sourceDir = "/srv/autofs-source";
-+  mountBase = "/auto";
-+  mountName = "share";
-+  fileName = "hello.txt";
-+  fileContent = "Hello from autofs test!";
-+in
-+{
-+  name = "autofs";
-+  meta.maintainers = [ lib.maintainers.h7x4 ];
-+
-+  nodes.machine = {
-+    systemd.tmpfiles.settings."10-autofs-test" = {
-+      ${sourceDir}.d.mode = "0755";
-+      "${sourceDir}/${fileName}".f = {
-+        mode = "0644";
-+        argument = fileContent;
-+      };
-+    };
-+
-+    services.autofs = {
-+      enable = true;
-+      debug = true;
-+      autoMaster = ''
-+        ${mountBase} file:${pkgs.writeText "auto.share" ''
-+          ${mountName} -fstype=bind :${sourceDir}
-+        ''}
-+      '';
-+    };
-+  };
-+
-+  testScript = ''
-+    machine.wait_for_unit("autofs.service")
-+    assert "${fileContent}" in machine.succeed("cat ${mountBase}/${mountName}/${fileName}")
-+    machine.wait_until_succeeds(
-+        "journalctl --grep 'mounted ${sourceDir} type bind on ${mountBase}/${mountName}'"
-+    )
-+  '';
-+}
-diff --git a/pkgs/by-name/au/autofs5/package.nix b/pkgs/by-name/au/autofs5/package.nix
-index c5d115d83185..265f38a68b17 100644
---- a/pkgs/by-name/au/autofs5/package.nix
-+++ b/pkgs/by-name/au/autofs5/package.nix
-@@ -21,6 +21,7 @@
-   pkgconf,
-   fetchpatch,
-   libnsl,
-+  nixosTests,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -92,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
-     libnsl.dev
-   ];
- 
-+  passthru.tests.nixos = nixosTests.autofs;
-+
-   meta = {
-     description = "Kernel-based automounter";
-     mainProgram = "automount";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: liberodark is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: liberodark is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
