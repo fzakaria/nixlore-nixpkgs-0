@@ -1,17 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nordvpn: add novalkun as maintainer
-Date: Mon, 14 Sep 2026 18:39:09 +0000
-Message-ID: <562592.r5201471277@nixpkgs.nixlore.dev>
-In-Reply-To: <562592@nixpkgs.nixlore.dev>
-References: <562592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] joplin-desktop: 3.6.16 -> 3.7.18
+Date: Mon, 14 Sep 2026 18:43:22 +0000
+Message-ID: <562806.r5201509328@nixpkgs.nixlore.dev>
+In-Reply-To: <562806@nixpkgs.nixlore.dev>
+References: <562806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562592#pullrequestreview-5201471277
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562806#pullrequestreview-5201509328
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: h7x4 <h7x4@users.noreply.github.com>
+Reviewed-by: yajo <yajo@users.noreply.github.com>
