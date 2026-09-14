@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3pystatus: 3.35-unstable-2026-04-21 -> 3.35-unstable-2026-09-14
-Date: Mon, 14 Sep 2026 21:30:49 +0000
-Message-ID: <563206.merged.1789421449@nixpkgs.nixlore.dev>
-In-Reply-To: <563206@nixpkgs.nixlore.dev>
-References: <563206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smpeg2: fix unstable version scheme
+Date: Mon, 14 Sep 2026 21:31:35 +0000
+Message-ID: <563215.r5203114505@nixpkgs.nixlore.dev>
+In-Reply-To: <563215@nixpkgs.nixlore.dev>
+References: <563215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563206
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563215#pullrequestreview-5203114505
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8de22e06c7db7a2423c4ceb794dad869c3d1986.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
