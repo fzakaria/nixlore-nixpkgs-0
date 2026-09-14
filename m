@@ -1,49 +1,100 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tests/autofs: init
-Date: Mon, 14 Sep 2026 07:18:11 +0000
-Message-ID: <563118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tests/autofs: init
+Date: Mon, 14 Sep 2026 07:18:12 +0000
+Message-ID: <563118.patch.930a1eae22c3@nixpkgs.nixlore.dev>
+In-Reply-To: <563118@nixpkgs.nixlore.dev>
+References: <563118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563118/commits/930a1eae22c3c67d181fc1dbfce99d9138633b15
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds a nixos test for autofs ensuring that the module evals, the config gets picked up correctly, and that the autofs service has the correct permissions to create arbitrary dirs and bindmount there.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [X] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563118
-base-commit: 86bd48e66fa67a31bbc7136e704f2d8d128b7e94
+ nixos/tests/all-tests.nix           |  1 +
+ nixos/tests/autofs.nix              | 40 +++++++++++++++++++++++++++++
+ pkgs/by-name/au/autofs5/package.nix |  3 +++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 nixos/tests/autofs.nix
+
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f62042715f11..64c660c514bd 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -305,6 +305,7 @@ in
+   authelia = runTest ./authelia.nix;
+   auto-cpufreq = runTest ./auto-cpufreq.nix;
+   autobrr = runTest ./autobrr.nix;
++  autofs = runTest ./autofs.nix;
+   autopush-rs = runTest ./autopush-rs.nix;
+   autosuspend = runTest ./autosuspend.nix;
+   avahi = runTest {
+diff --git a/nixos/tests/autofs.nix b/nixos/tests/autofs.nix
+new file mode 100644
+index 000000000000..2c6af12a15d0
+--- /dev/null
++++ b/nixos/tests/autofs.nix
+@@ -0,0 +1,40 @@
++{ lib, pkgs, ... }:
++let
++  sourceDir = "/srv/autofs-source";
++  mountBase = "/auto";
++  mountName = "share";
++  fileName = "hello.txt";
++  fileContent = "Hello from autofs test!";
++in
++{
++  name = "autofs";
++  meta.maintainers = [ lib.maintainers.h7x4 ];
++
++  nodes.machine = {
++    systemd.tmpfiles.settings."10-autofs-test" = {
++      ${sourceDir}.d.mode = "0755";
++      "${sourceDir}/${fileName}".f = {
++        mode = "0644";
++        argument = fileContent;
++      };
++    };
++
++    services.autofs = {
++      enable = true;
++      debug = true;
++      autoMaster = ''
++        ${mountBase} file:${pkgs.writeText "auto.share" ''
++          ${mountName} -fstype=bind :${sourceDir}
++        ''}
++      '';
++    };
++  };
++
++  testScript = ''
++    machine.wait_for_unit("autofs.service")
++    assert "${fileContent}" in machine.succeed("cat ${mountBase}/${mountName}/${fileName}")
++    machine.wait_until_succeeds(
++        "journalctl --grep 'mounted ${sourceDir} type bind on ${mountBase}/${mountName}'"
++    )
++  '';
++}
+diff --git a/pkgs/by-name/au/autofs5/package.nix b/pkgs/by-name/au/autofs5/package.nix
+index c5d115d83185..265f38a68b17 100644
+--- a/pkgs/by-name/au/autofs5/package.nix
++++ b/pkgs/by-name/au/autofs5/package.nix
+@@ -21,6 +21,7 @@
+   pkgconf,
+   fetchpatch,
+   libnsl,
++  nixosTests,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -92,6 +93,8 @@ stdenv.mkDerivation (finalAttrs: {
+     libnsl.dev
+   ];
+ 
++  passthru.tests.nixos = nixosTests.autofs;
++
+   meta = {
+     description = "Kernel-based automounter";
+     mainProgram = "automount";
