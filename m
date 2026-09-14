@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper-desktop: 2.8.0 -> 2.9.1
-Date: Sun, 13 Sep 2026 22:51:58 +0000
-Message-ID: <558248.merged.1789339918@nixpkgs.nixlore.dev>
-In-Reply-To: <558248@nixpkgs.nixlore.dev>
-References: <558248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-26.05] llvmPackages_23: 23.1.0-rc1 -> 23.1.0
+Date: Mon, 14 Sep 2026 00:10:29 +0000
+Message-ID: <558187.merged.1789344629@nixpkgs.nixlore.dev>
+In-Reply-To: <558187@nixpkgs.nixlore.dev>
+References: <558187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558248
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558187
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b132e59c91b55827a6b614feabb85d2faace0e1c.
+Merged into release-26.05 as c3eea5b2156db11c7eeeada3dc737711255b253e.
