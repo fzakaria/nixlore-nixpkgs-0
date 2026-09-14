@@ -1,47 +1,37 @@
-From: "Justin Chen" <42143810+StarryReverie@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lx-music-desktop: 2.12.4 -> 2.12.5
-Date: Mon, 14 Sep 2026 02:32:05 +0000
-Message-ID: <563070.patch.eaaa676dabfc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: 2.12.4 -> 2.12.5
+Date: Mon, 14 Sep 2026 02:41:44 +0000
+Message-ID: <563070.c5658259413@nixpkgs.nixlore.dev>
 In-Reply-To: <563070@nixpkgs.nixlore.dev>
 References: <563070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563070/commits/eaaa676dabfcf2289683a0a6633b923d99c7f2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563070#issuecomment-5658259413
 X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lx-music-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/lx/lx-music-desktop/package.nix b/pkgs/by-name/lx/lx-music-desktop/package.nix
-index ea815bf09474..3b568ffeefa0 100644
---- a/pkgs/by-name/lx/lx-music-desktop/package.nix
-+++ b/pkgs/by-name/lx/lx-music-desktop/package.nix
-@@ -19,13 +19,13 @@ let
- in
- buildNpmPackage (finalAttrs: {
-   pname = "lx-music-desktop";
--  version = "2.12.4";
-+  version = "2.12.5";
- 
-   src = fetchFromGitHub {
-     owner = "lyswhut";
-     repo = "lx-music-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sjdWDpObF+AxPLommw1biJU8OgTALYLEjJDV2yBiCPg=";
-+    hash = "sha256-CWF3rHCKjuJ8bjmzxLtAuKIMufnr468BYB6JzCgWI9o=";
-   };
- 
-   desktopItems = [
-@@ -63,7 +63,7 @@ buildNpmPackage (finalAttrs: {
-     copyDesktopItems
-   ];
- 
--  npmDepsHash = "sha256-A7tR1mZ9TlGj+srPb6ZrJcCPbafT4e51XDexE76jPXc=";
-+  npmDepsHash = "sha256-k6XfNTHyZXXoCJR6oHQEZ5gDMQwl5OIW4Bgc+SJ/TKU=";
- 
-   makeCacheWritable = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 563070`
+Commit: [`eaaa676dabfcf2289683a0a6633b923d99c7f2c5`](https://github.com/NixOS/nixpkgs/commit/eaaa676dabfcf2289683a0a6633b923d99c7f2c5) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eaaa676dabfcf2289683a0a6633b923d99c7f2c5..pull/563070/head))
+Merge: [`86c0aa7d2a841440fba5e2f84657455de6ab75dd`](https://github.com/NixOS/nixpkgs/commit/86c0aa7d2a841440fba5e2f84657455de6ab75dd)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/34799620913/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lx-music-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lx-music-desktop
