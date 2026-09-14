@@ -1,48 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deb: mark as broken on darwin
-Date: Mon, 14 Sep 2026 12:14:36 +0000
-Message-ID: <563191.patch.a46371bc53fc@nixpkgs.nixlore.dev>
-In-Reply-To: <563191@nixpkgs.nixlore.dev>
-References: <563191@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] git: fix interpreter paths in contrib scripts
+Date: Mon, 14 Sep 2026 12:14:55 +0000
+Message-ID: <563192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563191/commits/a46371bc53fca6d27f2bc7bc16680a6082cbe560
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-deb/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Bot-based backport to `staging-26.05`, triggered by a label in #553198.
 
-diff --git a/pkgs/by-name/ca/cargo-deb/package.nix b/pkgs/by-name/ca/cargo-deb/package.nix
-index 1c6f3ec8d6d3..51ae22d88bcf 100644
---- a/pkgs/by-name/ca/cargo-deb/package.nix
-+++ b/pkgs/by-name/ca/cargo-deb/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   makeWrapper,
-   dpkg,
-+  stdenv, # for meta.broken
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -13,7 +14,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "kornelski";
-     repo = "cargo-deb";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-KiWQq2WEAoSTuMWRi2dSWiH7yq4R80zSK6pTh0jiE/M=";
-   };
- 
-@@ -48,6 +49,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   '';
- 
-   meta = {
-+    # last successful hydra build on darwin was in 2025
-+    broken = stdenv.hostPlatform.isDarwin;
-     description = "Cargo subcommand that generates Debian packages from information in Cargo.toml";
-     mainProgram = "cargo-deb";
-     homepage = "https://github.com/kornelski/cargo-deb";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563192
+base-commit: a3580c80e122a28ad288846683d81a85a6b66242
