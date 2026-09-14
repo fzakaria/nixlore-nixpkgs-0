@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adhammer: 1.4.10 -> 1.5.1
+Subject: Re: [PATCH 0/1] corrode-scanner: 0.5.1 -> 0.5.2
 Date: Mon, 14 Sep 2026 22:06:10 +0000
-Message-ID: <563318.merged.1789423570@nixpkgs.nixlore.dev>
-In-Reply-To: <563318@nixpkgs.nixlore.dev>
-References: <563318@nixpkgs.nixlore.dev>
+Message-ID: <563342.merged.1789423570@nixpkgs.nixlore.dev>
+In-Reply-To: <563342@nixpkgs.nixlore.dev>
+References: <563342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563342
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0321d9cd8efec3215e97495d224c4dc0e4c0c6d.
+Merged into master as 422ba062c625ac0b99b066e6eb655adcf8165f0e.
