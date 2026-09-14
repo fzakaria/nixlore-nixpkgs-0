@@ -1,47 +1,30 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_zen: 7.2.4 -> 7.2.6
-Date: Mon, 14 Sep 2026 20:52:47 +0000
-Message-ID: <563331.patch.ca8431cd480c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_zen: add eljamm as maintainer
+Date: Mon, 14 Sep 2026 20:52:48 +0000
+Message-ID: <563331.patch.026769825496@nixpkgs.nixlore.dev>
 In-Reply-To: <563331@nixpkgs.nixlore.dev>
 References: <563331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563331/commits/ca8431cd480c3b1bbf929e96913f5c3ae6222b45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563331/commits/02676982549608b0cd8b4157b40444de3cb38bd2
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/zen-kernels.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 97936934c1be..5297fa21ee7c 100644
+index 5297fa21ee7c..f9a338dc45be 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -12,13 +12,13 @@ let
-   # override options if they need using lib.mkForce (that has 50 priority)
-   mkKernelOverride = lib.mkOverride 90;
- 
--  suffix = "zen2";
-+  suffix = "zen1";
- in
- 
- buildLinux (
-   args
-   // rec {
--    version = "7.2.4";
-+    version = "7.2.6";
-     pname = "linux-zen";
-     modDirVersion = lib.versions.pad 3 "${version}-${suffix}";
-     isZen = true;
-@@ -27,7 +27,7 @@ buildLinux (
-       owner = "zen-kernel";
-       repo = "zen-kernel";
-       rev = "v${version}-${suffix}";
--      sha256 = "1n8597gzym8fm9d18k4wczmngjg9id7dqgi8y8ak53iy6q0pwlsv";
-+      sha256 = "1kfd4rlzwniq87lkk4dl4bvx4dq0wfxpr6fqaz2aqkyl1wncmgmn";
-     };
- 
-     # This is based on the following source:
+@@ -91,6 +91,7 @@ buildLinux (
+         thiagokokada
+         jerrysm64
+         axertheaxe
++        eljamm
+       ];
+       teams = [ ];
+       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads.";
