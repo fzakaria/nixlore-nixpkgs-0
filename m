@@ -1,48 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: fix build
-Date: Mon, 14 Sep 2026 09:33:33 +0000
-Message-ID: <563137.c5661935820@nixpkgs.nixlore.dev>
-In-Reply-To: <563137@nixpkgs.nixlore.dev>
-References: <563137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostfolio: 3.65.0 -> 3.69.0
+Date: Mon, 14 Sep 2026 09:37:29 +0000
+Message-ID: <563145.c5661981489@nixpkgs.nixlore.dev>
+In-Reply-To: <563145@nixpkgs.nixlore.dev>
+References: <563145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563137#issuecomment-5661935820
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563145#issuecomment-5661981489
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@Moraxyc wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Moraxyc is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Moraxyc is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 563137`
-Commit: [`66bd94b2df914ee7b5640c3271d66d6e90f2ef5c`](https://github.com/NixOS/nixpkgs/commit/66bd94b2df914ee7b5640c3271d66d6e90f2ef5c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/66bd94b2df914ee7b5640c3271d66d6e90f2ef5c..pull/563137/head))
-Merge: [`2d745cba2f49ed9b19b15faded02990dbec119e8`](https://github.com/NixOS/nixpkgs/commit/2d745cba2f49ed9b19b15faded02990dbec119e8)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34826288998/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-semver-checks
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-semver-checks
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cargo-semver-checks
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
