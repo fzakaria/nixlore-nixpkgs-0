@@ -1,15 +1,15 @@
-From: "max06" <max06@users.noreply.github.com>
+From: "ShowhyT" <ShowhyT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 8.2.4133.47 -> 8.2.4133.52
-Date: Mon, 14 Sep 2026 10:17:20 +0000
-Message-ID: <563050.c5662438455@nixpkgs.nixlore.dev>
-In-Reply-To: <563050@nixpkgs.nixlore.dev>
-References: <563050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] sngrep: fix CVE-2026-90558
+Date: Mon, 14 Sep 2026 10:20:46 +0000
+Message-ID: <563008.c5662475706@nixpkgs.nixlore.dev>
+In-Reply-To: <563008@nixpkgs.nixlore.dev>
+References: <563008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563050#issuecomment-5662438455
-X-GitHub-Login: max06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563008#issuecomment-5662475706
+X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Will be closed in favor of #563160
