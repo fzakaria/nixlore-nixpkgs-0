@@ -1,12 +1,12 @@
 From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitify: 7.7.0 -> 7.8.0
-Date: Mon, 14 Sep 2026 08:30:24 +0000
-Message-ID: <563099.r5195507922@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 08:30:30 +0000
+Message-ID: <563099.r5195508983@nixpkgs.nixlore.dev>
 In-Reply-To: <563099@nixpkgs.nixlore.dev>
 References: <563099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563099#pullrequestreview-5195507922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563099#pullrequestreview-5195508983
 X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
