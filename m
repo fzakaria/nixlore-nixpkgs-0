@@ -1,30 +1,35 @@
-From: "David McFarland" <corngood@gmail.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nexusmods-app: stop infinite recursion in tests
-Date: Mon, 14 Sep 2026 17:00:05 +0000
-Message-ID: <563274.patch.6e007033d88a@nixpkgs.nixlore.dev>
-In-Reply-To: <563274@nixpkgs.nixlore.dev>
-References: <563274@nixpkgs.nixlore.dev>
+Subject: Re: opencode: server error after sending prompt
+Date: Mon, 14 Sep 2026 17:02:14 +0000
+Message-ID: <563241.c5667670049@nixpkgs.nixlore.dev>
+In-Reply-To: <563241@nixpkgs.nixlore.dev>
+References: <563241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563274/commits/6e007033d88a8123643bf0b74dd25fafeb80fe4a
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563241#issuecomment-5667670049
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nexusmods-app/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+GPT-5.6-Sol led me to test disabling minification and/or splitting. Disabling the latter seems to fix it.
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 62f7b4fce9e4..a5a76dee9e55 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -188,6 +188,7 @@ buildDotnetModule (finalAttrs: {
-     app = finalAttrs.finalPackage.overrideAttrs {
-       pname = "${finalAttrs.pname}-tested";
-       doCheck = true;
-+      passthru.tests = { };
-     };
-   };
- 
+```diff
+diff --git i/pkgs/by-name/op/opencode/package.nix w/pkgs/by-name/op/opencode/package.nix
+index 316bd5233cbb..6f94dd5095b5 100644
+--- i/pkgs/by-name/op/opencode/package.nix
++++ w/pkgs/by-name/op/opencode/package.nix
+@@ -110,6 +110,10 @@ stdenv.mkDerivation (finalAttrs: {
+         --replace-fail \
+         'if (item.os === process.platform && item.arch === process.arch && !item.abi)' \
+         'if (false)'
++
++      # fix for bun 1.4.x
++      substituteInPlace packages/opencode/script/build.ts \
++        --replace-fail 'splitting: true,' 'splitting: false,'
+     '';
+
+   nativeBuildInputs = [
+```
+
+I did first try regenerating the node_modules hash. It doesn't seem to be necessary, but I thought it a sign that it did change.
