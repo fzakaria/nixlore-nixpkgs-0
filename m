@@ -1,24 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] lix: use `mesonCheckPhase` for `installCheckPhase`
-Date: Mon, 14 Sep 2026 01:27:46 +0000
-Message-ID: <563056@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lix: use `mesonCheckPhase` for `installCheckPhase`
+Date: Mon, 14 Sep 2026 01:27:47 +0000
+Message-ID: <563056.patch.18754eab4d86@nixpkgs.nixlore.dev>
+In-Reply-To: <563056@nixpkgs.nixlore.dev>
+References: <563056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563056/commits/18754eab4d8634ef74f42ff458ce5b31260378ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #538275.
+This gets us `--print-errorlogs` and `--timeout-multiplier=0` for free.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Port of upstream [0] and [1].
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
+[0]: https://git.lix.systems/lix-project/lix/commit/e6da29ad6b6d15b67fdd6f862f2a939a4542ee7b
+[1]: https://git.lix.systems/lix-project/lix/commit/52872026fb77054c51a9b79c6ae93a17ecec8d89
 
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Co-authored-by: Emily <hello@emily.moe>
+(cherry picked from commit 22b5de3bae52972d456a71fd5a10b0094ad34604)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563056
-base-commit: c3eea5b2156db11c7eeeada3dc737711255b253e
+ pkgs/tools/package-management/lix/common-lix.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index fdd550e8c8d1..69df8f410298 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -482,8 +482,13 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installCheckPhase = ''
+     runHook preInstallCheck
+-    flagsArray=($mesonInstallCheckFlags "''${mesonInstallCheckFlagsArray[@]}")
+-    meson test --no-rebuild "''${flagsArray[@]}"
++
++    (
++      unset -v preCheck preCheckHooks postCheck postCheckHooks
++      mesonCheckFlags=("''${mesonInstallCheckFlags[@]}")
++      mesonCheckPhase
++    )
++
+     runHook postInstallCheck
+   '';
+   hardeningDisable = [
