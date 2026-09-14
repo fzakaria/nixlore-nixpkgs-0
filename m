@@ -1,16 +1,15 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Update to wxwidgets_3_3
-Date: Mon, 14 Sep 2026 21:23:40 +0000
-Message-ID: <560801.c5671003261@nixpkgs.nixlore.dev>
-In-Reply-To: <560801@nixpkgs.nixlore.dev>
-References: <560801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/github-teams.json: Automated sync
+Date: Mon, 14 Sep 2026 21:59:49 +0000
+Message-ID: <561003.merged.1789423189@nixpkgs.nixlore.dev>
+In-Reply-To: <561003@nixpkgs.nixlore.dev>
+References: <561003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560801#issuecomment-5671003261
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561003
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested this, this is sadly insufficient:
-> The wxPython library was compiled against wxWidgets 3.2.11 but KiCad is using 3.3.3.  Python plugins will not be available.
+Merged into master as abb8484b169d9ed6751100847640e27b5403b3d5.
