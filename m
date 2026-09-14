@@ -1,15 +1,24 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] electrum: 4.8.1 -> 4.8.2
-Date: Mon, 14 Sep 2026 06:45:06 +0000
-Message-ID: <563093.merged.1789368306@nixpkgs.nixlore.dev>
-In-Reply-To: <563093@nixpkgs.nixlore.dev>
-References: <563093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] electrum: 4.8.1 -> 4.8.2
+Date: Mon, 14 Sep 2026 06:46:27 +0000
+Message-ID: <563111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563093
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563111
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c083add02f046cb5990140ef85a7690a5f64fe5.
+Bot-based backport to `release-26.05`, triggered by a label in #563093.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563111
+base-commit: 1b270e0ac0aefd0e39d81acd4fefc53caad26afa
