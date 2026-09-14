@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "imnotpoz" <imnotpoz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc: collapse contributing tombstones
-Date: Mon, 14 Sep 2026 18:00:25 +0000
-Message-ID: <562953.merged.1789408825@nixpkgs.nixlore.dev>
-In-Reply-To: <562953@nixpkgs.nixlore.dev>
-References: <562953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: allow using dotnet from environment
+Date: Mon, 14 Sep 2026 18:01:21 +0000
+Message-ID: <563053.c5668400494@nixpkgs.nixlore.dev>
+In-Reply-To: <563053@nixpkgs.nixlore.dev>
+References: <563053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562953
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#issuecomment-5668400494
+X-GitHub-Login: imnotpoz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f0f5d9a8813a5aa6e2ebbc85713a70fa291d879.
+rhythia's UI and audio now works with a simple patch changing a few things, gameplay still broken but this confirms that those changes helped get it working on `aarch64-linux`
