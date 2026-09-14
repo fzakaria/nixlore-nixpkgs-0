@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gbr-ufs" <gbr-ufs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dblab: 0.49.0 -> 0.50.0
-Date: Mon, 14 Sep 2026 00:20:26 +0000
-Message-ID: <563048.patch.2bc0f72e5b83@nixpkgs.nixlore.dev>
-In-Reply-To: <563048@nixpkgs.nixlore.dev>
-References: <563048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zotero: 10.0.1 -> 10.0.2
+Date: Mon, 14 Sep 2026 00:20:58 +0000
+Message-ID: <562964.c5657342759@nixpkgs.nixlore.dev>
+In-Reply-To: <562964@nixpkgs.nixlore.dev>
+References: <562964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563048/commits/2bc0f72e5b83307bc1ceeac65d8d6a76f9d66b06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562964#issuecomment-5657342759
+X-GitHub-Login: gbr-ufs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dblab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/db/dblab/package.nix b/pkgs/by-name/db/dblab/package.nix
-index cf3366e6ed15..d19807712541 100644
---- a/pkgs/by-name/db/dblab/package.nix
-+++ b/pkgs/by-name/db/dblab/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "dblab";
--  version = "0.49.0";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "danvergara";
-     repo = "dblab";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3dZCKF8hwFDQHOA2zMzPdMsbk5KCq9JbV2TTqge9NxI=";
-+    hash = "sha256-cOUWl7ZWQ7iuOg3+eyKGq2jl6BVLlRmnMrftcY6H05E=";
-   };
- 
-   vendorHash = "sha256-nFgwoX2GxjRdqXcocTvz7L0NA+kN1+67uTpler8di/E=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562964`
+Commit: `363fdbe57ed052c76e816e6270206b0cb348e53a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zotero
