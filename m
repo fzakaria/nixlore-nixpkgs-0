@@ -1,78 +1,62 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] emacs: set with-packages-unwrapped-emacs-program at build time
-Date: Mon, 14 Sep 2026 11:26:13 +0000
-Message-ID: <563175.patch.19082cece5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] emacs: rename restore-load-path of wrapper site-start.el
+Date: Mon, 14 Sep 2026 11:26:14 +0000
+Message-ID: <563175.patch.43ea13a9e5f0@nixpkgs.nixlore.dev>
 In-Reply-To: <563175@nixpkgs.nixlore.dev>
 References: <563175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175/commits/19082cece5d8b57b688be107300a2391cd18c4c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175/commits/43ea13a9e5f08af5aa1436f8d017af9302c93373
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This way, the non-batch Emacs can also get a correct value of this
-variable.
+It actually works for all PATH-like variables, not just EMACSLOADPATH
+and EMACSNATIVELOADPATH.  So we give it a more general name.
 ---
- .../editors/emacs/build-support/tests/with-packages.el    | 8 +++-----
- .../editors/emacs/build-support/tests/with-packages.nix   | 6 ++++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ .../editors/emacs/build-support/wrapper.nix   | 27 +++++++++----------
+ 1 file changed, 12 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/build-support/tests/with-packages.el b/pkgs/applications/editors/emacs/build-support/tests/with-packages.el
-index 7b61d22692e2..2ed718875f41 100644
---- a/pkgs/applications/editors/emacs/build-support/tests/with-packages.el
-+++ b/pkgs/applications/editors/emacs/build-support/tests/with-packages.el
-@@ -58,9 +58,9 @@ EMACS-PROGRAM specifies the subprocess Emacs to start."
-                      "--eval" (format "(prin1 %S)" form))
-     (`(,result) (read result))))
+diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
+index ff31835edc9c..ca46c95623b3 100644
+--- a/pkgs/applications/editors/emacs/build-support/wrapper.nix
++++ b/pkgs/applications/editors/emacs/build-support/wrapper.nix
+@@ -163,25 +163,22 @@ let
+           (add-to-list 'treesit-extra-load-path "$out/lib/")
+         ''}
  
--(defvar with-packages-unwrapped-emacs-program nil
--  "Absoluate file of an unwrapped Emacs binary.
--Set this variable before running related tests.")
-+(defconst with-packages-unwrapped-emacs-program
-+  "@unwrappedEmacs@"
-+  "Absoluate file of an unwrapped Emacs binary.")
+-        ;; Remove wrapper-added dir from EMACSLOADPATH so it's not propagated
+-        ;; to any other Emacsen that might be started as subprocesses.
+-        ;; Also do it for EMACSNATIVELOADPATH, which probably unnecessary.
+-        (let ((restore-load-path
+-               (lambda (load-path-env-var wrapper-dir-env-var)
++        ;; Remove wrapper-added dir from PATH-like environment variable
++        ;; so that the wrapper-added dir is not propagated to subprocesses.
++        (let ((restore-path
++               (lambda (path-env-var wrapper-dir-env-var)
+                  (when-let* ((wrapper-dir (getenv wrapper-dir-env-var)))
+                    (setenv wrapper-dir-env-var nil)
+-                   (when-let* ((env-load-path (getenv load-path-env-var)))
+-                     (let* ((env-load-path-list (split-string env-load-path
+-                                                              path-separator))
+-                            (restored-env-load-path-list (remove wrapper-dir
+-                                                                 env-load-path-list)))
+-                       (setenv load-path-env-var
+-                               (when restored-env-load-path-list
+-                                 (string-join restored-env-load-path-list
++                   (when-let* ((env-path (getenv path-env-var)))
++                     (let* ((env-path-list (split-string env-path path-separator))
++                            (restored-env-path-list (remove wrapper-dir env-path-list)))
++                       (setenv path-env-var
++                               (when restored-env-path-list
++                                 (string-join restored-env-path-list
+                                               path-separator)))))))))
+-          (funcall restore-load-path
++          (funcall restore-path
+                    "EMACSLOADPATH" "emacsWithPackages_siteLisp")
+-          (funcall restore-load-path
++          (funcall restore-path
+                    "EMACSNATIVELOADPATH" "emacsWithPackages_siteLispNative"))
  
- ;;;; Tests that can be run in a batch Emacs
- 
-@@ -69,7 +69,6 @@ Set this variable before running related tests.")
-   (should (package-installed-p 'flx-ido))
-   ;; Test 23d4bfb6661ca57a9e331a2cf4184232d38ac38b.
-   (ert-info ("unwrapped subprocess Emacs does not have requested packages installed")
--    (should (file-name-absolute-p with-packages-unwrapped-emacs-program))
-     (should-not (with-packages-eval-in-sub-emacs '(package-installed-p 'dash)
-                                                  with-packages-unwrapped-emacs-program))
-     (should-not (with-packages-eval-in-sub-emacs '(package-installed-p 'flx-ido)
-@@ -155,7 +154,6 @@ Set this variable before running related tests.")
-     (should (equal (file-truename (executable-find "emacs"))
-                    (concat invocation-directory invocation-name))))
-   (ert-info ("unwrapped subprocess Emacs has correct invocation-name and -directory")
--    (should (file-name-absolute-p with-packages-unwrapped-emacs-program))
-     (should
-      (equal with-packages-unwrapped-emacs-program
-             (with-packages-eval-in-sub-emacs '(concat invocation-directory invocation-name)
-diff --git a/pkgs/applications/editors/emacs/build-support/tests/with-packages.nix b/pkgs/applications/editors/emacs/build-support/tests/with-packages.nix
-index 5125cce2e5b8..16d1f95fa583 100644
---- a/pkgs/applications/editors/emacs/build-support/tests/with-packages.nix
-+++ b/pkgs/applications/editors/emacs/build-support/tests/with-packages.nix
-@@ -20,7 +20,10 @@ let
-           pname = "with-packages";
-           src = replaceVarsWith {
-             src = ./with-packages.el;
--            replacements = { inherit (builtins) storeDir; };
-+            replacements = {
-+              inherit (builtins) storeDir;
-+              unwrappedEmacs = lib.getExe emacs;
-+            };
- 
-             # generate a file in a store path dir
-             #   /nix/store/hash-with-packages.el/with-packages.el
-@@ -55,7 +58,6 @@ let
- 
-       emacs --batch --load=with-packages \
-         --eval="(setq with-packages-non-batch-emacs-socket \"$nonBatchEmacsSocket\")" \
--        --eval='(setq with-packages-unwrapped-emacs-program "${lib.getExe emacs}")' \
-         --funcall=ert-run-tests-batch-and-exit
-     '';
-   };
+         (let ((set-from-env (lambda (symbol env-var &optional modify)
