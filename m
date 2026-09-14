@@ -1,42 +1,40 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] libheif: 1.23.3 -> 1.23.4
-Date: Mon, 14 Sep 2026 05:08:03 +0000
-Message-ID: <563094.patch.f3bf424d8a6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] xz: 5.8.3 -> 5.8.4
+Date: Mon, 14 Sep 2026 05:08:04 +0000
+Message-ID: <563094.patch.8ec52e7bd6c3@nixpkgs.nixlore.dev>
 In-Reply-To: <563094@nixpkgs.nixlore.dev>
 References: <563094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/f3bf424d8a6c7070f3a2dff1027248fe7828de85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/8ec52e7bd6c3a65e396668cfbf70e5dd9aaaaa02
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/strukturag/libheif/releases/tag/v1.23.4
-(cherry picked from commit be981eb0186597fd2d52f4d53925439768d8e1fc)
+Changes: https://github.com/tukaani-project/xz/releases/tag/v5.8.4
+(cherry picked from commit 49054352ceaf424a72456dca741b7405c6d7267d)
 ---
- pkgs/by-name/li/libheif/package.nix | 4 ++--
+ pkgs/tools/compression/xz/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
-index edee50ffcab4..e8febed52bae 100644
---- a/pkgs/by-name/li/libheif/package.nix
-+++ b/pkgs/by-name/li/libheif/package.nix
-@@ -24,7 +24,7 @@
+diff --git a/pkgs/tools/compression/xz/default.nix b/pkgs/tools/compression/xz/default.nix
+index d57a98eb4e20..c0f3c823d42d 100644
+--- a/pkgs/tools/compression/xz/default.nix
++++ b/pkgs/tools/compression/xz/default.nix
+@@ -15,13 +15,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libheif";
--  version = "1.23.3";
-+  version = "1.23.4";
+   pname = "xz";
+-  version = "5.8.3";
++  version = "5.8.4";
  
-   outputs = [
-     "bin"
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "strukturag";
-     repo = "libheif";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-cFEEauwgMekd4/xUpyPGqpJh82W4LRyl6PdMvOFWoLA=";
-+    hash = "sha256-bxN3YB/nKjrsHa/dM3sTAnWR+wOHk5a6ku6NF+8moQ0=";
+   src = fetchurl {
+     url =
+       with finalAttrs;
+       "https://github.com/tukaani-project/xz/releases/download/v${version}/xz-${version}.tar.xz";
+-    hash = "sha256-//H/zysNqE0wihTeUToaoj1OmqNGTRfmS5cUv90Lv7Y=";
++    hash = "sha256-TOJAOP1CIeDRO8Gi3npNtW6QuSs791Mh9sFL5z9l3ks=";
    };
  
-   nativeBuildInputs = [
+   strictDeps = true;
