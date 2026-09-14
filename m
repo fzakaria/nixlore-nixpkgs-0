@@ -1,31 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiosmtplib: 5.1.2 -> 5.1.3
-Date: Mon, 14 Sep 2026 00:00:22 +0000
-Message-ID: <563023.c5657203070@nixpkgs.nixlore.dev>
-In-Reply-To: <563023@nixpkgs.nixlore.dev>
-References: <563023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.83 -> 2.0.86
+Date: Mon, 14 Sep 2026 00:01:21 +0000
+Message-ID: <562925.merged.1789344081@nixpkgs.nixlore.dev>
+In-Reply-To: <562925@nixpkgs.nixlore.dev>
+References: <562925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563023#issuecomment-5657203070
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562925
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563023`
-Commit: `f9af9a917a0cf709c4c46a336ae5f515096435be`
-
----
-### `x86_64-linux`
-
-  ✅ 5 packages built:
-
-- python314Packages.aiosmtplib
-- python313Packages.aiosmtplib
-- python313Packages.fastapi-mail
-- python314Packages.fastapi-mail
-- apache-airflow
+Merged into master as 5148f6957fbb8cb6da56ac95d32a93e8128f2d35.
