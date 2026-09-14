@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencode: server error after sending prompt
-Date: Mon, 14 Sep 2026 16:34:13 +0000
-Message-ID: <563241.c5667316794@nixpkgs.nixlore.dev>
-In-Reply-To: <563241@nixpkgs.nixlore.dev>
-References: <563241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-security: 1.6.1 -> 1.6.2
+Date: Mon, 14 Sep 2026 16:37:33 +0000
+Message-ID: <563252.r5200334772@nixpkgs.nixlore.dev>
+In-Reply-To: <563252@nixpkgs.nixlore.dev>
+References: <563252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563241#issuecomment-5667316794
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563252#pullrequestreview-5200334772
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably better to ping the author of the bun upgrade, as they have more context than I. cc @hesprs
+Approved.
+
+Reviewed-by: felbinger <felbinger@users.noreply.github.com>
