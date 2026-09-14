@@ -1,30 +1,17 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linux_zen: add eljamm as maintainer
-Date: Mon, 14 Sep 2026 20:52:48 +0000
-Message-ID: <563331.patch.026769825496@nixpkgs.nixlore.dev>
-In-Reply-To: <563331@nixpkgs.nixlore.dev>
-References: <563331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mendingwall: 0.3.8 -> 0.3.9
+Date: Mon, 14 Sep 2026 20:52:52 +0000
+Message-ID: <563242.r5202785221@nixpkgs.nixlore.dev>
+In-Reply-To: <563242@nixpkgs.nixlore.dev>
+References: <563242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563331/commits/02676982549608b0cd8b4157b40444de3cb38bd2
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563242#pullrequestreview-5202785221
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/zen-kernels.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 5297fa21ee7c..f9a338dc45be 100644
---- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -91,6 +91,7 @@ buildLinux (
-         thiagokokada
-         jerrysm64
-         axertheaxe
-+        eljamm
-       ];
-       teams = [ ];
-       description = "Built using the best configuration and kernel sources for desktop, multimedia, and gaming workloads.";
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
