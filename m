@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onvif-parsers: 2.4.0 -> 2.5.0
-Date: Mon, 14 Sep 2026 20:35:49 +0000
-Message-ID: <563085.r5202634894@nixpkgs.nixlore.dev>
-In-Reply-To: <563085@nixpkgs.nixlore.dev>
-References: <563085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libghostty-vt: 0.1.0-unstable-2026-07-20 -> 0.1.0-unstable-2026-08-06
+Date: Mon, 14 Sep 2026 20:36:35 +0000
+Message-ID: <563205.c5670459070@nixpkgs.nixlore.dev>
+In-Reply-To: <563205@nixpkgs.nixlore.dev>
+References: <563205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563085#pullrequestreview-5202634894
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563205#issuecomment-5670459070
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Rebased to unblock the "prepare" workflow.
