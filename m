@@ -1,53 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] harlequin: 2.13.0 -> 2.14.0
-Date: Mon, 14 Sep 2026 21:48:16 +0000
-Message-ID: <563349@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.rich-click: 1.9.8 -> 1.9.9
+Date: Mon, 14 Sep 2026 21:48:17 +0000
+Message-ID: <563349.patch.29facbb676db@nixpkgs.nixlore.dev>
+In-Reply-To: <563349@nixpkgs.nixlore.dev>
+References: <563349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563349/commits/29facbb676db8415c21a70d5dfbcf9e409d54c47
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/ewels/rich-click/compare/v1.9.8...v1.9.9
 
-## Things done
-
-Diff: https://github.com/tconbeer/harlequin/compare/v2.13.0...v2.14.0
-Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.14.0
-
-cc @pcboy
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/ewels/rich-click/blob/v1.9.9/CHANGELOG.md
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563349
-base-commit: 9e3f3821571e14d40b9d9e60995855f1957b1541
+ .../python-modules/rich-click/default.nix     | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/rich-click/default.nix b/pkgs/development/python-modules/rich-click/default.nix
+index 963fd89bd650..28454499bfe8 100644
+--- a/pkgs/development/python-modules/rich-click/default.nix
++++ b/pkgs/development/python-modules/rich-click/default.nix
+@@ -1,23 +1,31 @@
+ {
+   lib,
+   buildPythonPackage,
+-  click,
+   fetchFromGitHub,
+-  rich,
++
++  # build-system
+   setuptools,
++
++  # dependencies
++  click,
++  rich,
+   typing-extensions,
++
++  # tests
++  versionCheckHook,
+ }:
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "rich-click";
+-  version = "1.9.8";
++  version = "1.9.9";
+   pyproject = true;
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ewels";
+     repo = "rich-click";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FjtwlWYFqI7vQ7JtpCtTIi90mbEkmHSKH8SROy9d+vU=";
++    hash = "sha256-vFwsaqgue5IKBnBeHMa4jXFPqT7kI/WT0NieaAgtUjM=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -28,8 +36,10 @@ buildPythonPackage (finalAttrs: {
+     typing-extensions
+   ];
+ 
+-  # Module has no test
+-  doCheck = false;
++  # No python tests
++  nativeCheckInputs = [
++    versionCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "rich_click" ];
+ 
