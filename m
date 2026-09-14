@@ -1,10 +1,10 @@
 From: "h0nIg" <h0nIg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zlib: CVE-2026-85091
-Date: Mon, 14 Sep 2026 06:46:58 +0000
-Message-ID: <563112@nixpkgs.nixlore.dev>
+Subject: perl: CVE-2026-12087
+Date: Mon, 14 Sep 2026 06:52:18 +0000
+Message-ID: <563113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563113
 X-GitHub-Login: h0nIg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,15 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-CVE-2026-85091
+CVE-2026-12087, it was fixed for 26.11 but not for 26.05 yet: https://github.com/NixOS/nixpkgs/pull/551221
 
 ### Steps to reproduce
 
-version below 1.3.2 and no patch file
+perl version != 5.42.3
 
 ### Expected behaviour
 
-update to recent version or patchfile
+updated version or patchfile
 
 ### Screenshots
 
@@ -42,11 +42,11 @@ _No response_
 
 ### System metadata
 
-n/a
+26.05
 
 ### Notify maintainers
 
-@NixOS/security-review 
+@marcusramberg @stigtsp 
 
 ---
 
@@ -68,4 +68,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563112
+GitHub: https://github.com/NixOS/nixpkgs/issues/563113
