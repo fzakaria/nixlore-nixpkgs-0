@@ -1,15 +1,17 @@
-From: "tnias" <tnias@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.sqlite
-Date: Fri, 11 Sep 2026 20:50:10 +0000
-Message-ID: <495182.closed.1789159810@nixpkgs.nixlore.dev>
-In-Reply-To: <495182@nixpkgs.nixlore.dev>
-References: <495182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/cli: add detachArg to toCommandLineGNU
+Date: Mon, 14 Sep 2026 19:55:56 +0000
+Message-ID: <495240.c5669947958@nixpkgs.nixlore.dev>
+In-Reply-To: <495240@nixpkgs.nixlore.dev>
+References: <495240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/495182
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495240#issuecomment-5669947958
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7566
