@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qt6.wrapQtAppsHook: add GTK3 GSettings schemas
-Date: Mon, 14 Sep 2026 15:14:14 +0000
-Message-ID: <563250.r5199474240@nixpkgs.nixlore.dev>
-In-Reply-To: <563250@nixpkgs.nixlore.dev>
-References: <563250@nixpkgs.nixlore.dev>
+Subject: Re: opencode: server error after sending prompt
+Date: Mon, 14 Sep 2026 15:15:15 +0000
+Message-ID: <563241.c5666236150@nixpkgs.nixlore.dev>
+In-Reply-To: <563241@nixpkgs.nixlore.dev>
+References: <563241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563250#pullrequestreview-5199474240
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563241#issuecomment-5666236150
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 9152 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+~~Maybe related to the transition from the stable channel to the production channel, see https://github.com/NixOS/nixpkgs/pull/558549. Can you confirm that?~~ Probably not related to that. I get the same error when preventing the DB transition with `NIXPKGS_OPENCODE_DISABLE_LEGACY_DB_WORKAROUND=1`.
