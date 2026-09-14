@@ -1,48 +1,53 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Blooym" <Blooym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bicep: 0.39.26 -> 0.47.16
-Date: Mon, 14 Sep 2026 18:12:06 +0000
-Message-ID: <563285.c5668533727@nixpkgs.nixlore.dev>
-In-Reply-To: <563285@nixpkgs.nixlore.dev>
-References: <563285@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Backport_to_Stable:_tutanota-desktop_348.260506.0_=E2=86=92_357?= =?utf-8?q?.260812.1?=
+Date: Mon, 14 Sep 2026 18:12:09 +0000
+Message-ID: <563289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563285#issuecomment-5668533727
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563289
+X-GitHub-Login: Blooym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Package name
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+tutanota-desktop
 
-Command: `nixpkgs-review pr 563285`
-Commit: [`b7cf21daaf2b1a9ccda3d1cb2636309a8f29de44`](https://github.com/NixOS/nixpkgs/commit/b7cf21daaf2b1a9ccda3d1cb2636309a8f29de44) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b7cf21daaf2b1a9ccda3d1cb2636309a8f29de44..pull/563285/head))
-Merge: [`173d015b21e9e7d00a1c07de49881fe1f4ebc0d1`](https://github.com/NixOS/nixpkgs/commit/173d015b21e9e7d00a1c07de49881fe1f4ebc0d1)
+### Version in unstable
 
-Triggered by @JamieMagee (1358764)
-Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/34878304562/attempts/1
+357.260812.1
 
----
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
+### Version in stable
 
-- bicep
-- vscode-extensions.ms-azuretools.vscode-bicep
+348.260506.0
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
+### Reasoning for backport
 
-- bicep
+The package is now seemingly unusable in stable due to being so out of date that the server rejects authentication attempts / syncing.
+
+### Notify maintainers
+
+@s0ssh 
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this backport does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Apr+in%3Atitle+backport).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+port+to+stable%22+).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- bicep
-- vscode-extensions.ms-azuretools.vscode-bicep
+GitHub: https://github.com/NixOS/nixpkgs/issues/563289
