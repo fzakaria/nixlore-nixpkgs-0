@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mendingwall: 0.3.8 -> 0.3.9
-Date: Mon, 14 Sep 2026 20:52:52 +0000
-Message-ID: <563242.r5202785221@nixpkgs.nixlore.dev>
-In-Reply-To: <563242@nixpkgs.nixlore.dev>
-References: <563242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: 2.12.4 -> 2.12.5
+Date: Mon, 14 Sep 2026 20:52:54 +0000
+Message-ID: <563070.merged.1789419174@nixpkgs.nixlore.dev>
+In-Reply-To: <563070@nixpkgs.nixlore.dev>
+References: <563070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563242#pullrequestreview-5202785221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563070
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 646eae25574ad9caf9cece9637e7c03d514c7cf3.
