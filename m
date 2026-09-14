@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aliyun-cli: 3.5.1 -> 3.5.2
-Date: Mon, 14 Sep 2026 19:25:33 +0000
-Message-ID: <562361.r5201917140@nixpkgs.nixlore.dev>
-In-Reply-To: <562361@nixpkgs.nixlore.dev>
-References: <562361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: 1.11.3 -> 1.11.4
+Date: Mon, 14 Sep 2026 19:26:11 +0000
+Message-ID: <562458.merged.1789413971@nixpkgs.nixlore.dev>
+In-Reply-To: <562458@nixpkgs.nixlore.dev>
+References: <562458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562361#pullrequestreview-5201917140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562458
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The new `-tags aliyun_cli_packed_meta` may require some attention.
+Merged into master as 1407ce83b14cbdf6b9edb8c29faf7f0ec57a8962.
