@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] Nextcloud updates
-Date: Mon, 14 Sep 2026 19:37:12 +0000
-Message-ID: <563307@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nextcloud32: 32.0.14 -> 32.0.15
+Date: Mon, 14 Sep 2026 19:37:13 +0000
+Message-ID: <563307.patch.15c016375e06@nixpkgs.nixlore.dev>
+In-Reply-To: <563307@nixpkgs.nixlore.dev>
+References: <563307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563307
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563307/commits/15c016375e062ccb24d232d89a46e47b562d4c5e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #562616.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f84ff67ffb5b667eae5b069b3bf0238066b3643d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563307
-base-commit: 1eb10f72728f5a89de6c5f7a9f51894f2038f6c9
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index fc6b64f516f5..aa829ecc3ae2 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -57,8 +57,8 @@ let
+ in
+ {
+   nextcloud32 = generic {
+-    version = "32.0.14";
+-    hash = "sha512-2bO5WilP+dar/LnyHZ3qxFz6Q0fsG6mBGJzrEDvlHGbWkM1sUsBqA4sUyOQGGevyEr9biMNv1a7vXdOG75nHvA==";
++    version = "32.0.15";
++    hash = "sha256-aXSsEZUCXxNkPfF21Fas9FI3kNVIjCBbV1OfZCx9Fkw=";
+     packages = nextcloud32Packages;
+   };
+ 
