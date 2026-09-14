@@ -1,24 +1,15 @@
-From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
+From: "justDeeevin" <justDeeevin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terminus: init at 4.3.3
-Date: Mon, 14 Sep 2026 00:39:48 +0000
-Message-ID: <558174.rc4001466009@nixpkgs.nixlore.dev>
-In-Reply-To: <558174.rc3984267121@nixpkgs.nixlore.dev>
-References: <558174@nixpkgs.nixlore.dev> <558174.rc3984267121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tsukimi: 26.7.1 -> 26.9.2
+Date: Mon, 14 Sep 2026 03:07:35 +0000
+Message-ID: <558436.c5658423919@nixpkgs.nixlore.dev>
+In-Reply-To: <558436@nixpkgs.nixlore.dev>
+References: <558436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558174#discussion_r4001466009
-X-GitHub-Login: OulipianSummer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558436#issuecomment-5658423919
+X-GitHub-Login: justDeeevin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/terminus/package.nix b/pkgs/by-name/te/terminus/package.nix
-> @@ -0,0 +1,30 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  php,
-> +}:
-> +php.buildComposerProject2 {
-
-I opted for the finalAttrs pattern instead to avoid rec, but the idea here still works.
+very very important that this get merged—tsukimi cannot be used with jellyfin ^12.0 as of now
