@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.telethon: 1.44.0 -> 1.45.0
-Date: Mon, 14 Sep 2026 20:30:53 +0000
-Message-ID: <562819.merged.1789417853@nixpkgs.nixlore.dev>
-In-Reply-To: <562819@nixpkgs.nixlore.dev>
-References: <562819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] celf: fix build error
+Date: Mon, 14 Sep 2026 20:32:40 +0000
+Message-ID: <562834.merged.1789417960@nixpkgs.nixlore.dev>
+In-Reply-To: <562834@nixpkgs.nixlore.dev>
+References: <562834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562834
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91b77ad48cdcc03bd4db1ab6dbf725db6cc1309e.
+Merged into master as 86938a4e4188e0b423d0ba25e7ee901f08cdb6b2.
