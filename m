@@ -1,15 +1,15 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modemmanager: fix missing awk and xxd in FCC unlock script PATH
-Date: Mon, 14 Sep 2026 11:19:01 +0000
-Message-ID: <555338.c5663115017@nixpkgs.nixlore.dev>
-In-Reply-To: <555338@nixpkgs.nixlore.dev>
-References: <555338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.zenpower: 0.2.0 -> 0.5.0-unstable-2026-01-07, switch to yet another fork
+Date: Mon, 14 Sep 2026 18:42:43 +0000
+Message-ID: <555172.c5668914122@nixpkgs.nixlore.dev>
+In-Reply-To: <555172@nixpkgs.nixlore.dev>
+References: <555172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555338#issuecomment-5663115017
-X-GitHub-Login: bittner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555172#issuecomment-5668914122
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for reviewing and merging! :1st_place_medal:
+Thanks
