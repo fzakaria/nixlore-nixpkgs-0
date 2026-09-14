@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-forgit: 26.08.0 -> 26.09.1
-Date: Mon, 14 Sep 2026 19:26:28 +0000
-Message-ID: <562461.merged.1789413988@nixpkgs.nixlore.dev>
-In-Reply-To: <562461@nixpkgs.nixlore.dev>
-References: <562461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicedb: 1.56.1 -> 1.56.2
+Date: Mon, 14 Sep 2026 19:27:38 +0000
+Message-ID: <562369.r5201936409@nixpkgs.nixlore.dev>
+In-Reply-To: <562369@nixpkgs.nixlore.dev>
+References: <562369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562369#pullrequestreview-5201936409
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed04a9ec8f832d79ce92eb3e7b21dcd3ed245446.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
