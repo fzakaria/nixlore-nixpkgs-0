@@ -1,15 +1,24 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] electron_{41,42,43,44}: updates
-Date: Mon, 14 Sep 2026 15:57:39 +0000
-Message-ID: <563238.c5666822627@nixpkgs.nixlore.dev>
-In-Reply-To: <563238@nixpkgs.nixlore.dev>
-References: <563238@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chiri: remove pnpm patch
+Date: Mon, 14 Sep 2026 16:00:26 +0000
+Message-ID: <563266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563238#issuecomment-5666822627
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563266
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building on aarch64-linux...
+Bot-based backport to `release-26.05`, triggered by a label in #563248.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563266
+base-commit: 476a201d1be6968a3232de02247e40e88ce4a23e
