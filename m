@@ -1,55 +1,50 @@
-From: "bittner" <bittner@users.noreply.github.com>
+From: "Peter Bittner" <peter@painless.software>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nautilus-python: 4.1.0 -> 4.2.0
-Date: Mon, 14 Sep 2026 08:22:16 +0000
-Message-ID: <563131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nautilus-python: 4.1.0 -> 4.2.0
+Date: Mon, 14 Sep 2026 08:22:17 +0000
+Message-ID: <563131.patch.326ed9785d1e@nixpkgs.nixlore.dev>
+In-Reply-To: <563131@nixpkgs.nixlore.dev>
+References: <563131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563131/commits/326ed9785d1efbf81867149dc1cabae19e5db0c4
 X-GitHub-Login: bittner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python extensions for Nautilus stopped loading on my machines a while ago. The "Open in Ghostty" context menu entry was simply gone, with nothing in the logs.
+Updates to the release that pins the embedded interpreter to the Python
+it was built against and registers each extension module only once.
+Without the pin, Py_Initialize() locates the standard library by
+searching PATH for "python3", so a pyenv, conda or uv shim of a matching
+version wins over the interpreter the loaded libpython belongs to,
+importing gi fails and no Python extension loads at all. An extension
+reachable from several search directories was also registered once per
+directory, showing duplicate menu items and columns.
 
-Turns out nautilus-python called `Py_Initialize()` without any configuration, so CPython went looking for `python3` on `PATH` and took the first hit to find its standard library. With a uv, pyenv or conda shim ahead of the nixpkgs interpreter, that stdlib doesn't match the libpython that was loaded, `import gi` fails, and Nautilus quietly loads no Python extension at all. Since python3 moved to 3.14 this is easy to hit.
-
-The fix went upstream as [GNOME/nautilus-python!18](https://gitlab.gnome.org/GNOME/nautilus-python/-/merge_requests/18) and is part of the 4.2.0 release tagged yesterday, so this PR is now a plain version bump. 4.2.0 pins the embedded interpreter to the Python the module was built against and registers each extension module only once, which also removes the duplicate menu items an extension reachable from several search directories used to produce. The existing `fix-paths.patch` still applies.
-
-Changes: https://gitlab.gnome.org/GNOME/nautilus-python/-/compare/4.1.0...4.2.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://gitlab.gnome.org/GNOME/nautilus-python/-/compare/4.1.0...4.2.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563131
-base-commit: 5c5a02c7416078a09086be7a957ee8b5d3234607
+ pkgs/by-name/na/nautilus-python/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/na/nautilus-python/package.nix b/pkgs/by-name/na/nautilus-python/package.nix
+index 59781edb3faf..ad7151e8a910 100644
+--- a/pkgs/by-name/na/nautilus-python/package.nix
++++ b/pkgs/by-name/na/nautilus-python/package.nix
+@@ -16,7 +16,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nautilus-python";
+-  version = "4.1.0";
++  version = "4.2.0";
+ 
+   outputs = [
+     "out"
+@@ -27,7 +27,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/nautilus-python/${lib.versions.majorMinor finalAttrs.version}/nautilus-python-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-/EpEi8yxoJtohlQJueKu0XHSii1ayA975E9fzKhO4ME=";
++    hash = "sha256-pFubQHptETKK+02KnqAUdYwQDXfoRcyygIgtL35K37w=";
+   };
+ 
+   patches = [
