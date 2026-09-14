@@ -1,51 +1,45 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] seaweedfs: 4.46 -> 4.47
-Date: Mon, 14 Sep 2026 14:24:23 +0000
-Message-ID: <563231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] seaweedfs: 4.46 -> 4.47
+Date: Mon, 14 Sep 2026 14:24:24 +0000
+Message-ID: <563231.patch.656162b2a21f@nixpkgs.nixlore.dev>
+In-Reply-To: <563231@nixpkgs.nixlore.dev>
+References: <563231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563231/commits/656162b2a21fd9bd14fecd7ec2ff3ef6d0f20e60
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-seaweedfs: 4.46 -> 4.47
-Changelog: https://github.com/seaweedfs/seaweedfs/releases/tag/4.47
 Diff: https://github.com/seaweedfs/seaweedfs/compare/4.46...4.47
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563231
-base-commit: 02175daa4954ba628bf992ba14bf19089328b450
+ pkgs/by-name/se/seaweedfs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/se/seaweedfs/package.nix b/pkgs/by-name/se/seaweedfs/package.nix
+index eb142fac6516..73f6a06105c8 100644
+--- a/pkgs/by-name/se/seaweedfs/package.nix
++++ b/pkgs/by-name/se/seaweedfs/package.nix
+@@ -9,7 +9,7 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "seaweedfs";
+-  version = "4.46";
++  version = "4.47";
+ 
+   src = fetchFromGitHub {
+     owner = "seaweedfs";
+@@ -22,10 +22,10 @@ buildGoModule (finalAttrs: {
+       find "$out" -name .git -print0 | xargs -0 rm -rf
+       popd
+     '';
+-    hash = "sha256-7RSTQcBp94+ySbN0MQpTljf8cJ74OTlCH6jCcOTXfns=";
++    hash = "sha256-NEDQos7TF2RsbBLdg6bf1FumIa3KxqrpDFLB0avJpC8=";
+   };
+ 
+-  vendorHash = "sha256-jq7GjP+P9ghVA9V/bHoL4KErbpABZp/ewSS1rNUdeqU=";
++  vendorHash = "sha256-xDTcGTiGQdpOdLKvLmMrkiKlkcGdEtE52jWpcC+sOm4=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
