@@ -1,24 +1,67 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Oleksandr Usov" <a.s.usov@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] git: fix interpreter paths in contrib scripts
-Date: Mon, 14 Sep 2026 12:14:55 +0000
-Message-ID: <563192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git: fix interpreter paths in contrib scripts
+Date: Mon, 14 Sep 2026 12:14:56 +0000
+Message-ID: <563192.patch.9c490c4f4778@nixpkgs.nixlore.dev>
+In-Reply-To: <563192@nixpkgs.nixlore.dev>
+References: <563192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563192/commits/9c490c4f47789cd4af338251b9728cd7e239520d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #553198.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1e8e68e5a934df7f6591f969aae9918a59d0ff4b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563192
-base-commit: a3580c80e122a28ad288846683d81a85a6b66242
+ pkgs/by-name/gi/git/package.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/gi/git/package.nix b/pkgs/by-name/gi/git/package.nix
+index bf2f58e2b90e..75a1dd0a6345 100644
+--- a/pkgs/by-name/gi/git/package.nix
++++ b/pkgs/by-name/gi/git/package.nix
+@@ -85,6 +85,11 @@ let
+     AuthenSASL
+     DigestHMAC
+   ];
++  gitJumpBinPath = lib.makeBinPath [
++    "$out"
++    perlPackages.perl
++    coreutils
++  ];
+ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -207,6 +212,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (if stdenv.hostPlatform.isFreeBSD then libiconvReal else libiconv)
+     bash
+   ]
++  ++ lib.optionals pythonSupport [ python3 ]
+   ++ lib.optionals perlSupport [ perlPackages.perl ]
+   ++ lib.optionals guiSupport [
+     tcl
+@@ -393,9 +399,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # Also put git-http-backend into $PATH, so that we can use smart
+     # HTTP(s) transports for pushing
+     ln -s $out/libexec/git-core/git-http-backend${stdenv.hostPlatform.extensions.executable} $out/bin/git-http-backend
+-    ln -s $out/share/git/contrib/git-jump/git-jump $out/bin/git-jump
+   ''
+   + lib.optionalString perlSupport ''
++    makeWrapper $out/share/git/contrib/git-jump/git-jump $out/bin/git-jump \
++      --prefix PATH : "${gitJumpBinPath}"
++
+     # wrap perl commands
+     makeWrapper "$out/share/git/contrib/credential/netrc/git-credential-netrc.perl" $out/libexec/git-core/git-credential-netrc \
+                 --set PERL5LIB   "$out/${perlPackages.perl.libPrefix}:${perlPackages.makePerlPath perlLibs}"
+@@ -422,6 +430,10 @@ stdenv.mkDerivation (finalAttrs: {
+     done
+   ''
+ 
++  + lib.optionalString pythonSupport ''
++    patchShebangs $out/share/git/contrib/fast-import/import-zips.py
++  ''
++
+   + (
+     if svnSupport then
+       ''
