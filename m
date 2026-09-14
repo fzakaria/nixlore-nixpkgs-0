@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treemd: 0.7.0 -> 0.9.0
-Date: Mon, 14 Sep 2026 20:23:29 +0000
-Message-ID: <563322.patch.d086b1616553@nixpkgs.nixlore.dev>
-In-Reply-To: <563322@nixpkgs.nixlore.dev>
-References: <563322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprtoolkit: 0.5.4 -> 0.6.0
+Date: Mon, 14 Sep 2026 20:23:35 +0000
+Message-ID: <563151.c5670297191@nixpkgs.nixlore.dev>
+In-Reply-To: <563151@nixpkgs.nixlore.dev>
+References: <563151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563322/commits/d086b16165539ef7a8917848f1a4b3bf0b2abe0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563151#issuecomment-5670297191
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/treemd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@fufexan wants to merge this PR.
 
-diff --git a/pkgs/by-name/tr/treemd/package.nix b/pkgs/by-name/tr/treemd/package.nix
-index 4c3b666dac12..db3f22557771 100644
---- a/pkgs/by-name/tr/treemd/package.nix
-+++ b/pkgs/by-name/tr/treemd/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "treemd";
--  version = "0.7.0";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "Epistates";
-     repo = "treemd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PnW3lZT45xtvxrFaWaZk/6+sqRD9dFNq9mhux7BxjIk=";
-+    hash = "sha256-HSLl24PEOsSmoMNbfQm866msgjfcs0QKSED9GPhmjvQ=";
-   };
- 
--  cargoHash = "sha256-F5Q+uIQ7meHXdq5jwgo8QUBmCbBpq6177Ps2qbqTrZg=";
-+  cargoHash = "sha256-YmejEZAZrmiviXGXvLqEGHia1fHNyJaYZGg4Px18Ae0=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: fufexan is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fufexan is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
