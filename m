@@ -1,33 +1,53 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Mon, 14 Sep 2026 15:35:57 +0000
-Message-ID: <563175.rc4006839024@nixpkgs.nixlore.dev>
-In-Reply-To: <563175.rc4005527065@nixpkgs.nixlore.dev>
-References: <563175@nixpkgs.nixlore.dev> <563175.rc4005527065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] electron_44-bin: fix build
+Date: Mon, 14 Sep 2026 15:36:18 +0000
+Message-ID: <563260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4006839024
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563260
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.sh b/pkgs/applications/editors/emacs/build-support/wrapper.sh
-> @@ -50,6 +50,18 @@ export emacsWithPackages_siteLisp=@wrapperSiteLisp@
-> [...]
-> +    export XDG_DATA_DIRS="@wrapperSiteData@:$XDG_DATA_DIRS"
-> +else
-> +    export XDG_DATA_DIRS="@wrapperSiteData@"
-> +fi
-> +
-> +if [[ -z $FONTCONFIG_FILE ]]
-> +then
-> +    export FONTCONFIG_FILE=@wrapperFontconfigFile@
+Fixes #563022.
 
-> You mean make the nix package of `all-the-icons.el` depend on fonts it needed so that `emacs.pkgs.withPackages (epkgs: [ epkgs.all-the-icons ])` will contain all the needed fonts, right?
+electron 44+ no longer ships libGLESv2 / libEGL, so we no longer need to patchelf it. Chromium statically links against libGL / vulkan-loader.
 
-Yes, currently `pkgs.emacs-all-the-icons-fonts` needs to be installed somewhere else.
+See Breaking Changes in https://github.com/electron/electron/releases/tag/v44.0.0
 
-> I was expecting a principled answer which analyzes how each config of the generated fontconfig file interacts with other config files such as those in ~/.config/fontconfig.
+## Things done
 
-It doesn't interact with other configurations since `FONTCONFIG_FILE` overrides them, but configurations in `/etc/fonts/conf.d` are included by default, which also includes `~/.config/fontconfig` in `50-user.conf`. The config will always be overriden if an include sets something that was already set
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563260
+base-commit: 8bae1da63f3788bf341974374ffbaed9391dc590
