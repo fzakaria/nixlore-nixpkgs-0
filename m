@@ -1,34 +1,45 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] linux_7_2: 7.2.5 -> 7.2.6
-Date: Mon, 14 Sep 2026 12:16:22 +0000
-Message-ID: <563196.patch.240b0b899f83@nixpkgs.nixlore.dev>
-In-Reply-To: <563196@nixpkgs.nixlore.dev>
-References: <563196@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/30] bcachefs-tools: 1.39.5 -> 1.39.6
+Date: Mon, 14 Sep 2026 12:16:23 +0000
+Message-ID: <563195.patch.e298b1286eb2@nixpkgs.nixlore.dev>
+In-Reply-To: <563195@nixpkgs.nixlore.dev>
+References: <563195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563196/commits/240b0b899f83905077bd64b7af7b43c9bc491f29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563195/commits/e298b1286eb2229299d24dc51064fda9ecb78f1f
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4af150a52ed39e0e94717cf7376d4b5ac94cea14)
+https://evilpiepirate.org/git/bcachefs-tools.git/tree/Changelog.mdwn
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 5e27f13231c7..16a1407ea2b8 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -35,8 +35,8 @@
-         "lts": true
-     },
-     "7.2": {
--        "version": "7.2.5",
--        "hash": "sha256:0y1bcg3pg6zm59bjfrgh1bsy68kxjy9vvxygdzcxmn95hggz1pam",
-+        "version": "7.2.6",
-+        "hash": "sha256:01pnc344dx239hkfl84hpfdpm7gc08yzrz7llgnlm6dhya2fz6h3",
-         "lts": false
-     }
- }
+diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
+index 65b70865adee..343033d99541 100644
+--- a/pkgs/by-name/bc/bcachefs-tools/package.nix
++++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
+@@ -32,18 +32,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bcachefs-tools";
+-  version = "1.39.5";
++  version = "1.39.6";
+ 
+   src = fetchFromGitHub {
+     owner = "koverstreet";
+     repo = "bcachefs-tools";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-k9JW6GMXFwphkYGcYMwA59uafNj0EV96wTnbzeuVM1w=";
++    hash = "sha256-cBYn/g6eLT5rTumo4Y24rWSHS2Sc7gFthPuCg1AQ22k=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src;
+-    hash = "sha256-hbh4+vpZtVpda2yVZK+fkdPXWd5+GYLbWYPfJsYtPfM=";
++    hash = "sha256-djiIwZie9HjQ/+bCEGniMFkJA66oI0n+9y9Iax4GHOM=";
+   };
+ 
+   postPatch = ''
