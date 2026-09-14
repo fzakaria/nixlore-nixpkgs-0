@@ -1,28 +1,35 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ceph: add riscv64-linux support
-Date: Mon, 14 Sep 2026 10:36:37 +0000
-Message-ID: <560645.rc4004313240@nixpkgs.nixlore.dev>
-In-Reply-To: <560645.rc3999300036@nixpkgs.nixlore.dev>
-References: <560645@nixpkgs.nixlore.dev> <560645.rc3999300036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goose-cli, goose-desktop: 1.47.0 -> 1.49.0
+Date: Mon, 14 Sep 2026 11:15:57 +0000
+Message-ID: <560858.c5663082174@nixpkgs.nixlore.dev>
+In-Reply-To: <560858@nixpkgs.nixlore.dev>
+References: <560858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560645#discussion_r4004313240
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560858#issuecomment-5663082174
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -64,7 +64,10 @@
->    icu,
->  
->    # JIT
-> -  jitSupport ? stdenv.hostPlatform.canExecute stdenv.buildPlatform,
-> +  jitSupport ? (
-> +    # LLVM JIT crashes the backend on riscv64 (26/230 regress tests fail)
+I built and it failed with:
 
-Hi,
+```
+failures:
 
-Yes i can retry again.
+---- agents::agent::tests::tool_dispatch_records_gen_ai_span_attributes stdout ----
 
-Best Regards
+thread 'agents::agent::tests::tool_dispatch_records_gen_ai_span_attributes' (9998) panicked at crates/goose/src/agents/agent.rs:4382:26:
+no entry found for key
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    agents::agent::tests::tool_dispatch_records_gen_ai_span_attributes
+
+test result: FAILED. 2334 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 14.94s
+
+error: test failed, to rerun pass `-p goose --lib`
+```
+
+Did it build for you? Are you on Darwin or Linux? (Me: Linux)
