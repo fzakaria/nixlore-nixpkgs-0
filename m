@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sway: add sotormd as maintainer
-Date: Mon, 14 Sep 2026 15:53:01 +0000
-Message-ID: <562108.merged.1789401181@nixpkgs.nixlore.dev>
-In-Reply-To: <562108@nixpkgs.nixlore.dev>
-References: <562108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm_11: 11.25.0 -> 11.27.0
+Date: Mon, 14 Sep 2026 15:58:45 +0000
+Message-ID: <562270.c5666837498@nixpkgs.nixlore.dev>
+In-Reply-To: <562270@nixpkgs.nixlore.dev>
+References: <562270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562108
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562270#issuecomment-5666837498
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6ab77fdec63b9c9bbb53ed7d8a54cadd953ef65.
+I removed chiri's pnpm patch instead in https://github.com/NixOS/nixpkgs/pull/563248.
