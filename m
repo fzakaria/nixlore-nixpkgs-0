@@ -1,83 +1,80 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dataclass-wizard: 0.39.1 -> 1.0.0
-Date: Sat, 12 Sep 2026 16:05:36 +0000
-Message-ID: <538110.c5647035135@nixpkgs.nixlore.dev>
-In-Reply-To: <538110@nixpkgs.nixlore.dev>
-References: <538110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lix: use `mesonCheckPhase` for `installCheckPhase`
+Date: Mon, 14 Sep 2026 01:15:13 +0000
+Message-ID: <538275.c5657686592@nixpkgs.nixlore.dev>
+In-Reply-To: <538275@nixpkgs.nixlore.dev>
+References: <538275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538110#issuecomment-5647035135
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/538275#issuecomment-5657686592
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.0) · 99ba0398ef102b46e23b50a5c5c1f80acaaecc6f → c79b92db542b3ffe45887175882910ca38b7026f
+## `nixpkgs-review` result
 
-Expand this for a reproducible command.
-```sh
-npb --base 99ba0398ef102b46e23b50a5c5c1f80acaaecc6f --head 8c57830ed95cb0104d50f1ef9a103c67a4144ccf --patch 8c57830ed95cb0104d50f1ef9a103c67a4144ccf...c79b92db542b3ffe45887175882910ca38b7026f -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### `x86_64-linux`
+Command: `nixpkgs-review`
+Commit: `22b5de3bae52972d456a71fd5a10b0094ad34604`
 
-✅ → ❌ · 4 packages
-- `python313Packages.todoist-api-python`
-- `python313Packages.yardstick`
-- `python314Packages.todoist-api-python`
-- `python314Packages.yardstick`
-
-✅ → 🚫 · 2 packages
-- `tests.home-assistant-components.todoist`
-- `vunnel`
-
-✅ → ✅ · 5 packages
-- `dataclass-wizard`
-- `python313Packages.dataclass-wizard`
-- `python313Packages.presenterm-export`
-- `python314Packages.dataclass-wizard`
-- `python314Packages.presenterm-export`
-
-### `aarch64-linux`
-
-✅ → ❌ · 4 packages
-- `python313Packages.todoist-api-python`
-- `python313Packages.yardstick`
-- `python314Packages.todoist-api-python`
-- `python314Packages.yardstick`
-
-✅ → 🚫 · 2 packages
-- `tests.home-assistant-components.todoist`
-- `vunnel`
-
-✅ → ✅ · 5 packages
-- `dataclass-wizard`
-- `python313Packages.dataclass-wizard`
-- `python313Packages.presenterm-export`
-- `python314Packages.dataclass-wizard`
-- `python314Packages.presenterm-export`
-
+---
 ### `aarch64-darwin`
 
-✅ → ❌ · 4 packages
-- `python313Packages.todoist-api-python`
-- `python313Packages.yardstick`
-- `python314Packages.todoist-api-python`
-- `python314Packages.yardstick`
+  :fast_forward: 1 package marked as broken and skipped:
 
-✅ → 🚫 · 1 package
-- `vunnel`
+- haskellPackages.nix-cache-server
 
-✅ → ✅ · 5 packages
-- `dataclass-wizard`
-- `python313Packages.dataclass-wizard`
-- `python313Packages.presenterm-export`
-- `python314Packages.dataclass-wizard`
-- `python314Packages.presenterm-export`
+  :x: 7 packages failed to build:
+
+- haskellPackages.nix-serve-ng
+- lixPackageSets.git.nix-serve-ng
+- lixPackageSets.git.nixos-rebuild-ng
+- lixPackageSets.latest.nix-serve-ng
+- lixPackageSets.latest.nixos-rebuild-ng
+- lixPackageSets.lix_2_94.nix-serve-ng
+- lixStatic
+
+  :white_check_mark: 40 packages built:
+
+- lix
+- lixPackageSets.git.colmena
+- lixPackageSets.git.lix
+- lixPackageSets.git.nil
+- lixPackageSets.git.nix-direnv
+- lixPackageSets.git.nix-du
+- lixPackageSets.git.nix-eval-jobs
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.git.nix-init
+- lixPackageSets.git.nix-update
+- lixPackageSets.git.nixos-anywhere
+- lixPackageSets.git.nixpkgs-review
+- lixPackageSets.git.nixpkgs-reviewFull
+- lixPackageSets.git.nurl
+- lixPackageSets.latest.colmena
+- lixPackageSets.latest.nil
+- lixPackageSets.latest.nix-direnv
+- lixPackageSets.latest.nix-du
+- lixPackageSets.latest.nix-eval-jobs
+- lixPackageSets.latest.nix-fast-build
+- lixPackageSets.latest.nix-init
+- lixPackageSets.latest.nix-update
+- lixPackageSets.latest.nixos-anywhere
+- lixPackageSets.latest.nixpkgs-review
+- lixPackageSets.latest.nixpkgs-reviewFull
+- lixPackageSets.latest.nurl
+- lixPackageSets.lix_2_94.colmena
+- lixPackageSets.lix_2_94.lix
+- lixPackageSets.lix_2_94.nil
+- lixPackageSets.lix_2_94.nix-direnv
+- lixPackageSets.lix_2_94.nix-du
+- lixPackageSets.lix_2_94.nix-eval-jobs
+- lixPackageSets.lix_2_94.nix-fast-build
+- lixPackageSets.lix_2_94.nix-init
+- lixPackageSets.lix_2_94.nix-update
+- lixPackageSets.lix_2_94.nixos-anywhere
+- lixPackageSets.lix_2_94.nixos-rebuild-ng
+- lixPackageSets.lix_2_94.nixpkgs-review
+- lixPackageSets.lix_2_94.nixpkgs-reviewFull
+- lixPackageSets.lix_2_94.nurl
