@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.gliner: 0.2.28 -> 0.2.29
-Date: Mon, 14 Sep 2026 10:07:44 +0000
-Message-ID: <562373.c5662325337@nixpkgs.nixlore.dev>
-In-Reply-To: <562373@nixpkgs.nixlore.dev>
-References: <562373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hashcat: remove cudatoolkit, modernize
+Date: Mon, 14 Sep 2026 10:15:53 +0000
+Message-ID: <562407.c5662421813@nixpkgs.nixlore.dev>
+In-Reply-To: <562407@nixpkgs.nixlore.dev>
+References: <562407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562373#issuecomment-5662325337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562407#issuecomment-5662421813
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 562373`
-Commit: `65b3173986eccfeb2aa2a9f5aa10e6a19e4da792`
+Command: `nixpkgs-review pr 562407`
+Commit: `0efdc6ed57c79cd1b9781a91175bde11668c03d8`
 
 ---
 ### `x86_64-linux`
 
   ✅ 2 packages built:
 
-- python313Packages.gliner
-- python314Packages.gliner
+- hashcat
+- wifite2
 
 ---
 ### `aarch64-linux`
 
   ✅ 2 packages built:
 
-- python313Packages.gliner
-- python314Packages.gliner
+- hashcat
+- wifite2
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 2 packages built:
+  ✅ 1 package built:
 
-- python314Packages.gliner
-- python313Packages.gliner
+- hashcat
