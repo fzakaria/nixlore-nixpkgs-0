@@ -1,58 +1,59 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "tellur1an" <tellur1an@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] navidrome: 0.63.2 -> 0.64.0
-Date: Mon, 14 Sep 2026 14:20:37 +0000
-Message-ID: <563229.patch.ea3bf776cfb7@nixpkgs.nixlore.dev>
-In-Reply-To: <563229@nixpkgs.nixlore.dev>
-References: <563229@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tutanota-desktop: 357.260812.1 -> 359.260904.0
+Date: Mon, 14 Sep 2026 14:20:51 +0000
+Message-ID: <563230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563229/commits/ea3bf776cfb78f95a5dc72c0c8f6b8887b0ea5e0
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563230
+X-GitHub-Login: tellur1an
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/navidrome/navidrome/releases/tag/v0.64.0
-(cherry picked from commit 9f75d06f97ba7956e8e254314860fc40cf23c7db)
----
- pkgs/by-name/na/navidrome/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+Bumps `tutanota-desktop` to the latest upstream release. The previously
+packaged version (357.260812.1) now shows an in-app "update needed, no
+longer supported" prompt.
 
-diff --git a/pkgs/by-name/na/navidrome/package.nix b/pkgs/by-name/na/navidrome/package.nix
-index 21c404124953..ab47fc3cdd53 100644
---- a/pkgs/by-name/na/navidrome/package.nix
-+++ b/pkgs/by-name/na/navidrome/package.nix
-@@ -1,9 +1,8 @@
- {
--  buildGoModule,
-+  buildGo127Module,
-   buildPackages,
-   fetchFromGitHub,
-   fetchNpmDeps,
--  fetchpatch,
-   lib,
-   nodejs_24,
-   npmHooks,
-@@ -19,18 +18,18 @@
-   plugins ? [ ],
- }:
- 
--buildGoModule (finalAttrs: {
-+buildGo127Module (finalAttrs: {
-   pname = "navidrome";
--  version = "0.63.2";
-+  version = "0.64.0";
- 
-   src = fetchFromGitHub {
-     owner = "navidrome";
-     repo = "navidrome";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-s0Pd6yT9NX2VFSPbLPX6Zqon8Y3qyDPGCKvqHPxcZ88=";
-+    hash = "sha256-2GUAGuwVE3i49g/mGN3zd1J1y9jVhF0g4hKGceSQwD8=";
-   };
- 
--  vendorHash = "sha256-lNjOVrlRD6ptDBpmfGYCN3Vkal9ACciOyS1RANzKYK4=";
-+  vendorHash = "sha256-1aKih0Xl5OfV4IO/2E0S31rHhRx356zl2QPM96jcFco=";
- 
-   npmRoot = "ui";
- 
+Release notes: https://github.com/tutao/tutanota/releases/tag/tutanota-desktop-release-359.260904.0
+
+Updated both the Linux (AppImage) and Darwin (dmg) sources/hashes.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code), reviewed by maintainer before submission.
+
+https://claude.ai/code/session_01LKAkmPg9Pafw1siLX7oHzc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563230
+base-commit: b60e305c0460d78c5ca4910a94d9b2f91a577f05
