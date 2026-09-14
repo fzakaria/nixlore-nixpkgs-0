@@ -1,15 +1,46 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] Merge staging-next-26.05 into staging-26.05
-Date: Mon, 14 Sep 2026 05:06:55 +0000
-Message-ID: <563094.patch.c2416fef79b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 026/100] expat: 2.8.3 -> 2.8.4
+Date: Mon, 14 Sep 2026 05:06:56 +0000
+Message-ID: <563094.patch.6d2643d29a3e@nixpkgs.nixlore.dev>
 In-Reply-To: <563094@nixpkgs.nixlore.dev>
 References: <563094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/c2416fef79b48de674bec9b8564b41393ac9018b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/6d2643d29a3ea4d7d3fc6e74194ef2fc0592add0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c2416fef79b48de674bec9b8564b41393ac9018b is a merge and has no patch of its own.]
+blog: https://blog.hartwork.org/posts/expat-2-8-4-released/
+changelog: https://github.com/libexpat/libexpat/blob/R_2_8_4/expat/Changes
+diff: https://github.com/libexpat/libexpat/compare/R_2_8_3...R_2_8_4
+
+Fixes: CVE-2026-66046, CVE-2026-76641, CVE-2026-76956, CVE-2026-76957
+(cherry picked from commit 28b73bb5f539323cef267d3d69c02ac59a73ce31)
+---
+ pkgs/by-name/ex/expat/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
+index 246f1e1af668..44df814f0746 100644
+--- a/pkgs/by-name/ex/expat/package.nix
++++ b/pkgs/by-name/ex/expat/package.nix
+@@ -18,7 +18,7 @@
+ # files.
+ 
+ let
+-  version = "2.8.3";
++  version = "2.8.4";
+   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url =
+       with finalAttrs;
+       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
+-    hash = "sha256-9iVt+QyQZ3PTRNoIRAK30+TyLtQbGlnJiQmKg9PqDIU=";
++    hash = "sha256-ZWrhzI2jtOpRO7TiVPM+YkOTgITA7GI52oczdrCZhac=";
+   };
+ 
+   strictDeps = true;
