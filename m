@@ -1,42 +1,15 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/30] Revert "release: drop darwin.linux-builder"
+Subject: =?utf-8?q?[PATCH_04/13]_[Backport_staging-nixos-26.05]_bcachefs-tools:_1.?= =?utf-8?q?39.5_->_1.39.6_(#562=E2=80=A6?=
 Date: Mon, 14 Sep 2026 12:16:20 +0000
-Message-ID: <563195.patch.8d006d71b618@nixpkgs.nixlore.dev>
-In-Reply-To: <563195@nixpkgs.nixlore.dev>
-References: <563195@nixpkgs.nixlore.dev>
+Message-ID: <563196.patch.19b5fbdcc387@nixpkgs.nixlore.dev>
+In-Reply-To: <563196@nixpkgs.nixlore.dev>
+References: <563196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563195/commits/8d006d71b618d5f9af818e1b89752fd79864fa99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563196/commits/19b5fbdcc3876a97bb951135756cf57f42ad58bd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 342b4358b47d17438dd554488c004c114b52e84d.
-
-Darwin support in qemu-vm.nix is restored and the qemu builder can,
-again, be evaluated.
----
- pkgs/top-level/release.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
-index d7112f3d536f..a6b22fba574e 100644
---- a/pkgs/top-level/release.nix
-+++ b/pkgs/top-level/release.nix
-@@ -138,6 +138,7 @@ let
-             jobs.stdenv.aarch64-darwin
-             jobs.vim.aarch64-darwin
-             jobs.cachix.aarch64-darwin
-+            jobs.darwin.linux-builder.aarch64-darwin
- 
-             # UI apps
-             # jobs.firefox-unwrapped.aarch64-darwin
-@@ -220,6 +221,7 @@ let
-         jobs.vim.aarch64-darwin
-         jobs.inkscape.aarch64-darwin
-         jobs.qt5.qtmultimedia.aarch64-darwin
-+        jobs.darwin.linux-builder.aarch64-darwin
-         /*
-           jobs.tests.cc-wrapper.default.aarch64-darwin
-           jobs.tests.cc-wrapper.llvmPackages.clang.aarch64-darwin
+[nixlore: commit 19b5fbdcc3876a97bb951135756cf57f42ad58bd is a merge and has no patch of its own.]
