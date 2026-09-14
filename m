@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] costa: 2.3.2 -> 2.3.3
-Date: Mon, 14 Sep 2026 21:15:25 +0000
-Message-ID: <563272.merged.1789420525@nixpkgs.nixlore.dev>
-In-Reply-To: <563272@nixpkgs.nixlore.dev>
-References: <563272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 0.8.0 -> 0.9.0
+Date: Mon, 14 Sep 2026 21:16:07 +0000
+Message-ID: <563275.merged.1789420567@nixpkgs.nixlore.dev>
+In-Reply-To: <563275@nixpkgs.nixlore.dev>
+References: <563275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563275
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cda84423c394bb458a7ebbcc258fa2e60ab056d.
+Merged into master as 97dfd8163dca3f78acab34c62616bdb823187add.
