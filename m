@@ -1,29 +1,35 @@
-From: "yunfachi" <yunfachi@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot-mono: allow using dotnet from environment
-Date: Mon, 14 Sep 2026 06:03:16 +0000
-Message-ID: <563053.rc4002567970@nixpkgs.nixlore.dev>
-In-Reply-To: <563053.patch.fb7ba009b9db@nixpkgs.nixlore.dev>
-References: <563053@nixpkgs.nixlore.dev> <563053.patch.fb7ba009b9db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] guileImportsCheckHook: init and convert various
+Date: Mon, 14 Sep 2026 06:08:03 +0000
+Message-ID: <562657.c5659742825@nixpkgs.nixlore.dev>
+In-Reply-To: <562657@nixpkgs.nixlore.dev>
+References: <562657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563053#discussion_r4002567970
-X-GitHub-Login: yunfachi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562657#issuecomment-5659742825
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/common.nix b/pkgs/development/tools/godot/common.nix
-> @@ -87,15 +89,48 @@ assert lib.asserts.assertOneOf "withPrecision" withPrecision [
->    "single"
->    "double"
->  ];
-> +let
-> +  # we're including sdk 8 as without it the build breaks if it can't find a specific package from 8.0.0
-> +  # the potentially overriden sdk is first to prioritize it over the default
-> +  _dotnet-sdk =
+## `nixpkgs-review` result
 
-`_`prefix is mainly used for unused identifiers. For alternate identifiers, the `'` suffix is used.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-  dotnet-sdk' =
-```
+Command: `nixpkgs-review pr 562657 --package guile-commonmark --package guile_2_0 --package guix --package guile-json --package guileImportsCheckHook --package guile_1_8 --package guile-git --package guile_2_2 --package guile`
+Commit: `e5396099bf132e95525f262f5ebe804ceaabd2d6`
+
+---
+### `x86_64-linux`
+
+  ✅ 9 packages built:
+
+- guile-json
+- guileImportsCheckHook
+- guile_1_8
+- guile
+- guile_2_0
+- guile_2_2
+- guile-commonmark
+- guile-git
+- guix
