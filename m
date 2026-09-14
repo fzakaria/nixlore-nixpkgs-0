@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telegram-desktop: 7.1.5 -> 7.2.8
-Date: Mon, 14 Sep 2026 06:58:40 +0000
-Message-ID: <562377.merged.1789369120@nixpkgs.nixlore.dev>
-In-Reply-To: <562377@nixpkgs.nixlore.dev>
-References: <562377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acxi: init at 3.6.03
+Date: Mon, 14 Sep 2026 07:06:31 +0000
+Message-ID: <562553.merged.1789369591@nixpkgs.nixlore.dev>
+In-Reply-To: <562553@nixpkgs.nixlore.dev>
+References: <562553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562377
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562553
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2d714879f50d8ae95bcef628b0aa3a0bd4cc3d0.
+Merged into master as e58ac88a8c9191540d7b2e4450ae377d052b3dda.
