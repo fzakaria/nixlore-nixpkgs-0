@@ -1,19 +1,30 @@
-From: "sifmelcara" <sifmelcara@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: krita: nixpkgs ships unstable version
-Date: Mon, 14 Sep 2026 17:42:39 +0000
-Message-ID: <563105.c5668170547@nixpkgs.nixlore.dev>
-In-Reply-To: <563105@nixpkgs.nixlore.dev>
-References: <563105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] commafeed: 7.3.0 -> 7.3.2
+Date: Mon, 14 Sep 2026 17:43:31 +0000
+Message-ID: <563265.c5668181095@nixpkgs.nixlore.dev>
+In-Reply-To: <563265@nixpkgs.nixlore.dev>
+References: <563265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563105#issuecomment-5668170547
-X-GitHub-Login: sifmelcara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563265#issuecomment-5668181095
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> KDE itself ships Krita 5.3.3 on FlatHub and not 6.0.3. Their [download page](https://krita.org/en/download/) suggest 5.3.3. So, I think shipping Krita 6 is against the developer's intent.
-> 
-> As of reporting bug, I [did it](https://bugs.kde.org/show_bug.cgi?id=518382) back in March. But the progress is slow.
+@svrana wants to merge this PR.
 
-Can confirm what iedame said. Krita team's resource is very limited so they unfortunately haven't complete Qt6 migration yet, when many dependencies have already been dropped from nixpkgs. Also the team technically don't support non-appimage user and people who are on Qt6. I remember new font tool was buggy with Qt6, not sure if your bug is related to that.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: svrana is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: svrana is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
