@@ -1,22 +1,94 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "green-lad" <green-lad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] brltty: initrd support; optional bluetooth/python/tcl
-Date: Mon, 14 Sep 2026 09:29:56 +0000
-Message-ID: <544358.r5196086722@nixpkgs.nixlore.dev>
-In-Reply-To: <544358@nixpkgs.nixlore.dev>
-References: <544358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tine: init at 0.6.2
+Date: Mon, 14 Sep 2026 16:41:15 +0000
+Message-ID: <544077.c5667410862@nixpkgs.nixlore.dev>
+In-Reply-To: <544077@nixpkgs.nixlore.dev>
+References: <544077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544358#pullrequestreview-5196086722
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544077#issuecomment-5667410862
+X-GitHub-Login: green-lad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 44 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 3c59a52faebf00c61338aa61535fdeeb50917456 55e2b17199d6ab368b56d3ae0f75b1c68cd13213
-  git push --force-with-lease
-  ```
+The `buildInputs` are missing. I updated to the current latest version 0.6.982. The following builds and as far as I can tell everything works, except for embedded video links, which don't seem to work with the AppImage either:
+```nix
+{
+  lib,
+  stdenv,
+  rustPlatform,
+  fetchFromGitHub,
+  fetchNpmDeps,
+  cargo-tauri,
+  nodejs,
+  npmHooks,
+  pkg-config,
+  libX11,
+  dbus,
+  glib,
+  gtk3,
+  libsoup_3,
+  webkitgtk_4_1,
+}:
+
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "tine";
+  version = "0.6.982";
+
+  __structuredAttrs = true;
+
+  src = fetchFromGitHub {
+    owner = "martinkoutecky";
+    repo = "tine";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-PdYmzac1i9xASa3fJlxadlgOFczjj4EPKFdHp8U45xc=";
+  };
+
+  cargoHash = "sha256-UjPk9szOnEU/KdNpL60SzVdREAoRn/KbAyh8R0Q0lzk=";
+
+  npmDeps = fetchNpmDeps {
+    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+    inherit (finalAttrs) src;
+    hash = "sha256-fPwCBFmNYfCKjKn264HuURRtLMKeSF4Pv36t/JEmfDA=";
+  };
+
+  nativeBuildInputs = [
+    cargo-tauri.hook
+    nodejs
+    npmHooks.npmConfigHook
+    pkg-config
+  ];
+
+  buildInputs = [
+    libX11
+    dbus
+    glib
+    gtk3
+    libsoup_3
+    webkitgtk_4_1
+  ];
+
+  buildAndTestSubdir = "src-tauri";
+
+  tauriBuildFlags = [ "--no-bundle" ];
+
+  installPhase = ''
+    runHook preInstall
+
+    mkdir -p $out/bin
+    cp target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/tine $out/bin/
+
+    runHook postInstall
+  '';
+
+  meta = {
+    description = "Fast, local, Logseq-compatible outliner";
+    homepage = "https://github.com/martinkoutecky/tine";
+    license = lib.licenses.agpl3Only;
+    mainProgram = "tine";
+    maintainers = with lib.maintainers; [ fcosanabria ];
+    platforms = lib.platforms.linux;
+  };
+})
+```
