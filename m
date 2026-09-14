@@ -1,37 +1,15 @@
-From: "Winter" <winter@winter.cafe>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] nixos/lib/testing: don't require kvm if only containers are specified
-Date: Mon, 14 Sep 2026 05:06:35 +0000
-Message-ID: <563094.patch.f4bd4ca5e66a@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Merge staging-next-26.05 into staging-26.05
+Date: Mon, 14 Sep 2026 05:06:36 +0000
+Message-ID: <563094.patch.86aef0e65cb4@nixpkgs.nixlore.dev>
 In-Reply-To: <563094@nixpkgs.nixlore.dev>
 References: <563094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/f4bd4ca5e66a7dec5ecb5ec52abd2613739a297a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/86aef0e65cb49fcb5f107474c8a60ce13a6e4b63
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allows containers to be run on systems that don't have the `kvm` feature enabled,
-like VMs that don't support nested virt.
-
-(cherry picked from commit bb3215658765d60e8086585dfbcd10038599bfdb)
----
- nixos/lib/testing/run.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/lib/testing/run.nix b/nixos/lib/testing/run.nix
-index b8a850489ffe..f97489f67be5 100644
---- a/nixos/lib/testing/run.nix
-+++ b/nixos/lib/testing/run.nix
-@@ -57,8 +57,8 @@ let
-       };
-       kvm = mkOption {
-         type = types.bool;
--        default = isLinux;
--        defaultText = lib.literalMD "`true` if built to run on Linux.";
-+        default = isLinux && nodes != { };
-+        defaultText = lib.literalMD "`true` if built to run on Linux and any virtual machines are specified.";
-         description = "Whether Linux KVM virtualization is required when running this test. Can be disabled to allow emulated execution.";
-       };
-       apple-virt = mkOption {
+[nixlore: commit 86aef0e65cb49fcb5f107474c8a60ce13a6e4b63 is a merge and has no patch of its own.]
