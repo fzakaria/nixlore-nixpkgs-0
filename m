@@ -1,17 +1,17 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "jone-cmd" <jone-cmd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtc: 1.7.2 -> 1.8.1
-Date: Mon, 14 Sep 2026 13:03:13 +0000
-Message-ID: <562969.r5198004940@nixpkgs.nixlore.dev>
-In-Reply-To: <562969@nixpkgs.nixlore.dev>
-References: <562969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/xray: add extraSettingsFiles option
+Date: Mon, 14 Sep 2026 13:04:30 +0000
+Message-ID: <562600.r5198016326@nixpkgs.nixlore.dev>
+In-Reply-To: <562600@nixpkgs.nixlore.dev>
+References: <562600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562969#pullrequestreview-5198004940
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562600#pullrequestreview-5198016326
+X-GitHub-Login: jone-cmd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+Reviewed-by: jone-cmd <jone-cmd@users.noreply.github.com>
