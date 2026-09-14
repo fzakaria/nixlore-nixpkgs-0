@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adrs: 0.11.1 -> 0.12.1
-Date: Mon, 14 Sep 2026 11:55:37 +0000
-Message-ID: <563185.patch.763775441ef3@nixpkgs.nixlore.dev>
-In-Reply-To: <563185@nixpkgs.nixlore.dev>
-References: <563185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plezy: 2.19.0 -> 2.19.1
+Date: Mon, 14 Sep 2026 12:02:05 +0000
+Message-ID: <563176.c5663568364@nixpkgs.nixlore.dev>
+In-Reply-To: <563176@nixpkgs.nixlore.dev>
+References: <563176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563185/commits/763775441ef3526890b6afef70f18450a65811e3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563176#issuecomment-5663568364
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adrs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@BatteredBunny wants to merge this PR.
 
-diff --git a/pkgs/by-name/ad/adrs/package.nix b/pkgs/by-name/ad/adrs/package.nix
-index cf7e30085fe3..36fd74ed2f31 100644
---- a/pkgs/by-name/ad/adrs/package.nix
-+++ b/pkgs/by-name/ad/adrs/package.nix
-@@ -6,16 +6,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "adrs";
--  version = "0.11.1";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "joshrotenberg";
-     repo = "adrs";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9FWBfOwePl4ML7OIyhbiZAiXVoyEwtyJCxcPsO/tW3E=";
-+    hash = "sha256-enUoRwEEn97W9j4mLxzGI9C1WRWNmOJ+AQXS3kWuD3w=";
-   };
- 
--  cargoHash = "sha256-hN7saY0W2dov1cR0VRab7K/wqCnYMCkOpR5ayAY34+Q=";
-+  cargoHash = "sha256-kPTA4pH/mXY02hs0XLi8zGR1hNaFiF6VoSprDlqrmpA=";
- 
-   meta = {
-     description = "Command-line tool for managing Architectural Decision Records";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: BatteredBunny is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: BatteredBunny is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
