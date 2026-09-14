@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "usovalx" <usovalx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] staging-nixos-26.05 merge for 2026-09-14
-Date: Mon, 14 Sep 2026 13:24:48 +0000
-Message-ID: <563196.merged.1789392288@nixpkgs.nixlore.dev>
-In-Reply-To: <563196@nixpkgs.nixlore.dev>
-References: <563196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-26.05] git: fix interpreter paths in contrib scripts
+Date: Mon, 14 Sep 2026 13:26:24 +0000
+Message-ID: <563192.r5198240411@nixpkgs.nixlore.dev>
+In-Reply-To: <563192@nixpkgs.nixlore.dev>
+References: <563192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563196
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563192#pullrequestreview-5198240411
+X-GitHub-Login: usovalx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as e8cdf797bda9731eae2cf38876acf840ce8a358a.
+Approved.
+
+Same change as on master - fixing `git-jump` support script
+
+Reviewed-by: usovalx <usovalx@users.noreply.github.com>
