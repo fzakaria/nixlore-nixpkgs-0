@@ -1,34 +1,15 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/13] linux_6_6: 6.6.156 -> 6.6.157
-Date: Mon, 14 Sep 2026 12:16:25 +0000
-Message-ID: <563196.patch.4af4f1b03d0d@nixpkgs.nixlore.dev>
-In-Reply-To: <563196@nixpkgs.nixlore.dev>
-References: <563196@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/30] Merge master into staging-nixos
+Date: Mon, 14 Sep 2026 12:16:26 +0000
+Message-ID: <563195.patch.572232e00778@nixpkgs.nixlore.dev>
+In-Reply-To: <563195@nixpkgs.nixlore.dev>
+References: <563195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563196/commits/4af4f1b03d0d5da7ebe580a706c3ed0996185cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563195/commits/572232e00778d853758754a0b4d7732c4e055b0d
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d1c2dbf5feddae976fdc600efcb8d62ed54a6146)
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 6310937261cf..db75d8914259 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -20,8 +20,8 @@
-         "lts": true
-     },
-     "6.6": {
--        "version": "6.6.156",
--        "hash": "sha256:07a1dyaxmcv289r0n4agna2li2rfsjdld8279cs18jmg9r52dqmf",
-+        "version": "6.6.157",
-+        "hash": "sha256:0c4c42qzr2vcbqglb9vq5q5vqv4mbqasq1n93j3vf288cg846jmp",
-         "lts": true
-     },
-     "6.12": {
+[nixlore: commit 572232e00778d853758754a0b4d7732c4e055b0d is a merge and has no patch of its own.]
