@@ -1,29 +1,27 @@
 From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] nixos/tests: implement X11 for nspawn; nixos/tests/firefox*: migrate to nspawn
-Date: Mon, 14 Sep 2026 21:25:15 +0000
-Message-ID: <543078.rc4009742674@nixpkgs.nixlore.dev>
-In-Reply-To: <543078.patch.da5f434bcccf@nixpkgs.nixlore.dev>
-References: <543078@nixpkgs.nixlore.dev> <543078.patch.da5f434bcccf@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 21:48:00 +0000
+Message-ID: <543078.rc4009908516@nixpkgs.nixlore.dev>
+In-Reply-To: <543078.r5202888519@nixpkgs.nixlore.dev>
+References: <543078@nixpkgs.nixlore.dev> <543078.r5202888519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r4009742674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543078#discussion_r4009908516
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
-> @@ -92,6 +92,29 @@ in
+> diff --git a/nixos/lib/test-driver/src/test_driver/config.py b/nixos/lib/test-driver/src/test_driver/config.py
+> @@ -5,16 +5,36 @@
 > [...]
-> +            backend = lib.mkOption {
-> +              type = lib.types.enum [ "x11" ];
-> +            };
-> +            display = lib.mkOption {
-> +              type = lib.types.str;
-> +              default = ":0";
-> +            };
-> +            xauthority = lib.mkOption {
+> +
+> +DisplayViewerConfiguration = VncDisplayViewerConfiguration
+> +
+> +
+> +class NspawnX11VncExporterConfiguration(BaseModel):
+> +    kind: Literal["x11-vnc"]
+> +    server: Path
+> +    relay: Path
 
-Is this a layering violation? How does this option make sense to have if we hope to support wayland someday? Is the idea that it would become a nullable option that's set if and only if `backend == "x11"`?
-
-Am I correctly guessing that we're implementing a sum type? Would [`types.attrTag`](https://nixos.org/manual/nixos/stable/#sec-option-types-sums) be a better way to represent this?
+I'm not sure what `server` and `relay` are. This might make sense when I read more of this PR, but the commit that introduced it ("nixos/test-driver: model display exporters and viewers") doesn't make sense by itself.
