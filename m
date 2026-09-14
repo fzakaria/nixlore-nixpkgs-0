@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghostfolio: 3.65.0 -> 3.69.0
-Date: Mon, 14 Sep 2026 10:06:46 +0000
-Message-ID: <563150.merged.1789380406@nixpkgs.nixlore.dev>
-In-Reply-To: <563150@nixpkgs.nixlore.dev>
-References: <563150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mox: 0.0.15 -> 0.0.17
+Date: Mon, 14 Sep 2026 10:10:00 +0000
+Message-ID: <563135.r5196412996@nixpkgs.nixlore.dev>
+In-Reply-To: <563135@nixpkgs.nixlore.dev>
+References: <563135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563150
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563135#pullrequestreview-5196412996
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as a6e6912fef0e813b09390a840e4a50d14437f31f.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
