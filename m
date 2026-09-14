@@ -1,15 +1,42 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] [26.05] curlMinimal: 8.21.0 -> 8.22.0 (#561666)
-Date: Mon, 14 Sep 2026 05:08:02 +0000
-Message-ID: <563094.patch.efc0f4635059@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] libheif: 1.23.3 -> 1.23.4
+Date: Mon, 14 Sep 2026 05:08:03 +0000
+Message-ID: <563094.patch.f3bf424d8a6c@nixpkgs.nixlore.dev>
 In-Reply-To: <563094@nixpkgs.nixlore.dev>
 References: <563094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/efc0f4635059b6f198dabbbc505761a9b85272c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/f3bf424d8a6c7070f3a2dff1027248fe7828de85
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit efc0f4635059b6f198dabbbc505761a9b85272c7 is a merge and has no patch of its own.]
+Changes: https://github.com/strukturag/libheif/releases/tag/v1.23.4
+(cherry picked from commit be981eb0186597fd2d52f4d53925439768d8e1fc)
+---
+ pkgs/by-name/li/libheif/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/li/libheif/package.nix b/pkgs/by-name/li/libheif/package.nix
+index edee50ffcab4..e8febed52bae 100644
+--- a/pkgs/by-name/li/libheif/package.nix
++++ b/pkgs/by-name/li/libheif/package.nix
+@@ -24,7 +24,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libheif";
+-  version = "1.23.3";
++  version = "1.23.4";
+ 
+   outputs = [
+     "bin"
+@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "strukturag";
+     repo = "libheif";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-cFEEauwgMekd4/xUpyPGqpJh82W4LRyl6PdMvOFWoLA=";
++    hash = "sha256-bxN3YB/nKjrsHa/dM3sTAnWR+wOHk5a6ku6NF+8moQ0=";
+   };
+ 
+   nativeBuildInputs = [
