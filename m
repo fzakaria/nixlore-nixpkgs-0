@@ -1,15 +1,15 @@
-From: "kxxt" <kxxt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tracexec: 0.17.0 -> 1.0.0
-Date: Mon, 14 Sep 2026 11:41:09 +0000
-Message-ID: <560582.c5663345880@nixpkgs.nixlore.dev>
-In-Reply-To: <560582@nixpkgs.nixlore.dev>
-References: <560582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] streamlit: 1.62.0 -> 1.66.1
+Date: Mon, 14 Sep 2026 12:48:46 +0000
+Message-ID: <560572.c5664200578@nixpkgs.nixlore.dev>
+In-Reply-To: <560572@nixpkgs.nixlore.dev>
+References: <560572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560582#issuecomment-5663345880
-X-GitHub-Login: kxxt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560572#issuecomment-5664200578
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @fpletz, could you review this PR? Thanks!
+duplicate of https://github.com/NixOS/nixpkgs/pull/561354
