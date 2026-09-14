@@ -1,46 +1,49 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Felix Stupp" <felix.stupp@banananet.work>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] expat: 2.8.3 -> 2.8.4
-Date: Mon, 14 Sep 2026 05:06:56 +0000
-Message-ID: <563094.patch.6d2643d29a3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] trilium-desktop: declare as unfree because of CKEditor premium features
+Date: Mon, 14 Sep 2026 05:06:57 +0000
+Message-ID: <563094.patch.5af74c065a72@nixpkgs.nixlore.dev>
 In-Reply-To: <563094@nixpkgs.nixlore.dev>
 References: <563094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/6d2643d29a3ea4d7d3fc6e74194ef2fc0592add0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/5af74c065a72860336795a28e875e034d4669b90
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-blog: https://blog.hartwork.org/posts/expat-2-8-4-released/
-changelog: https://github.com/libexpat/libexpat/blob/R_2_8_4/expat/Changes
-diff: https://github.com/libexpat/libexpat/compare/R_2_8_3...R_2_8_4
+Since commit
+https://github.com/TriliumNext/Trilium/commit/3b579a3b7be68dc5e965dfa651f81497ac345731,
+the prebuilt binary release of Trilium includes the proprietary
+dependency `ckeditor5-premium-features`.
+This makes the release as downloaded from GitHub proprietary
+& possibly even illegal to distribute because of the combination of
+built AGPL source code with a non-AGPL-compatible dependency.
 
-Fixes: CVE-2026-66046, CVE-2026-76641, CVE-2026-76956, CVE-2026-76957
-(cherry picked from commit 28b73bb5f539323cef267d3d69c02ac59a73ce31)
+Therefore this commit declares the trilium-desktop package as (also)
+unfree to avoid future versions of the trilium-desktop derivation to
+be cached by Hydra & to inform users about this change.
+
+Not-cherry-picked-because: already obsolete on master due to Trilium
+update to free version, see original PR
+https://github.com/NixOS/nixpkgs/pull/553729.
 ---
- pkgs/by-name/ex/expat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/trilium-desktop/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ex/expat/package.nix b/pkgs/by-name/ex/expat/package.nix
-index 246f1e1af668..44df814f0746 100644
---- a/pkgs/by-name/ex/expat/package.nix
-+++ b/pkgs/by-name/ex/expat/package.nix
-@@ -18,7 +18,7 @@
- # files.
- 
- let
--  version = "2.8.3";
-+  version = "2.8.4";
-   tag = "R_${lib.replaceStrings [ "." ] [ "_" ] version}";
- in
- stdenv.mkDerivation (finalAttrs: {
-@@ -29,7 +29,7 @@ stdenv.mkDerivation (finalAttrs: {
-     url =
-       with finalAttrs;
-       "https://github.com/libexpat/libexpat/releases/download/${tag}/${pname}-${version}.tar.xz";
--    hash = "sha256-9iVt+QyQZ3PTRNoIRAK30+TyLtQbGlnJiQmKg9PqDIU=";
-+    hash = "sha256-ZWrhzI2jtOpRO7TiVPM+YkOTgITA7GI52oczdrCZhac=";
-   };
- 
-   strictDeps = true;
+diff --git a/pkgs/by-name/tr/trilium-desktop/package.nix b/pkgs/by-name/tr/trilium-desktop/package.nix
+index f2dc554703e3..2a9a2ad717b2 100644
+--- a/pkgs/by-name/tr/trilium-desktop/package.nix
++++ b/pkgs/by-name/tr/trilium-desktop/package.nix
+@@ -43,7 +43,10 @@ let
+   meta = {
+     description = "Hierarchical note taking application with focus on building large personal knowledge bases";
+     homepage = "https://triliumnotes.org/";
+-    license = lib.licenses.agpl3Plus;
++    license = with lib.licenses; [
++      agpl3Plus # trilium code
++      unfree # ckeditor5-premium-features dependency, which is part of the prebuilt binary
++    ];
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     maintainers = with lib.maintainers; [
+       eliandoran
