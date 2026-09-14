@@ -1,28 +1,15 @@
-From: "mkannwischer" <mkannwischer@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ledit: 2.06 -> 2.08
-Date: Mon, 14 Sep 2026 14:18:19 +0000
-Message-ID: <563220.c5665439374@nixpkgs.nixlore.dev>
-In-Reply-To: <563220@nixpkgs.nixlore.dev>
-References: <563220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vermouth: 2.0.3 -> 2.2.1
+Date: Mon, 14 Sep 2026 14:19:00 +0000
+Message-ID: <563222.merged.1789395540@nixpkgs.nixlore.dev>
+In-Reply-To: <563222@nixpkgs.nixlore.dev>
+References: <563222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563220#issuecomment-5665439374
-X-GitHub-Login: mkannwischer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563222
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563220`
-Commit: `404499eebd0898b770e2efb137906acb5d54cd68`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- hol_light
-- ledit
+Merged into master as b60e305c0460d78c5ca4910a94d9b2f91a577f05.
