@@ -1,27 +1,24 @@
-From: "c31io" <c31io@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] todesk: 4.7.2.0 -> 4.9.8.1
-Date: Mon, 14 Sep 2026 08:29:33 +0000
-Message-ID: <563106.rc4003426444@nixpkgs.nixlore.dev>
-In-Reply-To: <563106.patch.c58c6308bd56@nixpkgs.nixlore.dev>
-References: <563106@nixpkgs.nixlore.dev> <563106.patch.c58c6308bd56@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] rundeck: 6.1.0 -> 6.2.1
+Date: Mon, 14 Sep 2026 08:29:41 +0000
+Message-ID: <563133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563106#discussion_r4003426444
-X-GitHub-Login: c31io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563133
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
-> @@ -102,16 +102,25 @@ buildFHSEnv {
-> [...]
-> +    "--bind /var/lib/todesk /opt/todesk/config"
->      "--bind ${todesk-unwrapped}/bin /opt/todesk/bin"
->      "--bind /var/lib/todesk /etc/todesk" # service write uuid here. Such a pain!
->    ]; # soft link doesn't work so that we should bind ourselves
->    runScript = writeShellScript "ToDesk.sh" ''
->      export LIBVA_DRIVER_NAME=iHD
->      export LIBVA_DRIVERS_PATH=${todesk-unwrapped}/bin
-> +    export GDK_BACKEND=x11
+Bot-based backport to `release-26.05`, triggered by a label in #562246.
 
-Won't run without forcing X11, which is also forced by the upstream .deb
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563133
+base-commit: 6a58fa2686b8f790cb87b743e4d3ca0a9dff8c8d
