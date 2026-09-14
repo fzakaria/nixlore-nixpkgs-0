@@ -1,40 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.scim2-models: 0.6.12 -> 0.7.0
-Date: Mon, 14 Sep 2026 22:23:21 +0000
-Message-ID: <563357.patch.47c87cc74b4e@nixpkgs.nixlore.dev>
-In-Reply-To: <563357@nixpkgs.nixlore.dev>
-References: <563357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustfs-cli: init at 0.1.35
+Date: Mon, 14 Sep 2026 22:23:40 +0000
+Message-ID: <563336.c5671629767@nixpkgs.nixlore.dev>
+In-Reply-To: <563336@nixpkgs.nixlore.dev>
+References: <563336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563357/commits/47c87cc74b4e4daf834e00af0438adc3c410dba6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563336#issuecomment-5671629767
+X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scim2-models/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/scim2-models/default.nix b/pkgs/development/python-modules/scim2-models/default.nix
-index fd8c8c4a92ab..47db4a85d543 100644
---- a/pkgs/development/python-modules/scim2-models/default.nix
-+++ b/pkgs/development/python-modules/scim2-models/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "scim2-models";
--  version = "0.6.12";
-+  version = "0.7.0";
- 
-   pyproject = true;
- 
-@@ -21,7 +21,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "python-scim";
-     repo = "scim2-models";
-     tag = finalAttrs.version;
--    hash = "sha256-EYWPz44cVbff/qV/nSwU+RDWhLypUMoCAdZfxpkC9ag=";
-+    hash = "sha256-Es8FEQSGWSWRwACvJzmN3bO+1QionBIKPME9SH/D9EI=";
-   };
- 
-   postPatch = ''
+I also think the main program should be rc, or did they change it?
