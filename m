@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "makefu" <github@syntax-fehler.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.devpi-server: 6.19.2 -> 6.20.3
-Date: Mon, 14 Sep 2026 07:12:41 +0000
-Message-ID: <563117.patch.f515533976eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] devpi-server: use setuptools_80
+Date: Mon, 14 Sep 2026 07:12:42 +0000
+Message-ID: <563117.patch.346ef50cbaa3@nixpkgs.nixlore.dev>
 In-Reply-To: <563117@nixpkgs.nixlore.dev>
 References: <563117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563117/commits/f515533976ebd18599644f0879cabe01a37a7ce8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563117/commits/346ef50cbaa3837f9b809a8e6c48455b2432ee9d
 X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+fixes 'setuptools<=81 not satisfied by version 83.0.0'
 ---
- pkgs/by-name/de/devpi-server/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/de/devpi-server/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/de/devpi-server/unwrapped.nix b/pkgs/by-name/de/devpi-server/unwrapped.nix
-index d5c74d2e3bb3..f86216a37921 100644
+index f86216a37921..a2dff27c8159 100644
 --- a/pkgs/by-name/de/devpi-server/unwrapped.nix
 +++ b/pkgs/by-name/de/devpi-server/unwrapped.nix
-@@ -42,14 +42,14 @@
+@@ -5,7 +5,7 @@
+   versionCheckHook,
  
- buildPythonPackage (finalAttrs: {
-   pname = "devpi-server";
--  version = "6.19.2";
-+  version = "6.20.3";
-   pyproject = true;
+   # build-system
+-  setuptools,
++  setuptools_80,
  
-   src = fetchFromGitHub {
-     owner = "devpi";
-     repo = "devpi";
-     tag = "server-${finalAttrs.version}";
--    hash = "sha256-rAku3oHcmzFNA/MP/64382gCTgqopwjjy4S4HTEFZiY=";
-+    hash = "sha256-6OoINJu8DoDCZzu/umdINH0UQXh19pQ2e6XQjJpdAYc=";
-   };
+   # dependencies
+   aiohttp,
+@@ -60,7 +60,7 @@ buildPythonPackage (finalAttrs: {
+   sourceRoot = "${finalAttrs.src.name}/server";
  
-   postPatch = ''
+   build-system = [
+-    setuptools
++    setuptools_80
+   ];
+ 
+   dependencies = [
+@@ -79,7 +79,7 @@ buildPythonPackage (finalAttrs: {
+     py
+     pyramid
+     repoze-lru
+-    setuptools
++    setuptools_80
+     strictyaml
+     waitress
+   ]
