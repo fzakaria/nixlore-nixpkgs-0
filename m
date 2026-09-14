@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 2.3.4 -> 2.3.5
-Date: Mon, 14 Sep 2026 10:42:26 +0000
-Message-ID: <561965.merged.1789382546@nixpkgs.nixlore.dev>
-In-Reply-To: <561965@nixpkgs.nixlore.dev>
-References: <561965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: fix update script
+Date: Mon, 14 Sep 2026 11:46:26 +0000
+Message-ID: <561844.merged.1789386386@nixpkgs.nixlore.dev>
+In-Reply-To: <561844@nixpkgs.nixlore.dev>
+References: <561844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561965
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561844
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d015c6136d3b92d094b23048a1219b1eeee6f743.
+Merged into staging as 9f3ff7976959a0c9edfa6f81da8f1e323f474503.
