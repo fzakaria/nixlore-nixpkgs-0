@@ -1,17 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.rust-rover: 2026.2.1 -> 2026.2.3
-Date: Mon, 14 Sep 2026 06:21:35 +0000
-Message-ID: <561132.r5194502676@nixpkgs.nixlore.dev>
-In-Reply-To: <561132@nixpkgs.nixlore.dev>
-References: <561132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] bloodhound: mark as insecure
+Date: Mon, 14 Sep 2026 10:51:53 +0000
+Message-ID: <561517.r5196748984@nixpkgs.nixlore.dev>
+In-Reply-To: <561517@nixpkgs.nixlore.dev>
+References: <561517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561132#pullrequestreview-5194502676
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561517#pullrequestreview-5196748984
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: theCapypara <theCapypara@users.noreply.github.com>
+Comments needs to be taken into account if possible
