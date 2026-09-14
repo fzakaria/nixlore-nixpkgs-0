@@ -1,46 +1,39 @@
-From: "Pascal Wittmann" <pascal.wittmann@red6-es.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] sngrep: migrate to pcre2
-Date: Mon, 14 Sep 2026 10:19:53 +0000
-Message-ID: <563160.patch.0f4789c19bbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] sngrep: 1.8.3 -> 1.8.4
+Date: Mon, 14 Sep 2026 10:19:54 +0000
+Message-ID: <563160.patch.55e0ba465f60@nixpkgs.nixlore.dev>
 In-Reply-To: <563160@nixpkgs.nixlore.dev>
 References: <563160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563160/commits/0f4789c19bbd3db0533adb7c4a522c1f8698f6f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563160/commits/55e0ba465f607b2a47d6c91cccac38e45ffb3171
 X-GitHub-Login: ShowhyT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit edd126c3c2b9df389240d019094f4b3c7f978e8c)
+(cherry picked from commit 50d4ce5f6a91719d7b151323efc43102dea1ac91)
 ---
- pkgs/by-name/sn/sngrep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sn/sngrep/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sn/sngrep/package.nix b/pkgs/by-name/sn/sngrep/package.nix
-index a0033a48bfa5..deebfc26441b 100644
+index deebfc26441b..813fd9f93bc1 100644
 --- a/pkgs/by-name/sn/sngrep/package.nix
 +++ b/pkgs/by-name/sn/sngrep/package.nix
-@@ -8,7 +8,7 @@
-   libpcap,
-   ncurses,
-   openssl,
--  pcre,
-+  pcre2,
-   pkg-config,
- }:
+@@ -14,13 +14,13 @@
  
-@@ -34,11 +34,11 @@ stdenv.mkDerivation (finalAttrs: {
-     libpcap
-     ncurses
-     openssl
--    pcre
-+    pcre2
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sngrep";
+-  version = "1.8.3";
++  version = "1.8.4";
  
-   configureFlags = [
--    "--with-pcre"
-+    "--with-pcre2"
-     "--enable-unicode"
-     "--enable-ipv6"
-     "--enable-eep"
+   src = fetchFromGitHub {
+     owner = "irontec";
+     repo = "sngrep";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-4DLbQ3OOMvJw37n3jVuztG49HlPbWrfxByi6g6AvELQ=";
++    hash = "sha256-tKIyU8W6Jvp0hoegCpOOIsJkMfEEtmfv9Se7VIQ7hVo=";
+   };
+ 
+   nativeBuildInputs = [
