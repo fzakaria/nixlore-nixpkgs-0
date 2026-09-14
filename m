@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/resolvconf: don't restart nsncd on resolv.conf changes
-Date: Mon, 14 Sep 2026 07:49:52 +0000
-Message-ID: <563122.r5195144173@nixpkgs.nixlore.dev>
-In-Reply-To: <563122@nixpkgs.nixlore.dev>
-References: <563122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] electrum: 4.8.1 -> 4.8.2
+Date: Mon, 14 Sep 2026 07:50:42 +0000
+Message-ID: <563111.merged.1789372242@nixpkgs.nixlore.dev>
+In-Reply-To: <563111@nixpkgs.nixlore.dev>
+References: <563111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563122#pullrequestreview-5195144173
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563111
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR rebuilds all NixOS tests.
-
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging-nixos`).
+Merged into release-26.05 as 6a58fa2686b8f790cb87b743e4d3ca0a9dff8c8d.
