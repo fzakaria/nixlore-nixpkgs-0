@@ -1,17 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/apparmor: use structuredAttrs instead of passAsFile
-Date: Mon, 14 Sep 2026 11:22:59 +0000
-Message-ID: <563167.r5197007041@nixpkgs.nixlore.dev>
-In-Reply-To: <563167@nixpkgs.nixlore.dev>
-References: <563167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nautilus-python: 4.1.0 -> 4.2.0
+Date: Mon, 14 Sep 2026 11:25:29 +0000
+Message-ID: <563131.c5663182539@nixpkgs.nixlore.dev>
+In-Reply-To: <563131@nixpkgs.nixlore.dev>
+References: <563131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563167#pullrequestreview-5197007041
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563131#issuecomment-5663182539
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7562
