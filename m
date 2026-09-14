@@ -1,49 +1,51 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mailpit: 1.31.0 -> 1.31.1
-Date: Mon, 14 Sep 2026 10:34:50 +0000
-Message-ID: <563087.c5662623378@nixpkgs.nixlore.dev>
-In-Reply-To: <563087@nixpkgs.nixlore.dev>
-References: <563087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fish: use structuredAttrs instead of passAsFile
+Date: Mon, 14 Sep 2026 10:45:01 +0000
+Message-ID: <563166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563087#issuecomment-5662623378
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563166
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Moving towards `structuredAttrsByDefault` one step at a time...
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+I'm not a fish user but I did some experimenting in a nix-shell and this seems the right way to pass `text` to it through stdin?
 
-Command: `nixpkgs-review pr 563087 -a mailpit.passthru.tests`
-Commit: [`613b09c3e56b1f95e13e2125874cec5d0d5edd6e`](https://github.com/NixOS/nixpkgs/commit/613b09c3e56b1f95e13e2125874cec5d0d5edd6e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/613b09c3e56b1f95e13e2125874cec5d0d5edd6e..pull/563087/head))
-Merge: [`4153b75a5fd4a96a23b55fea5b7232062f4fb812`](https://github.com/NixOS/nixpkgs/commit/4153b75a5fd4a96a23b55fea5b7232062f4fb812)
+## Things done
 
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/34833164220/attempts/1
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mailpit
-- mailpit.passthru.tests.mailpit
-- mailpit.passthru.tests.version
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- mailpit
-- mailpit.passthru.tests.mailpit
-- mailpit.passthru.tests.version
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 2 packages built:
-
-- mailpit
-- mailpit.passthru.tests.version
+GitHub: https://github.com/NixOS/nixpkgs/pull/563166
+base-commit: d015c6136d3b92d094b23048a1219b1eeee6f743
