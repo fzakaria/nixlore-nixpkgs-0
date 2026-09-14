@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bibiman: 0.19.5 -> 0.15.0
-Date: Mon, 14 Sep 2026 11:17:16 +0000
-Message-ID: <563174.patch.625b16602659@nixpkgs.nixlore.dev>
-In-Reply-To: <563174@nixpkgs.nixlore.dev>
-References: <563174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: 0.16.0 -> 0.16.1
+Date: Mon, 14 Sep 2026 11:21:06 +0000
+Message-ID: <563172.c5663137129@nixpkgs.nixlore.dev>
+In-Reply-To: <563172@nixpkgs.nixlore.dev>
+References: <563172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563174/commits/625b16602659ddd764407c460b8106f77feb330a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563172#issuecomment-5663137129
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bibiman/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bibiman/package.nix b/pkgs/by-name/bi/bibiman/package.nix
-index 4b45604bc155..448e7ebeaf5e 100644
---- a/pkgs/by-name/bi/bibiman/package.nix
-+++ b/pkgs/by-name/bi/bibiman/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "bibiman";
--  version = "0.19.5";
-+  version = "0.15.0";
- 
-   src = fetchFromCodeberg {
-     owner = "lukeflo";
-     repo = "bibiman";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mBd5egAcoj6+UTazSzVVma9oct5hns5BsCkhgcpPANs=";
-+    hash = "sha256-GAPlfHeo/g2QaRW3v9LatqYajJ2gE1ssK77yJPhOKuo=";
-   };
- 
--  cargoHash = "sha256-AvbJmo9S0rKZPDzbTsUxEpB7eQPTpl/ShYEu/ANA94I=";
-+  cargoHash = "sha256-aQ9h+L232dxZRPOQ+6b+vI3v/QdBR4//3HV8K9vwWV8=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563172`
+Commit: [`33790f6c2f41a739ceadd72514bb3efdeb4cd257`](https://github.com/NixOS/nixpkgs/commit/33790f6c2f41a739ceadd72514bb3efdeb4cd257) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/33790f6c2f41a739ceadd72514bb3efdeb4cd257..pull/563172/head))
+Merge: [`ebdff2f1e965d2b68b4a6f98bf4a0e4755c9f72f`](https://github.com/NixOS/nixpkgs/commit/ebdff2f1e965d2b68b4a6f98bf4a0e4755c9f72f)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/34836847539/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moonshine
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moonshine
