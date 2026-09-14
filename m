@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.zenpower: 0.2.0 -> 0.5.0-unstable-2026-01-07, switch to yet another fork
-Date: Mon, 14 Sep 2026 18:48:07 +0000
-Message-ID: <555172.merged.1789411687@nixpkgs.nixlore.dev>
-In-Reply-To: <555172@nixpkgs.nixlore.dev>
-References: <555172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.spyder: 6.1.5 -> 6.1.6
+Date: Mon, 14 Sep 2026 19:53:36 +0000
+Message-ID: <555517.merged.1789415616@nixpkgs.nixlore.dev>
+In-Reply-To: <555517@nixpkgs.nixlore.dev>
+References: <555517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555172
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555517
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f73b99d3273b310aa121c3e44d091e94e7849a59.
+Merged into master as 71f85c5d7e008eaca125bbb2f6424f1015e81844.
