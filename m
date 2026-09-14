@@ -1,15 +1,34 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/30] bcachefs-tools: 1.39.5 -> 1.39.6 (#562588)
+Subject: [PATCH 12/13] linux_5_10: 5.10.269 -> 5.10.270
 Date: Mon, 14 Sep 2026 12:16:28 +0000
-Message-ID: <563195.patch.55a107e2d200@nixpkgs.nixlore.dev>
-In-Reply-To: <563195@nixpkgs.nixlore.dev>
-References: <563195@nixpkgs.nixlore.dev>
+Message-ID: <563196.patch.ad15cb286d78@nixpkgs.nixlore.dev>
+In-Reply-To: <563196@nixpkgs.nixlore.dev>
+References: <563196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563195/commits/55a107e2d2006380ce86049d652792a5f45320d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563196/commits/ad15cb286d788996fb0750df72f8e871c01c0c09
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 55a107e2d2006380ce86049d652792a5f45320d0 is a merge and has no patch of its own.]
+(cherry picked from commit 2c9bf0c7aab91dfbb4c922131f450db9ba938f3e)
+---
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 323c9a51be8f..66976d48fd8d 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -15,8 +15,8 @@
+         "lts": true
+     },
+     "5.10": {
+-        "version": "5.10.269",
+-        "hash": "sha256:1sf6iikwr9rikdi097xplz7yw1jj4cx6ldng7gzp8rj0360icnlw",
++        "version": "5.10.270",
++        "hash": "sha256:1rzb9ms2v04gwwka7d8byaxrcfymlikslq36p1p1zsabn0ldawyy",
+         "lts": true
+     },
+     "6.6": {
