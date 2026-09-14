@@ -1,22 +1,24 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] emacs: bump elisp packages
-Date: Mon, 14 Sep 2026 10:11:25 +0000
-Message-ID: <562769.r5196425149@nixpkgs.nixlore.dev>
-In-Reply-To: <562769@nixpkgs.nixlore.dev>
-References: <562769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crun: add web assembly engines
+Date: Mon, 14 Sep 2026 10:14:25 +0000
+Message-ID: <562695.rc4004166737@nixpkgs.nixlore.dev>
+In-Reply-To: <562695.patch.b609e0d63998@nixpkgs.nixlore.dev>
+References: <562695@nixpkgs.nixlore.dev> <562695.patch.b609e0d63998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562769#pullrequestreview-5196425149
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562695#discussion_r4004166737
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/crun/package.nix b/pkgs/by-name/cr/crun/package.nix
+> @@ -80,17 +92,44 @@ stdenv.mkDerivation (finalAttrs: {
+>    ]
+>    ++ lib.optionals withLibkrunSEV [
+>      libkrun-sev
+> +  ]
+> +  ++ lib.optionals withWasmtime [
+> +    wasmtime
 
-Reproduced changes locally via:
-```bash
-pkgs/applications/editors/emacs/elisp-packages/update-from-overlay.py --commit f1cf5561179d32f4ec83c630872b4bceec6a8f2b
-```
-
-Reviewed-by: panchoh <panchoh@users.noreply.github.com>
+`wasmtime` resolves to the `out` output (the CLI binary). The build only needs `wasmtime.dev` (for the `AC_CHECK_HEADERS([wasmtime.h])` configure check) and `wasmtime.lib` (for the postPatch store path). Drop this line to avoid pulling the CLI into the build closure.
