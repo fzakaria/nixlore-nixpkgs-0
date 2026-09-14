@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "crertel" <crertel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.scverse-misc: 0.1.4 -> 0.1.6
-Date: Mon, 14 Sep 2026 08:45:30 +0000
-Message-ID: <562690.merged.1789375530@nixpkgs.nixlore.dev>
-In-Reply-To: <562690@nixpkgs.nixlore.dev>
-References: <562690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio-bionic: 1.1.1-5 -> 1.1.2-11
+Date: Mon, 14 Sep 2026 08:58:48 +0000
+Message-ID: <563055.r5195804567@nixpkgs.nixlore.dev>
+In-Reply-To: <563055@nixpkgs.nixlore.dev>
+References: <563055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562690
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563055#pullrequestreview-5195804567
+X-GitHub-Login: crertel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 455a3c51e0b335d79c3f76f1861f341643849186.
+Approved.
+
+Reviewed-by: crertel <crertel@users.noreply.github.com>
