@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.56.1 -> 1.56.2
-Date: Mon, 14 Sep 2026 19:27:38 +0000
-Message-ID: <562369.r5201936409@nixpkgs.nixlore.dev>
-In-Reply-To: <562369@nixpkgs.nixlore.dev>
-References: <562369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lazysql: 0.5.6 -> 0.5.7
+Date: Mon, 14 Sep 2026 19:28:04 +0000
+Message-ID: <562383.r5201940591@nixpkgs.nixlore.dev>
+In-Reply-To: <562383@nixpkgs.nixlore.dev>
+References: <562383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562369#pullrequestreview-5201936409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562383#pullrequestreview-5201940591
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
