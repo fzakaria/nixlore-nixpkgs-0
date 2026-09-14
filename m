@@ -1,57 +1,35 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-09-14
-Date: Mon, 14 Sep 2026 22:56:50 +0000
-Message-ID: <563368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linux_xanmod: 6.18.51 -> 6.18.52
+Date: Mon, 14 Sep 2026 22:56:51 +0000
+Message-ID: <563368.patch.08a01f2bcf3a@nixpkgs.nixlore.dev>
+In-Reply-To: <563368@nixpkgs.nixlore.dev>
+References: <563368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563368/commits/08a01f2bcf3a40ec9b9b53026c709ecc9140abb2
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-- **linux_xanmod (lts):** 6.18.51 -> 6.18.52
-  - Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.52-xanmod1.gz
-  - Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.51-xanmod1..6.18.52-xanmod1?from_project_id=51590166
-
-- **linux_xanmod_latest (main):** 7.2.5 -> 7.2.6
-  - Changelog: https://dl.xanmod.org/changelog/7.2/ChangeLog-7.2.6-xanmod1.gz
-  - Diff: https://gitlab.com/xanmod/linux/-/compare/7.2.5-xanmod1..7.2.6-xanmod1?from_project_id=51590166
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- Changelog: https://dl.xanmod.org/changelog/6.18/ChangeLog-6.18.52-xanmod1.gz
+- Diff: https://gitlab.com/xanmod/linux/-/compare/6.18.51-xanmod1..6.18.52-xanmod1?from_project_id=51590166
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563368
-base-commit: 797bae5de3a36375d636c651058b5221c7e97e0e
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index a26ad7267293..8957adc93581 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -15,8 +15,8 @@ let
+   variants = {
+     # ./update-xanmod.sh lts
+     lts = {
+-      version = "6.18.51";
+-      hash = "sha256-9iUOgXffGPXMgtxP2Dh0iWDwqi/iFc21CZsle3B7SSw=";
++      version = "6.18.52";
++      hash = "sha256-VbMijsO4Et7wYVXi2kBYt4ilnO87wrzRkje1BTv4c/U=";
+       isLTS = true;
+     };
+     # ./update-xanmod.sh main
