@@ -1,75 +1,55 @@
-From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
+From: "osnyx" <osnyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octokit-graphql-schema: init at 15.26.1
-Date: Mon, 14 Sep 2026 13:56:13 +0000
-Message-ID: <563219.patch.c917e2cb4dbd@nixpkgs.nixlore.dev>
-In-Reply-To: <563219@nixpkgs.nixlore.dev>
-References: <563219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] percona-toolkit: 3.7.1 -> 3.7.1-4, fix hash mismatch
+Date: Mon, 14 Sep 2026 13:57:01 +0000
+Message-ID: <563218.c5665135558@nixpkgs.nixlore.dev>
+In-Reply-To: <563218@nixpkgs.nixlore.dev>
+References: <563218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563219/commits/c917e2cb4dbd6c02f93a80042482542f73fb58ba
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563218#issuecomment-5665135558
+X-GitHub-Login: osnyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../oc/octokit-graphql-schema/package.nix     | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/oc/octokit-graphql-schema/package.nix
+For reference, here's the hash mismacth I encountered on release-26.05:
 
-diff --git a/pkgs/by-name/oc/octokit-graphql-schema/package.nix b/pkgs/by-name/oc/octokit-graphql-schema/package.nix
-new file mode 100644
-index 000000000000..99de569e9118
---- /dev/null
-+++ b/pkgs/by-name/oc/octokit-graphql-schema/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  stdenvNoCC,
-+}:
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "octokit-graphql-schema";
-+  version = "15.26.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "octokit";
-+    repo = "graphql-schema";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3T5Rv7N+0lPqsRomSaf+GphP1A6Ft+Lu8gOYvZGxaD8=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  dontConfigure = true;
-+  dontBuild = true;
-+  dontFixup = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 schema.graphql schema.json -t "$out/share/octokit-graphql-schema"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    graphql = "${finalAttrs.finalPackage}/share/octokit-graphql-schema/schema.graphql";
-+    json = "${finalAttrs.finalPackage}/share/octokit-graphql-schema/schema.json";
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "GitHub’s GraphQL Schema";
-+    longDescription = ''
-+      GitHub's public GraphQL schema, ready for consumption by other packages,
-+      obtained from the source of the `@octokit/graphql-schema` npm package.
-+    '';
-+    homepage = "https://github.com/octokit/graphql-schema";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mightyiam ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+```
+$ nix-build /nix/store/4i2gs5b5i7nz1jkszr5ysk85fk3dibjw-perl5.42.0-Percona-Toolkit-3.7.1.drv
+these 3 derivations will be built:
+  /nix/store/xmrhkw2f9f9p5lb0bgxjl0z2g97fv82j-source.drv
+  /nix/store/jdy7xyx0zyj0g2bv93s9lni1a5df14wz-Percona-Toolkit-go-bindings-3.7.1-go-modules.drv
+  /nix/store/4i2gs5b5i7nz1jkszr5ysk85fk3dibjw-perl5.42.0-Percona-Toolkit-3.7.1.drv
+building '/nix/store/xmrhkw2f9f9p5lb0bgxjl0z2g97fv82j-source.drv'...
+structuredAttrs is enabled
+exporting https://github.com/percona/percona-toolkit.git (rev v3.7.1) into /nix/store/zlw3ynj2hrm5gk5a06bqkmmxnknk90qb-source
+Initialized empty Git repository in /nix/store/zlw3ynj2hrm5gk5a06bqkmmxnknk90qb-source/.git/
+remote: Enumerating objects: 3613, done.
+remote: Counting objects: 100% (3613/3613), done.
+remote: Compressing objects: 100% (2581/2581), done.
+remote: Total 3613 (delta 1164), reused 2420 (delta 898), pack-reused 0 (from 0)
+Receiving objects: 100% (3613/3613), 21.85 MiB | 22.60 MiB/s, done.
+Resolving deltas: 100% (1164/1164), done.
+From https://github.com/percona/percona-toolkit
+ * tag               v3.7.1     -> FETCH_HEAD
+Switched to a new branch 'fetchgit'
+Enumerating objects: 3612, done.
+Counting objects: 100% (3612/3612), done.
+Compressing objects: 100% (3478/3478), done.
+Writing objects: 100% (3612/3612), done.
+Total 3612 (delta 937), reused 2393 (delta 0), pack-reused 0 (from 0)
+Enumerating objects: 3612, done.
+Nothing new to pack.
+error: hash mismatch in fixed-output derivation '/nix/store/xmrhkw2f9f9p5lb0bgxjl0z2g97fv82j-source.drv':
+         specified: sha256-bdEc+vaWxEN5jzd1bcScBj1QV7Oz7Xn3XWeW6TvkE/E=
+            got:    sha256-DKypgv6J9QxMVoKvv+5oRp85V14cVkzt+tHj5jG5arY=
+error: Cannot build '/nix/store/jdy7xyx0zyj0g2bv93s9lni1a5df14wz-Percona-Toolkit-go-bindings-3.7.1-go-modules.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/6klbmyp01nk3rnsfvzywvc8b47xllmmi-Percona-Toolkit-go-bindings-3.7.1-go-modules
+error: Cannot build '/nix/store/4i2gs5b5i7nz1jkszr5ysk85fk3dibjw-perl5.42.0-Percona-Toolkit-3.7.1.drv'.
+       Reason: 1 dependency failed.
+       Output paths:
+         /nix/store/j10ylfqinjrkhahfa7320v8qg7500g8i-perl5.42.0-Percona-Toolkit-3.7.1
+error: Build failed due to failed dependency
+```
