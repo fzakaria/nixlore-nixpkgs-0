@@ -1,33 +1,40 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] bubblewrap: fix the license
-Date: Mon, 14 Sep 2026 05:07:21 +0000
-Message-ID: <563094.patch.70ecd27de1b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] libde265: 1.1.1 -> 1.1.2
+Date: Mon, 14 Sep 2026 05:07:22 +0000
+Message-ID: <563094.patch.d7b504046410@nixpkgs.nixlore.dev>
 In-Reply-To: <563094@nixpkgs.nixlore.dev>
 References: <563094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/70ecd27de1b288259640f25b72c762c40eb89341
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563094/commits/d7b504046410076c45c79bed87123f1672ff59a4
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/bubblewrap/commit/f74c7745a7c2ff95eca04d9e5927c01faf537a6e
-(cherry picked from commit 967629f044914376873efa81b1f353f74a8ab6fb)
+(cherry picked from commit 04469b852a9357ba40987264b9b3f9795311bbe3)
 ---
- pkgs/by-name/bu/bubblewrap/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/li/libde265/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
-index 989c0c21f7d9..542cf9db780e 100644
---- a/pkgs/by-name/bu/bubblewrap/package.nix
-+++ b/pkgs/by-name/bu/bubblewrap/package.nix
-@@ -54,7 +54,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/containers/bubblewrap/releases/tag/${finalAttrs.src.rev}";
-     description = "Unprivileged sandboxing tool";
-     homepage = "https://github.com/containers/bubblewrap";
--    license = lib.licenses.lgpl2Plus;
-+    license = lib.licenses.lgpl21Plus;
-     maintainers = with lib.maintainers; [ dotlambda ];
-     platforms = lib.platforms.linux;
-     mainProgram = "bwrap";
+diff --git a/pkgs/by-name/li/libde265/package.nix b/pkgs/by-name/li/libde265/package.nix
+index 771b9e336634..c06ce4404ea8 100644
+--- a/pkgs/by-name/li/libde265/package.nix
++++ b/pkgs/by-name/li/libde265/package.nix
+@@ -15,14 +15,14 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.1.1";
++  version = "1.1.2";
+   pname = "libde265";
+ 
+   src = fetchFromGitHub {
+     owner = "strukturag";
+     repo = "libde265";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-ZHfPC86oylqt2bwWMJRWVjdMEEmX6UOKR7XkR0HPyok=";
++    hash = "sha256-dXUkSGviRfQkWacxMpH2vyLiSMvsetFw6ncrTW1SZaQ=";
+   };
+ 
+   nativeBuildInputs = [
