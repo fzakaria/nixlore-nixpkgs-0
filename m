@@ -1,15 +1,15 @@
-From: "yash-garg" <yash-garg@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] authelia: 4.39.22 -> 4.39.27
-Date: Mon, 14 Sep 2026 04:48:27 +0000
-Message-ID: <562831.c5659168233@nixpkgs.nixlore.dev>
-In-Reply-To: <562831@nixpkgs.nixlore.dev>
-References: <562831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq_8_{7,8,9}: fix build by adding missing camlp5
+Date: Mon, 14 Sep 2026 04:53:42 +0000
+Message-ID: <562865.c5659203140@nixpkgs.nixlore.dev>
+In-Reply-To: <562865@nixpkgs.nixlore.dev>
+References: <562865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562831#issuecomment-5659168233
-X-GitHub-Login: yash-garg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562865#issuecomment-5659203140
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bump also fixes an important issue: https://github.com/authelia/authelia/issues/13149
+Indeed, this fixes a regression due to e2710097424e9ffbef1fbbc97702edbc5003d803.
