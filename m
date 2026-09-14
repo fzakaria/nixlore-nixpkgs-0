@@ -1,15 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-09-03 -> 0-unstable-2026-09-13
-Date: Mon, 14 Sep 2026 22:05:34 +0000
-Message-ID: <563340.merged.1789423534@nixpkgs.nixlore.dev>
-In-Reply-To: <563340@nixpkgs.nixlore.dev>
-References: <563340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ungoogled-chromium: 152.0.7977.82-1 -> 153.0.8010.36-1
+Date: Mon, 14 Sep 2026 22:05:46 +0000
+Message-ID: <563315.r5203379217@nixpkgs.nixlore.dev>
+In-Reply-To: <563315@nixpkgs.nixlore.dev>
+References: <563315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563340
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563315#pullrequestreview-5203379217
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6837dada96f2d3a65be5fb48a1de63cdddc1cfc9.
+Approved.
+
+~~~shellSession
+$ nix-build -A ungoogled nixos/tests/chromium.nix
+/nix/store/ch354bq1z5qagw3vbz0d22njks9jmalg-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563315`
+Commit: `ad34cf417069a302459fcaf84eeaf274a666a438`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- ungoogled-chromium
+- vscode-extensions.yzane.markdown-pdf
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
