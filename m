@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pnpm_11: 11.25.0 -> 11.27.0
-Date: Mon, 14 Sep 2026 21:12:13 +0000
-Message-ID: <563339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm_11: 11.25.0 -> 11.27.0
+Date: Mon, 14 Sep 2026 21:12:14 +0000
+Message-ID: <563339.patch.057f8c8f7e66@nixpkgs.nixlore.dev>
+In-Reply-To: <563339@nixpkgs.nixlore.dev>
+References: <563339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563339/commits/057f8c8f7e66c5ec23ea1203046873a066ec6a40
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #562270.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 8331d3f1d011c42be347f3d852d5af00aa4e49f6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563339
-base-commit: 1eb10f72728f5a89de6c5f7a9f51894f2038f6c9
+ pkgs/development/tools/pnpm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/pnpm/default.nix b/pkgs/development/tools/pnpm/default.nix
+index 27a71f849f8d..4474934a9e52 100644
+--- a/pkgs/development/tools/pnpm/default.nix
++++ b/pkgs/development/tools/pnpm/default.nix
+@@ -53,8 +53,8 @@ let
+       hash = "sha256-WOFDJYhx31FYm2UcBiBdq+xIdmpdu6PCWZm2m1C+WY4=";
+     };
+     "11" = {
+-      version = "11.25.0";
+-      hash = "sha256-M90HSPJ+eRbE8ci2lDRhmD40U7BrvaYxKmKAEwtIgeU=";
++      version = "11.27.0";
++      hash = "sha256-QKMlFaJVB/jyJt+74lOA4vBTlEwuzGTAwcuYtBy7ke8=";
+     };
+   };
+ 
