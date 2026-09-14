@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] traefik: 3.7.10 -> 3.7.13
-Date: Sun, 13 Sep 2026 21:58:29 +0000
-Message-ID: <562188.closed.1789336709@nixpkgs.nixlore.dev>
-In-Reply-To: <562188@nixpkgs.nixlore.dev>
-References: <562188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-153-unwrapped: 153.1.1esr -> 153.2.0esr
+Date: Mon, 14 Sep 2026 04:36:21 +0000
+Message-ID: <562166.merged.1789360581@nixpkgs.nixlore.dev>
+In-Reply-To: <562166@nixpkgs.nixlore.dev>
+References: <562166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562188
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562166
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as 1b270e0ac0aefd0e39d81acd4fefc53caad26afa.
