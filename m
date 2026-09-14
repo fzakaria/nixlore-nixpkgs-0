@@ -1,43 +1,24 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weblate: 2026.6.1 -> 2026.9.1
-Date: Mon, 14 Sep 2026 10:26:51 +0000
-Message-ID: <563163.patch.202ad577d3cf@nixpkgs.nixlore.dev>
-In-Reply-To: <563163@nixpkgs.nixlore.dev>
-References: <563163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] vivaldi: 8.2.4133.47 -> 8.2.4133.52
+Date: Mon, 14 Sep 2026 10:30:33 +0000
+Message-ID: <563164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563163/commits/202ad577d3cf6b3bf63ef198b4abece27889060f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563164
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/WeblateOrg/weblate/compare/weblate-2026.6.1...weblate-2026.9.1
+Bot-based backport to `release-26.05`, triggered by a label in #563050.
 
-Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-2026.9.1
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/we/weblate/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-index 9785ff80051c..2c18889f83e0 100644
---- a/pkgs/by-name/we/weblate/package.nix
-+++ b/pkgs/by-name/we/weblate/package.nix
-@@ -50,7 +50,7 @@ let
- in
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "weblate";
--  version = "2026.6.1";
-+  version = "2026.9.1";
-   pyproject = true;
- 
-   outputs = [
-@@ -62,7 +62,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "WeblateOrg";
-     repo = "weblate";
-     tag = "weblate-${finalAttrs.version}";
--    hash = "sha256-7dhEkU2sVIjMPPR/0U2sMFXG6bl8s5WDvw8MyZZhqNE=";
-+    hash = "sha256-T28Qq4iAjm14Lj2i1+db9mpCw7BOSLNbygrbnuViI3U=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/563164
+base-commit: a6e6912fef0e813b09390a840e4a50d14437f31f
