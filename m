@@ -1,35 +1,88 @@
 From: "DreamingCodes" <me@dreaming.codes>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add dreamingcodes
-Date: Mon, 14 Sep 2026 19:22:56 +0000
-Message-ID: <563301.patch.e79c2762508d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bazel-diff: init at 46.1.0
+Date: Mon, 14 Sep 2026 19:22:57 +0000
+Message-ID: <563301.patch.0f62cfee1b99@nixpkgs.nixlore.dev>
 In-Reply-To: <563301@nixpkgs.nixlore.dev>
 References: <563301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563301/commits/e79c2762508d98b287e354c46c8bc3eb8f0ebc6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563301/commits/0f62cfee1b99c9b871f0cb1bbe2928fa74df564c
 X-GitHub-Login: Dreaming-Codes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ba/bazel-diff/package.nix | 63 ++++++++++++++++++++++++++
+ 1 file changed, 63 insertions(+)
+ create mode 100644 pkgs/by-name/ba/bazel-diff/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d7b227d8b507..a06e8d250e0e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7691,6 +7691,12 @@
-     githubId = 446083;
-     name = "Daniel Rebelo de Oliveira";
-   };
-+  dreamingcodes = {
-+    email = "dev@dreaming.codes";
-+    github = "DreamingCodes";
-+    githubId = 22286858;
-+    name = "Lorenzo Rizzotti";
+diff --git a/pkgs/by-name/ba/bazel-diff/package.nix b/pkgs/by-name/ba/bazel-diff/package.nix
+new file mode 100644
+index 000000000000..57de790eee64
+--- /dev/null
++++ b/pkgs/by-name/ba/bazel-diff/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  buildPackages,
++  gitMinimal,
++  protobuf,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "bazel-diff";
++  version = "46.1.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Tinder";
++    repo = "bazel-diff";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-eDjpBRkCRdITme3JIPeaPKq7tyzLaXkE01xy0WJLwYE=";
 +  };
-   drets = {
-     email = "dmitryrets@gmail.com";
-     github = "drets";
++
++  cargoHash = "sha256-81laUoduvxYHF9+w+kvS7AKv7/5xhm2ONOHuCOGLqJU=";
++
++  postPatch = ''
++    sed -i '0,/^version =/s/^version = .*/version = "${finalAttrs.version}"/' Cargo.toml
++  '';
++
++  cargoTestFlags = [
++    "--lib"
++    "--bin=bazel-diff"
++  ];
++
++  nativeBuildInputs = [
++    protobuf
++  ];
++
++  nativeCheckInputs = [
++    gitMinimal
++  ];
++
++  env.PROTOC = lib.getExe buildPackages.protobuf;
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Determine impacted Bazel targets between two revisions";
++    homepage = "https://github.com/Tinder/bazel-diff";
++    changelog = "https://github.com/Tinder/bazel-diff/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
++      dreamingcodes
++      water-sucks
++    ];
++    mainProgram = "bazel-diff";
++  };
++})
