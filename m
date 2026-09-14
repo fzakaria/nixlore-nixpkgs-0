@@ -1,39 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mold-unwrapped: 2.42.0 -> 2.42.1
-Date: Mon, 14 Sep 2026 21:51:08 +0000
-Message-ID: <563350.patch.808fab0f9bf5@nixpkgs.nixlore.dev>
-In-Reply-To: <563350@nixpkgs.nixlore.dev>
-References: <563350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] umbriel: 0-unstable-2026-09-03 -> 0-unstable-2026-09-13
+Date: Mon, 14 Sep 2026 21:51:29 +0000
+Message-ID: <563340.c5671304153@nixpkgs.nixlore.dev>
+In-Reply-To: <563340@nixpkgs.nixlore.dev>
+References: <563340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563350/commits/808fab0f9bf5cce89d189b0af27755dead34ef48
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563340#issuecomment-5671304153
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/rui314/mold/releases/tag/v2.42.1
----
- pkgs/by-name/mo/mold-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@samiser wants to merge this PR.
 
-diff --git a/pkgs/by-name/mo/mold-unwrapped/package.nix b/pkgs/by-name/mo/mold-unwrapped/package.nix
-index c437ba87c84e..9e5c6b387657 100644
---- a/pkgs/by-name/mo/mold-unwrapped/package.nix
-+++ b/pkgs/by-name/mo/mold-unwrapped/package.nix
-@@ -26,13 +26,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mold-unwrapped";
--  version = "2.42.0";
-+  version = "2.42.1";
- 
-   src = fetchFromGitHub {
-     owner = "rui314";
-     repo = "mold";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-PPKYjdU4aLxhGLSZTTZFt06/yVi1cTjJalovr/ohDew=";
-+    hash = "sha256-3buWURGv4cnXUArWAjH+0Qwa54EAP//INe+/27Wt1S8=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: samiser is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: samiser is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
