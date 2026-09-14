@@ -1,44 +1,55 @@
-From: "Jeremy Fleischman" <me@jfly.fyi>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/qemu-vm: virtiofsd requires shared memory
-Date: Mon, 14 Sep 2026 20:31:42 +0000
-Message-ID: <563324.patch.0390e69d8d85@nixpkgs.nixlore.dev>
-In-Reply-To: <563324@nixpkgs.nixlore.dev>
-References: <563324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 3.2.0 -> 3.2.1
+Date: Mon, 14 Sep 2026 20:31:46 +0000
+Message-ID: <563303.c5670396907@nixpkgs.nixlore.dev>
+In-Reply-To: <563303@nixpkgs.nixlore.dev>
+References: <563303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563324/commits/0390e69d8d8569776ceefd5ec424eb8e21dfed85
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563303#issuecomment-5670396907
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We recently switched to virtiofs for qemu-vms run on Linux
-(https://github.com/NixOS/nixpkgs/pull/552774). I suspect we
-only tested it with nixos tests, which just [happen to enable shared memory](https://github.com/NixOS/nixpkgs/blob/673028b7b1845fb74dab830518892c917634b95a/nixos/lib/testing/driver.nix#L259)
-for the ssh backdoor. However, for folks using qemu-vm.nix outside of nixos
-tests, they'll experience virtiofsd crashing with [some very obtuse
-messages](https://gitlab.com/virtio-fs/virtiofsd/-/work_items/127).
+## :x: `nixpkgs-review` result
 
-Reported by @fricklerhandwerk in
-<https://github.com/NixOS/nixpkgs/pull/552774#issuecomment-5668027063>.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563303`
+Commit: [`d73f671a582330be7e1cec35b0232826ed22dc3e`](https://github.com/NixOS/nixpkgs/commit/d73f671a582330be7e1cec35b0232826ed22dc3e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d73f671a582330be7e1cec35b0232826ed22dc3e..pull/563303/head))
+Merge: [`230241c9ad25dd5d05b7e08e20792839dd13edb5`](https://github.com/NixOS/nixpkgs/commit/230241c9ad25dd5d05b7e08e20792839dd13edb5)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34892548349/attempts/1
+
 ---
- nixos/modules/virtualisation/qemu-vm.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+### `x86_64-linux`
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 61366c3ea75f..3afe34f0a2a7 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -741,7 +741,11 @@ in
-     };
- 
-     virtualisation.qemu = {
--      enableSharedMemory = mkEnableOption "shared memory";
-+      enableSharedMemory = mkOption {
-+        type = types.bool;
-+        default = useVirtiofs; # Need shared memory for virtiofs: <https://www.qemu.org/docs/master/system/devices/virtio/vhost-user.html#shared-memory-object>
-+        description = "Enable shared memory";
-+      };
- 
-       package = mkOption {
-         type = types.package;
+  :white_check_mark: 3 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- immich
+
+  :white_check_mark: 2 packages built:
+
+- immich-cli
+- immich-machine-learning
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- immich-cli
