@@ -1,12 +1,12 @@
 From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] brltty: add polkit support
-Date: Mon, 14 Sep 2026 09:26:57 +0000
-Message-ID: <544333.r5196060695@nixpkgs.nixlore.dev>
-In-Reply-To: <544333@nixpkgs.nixlore.dev>
-References: <544333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brltty: initrd support; optional bluetooth/python/tcl
+Date: Mon, 14 Sep 2026 09:29:56 +0000
+Message-ID: <544358.r5196086722@nixpkgs.nixlore.dev>
+In-Reply-To: <544358@nixpkgs.nixlore.dev>
+References: <544358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544333#pullrequestreview-5196060695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544358#pullrequestreview-5196086722
 X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
