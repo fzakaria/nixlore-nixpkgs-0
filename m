@@ -1,44 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "secretmango" <secretmango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] multica-cli: 0.4.39 -> 0.4.43
-Date: Mon, 14 Sep 2026 20:37:27 +0000
-Message-ID: <563326.patch.0f857ff15643@nixpkgs.nixlore.dev>
-In-Reply-To: <563326@nixpkgs.nixlore.dev>
-References: <563326@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.ifcopenshell
+Date: Mon, 14 Sep 2026 20:37:30 +0000
+Message-ID: <563327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563326/commits/0f857ff156436bcc488861ec0e402f589e06a2e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563327
+X-GitHub-Login: secretmango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mu/multica-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mu/multica-cli/package.nix b/pkgs/by-name/mu/multica-cli/package.nix
-index 411e27b719a3..477f5440c070 100644
---- a/pkgs/by-name/mu/multica-cli/package.nix
-+++ b/pkgs/by-name/mu/multica-cli/package.nix
-@@ -9,18 +9,18 @@ buildGoModule rec {
-   __structuredAttrs = true;
- 
-   pname = "multica-cli";
--  version = "0.4.39";
-+  version = "0.4.43";
- 
-   src = fetchFromGitHub {
-     owner = "multica-ai";
-     repo = "multica";
-     rev = "v${version}";
--    hash = "sha256-xcj0Jl/+7eiVIVLhEM2lH88SH6PTYniwep4mXa4nhk4=";
-+    hash = "sha256-M/Zc9Bc/IKK2Dwc9TbNGz3OCDARmQQOXRTLPYw9iLZs=";
-   };
- 
-   sourceRoot = "${src.name}/server";
- 
--  vendorHash = "sha256-QwVYfMtRL4eSRvQ9TuuVQyRXUHWPQXoAzdd9KX+D8lQ=";
-+  vendorHash = "sha256-a3khoppmpS5o+ZJqWjcFwLKpUSXfTG9P5/4lLdBr+tY=";
- 
-   subPackages = [ "cmd/multica" ];
- 
+- Unstable (26.11)
+
+### Steps to reproduce
+
+install ifcopenshell as a dependency of something
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/345764648
+
+### Relevant log output
+
+```console
+none
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.50, NixOS, 26.11 (Zokor), 26.11.20260910.8ce4ef6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/wr3njgpzrbmxfcdys91h0x23i9v12551-source`
+
+
+### Notify maintainers
+
+@imincik @autra @l0b0 @nh2 @nialov @sikmir @willcohen
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563327
