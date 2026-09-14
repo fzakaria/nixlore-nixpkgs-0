@@ -1,19 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] {lomiri,lomiri-qt6}.*: Fixes after CMake & gtest bumps
-Date: Mon, 14 Sep 2026 19:24:24 +0000
-Message-ID: <562393.r5201906615@nixpkgs.nixlore.dev>
-In-Reply-To: <562393@nixpkgs.nixlore.dev>
-References: <562393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aliyun-cli: 3.5.1 -> 3.5.2
+Date: Mon, 14 Sep 2026 19:25:33 +0000
+Message-ID: <562361.r5201917140@nixpkgs.nixlore.dev>
+In-Reply-To: <562361@nixpkgs.nixlore.dev>
+References: <562361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562393#pullrequestreview-5201906615
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562361#pullrequestreview-5201917140
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Seems reasonable.
-
-Reviewed-by: Hythera <Hythera@users.noreply.github.com>
+The new `-tags aliyun_cli_packed_meta` may require some attention.
