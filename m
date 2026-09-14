@@ -1,49 +1,69 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dejavu-fonts: enable strictDeps, enable structuredAttrs
-Date: Mon, 14 Sep 2026 14:31:14 +0000
-Message-ID: <563235@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dejavu-fonts: enable strictDeps, enable structuredAttrs
+Date: Mon, 14 Sep 2026 14:31:15 +0000
+Message-ID: <563235.patch.d883b3e838aa@nixpkgs.nixlore.dev>
+In-Reply-To: <563235@nixpkgs.nixlore.dev>
+References: <563235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563235/commits/d883b3e838aa23f5371e128e45b39e2f6718cf27
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No change in output of `nix-build -A dejavu_fonts`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563235
-base-commit: 6fcf3658738f412f2c60b7ba44dccfb986d4aba1
+ pkgs/data/fonts/dejavu-fonts/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/data/fonts/dejavu-fonts/default.nix b/pkgs/data/fonts/dejavu-fonts/default.nix
+index 12d35f592a18..f06b8ef86e9c 100644
+--- a/pkgs/data/fonts/dejavu-fonts/default.nix
++++ b/pkgs/data/fonts/dejavu-fonts/default.nix
+@@ -40,6 +40,8 @@ let
+       perlPackages.FontTTF
+     ];
+ 
++    strictDeps = true;
++
+     src = fetchFromGitHub {
+       owner = "dejavu-fonts";
+       repo = "dejavu-fonts";
+@@ -53,25 +55,37 @@ let
+ 
+     installPhase = "install -m444 -Dt $out/share/fonts/truetype build/*.ttf";
+ 
++    __structuredAttrs = true;
++
+     inherit meta;
+   };
+ 
+   minimal = stdenv.mkDerivation {
+     pname = "dejavu-fonts-minimal";
+     inherit version;
++    strictDeps = true;
++
+     buildCommand = ''
+       install -m444 -Dt $out/share/fonts/truetype ${full-ttf}/share/fonts/truetype/DejaVuSans.ttf
+     '';
++
++    __structuredAttrs = true;
++
+     inherit meta;
+   };
+ in
+ stdenv.mkDerivation {
+   pname = "dejavu-fonts";
+   inherit version;
++  strictDeps = true;
++
+   buildCommand = ''
+     install -m444 -Dt $out/share/fonts/truetype ${full-ttf}/share/fonts/truetype/*.ttf
+     ln -s --relative --force --target-directory=$out/share/fonts/truetype ${minimal}/share/fonts/truetype/DejaVuSans.ttf
+   '';
++
++  __structuredAttrs = true;
++
+   inherit meta;
+ 
+   passthru = { inherit minimal full-ttf; };
