@@ -1,13 +1,13 @@
-From: "0x57e11a" <0x57e11a@users.noreply.github.com>
+From: "DeusProx" <DeusProx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/stalwart: update module for 0.16/1.0+
-Date: Mon, 14 Sep 2026 19:04:04 +0000
-Message-ID: <552103.rc4008567973@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 20:51:18 +0000
+Message-ID: <552103.rc4009477665@nixpkgs.nixlore.dev>
 In-Reply-To: <552103.rc4006647605@nixpkgs.nixlore.dev>
 References: <552103@nixpkgs.nixlore.dev> <552103.rc4006647605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4008567973
-X-GitHub-Login: 0x57e11a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552103#discussion_r4009477665
+X-GitHub-Login: DeusProx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          name: value:
 > +          variant (if value.reconcile then "reconcile" else "upsert") {
 
-... yes we should
+Only found it by accident when playing around with this PR for my new setup.
 
-ashamed to have made that mistake, huge oversight
-
-thank you lol
+I'm really impressed how all of this nix code is done. Thanks for your work. I'm looking forward to the merge!
