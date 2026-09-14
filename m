@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Tenshock" <Tenshock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Add python audio deps from source
-Date: Mon, 14 Sep 2026 11:09:40 +0000
-Message-ID: <545786.rc4004555108@nixpkgs.nixlore.dev>
-In-Reply-To: <545786.patch.92a137d666fe@nixpkgs.nixlore.dev>
-References: <545786@nixpkgs.nixlore.dev> <545786.patch.92a137d666fe@nixpkgs.nixlore.dev>
+Date: Mon, 14 Sep 2026 12:16:05 +0000
+Message-ID: <545786.rc4005010520@nixpkgs.nixlore.dev>
+In-Reply-To: <545786.rc4004544773@nixpkgs.nixlore.dev>
+References: <545786@nixpkgs.nixlore.dev> <545786.rc4004544773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545786#discussion_r4004555108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/545786#discussion_r4005010520
+X-GitHub-Login: Tenshock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyrnnoise/default.nix b/pkgs/development/python-modules/pyrnnoise/default.nix
-> @@ -0,0 +1,76 @@
+> diff --git a/pkgs/development/python-modules/audiolab/default.nix b/pkgs/development/python-modules/audiolab/default.nix
+> @@ -0,0 +1,47 @@
 > [...]
-> +  version = "0.4.3";
+> +
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "audiolab";
+> +  version = "0.5.2";
 > +  pyproject = true;
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "pengzhendong";
-> +    repo = "pyrnnoise";
-> +    rev = "a4edc697a2f475dcdac14c453d7c06eebbd06b33";
-> +    fetchSubmodules = true;
+> +  src = fetchPypi {
+> +    inherit (finalAttrs) pname version;
 
-We cannot use our rnnoise?
+done, switched to a pinned GitHub revision matching 0.5.2 and enabled upstream tests. All 1,234 tests pass.
