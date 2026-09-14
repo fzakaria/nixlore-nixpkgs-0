@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bcachefs-tools: 1.39.5 -> 1.39.6
-Date: Mon, 14 Sep 2026 13:19:58 +0000
-Message-ID: <562588.c5664623232@nixpkgs.nixlore.dev>
-In-Reply-To: <562588@nixpkgs.nixlore.dev>
-References: <562588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silo: 2026-08-06T00-00-00Z -> 2026-09-03T13-18-01Z
+Date: Mon, 14 Sep 2026 13:25:54 +0000
+Message-ID: <562642.merged.1789392354@nixpkgs.nixlore.dev>
+In-Reply-To: <562642@nixpkgs.nixlore.dev>
+References: <562642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562588#issuecomment-5664623232
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562642
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This no longer causes a rebuild of all the nixos tests so next time it can go to master.
+Merged into master as 855c4f0036d95095070142a494278d52ec6fe543.
