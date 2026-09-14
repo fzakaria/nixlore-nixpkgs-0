@@ -1,17 +1,17 @@
-From: "Hythera" <Hythera@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] resources: 1.10.2 -> 51
-Date: Mon, 14 Sep 2026 20:32:27 +0000
-Message-ID: <563298.r5202604869@nixpkgs.nixlore.dev>
-In-Reply-To: <563298@nixpkgs.nixlore.dev>
-References: <563298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fence: 0.1.66 -> 0.1.67
+Date: Mon, 14 Sep 2026 20:32:53 +0000
+Message-ID: <563058.r5202608753@nixpkgs.nixlore.dev>
+In-Reply-To: <563058@nixpkgs.nixlore.dev>
+References: <563058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563298#pullrequestreview-5202604869
-X-GitHub-Login: Hythera
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563058#pullrequestreview-5202608753
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-diff: https://gitlab.gnome.org/GNOME/Incubator/resources/-/compare/v1.10.2...51.0
+Approved.
 
-Thanks! Skimmed through the diff. Update seems fine. The license was incorrect before this update. It should be fixed in a separate commit.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
