@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/linyaps: containers fail to start after a system update (ll-box mkdirat EACCES into cached overlay lowerdir)
-Date: Mon, 14 Sep 2026 01:59:51 +0000
-Message-ID: <561856.closed.1789351191@nixpkgs.nixlore.dev>
-In-Reply-To: <561856@nixpkgs.nixlore.dev>
-References: <561856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
+Date: Mon, 14 Sep 2026 06:12:52 +0000
+Message-ID: <562003.r5194434318@nixpkgs.nixlore.dev>
+In-Reply-To: <562003@nixpkgs.nixlore.dev>
+References: <562003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561856
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#pullrequestreview-5194434318
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
