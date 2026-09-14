@@ -1,43 +1,47 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minari: 0.5.3 -> 0.5.4
-Date: Mon, 14 Sep 2026 09:08:06 +0000
-Message-ID: <563128.c5661611134@nixpkgs.nixlore.dev>
-In-Reply-To: <563128@nixpkgs.nixlore.dev>
-References: <563128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] coolprop: init at 8.0.0
+Date: Mon, 14 Sep 2026 09:08:25 +0000
+Message-ID: <563143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563128#issuecomment-5661611134
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563143
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Initial import of Cool prop library https://coolprop.org/ - can be used to calculate refrigeration cycles and heat pumps.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux (on x86 via `--system aarch64-linux`)
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality. (wrote test binary, using lib via pkg-config)
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 563128`
-Commit: `2058f9efcc300ce4abb738b1e22bcd72428f027a`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- python313Packages.minari
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- python313Packages.minari
-
----
-### `aarch64-darwin`
-
-  ✅ 3 packages built:
-
-- minari
-- python314Packages.minari
-- python313Packages.minari
+GitHub: https://github.com/NixOS/nixpkgs/pull/563143
+base-commit: 4aea89f0a79ac6519648a9361d2bd8ab22d5fd73
