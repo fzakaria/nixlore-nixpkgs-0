@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "dwoffinden" <dwoffinden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv/problems: use generated problems for legacy field values
-Date: Mon, 14 Sep 2026 11:31:40 +0000
-Message-ID: <557381.merged.1789385500@nixpkgs.nixlore.dev>
-In-Reply-To: <557381@nixpkgs.nixlore.dev>
-References: <557381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
+Date: Mon, 14 Sep 2026 11:51:38 +0000
+Message-ID: <557198.c5663457123@nixpkgs.nixlore.dev>
+In-Reply-To: <557198@nixpkgs.nixlore.dev>
+References: <557198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557381
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#issuecomment-5663457123
+X-GitHub-Login: dwoffinden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8a7ef7c8a8150e149a52a8ed4c90f5ccc4aeedf5.
+FYI there's also https://github.com/NixOS/nixpkgs/pull/530138 for this package
