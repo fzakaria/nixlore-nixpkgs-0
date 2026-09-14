@@ -1,53 +1,76 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.exllamav3: 1.4.8 -> 1.5.0; tabbyapi: 0-unstable-2026-09-07 -> 0-unstable-2026-09-14
-Date: Mon, 14 Sep 2026 18:07:52 +0000
-Message-ID: <563287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.exllamav3: 1.4.8 -> 1.5.0
+Date: Mon, 14 Sep 2026 18:07:53 +0000
+Message-ID: <563287.patch.5c7097d108c6@nixpkgs.nixlore.dev>
+In-Reply-To: <563287@nixpkgs.nixlore.dev>
+References: <563287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563287/commits/5c7097d108c626b1866208fba429482f86bf2f4f
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exllamav3 diff: https://github.com/turboderp-org/exllamav3/compare/v1.4.8...v1.5.0
-Exllamav3 releases: https://github.com/turboderp-org/exllamav3/releases/tag/v1.5.0 https://github.com/turboderp-org/exllamav3/releases/tag/v1.4.9
-Tabbyapi diff: https://github.com/theroyallab/tabbyAPI/compare/92198cca1aa48f83121027f5b9058c24d7c2d894...53da7919d4e45c63f4acbcbbc00cbe0f60a1ce65
-
-Tested usage in tabbyapi
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563287
-base-commit: c16e309336c0c03748e2f677a94e5ea1f1ff1fdd
+ .../python-modules/exllamav3/default.nix      | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
+index 6ec0b3169923..59301c5686e0 100644
+--- a/pkgs/development/python-modules/exllamav3/default.nix
++++ b/pkgs/development/python-modules/exllamav3/default.nix
+@@ -22,18 +22,28 @@
+   typing-extensions,
+ }:
+ let
+-  newerThanTuring = lib.filter (version: lib.versionOlder "7.9" version) torch.cudaCapabilities;
++  # https://github.com/turboderp-org/exllamav3/blob/master/.github/workflows/build.yml#L55
++  # https://github.com/turboderp-org/exllamav3/issues/44
++  # Using unsupported platforms the build will fail
++  cudaCapabilities = lib.intersectLists torch.cudaCapabilities [
++    "8.0"
++    "8.6"
++    "8.9"
++    "9.0"
++    "10.0"
++    "12.0"
++  ];
+ in
+ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "exllamav3";
+-  version = "1.4.8";
++  version = "1.5.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "turboderp-org";
+     repo = "exllamav3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-CnbJR5rsHzNEeQBJLdD7LGrrTgy+GKpvop1R4uY4d8U=";
++    hash = "sha256-gW6A2nWx3lumnJz7r7vxQyC1qM9Agqdr0DiL68yJvAI=";
+   };
+ 
+   pythonRelaxDeps = [
+@@ -57,7 +67,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   ];
+ 
+   dependencies = [
+-    flash-linear-attention
++    flash-linear-attention # Upstream vendors it instead
+     llguidance
+     marisa-trie
+     numpy
+@@ -73,9 +83,9 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+ 
+   env = lib.optionalAttrs torch.cudaSupport {
+     CUDA_HOME = lib.getDev cudaPackages.cuda_nvcc;
+-    # exllamav3 only supports turing or newer GPUs
+-    # https://github.com/turboderp-org/exllamav3/issues/44
+-    TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" newerThanTuring;
++    TORCH_CUDA_ARCH_LIST = lib.concatStringsSep ";" (
++      cudaCapabilities ++ [ "${lib.last cudaCapabilities}+PTX" ]
++    );
+   };
+ 
+   pythonImportsCheck = [ "exllamav3" ];
