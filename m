@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama-cpu: 0.33.3 -> 0.34.0
-Date: Mon, 14 Sep 2026 06:47:51 +0000
-Message-ID: <563042.merged.1789368471@nixpkgs.nixlore.dev>
-In-Reply-To: <563042@nixpkgs.nixlore.dev>
-References: <563042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipass: init at 2026.09.0
+Date: Mon, 14 Sep 2026 06:49:49 +0000
+Message-ID: <562875.c5660134760@nixpkgs.nixlore.dev>
+In-Reply-To: <562875@nixpkgs.nixlore.dev>
+References: <562875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563042
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562875#issuecomment-5660134760
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 327a96582eaaa2557b9e9dc8439de03e087ebb49.
+> if you set QT_STYLE_OVERRIDE=Fusion, does it show up with the ~normal theme?
+
+With that it looks like in your screenshots, but still not like it does for me in the flatpak (using the KDE Plasma Breeze theme).
