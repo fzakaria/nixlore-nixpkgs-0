@@ -1,15 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/apparmor: use structuredAttrs instead of passAsFile
-Date: Mon, 14 Sep 2026 11:28:59 +0000
-Message-ID: <563167.merged.1789385339@nixpkgs.nixlore.dev>
-In-Reply-To: <563167@nixpkgs.nixlore.dev>
-References: <563167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fish: use structuredAttrs instead of passAsFile
+Date: Mon, 14 Sep 2026 11:29:04 +0000
+Message-ID: <563166.r5197060726@nixpkgs.nixlore.dev>
+In-Reply-To: <563166@nixpkgs.nixlore.dev>
+References: <563166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563167
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563166#pullrequestreview-5197060726
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53b924654d774176b20f73018f0a5c69d066a946.
+Approved.
+
+Diff looks good, and how exactly we pass data to the formatter doesn't truly matter as this is effectively an internal utility used only by the module. Thank you for improving this.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
