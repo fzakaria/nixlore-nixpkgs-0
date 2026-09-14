@@ -1,74 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.rich-click: 1.9.8 -> 1.9.9
-Date: Mon, 14 Sep 2026 21:48:17 +0000
-Message-ID: <563349.patch.29facbb676db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.textual-fastdatatable: 0.19.1 -> 0.19.2
+Date: Mon, 14 Sep 2026 21:48:18 +0000
+Message-ID: <563349.patch.5e95817a9acf@nixpkgs.nixlore.dev>
 In-Reply-To: <563349@nixpkgs.nixlore.dev>
 References: <563349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563349/commits/29facbb676db8415c21a70d5dfbcf9e409d54c47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563349/commits/5e95817a9acfa23ece4b203c92585f05a40c9622
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ewels/rich-click/compare/v1.9.8...v1.9.9
+Diff: https://github.com/tconbeer/textual-fastdatatable/compare/v0.19.1...v0.19.2
 
-Changelog: https://github.com/ewels/rich-click/blob/v1.9.9/CHANGELOG.md
+Changelog: https://github.com/tconbeer/textual-fastdatatable/releases/tag/v0.19.2
 ---
- .../python-modules/rich-click/default.nix     | 22 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 6 deletions(-)
+ .../python-modules/textual-fastdatatable/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rich-click/default.nix b/pkgs/development/python-modules/rich-click/default.nix
-index 963fd89bd650..28454499bfe8 100644
---- a/pkgs/development/python-modules/rich-click/default.nix
-+++ b/pkgs/development/python-modules/rich-click/default.nix
-@@ -1,23 +1,31 @@
- {
-   lib,
-   buildPythonPackage,
--  click,
-   fetchFromGitHub,
--  rich,
-+
-+  # build-system
-   setuptools,
-+
-+  # dependencies
-+  click,
-+  rich,
-   typing-extensions,
-+
-+  # tests
-+  versionCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/textual-fastdatatable/default.nix b/pkgs/development/python-modules/textual-fastdatatable/default.nix
+index c7c08c05bee7..9a6d11953bde 100644
+--- a/pkgs/development/python-modules/textual-fastdatatable/default.nix
++++ b/pkgs/development/python-modules/textual-fastdatatable/default.nix
+@@ -22,7 +22,7 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "rich-click";
--  version = "1.9.8";
-+  version = "1.9.9";
+   pname = "textual-fastdatatable";
+-  version = "0.19.1";
++  version = "0.19.2";
    pyproject = true;
-+  __structuredAttrs = true;
+   __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "ewels";
-     repo = "rich-click";
+@@ -30,7 +30,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "tconbeer";
+     repo = "textual-fastdatatable";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-FjtwlWYFqI7vQ7JtpCtTIi90mbEkmHSKH8SROy9d+vU=";
-+    hash = "sha256-vFwsaqgue5IKBnBeHMa4jXFPqT7kI/WT0NieaAgtUjM=";
+-    hash = "sha256-dFKeeV3/ux5YhnkjwLJbbHr1Mms3EGcG3+ybJXxcdCI=";
++    hash = "sha256-buOgvDFzK6wRrzm7AvT7BFFzHbCNEqX3OVsFS1FyJio=";
    };
  
-   build-system = [ setuptools ];
-@@ -28,8 +36,10 @@ buildPythonPackage (finalAttrs: {
-     typing-extensions
-   ];
- 
--  # Module has no test
--  doCheck = false;
-+  # No python tests
-+  nativeCheckInputs = [
-+    versionCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "rich_click" ];
- 
+   build-system = [ hatchling ];
