@@ -1,17 +1,33 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] yaml-cpp: 0.8.0 -> 0.9.0
-Date: Tue, 15 Sep 2026 01:31:08 +0000
-Message-ID: <560590.c5673297939@nixpkgs.nixlore.dev>
-In-Reply-To: <560590@nixpkgs.nixlore.dev>
-References: <560590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] metabase: 0.59.2 -> 0.63.5
+Date: Tue, 15 Sep 2026 07:45:54 +0000
+Message-ID: <560904.r5207039503@nixpkgs.nixlore.dev>
+In-Reply-To: <560904@nixpkgs.nixlore.dev>
+References: <560904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560590#issuecomment-5673297939
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560904#pullrequestreview-5207039503
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're welcome! Thanks for putting up with all the back-and-forth.
+Approved.
 
-Hoping nothing that I wasn't able to `nixpkgs-review` will break… :crossed_fingers:
+Looks good, starts correctly.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 560904`
+Commit: `fc65fcdf491b6411abbfe5b8f2aec5d84ba3a399`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- metabase
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
