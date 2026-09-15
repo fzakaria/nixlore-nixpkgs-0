@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ninoceros" <Ninoceros@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.fastgit: 0.1.3 -> 0.1.4
-Date: Tue, 15 Sep 2026 21:30:34 +0000
-Message-ID: <563713.patch.5ae815d80220@nixpkgs.nixlore.dev>
-In-Reply-To: <563713@nixpkgs.nixlore.dev>
-References: <563713@nixpkgs.nixlore.dev>
+Subject: Re: lockbook-desktop: crashes due to a linking error
+Date: Tue, 15 Sep 2026 21:30:35 +0000
+Message-ID: <563669.c5688362473@nixpkgs.nixlore.dev>
+In-Reply-To: <563669@nixpkgs.nixlore.dev>
+References: <563669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563713/commits/5ae815d80220e8ebecfe90c7127874c6e45311d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563669#issuecomment-5688362473
+X-GitHub-Login: Ninoceros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/fastgit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Thanks for reporting and giving lockbook a go.
+> 
+> Regarding the main issue:
+> 
+> I'm a bit confused, you linked the fixed PR which was indeed [backported to 26.05](https://github.com/NixOS/nixpkgs/pull/539954) successfully. So all you'd have to do is `(sudo?) nix-channel --update` and then you wouldn't need that additional expression. Another way for me to say this is you're trying 26.6.1 and 26.6.22 has the bugfix and is available on stable 26.05.
 
-diff --git a/pkgs/development/python-modules/fastgit/default.nix b/pkgs/development/python-modules/fastgit/default.nix
-index 0d51957dfdde..a9b86fc6f27a 100644
---- a/pkgs/development/python-modules/fastgit/default.nix
-+++ b/pkgs/development/python-modules/fastgit/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "fastgit";
--  version = "0.1.3";
-+  version = "0.1.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "AnswerDotAI";
-     repo = "fastgit";
-     tag = finalAttrs.version;
--    hash = "sha256-yN471RY02Ccpct0zrHxhHkiz5Fpbmpgwx+fzSktib4E=";
-+    hash = "sha256-sBnl4CWYts4cjQ/etfPN1IZWlT1TPDGW+aM/oPukR0E=";
-   };
- 
-   build-system = [ setuptools ];
+Okay thanks to your reply I just realised this was absolutely a skill issue on my part, and I own it. I wasn't aware I needed to update the channels even in between major updates... So I did that, tried the base package without any override and it worked.
+
+So, thanks for answering even though the software had no actual role in this problem of mine, and thanks too for answering this fast !
