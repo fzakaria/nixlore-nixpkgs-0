@@ -1,42 +1,24 @@
-From: "Miroslav Prasil" <miroslav@prasil.info>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mise: 2026.8.6 -> 2026.9.9
-Date: Tue, 15 Sep 2026 20:56:26 +0000
-Message-ID: <563702.patch.a9dc3b24bd03@nixpkgs.nixlore.dev>
-In-Reply-To: <563702@nixpkgs.nixlore.dev>
-References: <563702@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] google-chrome: update aarch64-darwin DL link from http to https
+Date: Tue, 15 Sep 2026 20:56:41 +0000
+Message-ID: <563703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563702/commits/a9dc3b24bd03e4cb9a286abbabce4864e8c24b4c
-X-GitHub-Login: mprasil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563703
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mise/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #563670.
 
-diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
-index 39253c125873..1485cba71157 100644
---- a/pkgs/by-name/mi/mise/package.nix
-+++ b/pkgs/by-name/mi/mise/package.nix
-@@ -22,16 +22,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "mise";
--  version = "2026.8.6";
-+  version = "2026.9.9";
- 
-   src = fetchFromGitHub {
-     owner = "jdx";
-     repo = "mise";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dm+cIb6i+npYSIUfxaEi3ohumeT9lXXlQwYREndwZFE=";
-+    hash = "sha256-WIOyd5pbDHfODp2E9q/G6r5CyYQIuHtUkdsb4G+xaOM=";
-   };
- 
--  cargoHash = "sha256-VzRNo2fa4n4oOw27itjFebKpIhSdm8UmI/xdBBJIh9g=";
-+  cargoHash = "sha256-djDXrMfcQYyvk+7B1WYP5s8smfhvWYvjsQJb0tsx3qk=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563703
+base-commit: 8d9d85a1ad7550ec750f7e20de04d826a78fced0
