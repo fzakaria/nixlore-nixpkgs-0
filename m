@@ -1,40 +1,39 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/17] python3Packages.langchain-openai: 1.4.1 -> 1.6.2
-Date: Tue, 15 Sep 2026 21:51:25 +0000
-Message-ID: <563722.patch.bdbdb40e403d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/17] python3Packages.langgraph-checkpoint-mongodb: 0.4.0 -> 0.5.0
+Date: Tue, 15 Sep 2026 21:51:26 +0000
+Message-ID: <563722.patch.5ae3d457b009@nixpkgs.nixlore.dev>
 In-Reply-To: <563722@nixpkgs.nixlore.dev>
 References: <563722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722/commits/bdbdb40e403dbea5f9c6b713312c458c6f9dfdc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722/commits/5ae3d457b00971c14719fef020ccd591e1745280
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langchain-openai/default.nix | 4 ++--
+ .../python-modules/langgraph-checkpoint-mongodb/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-openai/default.nix b/pkgs/development/python-modules/langchain-openai/default.nix
-index a837c7c55cf2..a2f001d06322 100644
---- a/pkgs/development/python-modules/langchain-openai/default.nix
-+++ b/pkgs/development/python-modules/langchain-openai/default.nix
-@@ -33,7 +33,7 @@
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix
+index a55c9368db9b..46e36454f9ab 100644
+--- a/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix
++++ b/pkgs/development/python-modules/langgraph-checkpoint-mongodb/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage (finalAttrs: {
-   pname = "langchain-openai";
--  version = "1.4.1";
-+  version = "1.6.2";
+   pname = "langgraph-checkpoint-mongodb";
+-  version = "0.4.0";
++  version = "0.5.0";
    pyproject = true;
-   __structuredAttrs = true;
  
-@@ -41,7 +41,7 @@ buildPythonPackage (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "langchain-ai";
-     repo = "langchain";
-     tag = "langchain-openai==${finalAttrs.version}";
--    hash = "sha256-ELiQJQ8tuQX246ZOr/+iYj/vJRtIX5Cr5PIn4Ul0E8c=";
-+    hash = "sha256-VCob54ZCetohK8ZvgAHPdExr2UPgD4vxGCXM0pKW3hQ=";
+     repo = "langchain-mongodb";
+     tag = "libs/langgraph-checkpoint-mongodb/v${finalAttrs.version}";
+-    hash = "sha256-AdTAyMHNzkuvNB7DsbWxAxNKNqSxdgYwIB5UHBAAxZc=";
++    hash = "sha256-0cL28QpwcvjOQmaH1lpZZpqcThGN2fZVryWEzrN9Mrc=";
    };
  
-   sourceRoot = "${finalAttrs.src.name}/libs/partners/openai";
+   sourceRoot = "${finalAttrs.src.name}/libs/langgraph-checkpoint-mongodb";
