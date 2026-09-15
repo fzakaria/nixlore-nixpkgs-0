@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytensor: 3.3.1 -> 3.3.2
-Date: Tue, 15 Sep 2026 20:13:57 +0000
-Message-ID: <563513.merged.1789503237@nixpkgs.nixlore.dev>
-In-Reply-To: <563513@nixpkgs.nixlore.dev>
-References: <563513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cutechess: 1.4.0 -> 1.5.1
+Date: Tue, 15 Sep 2026 20:29:17 +0000
+Message-ID: <563462.r5215411207@nixpkgs.nixlore.dev>
+In-Reply-To: <563462@nixpkgs.nixlore.dev>
+References: <563462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563513
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563462#pullrequestreview-5215411207
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26f4d93c155e5f106a05a0d5dbf2ef21544f6de6.
+Approved.
+
+This update drops the libcutechess.a static library from $out/lib. Since it's strictly an internal dependency for Cute Chess that is handled differently now and upstream doesn't intend for it to be used externally, there's no reason to keep distributing it. LGTM! Builds and runs as expected.
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
