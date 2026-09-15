@@ -1,19 +1,15 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove different-error
-Date: Tue, 15 Sep 2026 14:05:13 +0000
-Message-ID: <562598.r5211048880@nixpkgs.nixlore.dev>
-In-Reply-To: <562598@nixpkgs.nixlore.dev>
-References: <562598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] python3Packages.mkdocs-material: 9.7.6 -> 9.7.7
+Date: Tue, 15 Sep 2026 14:06:22 +0000
+Message-ID: <562976.merged.1789481182@nixpkgs.nixlore.dev>
+In-Reply-To: <562976@nixpkgs.nixlore.dev>
+References: <562976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562598#pullrequestreview-5211048880
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562976
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good. Fine to merge the different-error cleanup with an empty test maintainer list.
-
-Reviewed-by: novalkun <novalkun@users.noreply.github.com>
+Merged into release-26.05 as a2a7e60dfadbbe9f7658ce0ce974e39175c35276.
