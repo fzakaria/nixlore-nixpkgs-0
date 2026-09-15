@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.rancher_rancher2: 14.1.1 -> 15.1.2
-Date: Tue, 15 Sep 2026 19:58:45 +0000
-Message-ID: <563561.r5215137878@nixpkgs.nixlore.dev>
-In-Reply-To: <563561@nixpkgs.nixlore.dev>
-References: <563561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hashicorp_google: 8.1.0 -> 8.2.0
+Date: Tue, 15 Sep 2026 19:59:04 +0000
+Message-ID: <563569.r5215141482@nixpkgs.nixlore.dev>
+In-Reply-To: <563569@nixpkgs.nixlore.dev>
+References: <563569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563561#pullrequestreview-5215137878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563569#pullrequestreview-5215141482
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
