@@ -1,17 +1,17 @@
-From: "arcayr" <arcayr@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipass: init at 2026.09.0
-Date: Tue, 15 Sep 2026 01:59:26 +0000
-Message-ID: <562875.c5673519928@nixpkgs.nixlore.dev>
-In-Reply-To: <562875@nixpkgs.nixlore.dev>
-References: <562875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bcc: remove refs to LLVM static libs that bloated closure
+Date: Tue, 15 Sep 2026 02:12:02 +0000
+Message-ID: <562660.c5673615644@nixpkgs.nixlore.dev>
+In-Reply-To: <562660@nixpkgs.nixlore.dev>
+References: <562660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562875#issuecomment-5673519928
-X-GitHub-Login: arcayr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562660#issuecomment-5673615644
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've dropped a question to the kde big brains on matrix. should hopefully have an answer in a bit, as i'm nowhere near familiar enough with qt to identify the specific issue.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-another user has replicated this on their own kde install, so it's not just you.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7569
