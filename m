@@ -1,59 +1,40 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Thomas Gerbet" <thomas.gerbet@3ds.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] makeBinaryWrapper: reject prefix/suffix with an empty path segment
-Date: Tue, 15 Sep 2026 15:37:09 +0000
-Message-ID: <563609.patch.db7e106fc13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] makeBinaryWrapper: ignore prefix/suffix empty segment check for LUA_PATH/LUA_CPATH
+Date: Tue, 15 Sep 2026 15:37:10 +0000
+Message-ID: <563609.patch.2034c6eb27c1@nixpkgs.nixlore.dev>
 In-Reply-To: <563609@nixpkgs.nixlore.dev>
 References: <563609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563609/commits/db7e106fc13e536f06fc658b52a2bf439035b7cb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563609/commits/2034c6eb27c1f3ce932468b0aa4b00e84d7c4d78
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Preferred to reject explictly the value instead of silently sanitizing
-it. It's closer to what we do for the invalid env name and it will allow
-us to spot derivation that were impacted by the issue that has not yet
-been fixed.
+These are not an issue with Lua, we can allowlist them.
 
-(cherry picked from commit d2cbb4ba810112c938f92645fa58d3fcd1d5ce18)
+This should resolve the neovim build issue reported in https://github.com/NixOS/nixpkgs/pull/548442#issuecomment-5709248256
+
+(cherry picked from commit d3c88870e907402a78fe16ef299c72c539e7346f)
 ---
- .../ma/makeBinaryWrapper/make-binary-wrapper.sh        | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
-index 275f77ea3e71..fa59cb7d15a3 100644
+index fa59cb7d15a3..1d1842fc78c2 100644
 --- a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
 +++ b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
-@@ -261,6 +261,7 @@ setEnvPrefix() {
-     val=$(escapeStringLiteral "$3")
-     printf '%s' "set_env_prefix(\"$env\", \"$sep\", \"$val\");"
-     assertValidEnvName "$1"
-+    assertNoEmptySegment "--prefix" "$1" "$2" "$3"
- }
- 
- # suffix ENV SEP VAL
-@@ -271,6 +272,7 @@ setEnvSuffix() {
-     val=$(escapeStringLiteral "$3")
-     printf '%s' "set_env_suffix(\"$env\", \"$sep\", \"$val\");"
-     assertValidEnvName "$1"
-+    assertNoEmptySegment "--suffix" "$1" "$2" "$3"
- }
- 
- # setEnv KEY VALUE
-@@ -323,6 +325,14 @@ assertValidEnvName() {
-     esac
- }
- 
-+assertNoEmptySegment() {
-+    local flag="$1" env="$2" sep="$3" val="$4"
-+    [ -n "$sep" ] || return 0
-+    if [[ "$sep$val$sep" == *"$sep$sep"* ]]; then
-+        printf '\n%s\n' "#error $flag $env would introduce an empty PATH-like segment (empty, or a leading/trailing/doubled \`$sep\`). This is interpreted as \"search the current directory\" by shells, execvp() and the dynamic linker, see https://github.com/NixOS/nixpkgs/security/advisories/GHSA-p7v3-pr2c-8584. Guard the value with e.g. lib.optionalString (list != [])."
-+    fi
-+}
-+
- setSepSurroundCheck() {
-     printf '%s' "\
- int is_surrounded_by_sep(char *env, char *ptr, unsigned long len, char *sep) {
+@@ -328,6 +328,12 @@ assertValidEnvName() {
+ assertNoEmptySegment() {
+     local flag="$1" env="$2" sep="$3" val="$4"
+     [ -n "$sep" ] || return 0
++    case "$env" in
++        # In Lua the loader will substitute the default paths or just ignore the empty segment
++        # https://github.com/lua/lua/blob/v5.5.1/loadlib.c#L274
++        # https://github.com/lua/lua/blob/v5.5.1/loadlib.c#L475
++        LUA_PATH|LUA_CPATH|LUA_PATH_*|LUA_CPATH_*) return 0 ;;
++    esac
+     if [[ "$sep$val$sep" == *"$sep$sep"* ]]; then
+         printf '\n%s\n' "#error $flag $env would introduce an empty PATH-like segment (empty, or a leading/trailing/doubled \`$sep\`). This is interpreted as \"search the current directory\" by shells, execvp() and the dynamic linker, see https://github.com/NixOS/nixpkgs/security/advisories/GHSA-p7v3-pr2c-8584. Guard the value with e.g. lib.optionalString (list != [])."
+     fi
