@@ -1,86 +1,50 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.tokenspeed-triton: 3.7.10.post20260531 -> 3.8.10.post20260920
-Date: Tue, 15 Sep 2026 08:30:30 +0000
-Message-ID: <563508.patch.112e0cf6d3ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python3Packages.tokenspeed-triton-bin: 3.7.10.post20260531 -> 3.8.10.post20260920
+Date: Tue, 15 Sep 2026 08:30:31 +0000
+Message-ID: <563508.patch.9eead31dff91@nixpkgs.nixlore.dev>
 In-Reply-To: <563508@nixpkgs.nixlore.dev>
 References: <563508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563508/commits/112e0cf6d3ae87c4fbe3f41ddd6beab0b6f3095a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563508/commits/9eead31dff91f77aab172c9a6f11809942221527
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/lightseekorg/triton/compare/v3.7.10.post20260531...v3.8.10.post20260920
 ---
- .../tokenspeed-triton/default.nix             | 28 +++++++------------
- 1 file changed, 10 insertions(+), 18 deletions(-)
+ .../python-modules/tokenspeed-triton/bin.nix       | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tokenspeed-triton/default.nix b/pkgs/development/python-modules/tokenspeed-triton/default.nix
-index 25c767a3bea0..90de9eda745c 100644
---- a/pkgs/development/python-modules/tokenspeed-triton/default.nix
-+++ b/pkgs/development/python-modules/tokenspeed-triton/default.nix
-@@ -20,7 +20,7 @@
- }:
+diff --git a/pkgs/development/python-modules/tokenspeed-triton/bin.nix b/pkgs/development/python-modules/tokenspeed-triton/bin.nix
+index 6b7b834a98de..e08a754480d9 100644
+--- a/pkgs/development/python-modules/tokenspeed-triton/bin.nix
++++ b/pkgs/development/python-modules/tokenspeed-triton/bin.nix
+@@ -22,20 +22,20 @@ let
+ 
+   hashes = {
+     aarch64-linux = {
+-      cp310 = "sha256-rRex0Y8vvOsLsJO+gxeZNkRF+iT/79IWQ5ShvwZJm3Y=";
+-      cp311 = "sha256-Ds3Y1+o63Z19ckG4NcgMEthCZSvWsg3NhNsYojXhYIQ=";
+-      abi3 = "sha256-Fs0KP8HP/rRYp+A+hohxT0n98LWhCL/KmZ9GWXw/qrs=";
++      cp310 = "sha256-fkYRq6wkAavw4BwOHOt8aybu+IfRLLvrD5oU6JFTHlw=";
++      cp311 = "sha256-tGfvQ4M7eOqfndLnC842WevPx6N1HjTzHI/+4g0S1+U=";
++      abi3 = "sha256-KZ9Ygd4Go0SNjk9L/s32/58UiWk7rxYwPehBa6gsFtY=";
+     };
+     x86_64-linux = {
+-      cp310 = "sha256-GGrclq8qFWW1Z27JIvYSZdf+u5pK6KK/5ioTigYMJ7Y=";
+-      cp311 = "sha256-Ur4JbdxSJcbyNF4NCQrStWRmqFu+uGbMEaIOD+Pd4b8=";
+-      abi3 = "sha256-uQrEHn8VkzeXVF/xqegDqdi+tMqbpw9tQang/CZIT1w=";
++      cp310 = "sha256-vHTyzQZDGs5gt3dkBSaA3QGK5rDFpC0NPWk9dOTRmVw=";
++      cp311 = "sha256-9qMpxrtZSfKxTUdJ1ulwWUwxvTUniPtc7sjkmxffWbw=";
++      abi3 = "sha256-616ubE09sR4TtwWMibV+B1+n35BdQxac/bBm4WGIZCE=";
+     };
+   };
+ in
  buildPythonPackage (finalAttrs: {
    pname = "tokenspeed-triton";
 -  version = "3.7.10.post20260531";
 +  version = "3.8.10.post20260920";
-   pyproject = true;
+   pyproject = false;
    __structuredAttrs = true;
  
-@@ -28,7 +28,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "lightseekorg";
-     repo = "triton";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xsV63z2NtB5BM0rF0J+cnMH2RYzoWkpsSXHQI2nIEdQ=";
-+    hash = "sha256-IsPm9yrtTTAzjsrFAfZOLSthCHi8akUemv2jZI6SuVM=";
-   };
- 
-   postPatch = ''
-@@ -40,20 +40,6 @@ buildPythonPackage (finalAttrs: {
-     substituteInPlace pyproject.toml \
-       --replace-fail "cmake>=3.20,<4.0" "cmake>=3.20" \
-       --replace-fail "nanobind==2.10.2" "nanobind>=2.10.2"
--  ''
--
--  # nanobind >= 2.13 also requires the `Python::Interpreter`
--  # target, which upstream's `find_package(Python3)` ->
--  # `find_package(Python)` bridge misses:
--  # https://github.com/wjakob/nanobind/commit/706131bef6771ad3634b1d772f029f65b7ea8bd2
--  + ''
--    substituteInPlace CMakeLists.txt \
--      --replace-fail \
--        'if(NOT TARGET Python::Module)' \
--        'if(NOT TARGET Python::Interpreter)
--      add_executable(Python::Interpreter ALIAS Python3::Interpreter)
--    endif()
--    if(NOT TARGET Python::Module)'
-   '';
- 
-   build-system = [
-@@ -69,7 +55,7 @@ buildPythonPackage (finalAttrs: {
-     writableTmpDirAsHomeHook
-   ];
- 
--  # https://github.com/lightseekorg/triton/blob/v3.7.10.post20260531/.github/workflows/wheels.yml#L109-L117
-+  # https://github.com/lightseekorg/triton/blob/v3.8.10.post20260920/.github/workflows/wheels.yml#L110-L118
-   env = {
-     TRITON_OFFLINE_BUILD = true;
-     TRITON_BUILD_RELEASE = true;
-@@ -77,7 +63,13 @@ buildPythonPackage (finalAttrs: {
-     TRITON_STABLE_ABI = pythonAtLeast "3.12";
-     LLVM_SYSPATH = tokenspeed-triton-llvm;
-     JSON_SYSPATH = nlohmann_json;
--    NIX_CFLAGS_COMPILE = "-Wno-stringop-overflow";
-+    # Skip building the AMD codegen library, which requires its own pinned LLVM (cmake/amd-llvm-info.json).
-+    # It is only dlopen'ed at runtime by the AMD backend.
-+    TRITON_AMD_CODEGEN_PATH = "/dev/null";
-+    NIX_CFLAGS_COMPILE = toString [
-+      "-Wno-stringop-overflow"
-+      "-Wno-free-nonheap-object"
-+    ];
-   };
- 
-   buildInputs = [
