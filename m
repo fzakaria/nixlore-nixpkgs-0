@@ -1,15 +1,17 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "ilkecan" <ilkecan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_runelite_2.7.2_=E2=86=92_2.8.0?=
-Date: Tue, 15 Sep 2026 09:04:44 +0000
-Message-ID: <560030.closed.1789463084@nixpkgs.nixlore.dev>
-In-Reply-To: <560030@nixpkgs.nixlore.dev>
-References: <560030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ddcci-driver: Fix build for kernel 7.2
+Date: Tue, 15 Sep 2026 10:41:27 +0000
+Message-ID: <559915.r5208846576@nixpkgs.nixlore.dev>
+In-Reply-To: <559915@nixpkgs.nixlore.dev>
+References: <559915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560030
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559915#pullrequestreview-5208846576
+X-GitHub-Login: ilkecan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: ilkecan <ilkecan@users.noreply.github.com>
