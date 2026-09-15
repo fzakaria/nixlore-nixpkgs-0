@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mprisence: 1.8.4 -> 1.8.5
-Date: Tue, 15 Sep 2026 22:51:00 +0000
-Message-ID: <563678.c5689146626@nixpkgs.nixlore.dev>
-In-Reply-To: <563678@nixpkgs.nixlore.dev>
-References: <563678@nixpkgs.nixlore.dev>
+Subject: Re: zathura: XDG mime type is not set up automatically
+Date: Tue, 15 Sep 2026 22:53:35 +0000
+Message-ID: <563726.c5689170065@nixpkgs.nixlore.dev>
+In-Reply-To: <563726@nixpkgs.nixlore.dev>
+References: <563726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563678#issuecomment-5689146626
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563726#issuecomment-5689170065
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ToasterUwU wants to merge this PR.
+> I don’t have any plugins installed.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ToasterUwU is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ToasterUwU is a maintainer of all touched packages on the master branch.
+Zathura uses plugins for viewing file formats. Without a PDF plugin like MuPDF or Poppler, zathura cannot view PDFs. The `zathura` package already comes with the (official) mupdf, djvu, ps, and cb plugins by default, though this can be controlled by overriding the `useMupdf` and `plugins` arguments (or manually via the `zathuraPkgs` scope).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+> Sorry, I meant before updating.
+
+What did you update from/to? Both nixpkgs and home-manager (and any other changes you may have made).
+
+Actually, it looks like you have your stuff on https://github.com/dastarruer/dotfiles. Which commit broke things?
