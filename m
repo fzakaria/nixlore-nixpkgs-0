@@ -1,22 +1,17 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] motrix-next: 3.9.8 -> 3.9.9
-Date: Tue, 15 Sep 2026 05:05:02 +0000
-Message-ID: <562060.rc4012107851@nixpkgs.nixlore.dev>
-In-Reply-To: <562060.rc4011403502@nixpkgs.nixlore.dev>
-References: <562060@nixpkgs.nixlore.dev> <562060.rc4011403502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texpresso: 0.1-unstable-2026-04-02 -> 0.1-unstable-2026-07-22
+Date: Tue, 15 Sep 2026 09:02:39 +0000
+Message-ID: <562080.rc4013873020@nixpkgs.nixlore.dev>
+In-Reply-To: <562080.patch.099911f3ffa3@nixpkgs.nixlore.dev>
+References: <562080@nixpkgs.nixlore.dev> <562080.patch.099911f3ffa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562060#discussion_r4012107851
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562080#discussion_r4013873020
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/motrix-next/package.nix b/pkgs/by-name/mo/motrix-next/package.nix
-> @@ -75,8 +75,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
->    cargoRoot = "src-tauri";
->    buildAndTestSubdir = finalAttrs.cargoRoot;
->  
-> -  # Some tests on macOS attempt to retrieve system settings, such as the default browser and system proxy.
+> diff --git a/pkgs/by-name/te/texpresso/package.nix b/pkgs/by-name/te/texpresso/package.nix
 
-/usr/bin/{true,false} is only relevant to testing, and the tests will still fail after the substitution.
+This is not needed since this is the default branch.
