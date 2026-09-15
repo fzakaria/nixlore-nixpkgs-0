@@ -1,15 +1,15 @@
-From: "delafthi" <delafthi@users.noreply.github.com>
+From: "Hythera" <Hythera@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.18.29 -> 1.18.30
-Date: Tue, 15 Sep 2026 20:14:14 +0000
-Message-ID: <561612.c5687457772@nixpkgs.nixlore.dev>
-In-Reply-To: <561612@nixpkgs.nixlore.dev>
-References: <561612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upower: 1.91.3 -> 1.91.4
+Date: Tue, 15 Sep 2026 20:36:38 +0000
+Message-ID: <561909.c5687734190@nixpkgs.nixlore.dev>
+In-Reply-To: <561909@nixpkgs.nixlore.dev>
+References: <561909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561612#issuecomment-5687457772
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561909#issuecomment-5687734190
+X-GitHub-Login: Hythera
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/issues/563241
+@NixOS/nixpkgs-merge-bot merge
