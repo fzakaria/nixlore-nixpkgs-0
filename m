@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah-unwrapped: 1.45.0 -> 1.45.1
-Date: Tue, 15 Sep 2026 21:18:46 +0000
-Message-ID: <563711.patch.e052c906cd16@nixpkgs.nixlore.dev>
-In-Reply-To: <563711@nixpkgs.nixlore.dev>
-References: <563711@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] google-chrome: 153.0.8010.36 -> 153.0.8010.47
+Date: Tue, 15 Sep 2026 21:19:33 +0000
+Message-ID: <563712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563711/commits/e052c906cd16c75dfc0e2b54b616d0ea8a9f7515
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563712
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildah-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #563706.
 
-diff --git a/pkgs/by-name/bu/buildah-unwrapped/package.nix b/pkgs/by-name/bu/buildah-unwrapped/package.nix
-index 2686c475979e..5514c3383e6f 100644
---- a/pkgs/by-name/bu/buildah-unwrapped/package.nix
-+++ b/pkgs/by-name/bu/buildah-unwrapped/package.nix
-@@ -18,13 +18,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "buildah";
--  version = "1.45.0";
-+  version = "1.45.1";
- 
-   src = fetchFromGitHub {
-     owner = "podman-container-tools";
-     repo = "buildah";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s+94gep69JEJCeS+HuPt2VuK64QzH/Gc1v8sFeyaIjw=";
-+    hash = "sha256-WQiTHyRparVxYavnh7j/BHQGgg7ApClABMzmp6KzGO4=";
-   };
- 
-   outputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563712
+base-commit: b7e91911d45f5e842a1e61e883027f9599122740
