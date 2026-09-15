@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcwarden: init at 0.18.1
-Date: Tue, 15 Sep 2026 02:34:08 +0000
-Message-ID: <563170.r5204906100@nixpkgs.nixlore.dev>
-In-Reply-To: <563170@nixpkgs.nixlore.dev>
-References: <563170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octokit-graphql-schema: init at 15.26.1
+Date: Tue, 15 Sep 2026 02:36:06 +0000
+Message-ID: <563219.c5673819311@nixpkgs.nixlore.dev>
+In-Reply-To: <563219@nixpkgs.nixlore.dev>
+References: <563219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563170#pullrequestreview-5204906100
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563219#issuecomment-5673819311
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+@ethancedwards8, why the label? I didn't get the sense that there's any LLM generated code in this PR.
