@@ -1,42 +1,44 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] cronet-go: 150.0.7871.63-2 -> 150.0.7871.63-3
-Date: Tue, 15 Sep 2026 05:00:12 +0000
-Message-ID: <563437.patch.d63b7d823cba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sing-box: 1.14.0 -> 1.14.1
+Date: Tue, 15 Sep 2026 05:00:13 +0000
+Message-ID: <563437.patch.2b119dd40017@nixpkgs.nixlore.dev>
 In-Reply-To: <563437@nixpkgs.nixlore.dev>
 References: <563437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563437/commits/d63b7d823cba51c711ff2bcbc63785ab03f00aed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563437/commits/2b119dd40017f48e4c7e7c011ff28158a6737545
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cr/cronet-go/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/si/sing-box/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cr/cronet-go/package.nix b/pkgs/by-name/cr/cronet-go/package.nix
-index 55dc1c74039e..7563a7bb2435 100644
---- a/pkgs/by-name/cr/cronet-go/package.nix
-+++ b/pkgs/by-name/cr/cronet-go/package.nix
-@@ -29,15 +29,16 @@ in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "cronet-go";
-   # NOTE: https://github.com/SagerNet/sing-box/blob/stable/.github/CRONET_GO_VERSION
--  version = "150.0.7871.63-2";
-+  version = "150.0.7871.63-3";
+diff --git a/pkgs/by-name/si/sing-box/package.nix b/pkgs/by-name/si/sing-box/package.nix
+index 25c232ecba81..14d835261e37 100644
+--- a/pkgs/by-name/si/sing-box/package.nix
++++ b/pkgs/by-name/si/sing-box/package.nix
+@@ -19,7 +19,7 @@ assert lib.assertMsg (
+ buildGoModule (finalAttrs: {
+   pname = "sing-box";
+   # NOTE: also update cronet-go
+-  version = "1.14.0";
++  version = "1.14.1";
  
-   # nixpkgs-update: no auto update
-   src = fetchFromGitHub {
+   __structuredAttrs = true;
+ 
+@@ -28,10 +28,10 @@ buildGoModule (finalAttrs: {
      owner = "SagerNet";
-     repo = "cronet-go";
--    rev = "d9872d6dd0d39cc7e042d1199d736f16fc40cf8c";
-+    # NOTE: keep rev for easier overriding
-+    rev = "049f2909701ca088c9569f6b303bba5376a2b2ff";
-     fetchSubmodules = true;
--    hash = "sha256-b7sOKn5d5BsZa73Jukw25fz3MVWHlQBteXrufWwszUk=";
-+    hash = "sha256-705cctVHseRSJuEPFxlTRJJUWsNgZ4y5ZQ9nwhyTqFY=";
+     repo = "sing-box";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-1v9bgM2H439ZoSkomv5dmT5SNrkuyOJ1iFFPlYPsW/k=";
++    hash = "sha256-Ce1eukO8ERZEKUoqwcJEJIZcO6VcG/cRnfCdg4FCYJw=";
    };
  
-   patches = [
+-  vendorHash = "sha256-Bl73SkmnOyh5kULctDaxcOzXsYXRY2DOt80ME2+lBJo=";
++  vendorHash = "sha256-ttkDc8vRomNMNwqrZcGuvS0/M7Yqrpkz/h8wO5IVRQ4=";
+ 
+   tags = [
+     "with_gvisor"
