@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] chickenPackages_6: init at 6.0.0
-Date: Mon, 14 Sep 2026 14:32:51 +0000
-Message-ID: <552047.merged.1789396371@nixpkgs.nixlore.dev>
-In-Reply-To: <552047@nixpkgs.nixlore.dev>
-References: <552047@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python314Packages.courlan
+Date: Tue, 15 Sep 2026 12:45:54 +0000
+Message-ID: <551795.c5680385765@nixpkgs.nixlore.dev>
+In-Reply-To: <551795@nixpkgs.nixlore.dev>
+References: <551795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552047
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551795#issuecomment-5680385765
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99c45626c1106f6f33f4f6c36b5f0bb0c96360c8.
+Closing since fixed https://hydra.nixos.org/job/nixos/release-26.05/nixpkgs.python314Packages.courlan.x86_64-linux
