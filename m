@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] stirling-pdf-desktop: fix mainProgram
-Date: Tue, 15 Sep 2026 13:58:54 +0000
-Message-ID: <563592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stirling-pdf-desktop: fix mainProgram
+Date: Tue, 15 Sep 2026 13:58:55 +0000
+Message-ID: <563592.patch.1b9f2dd4007e@nixpkgs.nixlore.dev>
+In-Reply-To: <563592@nixpkgs.nixlore.dev>
+References: <563592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563592/commits/1b9f2dd4007ebc2df360179c1a110f09e09df1fc
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #563554.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 5ccbf893ea90130c9a40ed938d3a44647e7e77c9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563592
-base-commit: 2fb829384de361d878db77a204abd07f9fad203a
+ pkgs/by-name/st/stirling-pdf/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/st/stirling-pdf/package.nix b/pkgs/by-name/st/stirling-pdf/package.nix
+index 7a2b928bc343..c2158a306237 100644
+--- a/pkgs/by-name/st/stirling-pdf/package.nix
++++ b/pkgs/by-name/st/stirling-pdf/package.nix
+@@ -184,7 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
+       + (if isDesktopVariant then "runnable as a desktop app" else "hostable as a web app");
+     homepage = "https://github.com/Stirling-Tools/Stirling-PDF";
+     license = lib.licenses.mit; # TODO: figure out what proper licensing should be
+-    mainProgram = if isDesktopVariant then "stirling-pdf" else "Stirling-PDF";
++    mainProgram = "Stirling-PDF";
+     maintainers = with lib.maintainers; [
+       tomasajt
+       staticdev
