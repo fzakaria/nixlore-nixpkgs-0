@@ -1,128 +1,52 @@
 From: "William Brockhus" <pickeringw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] octoprint: add a passthru.tests.pluginsLoad regression test
-Date: Tue, 15 Sep 2026 04:05:39 +0000
-Message-ID: <563428.patch.21a2f8d883eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] octoprint.plugins.displaylayerprogress: fix broken plugin import on Python >= 3.13
+Date: Tue, 15 Sep 2026 04:05:40 +0000
+Message-ID: <563428.patch.f0da0814c5f7@nixpkgs.nixlore.dev>
 In-Reply-To: <563428@nixpkgs.nixlore.dev>
 References: <563428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563428/commits/21a2f8d883ebfe977ad6909ce0a8d697ba11801d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563428/commits/f0da0814c5f7d5cc511f517ab2e7cc562aa9e10d
 X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Every plugin in plugins.nix builds independently, but nothing checks
-that OctoPrint's own plugin loader can actually import them: a plugin
-can build fine and still be silently dropped at runtime by a missing
-dependency or a stdlib module removed in a newer Python. Add a test
-that builds an environment with every packaged plugin and asserts
-octoprint.plugin.core.PluginManager can load all of them without
-error.
+The plugin's stringUtils.py imports the Python 2 compatibility shims
+basestring/unicode from past.builtins (part of the future package), which
+isn't declared as a dependency upstream and is unsupported on Python >= 3.13
+in nixpkgs (future is `disabled = pythonAtLeast "3.13"`), so the plugin fails
+to load entirely under OctoPrint's Python 3.13 environment:
 
-This currently fails: displaylayerprogress, printtimegenius,
-curaenginelegacy, firmwareupdater and prusaslicerthumbnails are all
-broken on Python >= 3.13. The following commits fix each one.
+  ModuleNotFoundError: No module named 'past'
+
+Both basestring and unicode are only ever used as their Python 3 equivalents
+here, so patch out the dead Python 2 codepath instead of depending on the
+unsupported future package.
 
 Assisted-by: Claude Code (claude-sonnet-5)
 ---
- pkgs/by-name/oc/octoprint/package.nix         | 44 ++++++++++++++++---
- .../by-name/oc/octoprint/test-plugins-load.py | 32 ++++++++++++++
- 2 files changed, 70 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/oc/octoprint/test-plugins-load.py
+ pkgs/by-name/oc/octoprint/plugins.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/oc/octoprint/package.nix b/pkgs/by-name/oc/octoprint/package.nix
-index 3e486480f51b..041a4fc98fd3 100644
---- a/pkgs/by-name/oc/octoprint/package.nix
-+++ b/pkgs/by-name/oc/octoprint/package.nix
-@@ -214,14 +214,46 @@ let
-             "tests/test_octoprint_setuptools.py" # fails due to distutils and python3.12
-           ];
+diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
+index bd52b6873645..e7fef2ce11c7 100644
+--- a/pkgs/by-name/oc/octoprint/plugins.nix
++++ b/pkgs/by-name/oc/octoprint/plugins.nix
+@@ -158,6 +158,16 @@ in
+       sha256 = "sha256-hhHc2SPixZCPJzCP8enMMWNYaYbNZAU0lNSx1B0d++4=";
+     };
  
--          passthru = {
--            inherit (self) python;
--            updateScript = nix-update-script { };
--            tests = {
-+          passthru =
-+            let
-               plugins = (callPackage ./plugins.nix { }) super self;
--              inherit (nixosTests) octoprint;
-+              # buildPlugin is a function, not a plugin; the allowAliases
-+              # entries are either a `throw` (removed plugin) or a duplicate
-+              # of another attr, so none of these belong in an actual
-+              # plugin environment.
-+              pluginDerivations = builtins.attrValues (
-+                removeAttrs plugins [
-+                  "buildPlugin"
-+                  "octolapse"
-+                  "octoprint-dashboard"
-+                ]
-+              );
-+            in
-+            {
-+              inherit (self) python;
-+              updateScript = nix-update-script { };
-+              tests = {
-+                inherit plugins;
-+                inherit (nixosTests) octoprint;
-+                # Builds every packaged plugin alongside OctoPrint itself and
-+                # asserts that OctoPrint's own plugin loader can actually
-+                # import all of them without error. This catches plugins
-+                # that build fine but are silently dropped at runtime, e.g.
-+                # a missing runtime dependency or a use of a module removed
-+                # from a newer Python's standard library.
-+                pluginsLoad =
-+                  pkgs.runCommand "octoprint-plugins-load-test"
-+                    {
-+                      nativeBuildInputs = [
-+                        (self.python.withPackages (ps: [ ps.octoprint ] ++ pluginDerivations))
-+                      ];
-+                    }
-+                    ''
-+                      python3 ${./test-plugins-load.py}
-+                      touch $out
-+                    '';
-+              };
-             };
--          };
- 
-           meta = {
-             homepage = "https://octoprint.org/";
-diff --git a/pkgs/by-name/oc/octoprint/test-plugins-load.py b/pkgs/by-name/oc/octoprint/test-plugins-load.py
-new file mode 100644
-index 000000000000..2900b001add8
---- /dev/null
-+++ b/pkgs/by-name/oc/octoprint/test-plugins-load.py
-@@ -0,0 +1,32 @@
-+import logging
-+import sys
++    # Plugin imports the Python 2 compatibility shims `basestring`/`unicode`
++    # from `past.builtins` (part of the `future` package), which isn't
++    # declared as a dependency upstream and is unsupported on Python >= 3.13.
++    # Both names are only ever used as plain `str` aliases under Python 3, so
++    # drop the dead Python 2 codepath instead of depending on `future`.
++    postPatch = ''
++      substituteInPlace octoprint_DisplayLayerProgress/stringUtils.py \
++        --replace-fail "from past.builtins import basestring, unicode" "basestring = (bytes, str); unicode = str"
++    '';
 +
-+errors = []
-+
-+
-+class ErrorCollector(logging.Handler):
-+    def emit(self, record):
-+        if record.levelno >= logging.ERROR:
-+            errors.append(self.format(record))
-+
-+
-+logging.getLogger().addHandler(ErrorCollector())
-+logging.getLogger().setLevel(logging.ERROR)
-+
-+from octoprint.plugin.core import PluginManager
-+
-+manager = PluginManager(
-+    plugin_folders=[],
-+    plugin_bases=[object],
-+    plugin_entry_points="octoprint.plugin",
-+    logging_prefix="test.",
-+)
-+manager.reload_plugins()
-+
-+if errors:
-+    print("One or more plugins failed to load:", file=sys.stderr)
-+    for error in errors:
-+        print(f"  {error}", file=sys.stderr)
-+    sys.exit(1)
-+
-+print(f"{len(manager.plugins)} plugins loaded successfully: {sorted(manager.plugins)}")
+     meta = {
+       description = "OctoPrint-Plugin that sends the current progress of a print via M117 command";
+       homepage = "https://github.com/OllisGit/OctoPrint-DisplayLayerProgress";
