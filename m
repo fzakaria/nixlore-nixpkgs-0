@@ -1,91 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nikto: 2.6.0 -> 2.6.1
-Date: Tue, 15 Sep 2026 09:37:16 +0000
-Message-ID: <563526.patch.95b1def4a1b6@nixpkgs.nixlore.dev>
-In-Reply-To: <563526@nixpkgs.nixlore.dev>
-References: <563526@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] super-productivity: 18.21.2 -> 19.0.1, use finalAttrs
+Date: Tue, 15 Sep 2026 09:39:36 +0000
+Message-ID: <563527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563526/commits/95b1def4a1b65e32770908e8f63be0a310e4ade9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563527
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sullo/nikto/releases/tag/2.6.1
----
- pkgs/by-name/ni/nikto/nix-wrapper-fix.patch |  3 +--
- pkgs/by-name/ni/nikto/package.nix           | 21 +++++++++------------
- 2 files changed, 10 insertions(+), 14 deletions(-)
+Fixes #563494
 
-diff --git a/pkgs/by-name/ni/nikto/nix-wrapper-fix.patch b/pkgs/by-name/ni/nikto/nix-wrapper-fix.patch
-index 5dda9edd8681..09aa33a96f20 100644
---- a/pkgs/by-name/ni/nikto/nix-wrapper-fix.patch
-+++ b/pkgs/by-name/ni/nikto/nix-wrapper-fix.patch
-@@ -10,7 +10,7 @@ index 2cb07f9..323e666 100755
-  
-      # Guess user's home directory -- to support Windows
-      foreach my $var (split(/ /, "HOME USERPROFILE")) {
--@@ -280,8 +281,8 @@
-+@@ -303,7 +304,7 @@
-      # Priority: --config option > local configs > user home > system-wide
-      push(@CF, "$VARIABLES{'configfile'}")
-        if defined $VARIABLES{'configfile'} && $VARIABLES{'configfile'} ne "";
-@@ -18,5 +18,4 @@ index 2cb07f9..323e666 100755
- -    push(@CF, File::Spec->catfile($NIKTODIR, "nikto.conf.default")) if defined $NIKTODIR;
- +    push(@CF, File::Spec->catfile($NIKTODIR, "etc", "nikto.conf"))         if defined $NIKTODIR;
- +    push(@CF, File::Spec->catfile($NIKTODIR, "etc", "nikto.conf.default")) if defined $NIKTODIR;
--     push(@CF, "nikto.conf");
-      push(@CF, File::Spec->catfile($home, "nikto.conf")) if defined $home;
-diff --git a/pkgs/by-name/ni/nikto/package.nix b/pkgs/by-name/ni/nikto/package.nix
-index ac15b98d4be0..0cfc01d4d111 100644
---- a/pkgs/by-name/ni/nikto/package.nix
-+++ b/pkgs/by-name/ni/nikto/package.nix
-@@ -7,18 +7,15 @@
-   installShellFiles,
- }:
- 
--let
--  version = "2.6.0";
--in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "nikto";
--  inherit version;
-+  version = "2.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "sullo";
-     repo = "nikto";
--    rev = version;
--    sha256 = "sha256-iHOdMlfcKhvQCsCjWge6K+0h8kkgXa0Uii9o3YRQP5w=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-jMbVJ35f1uPNQ7xmBnOhBMmh+u4Ewpd5GJFMg8ZKIxw=";
-   };
- 
-   # Nikto searches its configuration file based on its current path
-@@ -55,7 +52,7 @@ stdenv.mkDerivation rec {
-     install -Dm 755 "program/nikto.pl" "$out/bin/nikto"
-     install -Dm 644 program/nikto.conf.default "$out/etc/nikto.conf"
-     installManPage documentation/nikto.1
--    install -Dm 644 README.md "$out/share/doc/${pname}/README"
-+    install -Dm 644 README.md "$out/share/doc/${finalAttrs.pname}/README"
-     runHook postInstall
-   '';
- 
-@@ -66,11 +63,11 @@ stdenv.mkDerivation rec {
- 
-   meta = {
-     description = "Web server scanner";
--    mainProgram = "nikto";
--    license = lib.licenses.gpl2Plus;
-     homepage = "https://cirt.net/Nikto2";
--    changelog = "https://github.com/sullo/nikto/releases/tag/${version}";
-+    changelog = "https://github.com/sullo/nikto/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl2Plus;
-     maintainers = with lib.maintainers; [ tbutter ];
-+    mainProgram = "nikto";
-     platforms = lib.platforms.unix;
-   };
--}
-+})
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563527
+base-commit: 181d9fa29bcf1d9ed471067c4926eb4554d0142b
