@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.clang-tools: fix wrapper bash-isms
-Date: Tue, 15 Sep 2026 00:40:44 +0000
-Message-ID: <563390.closed.1789432844@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 00:40:46 +0000
+Message-ID: <563390.reopened.1789432846@nixpkgs.nixlore.dev>
 In-Reply-To: <563390@nixpkgs.nixlore.dev>
 References: <563390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
