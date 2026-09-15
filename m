@@ -1,44 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notesnook: 3.4.7 -> 3.4.14
-Date: Tue, 15 Sep 2026 07:57:00 +0000
-Message-ID: <563502.patch.caf4ecdfd313@nixpkgs.nixlore.dev>
-In-Reply-To: <563502@nixpkgs.nixlore.dev>
-References: <563502@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spotifast: rename from fastpotify, 0.7.1 -> 0.8.0
+Date: Tue, 15 Sep 2026 07:58:16 +0000
+Message-ID: <563503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563502/commits/caf4ecdfd313cf44ef8ccca10e034183f00e0c81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563503
+X-GitHub-Login: DmitrySkibitsky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/notesnook/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Summary
 
-diff --git a/pkgs/by-name/no/notesnook/package.nix b/pkgs/by-name/no/notesnook/package.nix
-index fa55d24c0261..702465601b42 100644
---- a/pkgs/by-name/no/notesnook/package.nix
-+++ b/pkgs/by-name/no/notesnook/package.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "notesnook";
--  version = "3.4.7";
-+  version = "3.4.14";
- 
-   inherit (stdenv.hostPlatform) system;
-   throwSystem = throw "Unsupported system: ${system}";
-@@ -26,9 +26,9 @@ let
-     url = "https://github.com/streetwriters/notesnook/releases/download/v${version}/notesnook_${suffix}";
-     hash =
-       {
--        x86_64-linux = "sha256-NwNfhTufJ25wqdZuRXV73aVOHjdqGPQ4jZdMXaW+3vM=";
--        aarch64-linux = "sha256-dAjLOiWvozJoz8O/feKrM4/qE9XS83INA4IC4gWZtg0=";
--        aarch64-darwin = "sha256-aZFiaWA8tr1Nuule/qKTr1hUuQ/9gTs2AJqrojAFeDQ=";
-+        x86_64-linux = "sha256-7meo7ph3isUmJs6FxXwB8MP4717TKPBiBgh9b39fISg=";
-+        aarch64-linux = "sha256-+2wKz8iPbmkea0iPqnuUMi4e9swm204EnLp+MIhbcNI=";
-+        aarch64-darwin = "sha256-/hIjGE7Vzvlzhr0myef/6gGCV4Yv+CtT1yg4rtMQDf0=";
-       }
-       .${system} or throwSystem;
-   };
+Upstream renamed the project (and its GitHub repository) from `fastpotify` to **Spotifast** as of the [v0.8.0 release](https://github.com/crmne/spotifast/releases/tag/v0.8.0), with a new homepage at https://spotifast.rocks. The repository moved from `crmne/fastpotify` to `crmne/spotifast`.
+
+- Move `pkgs/by-name/fa/fastpotify` -> `pkgs/by-name/sp/spotifast`, bump `0.7.1` -> `0.8.0`, update source/cargo hashes.
+- The 0.8.0 build ships two binaries: `spotifast` (new main entrypoint, now `mainProgram`) and `fastpotify` (kept upstream for script/updater compatibility) - both are wrapped and installed.
+- Add `dbus` as a `nativeCheckInput`: the 0.8.0 test suite needs `dbus-run-session`, which isn't available in the build sandbox otherwise.
+- Update `meta.homepage`/`meta.changelog` to the new repo/site.
+- Add a `fastpotify -> spotifast` alias in `pkgs/top-level/aliases.nix` for users of the old attribute name.
+
+cc maintainer @DmitrySkibitsky (myself)
+
+## Pull request template
+
+- [x] Tested using sandboxing (nix.conf: `sandbox = true` on Linux, on by default)
+- [x] Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside nixos/tests) - not applicable, no NixOS test for this package
+- [x] Tested compilation of all pkgs that depend on this change using `nixpkgs-review`
+  - `nixpkgs-review rev HEAD` reports: `1 package built: spotifast`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - `./result/bin/spotifast --version` -> `spotifast 0.8.0`
+  - `./result/bin/fastpotify --version` -> `fastpotify 0.8.0`
+- [x] Meets Nixpkgs contribution standards
+
+## AI disclosure
+
+This PR was prepared with the assistance of Claude Code (Claude Sonnet 5). All changes (package rename, hash updates, build fixes, testing via `nixpkgs-review`, and this PR description) were reviewed and are understood by me before submission. See the `Assisted-by:` trailer on the commit.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563503
+base-commit: f2544b9673a6467eb1944b2e3643f91c211d1de9
