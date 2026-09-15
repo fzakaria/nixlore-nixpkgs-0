@@ -1,55 +1,35 @@
-From: "ninjapanzer" <ninjapanzer@users.noreply.github.com>
+From: "Paul Scarrone" <paul@scarrone.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] crystal: set __structuredAttrs; crystal_1_21: init at 1.21.0
-Date: Tue, 15 Sep 2026 01:09:30 +0000
-Message-ID: <563401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] crystal: set __structuredAttrs on the compiler derivation
+Date: Tue, 15 Sep 2026 01:09:31 +0000
+Message-ID: <563401.patch.a3b351d58885@nixpkgs.nixlore.dev>
+In-Reply-To: <563401@nixpkgs.nixlore.dev>
+References: <563401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563401/commits/a3b351d588851c6cc657292770c56c0d36bb47ae
 X-GitHub-Login: ninjapanzer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds `crystal_1_21` (Crystal 1.21.0) and sets `__structuredAttrs = true` in the shared `generic` builder, which nixpkgs-vet (NPV-166) requires for new package attributes and which is what #512881 (crystal_1_20) is blocked on. Since crystal-lang/crystal#16991 the man pages are rendered from asciidoc at install time, so for 1.21 and later `asciidoctor` joins `nativeBuildInputs` and every rendered page is installed. The default `crystal` attribute is unchanged.
-
-Release notes: https://github.com/crystal-lang/crystal/releases/tag/1.21.0
-
-Related: #512881
-
-Assisted-by: Claude Code (claude-fable-5-1)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+nixpkgs-vet (NPV-166) refuses new package attributes whose derivation
+does not set `__structuredAttrs = true`, which blocked the pending
+crystal_1_20 init (#512881). The environment was already moved into
+`env` for this in 2026-02, so the switch is one line in `generic` and
+applies to every version the file defines.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563401
-base-commit: ed935590a6711007a35371ae2919c60b019e8c58
+ pkgs/development/compilers/crystal/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index 3c6d6f85fe69..1a276a9eed70 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -100,6 +100,7 @@ let
+     }:
+     stdenv.mkDerivation (finalAttrs: {
+       pname = "crystal";
++      __structuredAttrs = true;
+       inherit buildFlags doCheck version;
+ 
+       src = fetchFromGitHub {
