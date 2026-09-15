@@ -1,35 +1,85 @@
 From: "Hong Jiarong" <hongjr03@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add hongjr03
-Date: Tue, 15 Sep 2026 06:13:05 +0000
-Message-ID: <563449.patch.dab494fa4395@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rime-frost: init at 1.0.4
+Date: Tue, 15 Sep 2026 06:13:06 +0000
+Message-ID: <563449.patch.bac1405d8325@nixpkgs.nixlore.dev>
 In-Reply-To: <563449@nixpkgs.nixlore.dev>
 References: <563449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563449/commits/dab494fa43959d5146b34140acb569a39846a25f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563449/commits/bac1405d83255a7f4da5ed382497d603b9987673
 X-GitHub-Login: hongjr03
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Rime-Frost (白霜拼音) is a simplified Chinese Rime schema based on
+rime-ice, with dictionaries retrained from a large high-quality corpus.
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ri/rime-frost/package.nix | 58 ++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+ create mode 100644 pkgs/by-name/ri/rime-frost/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index d7b227d8b507..62ec4cb731e4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11601,6 +11601,12 @@
-     githubId = 362833;
-     name = "Hongchang Wu";
-   };
-+  hongjr03 = {
-+    email = "hongjr03@gmail.com";
-+    github = "hongjr03";
-+    githubId = 64763790;
-+    name = "Hong Jiarong";
+diff --git a/pkgs/by-name/ri/rime-frost/package.nix b/pkgs/by-name/ri/rime-frost/package.nix
+new file mode 100644
+index 000000000000..e9f40e06581b
+--- /dev/null
++++ b/pkgs/by-name/ri/rime-frost/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  gitUpdater,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "rime-frost";
++  version = "1.0.4";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "gaboolic";
++    repo = "rime-frost";
++    tag = finalAttrs.version;
++    hash = "sha256-1yxbLuVcCqgHGS14AecbVL7AQFGC/wbFO7US3Onz/R0=";
 +  };
-   honnip = {
-     name = "Jung seungwoo";
-     email = "me@honnip.page";
++
++  installPhase = ''
++    runHook preInstall
++
++    rm -rf others README.md .git*
++
++    mv default.yaml rime_frost_suggestion.yaml
++
++    mkdir -p $out/share
++    cp -r . $out/share/rime-data
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = gitUpdater { ignoredVersions = "nightly"; };
++
++  meta = {
++    description = "Simplified Chinese Rime schema with retrained word frequencies";
++    longDescription = ''
++      Rime-Frost (白霜拼音) is a simplified Chinese Rime schema based on
++      rime-ice. Upstream rebuilt the dictionaries from a large high-quality
++      corpus so word frequencies are cleaner than stock rime-ice.
++      Full Pinyin and popular Double Pinyin layouts are included.
++
++      To enable the upstream `default.yaml`
++      (provided as `rime_frost_suggestion.yaml`),
++      add the following to your `default.custom.yaml`:
++
++      ```yaml
++      patch:
++        __include: rime_frost_suggestion:/
++      ```
++    '';
++    homepage = "https://github.com/gaboolic/rime-frost";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ hongjr03 ];
++  };
++})
