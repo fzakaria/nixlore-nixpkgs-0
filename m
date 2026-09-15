@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: alsa-lib through 1.2.16.1 Off-by-One Stack Buffer Overflow in __snd_ctl_ascii_elem_id_parse()
-Date: Tue, 15 Sep 2026 07:09:26 +0000
-Message-ID: <563487@nixpkgs.nixlore.dev>
+Subject: SIPp through 3.7.7 Buffer Overflow via Oversized SIP Header Content
+Date: Tue, 15 Sep 2026 07:09:29 +0000
+Message-ID: <563488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563488
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2588)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2589)
 
-## [CVE-2026-90781](https://nvd.nist.gov/vuln/detail/CVE-2026-90781)
+## [CVE-2026-90780](https://nvd.nist.gov/vuln/detail/CVE-2026-90780)
 
-**4.8 MEDIUM** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,35 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**alsa-lib through 1.2.16.1 Off-by-One Stack Buffer Overflow in __snd_ctl_ascii_elem_id_parse()**
-alsa-lib through 1.2.16.1 contains a stack buffer overflow in the __snd_ctl_ascii_elem_id_parse() function that writes one byte past a 64-byte buffer when parsing a name= field with 64 or more characters. Attackers can supply a long control-element identifier string through saved state files or command-line arguments to overwrite adjacent stack memory and crash the calling process.
+**SIPp through 3.7.7 Buffer Overflow via Oversized SIP Header Content**
+SIPp through 3.7.7 contains a buffer overflow vulnerability in the get_header() function in src/sip_parser.cpp when processing SIP messages with header content exceeding 20,490 bytes. Unauthenticated remote attackers can send crafted SIP messages with oversized headers to overflow the static buffer and crash the process.
 
 ### References
 
-- [Patch Commit](https://github.com/alsa-project/alsa-lib/commit/f84cd4ced7b36fddb8e4ee24404cf7c091d27020) (`patch`)
-- [Vulnerable name= parsing loops in __snd_ctl_ascii_elem_id_parse() at v1.2.16.1](https://github.com/alsa-project/alsa-lib/blob/v1.2.16.1/src/control/ctlparse.c#L216-L241) (`technical-description`)
-- [alsa-devel report thread](https://lore.kernel.org/alsa-devel/CACBQ=P2FhO3M6dkv3cWuKb6Qhs92ouV+FJ3SJZ_PVBSSdJWRAQ@mail.gmail.com/) (`mailing-list`)
-- https://github.com/alsa-project/alsa-lib (`product`)
-- [VulnCheck Advisory: alsa-lib through 1.2.16.1 Off-by-One Stack Buffer Overflow in __snd_ctl_ascii_elem_id_parse()](https://www.vulncheck.com/advisories/alsa-lib-through-1.2.16.1-off-by-one-stack-buffer-overflow-in-snd-ctl-ascii-elem-id-parse) (`third-party-advisory`)
+- [Pull Request #881](https://github.com/SIPp/sipp/pull/881) (`issue-tracking`, `patch`)
+- [Patch Commit](https://github.com/SIPp/sipp/commit/8ddfb43359703e665041a955543e07f504f80232) (`patch`)
+- [Unbounded sprintf concatenation in get_header() at v3.7.7](https://github.com/SIPp/sipp/blob/v3.7.7/src/sip_parser.cpp#L164-L227) (`technical-description`)
+- https://github.com/SIPp/sipp (`product`)
+- [VulnCheck Advisory: SIPp through 3.7.7 Buffer Overflow via Oversized SIP Header Content](https://www.vulncheck.com/advisories/sipp-through-3.7.7-buffer-overflow-via-oversized-sip-header-content) (`third-party-advisory`)
 
 ### Affected packages
 
-- `alsa-lib` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+alsa-lib+in%3Atitle+-%3E+in%3Atitle))
-  - 1.2.15.3@nixos-26.05
-  - 1.2.15.3@nixos-unstable
-- `alsa-lib-with-plugins` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+alsa-lib-with-plugins+in%3Atitle+-%3E+in%3Atitle))
-  - 1.2.15.3@nixos-26.05
-  - 1.2.15.3@nixos-unstable
-Affected package maintainers: cc @nick-linux8
+- `sipp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+sipp+in%3Atitle+-%3E+in%3Atitle))
+  - 3.7.7@nixos-26.05
+  - 3.7.7@nixos-unstable
 
-### Additional comment
-```
-Needs a backport to stable.
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563487
+GitHub: https://github.com/NixOS/nixpkgs/issues/563488
