@@ -1,15 +1,19 @@
-From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: rename from fastpotify; 0.7.1 -> 0.10.1
-Date: Tue, 15 Sep 2026 09:10:29 +0000
-Message-ID: <563375.r5207950020@nixpkgs.nixlore.dev>
-In-Reply-To: <563375@nixpkgs.nixlore.dev>
-References: <563375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.credsweeper: 1.18.3 -> 1.18.4
+Date: Tue, 15 Sep 2026 09:11:25 +0000
+Message-ID: <563511.r5207964908@nixpkgs.nixlore.dev>
+In-Reply-To: <563511@nixpkgs.nixlore.dev>
+References: <563511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563375#pullrequestreview-5207950020
-X-GitHub-Login: DmitrySkibitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563511#pullrequestreview-5207964908
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
