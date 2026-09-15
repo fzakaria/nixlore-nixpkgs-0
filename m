@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ntpsec: init at 1.2.5
-Date: Tue, 15 Sep 2026 13:07:52 +0000
-Message-ID: <563253.rc4015910391@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 13:07:55 +0000
+Message-ID: <563253.rc4015910924@nixpkgs.nixlore.dev>
 In-Reply-To: <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
 References: <563253@nixpkgs.nixlore.dev> <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563253#discussion_r4015910391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563253#discussion_r4015910924
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/nt/ntpsec/package.nix b/pkgs/by-name/nt/ntpsec/package.nix
 > @@ -0,0 +1,120 @@
 > [...]
-> +  ++ lib.optionals withDocs [ asciidoc ];
+> +  patches = [ ./skip-sandbox-netnum-tests.patch ];
 > +
-> +  buildInputs = [
-> +    openssl
-> +    libcap
-> +    libseccomp
-> +    pps-tools
-> +  ];
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    bison
+> +    m4
+> +    python3
+> +    python3.pkgs.wrapPython
 
-Nit: sort alphabetically
+same
