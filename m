@@ -1,44 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prek: 0.5.2 -> 0.5.3
-Date: Tue, 15 Sep 2026 08:41:32 +0000
-Message-ID: <563506.c5677303111@nixpkgs.nixlore.dev>
-In-Reply-To: <563506@nixpkgs.nixlore.dev>
-References: <563506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 16.0.0 -> 16.1.0
+Date: Tue, 15 Sep 2026 08:42:45 +0000
+Message-ID: <563255.c5677317189@nixpkgs.nixlore.dev>
+In-Reply-To: <563255@nixpkgs.nixlore.dev>
+References: <563255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563506#issuecomment-5677303111
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563255#issuecomment-5677317189
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#563506](https://github.com/NixOS/nixpkgs/pull/563506)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`0d7e614`](https://github.com/Defelo/nixpkgs-review-gha/commit/0d7e614b5286627eae0066a4f4e6a4a3bd2555f3))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 563506`
-Commit: [`cfd3de550c57cca418aedeea037188224a716dab`](https://github.com/NixOS/nixpkgs/commit/cfd3de550c57cca418aedeea037188224a716dab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cfd3de550c57cca418aedeea037188224a716dab..pull/563506/head))
-Merge: [`9359fb9fb3de7eeda0550f5b4e545ffe6a18106a`](https://github.com/NixOS/nixpkgs/commit/9359fb9fb3de7eeda0550f5b4e545ffe6a18106a)
-
-Logs: https://github.com/thunze/nixpkgs-review-gha/actions/runs/34946859376/attempts/1
+Command: `nixpkgs-review pr 563255`
+Commit: `855ac88610d9442a043eb775691db2ae03758f3d`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- prek
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prek
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- prek
+- fastly
