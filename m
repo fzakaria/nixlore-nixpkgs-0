@@ -1,30 +1,29 @@
-From: "lonerOrz" <lonerOrz@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.16.0 -> 0.23.4
-Date: Tue, 15 Sep 2026 16:11:52 +0000
-Message-ID: <563550.c5683749369@nixpkgs.nixlore.dev>
-In-Reply-To: <563550@nixpkgs.nixlore.dev>
-References: <563550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katex: 0.18.5 -> 0.18.7
+Date: Tue, 15 Sep 2026 16:15:00 +0000
+Message-ID: <563425.c5683801390@nixpkgs.nixlore.dev>
+In-Reply-To: <563425@nixpkgs.nixlore.dev>
+References: <563425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563550#issuecomment-5683749369
-X-GitHub-Login: lonerOrz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563425#issuecomment-5683801390
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`2d8c127`](https://github.com/Defelo/nixpkgs-review-gha/commit/2d8c127cc294a1c550b60438b6d742c00273eaf0))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 563550`
-Commit: [`12c5dc05cdf28c62b1cbbb8596bf09cd92462f0c`](https://github.com/NixOS/nixpkgs/commit/12c5dc05cdf28c62b1cbbb8596bf09cd92462f0c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12c5dc05cdf28c62b1cbbb8596bf09cd92462f0c..pull/563550/head))
-Merge: [`719b8d84c646e0784c26fcca772cba2cf2ccb188`](https://github.com/NixOS/nixpkgs/commit/719b8d84c646e0784c26fcca772cba2cf2ccb188)
-
-Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/34991879047/attempts/1
+Command: `nixpkgs-review pr 563425`
+Commit: `60ef4584c497725b31bc7380292a2ef3c6381102`
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- qwen-code
+- katex
+- tests.writers.bin.js
+- tests.writers.simple.js
