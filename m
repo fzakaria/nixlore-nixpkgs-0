@@ -1,27 +1,24 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugrep: 7.8.4 -> 7.8.5
-Date: Tue, 15 Sep 2026 15:57:10 +0000
-Message-ID: <563617.c5683498535@nixpkgs.nixlore.dev>
-In-Reply-To: <563617@nixpkgs.nixlore.dev>
-References: <563617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] microsoft-edge, msedgedriver: 152.0.4191.66 -> 153.0.4234.32
+Date: Tue, 15 Sep 2026 16:04:30 +0000
+Message-ID: <563620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563617#issuecomment-5683498535
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563620
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #562362.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 563617`
-Commit: `34cf7af5fecd4045aa71cbce3592c81f7930cd1f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- ugrep
+GitHub: https://github.com/NixOS/nixpkgs/pull/563620
+base-commit: 0c32f40fe3e2a9adfc427fd5abc061a31043ea44
