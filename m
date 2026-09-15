@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tetro-tui: init at 3.6.1
-Date: Fri, 21 Aug 2026 20:32:49 +0000
-Message-ID: <493620.merged.1787344369@nixpkgs.nixlore.dev>
-In-Reply-To: <493620@nixpkgs.nixlore.dev>
-References: <493620@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_runelite_2.7.2_=E2=86=92_2.7.6?=
+Date: Tue, 15 Sep 2026 00:07:43 +0000
+Message-ID: <493653.closed.1789430863@nixpkgs.nixlore.dev>
+In-Reply-To: <493653@nixpkgs.nixlore.dev>
+References: <493653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493620
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/493653
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40f1d97c1e9057ed168fe01975f1d6354157b84c.
+Closed.
