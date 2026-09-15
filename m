@@ -1,42 +1,48 @@
-From: "Thomas" <thomas.erents@gmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_tutanota-desktop:_357.260812.1_=E2=86=92_359.260904?= =?utf-8?q?.0?=
-Date: Tue, 15 Sep 2026 12:20:58 +0000
-Message-ID: <563564.patch.20227e3166db@nixpkgs.nixlore.dev>
-In-Reply-To: <563564@nixpkgs.nixlore.dev>
-References: <563564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jj-starship: 0.7.3 -> 0.7.4
+Date: Tue, 15 Sep 2026 12:25:20 +0000
+Message-ID: <563562.c5680115331@nixpkgs.nixlore.dev>
+In-Reply-To: <563562@nixpkgs.nixlore.dev>
+References: <563562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563564/commits/20227e3166dbf919d9618aa0c196ea59807ff104
-X-GitHub-Login: thelolcoder2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563562#issuecomment-5680115331
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tutanota-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tutanota-desktop/package.nix b/pkgs/by-name/tu/tutanota-desktop/package.nix
-index 812a2000c410..f3f094a904db 100644
---- a/pkgs/by-name/tu/tutanota-desktop/package.nix
-+++ b/pkgs/by-name/tu/tutanota-desktop/package.nix
-@@ -9,16 +9,16 @@
- 
- let
-   pname = "tutanota-desktop";
--  version = "357.260812.1";
-+  version = "359.260904.0";
- 
-   linuxSrc = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-linux.AppImage";
--    hash = "sha256-CnOJmmMLYyC4lCY/3WLz+WrdnC7nysDl4JWWL8KAn74=";
-+    hash = "sha256-bhgKpOVkx5NdnhbfDawZp3cvE9sjdZYu0TKcUSgi6w4=";
-   };
- 
-   darwinSrc = fetchurl {
-     url = "https://github.com/tutao/tutanota/releases/download/tutanota-desktop-release-${version}/tutanota-desktop-mac.dmg";
--    hash = "sha256-RKwhWXTeVC6NICbXnsuORH3Xdp3qsX/VJPycr0Dnizs=";
-+    hash = "sha256-l0M1p/9HNOS7Z0+ljnDeX0eHeyLHc6rM4//EjDsWzo4=";
-   };
- 
-   passthru.updateScript = ./update.sh;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 563562`
+Commit: [`de769897a9758a97a3edf7892c4b8b303a172db3`](https://github.com/NixOS/nixpkgs/commit/de769897a9758a97a3edf7892c4b8b303a172db3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/de769897a9758a97a3edf7892c4b8b303a172db3..pull/563562/head))
+Merge: [`11a83c8885b3313ae0d2f6cd995b96a9fc32ad77`](https://github.com/NixOS/nixpkgs/commit/11a83c8885b3313ae0d2f6cd995b96a9fc32ad77)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/34967708621/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jj-starship
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jj-starship
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- jj-starship
