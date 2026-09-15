@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubescape: 4.0.13 -> 4.0.14
-Date: Tue, 15 Sep 2026 06:14:52 +0000
-Message-ID: <562936.r5206183540@nixpkgs.nixlore.dev>
-In-Reply-To: <562936@nixpkgs.nixlore.dev>
-References: <562936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove different-error
+Date: Tue, 15 Sep 2026 06:19:41 +0000
+Message-ID: <562598.c5675683618@nixpkgs.nixlore.dev>
+In-Reply-To: <562598@nixpkgs.nixlore.dev>
+References: <562598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562936#pullrequestreview-5206183540
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562598#issuecomment-5675683618
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+is it okay to leave maintainer on nordvpn.nix in tests folder blank?
