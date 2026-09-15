@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] vimPlugins: update on 2026-09-14
-Date: Tue, 15 Sep 2026 11:51:55 +0000
-Message-ID: <563305.r5209573169@nixpkgs.nixlore.dev>
-In-Reply-To: <563305@nixpkgs.nixlore.dev>
-References: <563305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mailpit: 1.31.0 -> 1.31.1
+Date: Tue, 15 Sep 2026 11:56:17 +0000
+Message-ID: <563535.c5679753957@nixpkgs.nixlore.dev>
+In-Reply-To: <563535@nixpkgs.nixlore.dev>
+References: <563535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563305#pullrequestreview-5209573169
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563535#issuecomment-5679753957
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
