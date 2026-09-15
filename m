@@ -1,48 +1,21 @@
-From: "Videl" <Videl@users.noreply.github.com>
+From: "MithicSpirit" <MithicSpirit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: 0.11.3 -> 0.21.1, update source
-Date: Tue, 15 Sep 2026 22:19:23 +0000
-Message-ID: <563727.c5688865425@nixpkgs.nixlore.dev>
-In-Reply-To: <563727@nixpkgs.nixlore.dev>
-References: <563727@nixpkgs.nixlore.dev>
+Subject: Re: zathura: XDG mime type is not set up automatically
+Date: Tue, 15 Sep 2026 22:20:08 +0000
+Message-ID: <563726.c5688872360@nixpkgs.nixlore.dev>
+In-Reply-To: <563726@nixpkgs.nixlore.dev>
+References: <563726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563727#issuecomment-5688865425
-X-GitHub-Login: Videl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563726#issuecomment-5688872360
+X-GitHub-Login: MithicSpirit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Those settings (`xdg.mimeApps.defaultApplicationPackages` and `programs.zathura.package`) are not in NixOS. It looks like this might be a home-manager issue.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Note that zathura's desktop files are split by plugin, so if you directly mention the desktop file by name, you should set it to the one for whatever PDF plugin you have installed (default is mupdf, so `"org.pwmt.zathura-pdf-mupdf.desktop"` in that case).
 
-Command: `nixpkgs-review pr 563727`
-Commit: [`c5660017ab3c9d2d0b234fcaf5bad95b637c230f`](https://github.com/NixOS/nixpkgs/commit/c5660017ab3c9d2d0b234fcaf5bad95b637c230f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c5660017ab3c9d2d0b234fcaf5bad95b637c230f..pull/563727/head))
-Merge: [`76bb94f1784d4dd2f950a83a61074e7719927e88`](https://github.com/NixOS/nixpkgs/commit/76bb94f1784d4dd2f950a83a61074e7719927e88)
+> This did not happen before
 
-Logs: https://github.com/Videl/nixpkgs-review-gha/actions/runs/35029489759/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cortex-tools
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cortex-tools
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- cortex-tools
+before what?
