@@ -1,64 +1,34 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uboot: 2026.07 -> 2026.10
-Date: Tue, 15 Sep 2026 21:02:43 +0000
-Message-ID: <563708.patch.ca34cf784117@nixpkgs.nixlore.dev>
-In-Reply-To: <563708@nixpkgs.nixlore.dev>
-References: <563708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] victoriametrics: 1.151.0 -> 1.152.0
+Date: Tue, 15 Sep 2026 21:03:38 +0000
+Message-ID: <563656.c5688055351@nixpkgs.nixlore.dev>
+In-Reply-To: <563656@nixpkgs.nixlore.dev>
+References: <563656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563708/commits/ca34cf784117a37bd438ac3724a287047ba4860a
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563656#issuecomment-5688055351
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 890fbf71752c..04499a6d9ae5 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -3,15 +3,11 @@
-   lib,
-   bc,
-   bison,
--  dtc,
-   fetchFromGitHub,
--  fetchpatch,
--  fetchurl,
-   flex,
-   gnutls,
-   installShellFiles,
-   libuuid,
--  meson-tools,
-   ncurses,
-   openssl,
-   rkbin,
-@@ -34,10 +30,12 @@
- }@pkgs:
- 
- let
--  defaultVersion = "2026.07";
--  defaultSrc = fetchurl {
--    url = "https://ftp.denx.de/pub/u-boot/u-boot-${defaultVersion}.tar.bz2";
--    hash = "sha256-eOi/w4L+OI+bVaodr4xWNSKgN3ebXUw0nRQV44HxJD4=";
-+  defaultVersion = "2026.10";
-+  defaultSrc = fetchFromGitHub {
-+    owner = "u-boot";
-+    repo = "u-boot";
-+    tag = "v${defaultVersion}";
-+    hash = "sha256-BXIpyAY+uKSohrdG4BxAo0zq4CYmh2z9rFw1jA7Yu8s=";
-   };
- 
-   # Dependencies for the tools need to be included as either native or cross,
-@@ -155,7 +153,7 @@ let
-         __structuredAttrs = true;
- 
-         meta = {
--          homepage = "https://www.denx.de/wiki/U-Boot/";
-+          homepage = "https://u-boot-project.org/";
-           description = "Boot loader for embedded systems";
-           license = lib.licenses.gpl2Plus;
-           maintainers = with lib.maintainers; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563656 --additional-package victoriametrics.tests`
+Commit: `23abe90e685c9982a6b69a3aebe4df2b243f8666`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 tests built:
+
+- victoriametrics.tests.external-promscrape-config
+- victoriametrics.tests.vmalert
+- victoriametrics.tests.remote-write
+
+  ✅ 2 packages built:
+
+- vmagent
+- victoriametrics
