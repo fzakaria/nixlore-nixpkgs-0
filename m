@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 4.6.8 -> 4.7.2
-Date: Tue, 15 Sep 2026 13:44:49 +0000
-Message-ID: <554800.c5681223591@nixpkgs.nixlore.dev>
-In-Reply-To: <554800@nixpkgs.nixlore.dev>
-References: <554800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adios2: 2.11.0 -> 2.12.1
+Date: Tue, 15 Sep 2026 15:41:39 +0000
+Message-ID: <554991.merged.1789486899@nixpkgs.nixlore.dev>
+In-Reply-To: <554991@nixpkgs.nixlore.dev>
+References: <554991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554800#issuecomment-5681223591
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554991
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is already https://github.com/mastodon/mastodon/releases/tag/v4.7.2 in the time we fixed our yarn stuff :)
+Merged into master as 4feb16d42b6f6c376d4798013afeb2923c5fddbe.
