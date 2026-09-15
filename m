@@ -1,27 +1,27 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/{fail2ban,prometheus-exporter/fail2ban}: use group for socket permissions + various fixes
-Date: Tue, 15 Sep 2026 02:49:04 +0000
-Message-ID: <556710.rc4011464756@nixpkgs.nixlore.dev>
-In-Reply-To: <556710.rc3863229979@nixpkgs.nixlore.dev>
-References: <556710@nixpkgs.nixlore.dev> <556710.rc3863229979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
+Date: Tue, 15 Sep 2026 16:41:07 +0000
+Message-ID: <556957.rc4017998252@nixpkgs.nixlore.dev>
+In-Reply-To: <556957.patch.b9f2f1ad9f48@nixpkgs.nixlore.dev>
+References: <556957@nixpkgs.nixlore.dev> <556957.patch.b9f2f1ad9f48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556710#discussion_r4011464756
-X-GitHub-Login: Deric-W
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#discussion_r4017998252
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
-> @@ -413,10 +414,23 @@ in
+> diff --git a/pkgs/by-name/ma/materia-theme/package.nix b/pkgs/by-name/ma/materia-theme/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +      ];
-> +      listenStreams = [
-> +        ""
-> +        cfg.daemonSettings.Definition.socket
-> +      ];
-> +      socketConfig = {
-> +        SocketGroup = "fail2ban";
-> +        SocketMode = "0660";
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "materia-theme";
+> +  version = "20210322";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "nana-4";
+> +    repo = "materia-theme";
+> +    rev = "v${finalAttrs.version}";
 
-I added a [section](https://wiki.nixos.org/wiki/Fail2ban#Interacting_with_Fail2Ban) about interacting with the service to the Wiki page.
+We should use tag here
