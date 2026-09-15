@@ -1,15 +1,15 @@
-From: "KristianKarl" <KristianKarl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: davinci-resolve-studio: Build failure; hash mismatch in fixed-output derivation
-Date: Tue, 15 Sep 2026 17:53:58 +0000
-Message-ID: <563630.closed.1789494838@nixpkgs.nixlore.dev>
-In-Reply-To: <563630@nixpkgs.nixlore.dev>
-References: <563630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: don't enable DAMON_STAT by default
+Date: Tue, 15 Sep 2026 17:56:55 +0000
+Message-ID: <563643.c5685321054@nixpkgs.nixlore.dev>
+In-Reply-To: <563643@nixpkgs.nixlore.dev>
+References: <563643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563630
-X-GitHub-Login: KristianKarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563643#issuecomment-5685321054
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Change looks reasonable, but please retarget to staging-nixos.
