@@ -1,52 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.waste_collection_schedule: 2.32.0 -> 2.34.1
-Date: Tue, 15 Sep 2026 17:39:56 +0000
-Message-ID: <563646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.waste_collection_schedule: 2.32.0 -> 2.34.1
+Date: Tue, 15 Sep 2026 17:39:57 +0000
+Message-ID: <563646.patch.40a3b14339e6@nixpkgs.nixlore.dev>
+In-Reply-To: <563646@nixpkgs.nixlore.dev>
+References: <563646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563646/commits/40a3b14339e6b7fe24be2c87acae578cf80062da
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 Diff: https://github.com/mampfes/hacs_waste_collection_schedule/compare/v2.32.0...v2.34.1
 
 Changelog: https://github.com/mampfes/hacs_waste_collection_schedule/releases/tag/v2.34.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563646
-base-commit: f7312db512b3905ac9111be94770a7ffb6e2fcd9
+ .../custom-components/waste_collection_schedule/package.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+index e4bc1bff5730..9677dc6f6bff 100644
+--- a/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/waste_collection_schedule/package.nix
+@@ -20,13 +20,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "mampfes";
+   domain = "waste_collection_schedule";
+-  version = "2.32.0";
++  version = "2.34.1";
+ 
+   src = fetchFromGitHub {
+     inherit owner;
+     repo = "hacs_waste_collection_schedule";
+     tag = "v${version}";
+-    hash = "sha256-blE5tqHt5ql1Y0qagmykIy2k/LA2Ao0IA0p0bBmfRZ0=";
++    hash = "sha256-Eql14DO55xS3qwknmS7etp0a5zRMAfS2GRyfoUaqg1I=";
+   };
+ 
+   dependencies = [
