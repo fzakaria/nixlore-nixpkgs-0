@@ -1,50 +1,22 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "cvengler" <cvengler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.270 -> 2.1.272
-Date: Tue, 15 Sep 2026 14:32:53 +0000
-Message-ID: <563597.c5682051853@nixpkgs.nixlore.dev>
-In-Reply-To: <563597@nixpkgs.nixlore.dev>
-References: <563597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs31: fix CVE-2024-53920
+Date: Tue, 15 Sep 2026 14:33:55 +0000
+Message-ID: <563590.rc4016768414@nixpkgs.nixlore.dev>
+In-Reply-To: <563590.rc4016640180@nixpkgs.nixlore.dev>
+References: <563590@nixpkgs.nixlore.dev> <563590.rc4016640180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563597#issuecomment-5682051853
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563590#discussion_r4016768414
+X-GitHub-Login: cvengler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
+> @@ -111,6 +111,7 @@ in
+>      variant = "mainline";
+>      rev = "emacs-31.1";
+>      hash = "sha256-lFT5Vt49G17t/fRm5yppO5p9ui10I9JNJVaGO1GPZFI=";
+> +    patches = _: [ ./CVE-2024-53920.patch ];
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
-
-Command: `nixpkgs-review pr 563597`
-Commit: [`1a6028a32655b0bee3f1202a0f80adb8ec3e5f9c`](https://github.com/NixOS/nixpkgs/commit/1a6028a32655b0bee3f1202a0f80adb8ec3e5f9c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1a6028a32655b0bee3f1202a0f80adb8ec3e5f9c..pull/563597/head))
-Merge: [`33a7f3ead0ed0b160b9585bb52ab707956be8951`](https://github.com/NixOS/nixpkgs/commit/33a7f3ead0ed0b160b9585bb52ab707956be8951)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/34981715818/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+done.
