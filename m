@@ -1,12 +1,12 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium,chromedriver: 153.0.8010.36 -> 153.0.8010.47
-Date: Tue, 15 Sep 2026 22:01:39 +0000
-Message-ID: <563725.patch.37e4c5dee5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 153.0.8010.36-1 -> 153.0.8010.47-1
+Date: Tue, 15 Sep 2026 22:01:40 +0000
+Message-ID: <563725.patch.885ed3ec18a9@nixpkgs.nixlore.dev>
 In-Reply-To: <563725@nixpkgs.nixlore.dev>
 References: <563725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563725/commits/37e4c5dee5ef9042ce225d1800a0e7808a8aeece
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563725/commits/885ed3ec18a9ef2706abe0be3fd3b0becd6294e7
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -29,29 +29,33 @@ CVE-2026-91732 CVE-2026-91742 CVE-2026-91714 CVE-2026-91725
 CVE-2026-91739 CVE-2026-91713 CVE-2026-91738 CVE-2026-91730
 CVE-2026-91722 CVE-2026-91719
 ---
- .../networking/browsers/chromium/info.json    | 32 +++++++++----------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ .../networking/browsers/chromium/info.json    | 30 +++++++++----------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 2cb44de16b16..4884943dedfe 100644
+index 4884943dedfe..3641623861a7 100644
 --- a/pkgs/applications/networking/browsers/chromium/info.json
 +++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
+@@ -853,7 +853,7 @@
+     }
+   },
+   "ungoogled-chromium": {
 -    "version": "153.0.8010.36",
 +    "version": "153.0.8010.47",
-     "chromedriver": {
--      "version": "153.0.8010.37",
--      "hash_darwin": "sha256-IMyEnUmK3slNB/QDZ+vtUyzHyU0AB+L6+BMbpCRluYA=",
--      "hash_darwin_aarch64": "sha256-cd1ZWatLQFIkPtCdVacrxFaFfj3rjG9qJ7kGlL3C6OA="
-+      "version": "153.0.8010.48",
-+      "hash_darwin": "sha256-/4yv3KWuvKNAro9oeK+PFsTOrg878yS11aDYSX5S890=",
-+      "hash_darwin_aarch64": "sha256-5eO1WwJ8iQrXUjHb776Z1YahR/A8aCoX7JrJXQEcIQ8="
-     },
      "deps": {
        "depot_tools": {
-@@ -21,8 +21,8 @@
+         "rev": "6411ed52842756261c66b6b8ece6b53ade2570f1",
+@@ -865,16 +865,16 @@
+         "hash": "sha256-qvQ13Ws2tb4i2Hdu34kBHivYPAn8w06zjLdQgK4BIJg="
+       },
+       "ungoogled-patches": {
+-        "rev": "153.0.8010.36-1",
+-        "hash": "sha256-JyvizS0oJC8J6VhtnpTKUGVbc31KCvTvwa4TmO+CHaY="
++        "rev": "153.0.8010.47-1",
++        "hash": "sha256-J/IiNmqJzL35TfiGbsqrXnI8lUizCWuxzVBHgo7cG80="
+       },
+       "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
+     },
      "DEPS": {
        "src": {
          "url": "https://chromium.googlesource.com/chromium/src.git",
@@ -62,7 +66,7 @@ index 2cb44de16b16..4884943dedfe 100644
          "recompress": true
        },
        "src/third_party/clang-format/script": {
-@@ -92,8 +92,8 @@
+@@ -944,8 +944,8 @@
        },
        "src/third_party/angle": {
          "url": "https://chromium.googlesource.com/angle/angle.git",
@@ -73,7 +77,7 @@ index 2cb44de16b16..4884943dedfe 100644
        },
        "src/third_party/angle/third_party/glmark2/src": {
          "url": "https://chromium.googlesource.com/external/github.com/glmark2/glmark2",
-@@ -132,8 +132,8 @@
+@@ -984,8 +984,8 @@
        },
        "src/third_party/dawn": {
          "url": "https://dawn.googlesource.com/dawn.git",
@@ -84,7 +88,7 @@ index 2cb44de16b16..4884943dedfe 100644
        },
        "src/third_party/dawn/third_party/glfw3/src": {
          "url": "https://chromium.googlesource.com/external/github.com/glfw/glfw",
-@@ -632,8 +632,8 @@
+@@ -1484,8 +1484,8 @@
        },
        "src/third_party/pthreadpool/src": {
          "url": "https://chromium.googlesource.com/external/github.com/google/pthreadpool.git",
@@ -95,7 +99,7 @@ index 2cb44de16b16..4884943dedfe 100644
        },
        "src/third_party/pyelftools": {
          "url": "https://chromium.googlesource.com/chromiumos/third_party/pyelftools.git",
-@@ -672,8 +672,8 @@
+@@ -1524,8 +1524,8 @@
        },
        "src/third_party/skia": {
          "url": "https://skia.googlesource.com/skia.git",
@@ -106,7 +110,7 @@ index 2cb44de16b16..4884943dedfe 100644
        },
        "src/third_party/smhasher/src": {
          "url": "https://chromium.googlesource.com/external/smhasher.git",
-@@ -842,8 +842,8 @@
+@@ -1694,8 +1694,8 @@
        },
        "src/v8": {
          "url": "https://chromium.googlesource.com/v8/v8.git",
