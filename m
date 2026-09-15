@@ -1,15 +1,30 @@
-From: "SophanaSok" <SophanaSok@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] marquee-markdown: init at 0.10.0
-Date: Mon, 14 Sep 2026 17:18:53 +0000
-Message-ID: <558998.closed.1789406333@nixpkgs.nixlore.dev>
-In-Reply-To: <558998@nixpkgs.nixlore.dev>
-References: <558998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/printers: collect provisioning into CUPS' `ExecStartPost`
+Date: Tue, 15 Sep 2026 06:17:12 +0000
+Message-ID: <558981.rc4012534620@nixpkgs.nixlore.dev>
+In-Reply-To: <558981.patch.85e3dd1d485a@nixpkgs.nixlore.dev>
+References: <558981@nixpkgs.nixlore.dev> <558981.patch.85e3dd1d485a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558998
-X-GitHub-Login: SophanaSok
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558981#discussion_r4012534620
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
+> @@ -360,84 +278,141 @@ in
+> [...]
+> -        serviceConfig = {
+> -          Type = "oneshot";
+> -          RemainAfterExit = true;
+> -        };
+> -        path = with pkgs; [ cups ];
+> -        script =
+> +  config.systemd.services = lib.mkIf config.services.printing.enable {
+> +    cups = {
+
+```suggestion
+  config = lib.mkIf config.services.printing.enable {
+    systemd.services.cups = {
+```
