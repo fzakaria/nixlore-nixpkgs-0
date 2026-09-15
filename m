@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] openiscsi: 2.1.12 -> 2.1.13
-Date: Tue, 15 Sep 2026 15:08:25 +0000
-Message-ID: <563606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openiscsi: 2.1.12 -> 2.1.13
+Date: Tue, 15 Sep 2026 15:08:26 +0000
+Message-ID: <563606.patch.ea5930bebd7c@nixpkgs.nixlore.dev>
+In-Reply-To: <563606@nixpkgs.nixlore.dev>
+References: <563606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563606/commits/ea5930bebd7cdeb973fee5eddb012497ed11a37e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #561403.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit f2b7f7c327dada2940f9306f31fec0893b9a28dd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563606
-base-commit: 19e24922fcbf74f4a80e8b4d52c7ebdf42f04621
+ pkgs/by-name/op/openiscsi/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/op/openiscsi/package.nix b/pkgs/by-name/op/openiscsi/package.nix
+index e21de96d1b37..aeea94d24bd1 100644
+--- a/pkgs/by-name/op/openiscsi/package.nix
++++ b/pkgs/by-name/op/openiscsi/package.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "open-iscsi";
+-  version = "2.1.12";
++  version = "2.1.13";
+ 
+   src = fetchFromGitHub {
+     owner = "open-iscsi";
+     repo = "open-iscsi";
+     rev = finalAttrs.version;
+-    hash = "sha256-CJkThrLskIOAFOLkMn+Jk7oSEjeLqBZlm2ll0MspBqk=";
++    hash = "sha256-omQ1cWVqAoIwKJRUUmGBLDyJy80Pwk3OnHWOrfzdvj8=";
+   };
+ 
+   nativeBuildInputs = [
