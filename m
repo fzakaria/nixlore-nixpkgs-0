@@ -1,39 +1,40 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] python3Packages.langchain: disable tests that depend on new langchain-mcp
-Date: Tue, 15 Sep 2026 21:51:29 +0000
-Message-ID: <563722.patch.d138a99dc7fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] python3Packages.langgraph-sdk: 0.4.2 -> 0.4.4
+Date: Tue, 15 Sep 2026 21:51:30 +0000
+Message-ID: <563722.patch.0abd8e911efd@nixpkgs.nixlore.dev>
 In-Reply-To: <563722@nixpkgs.nixlore.dev>
 References: <563722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722/commits/d138a99dc7fa866b45ec52d619e9ae44a8f16130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722/commits/0abd8e911efdc736124c3087306637fea1ec9c34
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-langchain-mcp depends on fastapi 4.x which is being packaged in PR #563493.
 ---
- pkgs/development/python-modules/langchain/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/langgraph-sdk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
-index 9a2a3e63f29a..0fe400edda28 100644
---- a/pkgs/development/python-modules/langchain/default.nix
-+++ b/pkgs/development/python-modules/langchain/default.nix
-@@ -128,9 +128,15 @@ buildPythonPackage (finalAttrs: {
-     # AttributeError: 'ImportErrorProfileModel' object has no attribute 'profile'
-     # https://github.com/langchain-ai/langchain/issues/36312
-     "test_summarization_middleware_missing_profile"
-+    # langchain.mcp requires fastmcp>=4 (nixpkgs has 3.x) and jsonschema
-+    "test_import_all"
-+    "test_import_all_using_dir"
-   ];
+diff --git a/pkgs/development/python-modules/langgraph-sdk/default.nix b/pkgs/development/python-modules/langgraph-sdk/default.nix
+index ef2243288a6d..1504b27ee1f2 100644
+--- a/pkgs/development/python-modules/langgraph-sdk/default.nix
++++ b/pkgs/development/python-modules/langgraph-sdk/default.nix
+@@ -21,7 +21,7 @@
  
-   disabledTestPaths = [
-+    # Requires fastmcp>=4 (nixpkgs has 3.x) and jsonschema
-+    "tests/unit_tests/mcp"
-+
-     # Their configuration tests don't place nicely with nixpkgs
-     "tests/unit_tests/test_pytest_config.py"
+ buildPythonPackage (finalAttrs: {
+   pname = "langgraph-sdk";
+-  version = "0.4.2";
++  version = "0.4.4";
+   pyproject = true;
+   __structuredAttrs = true;
  
+@@ -29,7 +29,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "langchain-ai";
+     repo = "langgraph";
+     tag = "sdk==${finalAttrs.version}";
+-    hash = "sha256-30BY7f8m3YiqEBhb3+TQYTW0N40xI9kTQbMTh4BwcyU=";
++    hash = "sha256-kKIk0vt+2HXpSqW0RVt3cqpdmdf5NOWtXlkSkrogNWs=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/libs/sdk-py";
