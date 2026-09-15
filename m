@@ -1,27 +1,33 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Tue, 15 Sep 2026 11:35:54 +0000
-Message-ID: <557896.rc4015119784@nixpkgs.nixlore.dev>
-In-Reply-To: <557896.rc4013644630@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev> <557896.rc4013644630@nixpkgs.nixlore.dev>
+Subject: Re: nixos/headscale: Config file is not generated based on settings option
+Date: Tue, 15 Sep 2026 12:17:22 +0000
+Message-ID: <558017.c5680011948@nixpkgs.nixlore.dev>
+In-Reply-To: <558017@nixpkgs.nixlore.dev>
+References: <558017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r4015119784
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558017#issuecomment-5680011948
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-> @@ -0,0 +1,257 @@
-> [...]
-> +
-> +    # Swift has a separate resource root from Clang, but locates the Clang resource root via subdir or symlink.
-> +    #
-> +    # NOTE: We don’t symlink directly here, because that’d add a run-time dep on the full Clang compiler to every
-> +    # Swift executable. We instead symlink compiler-rt and copy the headers from Clang to keep the closure size down.
-> +    mkdir -p "$out/lib/swift/clang"
-> +    ln -s ${lib.escapeShellArg (lib.getBin llvmPackages.compiler-rt)}/{lib,share} "$out/lib/swift/clang/"
-> +    cp -rH ${lib.escapeShellArg (lib.getBin llvmPackages.clang)}/resource-root/include/ "$out/lib/swift/clang/"
 
-Swift and SwiftPM support upstream Clang when they need to invoke `clang` or `clang++` (e.g., they’ll refrain from passing unsupported options). I assumed we’d want to use upstream Clang in the toolchain instead of Swift’s fork. For `resource-root`, the files presumably need to match the version of the statically linked LLVM and `libclang`.
+`$ headscale serve --help`
+```
+Launches the headscale server
+
+Usage:
+  headscale serve [flags]
+
+Flags:
+  -h, --help   help for serve
+
+Global Flags:
+  -c, --config string   config file (default is /etc/headscale/config.yaml)
+```
+by starting the service with `--config ${cfg.configFile}`, the default is overridden. `headscale configtest` still uses the old default, so to actually use it you'll need to pass --config `configFile`. To find the actual config file your system is using, you can run
+`$ systemctl cat headscale | grep ExecStart | sed 's/ExecStart=//g' | xargs cat`
+
+can you check if your config options are in the file shown by that command?
+What exactly is not working?
