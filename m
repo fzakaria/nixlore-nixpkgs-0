@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] culmus-fancy: init at 0.0.20240129.1
-Date: Fri, 11 Sep 2026 08:16:40 +0000
-Message-ID: <552619.c5631509280@nixpkgs.nixlore.dev>
-In-Reply-To: <552619@nixpkgs.nixlore.dev>
-References: <552619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darling: re init at unstable-2026-06-09
+Date: Tue, 15 Sep 2026 10:03:26 +0000
+Message-ID: <548378.c5678325908@nixpkgs.nixlore.dev>
+In-Reply-To: <548378@nixpkgs.nixlore.dev>
+References: <548378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552619#issuecomment-5631509280
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548378#issuecomment-5678325908
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+## `nixpkgs-review` result
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3314
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 548378 --package nixosTests.darling`
+Commit: `b54a3f2e422cef04d50c9f513cade949853a8cd3`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- nixosTests.darling
