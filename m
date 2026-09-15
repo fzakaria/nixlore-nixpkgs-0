@@ -1,53 +1,52 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fetchCargoVendor: narrow the bootstrap Python override
-Date: Tue, 15 Sep 2026 23:50:48 +0000
-Message-ID: <563735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fetchCargoVendor: narrow the bootstrap Python override
+Date: Tue, 15 Sep 2026 23:50:49 +0000
+Message-ID: <563735.patch.e8e8643b0b0a@nixpkgs.nixlore.dev>
+In-Reply-To: <563735@nixpkgs.nixlore.dev>
+References: <563735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563735/commits/e8e8643b0b0aca87db3d24b2da4bc6e9fbe3bdb9
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Override requests' charset-normalizer dependency directly instead of creating a separate Python package scope. This preserves the Cargo bootstrap cycle workaround while reducing evaluation work.
+Override charset-normalizer only through requests instead of creating a
+separate Python package scope. This preserves the Cargo vendoring bootstrap
+cycle break while allowing other Python dependencies to reuse their scope.
 
-Eight paired evaluations without flakes: prek **437 → 350 ms**; git-hooks + prek **959 → 848 ms**. Seven checked packages retain identical derivation/output paths across x86_64-linux, aarch64-linux, and aarch64-darwin. Formatting checks pass; no full nixpkgs-review was run.
+Paired evaluation samples reduce prek CPU time by about 20% and a two-hook
+git-hooks/prek configuration by about 12%, with unchanged derivation paths
+for the tested packages on Linux and aarch64-darwin.
 
-**AI disclosure:** OpenAI Codex (GPT-6) prepared the patch, description, and benchmark/validation scripts. Draft pending completed human review, including verification tooling. The commit includes an `Assisted-by:` trailer.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563735
-base-commit: c09b04daafa93059cb87c1a479ccd2e4977cafad
+ pkgs/build-support/rust/fetch-cargo-vendor.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+index 37a37f7b7bd2..94fd3815e132 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
++++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+@@ -11,15 +11,13 @@
+ }:
+ 
+ let
+-  python = python3.override {
+-    self = python;
+-    packageOverrides = final: prev: {
+-      # The ast-serialize package, a dependency for mypy, depends on
+-      # fetchCargoVendor and is part of the bootstrap chain for requests.
+-      charset-normalizer = prev.charset-normalizer.override { withMypyc = false; };
++  python3Packages = python3.pkgs // {
++    # Break the requests -> charset-normalizer -> mypy -> ast-serialize ->
++    # fetchCargoVendor bootstrap cycle without overriding the whole Python scope.
++    requests = python3.pkgs.requests.override {
++      charset-normalizer = python3.pkgs.charset-normalizer.override { withMypyc = false; };
+     };
+   };
+-  python3Packages = python.pkgs;
+ 
+   replaceWorkspaceValues = writers.writePython3Bin "replace-workspace-values" {
+     libraries = with python3Packages; [
