@@ -1,15 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avd-fw: init at 0.1
-Date: Tue, 15 Sep 2026 16:35:28 +0000
-Message-ID: <560770.c5684116764@nixpkgs.nixlore.dev>
-In-Reply-To: <560770@nixpkgs.nixlore.dev>
-References: <560770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.llama-index-instrumentation: 0.5.0 -> 0.6.0
+Date: Tue, 15 Sep 2026 16:46:28 +0000
+Message-ID: <561010.merged.1789490788@nixpkgs.nixlore.dev>
+In-Reply-To: <561010@nixpkgs.nixlore.dev>
+References: <561010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560770#issuecomment-5684116764
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561010
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, I got it, it's `compressFirmwareZstd` (or `Xz`) that's inheriting the entire `meta`. Hmm that's certainly annoying. I'll see what I can do.
+Merged into master as 1757fc28c7b832de2e60a0d037352e20e329b6fc.
