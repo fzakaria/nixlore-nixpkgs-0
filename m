@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] musicpresence: add aarch64-darwin support
-Date: Tue, 15 Sep 2026 20:06:57 +0000
-Message-ID: <562603.merged.1789502817@nixpkgs.nixlore.dev>
-In-Reply-To: <562603@nixpkgs.nixlore.dev>
-References: <562603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archon: init at 9.6.43
+Date: Tue, 15 Sep 2026 20:09:33 +0000
+Message-ID: <562990.c5687400778@nixpkgs.nixlore.dev>
+In-Reply-To: <562990@nixpkgs.nixlore.dev>
+References: <562990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562603
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562990#issuecomment-5687400778
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e39139ce0792d9dcf99396bc760c7bcf163645f.
+Why did you modify the PR template? Please do not to that.
+
+Please both read all the listed guidelines in the template (they are there for a reason!), and reapply the template. Re-open the PR when you have done so, and a reviewer will get to your PR when they are able to. Thank you.
