@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: clean up arm overrides
-Date: Tue, 15 Sep 2026 17:25:05 +0000
-Message-ID: <563642.r5213504988@nixpkgs.nixlore.dev>
-In-Reply-To: <563642@nixpkgs.nixlore.dev>
-References: <563642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.270 -> 2.1.272
+Date: Tue, 15 Sep 2026 17:25:52 +0000
+Message-ID: <563597.merged.1789493152@nixpkgs.nixlore.dev>
+In-Reply-To: <563597@nixpkgs.nixlore.dev>
+References: <563597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563642#pullrequestreview-5213504988
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563597
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 9909 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 625c859477ea834f2ed4b003090e089b6a95ea46.
