@@ -1,15 +1,27 @@
-From: "choeffer" <choeffer@users.noreply.github.com>
+From: "thunze" <thunze@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_devbox_0.17.5_=E2=86=92_0.18.0?=
-Date: Tue, 15 Sep 2026 19:16:13 +0000
-Message-ID: <560916.c5686656217@nixpkgs.nixlore.dev>
-In-Reply-To: <560916@nixpkgs.nixlore.dev>
-References: <560916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcr_3: fix build on musl
+Date: Tue, 15 Sep 2026 20:05:58 +0000
+Message-ID: <560695.rc4019733320@nixpkgs.nixlore.dev>
+In-Reply-To: <560695.patch.c0e07fbc6d63@nixpkgs.nixlore.dev>
+References: <560695@nixpkgs.nixlore.dev> <560695.patch.c0e07fbc6d63@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560916#issuecomment-5686656217
-X-GitHub-Login: choeffer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560695#discussion_r4019733320
+X-GitHub-Login: thunze
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is already 0.18.1 available, see https://github.com/jetify-com/devbox/releases/tag/0.18.1 .
+> diff --git a/pkgs/by-name/gc/gcr_3/package.nix b/pkgs/by-name/gc/gcr_3/package.nix
+> @@ -88,6 +88,9 @@ stdenv.mkDerivation (finalAttrs: {
+>    ]
+>    ++ lib.optionals (!systemdSupport) [
+>      "-Dsystemd=disabled"
+> +  ]
+> +  ++ lib.optionals (stdenv.hostPlatform.isMusl) [
+
+```suggestion
+  ++ lib.optionals stdenv.hostPlatform.isMusl [
+```
+
+Nit, feel free to ignore
