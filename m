@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lmstudio-bionic: init at 1.1.1-5
-Date: Sun, 13 Sep 2026 07:43:52 +0000
-Message-ID: <543744.merged.1789285432@nixpkgs.nixlore.dev>
-In-Reply-To: <543744@nixpkgs.nixlore.dev>
-References: <543744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/navidrome: Add administration wrapper
+Date: Tue, 15 Sep 2026 19:59:32 +0000
+Message-ID: <543621.c5687277894@nixpkgs.nixlore.dev>
+In-Reply-To: <543621@nixpkgs.nixlore.dev>
+References: <543621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543744
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/543621#issuecomment-5687277894
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6b4a11ea6232c988b3e6dcb2b3ae5ac8ec434c27.
+Based upon other wrappers, I switched to use systemd-run so that polkit will request the user for permissions, and also it will apply the environment file.
