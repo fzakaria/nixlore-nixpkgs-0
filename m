@@ -1,40 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgrouting: 4.0.1 -> 4.0.2
-Date: Tue, 15 Sep 2026 00:57:32 +0000
-Message-ID: <563398.patch.df488c665477@nixpkgs.nixlore.dev>
-In-Reply-To: <563398@nixpkgs.nixlore.dev>
-References: <563398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knossosnet: 1.3.10 -> 1.3.11
+Date: Tue, 15 Sep 2026 00:59:46 +0000
+Message-ID: <563358.c5673051203@nixpkgs.nixlore.dev>
+In-Reply-To: <563358@nixpkgs.nixlore.dev>
+References: <563358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563398/commits/df488c66547700d8995e26ec26d4f8c542f0f0d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563358#issuecomment-5673051203
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgrouting.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@cdombroski wants to merge this PR.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgrouting.nix b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-index b35797374275..442537bc2ac0 100644
---- a/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgrouting.nix
-@@ -10,7 +10,7 @@
- 
- postgresqlBuildExtension (finalAttrs: {
-   pname = "pgrouting";
--  version = "4.0.1";
-+  version = "4.0.2";
- 
-   nativeBuildInputs = [
-     cmake
-@@ -22,7 +22,7 @@ postgresqlBuildExtension (finalAttrs: {
-     owner = "pgRouting";
-     repo = "pgrouting";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-j3dlVcENhBveVmkuzWaLfHWy73OMDpC2FxrNQ4W6m9k=";
-+    hash = "sha256-bETj/tG9O0kymTeJM9YlXzMPcBeegxnYQH/tMQsuXtY=";
-   };
- 
-   meta = {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cdombroski is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cdombroski is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
