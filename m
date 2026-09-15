@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] liburcu: enable strictDeps, enable structuredAttrs
-Date: Tue, 15 Sep 2026 02:30:30 +0000
-Message-ID: <563379.r5204889453@nixpkgs.nixlore.dev>
-In-Reply-To: <563379@nixpkgs.nixlore.dev>
-References: <563379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fstrm: enable strictDeps, enable structuredAttrs, modernize
+Date: Tue, 15 Sep 2026 02:30:41 +0000
+Message-ID: <563380.r5204890255@nixpkgs.nixlore.dev>
+In-Reply-To: <563380@nixpkgs.nixlore.dev>
+References: <563380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563379#pullrequestreview-5204889453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563380#pullrequestreview-5204890255
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
