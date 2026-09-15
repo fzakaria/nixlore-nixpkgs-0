@@ -1,60 +1,56 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LangChain MongoDB: NoSQL Operator Injection in MongoDBSaver.list() leading to cross-tenant data exposure
-Date: Tue, 15 Sep 2026 07:07:47 +0000
-Message-ID: <563481@nixpkgs.nixlore.dev>
+Subject: WeasyPrint restrictive URL fetcher bypass allows local file read and SSRF
+Date: Tue, 15 Sep 2026 07:07:53 +0000
+Message-ID: <563482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563482
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2582)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2583)
 
-## [CVE-2026-55253](https://nvd.nist.gov/vuln/detail/CVE-2026-55253)
+## [CVE-2026-55073](https://nvd.nist.gov/vuln/detail/CVE-2026-55073)
 
-**7.7 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N
+**6.2 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
-- Scope (S): Changed (C)
+- Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
 - Integrity (I): None (N)
 - Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Confidentiality (MC): High (H)
-- Modified Scope (MS): Changed (C)
+- Modified Scope (MS): Unchanged (U)
 - Modified Integrity (MI): None (N)
 - Modified Availability (MA): None (N)
 
-**LangChain MongoDB: NoSQL Operator Injection in MongoDBSaver.list() leading to cross-tenant data exposure**
-LangChain MongoDB provides integrations between MongoDB, Atlas, LangChain, and LangGraph. Prior to langgraph-checkpoint-mongodb 0.3.0 and langgraph-store-mongodb 0.4.0, MongoDBSaver.list(), MongoDBSaver.alist(), and MongoDBStore.search() incorporate filter dictionaries into MongoDB queries without recursively rejecting keys prefixed with $. An authenticated caller who controls a filter argument through HTTP query parameters, request body fields, or agent tool arguments can inject MongoDB Query Language operators such as $regex or $where. In a multi-tenant deployment that uses the filter to enforce per-user or per-tenant isolation, injected operators can bypass intended equality filtering and expose other tenants' checkpoint or store data. Filters constructed entirely from trusted server-side values have lower practical risk. This issue is fixed in langgraph-checkpoint-mongodb 0.3.0 and langgraph-store-mongodb 0.4.0.
+**WeasyPrint restrictive URL fetcher bypass allows local file read and SSRF**
+WeasyPrint helps web developers to create PDF documents. Prior to 70.0, server-side applications that configure a restrictive url_fetcher and pass attacker-influenced values to HTML.write_pdf() can have the restriction bypassed through the xmp_metadata or stylesheets options. In weasyprint/pdf/init.py, xmp_metadata calls select_source() without the document url_fetcher, allowing an accessible local file to be read and embedded verbatim in the output PDF. In weasyprint/document.py, stylesheets constructs CSS() without the document url_fetcher, allowing local or internal resource loading and propagating the permissive fetcher through nested CSS imports and url() references. The stylesheets channel applies fetched resources but does not by itself disclose stylesheet comments verbatim. This issue is fixed in version 70.0.
 
 ### References
 
-- [https://github.com/langchain-ai/langchain-mongodb/security/advisories/GHSA-533j-2v4q-mw5h](https://github.com/langchain-ai/langchain-mongodb/security/advisories/GHSA-533j-2v4q-mw5h) (`x_refsource_CONFIRM`)
-- [https://github.com/langchain-ai/langchain-mongodb/pull/384](https://github.com/langchain-ai/langchain-mongodb/pull/384) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langchain-mongodb/commit/14a6cc39e67d23fd409cd13a9caae2c329df0a09](https://github.com/langchain-ai/langchain-mongodb/commit/14a6cc39e67d23fd409cd13a9caae2c329df0a09) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langchain-mongodb/commit/240e7ecee432ea006d9fef6ea506bfd2e009a3f4](https://github.com/langchain-ai/langchain-mongodb/commit/240e7ecee432ea006d9fef6ea506bfd2e009a3f4) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langchain-mongodb/commit/5465e4d3ea0ef5c88a666a6442bd853ff4bd70e5](https://github.com/langchain-ai/langchain-mongodb/commit/5465e4d3ea0ef5c88a666a6442bd853ff4bd70e5) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-checkpoint-mongodb/v0.4.0](https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-checkpoint-mongodb/v0.4.0) (`x_refsource_MISC`)
-- [https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-store-mongodb/v0.3.0](https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-store-mongodb/v0.3.0) (`x_refsource_MISC`)
+- [https://github.com/Kozea/WeasyPrint/security/advisories/GHSA-jf6q-chmf-3h3v](https://github.com/Kozea/WeasyPrint/security/advisories/GHSA-jf6q-chmf-3h3v) (`x_refsource_CONFIRM`)
+- [https://github.com/Kozea/WeasyPrint/commit/289e278439b017cd9263b4cd4727026987f86443](https://github.com/Kozea/WeasyPrint/commit/289e278439b017cd9263b4cd4727026987f86443) (`x_refsource_MISC`)
+- [https://github.com/Kozea/WeasyPrint/releases/tag/v70.0](https://github.com/Kozea/WeasyPrint/releases/tag/v70.0) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `python313Packages.langgraph-store-mongodb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.langgraph-store-mongodb+in%3Atitle+-%3E+in%3Atitle))
-  - 0.3.0@nixos-26.05
-  - 0.3.0@nixos-unstable
-- `python314Packages.langgraph-store-mongodb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.langgraph-store-mongodb+in%3Atitle+-%3E+in%3Atitle))
-  - 0.3.0@nixos-26.05
-  - 0.3.0@nixos-unstable
-Affected package maintainers: cc @sarahec
+- `python313Packages.weasyprint` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.weasyprint+in%3Atitle+-%3E+in%3Atitle))
+  - 68.1-unstable-2026-05-18@nixos-26.05
+  - 68.1-unstable-2026-05-18@nixos-unstable
+- `python314Packages.weasyprint` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.weasyprint+in%3Atitle+-%3E+in%3Atitle))
+  - 68.1-unstable-2026-05-18@nixos-26.05
+  - 68.1-unstable-2026-05-18@nixos-unstable
+Affected package maintainers: cc @friedow, @DutchGerman
 
 # Next steps
 
@@ -62,4 +58,4 @@ Affected package maintainers: cc @sarahec
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563481
+GitHub: https://github.com/NixOS/nixpkgs/issues/563482
