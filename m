@@ -1,90 +1,108 @@
 From: "Andrew Benbow" <andrew.benbow@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] river-channel: init at 0.4.1
-Date: Tue, 15 Sep 2026 22:24:36 +0000
-Message-ID: <563730.patch.e9663c4d512d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rhine: init at 0.4.1
+Date: Tue, 15 Sep 2026 22:24:37 +0000
+Message-ID: <563730.patch.feaaaaedcf3f@nixpkgs.nixlore.dev>
 In-Reply-To: <563730@nixpkgs.nixlore.dev>
 References: <563730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730/commits/e9663c4d512d2337e6f7c575be4b02c96c257da9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730/commits/feaaaaedcf3f0420a43976ec1b0670f1668213b2
 X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ri/river-channel/package.nix | 65 +++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/ri/river-channel/package.nix
+ pkgs/by-name/rh/rhine/package.nix | 83 +++++++++++++++++++++++++++++++
+ 1 file changed, 83 insertions(+)
+ create mode 100644 pkgs/by-name/rh/rhine/package.nix
 
-diff --git a/pkgs/by-name/ri/river-channel/package.nix b/pkgs/by-name/ri/river-channel/package.nix
+diff --git a/pkgs/by-name/rh/rhine/package.nix b/pkgs/by-name/rh/rhine/package.nix
 new file mode 100644
-index 000000000000..5f162c689b8c
+index 000000000000..de9f0cf0631e
 --- /dev/null
-+++ b/pkgs/by-name/ri/river-channel/package.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/rh/rhine/package.nix
+@@ -0,0 +1,83 @@
 +{
++  dbus,
++  fetchFromCodeberg,
 +  lib,
-+  stdenv,
-+  fetchFromGitea,
-+  zig,
-+  pkg-config,
-+  wayland-scanner,
-+  wayland-protocols,
-+  wayland,
-+  river,
 +  libxkbcommon,
 +  nix-update-script,
++  pkg-config,
++  river,
++  river-channel,
++  stdenv,
++  wayland,
++  wayland-protocols,
++  wayland-scanner,
++  zig_0_16,
++  withStripDebug ? true,
 +}:
 +
++let
++  inherit (lib.trivial)
++    boolToString
++    ;
++  zig = zig_0_16;
++in
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "river-channel";
++  pname = "rhine";
 +  version = "0.4.1";
-+  __structuredAttrs = true;
 +  strictDeps = true;
++  __structuredAttrs = true;
 +
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
++  src = fetchFromCodeberg {
 +    owner = "Sivecano";
-+    repo = "channel";
++    repo = "rhine";
 +    tag = finalAttrs.version;
-+    hash = "sha256-AIP5SO7p2Z8fYeLSoIliSya2fQALV1xkkYfIRdHY6TQ=";
++    hash = "sha256-wJPwooj1f1xb+DhnxaF6iDD9NASlgQZ1OPgrtCCXtoQ=";
 +  };
 +
 +  nativeBuildInputs = [
-+    zig
 +    pkg-config
++    zig
 +  ];
 +
 +  buildInputs = [
++    libxkbcommon
++    wayland
 +    # wayland-scanner must be placed in buildInputs in order for build to succeed
 +    wayland-scanner
-+    wayland-protocols
-+    wayland
 +    river
-+    libxkbcommon
++    wayland-protocols
++    river-channel
++    dbus
 +  ];
 +
 +  zigDeps = zig.fetchDeps {
 +    inherit (finalAttrs) src pname version;
-+    hash = "sha256-RD/0GMhzh26P2Hxb/5ksLC4kvLNOG489ojbFwwscIr8=";
++    hash = "sha256-nePZDV4TnFdI20cvhmyRoNi4OG33f+bvRPOE1xbrG4E=";
 +  };
++
++  zigBuildFlags = [
++    "-Dstrip=${boolToString withStripDebug}"
++  ];
 +
 +  postConfigure = ''
 +    ln -s ${finalAttrs.zigDeps} $ZIG_GLOBAL_CACHE_DIR/p
 +  '';
 +
-+  passthru.updateScript = nix-update-script { };
++  passthru = {
++    providedSessions = [ "rhine" ];
++    updateScript = nix-update-script { };
++  };
 +
 +  meta = {
-+    description = "Input config for river";
-+    homepage = "https://codeberg.org/Sivecano/channel";
-+    changelog = "https://codeberg.org/Sivecano/channel/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.agpl3Only;
++    homepage = "https://codeberg.org/sivecano/rhine";
++    description = "window manager for river supporting multiple layouts and awesome animations";
 +    maintainers = with lib.maintainers; [
 +      OulipianSummer
 +      atemu
 +    ];
-+    mainProgram = "channel";
++    license = with lib.licenses; [
++      gpl3Only
++    ];
++    mainProgram = "rhine";
 +  };
 +})
