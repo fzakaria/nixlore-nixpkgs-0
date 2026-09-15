@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shairport-sync-airplay2: 5.5 -> 5.5.2
-Date: Tue, 15 Sep 2026 11:18:24 +0000
-Message-ID: <563552.patch.68339b7c3a4c@nixpkgs.nixlore.dev>
-In-Reply-To: <563552@nixpkgs.nixlore.dev>
-References: <563552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastly: 16.0.0 -> 16.1.0
+Date: Tue, 15 Sep 2026 11:20:17 +0000
+Message-ID: <563255.rc4014991914@nixpkgs.nixlore.dev>
+In-Reply-To: <563255.rc4013769498@nixpkgs.nixlore.dev>
+References: <563255@nixpkgs.nixlore.dev> <563255.rc4013769498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563552/commits/68339b7c3a4cf857c59ecbdbe05aa8aac9d41d56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563255#discussion_r4014991914
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shairport-sync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fa/fastly/package.nix b/pkgs/by-name/fa/fastly/package.nix
+> @@ -1,68 +1,49 @@
+> [...]
+> -    # to retrieve the commit SHA, and remove the directory afterwards,
+> -    # since it is not needed after that.
+> -    leaveDotGit = true;
+> -    postFetch = ''
+> -      cd "$out"
+> -      git rev-parse --short HEAD > $out/COMMIT
+> -      find "$out" -name .git -print0 | xargs -0 rm -rf
+> -    '';
 
-diff --git a/pkgs/by-name/sh/shairport-sync/package.nix b/pkgs/by-name/sh/shairport-sync/package.nix
-index e2a6b960bed8..8c1f9f03eb6d 100644
---- a/pkgs/by-name/sh/shairport-sync/package.nix
-+++ b/pkgs/by-name/sh/shairport-sync/package.nix
-@@ -56,13 +56,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shairport-sync";
--  version = "5.5";
-+  version = "5.5.2";
- 
-   src = fetchFromGitHub {
-     repo = "shairport-sync";
-     owner = "mikebrady";
-     tag = finalAttrs.version;
--    hash = "sha256-mE0mFTew2LZG8k9ShHay8oSqrGF8LILjg3V2vgEkefI=";
-+    hash = "sha256-mSPuvUzfvm/kZS0LDJhve7SAB35jSH7hhOcOxPXuLww=";
-   };
- 
-   nativeBuildInputs = [
+reverted
