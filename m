@@ -1,49 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nss: 3.128 -> 3.129
-Date: Tue, 15 Sep 2026 06:18:28 +0000
-Message-ID: <563453.patch.2ad722223913@nixpkgs.nixlore.dev>
-In-Reply-To: <563453@nixpkgs.nixlore.dev>
-References: <563453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nixos/hardware.printers: add ensureClasses option
+Date: Tue, 15 Sep 2026 06:21:36 +0000
+Message-ID: <563450.c5675704833@nixpkgs.nixlore.dev>
+In-Reply-To: <563450@nixpkgs.nixlore.dev>
+References: <563450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563453/commits/2ad722223913f5813a540baa825b4cd49c9cc2a5
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563450#issuecomment-5675704833
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozilla/nss/blob/master/doc/src/releases/nss_3_129.md
----
- pkgs/development/libraries/nss/generic.nix | 3 +++
- pkgs/development/libraries/nss/latest.nix  | 4 ++--
- 2 files changed, 5 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/nss/generic.nix b/pkgs/development/libraries/nss/generic.nix
-index c72fb989532f..ac0f11d02d85 100644
---- a/pkgs/development/libraries/nss/generic.nix
-+++ b/pkgs/development/libraries/nss/generic.nix
-@@ -76,6 +76,9 @@ stdenv.mkDerivation rec {
- 
-     substituteInPlace coreconf/config.gypi --replace "/usr/bin/grep" "${buildPackages.coreutils}/bin/env grep"
-   ''
-+  + lib.optionalString (lib.versionAtLeast version "3.129") ''
-+    substituteInPlace build.sh --replace "\$obj_dir/lib/pkgconfig/nspr.pc" "${nspr.dev}/lib/pkgconfig/nspr.pc"
-+  ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     substituteInPlace coreconf/Darwin.mk --replace '@executable_path/$(notdir $@)' "$out/lib/\$(notdir \$@)"
-     substituteInPlace coreconf/config.gypi --replace "'DYLIB_INSTALL_NAME_BASE': '@executable_path'" "'DYLIB_INSTALL_NAME_BASE': '$out/lib'"
-diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
-index 6c003b433214..020d9330c51e 100644
---- a/pkgs/development/libraries/nss/latest.nix
-+++ b/pkgs/development/libraries/nss/latest.nix
-@@ -5,8 +5,8 @@
- #       Example: nix-shell ./maintainers/scripts/update.nix --argstr package cacert
- 
- import ./generic.nix {
--  version = "3.128";
--  hash = "sha256-C9SGEyoxR16F6j7zOUsudS0aH/qIHc7DgV5FbBbz90Q=";
-+  version = "3.129";
-+  hash = "sha256-cy7+nCVtogr1onk8/8OQcQZUm2AH2azNsUmVFg4ym7k=";
-   filename = "latest.nix";
-   versionRegex = "NSS_(\\d+)_(\\d+)(?:_(\\d+))?_RTM";
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563450 --additional-package cups.tests`
+Commit: `16049472fec2ed109e0856cb2cd61b0942bd4622`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  ✅ 5 tests built:
+
+- cups.tests.cups-pdf
+- cups.tests.printing-socket-notcp
+- cups.tests.printing-service-notcp
+- cups.tests.printing-socket
+- cups.tests.printing-service
