@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Tue, 15 Sep 2026 14:36:25 +0000
-Message-ID: <563175.rc4016793704@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 14:38:45 +0000
+Message-ID: <563175.rc4016818819@nixpkgs.nixlore.dev>
 In-Reply-To: <563175.rc4006234367@nixpkgs.nixlore.dev>
 References: <563175@nixpkgs.nixlore.dev> <563175.rc4006234367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4016793704
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4016818819
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +(ert-deftest with-packages-fonts-of-requested-packages-are-available ()
 > +  (let ((font-file (car (process-lines "fc-match" "--format=%{file}" "JetBrains Mono"))))
 
-It should work on Darwin.
-
-I tried using font related functions, but they all depend on frames, but since tests are ran in batch mode, it is not possible to use that
+For tests needing frame, we have "non-batch tests" :)  So it's possible.
