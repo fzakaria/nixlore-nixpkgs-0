@@ -1,15 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: update aarch64-darwin DL link from http to https
-Date: Tue, 15 Sep 2026 21:07:53 +0000
-Message-ID: <563703.merged.1789506473@nixpkgs.nixlore.dev>
-In-Reply-To: <563703@nixpkgs.nixlore.dev>
-References: <563703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.torchrunx: init at 0.4.0, python3Packages.rsl-rl-lib: init at 5.4.2, python3Packages.mujoco-warp: init at 3.13.0, python3Packages.mjviser: init at 0.0.14, mujoco: install plugins
+Date: Tue, 15 Sep 2026 21:08:37 +0000
+Message-ID: <563696.rc4020234410@nixpkgs.nixlore.dev>
+In-Reply-To: <563696.patch.cc1723146559@nixpkgs.nixlore.dev>
+References: <563696@nixpkgs.nixlore.dev> <563696.patch.cc1723146559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563703
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563696#discussion_r4020234410
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f5565f4dcfe8ca49c57dd422c4dc9fd64542993b.
+> diff --git a/pkgs/development/python-modules/mujoco-warp/default.nix b/pkgs/development/python-modules/mujoco-warp/default.nix
+> @@ -0,0 +1,102 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "mujoco_warp"
+> +  ];
+> +
+> +  disabledTests = [
+> +    # XML Error: plugin mujoco.sdf.nut not found
+
+we can probably fix this in mujoco btw
