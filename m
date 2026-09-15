@@ -1,29 +1,29 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: PocketSphinx: Buffer overflows in language and acoustic model loading code
-Date: Tue, 15 Sep 2026 07:07:33 +0000
-Message-ID: <563474@nixpkgs.nixlore.dev>
+Subject: DevSpace through 6.3.21 Path Traversal via tar extraction
+Date: Tue, 15 Sep 2026 07:07:34 +0000
+Message-ID: <563475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563475
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2575)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2576)
 
-## [CVE-2026-54559](https://nvd.nist.gov/vuln/detail/CVE-2026-54559)
+## [CVE-2026-91200](https://nvd.nist.gov/vuln/detail/CVE-2026-91200)
 
-**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N
+**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): Low (L)
-- Vulnerable System Impact Availability (VA): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
@@ -31,10 +31,10 @@ Content-Transfer-Encoding: 8bit
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): Low (L)
-- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,31 +49,27 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**PocketSphinx: Buffer overflows in language and acoustic model loading code**
-PocketSphinx is a small speech recognizer. Prior to 5.1.1, the trie language-model loaders in src/lm/ngram_model_trie.c do not adequately validate boundary conditions in ARPA, DMP, and binary format headers, and the acoustic-model loaders in src/mdef.c and src/util/bio.c use sscanf with unbounded string fields. Loading an invalid, corrupted, or malicious language or acoustic model can therefore cause stack or heap buffer overflows and memory corruption. An attacker who can write to a directory selected by POCKETSPHINX_PATH can replace or add a model file that PocketSphinx later loads; users of PocketSphinx 5prealpha have no backported patch and must migrate to the fixed release. This issue is fixed in version 5.1.1.
+**DevSpace through 6.3.21 Path Traversal via tar extraction**
+DevSpace through 6.3.21 fails to reject parent-directory segments in tar entry names from the in-pod sync stream. Attackers operating a malicious container can stream tar entries with traversal sequences to write arbitrary files on the developer workstation, enabling code execution.
 
 ### References
 
-- [https://github.com/cmusphinx/pocketsphinx/security/advisories/GHSA-56r5-2p2f-7cxp](https://github.com/cmusphinx/pocketsphinx/security/advisories/GHSA-56r5-2p2f-7cxp) (`x_refsource_CONFIRM`)
-- [https://github.com/cmusphinx/pocketsphinx/commit/2a3c03788a9973eff548664334fb781e9f4ad4a5](https://github.com/cmusphinx/pocketsphinx/commit/2a3c03788a9973eff548664334fb781e9f4ad4a5) (`x_refsource_MISC`)
-- [https://github.com/cmusphinx/pocketsphinx/releases/tag/v5.1.1](https://github.com/cmusphinx/pocketsphinx/releases/tag/v5.1.1) (`x_refsource_MISC`)
+- [GitHub Issue #3290](https://github.com/devspace-sh/devspace/issues/3290) (`issue-tracking`)
+- https://github.com/devspace-sh/devspace (`product`)
+- https://github.com/devspace-sh/devspace/blob/7f272dcf90653fa9b42bc4347f7f3f9a52b0e8b5/pkg/devspace/sync/tar.go#L68-L82 (`technical-description`)
+- https://github.com/devspace-sh/devspace/blob/7f272dcf90653fa9b42bc4347f7f3f9a52b0e8b5/pkg/devspace/sync/util.go#L9-L11 (`technical-description`)
+- [VulnCheck Advisory: DevSpace through 6.3.21 Path Traversal via tar extraction](https://www.vulncheck.com/advisories/devspace-through-6.3.21-path-traversal-via-tar-extraction) (`third-party-advisory`)
 
 ### Affected packages
 
-- `pocketsphinx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pocketsphinx+in%3Atitle+-%3E+in%3Atitle))
-  - 5.0.4@nixos-26.05
-  - 5.0.4@nixos-unstable
-- `python313Packages.pocketsphinx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.pocketsphinx+in%3Atitle+-%3E+in%3Atitle))
-  - 5.0.4@nixos-26.05
-  - 5.0.4@nixos-unstable
-- `python314Packages.pocketsphinx` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.pocketsphinx+in%3Atitle+-%3E+in%3Atitle))
-  - 5.0.4@nixos-26.05
-  - 5.0.4@nixos-unstable
-Affected package maintainers: cc @jopejoe1
+- `devspace` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+devspace+in%3Atitle+-%3E+in%3Atitle))
+  - 6.3.21@nixos-26.05
+  - 6.3.21@nixos-unstable
+Affected package maintainers: cc @DarkOnion0
 
 ### Additional comment
 ```
-Needs a backport
+No patch available (2026-09-15)
 ```
 # Next steps
 
@@ -81,4 +77,4 @@ Needs a backport
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563474
+GitHub: https://github.com/NixOS/nixpkgs/issues/563475
