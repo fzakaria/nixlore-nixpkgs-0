@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rumdl: 0.2.64 -> 0.2.73
-Date: Tue, 15 Sep 2026 07:43:12 +0000
-Message-ID: <563499.patch.fd619390567e@nixpkgs.nixlore.dev>
-In-Reply-To: <563499@nixpkgs.nixlore.dev>
-References: <563499@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] metabase: fix tests
+Date: Tue, 15 Sep 2026 07:46:08 +0000
+Message-ID: <563500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563499/commits/fd619390567ed69e969563a734b00418bafa38e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563500
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rumdl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #551107.
 
-diff --git a/pkgs/by-name/ru/rumdl/package.nix b/pkgs/by-name/ru/rumdl/package.nix
-index b94116833104..8be6e88ce81f 100644
---- a/pkgs/by-name/ru/rumdl/package.nix
-+++ b/pkgs/by-name/ru/rumdl/package.nix
-@@ -11,7 +11,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "rumdl";
--  version = "0.2.64";
-+  version = "0.2.73";
- 
-   __structuredAttrs = true;
- 
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "rvben";
-     repo = "rumdl";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-Y/G50woA477wh7pUVuCrcm9h4JEufT6bI3x5uRwupzw=";
-+    hash = "sha256-ExIsl0JlEb8hylph8r1r4mx/hOyiLZVVutVxvfgMSrU=";
-   };
- 
--  cargoHash = "sha256-cKBBhhz0mqaSXy57CKhYQ9tWzRPUs05HpxdvqZ676eA=";
-+  cargoHash = "sha256-lGTe+efabf3MtSfPCKlsbNQviCQH5DEmXlXDFOCQSgw=";
- 
-   cargoBuildFlags = [
-     "--bin=rumdl"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563500
+base-commit: c0fad9452569815e1da055efe25a66961c694b0c
