@@ -1,15 +1,15 @@
-From: "LuckShiba" <LuckShiba@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/dms-shell: remove optional dependency options
-Date: Tue, 15 Sep 2026 22:36:10 +0000
-Message-ID: <563323.c5689017878@nixpkgs.nixlore.dev>
-In-Reply-To: <563323@nixpkgs.nixlore.dev>
-References: <563323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.earn-e-p1: 0.2.0 -> 0.3.0
+Date: Tue, 15 Sep 2026 22:57:19 +0000
+Message-ID: <563532.merged.1789513039@nixpkgs.nixlore.dev>
+In-Reply-To: <563532@nixpkgs.nixlore.dev>
+References: <563532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563323#issuecomment-5689017878
-X-GitHub-Login: LuckShiba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563532
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree that this `enable` design is not the best. The problem is though, some of these features may be very important, like `matugen`, which is the basis of all DMS theming. Maybe we should make some of these deps into a wrapper instead, or make something like [`environment.gnome.excludePackages`](https://search.nixos.org/options?channel=26.05&query=gnome.&type=options#show=option%253Aenvironment.gnome.excludePackages)?
+Merged into master as af3383ad2d5df277805873ac419c310bb73bc82e.
