@@ -1,17 +1,17 @@
-From: "vinnymeller" <vinnymeller@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains-mono: modernize
-Date: Tue, 15 Sep 2026 15:08:28 +0000
-Message-ID: <562973.r5211864848@nixpkgs.nixlore.dev>
-In-Reply-To: <562973@nixpkgs.nixlore.dev>
-References: <562973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.lz-n: 2.11.3-1 -> 3.1.0-1
+Date: Tue, 15 Sep 2026 15:14:12 +0000
+Message-ID: <562682.r5211931403@nixpkgs.nixlore.dev>
+In-Reply-To: <562682@nixpkgs.nixlore.dev>
+References: <562682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562973#pullrequestreview-5211864848
-X-GitHub-Login: vinnymeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562682#pullrequestreview-5211931403
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: vinnymeller <vinnymeller@users.noreply.github.com>
+`lzn-auto-require` 1.0.0 has been released. If you bump that, we can merge this.
