@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlit-tui: 1.6.3 -> 1.6.4
-Date: Tue, 15 Sep 2026 21:41:03 +0000
-Message-ID: <563650.c5688476649@nixpkgs.nixlore.dev>
-In-Reply-To: <563650@nixpkgs.nixlore.dev>
-References: <563650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.22.1 -> 2.22.3; add updateScript, drop upstreamed patch
+Date: Tue, 15 Sep 2026 21:42:27 +0000
+Message-ID: <563635.r5216056632@nixpkgs.nixlore.dev>
+In-Reply-To: <563635@nixpkgs.nixlore.dev>
+References: <563635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563650#issuecomment-5688476649
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563635#pullrequestreview-5216056632
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gaelj wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :x: gaelj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: gaelj is a maintainer of all touched packages on the master branch.
+Please update legendary as well: https://github.com/legendary-gl/legendary/releases/tag/0.21.1
 
-:x: Pull Request could not be merged (#305350)
+https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/pull/5877/changes
+
+GOG games are not launching for me with 2.22.2. I'm trying to determine if this is a state/me problem. 2.22.1 works fine.
