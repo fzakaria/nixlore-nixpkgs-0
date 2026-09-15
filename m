@@ -1,15 +1,17 @@
-From: "ankarhem" <ankarhem@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: rename from fastpotify; 0.7.1 -> 0.10.1
-Date: Tue, 15 Sep 2026 07:29:02 +0000
-Message-ID: <563375.c5676451410@nixpkgs.nixlore.dev>
-In-Reply-To: <563375@nixpkgs.nixlore.dev>
-References: <563375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyter-collaboration-ui: 3.0.2 -> 3.0.3
+Date: Tue, 15 Sep 2026 07:29:29 +0000
+Message-ID: <563461.r5206885784@nixpkgs.nixlore.dev>
+In-Reply-To: <563461@nixpkgs.nixlore.dev>
+References: <563461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563375#issuecomment-5676451410
-X-GitHub-Login: ankarhem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563461#pullrequestreview-5206885784
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-darwin works as expected
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
