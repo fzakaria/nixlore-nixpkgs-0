@@ -1,34 +1,29 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] beamPackages.mixRelease: refactor phases into hooks
+Subject: [PATCH 0/1] ty: 0.0.80 -> 0.0.81
 Date: Tue, 15 Sep 2026 04:38:58 +0000
-Message-ID: <563431@nixpkgs.nixlore.dev>
+Message-ID: <563432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563431
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563432
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Presented as one PR because any alone would likely rebuild all Elixir packages in tree. Most behavior should be unchanged except for
-
-- mixDepsCompileHook which no longer owns configurePhase completely. This is what exposed the cmake dependency in mobilizon that tries to run its own setup hook and fails as mobilizon isn't actually a cmake application.
-- escripts are now no longer unnecessarily wrapped. They only need shebang fixed with erlang, and otherwise didn't need the bin path.
-
-LLM assisted.
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.81
+Diff: https://github.com/astral-sh/ty/compare/0.0.80...0.0.81
 
 ## Things done
-
 - Built on platform:
   - [x] x86_64-linux
   - [ ] aarch64-linux
-  - [x] aarch64-darwin
+  - [ ] aarch64-darwin
 - Tested, as applicable:
   - [ ] [NixOS tests] in [nixos/tests].
   - [ ] [Package tests] at `passthru.tests`.
   - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
 - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
 - Nixpkgs Release Notes
   - [ ] Package update: when the change is major or breaking.
 - NixOS Release Notes
@@ -50,5 +45,5 @@ LLM assisted.
 [pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563431
-base-commit: 44053a7bd1e224067724757e3d656b794a1ab073
+GitHub: https://github.com/NixOS/nixpkgs/pull/563432
+base-commit: 2d20de34e5d0d7a172ffd64e47a9c372b51c2d15
