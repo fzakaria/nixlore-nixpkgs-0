@@ -1,48 +1,33 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "Michael Daniels" <mdaniels5757@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/OWNERS: add CI team as owner for GitHub team syncing-related files
-Date: Tue, 15 Sep 2026 01:19:11 +0000
-Message-ID: <563403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/OWNERS: add CI team as owner for GitHub team syncing-related files
+Date: Tue, 15 Sep 2026 01:19:12 +0000
+Message-ID: <563403.patch.0d3204105922@nixpkgs.nixlore.dev>
+In-Reply-To: <563403@nixpkgs.nixlore.dev>
+References: <563403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563403/commits/0d3204105922ab295c20988b516285ae383eae81
 X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563403
-base-commit: d9dc2e26545e8c18a58b9aad1c09b795abb40472
+ ci/OWNERS | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/ci/OWNERS b/ci/OWNERS
+index 3881625cfbaf..7f606fd5e464 100644
+--- a/ci/OWNERS
++++ b/ci/OWNERS
+@@ -32,8 +32,8 @@
+ /lib/asserts.nix            @infinisil @hsjobeki @llakala
+ /lib/path/*                 @infinisil @hsjobeki @llakala
+ /lib/fileset                @infinisil @hsjobeki @llakala
+-/maintainers/github-teams.json @infinisil @llakala
+-/maintainers/computed-team-list.nix @infinisil @llakala
++/maintainers/github-teams.json @infinisil @llakala @NixOS/nixpkgs-ci
++/maintainers/computed-team-list.nix @infinisil @llakala @NixOS/nixpkgs-ci
+ ## Standard environment–related libraries
+ /lib/customisation.nix      @alyssais @NixOS/stdenv @llakala
+ /lib/derivations.nix        @NixOS/stdenv @llakala
