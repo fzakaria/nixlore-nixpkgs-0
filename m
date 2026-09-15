@@ -1,24 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sephi" <sephi@nibelheim.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] metabase: fix tests
-Date: Tue, 15 Sep 2026 07:46:08 +0000
-Message-ID: <563500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metabase: fix tests
+Date: Tue, 15 Sep 2026 07:46:09 +0000
+Message-ID: <563500.patch.425b273d26a3@nixpkgs.nixlore.dev>
+In-Reply-To: <563500@nixpkgs.nixlore.dev>
+References: <563500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563500/commits/425b273d26a316829b46007084d727e1e8ddec0f
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #551107.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit cdb7ab480ecad5c7aa7b01309b204a78b76f02cf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563500
-base-commit: c0fad9452569815e1da055efe25a66961c694b0c
+ nixos/tests/metabase.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/tests/metabase.nix b/nixos/tests/metabase.nix
+index bf606d5d32cf..1a92f1740918 100644
+--- a/nixos/tests/metabase.nix
++++ b/nixos/tests/metabase.nix
+@@ -10,6 +10,7 @@
+       { ... }:
+       {
+         services.metabase.enable = true;
++        virtualisation.memorySize = 2048;
+       };
+   };
+ 
