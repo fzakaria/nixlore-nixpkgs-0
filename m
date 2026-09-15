@@ -1,43 +1,42 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mullvad-browser: 15.0.21 -> 15.0.23
-Date: Tue, 15 Sep 2026 13:26:36 +0000
-Message-ID: <563582.patch.58b12ab110e4@nixpkgs.nixlore.dev>
-In-Reply-To: <563582@nixpkgs.nixlore.dev>
-References: <563582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plezy: 2.19.1 -> 2.20.0; clean up
+Date: Tue, 15 Sep 2026 13:26:37 +0000
+Message-ID: <563575.c5680950150@nixpkgs.nixlore.dev>
+In-Reply-To: <563575@nixpkgs.nixlore.dev>
+References: <563575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563582/commits/58b12ab110e4bf19d86be5180fa27473dd005936
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563575#issuecomment-5680950150
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/mb-15.0.23-build1/projects/browser/Bundle-Data/Docs-MB/ChangeLog.txt
-firefox esr: https://www.firefox.com/en-US/firefox/140.16.0/releasenotes/
-firefox security advisories: https://www.mozilla.org/en-US/security/advisories/mfsa2026-92/
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 3423f0c606ed..7278216666bd 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
- 
--  version = "15.0.21";
-+  version = "15.0.23";
- 
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-LHv/hY/abmy7/8nsNkKiwJh+SvRLzEO97fNNvPuYXQo=";
-+      hash = "sha256-Bzd0atOeqHFhmIlpN3cbGogkwg6SwpNhn5m4yscpIzo=";
-     };
-   };
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 563575`
+Commit: [`92e44d055411118cf13433b12dd4ed5cffdaf9c8`](https://github.com/NixOS/nixpkgs/commit/92e44d055411118cf13433b12dd4ed5cffdaf9c8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/92e44d055411118cf13433b12dd4ed5cffdaf9c8..pull/563575/head))
+Merge: [`bf37f242129b059fae8179e3e0119394d47019b6`](https://github.com/NixOS/nixpkgs/commit/bf37f242129b059fae8179e3e0119394d47019b6)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/34973977967/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- plezy
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- plezy
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- plezy
