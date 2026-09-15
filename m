@@ -1,59 +1,68 @@
-From: "mhamza15" <mhamza15@users.noreply.github.com>
+From: "Mohamed Hamza" <mhamza@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mysql84: fix mysqld_safe on darwin
-Date: Tue, 15 Sep 2026 15:42:43 +0000
-Message-ID: <563611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mysql84: fix mysqld_safe on darwin
+Date: Tue, 15 Sep 2026 15:42:44 +0000
+Message-ID: <563611.patch.abf5f21216fa@nixpkgs.nixlore.dev>
+In-Reply-To: <563611@nixpkgs.nixlore.dev>
+References: <563611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563611/commits/abf5f21216fa80d45d4eb02966f74eeb43de57ac
 X-GitHub-Login: mhamza15
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`scripts/CMakeLists.txt` probes `ps` at configure time to set `FIND_PROC` for `mysqld_safe`. In the darwin sandbox `ps` cannot see other processes, so the probe fails and cmake emits an `if` with no condition. `mysqld_safe` then dies with:
+`scripts/CMakeLists.txt` probes `ps` at configure time to set `FIND_PROC`
+for `mysqld_safe`. In the darwin sandbox `ps` cannot see other processes,
+so the probe fails and cmake emits an `if` with no condition.
 
-```
-mysqld_safe: line 810: syntax error near unexpected token `then'
-```
-
-This sets `FIND_PROC` directly when building for `APPLE`, so the probe is skipped.
+This sets `FIND_PROC` directly when building for `APPLE`, so the probe is
+skipped.
 
 Fixes #383903
 
-Patch by Claude Fable 5.1. Reviewed and tested by me.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Fable 5.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563611
-base-commit: 4feb16d42b6f6c376d4798013afeb2923c5fddbe
+ .../mysql84/mysqld-safe-find-proc-darwin.patch | 18 ++++++++++++++++++
+ pkgs/by-name/my/mysql84/package.nix            |  3 ++-
+ 2 files changed, 20 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/my/mysql84/mysqld-safe-find-proc-darwin.patch
+
+diff --git a/pkgs/by-name/my/mysql84/mysqld-safe-find-proc-darwin.patch b/pkgs/by-name/my/mysql84/mysqld-safe-find-proc-darwin.patch
+new file mode 100644
+index 000000000000..24c953391cc7
+--- /dev/null
++++ b/pkgs/by-name/my/mysql84/mysqld-safe-find-proc-darwin.patch
+@@ -0,0 +1,18 @@
++scripts/CMakeLists.txt probes `ps` at configure time to set FIND_PROC for
++mysqld_safe. In the nix darwin sandbox `ps` cannot see other processes, so
++the probe fails and cmake emits an `if` with no condition. Set FIND_PROC
++directly for APPLE so the probe is skipped.
++
++--- a/scripts/CMakeLists.txt
+++++ b/scripts/CMakeLists.txt
++@@ -293,6 +293,10 @@
++     SET (FIND_PROC
++       "ps wwwp $PID | grep -v mysqld_safe | grep -- $MYSQLD > /dev/null")
++   ENDIF()
+++  IF(APPLE)
+++    SET (FIND_PROC
+++      "ps -p $PID | grep -v mysqld_safe | grep -- $MYSQLD > /dev/null")
+++  ENDIF()
++   IF(SOLARIS)
++     SET (FIND_PROC
++       "ps -p $PID | grep -v mysqld_safe | grep -- $MYSQLD > /dev/null")
+diff --git a/pkgs/by-name/my/mysql84/package.nix b/pkgs/by-name/my/mysql84/package.nix
+index 9403fcd2ace9..d23d4ad896fc 100644
+--- a/pkgs/by-name/my/mysql84/package.nix
++++ b/pkgs/by-name/my/mysql84/package.nix
+@@ -38,7 +38,8 @@ let
+ 
+     patches = [
+       ./no-force-outline-atomics.patch # Do not force compilers to turn on -moutline-atomics switch
+-    ];
++    ]
++    ++ lib.optional stdenv.hostPlatform.isDarwin ./mysqld-safe-find-proc-darwin.patch;
+ 
+     ## NOTE: MySQL upstream frequently twiddles the invocations of libtool. When updating, you might proactively grep for libtool references.
+     postPatch = ''
