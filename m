@@ -1,15 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "wucke13" <wucke13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Metabase before 0.63.1 Missing Function-Level Authorization on the Glossary Management API
-Date: Tue, 15 Sep 2026 09:46:59 +0000
-Message-ID: <560704.closed.1789465619@nixpkgs.nixlore.dev>
-In-Reply-To: <560704@nixpkgs.nixlore.dev>
-References: <560704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/supplicant: start LAN instances for wired interfaces
+Date: Tue, 15 Sep 2026 11:04:46 +0000
+Message-ID: <560660.c5679138233@nixpkgs.nixlore.dev>
+In-Reply-To: <560660@nixpkgs.nixlore.dev>
+References: <560660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560704
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560660#issuecomment-5679138233
+X-GitHub-Login: wucke13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+re 1., I both rebooted the machinen and removed and readded the interface viaethe remove and rescan file in the sysfs. So this is not the reason why it failed.
+
+re 2., I set the driver mode to wired only. So also a dead end.
