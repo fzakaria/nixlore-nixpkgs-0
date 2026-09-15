@@ -1,15 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.31.1 -> 2.32.2
-Date: Tue, 15 Sep 2026 20:42:15 +0000
-Message-ID: <563536.c5687800776@nixpkgs.nixlore.dev>
-In-Reply-To: <563536@nixpkgs.nixlore.dev>
-References: <563536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpsec: init at 1.2.5
+Date: Tue, 15 Sep 2026 20:42:43 +0000
+Message-ID: <563253.rc4020025772@nixpkgs.nixlore.dev>
+In-Reply-To: <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
+References: <563253@nixpkgs.nixlore.dev> <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563536#issuecomment-5687800776
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563253#discussion_r4020025772
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+> diff --git a/pkgs/by-name/nt/ntpsec/package.nix b/pkgs/by-name/nt/ntpsec/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    openssl
+> +    pps-tools
+> +  ]
+> +  ++ lib.optionals withSeccomp [ libseccomp ];
+> +
+> +  wafConfigureFlags = [
+> +    "--pyshebang=${python3.interpreter}"
+> +    "--refclock=${if withRefclocks == null then "all" else withRefclocks}"
+
+why not just hardcode to build all ref clocks?
