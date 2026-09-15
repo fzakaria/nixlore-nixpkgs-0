@@ -1,60 +1,123 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] filen-cli-rs: init at 0.3.1
-Date: Tue, 15 Sep 2026 11:45:56 +0000
-Message-ID: <563557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] filen-cli-rs: init at 0.3.1
+Date: Tue, 15 Sep 2026 11:45:57 +0000
+Message-ID: <563557.patch.cf95562c3492@nixpkgs.nixlore.dev>
+In-Reply-To: <563557@nixpkgs.nixlore.dev>
+References: <563557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563557/commits/cf95562c349255195c64b67b7c85d85003c862ac
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the same project, but builds it from source, so it may supersede #545467 cc: @avhb
-
-I intentionally avoided adding patches here for the following original behaviors.
-
-* Installing and depending on a pinned rclone version
-Using the pinned version in this wrapper program is reasonable for stability.
-Additionally, it is a static build that works on NixOS as-is.
-
-* Auto-updater
-I may submit request in the future, but it already provides a `--skip-update` flag.
-
-cc: [filen-cli](https://github.com/NixOS/nixpkgs/blob/ab27ad763d0ef30e68ddcb859a094d53f795d3dd/pkgs/by-name/fi/filen-cli/package.nix) maintainer @eilvelia
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`. # `ls`, `cp` in the filen-cli repl
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563557
-base-commit: d34f7c4ade37b514fd7e0f0b67f612c49f5fb6fe
+ pkgs/by-name/fi/filen-cli-rs/package.nix | 98 ++++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+ create mode 100644 pkgs/by-name/fi/filen-cli-rs/package.nix
+
+diff --git a/pkgs/by-name/fi/filen-cli-rs/package.nix b/pkgs/by-name/fi/filen-cli-rs/package.nix
+new file mode 100644
+index 000000000000..5971bae6c385
+--- /dev/null
++++ b/pkgs/by-name/fi/filen-cli-rs/package.nix
+@@ -0,0 +1,98 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  pkg-config,
++  writableTmpDirAsHomeHook,
++  installShellFiles,
++  sqlite,
++  openssl,
++  zstd,
++  stdenv,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "filen-cli-rs";
++  version = "0.3.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "FilenCloudDienste";
++    repo = "filen-rs";
++    tag = "filen-cli@v${finalAttrs.version}";
++    hash = "sha256-vbtMe2I4p6V5/sXgB3VnxQ76EzwPHVM6Cc38jVgta9A=";
++  };
++
++  cargoHash = "sha256-CoJpGTkkoORjSLmn07A0UX1ZvR+m6VpzaIY2m/mGLjg=";
++
++  buildAndTestSubdir = "filen-cli";
++
++  __darwinAllowLocalNetworking = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    writableTmpDirAsHomeHook # Required to build shell completions
++    installShellFiles
++  ];
++
++  buildInputs = [
++    sqlite
++    openssl
++    zstd
++  ];
++
++  env = {
++    # Enable nightly features for higher-ranked-assumptions:
++    # https://github.com/FilenCloudDienste/filen-rs/blob/29eb4bcd797229958dc0ef6ab12d9a8f8424b200/rust-toolchain.toml#L2
++    RUSTC_BOOTSTRAP = true;
++
++    # Upstream configures development-focused linker in .cargo/config.toml, but drops them in CD:
++    # https://github.com/FilenCloudDienste/filen-rs/commit/29eb4bcd797229958dc0ef6ab12d9a8f8424b200
++    RUSTFLAGS = "-Zhigher-ranked-assumptions";
++  };
++
++  postInstall = ''
++    mv "$out/bin/filen-cli" "$out/bin/filen"
++  ''
++  + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd filen \
++      --bash <("$out/bin/filen" completions bash) \
++      --fish <("$out/bin/filen" completions fish) \
++      --zsh <("$out/bin/filen" completions zsh)
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script {
++      extraArgs = [
++        # Prefer filen-cli-releases over filen-rs to get the version.
++        # - filen-rs is a monorepo with too many other tags (filen-js@*) that hide the target tags (filen-cli@v*).
++        #   We can revisit once https://github.com/Mic92/nix-update/issues/231 is resolved.
++        # - filen-cli-releases often keeps new tags marked as pre-release after filen-rs releases, likely for real-world testing.
++        "--url"
++        "https://github.com/FilenCloudDienste/filen-cli-releases"
++        "--use-github-releases"
++      ];
++    };
++  };
++
++  meta = {
++    broken = stdenv.hostPlatform.isDarwin; # https://github.com/NixOS/nixpkgs/pull/563557#issuecomment-7137833518
++    description = "Tools for interacting with Filen cloud drive";
++    homepage = "https://github.com/FilenCloudDienste/filen-rs";
++    changelog = "https://github.com/FilenCloudDienste/filen-rs/blob/${finalAttrs.src.tag}/filen-cli/CHANGELOG.md";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [
++      kachick
++    ];
++    mainProgram = "filen";
++    platforms = with lib.platforms; unix ++ windows;
++  };
++})
