@@ -1,42 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo-workflows: 4.1.6 -> 4.1.7
-Date: Tue, 15 Sep 2026 19:53:22 +0000
-Message-ID: <563679.patch.712f20ecae83@nixpkgs.nixlore.dev>
-In-Reply-To: <563679@nixpkgs.nixlore.dev>
-References: <563679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sphinx-gallery: 0.21.0 -> 0.22.0
+Date: Tue, 15 Sep 2026 19:53:28 +0000
+Message-ID: <563663.c5687206789@nixpkgs.nixlore.dev>
+In-Reply-To: <563663@nixpkgs.nixlore.dev>
+References: <563663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563679/commits/712f20ecae83762aefd45c307843c45b7e350888
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563663#issuecomment-5687206789
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/argo-workflows/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ar/argo-workflows/package.nix b/pkgs/by-name/ar/argo-workflows/package.nix
-index 5ee7f1213e3d..b8c165b8f475 100644
---- a/pkgs/by-name/ar/argo-workflows/package.nix
-+++ b/pkgs/by-name/ar/argo-workflows/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "argo-workflows";
--  version = "4.1.6";
-+  version = "4.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-workflows";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HBWtjVJ3aPvus1luNRProRz7lWcDNg0nOsRH31COAJE=";
-+    hash = "sha256-iI6S5pllHEKahHsd9NJpGhIitXP1Xa7KTu5iQk+ouF4=";
-   };
- 
--  vendorHash = "sha256-omXobtLJIQWolpt8KwkBg3F0jqP2ntLOht6MaTdgC3Y=";
-+  vendorHash = "sha256-IsgQLQozYyEJyU53q5jvABDoJA7AFt5D4lh7nQgzG98=";
- 
-   doCheck = false;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+
+Command: `nixpkgs-review pr 563663`
+Commit: [`922d11a20c44ce70cf6ca357ffe51d5c7f4e7bac`](https://github.com/NixOS/nixpkgs/commit/922d11a20c44ce70cf6ca357ffe51d5c7f4e7bac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/922d11a20c44ce70cf6ca357ffe51d5c7f4e7bac..pull/563663/head))
+Merge: [`7d4e7b625c035acc02b475658547831025da0a46`](https://github.com/NixOS/nixpkgs/commit/7d4e7b625c035acc02b475658547831025da0a46)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/35015471085/attempts/1
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.sphinx-gallery
+- python314Packages.sphinx-gallery
+
+  :white_check_mark: 1 package built:
+
+- sphinx-gallery
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.sphinx-gallery
+- python314Packages.sphinx-gallery
+
+  :white_check_mark: 1 package built:
+
+- sphinx-gallery
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :x: 2 packages failed to build:
+
+- python313Packages.sphinx-gallery
+- python314Packages.sphinx-gallery
+
+  :white_check_mark: 1 package built:
+
+- sphinx-gallery
