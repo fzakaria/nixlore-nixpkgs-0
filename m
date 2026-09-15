@@ -1,42 +1,42 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: rustypaste before 0.18.1 Path Traversal via filename header
-Date: Tue, 15 Sep 2026 07:08:04 +0000
-Message-ID: <563485@nixpkgs.nixlore.dev>
+Subject: procs through 0.14.12 Terminal Escape Sequence Injection via Command
+Date: Tue, 15 Sep 2026 07:09:24 +0000
+Message-ID: <563486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563486
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2586)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2587)
 
-## [CVE-2026-90774](https://nvd.nist.gov/vuln/detail/CVE-2026-90774)
+## [CVE-2026-90773](https://nvd.nist.gov/vuln/detail/CVE-2026-90773)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N
+**2.4 LOW** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:P/VC:N/VI:L/VA:N/SC:N/SI:L/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): Passive (P)
 - Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Integrity (VI): Low (L)
 - Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Integrity (SI): Low (L)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): Passive (P)
 - Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): Low (L)
 - Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Low (L)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
 - Safety (S): Not Defined (X)
 - Automatable (AU): Not Defined (X)
@@ -49,22 +49,23 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**rustypaste before 0.18.1 Path Traversal via filename header**
-rustypaste before 0.18.1 validates the destination path before applying the optional custom filename HTTP header, allowing attackers to bypass directory-escape checks. Attackers can supply path traversal sequences in the filename header to write files outside the configured upload directory to arbitrary locations.
+**procs through 0.14.12 Terminal Escape Sequence Injection via Command**
+procs through 0.14.12 fails to sanitize escape sequences in process command lines before displaying them in the Command column. Local attackers can execute processes with malicious ANSI or OSC escape sequences in their command line arguments, which are written unmodified to other users' terminals for interpretation by terminal emulators.
 
 ### References
 
-- [GitHub Issue #622](https://github.com/orhun/rustypaste/issues/622) (`issue-tracking`)
-- https://github.com/orhun/rustypaste/blob/v0.18.0/src/paste.rs (`technical-description`)
-- https://github.com/orhun/rustypaste/commit/ac05d552596af4a8429d80f30d11f67117ce02c8 (`patch`)
-- [VulnCheck Advisory: rustypaste before 0.18.1 Path Traversal via filename header](https://www.vulncheck.com/advisories/rustypaste-before-0.18.1-path-traversal-via-filename-header) (`third-party-advisory`)
+- [GitHub Issue #950](https://github.com/dalance/procs/issues/950) (`issue-tracking`)
+- https://github.com/dalance/procs (`product`)
+- https://github.com/dalance/procs/blob/v0.14.12/src/columns/command.rs (`technical-description`)
+- https://github.com/dalance/procs/commit/a064cec7d59f69a636d38e247824245dcd3a9836 (`patch`)
+- [VulnCheck Advisory: procs through 0.14.12 Terminal Escape Sequence Injection via Command](https://www.vulncheck.com/advisories/procs-through-0.14.12-terminal-escape-sequence-injection-via-command) (`third-party-advisory`)
 
 ### Affected packages
 
-- `rustypaste` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+rustypaste+in%3Atitle+-%3E+in%3Atitle))
-  - 0.16.1@nixos-26.05
-  - 0.16.1@nixos-unstable
-Affected package maintainers: cc @seqizz
+- `procs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+procs+in%3Atitle+-%3E+in%3Atitle))
+  - 0.14.11@nixos-26.05
+  - 0.14.12@nixos-unstable
+Affected package maintainers: cc @Sciencentistguy
 
 # Next steps
 
@@ -72,4 +73,4 @@ Affected package maintainers: cc @seqizz
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563485
+GitHub: https://github.com/NixOS/nixpkgs/issues/563486
