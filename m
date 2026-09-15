@@ -1,30 +1,30 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurral: 2.8.0 -> 2.9.0
-Date: Tue, 15 Sep 2026 11:28:50 +0000
-Message-ID: <563546.c5679424472@nixpkgs.nixlore.dev>
-In-Reply-To: <563546@nixpkgs.nixlore.dev>
-References: <563546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackit-cli: 0.72.0 -> 0.73.0
+Date: Tue, 15 Sep 2026 11:28:52 +0000
+Message-ID: <563225.c5679424839@nixpkgs.nixlore.dev>
+In-Reply-To: <563225@nixpkgs.nixlore.dev>
+References: <563225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563546#issuecomment-5679424472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563225#issuecomment-5679424839
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@staticdev wants to merge this PR.
+@DerRockWolf wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
 - :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
+- :white_check_mark: PR is at least one of:
   - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
   - :white_large_square: Backported via label.
   - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: staticdev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: staticdev is a maintainer of all touched packages on the master branch.
+- :white_check_mark: DerRockWolf is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: DerRockWolf is a maintainer of all touched packages on the master branch.
 
-:x: Pull Request could not be merged (#305350)
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
