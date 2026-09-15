@@ -1,40 +1,30 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/17] python3Packages.langgraph-runtime-inmem: 0.32.3 -> 0.34.1
-Date: Tue, 15 Sep 2026 21:51:27 +0000
-Message-ID: <563722.patch.9af4ec55c456@nixpkgs.nixlore.dev>
-In-Reply-To: <563722@nixpkgs.nixlore.dev>
-References: <563722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] google-chrome: 153.0.8010.36 -> 153.0.8010.47
+Date: Tue, 15 Sep 2026 21:51:28 +0000
+Message-ID: <563712.c5688587365@nixpkgs.nixlore.dev>
+In-Reply-To: <563712@nixpkgs.nixlore.dev>
+References: <563712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722/commits/9af4ec55c456ff99fa7989ca0b1f72ee6cf35555
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563712#issuecomment-5688587365
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/langgraph-runtime-inmem/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@iedame wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-index 48f64d24b0ca..c905520fb806 100644
---- a/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-+++ b/pkgs/development/python-modules/langgraph-runtime-inmem/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "langgraph-runtime-inmem";
--  version = "0.32.3";
-+  version = "0.34.1";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -22,7 +22,7 @@ buildPythonPackage (finalAttrs: {
-   src = fetchPypi {
-     pname = "langgraph_runtime_inmem";
-     inherit (finalAttrs) version;
--    hash = "sha256-k5ATRuxkds7dDZx3lxGJUL+vUgVFHe8/BaAZqoaaxd4=";
-+    hash = "sha256-DgyDoLsWDpnSF8CBPLRtQtpQ5LazZrSozkrbRIOX4xo=";
-   };
- 
-   build-system = [ hatchling ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
