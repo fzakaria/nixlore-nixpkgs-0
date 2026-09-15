@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.configobj: migrate to pyproject
-Date: Mon, 14 Sep 2026 22:11:34 +0000
-Message-ID: <561578.merged.1789423894@nixpkgs.nixlore.dev>
-In-Reply-To: <561578@nixpkgs.nixlore.dev>
-References: <561578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] runelite: 2.7.2 -> 2.8.0
+Date: Tue, 15 Sep 2026 00:07:42 +0000
+Message-ID: <561568.merged.1789430862@nixpkgs.nixlore.dev>
+In-Reply-To: <561568@nixpkgs.nixlore.dev>
+References: <561568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561578
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561568
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 521bcd9b0dcb64da9f49bbfd8c85a3797c304f1c.
+Merged into master as 04de11c0af14acd42675be8db5a7fe2f2e42eebb.
