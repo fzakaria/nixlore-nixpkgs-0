@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] upower: 1.91.3 -> 1.91.4
-Date: Tue, 15 Sep 2026 20:49:34 +0000
-Message-ID: <563700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] upower: 1.91.3 -> 1.91.4
+Date: Tue, 15 Sep 2026 20:49:35 +0000
+Message-ID: <563700.patch.c307fc1c22f7@nixpkgs.nixlore.dev>
+In-Reply-To: <563700@nixpkgs.nixlore.dev>
+References: <563700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563700/commits/c307fc1c22f77f0bff684e56298c55de9ced8846
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #561909.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a8b1e967c2d55289ad0eead170989711abde063f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563700
-base-commit: 8d9d85a1ad7550ec750f7e20de04d826a78fced0
+ pkgs/by-name/up/upower/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/up/upower/package.nix b/pkgs/by-name/up/upower/package.nix
+index a317da29cb3c..b07dec539ee2 100644
+--- a/pkgs/by-name/up/upower/package.nix
++++ b/pkgs/by-name/up/upower/package.nix
+@@ -38,7 +38,7 @@ assert withDocs -> withIntrospection;
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "upower";
+-  version = "1.91.3";
++  version = "1.91.4";
+ 
+   outputs = [
+     "out"
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "upower";
+     repo = "upower";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-QdAJxaua43iGovQeRg+n1MypS5CS0Ro3gqF9Tv8eMBg=";
++    hash = "sha256-B/gfrXPLYwOGyheTLP/sEH5RakLUm4OiRAV+U2wL9V0=";
+   };
+ 
+   patches =
