@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcs50: 11.0.3 -> 11.0.4
-Date: Tue, 15 Sep 2026 19:59:54 +0000
-Message-ID: <563681.patch.0a923a21a2f3@nixpkgs.nixlore.dev>
-In-Reply-To: <563681@nixpkgs.nixlore.dev>
-References: <563681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fromager: 0.94.0 -> 0.95.0
+Date: Tue, 15 Sep 2026 19:59:56 +0000
+Message-ID: <563572.r5215150377@nixpkgs.nixlore.dev>
+In-Reply-To: <563572@nixpkgs.nixlore.dev>
+References: <563572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563681/commits/0a923a21a2f31b327591b1126d6b092188b9cf21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563572#pullrequestreview-5215150377
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcs50/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/li/libcs50/package.nix b/pkgs/by-name/li/libcs50/package.nix
-index a11949699d64..adc8e3cce00b 100644
---- a/pkgs/by-name/li/libcs50/package.nix
-+++ b/pkgs/by-name/li/libcs50/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcs50";
--  version = "11.0.3";
-+  version = "11.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "cs50";
-     repo = "libcs50";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-G6QayPGR4lkeFuUYsFszekLAzzpA3hhIRmqt/OB0cdY=";
-+    hash = "sha256-guITfJoNEiQAjfKiDKltWoP8VcLsyeEuzU4odhpwyUI=";
-   };
- 
-   installPhase = ''
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
