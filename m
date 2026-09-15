@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fstrm: enable strictDeps, enable structuredAttrs, modernize
-Date: Tue, 15 Sep 2026 00:27:25 +0000
-Message-ID: <563380.closed.1789432045@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 00:27:27 +0000
+Message-ID: <563380.reopened.1789432047@nixpkgs.nixlore.dev>
 In-Reply-To: <563380@nixpkgs.nixlore.dev>
 References: <563380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
