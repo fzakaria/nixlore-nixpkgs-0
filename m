@@ -1,15 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] upscaler: 1.6.4 -> 1.6.5
-Date: Tue, 15 Sep 2026 19:16:56 +0000
-Message-ID: <563364.merged.1789499816@nixpkgs.nixlore.dev>
-In-Reply-To: <563364@nixpkgs.nixlore.dev>
-References: <563364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-warp: 1.6.1 -> 1.7.0
+Date: Tue, 15 Sep 2026 19:17:13 +0000
+Message-ID: <563439.r5214748505@nixpkgs.nixlore.dev>
+In-Reply-To: <563439@nixpkgs.nixlore.dev>
+References: <563439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563364
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563439#pullrequestreview-5214748505
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fabb64ae4d2f33a4706f8f30986b0dd6b1653080.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
