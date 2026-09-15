@@ -1,17 +1,20 @@
-From: "Sighery" <Sighery@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/syncthing-relay: Support private relays
-Date: Sat, 12 Sep 2026 21:08:53 +0000
-Message-ID: <541149.c5648703071@nixpkgs.nixlore.dev>
-In-Reply-To: <541149@nixpkgs.nixlore.dev>
-References: <541149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdal: only build tests that can work on current feature flags
+Date: Tue, 15 Sep 2026 22:41:13 +0000
+Message-ID: <541437.c5689063034@nixpkgs.nixlore.dev>
+In-Reply-To: <541437@nixpkgs.nixlore.dev>
+References: <541437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541149#issuecomment-5648703071
-X-GitHub-Login: Sighery
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541437#issuecomment-5689063034
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@peterhoeg I noticed you're a Nixpkgs committer on top of a maintainer for the syncthing-relay package. Would you be willing to provide another review, and merge if you agree with the changes?
+## `nixpkgs-review` result
 
-Zain already posted this PR in the Discourse thread for PRs waiting on merge, around a month ago. Likewise, I also posted about it in the official Matrix server, and the unofficial Discord server, some weeks ago. So far no committer seems to have been willing to pick it up.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 541437`
+Commit: `f6fd1ae79f5b89a9b958cd76c5480a24425200fb`
