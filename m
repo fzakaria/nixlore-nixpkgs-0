@@ -1,15 +1,17 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.72.0 -> 0.73.0
-Date: Tue, 15 Sep 2026 11:24:30 +0000
-Message-ID: <563225.c5679374232@nixpkgs.nixlore.dev>
-In-Reply-To: <563225@nixpkgs.nixlore.dev>
-References: <563225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-26.05] Nextcloud updates
+Date: Tue, 15 Sep 2026 11:26:47 +0000
+Message-ID: <563307.r5209341255@nixpkgs.nixlore.dev>
+In-Reply-To: <563307@nixpkgs.nixlore.dev>
+References: <563307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563225#issuecomment-5679374232
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563307#pullrequestreview-5209341255
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: staticdev <staticdev@users.noreply.github.com>
