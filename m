@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Tue, 15 Sep 2026 17:37:21 +0000
-Message-ID: <563175.rc4018475230@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 17:43:52 +0000
+Message-ID: <563175.rc4018527591@nixpkgs.nixlore.dev>
 In-Reply-To: <563175.rc4006234367@nixpkgs.nixlore.dev>
 References: <563175@nixpkgs.nixlore.dev> <563175.rc4006234367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4018475230
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4018527591
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +(ert-deftest with-packages-fonts-of-requested-packages-are-available ()
 > +  (let ((font-file (car (process-lines "fc-match" "--format=%{file}" "JetBrains Mono"))))
 
-I meant FONTCONFIG_FILE, it works in Linux with just XDG_DATA_DIRS because fontconfig scans for it, but I was a bit naive, and on darwin that seems like it is not. It would need a C wrapper to register it (I will try to work on it)
+Just to make it clear, IMO, "not working on darwin" won't block the merge of this PR.  We just need to mark the test failure on darwin as expected.
