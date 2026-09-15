@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielgavin.ols: 0.1.46 -> 0.1.47
-Date: Tue, 15 Sep 2026 19:09:29 +0000
-Message-ID: <563406.r5214668633@nixpkgs.nixlore.dev>
-In-Reply-To: <563406@nixpkgs.nixlore.dev>
-References: <563406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upscaler: 1.6.4 -> 1.6.5
+Date: Tue, 15 Sep 2026 19:09:43 +0000
+Message-ID: <563364.r5214670910@nixpkgs.nixlore.dev>
+In-Reply-To: <563364@nixpkgs.nixlore.dev>
+References: <563364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563406#pullrequestreview-5214668633
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563364#pullrequestreview-5214670910
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+built on x86_64-linux and aarch64-iinux
+
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
