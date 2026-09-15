@@ -1,53 +1,47 @@
-From: "nick-linux8" <nick-linux8@users.noreply.github.com>
+From: "nick-linux8" <nick.stationengineer@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsa-lib: Fetch CVE-2026-90781 Patches
-Date: Tue, 15 Sep 2026 15:18:58 +0000
-Message-ID: <563607@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsa-lib: Fetch CVE-2026-90781 Patches
+Date: Tue, 15 Sep 2026 15:18:59 +0000
+Message-ID: <563607.patch.13c3c2c6753b@nixpkgs.nixlore.dev>
+In-Reply-To: <563607@nixpkgs.nixlore.dev>
+References: <563607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563607/commits/13c3c2c6753b2faa6b3474bf22b694c90b12ee96
 X-GitHub-Login: nick-linux8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Summary
-Got notified in issue #563487 of this CVE not too much an attack vector so no need to ram it into master. We grab 2 patches here as the tagged patch commit follows the first therefore we need both.
-
-Will need a backport to stable once it gets to master
-
-Resolves #563487
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563607
-base-commit: c7b5584c8a2e0407887eb711c8f1175c4bd824df
+ pkgs/by-name/al/alsa-lib/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/al/alsa-lib/package.nix b/pkgs/by-name/al/alsa-lib/package.nix
+index 398edd5f40fe..bb5837153ffc 100644
+--- a/pkgs/by-name/al/alsa-lib/package.nix
++++ b/pkgs/by-name/al/alsa-lib/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   alsa-topology-conf,
+   alsa-ucm-conf,
+   testers,
+@@ -23,6 +24,16 @@ stdenv.mkDerivation (finalAttrs: {
+     # "libs" field to declare locations for both native and 32bit plugins, in
+     # order to support apps with 32bit sound running on x86_64 architecture.
+     ./alsa-plugin-conf-multilib.patch
++    (fetchpatch {
++      name = "CVE-2026-90781-numid-overrun.patch";
++      url = "https://github.com/alsa-project/alsa-lib/commit/1e27d63ef6d1dcf7d1f1a1e1eca3ea779e7de377.patch";
++      hash = "sha256-RKccQvYL7KvkUBmbYM8Cyw3Noiqoy3HXHlhmWAI36mk=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-90781.patch";
++      url = "https://github.com/alsa-project/alsa-lib/commit/f84cd4ced7b36fddb8e4ee24404cf7c091d27020.patch";
++      hash = "sha256-j6PDznimtrHO/phRJ9p3aKrjG85BRpuDOhdhhATJqe8=";
++    })
+   ];
+ 
+   enableParallelBuilding = true;
