@@ -1,64 +1,65 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SpiceDBChecks involving relations with caveats can result in unconditional permission when conditional permission is expected
-Date: Tue, 15 Sep 2026 07:07:45 +0000
-Message-ID: <563480@nixpkgs.nixlore.dev>
+Subject: LangChain MongoDB: NoSQL Operator Injection in MongoDBSaver.list() leading to cross-tenant data exposure
+Date: Tue, 15 Sep 2026 07:07:47 +0000
+Message-ID: <563481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563481
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2581)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2582)
 
-## [CVE-2026-55866](https://nvd.nist.gov/vuln/detail/CVE-2026-55866)
+## [CVE-2026-55253](https://nvd.nist.gov/vuln/detail/CVE-2026-55253)
 
-**3.7 LOW** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N
+**7.7 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): High (H)
-- Privileges Required (PR): None (N)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): Low (L)
+- Scope (S): Changed (C)
+- Confidentiality (C): High (H)
+- Integrity (I): None (N)
 - Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): High (H)
-- Modified Privileges Required (MPR): None (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): Low (L)
+- Modified Confidentiality (MC): High (H)
+- Modified Scope (MS): Changed (C)
+- Modified Integrity (MI): None (N)
 - Modified Availability (MA): None (N)
 
-**SpiceDBChecks involving relations with caveats can result in unconditional permission when conditional permission is expected**
-SpiceDB is an open source database system for creating and managing security-critical application permissions. From 1.34.0 until 1.54.0, SpiceDB can return PERMISSIONSHIP_HAS_PERMISSION instead of PERMISSIONSHIP_CONDITIONAL_PERMISSION or PERMISSIONSHIP_NO_PERMISSION because checkRequestToKey() and checkRequestToKeyWithCanonical() in internal/dispatch/keys/computed.go omit CheckHints when constructing dispatch Check cache keys. The incorrect result requires a permission combining relations with intersection or exclusion, a subject reachable through caveated and non-caveated branches, LookupResources with a context parameter running concurrently with CheckPermission or CheckBulkPermissions for the same resource and subject, and an enabled dispatch result cache. Under these conditions, a result computed for one hint set can poison the cache entry used by a semantically different authorization check, allowing permission without satisfying the caveat. This issue is fixed in version 1.54.0.
+**LangChain MongoDB: NoSQL Operator Injection in MongoDBSaver.list() leading to cross-tenant data exposure**
+LangChain MongoDB provides integrations between MongoDB, Atlas, LangChain, and LangGraph. Prior to langgraph-checkpoint-mongodb 0.3.0 and langgraph-store-mongodb 0.4.0, MongoDBSaver.list(), MongoDBSaver.alist(), and MongoDBStore.search() incorporate filter dictionaries into MongoDB queries without recursively rejecting keys prefixed with $. An authenticated caller who controls a filter argument through HTTP query parameters, request body fields, or agent tool arguments can inject MongoDB Query Language operators such as $regex or $where. In a multi-tenant deployment that uses the filter to enforce per-user or per-tenant isolation, injected operators can bypass intended equality filtering and expose other tenants' checkpoint or store data. Filters constructed entirely from trusted server-side values have lower practical risk. This issue is fixed in langgraph-checkpoint-mongodb 0.3.0 and langgraph-store-mongodb 0.4.0.
 
 ### References
 
-- [https://github.com/authzed/spicedb/security/advisories/GHSA-4vrg-r928-h5vv](https://github.com/authzed/spicedb/security/advisories/GHSA-4vrg-r928-h5vv) (`x_refsource_CONFIRM`)
-- [https://github.com/authzed/spicedb/pull/3188](https://github.com/authzed/spicedb/pull/3188) (`x_refsource_MISC`)
-- [https://github.com/authzed/spicedb/commit/44a1c9f266bd8a884bfebfc27181210302541b9b](https://github.com/authzed/spicedb/commit/44a1c9f266bd8a884bfebfc27181210302541b9b) (`x_refsource_MISC`)
-- [https://github.com/authzed/spicedb/commit/ccde792fc48750740d025d4286d5c2c88614cd30](https://github.com/authzed/spicedb/commit/ccde792fc48750740d025d4286d5c2c88614cd30) (`x_refsource_MISC`)
-- [https://github.com/authzed/spicedb/releases/tag/v1.54.0](https://github.com/authzed/spicedb/releases/tag/v1.54.0) (`x_refsource_MISC`)
+- [https://github.com/langchain-ai/langchain-mongodb/security/advisories/GHSA-533j-2v4q-mw5h](https://github.com/langchain-ai/langchain-mongodb/security/advisories/GHSA-533j-2v4q-mw5h) (`x_refsource_CONFIRM`)
+- [https://github.com/langchain-ai/langchain-mongodb/pull/384](https://github.com/langchain-ai/langchain-mongodb/pull/384) (`x_refsource_MISC`)
+- [https://github.com/langchain-ai/langchain-mongodb/commit/14a6cc39e67d23fd409cd13a9caae2c329df0a09](https://github.com/langchain-ai/langchain-mongodb/commit/14a6cc39e67d23fd409cd13a9caae2c329df0a09) (`x_refsource_MISC`)
+- [https://github.com/langchain-ai/langchain-mongodb/commit/240e7ecee432ea006d9fef6ea506bfd2e009a3f4](https://github.com/langchain-ai/langchain-mongodb/commit/240e7ecee432ea006d9fef6ea506bfd2e009a3f4) (`x_refsource_MISC`)
+- [https://github.com/langchain-ai/langchain-mongodb/commit/5465e4d3ea0ef5c88a666a6442bd853ff4bd70e5](https://github.com/langchain-ai/langchain-mongodb/commit/5465e4d3ea0ef5c88a666a6442bd853ff4bd70e5) (`x_refsource_MISC`)
+- [https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-checkpoint-mongodb/v0.4.0](https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-checkpoint-mongodb/v0.4.0) (`x_refsource_MISC`)
+- [https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-store-mongodb/v0.3.0](https://github.com/langchain-ai/langchain-mongodb/releases/tag/libs/langgraph-store-mongodb/v0.3.0) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `spicedb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+spicedb+in%3Atitle+-%3E+in%3Atitle))
-  - 1.52.0@nixos-26.05
-  - 1.54.0@nixos-unstable
-Affected package maintainers: cc @thoughtpolice, @squat
+- `python313Packages.langgraph-store-mongodb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.langgraph-store-mongodb+in%3Atitle+-%3E+in%3Atitle))
+  - 0.3.0@nixos-26.05
+  - 0.3.0@nixos-unstable
+- `python314Packages.langgraph-store-mongodb` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.langgraph-store-mongodb+in%3Atitle+-%3E+in%3Atitle))
+  - 0.3.0@nixos-26.05
+  - 0.3.0@nixos-unstable
+Affected package maintainers: cc @sarahec
 
-### Additional comment
-```
-Needs a backport
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563480
+GitHub: https://github.com/NixOS/nixpkgs/issues/563481
