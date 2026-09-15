@@ -1,47 +1,114 @@
-From: "ricardomaps" <ricardomaps@users.noreply.github.com>
+From: "ricmaps" <ricardomapurungajunior@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] twin: init at 1.0.0
-Date: Tue, 15 Sep 2026 01:38:54 +0000
-Message-ID: <563411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] twin: init at 1.0.0
+Date: Tue, 15 Sep 2026 01:38:55 +0000
+Message-ID: <563411.patch.26a503db8ca7@nixpkgs.nixlore.dev>
+In-Reply-To: <563411@nixpkgs.nixlore.dev>
+References: <563411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563411/commits/26a503db8ca709ef86fde70b7583ce1151981e22
 X-GitHub-Login: ricardomaps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563411
-base-commit: e2dc1e4c56cf9ae58bdf1288696d47a8d838f818
+ pkgs/by-name/tw/twin/package.nix | 89 ++++++++++++++++++++++++++++++++
+ 1 file changed, 89 insertions(+)
+ create mode 100644 pkgs/by-name/tw/twin/package.nix
+
+diff --git a/pkgs/by-name/tw/twin/package.nix b/pkgs/by-name/tw/twin/package.nix
+new file mode 100644
+index 000000000000..ed4d3826b464
+--- /dev/null
++++ b/pkgs/by-name/tw/twin/package.nix
+@@ -0,0 +1,89 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  pkg-config,
++  libx11,
++  libxft,
++  fontconfig,
++  libxcrypt,
++  freetype,
++  ncurses,
++  zlib,
++  gpm,
++  withX11 ? true,
++  withXft ? withX11,
++  withGpm ? stdenv.hostPlatform.isLinux,
++}:
++assert lib.assertMsg (withXft -> withX11) "xft requires x11";
++assert lib.assertMsg (withGpm -> stdenv.hostPlatform.isLinux) "gpm is only supported in linux";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "twin";
++  version = "1.0.0";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "cosmos72";
++    repo = "twin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-k8pYGNfIfVf+oQbivYTkiQtJzeXX0ftrArVV8SEOAH0=";
++  };
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = [
++    libxcrypt
++    ncurses
++    zlib
++  ]
++  ++ lib.optional withX11 libx11
++  ++ lib.optionals withXft [
++    libxft
++    freetype
++    fontconfig
++  ]
++  ++ lib.optional withGpm gpm;
++
++  configureFlags = [
++    "--enable-server-static=no"
++    "--enable-socket=yes"
++    "--enable-hw-tty=yes"
++    "--enable-hw-twin=yes"
++    "--enable-hw-display=yes"
++    "--enable-hw-termcap=yes"
++    "--enable-rcparse=yes"
++    (lib.enableFeature withX11 "hw-x11")
++    (lib.enableFeature withXft "hw-xft")
++    (lib.enableFeature withGpm "hw-tty-linux")
++  ];
++
++  outputs = [
++    "bin"
++    "lib"
++    "dev"
++    "man"
++    "out"
++  ];
++
++  enableParallelBuilding = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Text mode window environment";
++    homepage = "https://github.com/cosmos72/twin";
++    changelog = "https://github.com/cosmos72/twin/blob/${finalAttrs.src.rev}/Changelog.txt";
++    license = with lib.licenses; [
++      gpl2Only
++      lgpl2Only
++    ];
++    maintainers = with lib.maintainers; [ ricardomaps ];
++    mainProgram = "twin";
++    platforms = lib.platforms.unix;
++  };
++})
