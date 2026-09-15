@@ -1,56 +1,101 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "Adurol" <Adurol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge, msedgedriver: 152.0.4191.66 -> 153.0.4234.32
-Date: Tue, 15 Sep 2026 16:04:31 +0000
-Message-ID: <563620.patch.925f441774c5@nixpkgs.nixlore.dev>
-In-Reply-To: <563620@nixpkgs.nixlore.dev>
-References: <563620@nixpkgs.nixlore.dev>
+Subject: rssguard: startup failure with commit b43bb9b
+Date: Tue, 15 Sep 2026 16:04:32 +0000
+Message-ID: <563621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563620/commits/925f441774c57e2c558bc9d32a9edfea5e15839f
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563621
+X-GitHub-Login: Adurol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6793851a3b86aa829a20c11de1acc36cb45add36)
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- pkgs/by-name/ms/msedgedriver/package.nix   | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 2c96142d6f25..8e31df867905 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -164,11 +164,11 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "152.0.4191.66";
-+  version = "153.0.4234.32";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-GGwZ+dYHnRdO+7TvMxzMHhHRObb3qOo7DbdfmxfiXw0=";
-+    hash = "sha256-Hn7ZQ9yE0iA2+QZpFAbSUwdT3xtJIydyNOoQBnE7l9E=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
-diff --git a/pkgs/by-name/ms/msedgedriver/package.nix b/pkgs/by-name/ms/msedgedriver/package.nix
-index c1a5791b6cab..7944863888cc 100644
---- a/pkgs/by-name/ms/msedgedriver/package.nix
-+++ b/pkgs/by-name/ms/msedgedriver/package.nix
-@@ -12,11 +12,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "msedgedriver";
--  version = "152.0.4191.66";
-+  version = "153.0.4234.32";
- 
-   src = fetchzip {
-     url = "https://msedgedriver.microsoft.com/${finalAttrs.version}/edgedriver_linux64.zip";
--    hash = "sha256-exbjxlROdxAq75gUa53mT37eQrgjpC3hbm3OwBJl5fo=";
-+    hash = "sha256-kP3uXg9CueiGUn7zBM3G/0olam2AIxxePXk+OAJLZ2o=";
-     stripRoot = false;
-   };
- 
+- Unstable (26.11)
+
+### Describe the bug
+
+With commit https://github.com/NixOS/nixpkgs/commit/b43bb9b83dff3cc96fea199f249a27a6c601df85 rssguard fails to start properly.
+
+RSSGuard starts with an empty feed list, even if an known configuration / feed archive exists. After initialization the default window for account creation pops up, but it is empty. Trying to add a new account will crash RSSGuard.
+
+
+### Steps to reproduce
+
+Enable 
+```
+users.users.${username}.packages = with pkgs; [
+  rssguard
+];
+```
+in the NixOS configuration and build a generation with hydra build 34ab99075ac4 or later.
+
+Workaround:
+```
+users.users.${username}.packages = with pkgs; [
+  (rssguard.overrideAttrs (old: {
+      cmakeFlags = (old.cmakeFlags or []) ++ [
+      (lib.cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\"")
+      ];
+  }))
+];
+```
+
+### Expected behaviour
+
+Startup of RSSGuard and loading of the known feeds.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+This issue is connected to issue https://github.com/NixOS/nixpkgs/issues/427019
+
+### System metadata
+
+```
+- system: `"x86_64-linux"`
+- host os: `Linux 7.2.5, NixOS, 26.11 (Zokor), 26.11.20260913.ef34387`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.34.8`
+- nixpkgs: `/nix/store/hhfnpma32czw4h3bqpag8dciax0bcmar-source`
+```
+Please note that this system metadata is with the enabled workaround!
+
+### Notify maintainers
+
+@tomodachi94 
+@jluttine 
+@tebriel 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563621
