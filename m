@@ -1,69 +1,53 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: webhook through 2.8.3 Memory Exhaustion via Oversized Request Body
-Date: Tue, 15 Sep 2026 07:07:40 +0000
-Message-ID: <563478@nixpkgs.nixlore.dev>
+Subject: ZITADEL: Improper Role Revocation on Granted Projects during Multiple Role Deletions
+Date: Tue, 15 Sep 2026 07:07:42 +0000
+Message-ID: <563479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563479
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2579)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2580)
 
-## [CVE-2026-91080](https://nvd.nist.gov/vuln/detail/CVE-2026-91080)
+## [CVE-2026-76081](https://nvd.nist.gov/vuln/detail/CVE-2026-76081)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
-- CVSS version (CVSS): 4.0
+**5.5 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:L/I:H/A:N
+- CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
-- Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): High (H)
 - User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
-- Vulnerable System Impact Availability (VA): High (H)
-- Subsequent System Impact Confidentiality (SC): None (N)
-- Subsequent System Impact Integrity (SI): None (N)
-- Subsequent System Impact Availability (SA): None (N)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): Low (L)
+- Integrity (I): High (H)
+- Availability (A): None (N)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): High (H)
 - Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
-- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
-- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
-- Modified Subsequent System Impact Availability (MSA): Negligible (N)
-- Safety (S): Not Defined (X)
-- Automatable (AU): Not Defined (X)
-- Recovery (R): Not Defined (X)
-- Value Density (V): Not Defined (X)
-- Vulnerability Response Effort (RE): Not Defined (X)
-- Provider Urgency (U): Not Defined (X)
-- Confidentiality Req. (CR): Not Defined (X)
-- Integrity Req. (IR): Not Defined (X)
-- Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
+- Modified Confidentiality (MC): Low (L)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): High (H)
+- Modified Availability (MA): None (N)
 
-**webhook through 2.8.3 Memory Exhaustion via Oversized Request Body**
-webhook through 2.8.3 reads the entire request body into memory before evaluating trigger rules, allowing unauthenticated attackers to exhaust memory by sending oversized bodies. Attackers can send multi-gigabyte request bodies with invalid signatures to trigger out-of-memory conditions and crash the service.
+**ZITADEL: Improper Role Revocation on Granted Projects during Multiple Role Deletions**
+ZITADEL is an open source identity management platform. Prior to version 4.16.0, a bug in how ZITADEL updates permissions when multiple project roles are deleted at the same time can cause some user permissions to be missed. This issue specifically affects User Grants on Granted Projects (projects shared between different organizations), potentially allowing users to keep access rights that were supposed to be completely removed. This issue has been fully resolved in version 4.16.0. There are no configuration workarounds. Upgrading to a patched version is the only way to trigger the automatic cleanup migration. Those who cannot upgrade immediately should manually review user permissions specifically for Granted Projects where multiple roles were recently deleted.
 
 ### References
 
-- [GitHub Issue #756](https://github.com/adnanh/webhook/issues/756) (`issue-tracking`, `exploit`)
-- https://github.com/adnanh/webhook (`product`)
-- [webhook.go at 2.8.3](https://github.com/adnanh/webhook/blob/2.8.3/webhook.go) (`technical-description`)
-- [VulnCheck Advisory: webhook through 2.8.3 Memory Exhaustion via Oversized Request Body](https://www.vulncheck.com/advisories/webhook-through-2.8.3-memory-exhaustion-via-oversized-request-body) (`third-party-advisory`)
+- [https://github.com/zitadel/zitadel/security/advisories/GHSA-v859-c572-qh5p](https://github.com/zitadel/zitadel/security/advisories/GHSA-v859-c572-qh5p) (`x_refsource_CONFIRM`)
+- [https://github.com/zitadel/zitadel/commit/9d60e83d6faa5e7e7a5339e031cdb26e0efe4d59](https://github.com/zitadel/zitadel/commit/9d60e83d6faa5e7e7a5339e031cdb26e0efe4d59) (`x_refsource_MISC`)
+- [https://github.com/zitadel/zitadel/releases/tag/v4.16.0](https://github.com/zitadel/zitadel/releases/tag/v4.16.0) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `webhook` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+webhook+in%3Atitle+-%3E+in%3Atitle))
-  - 2.8.3@nixos-26.05
-  - 2.8.3@nixos-unstable
+- `zitadel` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+zitadel+in%3Atitle+-%3E+in%3Atitle))
+  - 2.71.7@nixos-26.05
+  - 2.71.7@nixos-unstable
+Affected package maintainers: cc @nrabulinski
 
 # Next steps
 
@@ -71,4 +55,4 @@ webhook through 2.8.3 reads the entire request body into memory before evaluatin
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563478
+GitHub: https://github.com/NixOS/nixpkgs/issues/563479
