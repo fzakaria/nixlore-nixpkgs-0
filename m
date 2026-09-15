@@ -1,49 +1,77 @@
-From: "maxmosk" <maxmosk@users.noreply.github.com>
+From: "Maxim Moskalets" <Maxim.Moskalets@kaspersky.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
-Date: Tue, 15 Sep 2026 11:40:19 +0000
-Message-ID: <563555@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.buildstream-plugins-community: init at 2.3.3
+Date: Tue, 15 Sep 2026 11:40:20 +0000
+Message-ID: <563555.patch.a4773ebb235a@nixpkgs.nixlore.dev>
+In-Reply-To: <563555@nixpkgs.nixlore.dev>
+References: <563555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563555/commits/a4773ebb235acb6a2d5fb9d36a3869c9e8812483
 X-GitHub-Login: maxmosk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package with community plugins for buildstream
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563555
-base-commit: 1dec9ab5456ac8fe6dd1ed57e1562e1855991c2f
+ .../buildstream-plugins-community/default.nix | 36 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 +++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/buildstream-plugins-community/default.nix
+
+diff --git a/pkgs/development/python-modules/buildstream-plugins-community/default.nix b/pkgs/development/python-modules/buildstream-plugins-community/default.nix
+new file mode 100644
+index 000000000000..a2bf2c765c25
+--- /dev/null
++++ b/pkgs/development/python-modules/buildstream-plugins-community/default.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitLab,
++  setuptools-scm,
++  buildstream,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "buildstream-plugins-community";
++  version = "2.3.3";
++  pyproject = true;
++
++  src = fetchFromGitLab {
++    owner = "BuildStream";
++    repo = "buildstream-plugins-community";
++    tag = finalAttrs.version;
++    hash = "sha256-Fvm7TKwKmOAiVATJrvvd9I5mpPN+zkCxaMXnoksVrJE=";
++  };
++
++  build-system = [
++    setuptools-scm
++  ];
++
++  dependencies = [
++    buildstream
++  ];
++
++  meta = {
++    description = "BuildStream community plugins";
++    homepage = "https://gitlab.com/BuildStream/buildstream-plugins-community";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.lgpl21;
++    maintainers = with lib.maintainers; [ maxmosk ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d3a3fb79ae8..417ab840218b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2760,6 +2760,10 @@ self: super: with self; {
+ 
+   buildstream-plugins = callPackage ../development/python-modules/buildstream-plugins { };
+ 
++  buildstream-plugins-community =
++    callPackage ../development/python-modules/buildstream-plugins-community
++      { };
++
+   bumble = callPackage ../development/python-modules/bumble { };
+ 
+   bump-my-version = callPackage ../development/python-modules/bump-my-version { };
