@@ -1,35 +1,62 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs-macport: patch CVE-2024-53920
-Date: Tue, 15 Sep 2026 14:44:43 +0000
-Message-ID: <563602.patch.90c73351edea@nixpkgs.nixlore.dev>
-In-Reply-To: <563602@nixpkgs.nixlore.dev>
-References: <563602@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_`python3Packages.dulwich`_1.2.10_=E2=86=92_1.2.?= =?utf-8?q?15?=
+Date: Tue, 15 Sep 2026 14:52:01 +0000
+Message-ID: <563603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563602/commits/90c73351edeabaa80f042cc5c489575ba28a3f7d
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563603
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2026/09/14/1
----
- pkgs/applications/editors/emacs/sources.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 33079d475832..cd5b61930a0a 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -140,6 +140,11 @@ in
-         url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/30.2/05_all_tramp.patch?id=2a6292f81affedcc468c594c60808e652ae87118";
-         hash = "sha256-WMjTscIuOXakuTO2H+w/Hd61V61V6ZrLh9WPMd58l+M=";
-       })
-+      (fetchpatch {
-+        name = "CVE-2024-53920.patch";
-+        url = "https://cgit.git.savannah.gnu.org/cgit/emacs.git/patch/?id=abc802ee2eb0b1663349ddf22a461f8e54a383fb";
-+        hash = "sha256-ViRD4E27WDs7lLO6YPNroMo3Zq5/ASqMlmNtVI1V/Lo=";
-+      })
-     ];
-   });
- }
+- Unstable (26.11)
+
+### Package name
+
+dulwich
+
+### Upstream version
+
+1.2.15
+
+### Nixpkgs version
+
+1.2.10
+
+### Changelog
+
+https://github.com/jelmer/dulwich/releases/tag/dulwich-1.2.15
+
+### Additional context
+
+_No response_
+
+### Notify maintainers
+
+- @k0ral
+- @sarahec
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563603
