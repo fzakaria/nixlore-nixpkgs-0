@@ -1,35 +1,19 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 0.2.102 -> 0.3.10
-Date: Tue, 15 Sep 2026 16:24:52 +0000
-Message-ID: <563563.rc4017861142@nixpkgs.nixlore.dev>
-In-Reply-To: <563563.patch.2fa76ab9a186@nixpkgs.nixlore.dev>
-References: <563563@nixpkgs.nixlore.dev> <563563.patch.2fa76ab9a186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cri-o-unwrapped: 1.36.5 -> 1.37.0
+Date: Tue, 15 Sep 2026 16:25:50 +0000
+Message-ID: <563613.r5212807314@nixpkgs.nixlore.dev>
+In-Reply-To: <563613@nixpkgs.nixlore.dev>
+References: <563613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563563#discussion_r4017861142
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563613#pullrequestreview-5212807314
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
-> @@ -24,25 +24,16 @@ let
-> [...]
->  
-> -  cargoHash = "sha256-w+1JLxvflb8PQqNi5MnxoEcWctuaC6Ux3oNYJzB6oaE=";
-> -
-> -  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-> -    substituteInPlace binaries/geph5-client/src/vpn/*.sh \
-> -      --replace-fail 'PATH=' 'PATH=${binPath}:'
-> -
-> -    substituteInPlace binaries/geph5-client/src/vpn/linux.rs \
+Approved.
 
-```
-+ nftables
-+ shadow
-- bash
-- coreutils
-- iptables
-```
+@NixOS/nixpkgs-merge-bot merge
 
-Not 100% sure...
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
