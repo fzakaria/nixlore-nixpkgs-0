@@ -1,42 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Holiu618" <Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] release-plz: 0.3.161 -> 0.3.165
-Date: Tue, 15 Sep 2026 10:58:31 +0000
-Message-ID: <563543.patch.32beadf4eb65@nixpkgs.nixlore.dev>
-In-Reply-To: <563543@nixpkgs.nixlore.dev>
-References: <563543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dolt: 2.3.3 -> 2.3.4
+Date: Tue, 15 Sep 2026 10:59:32 +0000
+Message-ID: <563540.c5679073935@nixpkgs.nixlore.dev>
+In-Reply-To: <563540@nixpkgs.nixlore.dev>
+References: <563540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563543/commits/32beadf4eb65b40af9a93c4cc343a4a672589e33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563540#issuecomment-5679073935
+X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/release-plz/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/re/release-plz/package.nix b/pkgs/by-name/re/release-plz/package.nix
-index 0a75213203b8..47063970e472 100644
---- a/pkgs/by-name/re/release-plz/package.nix
-+++ b/pkgs/by-name/re/release-plz/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "release-plz";
--  version = "0.3.161";
-+  version = "0.3.165";
- 
-   src = fetchFromGitHub {
-     owner = "release-plz";
-     repo = "release-plz";
-     rev = "release-plz-v${finalAttrs.version}";
--    hash = "sha256-rbeFldFXhHzbgj/egm78uXaRX1nkuu4mPRvpZpjebEw=";
-+    hash = "sha256-bGcODNHg7wL6ya6/EvcndiqfGYBW1vrK263MKvvxamU=";
-   };
- 
--  cargoHash = "sha256-HS7F+UMX444d7HuN6atUGRTmlyRyaMokvjhzwGHUQSA=";
-+  cargoHash = "sha256-LMYadKgnHRZeqm6ULakURO4hEu/+zS3+gm+lOlt5nOU=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563540`
+Commit: `9f0d1adec78cca1dcb22eee77639d5ce508169d8`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- beads
+- dolt
