@@ -1,141 +1,109 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python3Packages.mujoco-warp: init at 3.11.0
-Date: Tue, 15 Sep 2026 20:35:11 +0000
-Message-ID: <563697.patch.069963412cb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python3Packages.mjviser: init at 0.0.14
+Date: Tue, 15 Sep 2026 20:35:12 +0000
+Message-ID: <563697.patch.6d55707a9450@nixpkgs.nixlore.dev>
 In-Reply-To: <563697@nixpkgs.nixlore.dev>
 References: <563697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563697/commits/069963412cb2d0a652890f7b57f81c46c0863670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563697/commits/6d55707a94501eb8bf196b880a3628801ba18e41
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mujoco-warp/default.nix    | 102 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 104 insertions(+)
- create mode 100644 pkgs/development/python-modules/mujoco-warp/default.nix
+ .../python-modules/mjviser/default.nix        | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mjviser/default.nix
 
-diff --git a/pkgs/development/python-modules/mujoco-warp/default.nix b/pkgs/development/python-modules/mujoco-warp/default.nix
+diff --git a/pkgs/development/python-modules/mjviser/default.nix b/pkgs/development/python-modules/mjviser/default.nix
 new file mode 100644
-index 000000000000..59d40d85bc19
+index 000000000000..e865aaf02450
 --- /dev/null
-+++ b/pkgs/development/python-modules/mujoco-warp/default.nix
-@@ -0,0 +1,102 @@
++++ b/pkgs/development/python-modules/mjviser/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  absl-py,
-+  etils,
++  uv-build,
 +  mujoco,
 +  numpy,
-+  warp-lang,
-+  jax,
-+  lsprotocol,
-+  mjviser,
 +  pillow,
-+  pre-commit,
-+  pygls,
++  trimesh,
++  viser,
 +  pytest,
-+  pytest-xdist,
 +  ruff,
 +  nix-update-script,
 +  pytestCheckHook,
-+  writableTmpDirAsHomeHook,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "mujoco-warp";
-+  version = "3.11.0";
++  pname = "mjviser";
++  version = "0.0.14";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "google-deepmind";
-+    repo = "mujoco_warp";
++    owner = "mujocolab";
++    repo = "mjviser";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-g5GuGRkBJ3pTRgpzyEI/skB164XeL/ZOdceGPO/hw8M=";
++    hash = "sha256-LzltAgWKK84gQU4IlzKv7SClaUrLCdyU8vzHh4LIqDs=";
 +  };
 +
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail '"uv_build>=' '"uv_build"] #'
++  '';
++
 +  build-system = [
-+    setuptools
++    uv-build
 +  ];
 +
 +  dependencies = [
-+    absl-py
-+    etils
 +    mujoco
 +    numpy
-+    warp-lang
++    pillow
++    trimesh
++    viser
 +  ];
 +
 +  optional-dependencies = {
-+    cpu = [
-+      jax
-+    ];
-+    cuda = [
-+      jax
-+    ];
 +    dev = [
-+      lsprotocol
-+      mjviser
-+      mujoco
-+      pillow
-+      pre-commit
-+      pygls
 +      pytest
-+      pytest-xdist
 +      ruff
-+      warp-lang
 +    ];
 +  };
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    writableTmpDirAsHomeHook
 +  ];
 +
 +  pythonImportsCheck = [
-+    "mujoco_warp"
-+  ];
-+
-+  disabledTests = [
-+    # XML Error: plugin mujoco.sdf.nut not found
-+    "test_make_put_data_dims_match1"
-+    "test_put_data_nworld_array1"
-+    "test_types_match_annotations1"
-+  ];
-+
-+  disabledTestPaths = [
-+    # XML Error: plugin mujoco.sdf.nut not found
-+    "mujoco_warp/_src/collision_driver_test.py"
-+    "mujoco_warp/_src/io_test.py"
++    "mjviser"
 +  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "GPU-optimized version of the MuJoCo physics simulator, designed for NVIDIA hardware";
-+    homepage = "https://github.com/google-deepmind/mujoco_warp";
-+    changelog = "https://github.com/google-deepmind/mujoco_warp/releases/tag/${finalAttrs.src.tag}";
++    description = "Web-based MuJoCo viewer powered by Viser";
++    homepage = "https://github.com/mujocolab/mjviser";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e550724e6a0a..c8ec5e03fddc 100644
+index c8ec5e03fddc..a5f69ae2a4fa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11323,6 +11323,8 @@ self: super: with self; {
+@@ -10924,6 +10924,8 @@ self: super: with self; {
  
-   mujoco-mjx = callPackage ../development/python-modules/mujoco-mjx { mujoco-main = pkgs.mujoco; };
+   mizani = callPackage ../development/python-modules/mizani { };
  
-+  mujoco-warp = callPackage ../development/python-modules/mujoco-warp { };
++  mjviser = callPackage ../development/python-modules/mjviser { };
 +
-   mujson = callPackage ../development/python-modules/mujson { };
+   mkdocs = callPackage ../development/python-modules/mkdocs { };
  
-   mullvad-api = callPackage ../development/python-modules/mullvad-api { };
+   mkdocs-autolinks-plugin = callPackage ../development/python-modules/mkdocs-autolinks-plugin { };
