@@ -1,100 +1,58 @@
-From: "Eric Helgeson" <erichelgeson@gmail.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] heroic-unwrapped: 2.22.1 -> 2.22.3; add updateScript, drop upstreamed patch
-Date: Tue, 15 Sep 2026 16:44:45 +0000
-Message-ID: <563635.patch.f054e65fa652@nixpkgs.nixlore.dev>
-In-Reply-To: <563635@nixpkgs.nixlore.dev>
-References: <563635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] zeek: 7.2.2 -> 8.0.10
+Date: Tue, 15 Sep 2026 16:46:03 +0000
+Message-ID: <563636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563635/commits/f054e65fa652dd9ff110dc52d5cf54824fc72df0
-X-GitHub-Login: erichelgeson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563636
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../heroic-unwrapped/fix-non-steam-shortcuts.patch | 13 -------------
- pkgs/by-name/he/heroic-unwrapped/package.nix       | 14 +++++---------
- 2 files changed, 5 insertions(+), 22 deletions(-)
- delete mode 100644 pkgs/by-name/he/heroic-unwrapped/fix-non-steam-shortcuts.patch
+Backports #549772 to `release-26.05` with Zeek 8.0.10, the latest release on Zeek's 8.0 LTS line.
 
-diff --git a/pkgs/by-name/he/heroic-unwrapped/fix-non-steam-shortcuts.patch b/pkgs/by-name/he/heroic-unwrapped/fix-non-steam-shortcuts.patch
-deleted file mode 100644
-index 2c771441ca8a..000000000000
---- a/pkgs/by-name/he/heroic-unwrapped/fix-non-steam-shortcuts.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts b/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts
--index 28c917ce..f3b09c55 100644
----- a/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts
--+++ b/src/backend/shortcuts/nonesteamgame/nonesteamgame.ts
--@@ -255,7 +255,7 @@ async function addNonSteamGame(game: Game): Promise<boolean> {
--     // add new Entry
--     const newEntry = {} as ShortcutEntry
--     newEntry.AppName = gameInfo.title
---    newEntry.Exe = `"${app.getPath('exe')}"`
--+    newEntry.Exe = `"heroic"`
--     newEntry.StartDir = `"${process.cwd()}"`
-- 
--     if (isFlatpak) {
-diff --git a/pkgs/by-name/he/heroic-unwrapped/package.nix b/pkgs/by-name/he/heroic-unwrapped/package.nix
-index 397ce98563be..9f792c422df3 100644
---- a/pkgs/by-name/he/heroic-unwrapped/package.nix
-+++ b/pkgs/by-name/he/heroic-unwrapped/package.nix
-@@ -3,6 +3,7 @@
-   callPackage,
-   stdenv,
-   fetchFromGitHub,
-+  nix-update-script,
-   # Pinned, because our FODs are not guaranteed to be stable between major versions.
-   pnpm_10,
-   fetchPnpmDeps,
-@@ -30,13 +31,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "heroic-unwrapped";
--  version = "2.22.1";
-+  version = "2.22.3";
- 
-   src = fetchFromGitHub {
-     owner = "Heroic-Games-Launcher";
-     repo = "HeroicGamesLauncher";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CpbCXmvfwXT16ZG/6fwPWSjBwK02ykJ/GuZk1VcW+tU=";
-+    hash = "sha256-gXG0ojLIT28aAYXhpMmR9Oksmdfidr4m6M7PDJWwa1c=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -44,11 +45,10 @@ stdenv.mkDerivation (finalAttrs: {
-       pname
-       version
-       src
--      patches
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-NrglT9vtDMAYXmZ4G3vifvLXu1yS6xbp+cqE6B6vQFc=";
-+    hash = "sha256-oY59X+Ma23fmw6K6/PuHCn5Jj4xFPLq5vJRVIzrpUrM=";
-   };
- 
-   nativeBuildInputs = [
-@@ -59,11 +59,6 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-   ];
- 
--  patches = [
--    # Make Heroic create Steam shortcuts (to non-steam games) with the correct path to heroic.
--    ./fix-non-steam-shortcuts.patch
--  ];
--
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-   buildPhase = ''
-@@ -133,6 +128,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     inherit epic-integration;
-+    updateScript = nix-update-script { };
-   };
- 
-   meta = {
+- Includes the security fixes from the [8.0.9](https://redirect.github.com/zeek/zeek/releases/tag/v8.0.9) and [8.0.10](https://redirect.github.com/zeek/zeek/releases/tag/v8.0.10) releases.
+- Aligns Broker and its CAF, CMake, and `zeek-3rdparty` revisions with the Zeek 8.0.10 source tree.
+
+Addresses #540321
+
+Zeek, Broker, and the Python 3.13 and 3.14 bindings were built on x86_64-linux. The Broker and ZeroMQ cluster backends, both Python imports, and the upstream Kerberos and NVT security regression fixtures were verified.
+
+Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563636
+base-commit: 0c32f40fe3e2a9adfc427fd5abc061a31043ea44
