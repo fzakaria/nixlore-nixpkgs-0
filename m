@@ -1,12 +1,12 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] perlPackages.CryptURandomMonkeyPatch: init at 0.1.4
-Date: Tue, 15 Sep 2026 02:57:30 +0000
-Message-ID: <563418.patch.da210312f7c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] perlPackages.GDSecurityImage: fix CVE-2026-13082
+Date: Tue, 15 Sep 2026 02:57:31 +0000
+Message-ID: <563418.patch.ab5e75490032@nixpkgs.nixlore.dev>
 In-Reply-To: <563418@nixpkgs.nixlore.dev>
 References: <563418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563418/commits/da210312f7c8df3b1bd0ffe121fde2900abcf392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563418/commits/ab5e75490032e8eb4d943f69ae90fbf5f35d4c27
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,32 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex (GPT-6)
 ---
- pkgs/top-level/perl-packages.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+ pkgs/top-level/perl-packages.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 8cb7cdc4f78c..c8341679a208 100644
+index c8341679a208..017848e72b09 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -7562,6 +7562,21 @@ with self;
+@@ -14911,7 +14911,16 @@ with self;
+       url = "mirror://cpan/authors/id/B/BU/BURAK/GD-SecurityImage-1.75.tar.gz";
+       hash = "sha256-Pd4k2ay6lRzd5bVp0eQsrZRs/bUSgORGnzNv1f4MjqY=";
      };
-   };
- 
-+  CryptURandomMonkeyPatch = buildPerlPackage {
-+    pname = "Crypt-URandom-MonkeyPatch";
-+    version = "0.1.4";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/R/RR/RRWO/Crypt-URandom-MonkeyPatch-v0.1.4.tar.gz";
-+      hash = "sha256-eydufcxL7TnZW/+dnTemlTkycVaPTarMrFBowLQcKsk=";
-+    };
-+    buildInputs = [ TestOutput ];
-+    propagatedBuildInputs = [ CryptURandom ];
-+    meta = {
-+      description = "Override core rand function to use system random sources";
-+      license = lib.licenses.artistic2;
-+    };
-+  };
-+
-   CryptScryptKDF = buildPerlModule {
-     pname = "Crypt-ScryptKDF";
-     version = "0.011";
+-    propagatedBuildInputs = [ GD ];
++    patches = [
++      (fetchpatch {
++        url = "https://security.metacpan.org/patches/G/GD-SecurityImage/1.75/CVE-2026-13082-r1.patch";
++        hash = "sha256-xIMPQD2JYuHdsYnW1ojqG3xgV7VWEKyJ6sEqNRUdNdQ=";
++      })
++    ];
++    propagatedBuildInputs = [
++      CryptURandomMonkeyPatch
++      GD
++    ];
+     meta = {
+       description = "Security image (captcha) generator";
+       license = with lib.licenses; [
