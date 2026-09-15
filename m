@@ -1,31 +1,42 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stirling-pdf-desktop: fix mainProgram
-Date: Tue, 15 Sep 2026 11:35:29 +0000
-Message-ID: <563554.patch.5ccbf893ea90@nixpkgs.nixlore.dev>
-In-Reply-To: <563554@nixpkgs.nixlore.dev>
-References: <563554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iloader: 2.3.1 -> 2.3.3
+Date: Tue, 15 Sep 2026 11:38:11 +0000
+Message-ID: <563414.c5679539358@nixpkgs.nixlore.dev>
+In-Reply-To: <563414@nixpkgs.nixlore.dev>
+References: <563414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563554/commits/5ccbf893ea90130c9a40ed938d3a44647e7e77c9
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563414#issuecomment-5679539358
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stirling-pdf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stirling-pdf/package.nix b/pkgs/by-name/st/stirling-pdf/package.nix
-index 7df229b39622..193469d468c0 100644
---- a/pkgs/by-name/st/stirling-pdf/package.nix
-+++ b/pkgs/by-name/st/stirling-pdf/package.nix
-@@ -184,7 +184,7 @@ stdenv.mkDerivation (finalAttrs: {
-       + (if isDesktopVariant then "runnable as a desktop app" else "hostable as a web app");
-     homepage = "https://github.com/Stirling-Tools/Stirling-PDF";
-     license = lib.licenses.mit; # TODO: figure out what proper licensing should be
--    mainProgram = if isDesktopVariant then "stirling-pdf" else "Stirling-PDF";
-+    mainProgram = "Stirling-PDF";
-     maintainers = with lib.maintainers; [
-       tomasajt
-       staticdev
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 563414`
+Commit: [`96d578fbfb9496226d1b206e88967dc866ae80c0`](https://github.com/NixOS/nixpkgs/commit/96d578fbfb9496226d1b206e88967dc866ae80c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/96d578fbfb9496226d1b206e88967dc866ae80c0..pull/563414/head))
+Merge: [`d42cf5c7b1864718b8296699e97f72cc1acb966b`](https://github.com/NixOS/nixpkgs/commit/d42cf5c7b1864718b8296699e97f72cc1acb966b)
+
+Triggered by @ern775 (188162351)
+Logs: https://github.com/ern775/nixpkgs-review-gha/actions/runs/34963138402/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- iloader
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- iloader
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- iloader
