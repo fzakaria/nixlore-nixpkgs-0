@@ -1,15 +1,17 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Harbiinger" <Harbiinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-test-driver: add license
-Date: Tue, 15 Sep 2026 11:59:21 +0000
-Message-ID: <562021.merged.1789473561@nixpkgs.nixlore.dev>
-In-Reply-To: <562021@nixpkgs.nixlore.dev>
-References: <562021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ankama-launcher: 3.14.14 -> 3.15.5
+Date: Tue, 15 Sep 2026 12:00:05 +0000
+Message-ID: <561705.r5209651413@nixpkgs.nixlore.dev>
+In-Reply-To: <561705@nixpkgs.nixlore.dev>
+References: <561705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562021
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561705#pullrequestreview-5209651413
+X-GitHub-Login: Harbiinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 889105f05d2d22889fd7d81a9a57f5bbf600acd4.
+Approved.
+
+Reviewed-by: Harbiinger <Harbiinger@users.noreply.github.com>
