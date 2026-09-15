@@ -1,46 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yzhou216" <yzhou216@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] katex: 0.18.5 -> 0.18.7
-Date: Tue, 15 Sep 2026 03:40:22 +0000
-Message-ID: <563425.patch.60ef4584c497@nixpkgs.nixlore.dev>
-In-Reply-To: <563425@nixpkgs.nixlore.dev>
-References: <563425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treemd: 0.7.0 -> 0.9.0
+Date: Tue, 15 Sep 2026 03:41:40 +0000
+Message-ID: <563322.c5674388322@nixpkgs.nixlore.dev>
+In-Reply-To: <563322@nixpkgs.nixlore.dev>
+References: <563322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563425/commits/60ef4584c497725b31bc7380292a2ef3c6381102
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563322#issuecomment-5674388322
+X-GitHub-Login: yzhou216
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/katex/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ka/katex/package.nix b/pkgs/by-name/ka/katex/package.nix
-index da0edfbd348d..809dc6421bf8 100644
---- a/pkgs/by-name/ka/katex/package.nix
-+++ b/pkgs/by-name/ka/katex/package.nix
-@@ -18,20 +18,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "katex";
--  version = "0.18.5";
-+  version = "0.18.7";
- 
-   src = fetchFromGitHub {
-     owner = "katex";
-     repo = "katex";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-rp0xlDZ/FdTcvpsdmJ2M7mt7e08MUe0+aJ1VH1R+LAA=";
-+    hash = "sha256-k0qpjCG0OzjVPBfwJj8rAoTEQZhhvyn/DO+KX6dOYg4=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-2isQoG2/7i800GqgDsggPVKOv+vlnDRPfjfWdC/gmr8=";
-+    hash = "sha256-KCpqcjFwzhYxwTg36z/HMVAqqIMzAS8xt5hk91VYRk0=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563322`
+Commit: [`d086b16165539ef7a8917848f1a4b3bf0b2abe0d`](https://github.com/NixOS/nixpkgs/commit/d086b16165539ef7a8917848f1a4b3bf0b2abe0d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d086b16165539ef7a8917848f1a4b3bf0b2abe0d..pull/563322/head))
+Merge: [`832a33d6d59877982226f10cc76afa481d445659`](https://github.com/NixOS/nixpkgs/commit/832a33d6d59877982226f10cc76afa481d445659)
+
+Logs: https://github.com/yzhou216/nixpkgs-review-gha/actions/runs/34925272832/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/5g0d9m5gmhv6lb8xpjybg1lm4c040j65-treemd-0.9.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/11qh38as0ikdnjzvjrgjjmbknn9gy3km-treemd-0.9.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://yzhou216.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    yzhou216.cachix.org-1:O7nGwQnLGGBGE8zYFMipVzPVN956FcV57y9SqwEP+O8=
+  ' \
+  /nix/store/xiqaf8r09srpln6yzyri2i5qg1rh9dym-treemd-0.9.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- treemd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- treemd
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- treemd
