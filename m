@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudlog: 2.8.18 -> 2.8.19
-Date: Tue, 15 Sep 2026 00:51:54 +0000
-Message-ID: <563396.patch.b04cf3936c5e@nixpkgs.nixlore.dev>
-In-Reply-To: <563396@nixpkgs.nixlore.dev>
-References: <563396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] lx-music-desktop: 2.12.4 -> 2.12.5
+Date: Tue, 15 Sep 2026 00:56:21 +0000
+Message-ID: <563393.c5673026218@nixpkgs.nixlore.dev>
+In-Reply-To: <563393@nixpkgs.nixlore.dev>
+References: <563393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563396/commits/b04cf3936c5eb3cdd01a693d3debe76a3bb7ac91
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563393#issuecomment-5673026218
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cloudlog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cl/cloudlog/package.nix b/pkgs/by-name/cl/cloudlog/package.nix
-index 7712b8e02af6..d3f3634a2f9a 100644
---- a/pkgs/by-name/cl/cloudlog/package.nix
-+++ b/pkgs/by-name/cl/cloudlog/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "cloudlog";
--  version = "2.8.18";
-+  version = "2.8.19";
- 
-   src = fetchFromGitHub {
-     owner = "magicbug";
-     repo = "Cloudlog";
-     rev = version;
--    hash = "sha256-gQgEWjR/ezKmk19NLERr8f4+VdK7h9FqXjy0/fgJ90g=";
-+    hash = "sha256-QE3AGwsiZUFbtmGN+Dnxrp6EniYFmO6GvJoPDFtvDG0=";
-   };
- 
-   postPatch = ''
+@NixOS/nixpkgs-merge-bot merge
