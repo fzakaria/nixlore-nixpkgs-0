@@ -1,42 +1,33 @@
-From: "William Brockhus" <pickeringw@gmail.com>
+From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] octoprint.plugins.dashboard: 1.18.3 -> 1.19.13
-Date: Tue, 15 Sep 2026 07:05:25 +0000
-Message-ID: <563470.patch.0e606bbf2581@nixpkgs.nixlore.dev>
-In-Reply-To: <563470@nixpkgs.nixlore.dev>
-References: <563470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] octoprint.plugins: fix 5 plugins failing to load on Python 3.13
+Date: Tue, 15 Sep 2026 07:05:42 +0000
+Message-ID: <563428.c5676195192@nixpkgs.nixlore.dev>
+In-Reply-To: <563428@nixpkgs.nixlore.dev>
+References: <563428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563470/commits/0e606bbf2581f3a0359238db6dcc3e132325cf43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563428#issuecomment-5676195192
 X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StefanCohen/OctoPrint-Dashboard/compare/1.18.3...1.19.13
+## `nixpkgs-review` result
 
-Assisted-by: Claude Code (claude-sonnet-5)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563428 --additional-package octoprint.tests.plugins.curaenginelegacy --additional-package octoprint --additional-package octoprint.tests.plugins.prusaslicerthumbnails --additional-package octoprint.tests.plugins.printtimegenius --additional-package octoprint.tests.plugins.firmwareupdater --additional-package octoprint.tests.pluginsLoad --additional-package octoprint.tests.plugins.displaylayerprogress`
+Commit: `fd0ec88e318dd2f17edd86cc37cd90b9512b2f62`
+
 ---
- pkgs/by-name/oc/octoprint/plugins.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/oc/octoprint/plugins.nix b/pkgs/by-name/oc/octoprint/plugins.nix
-index 138d0b55a1ab..f716630b5955 100644
---- a/pkgs/by-name/oc/octoprint/plugins.nix
-+++ b/pkgs/by-name/oc/octoprint/plugins.nix
-@@ -657,14 +657,14 @@ in
- 
-   dashboard = buildPlugin rec {
-     pname = "dashboard";
--    version = "1.18.3";
-+    version = "1.19.13";
-     format = "setuptools";
- 
-     src = fetchFromGitHub {
-       owner = "StefanCohen";
-       repo = "OctoPrint-Dashboard";
-       rev = version;
--      sha256 = "sha256-hLHT3Uze/6PlOCEICVZ2ieFTyXgcqCvgHOlIIEquujg=";
-+      sha256 = "sha256-3PLUW6U8PPADHrQ2DtT6vfQb42hDZDfxT8UWfas6oDU=";
-     };
- 
-     meta = {
+  :white_check_mark: 7 packages built:
+
+- octoprint
+- octoprint.tests.plugins.curaenginelegacy
+- octoprint.tests.plugins.displaylayerprogress
+- octoprint.tests.plugins.firmwareupdater
+- octoprint.tests.plugins.printtimegenius
+- octoprint.tests.plugins.prusaslicerthumbnails
+- octoprint.tests.pluginsLoad
