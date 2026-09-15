@@ -1,56 +1,62 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fadri14" <fadri14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] oterm: drop mcp_1 override
-Date: Tue, 15 Sep 2026 07:15:01 +0000
-Message-ID: <563493.patch.1bc434b7945c@nixpkgs.nixlore.dev>
-In-Reply-To: <563493@nixpkgs.nixlore.dev>
-References: <563493@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_super-productivity_18.21.2_=E2=86=92_19.0.1?=
+Date: Tue, 15 Sep 2026 07:15:23 +0000
+Message-ID: <563494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/1bc434b7945cdc9aba1bb770a99ea78ad34fa65a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563494
+X-GitHub-Login: fadri14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fastmcp 4 works with the default mcp v2. Under the `mcp_1` scope, mcp-types
-picked up the mcp 1.x source and failed to build.
+### Nixpkgs version
 
-Assisted-by: Claude Code (claude-opus-5-5)
+- Unstable (26.11)
+
+### Package name
+
+super-productivity
+
+### Upstream version
+
+19.0.1
+
+### Nixpkgs version
+
+18.21.2
+
+### Changelog
+
+https://github.com/super-productivity/super-productivity/compare/v18.21.1...v19.0.1
+
+### Additional context
+
+Strangely, the current version on nixpkgs (18.21.2) does not exist in the project releases.
+
+### Notify maintainers
+
+@pineapplehunter 
+@tebriel 
+
 ---
- pkgs/by-name/ot/oterm/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ot/oterm/package.nix b/pkgs/by-name/ot/oterm/package.nix
-index 45597d63deb4..9df2525278b9 100644
---- a/pkgs/by-name/ot/oterm/package.nix
-+++ b/pkgs/by-name/ot/oterm/package.nix
-@@ -8,15 +8,7 @@
-   nix-update-script,
- }:
- 
--let
--  pythonPackages = python3Packages.overrideScope (
--    final: prev: {
--      # mcp v2 breaks fastmcp-slim
--      mcp = final.mcp_1;
--    }
--  );
--in
--pythonPackages.buildPythonApplication (finalAttrs: {
-+python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "oterm";
-   version = "0.26.0";
-   pyproject = true;
-@@ -32,10 +24,10 @@ pythonPackages.buildPythonApplication (finalAttrs: {
- 
-   pythonRelaxDeps = true;
- 
--  build-system = with pythonPackages; [ hatchling ];
-+  build-system = with python3Packages; [ hatchling ];
- 
-   dependencies =
--    with pythonPackages;
-+    with python3Packages;
-     [
-       aiosql
-       aiosqlite
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563494
