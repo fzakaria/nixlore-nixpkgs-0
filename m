@@ -1,67 +1,53 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] vim.tests.test-suite: run :terminal popup tests with bash
-Date: Tue, 15 Sep 2026 20:37:40 +0000
-Message-ID: <563698.patch.be6ca7fc87ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] vim.tests.test-suite: move temp directories out of the build directory
+Date: Tue, 15 Sep 2026 20:37:41 +0000
+Message-ID: <563698.patch.679919328179@nixpkgs.nixlore.dev>
 In-Reply-To: <563698@nixpkgs.nixlore.dev>
 References: <563698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563698/commits/be6ca7fc87ed001ed533b3e2798e4c3e3034c7aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563698/commits/6799193281791a7fa0b36f313f4e0e8c3d9fa808
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The popup opacity tests open a :terminal with 'shell' set to /bin/sh,
-which is BusyBox ash in the Nix sandbox. Its interactive banner shows up
-in the screendumps. Point them at bash instead.
-
-Test_popup_drag_termwin stays skipped: its screendump contains the
-literal "/bin/sh" in the terminal status line, so the shell cannot be
-replaced, and the sandbox /bin/sh comes from the builder's Nix config.
+'backupskip' defaults to "/tmp/*,$TMPDIR/*,$TEMP/*,$TMP/*". In the
+Linux sandbox all three variables are /build, which contains the source
+tree, so Vim skips making backups for every test file and
+Test_write_backup_symlink finds no backup in its 'backupdir'. Point them
+at a fresh subdirectory instead.
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/applications/editors/vim/test-suite.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ pkgs/applications/editors/vim/test-suite.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/test-suite.nix b/pkgs/applications/editors/vim/test-suite.nix
-index 26a059e5bf7d..777f2f48210b 100644
+index 777f2f48210b..6da8a5c9ad71 100644
 --- a/pkgs/applications/editors/vim/test-suite.nix
 +++ b/pkgs/applications/editors/vim/test-suite.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   vim,
-+  bashInteractive,
-   writableTmpDirAsHomeHook,
- }:
- 
-@@ -13,12 +14,10 @@ vim.overrideAttrs (old: {
-   env = old.env or { } // {
-     # Test functions matching this Vim regex are skipped; see src/testdir/runtest.vim.
-     TEST_SKIP_PAT = lib.concatMapStringsSep "\\|" (test: "^${test}(") [
--      # :terminal runs /bin/sh, which is BusyBox ash in the sandbox; its banner
--      # shows up in the screendumps.
-+      # The screendump shows "/bin/sh" in the :terminal status line, so the
-+      # shell cannot be swapped for bash (see preCheck); the sandbox /bin/sh is
-+      # BusyBox ash, whose banner shows up in the dump.
+@@ -19,10 +19,6 @@ vim.overrideAttrs (old: {
+       # BusyBox ash, whose banner shows up in the dump.
        "Test_popup_drag_termwin"
--      "Test_popup_opacity_global_terminal_close_no_leftover"
--      "Test_popup_opacity_tablocal_terminal_close_no_leftover"
--      "Test_popup_opacity_terminal_move_no_leftover"
  
-       # 'backupskip' contains $TMPDIR/*, $TEMP/* and $TMP/*, which all cover
-       # the build directory.
-@@ -42,6 +41,11 @@ vim.overrideAttrs (old: {
-     # 'writedelay', ...) kills the rest of its file. A FIFO opened read-write
-     # never reaches EOF.
-     mkfifo "$TMPDIR/stdin"
+-      # 'backupskip' contains $TMPDIR/*, $TEMP/* and $TMP/*, which all cover
+-      # the build directory.
+-      "Test_write_backup_symlink"
+-
+       # GetLatestVimScripts downloads plugins from vim.org.
+       "Test_glvs_default_tar_xz"
+       "Test_glvs_default_vba_gz"
+@@ -36,6 +32,12 @@ vim.overrideAttrs (old: {
+   preCheck = ''
+     export TERM=xterm
+ 
++    # 'backupskip' defaults to include $TMPDIR/*, $TEMP/* and $TMP/*, and the
++    # build directory is inside all of them, so Vim would never write backups
++    # of the test files.
++    export TMPDIR=$(mktemp -d)
++    export TEMP=$TMPDIR TMP=$TMPDIR
 +
-+    # These tests run :terminal with /bin/sh, which is BusyBox ash in the
-+    # sandbox; its banner shows up in the screendumps.
-+    substituteInPlace src/testdir/test_popupwin.vim \
-+      --replace-fail "shell=/bin/sh" "shell=${lib.getExe' bashInteractive "sh"}"
-   '';
- 
-   checkPhase = ''
+     # Vim exits when it reads EOF on stdin, which /dev/null in the sandbox gives
+     # it immediately: every test that waits for typeahead (getchar(), mappings,
+     # 'writedelay', ...) kills the rest of its file. A FIFO opened read-write
