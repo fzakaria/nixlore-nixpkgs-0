@@ -1,30 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] google-chrome: 153.0.8010.36 -> 153.0.8010.47
+Subject: [PATCH 10/17] python3Packages.langchain: 1.3.14 -> 1.4.0
 Date: Tue, 15 Sep 2026 21:51:28 +0000
-Message-ID: <563712.c5688587365@nixpkgs.nixlore.dev>
-In-Reply-To: <563712@nixpkgs.nixlore.dev>
-References: <563712@nixpkgs.nixlore.dev>
+Message-ID: <563722.patch.2ad51ef94b04@nixpkgs.nixlore.dev>
+In-Reply-To: <563722@nixpkgs.nixlore.dev>
+References: <563722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563712#issuecomment-5688587365
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722/commits/2ad51ef94b04f2ea26431e73c4599dc29af17cb9
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@iedame wants to merge this PR.
+---
+ pkgs/development/python-modules/langchain/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: iedame is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: iedame is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index c9d9bae39985..9a2a3e63f29a 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -46,7 +46,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "langchain";
+-  version = "1.3.14";
++  version = "1.4.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -54,7 +54,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain==${finalAttrs.version}";
+-    hash = "sha256-SmbqK8/AmUYfp+hUEnuwl18K+A/6csLxMUTv0oQHhEs=";
++    hash = "sha256-p4YqDRa37QC0diLMUPUX1J8Rc3q+DFxjPU+w8M0EJtY=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/libs/langchain_v1";
