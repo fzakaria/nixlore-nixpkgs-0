@@ -1,15 +1,46 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lndir: 1.0.5 -> 1.0.6
-Date: Tue, 15 Sep 2026 02:58:06 +0000
-Message-ID: <554051.merged.1789441086@nixpkgs.nixlore.dev>
-In-Reply-To: <554051@nixpkgs.nixlore.dev>
-References: <554051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixosTests: do not depend on nix by default
+Date: Tue, 15 Sep 2026 07:59:42 +0000
+Message-ID: <553728.c5676805151@nixpkgs.nixlore.dev>
+In-Reply-To: <553728@nixpkgs.nixlore.dev>
+References: <553728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554051
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553728#issuecomment-5676805151
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as b024c87e93981f390131f400225395564fde0f3a.
+@stuebinm that's also fixed by https://github.com/NixOS/nixpkgs/pull/561227
+
+tested with adjustment of your example
+```nix
+let
+  module =
+    { pkgs, ... }:
+    {
+      boot.loader.grub.enable = false;
+      fileSystems."/".fsType = "a";
+      fileSystems."/".device = "a";
+
+      containers.blahaj.path =
+        (pkgs.nixos {
+          boot.isContainer = true;
+          # fileSystems."/".fsType = "a";
+          # fileSystems."/".device = "a";
+        }).toplevel;
+    };
+
+in
+with import ./. { };
+(nixos {
+  imports = [ module ];
+  # nix.enable = false;
+  # nix.daemon.enable = false;
+  boot.loader.grub.enable = false;
+  fileSystems."/".fsType = "a";
+  fileSystems."/".device = "a";
+}).toplevel
+
+```
