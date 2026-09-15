@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] makeBinaryWrapper: reject prefix/suffix with an empty path segment
-Date: Tue, 15 Sep 2026 15:37:08 +0000
-Message-ID: <563609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makeBinaryWrapper: reject prefix/suffix with an empty path segment
+Date: Tue, 15 Sep 2026 15:37:09 +0000
+Message-ID: <563609.patch.db7e106fc13e@nixpkgs.nixlore.dev>
+In-Reply-To: <563609@nixpkgs.nixlore.dev>
+References: <563609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563609/commits/db7e106fc13e536f06fc658b52a2bf439035b7cb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #548442.
+Preferred to reject explictly the value instead of silently sanitizing
+it. It's closer to what we do for the invalid env name and it will allow
+us to spot derivation that were impacted by the issue that has not yet
+been fixed.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit d2cbb4ba810112c938f92645fa58d3fcd1d5ce18)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563609
-base-commit: 727e2e000cf6ed61c22acad6b1525908026dc7b2
+ .../ma/makeBinaryWrapper/make-binary-wrapper.sh        | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+index 275f77ea3e71..fa59cb7d15a3 100644
+--- a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
++++ b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+@@ -261,6 +261,7 @@ setEnvPrefix() {
+     val=$(escapeStringLiteral "$3")
+     printf '%s' "set_env_prefix(\"$env\", \"$sep\", \"$val\");"
+     assertValidEnvName "$1"
++    assertNoEmptySegment "--prefix" "$1" "$2" "$3"
+ }
+ 
+ # suffix ENV SEP VAL
+@@ -271,6 +272,7 @@ setEnvSuffix() {
+     val=$(escapeStringLiteral "$3")
+     printf '%s' "set_env_suffix(\"$env\", \"$sep\", \"$val\");"
+     assertValidEnvName "$1"
++    assertNoEmptySegment "--suffix" "$1" "$2" "$3"
+ }
+ 
+ # setEnv KEY VALUE
+@@ -323,6 +325,14 @@ assertValidEnvName() {
+     esac
+ }
+ 
++assertNoEmptySegment() {
++    local flag="$1" env="$2" sep="$3" val="$4"
++    [ -n "$sep" ] || return 0
++    if [[ "$sep$val$sep" == *"$sep$sep"* ]]; then
++        printf '\n%s\n' "#error $flag $env would introduce an empty PATH-like segment (empty, or a leading/trailing/doubled \`$sep\`). This is interpreted as \"search the current directory\" by shells, execvp() and the dynamic linker, see https://github.com/NixOS/nixpkgs/security/advisories/GHSA-p7v3-pr2c-8584. Guard the value with e.g. lib.optionalString (list != [])."
++    fi
++}
++
+ setSepSurroundCheck() {
+     printf '%s' "\
+ int is_surrounded_by_sep(char *env, char *ptr, unsigned long len, char *sep) {
