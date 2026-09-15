@@ -1,114 +1,179 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] beamPackages.mixRelease: extract mixDepsCompileHook
-Date: Tue, 15 Sep 2026 04:39:04 +0000
-Message-ID: <563431.patch.2ff9ee32fb79@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] beamPackages.mixRelease: move fixup to mixReleaseSetupHook
+Date: Tue, 15 Sep 2026 04:39:05 +0000
+Message-ID: <563431.patch.e79e45b0ced6@nixpkgs.nixlore.dev>
 In-Reply-To: <563431@nixpkgs.nixlore.dev>
 References: <563431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563431/commits/2ff9ee32fb79afab433db37b9035b2cae805125c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563431/commits/e79e45b0ced625d396cf29e49d3631ad66ecb02c
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Assisted-By: OpenAI Codex GPT-6 Astra
 ---
- pkgs/development/beam-modules/default.nix       |  1 +
- pkgs/development/beam-modules/hooks/default.nix |  5 +++++
- .../beam-modules/hooks/mix-deps-compile-hook.sh | 17 +++++++++++++++++
- pkgs/development/beam-modules/mix-release.nix   | 16 ++--------------
- 4 files changed, 25 insertions(+), 14 deletions(-)
- create mode 100755 pkgs/development/beam-modules/hooks/mix-deps-compile-hook.sh
+ .../hooks/mix-release-setup-hook.sh           | 72 +++++++++++++++++++
+ pkgs/development/beam-modules/mix-release.nix | 66 +++--------------
+ 2 files changed, 80 insertions(+), 58 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index 8e0db062e3d7..686fedb24d6d 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -85,6 +85,7 @@ makeScopeWithSplicing' {
-         mixAppConfigPatchHook
-         mixBuildDirHook
-         mixCompileHook
-+        mixDepsCompileHook
-         mixEscriptSetupHook
-         mixFodDepsSetupHook
-         mixNixDepsSetupHook
-diff --git a/pkgs/development/beam-modules/hooks/default.nix b/pkgs/development/beam-modules/hooks/default.nix
-index 335a181ebba7..495b9532cc5a 100644
---- a/pkgs/development/beam-modules/hooks/default.nix
-+++ b/pkgs/development/beam-modules/hooks/default.nix
-@@ -28,6 +28,11 @@
-     meta.license = lib.licenses.mit;
-   } ./mix-compile-hook.sh;
+diff --git a/pkgs/development/beam-modules/hooks/mix-release-setup-hook.sh b/pkgs/development/beam-modules/hooks/mix-release-setup-hook.sh
+index b073f63cbcc1..798d46a36b75 100644
+--- a/pkgs/development/beam-modules/hooks/mix-release-setup-hook.sh
++++ b/pkgs/development/beam-modules/hooks/mix-release-setup-hook.sh
+@@ -12,6 +12,78 @@ mixReleaseInstallHook() {
+   echo "Finished mixReleaseInstallHook"
+ }
  
-+  mixDepsCompileHook = makeSetupHook {
-+    name = "mix-deps-compile-hook.sh";
-+    meta.license = lib.licenses.mit;
-+  } ./mix-deps-compile-hook.sh;
++mixReleaseFixupHook() {
++  echo "Executing mixReleaseFixupHook"
 +
-   mixEscriptSetupHook = makeSetupHook {
-     name = "mix-escript-setup-hook.sh";
-     meta.license = lib.licenses.mit;
-diff --git a/pkgs/development/beam-modules/hooks/mix-deps-compile-hook.sh b/pkgs/development/beam-modules/hooks/mix-deps-compile-hook.sh
-new file mode 100755
-index 000000000000..cd6473eb6702
---- /dev/null
-+++ b/pkgs/development/beam-modules/hooks/mix-deps-compile-hook.sh
-@@ -0,0 +1,17 @@
-+# shellcheck shell=bash
-+#
-+# This is needed for projects that have a specific compile step
-+# the dependency needs to be compiled in order for the task
-+# to be available.
-+#
-+# Phoenix projects for example will need compile.phoenix.
++  echo "Removing files for Microsoft Windows"
++  rm -f "$out"/bin/*.bat
 +
-+mixDepsCompileHook() {
-+  echo "Executing mixDepsCompileHook"
++  echo "Wrapping programs in $out/bin with their runtime deps"
++  find "$out/bin/" -type f -executable | while read f; do
++    wrapProgram "$f" --prefix PATH : "$mixReleaseRuntimePath"
++  done
 +
-+  mix deps.compile --no-deps-check --skip-umbrella-children
++  # shellcheck disable=SC2144 # this will only work for a single erts
++  if [ -e "$out"/erts-* ]; then
++    mixReleaseRemoveErlangReferences
++  fi
 +
-+  echo "Finished mixDepsCompileHook"
++  echo "Finished mixReleaseFixupHook"
 +}
 +
-+postConfigureHooks+=(mixDepsCompileHook)
++mixReleaseRemoveErlangReferences() {
++  # ERTS is included in the release, then erlang is not required as a runtime dependency.
++  # But, erlang is still referenced in some places. To removed references to erlang,
++  # following steps are required.
++
++  echo "Removing references to erlang"
++
++  # 1. remove references to erlang from plain text files
++  for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches); do
++    substituteInPlace "$file" --replace "${erlang}/lib/erlang" "$out"
++  done
++
++  # 2. remove references to erlang from .beam files
++  #
++  # No need to do anything, because it has been handled by "deterministic" option specified
++  # by ERL_COMPILER_OPTIONS.
++
++  # 3. remove references to erlang from normal binary files
++  for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches --binary --iglob '!*.beam'); do
++    echo "removing references to erlang in $file"
++    # use bbe to substitute strings in binary files, because using substituteInPlace
++    # on binaries will raise errors
++    bbe -e "s|${erlang}/lib/erlang|$out|" -o "$file".tmp "$file"
++    rm -f "$file"
++    mv "$file".tmp "$file"
++  done
++
++  # References to erlang should be removed from output after above processing.
++}
++
++mixReleaseRemoveCookieHook() {
++  if [ -e "$out/releases/COOKIE" ]; then
++    echo "Removing $out/releases/COOKIE"
++    rm "$out/releases/COOKIE"
++  fi
++}
++
++mixReleaseStripDebugHook() {
++  # Strip debug symbols to avoid hardreferences to "foreign" closures actually
++  # not needed at runtime, while at the same time reduce size of BEAM files.
++  erl -noinput -eval 'lists:foreach(fun(F) -> io:format("Stripping ~p.~n", [F]), beam_lib:strip(F) end, filelib:wildcard("'"$out"'/**/*.beam"))' -s init stop
++}
++
++preFixupHooks+=(mixReleaseFixupHook)
++
++if [ -n "${removeCookie-1}" ]; then
++  preFixupHooks+=(mixReleaseRemoveCookieHook)
++fi
++
++if [ -n "${stripDebug-}" ]; then
++  postFixupHooks+=(mixReleaseStripDebugHook)
++fi
++
+ if [ -z "${dontMixReleaseInstall-}" ] && [ -z "${installPhase-}" ]; then
+   installPhase=mixReleaseInstallHook
+ fi
 diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-index 1d14209fd469..2d3b21642878 100644
+index 2d3b21642878..dd04c592d30b 100644
 --- a/pkgs/development/beam-modules/mix-release.nix
 +++ b/pkgs/development/beam-modules/mix-release.nix
-@@ -19,6 +19,7 @@
-   gawk,
-   mixBuildDirHook,
-   mixCompileHook,
-+  mixDepsCompileHook,
-   mixEscriptSetupHook,
-   mixFodDepsSetupHook,
-   mixNixDepsSetupHook,
-@@ -122,6 +123,7 @@ lib.extendMkDerivation {
- 
-             mixBuildDirHook
-             mixCompileHook
-+            mixDepsCompileHook
-           ]
-         ++ lib.optionals (escriptBinName != null) [ mixEscriptSetupHook ]
-         ++ lib.optionals (escriptBinName == null) [ mixReleaseSetupHook ]
-@@ -165,20 +167,6 @@ lib.extendMkDerivation {
+@@ -167,63 +167,13 @@ lib.extendMkDerivation {
        }
        // (attrs.env or { });
  
--      configurePhase =
--        attrs.configurePhase or ''
--          runHook preConfigure
+-      postFixup = ''
+-        echo "removing files for Microsoft Windows"
+-        rm -f "$out"/bin/*.bat
 -
--          # This is needed for projects that have a specific compile step
--          # the dependency needs to be compiled in order for the task
--          # to be available.
+-        echo "wrapping programs in $out/bin with their runtime deps"
+-        for f in $(find $out/bin/ -type f -executable); do
+-          wrapProgram "$f" \
+-            --prefix PATH : ${
+-              lib.makeBinPath [
+-                coreutils
+-                gnused
+-                gnugrep
+-                gawk
+-              ]
+-            }
+-        done
+-      ''
+-      + lib.optionalString removeCookie ''
+-        if [ -e $out/releases/COOKIE ]; then
+-          echo "removing $out/releases/COOKIE"
+-          rm $out/releases/COOKIE
+-        fi
+-      ''
+-      + ''
+-        if [ -e $out/erts-* ]; then
+-          # ERTS is included in the release, then erlang is not required as a runtime dependency.
+-          # But, erlang is still referenced in some places. To removed references to erlang,
+-          # following steps are required.
+-
+-          # 1. remove references to erlang from plain text files
+-          for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches); do
+-            echo "removing references to erlang in $file"
+-            substituteInPlace "$file" --replace "${erlang}/lib/erlang" "$out"
+-          done
+-
+-          # 2. remove references to erlang from .beam files
 -          #
--          # Phoenix projects for example will need compile.phoenix.
--          mix deps.compile --no-deps-check --skip-umbrella-children
+-          # No need to do anything, because it has been handled by "deterministic" option specified
+-          # by ERL_COMPILER_OPTIONS.
 -
--          runHook postConfigure
--        '';
+-          # 3. remove references to erlang from normal binary files
+-          for file in $(rg "${erlang}/lib/erlang" "$out" --files-with-matches --binary --iglob '!*.beam'); do
+-            echo "removing references to erlang in $file"
+-            # use bbe to substitute strings in binary files, because using substituteInPlace
+-            # on binaries will raise errors
+-            bbe -e "s|${erlang}/lib/erlang|$out|" -o "$file".tmp "$file"
+-            rm -f "$file"
+-            mv "$file".tmp "$file"
+-          done
 -
-       postFixup = ''
-         echo "removing files for Microsoft Windows"
-         rm -f "$out"/bin/*.bat
+-          # References to erlang should be removed from output after above processing.
+-        fi
+-      ''
+-      + lib.optionalString stripDebug ''
+-        # Strip debug symbols to avoid hardreferences to "foreign" closures actually
+-        # not needed at runtime, while at the same time reduce size of BEAM files.
+-        erl -noinput -eval 'lists:foreach(fun(F) -> io:format("Stripping ~p.~n", [F]), beam_lib:strip(F) end, filelib:wildcard("'"$out"'/**/*.beam"))' -s init stop
+-      '';
++      inherit erlang;
++
++      mixReleaseRuntimePath = lib.makeBinPath [
++        coreutils
++        gnused
++        gnugrep
++        gawk
++      ];
+     };
+ }
