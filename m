@@ -1,23 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: 0.11.3 -> 0.21.1, update source
-Date: Tue, 15 Sep 2026 23:12:09 +0000
-Message-ID: <563727.r5216765237@nixpkgs.nixlore.dev>
-In-Reply-To: <563727@nixpkgs.nixlore.dev>
-References: <563727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.obspy: 1.4.2-unstable-2025-08-21 -> 1.5.1
+Date: Tue, 15 Sep 2026 23:13:27 +0000
+Message-ID: <563593.rc4021036054@nixpkgs.nixlore.dev>
+In-Reply-To: <563593.patch.a2a2401bb189@nixpkgs.nixlore.dev>
+References: <563593@nixpkgs.nixlore.dev> <563593.patch.a2a2401bb189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563727#pullrequestreview-5216765237
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563593#discussion_r4021036054
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/obspy/default.nix b/pkgs/development/python-modules/obspy/default.nix
+> @@ -40,18 +56,54 @@ buildPythonPackage (finalAttrs: {
+> [...]
+> +    ''
+> +      cd "$TMPDIR"
+> +    '';
+> +
+> +  pytestFlags = [
+> +    "--pyargs"
+> +    "obspy"
+> +  ];
 
-LGTM! It builds and runs as expected.
-
-For context, the new upstream source is under the same GitHub organization as the Prometheus-compatible Cortex server itself, which is linked directly in the old repository's README:
-
-> "This repo contains tools used for interacting with [Cortex](https://github.com/cortexproject/cortex)."
-
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+What's this?
