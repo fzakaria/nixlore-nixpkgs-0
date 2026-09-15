@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sub-store-frontend: 2.31.1 -> 2.32.2
-Date: Tue, 15 Sep 2026 10:29:03 +0000
-Message-ID: <563522.merged.1789468143@nixpkgs.nixlore.dev>
-In-Reply-To: <563522@nixpkgs.nixlore.dev>
-References: <563522@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] sub-store-frontend: 2.31.1 -> 2.32.2
+Date: Tue, 15 Sep 2026 10:29:41 +0000
+Message-ID: <563536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563536
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e20c7064e94d69438fdccf7d869a2c1fd7fd5b05.
+Bot-based backport to `release-26.05`, triggered by a label in #563522.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563536
+base-commit: b67c7a60c3732edd4b947a7df8af06215851a614
