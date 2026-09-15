@@ -1,16 +1,74 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-macport: patch CVE-2024-53920
-Date: Tue, 15 Sep 2026 17:17:54 +0000
-Message-ID: <563602.c5684745938@nixpkgs.nixlore.dev>
-In-Reply-To: <563602@nixpkgs.nixlore.dev>
-References: <563602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: clean up arm overrides
+Date: Tue, 15 Sep 2026 17:19:23 +0000
+Message-ID: <563642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563602#issuecomment-5684745938
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563642
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #563641
+Tested on my aarch64-darwin. Should I do further testing pre-merge in case these are aarch32 or aarch64-linux specific?
+```
+nix-build -E 'with (import ./. { }).haskellPackages; {
+  inherit
+    BNFC
+    Chart-tests
+    accelerate
+    exact-real
+    focuslist
+    greskell
+    half
+    haskell-time-range
+    headroom
+    hsemail-ns
+    html-validator-cli
+    language-nix
+    lens-regex
+    openapi3
+    ranged-list
+    schedule
+    trifecta
+    vinyl
+    xml-html-qq
+    yesod-paginator
+  ;
+}'
+```
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563642
+base-commit: b8bfd98b3a6dc9cba578fe238fc5a78f1002d5ca
