@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "CodeF53" <CodeF53@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.earn-e-p1: 0.2.0 -> 0.3.0
-Date: Tue, 15 Sep 2026 22:57:19 +0000
-Message-ID: <563532.merged.1789513039@nixpkgs.nixlore.dev>
-In-Reply-To: <563532@nixpkgs.nixlore.dev>
-References: <563532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godsvg: 1.0-alpha16 -> 1.0-alpha17
+Date: Tue, 15 Sep 2026 23:05:19 +0000
+Message-ID: <563062.r5216703433@nixpkgs.nixlore.dev>
+In-Reply-To: <563062@nixpkgs.nixlore.dev>
+References: <563062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563532
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563062#pullrequestreview-5216703433
+X-GitHub-Login: CodeF53
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af3383ad2d5df277805873ac419c310bb73bc82e.
+Approved.
+
+Reviewed-by: CodeF53 <CodeF53@users.noreply.github.com>
