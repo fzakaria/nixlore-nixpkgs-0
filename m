@@ -1,15 +1,15 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: remove different-error
-Date: Tue, 15 Sep 2026 06:19:41 +0000
-Message-ID: <562598.c5675683618@nixpkgs.nixlore.dev>
-In-Reply-To: <562598@nixpkgs.nixlore.dev>
-References: <562598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpscan: 4.0.0 -> 4.1.0
+Date: Tue, 15 Sep 2026 06:20:03 +0000
+Message-ID: <562827.merged.1789453203@nixpkgs.nixlore.dev>
+In-Reply-To: <562827@nixpkgs.nixlore.dev>
+References: <562827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562598#issuecomment-5675683618
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562827
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is it okay to leave maintainer on nordvpn.nix in tests folder blank?
+Merged into master as cc3c3413ecf0f396631969773994bc5df28582c7.
