@@ -1,42 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plezy: 2.19.1 -> 2.20.0; clean up
-Date: Tue, 15 Sep 2026 15:35:11 +0000
-Message-ID: <563575.c5683151227@nixpkgs.nixlore.dev>
-In-Reply-To: <563575@nixpkgs.nixlore.dev>
-References: <563575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-26.05] makeBinaryWrapper: reject prefix/suffix with an empty path segment
+Date: Tue, 15 Sep 2026 15:37:08 +0000
+Message-ID: <563609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563575#issuecomment-5683151227
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Bot-based backport to `staging-26.05`, triggered by a label in #548442.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 563575`
-Commit: [`511d1e0bfbe78bdd02c842140a4dc374b7f40dd2`](https://github.com/NixOS/nixpkgs/commit/511d1e0bfbe78bdd02c842140a4dc374b7f40dd2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/511d1e0bfbe78bdd02c842140a4dc374b7f40dd2..pull/563575/head))
-Merge: [`0d6acbabdc81d961970f951bf76693f0c911ae3b`](https://github.com/NixOS/nixpkgs/commit/0d6acbabdc81d961970f951bf76693f0c911ae3b)
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
-Triggered by @BatteredBunny (52951851)
-Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/34988346712/attempts/1
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- plezy
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- plezy
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- plezy
+GitHub: https://github.com/NixOS/nixpkgs/pull/563609
+base-commit: 727e2e000cf6ed61c22acad6b1525908026dc7b2
