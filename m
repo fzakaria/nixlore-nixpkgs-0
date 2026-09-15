@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.fs: fix build with setuptools 83 and Python 3.14
-Date: Tue, 15 Sep 2026 17:55:48 +0000
-Message-ID: <562745.merged.1789494948@nixpkgs.nixlore.dev>
-In-Reply-To: <562745@nixpkgs.nixlore.dev>
-References: <562745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jellyfin-mpv-shim: 2.10.0 -> 3.0.0
+Date: Tue, 15 Sep 2026 19:44:05 +0000
+Message-ID: <562694.r5215009125@nixpkgs.nixlore.dev>
+In-Reply-To: <562694@nixpkgs.nixlore.dev>
+References: <562694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562745
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562694#pullrequestreview-5215009125
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0106bbb4e55bd47d95555ef75433458ba4d4e33.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
