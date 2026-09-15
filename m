@@ -1,15 +1,27 @@
-From: "gabbieblue" <gabbieblue@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/headscale: Config file is not generated based on settings option
-Date: Tue, 15 Sep 2026 12:30:25 +0000
-Message-ID: <558017.closed.1789475425@nixpkgs.nixlore.dev>
-In-Reply-To: <558017@nixpkgs.nixlore.dev>
-References: <558017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
+Date: Tue, 15 Sep 2026 14:17:27 +0000
+Message-ID: <557896.rc4016601064@nixpkgs.nixlore.dev>
+In-Reply-To: <557896.rc4013615150@nixpkgs.nixlore.dev>
+References: <557896@nixpkgs.nixlore.dev> <557896.rc4013615150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558017
-X-GitHub-Login: gabbieblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#discussion_r4016601064
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpmHook/setup-hook.sh b/pkgs/development/compilers/swift/by-name/sw/swiftpmHook/setup-hook.sh
+> @@ -0,0 +1,169 @@
+> [...]
+> +    local flagsArray=(
+> +        -j "$buildCores"
+> +        -c "${swiftpmBuildConfig-release}"
+> +    )
+> +    concatTo flagsArray swiftpmFlags swiftpmFlagsArray
+> +
+> +    echoCmd 'check flags' "${flagsArray[@]}"
+> +    TERM=dumb swift test "${flagsArray[@]}"
+
+I'd prefer if it used subcommands, this way it would also work as somewhat of a regression test as well
