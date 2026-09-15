@@ -1,27 +1,19 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-meta: 26.07 -> 26.08.1
-Date: Tue, 15 Sep 2026 20:14:20 +0000
-Message-ID: <563661.c5687459107@nixpkgs.nixlore.dev>
-In-Reply-To: <563661@nixpkgs.nixlore.dev>
-References: <563661@nixpkgs.nixlore.dev>
+Subject: Re: lockbook-desktop: crashes due to a linking error
+Date: Tue, 15 Sep 2026 20:15:09 +0000
+Message-ID: <563669.c5687468763@nixpkgs.nixlore.dev>
+In-Reply-To: <563669@nixpkgs.nixlore.dev>
+References: <563669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563661#issuecomment-5687459107
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563669#issuecomment-5687468763
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Thanks for reporting and giving lockbook a go.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Regarding the main issue:
 
-Command: `nixpkgs-review pr 563661 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `427e9b3d8e1cbced5270d501345f79c6914b822e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- mautrix-meta
+I'm a bit confused, you linked the fixed PR which was indeed [backported to 26.05](https://github.com/NixOS/nixpkgs/pull/539954) successfully. So all you'd have to do is `(sudo?) nix-channel --update` and then you wouldn't need that additional expression. Another way for me to say this is you're trying 26.6.1 and 26.6.22 has the bugfix and is available on stable 26.05.
