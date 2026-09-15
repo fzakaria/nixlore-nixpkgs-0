@@ -1,15 +1,18 @@
-From: "CameronCandau" <CameronCandau@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.8.0
-Date: Tue, 15 Sep 2026 04:39:46 +0000
-Message-ID: <530138.closed.1789447186@nixpkgs.nixlore.dev>
-In-Reply-To: <530138@nixpkgs.nixlore.dev>
-References: <530138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-peering-manager: init at 0.3.1
+Date: Tue, 15 Sep 2026 19:33:27 +0000
+Message-ID: <530507.c5686958883@nixpkgs.nixlore.dev>
+In-Reply-To: <530507@nixpkgs.nixlore.dev>
+References: <530507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530138
-X-GitHub-Login: CameronCandau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530507#issuecomment-5686958883
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/user-attachments/assets/de716f22-7af7-486c-9727-e7bedab12667
+
+It shows up as BGP, instead of Peering Manager, I'm going to create an issue, but I think its irrelevant for nixpkgs
+The plugin itself is working
