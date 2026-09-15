@@ -1,39 +1,34 @@
-From: "mfukuba" <mfukuba@users.noreply.github.com>
+From: "mfukuba" <12195032+mfukuba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby_4_0: 4.0.6 -> 4.0.7
-Date: Tue, 15 Sep 2026 01:09:11 +0000
-Message-ID: <563399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby_4_0: 4.0.6 -> 4.0.7
+Date: Tue, 15 Sep 2026 01:09:12 +0000
+Message-ID: <563399.patch.588b7f927a51@nixpkgs.nixlore.dev>
+In-Reply-To: <563399@nixpkgs.nixlore.dev>
+References: <563399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563399/commits/588b7f927a51848e0119ec2a5b43830d98d97082
 X-GitHub-Login: mfukuba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Ruby 4.0 to 4.0.7.
-
-Release notes: https://github.com/ruby/ruby/releases/tag/v4.0.7
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] NixOS tests
-  - [ ] Package tests
-  - [ ] lib/tests
-- [ ] Ran `nixpkgs-review`
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits CONTRIBUTING.md and relevant READMEs.
-
+https://github.com/ruby/ruby/releases/tag/v4.0.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563399
-base-commit: ed935590a6711007a35371ae2919c60b019e8c58
+ pkgs/development/interpreters/ruby/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
+index 87565c7fb650..4d8406f5f113 100644
+--- a/pkgs/development/interpreters/ruby/default.nix
++++ b/pkgs/development/interpreters/ruby/default.nix
+@@ -411,8 +411,8 @@ in
+   };
+ 
+   ruby_4_0 = generic {
+-    version = rubyVersion "4" "0" "6" "";
+-    hash = "sha256-g30pno993yvjGiKaen4BnTVJeYJRF5iayzsysam+Jio=";
++    version = rubyVersion "4" "0" "7" "";
++    hash = "sha256-kRrOIPkNBoyg5N2m0OTw+B5S5S8t1PQATHIeJTQS6C0=";
+     cargoHash = "sha256-z7NwWc4TaR042hNx0xgRkh/BQEpEJtE53cfrN0qNiE0=";
+   };
+ 
