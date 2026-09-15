@@ -1,51 +1,110 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] netbox: 4.6.8 -> 4.7.1
-Date: Tue, 15 Sep 2026 07:16:11 +0000
-Message-ID: <563496@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.django-pgware: init at 1.0.0
+Date: Tue, 15 Sep 2026 07:16:12 +0000
+Message-ID: <563496.patch.8f5692f40859@nixpkgs.nixlore.dev>
+In-Reply-To: <563496@nixpkgs.nixlore.dev>
+References: <563496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496/commits/8f5692f40859d3182ecd6b3d6078ebcf365a33b1
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Draft because it depends on #550626.
-
-@mweinelt you might be interested in the last 4 commits that I had to implement to fix Django 6.1 compatibility. I think it might be better to have them on your PR.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Needed by NetBox 4.7.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563496
-base-commit: 02f754064dce1a8c2b4b301f25c43b44fe2bbfd0
+ .../python-modules/django-pgware/default.nix  | 70 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-pgware/default.nix
+
+diff --git a/pkgs/development/python-modules/django-pgware/default.nix b/pkgs/development/python-modules/django-pgware/default.nix
+new file mode 100644
+index 000000000000..f03fbcb1c98c
+--- /dev/null
++++ b/pkgs/development/python-modules/django-pgware/default.nix
+@@ -0,0 +1,70 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  hatchling,
++  django,
++  postgresql,
++  postgresqlTestHook,
++  pytestCheckHook,
++  pytest-django,
++  pytest-asyncio,
++  psycopg2,
++  psycopg,
++  nix-update-script,
++}:
++
++buildPythonPackage (finalAttrs: {
++  pname = "django-pgware";
++  version = "1.0.0";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "Xof";
++    repo = "django-pgware";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-OvdgqM0W6KPkszNrpeRjmg/powepPyKhfP1OsWaDMSE=";
++  };
++
++  build-system = [ hatchling ];
++  dependencies = [ django ];
++  nativeCheckInputs = [
++    postgresql
++    postgresqlTestHook
++    pytestCheckHook
++    pytest-django
++    pytest-asyncio
++    psycopg2
++  ];
++
++  optional-dependencies = {
++    psycopg2 = [
++      psycopg2
++    ];
++    psycopg3 = [
++      psycopg
++    ];
++  };
++
++  pythonImportsCheck = [ "django_pg_utils" ];
++
++  env.PGDATABASE = "django_pg_utils";
++
++  preCheck = ''
++    # Else we get:
++    #   django.core.exceptions.ImproperlyConfigured: Requested setting <SOMETHING>, but settings are not configured
++    export DJANGO_SETTINGS_MODULE="tests.django_settings"
++    export POSTGRES_HOST="$PGHOST"
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Useful PostgreSQL-specific Django utiites";
++    homepage = "https://github.com/Xof/django-pgware";
++    changelog = "https://github.com/Xof/django-pgware/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = [ lib.licenses.postgresql ];
++    maintainers = with lib.maintainers; [ minijackson ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d61c14f995ef..bb149a0fd53d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4799,6 +4799,8 @@ self: super: with self; {
+ 
+   django-pgtrigger = callPackage ../development/python-modules/django-pgtrigger { };
+ 
++  django-pgware = callPackage ../development/python-modules/django-pgware { };
++
+   django-phonenumber-field = callPackage ../development/python-modules/django-phonenumber-field { };
+ 
+   django-picklefield = callPackage ../development/python-modules/django-picklefield { };
