@@ -1,53 +1,51 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] vim.tests.test-suite: move temp directories out of the build directory
-Date: Tue, 15 Sep 2026 20:37:41 +0000
-Message-ID: <563698.patch.679919328179@nixpkgs.nixlore.dev>
-In-Reply-To: <563698@nixpkgs.nixlore.dev>
-References: <563698@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [Backport release-26.05] k3s: update all packages
+Date: Tue, 15 Sep 2026 20:38:40 +0000
+Message-ID: <563699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563698/commits/6799193281791a7fa0b36f313f4e0e8c3d9fa808
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563699
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-'backupskip' defaults to "/tmp/*,$TMPDIR/*,$TEMP/*,$TMP/*". In the
-Linux sandbox all three variables are /build, which contains the source
-tree, so Vim skips making backups for every test file and
-Test_write_backup_symlink finds no backup in its 'backupdir'. Point them
-at a fresh subdirectory instead.
+## Things done
 
-Assisted-by: Claude Code (claude-opus-5-5)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/558147
+
+@NixOS/k3s
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/applications/editors/vim/test-suite.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/editors/vim/test-suite.nix b/pkgs/applications/editors/vim/test-suite.nix
-index 777f2f48210b..6da8a5c9ad71 100644
---- a/pkgs/applications/editors/vim/test-suite.nix
-+++ b/pkgs/applications/editors/vim/test-suite.nix
-@@ -19,10 +19,6 @@ vim.overrideAttrs (old: {
-       # BusyBox ash, whose banner shows up in the dump.
-       "Test_popup_drag_termwin"
- 
--      # 'backupskip' contains $TMPDIR/*, $TEMP/* and $TMP/*, which all cover
--      # the build directory.
--      "Test_write_backup_symlink"
--
-       # GetLatestVimScripts downloads plugins from vim.org.
-       "Test_glvs_default_tar_xz"
-       "Test_glvs_default_vba_gz"
-@@ -36,6 +32,12 @@ vim.overrideAttrs (old: {
-   preCheck = ''
-     export TERM=xterm
- 
-+    # 'backupskip' defaults to include $TMPDIR/*, $TEMP/* and $TMP/*, and the
-+    # build directory is inside all of them, so Vim would never write backups
-+    # of the test files.
-+    export TMPDIR=$(mktemp -d)
-+    export TEMP=$TMPDIR TMP=$TMPDIR
-+
-     # Vim exits when it reads EOF on stdin, which /dev/null in the sandbox gives
-     # it immediately: every test that waits for typeahead (getchar(), mappings,
-     # 'writedelay', ...) kills the rest of its file. A FIFO opened read-write
+GitHub: https://github.com/NixOS/nixpkgs/pull/563699
+base-commit: c1eed3efd6e97f1ed19fa7a5c9ffd6628f2c6e33
