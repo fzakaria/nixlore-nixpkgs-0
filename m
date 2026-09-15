@@ -1,39 +1,49 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ugrep: 7.8.4 -> 7.8.5
-Date: Tue, 15 Sep 2026 15:51:32 +0000
-Message-ID: <563617.patch.34cf7af5fecd@nixpkgs.nixlore.dev>
-In-Reply-To: <563617@nixpkgs.nixlore.dev>
-References: <563617@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] comfyui: 0.35.0 -> 0.37.0, add updateScript to update all packages together
+Date: Tue, 15 Sep 2026 15:54:10 +0000
+Message-ID: <563618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563617/commits/34cf7af5fecd4045aa71cbce3592c81f7930cd1f
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563618
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/Genivia/ugrep/releases/tag/v7.8.5
----
- pkgs/by-name/ug/ugrep/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+See commit msgs for details.
 
-diff --git a/pkgs/by-name/ug/ugrep/package.nix b/pkgs/by-name/ug/ugrep/package.nix
-index 2bf08e4962c0..1a71b5121fab 100644
---- a/pkgs/by-name/ug/ugrep/package.nix
-+++ b/pkgs/by-name/ug/ugrep/package.nix
-@@ -39,13 +39,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ugrep";
--  version = "7.8.4";
-+  version = "7.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "Genivia";
-     repo = "ugrep";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-wmAr4ITw5g8//+4HIdDVPG4Qcm3ErXNf5uoW2IVu6tE=";
-+    hash = "sha256-KLVSsl8I4plrKVHfPD1rFumun4Bo2DEV+mGLS95U9WE=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563618
+base-commit: d436f0991eacd4b8625dfb7d87c6d6f5386f0821
