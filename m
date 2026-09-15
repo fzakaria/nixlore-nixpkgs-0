@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chhoto-url: 7.5.1 -> 7.5.5
-Date: Tue, 15 Sep 2026 05:41:34 +0000
-Message-ID: <563442.patch.169aca842b40@nixpkgs.nixlore.dev>
-In-Reply-To: <563442@nixpkgs.nixlore.dev>
-References: <563442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nezha-theme-user: 2.4.2 -> 2.4.3
+Date: Tue, 15 Sep 2026 05:41:43 +0000
+Message-ID: <563319.merged.1789450903@nixpkgs.nixlore.dev>
+In-Reply-To: <563319@nixpkgs.nixlore.dev>
+References: <563319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563442/commits/169aca842b40bf5d3e5d1b4068e5e8e5cb817de0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chhoto-url/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ch/chhoto-url/package.nix b/pkgs/by-name/ch/chhoto-url/package.nix
-index 34215ca96f3f..7ba98451b456 100644
---- a/pkgs/by-name/ch/chhoto-url/package.nix
-+++ b/pkgs/by-name/ch/chhoto-url/package.nix
-@@ -8,13 +8,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "chhoto-url";
--  version = "7.5.1";
-+  version = "7.5.5";
- 
-   src = fetchFromGitHub {
-     owner = "SinTan1729";
-     repo = "chhoto-url";
-     tag = finalAttrs.version;
--    hash = "sha256-FAYbqNZVPUpfBKOn+cXvk5d8o29M9+d8t5ecihCQ4aY=";
-+    hash = "sha256-u0S5HHTyuCYKnNDVs8mSjMyOPdhfKwNSIVh4pPXnpPM=";
-     fetchLFS = true;
-   };
- 
-@@ -27,7 +27,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       --replace-fail 'rust-version = "1.96"' 'rust-version = "1.95"'
-   '';
- 
--  cargoHash = "sha256-C+eH6lrFSpE7zuR3fyyP44KG/rV0N2Uh4E7She0HuEA=";
-+  cargoHash = "sha256-23nDGYjGW4gL7sKh2YPPxkTUaxIQFRbPtVUVFDUlbHo=";
- 
-   postInstall = ''
-     mkdir -p $out/share/chhoto-url
+Merged into master as db94d4909ae4e8563273630026b97c74d6b7edd5.
