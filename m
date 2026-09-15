@@ -1,39 +1,39 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: SIPp through 3.7.7 Buffer Overflow via Oversized SIP Header Content
-Date: Tue, 15 Sep 2026 07:09:29 +0000
-Message-ID: <563488@nixpkgs.nixlore.dev>
+Subject: MKVToolNix through 101.0 Heap Buffer Overflow via avilib ODML Superindex Integer Wraparound
+Date: Tue, 15 Sep 2026 07:09:32 +0000
+Message-ID: <563489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563489
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2589)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2590)
 
-## [CVE-2026-90780](https://nvd.nist.gov/vuln/detail/CVE-2026-90780)
+## [CVE-2026-90783](https://nvd.nist.gov/vuln/detail/CVE-2026-90783)
 
-**8.7 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N
+**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
 - Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Vulnerable System Impact Confidentiality (VC): None (N)
-- Vulnerable System Impact Integrity (VI): None (N)
+- User Interaction (UI): Passive (P)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
 - Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
-- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified User Interaction (MUI): Passive (P)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -49,22 +49,22 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**SIPp through 3.7.7 Buffer Overflow via Oversized SIP Header Content**
-SIPp through 3.7.7 contains a buffer overflow vulnerability in the get_header() function in src/sip_parser.cpp when processing SIP messages with header content exceeding 20,490 bytes. Unauthenticated remote attackers can send crafted SIP messages with oversized headers to overflow the static buffer and crash the process.
+**MKVToolNix through 101.0 Heap Buffer Overflow via avilib ODML Superindex Integer Wraparound**
+MKVToolNix through 101.0 contains a heap buffer overflow in the bundled avilib library's ODML superindex parser due to integer wraparound in 32-bit arithmetic. Attackers can craft a malicious AVI file with oversized entry counts that cause an undersized heap allocation, allowing a heap buffer overflow when the file is parsed with mkvmerge.
 
 ### References
 
-- [Pull Request #881](https://github.com/SIPp/sipp/pull/881) (`issue-tracking`, `patch`)
-- [Patch Commit](https://github.com/SIPp/sipp/commit/8ddfb43359703e665041a955543e07f504f80232) (`patch`)
-- [Unbounded sprintf concatenation in get_header() at v3.7.7](https://github.com/SIPp/sipp/blob/v3.7.7/src/sip_parser.cpp#L164-L227) (`technical-description`)
-- https://github.com/SIPp/sipp (`product`)
-- [VulnCheck Advisory: SIPp through 3.7.7 Buffer Overflow via Oversized SIP Header Content](https://www.vulncheck.com/advisories/sipp-through-3.7.7-buffer-overflow-via-oversized-sip-header-content) (`third-party-advisory`)
+- [Patch Commit](https://codeberg.org/mbunkus/mkvtoolnix/commit/1495126138e086080f0163bee27fafbdf956a1d0) (`patch`)
+- [Unchecked video superindex allocation in avi_parse_input_file() at release-101.0](https://codeberg.org/mbunkus/mkvtoolnix/src/tag/release-101.0/lib/avilib-0.6.10/avilib.c#L2552-L2570) (`technical-description`)
+- https://codeberg.org/mbunkus/mkvtoolnix (`product`)
+- [VulnCheck Advisory: MKVToolNix through 101.0 Heap Buffer Overflow via avilib ODML Superindex Integer Wraparound](https://www.vulncheck.com/advisories/mkvtoolnix-through-101.0-heap-buffer-overflow-via-avilib-odml-superindex-integer-wraparound) (`third-party-advisory`)
 
 ### Affected packages
 
-- `sipp` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+sipp+in%3Atitle+-%3E+in%3Atitle))
-  - 3.7.7@nixos-26.05
-  - 3.7.7@nixos-unstable
+- `mkvtoolnix` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+mkvtoolnix+in%3Atitle+-%3E+in%3Atitle))
+  - 98.0@nixos-26.05
+  - 99.0@nixos-unstable
+Affected package maintainers: cc @rnhmjoj
 
 # Next steps
 
@@ -72,4 +72,4 @@ SIPp through 3.7.7 contains a buffer overflow vulnerability in the get_header() 
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563488
+GitHub: https://github.com/NixOS/nixpkgs/issues/563489
