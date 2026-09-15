@@ -1,58 +1,51 @@
-From: "Michael Daniels" <mdaniels5757@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] google-chrome: 153.0.8010.36 -> 153.0.8010.47
-Date: Tue, 15 Sep 2026 21:01:36 +0000
-Message-ID: <563706.patch.184d0e91da0d@nixpkgs.nixlore.dev>
-In-Reply-To: <563706@nixpkgs.nixlore.dev>
-References: <563706@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] immich: 3.2.1 -> 3.2.2
+Date: Tue, 15 Sep 2026 21:02:02 +0000
+Message-ID: <563707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563706/commits/184d0e91da0dd8ad28ccc098db4cb23cd3301e0b
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563707
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release note: https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0541751186.html
----
- pkgs/by-name/go/google-chrome/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Diff: https://github.com/immich-app/immich/compare/v3.2.1...v3.2.2
 
-diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 2909bf94a360..329d11cd3e40 100644
---- a/pkgs/by-name/go/google-chrome/package.nix
-+++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -180,7 +180,7 @@ let
- 
-   linux = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "153.0.8010.36";
-+    version = "153.0.8010.47";
- 
-     src =
-       let
-@@ -195,8 +195,8 @@ let
-         url = "https://dl.google.com/linux/chrome/deb/pool/main/g/google-chrome-stable/google-chrome-stable_${finalAttrs.version}-1_${debArch}.deb";
-         hash =
-           {
--            amd64 = "sha256-m7ROMwMcLyhXzza0NDBRoS+TBY5LeB48djE9+H9sjTI=";
--            arm64 = "sha256-H89uxRqdUuJv8a2AciX3Jb5VBprStoxdaTYaJ0ZmUYg=";
-+            amd64 = "sha256-oybe/eVN4vHA1G2L9La18/dvDIl70wsgsCUJcTmgW94=";
-+            arm64 = "sha256-DEyVf0gz2ab4HkwzXEEpwowPmHfh5SA2/XYuygrfTbI=";
-           }
-           .${debArch};
-       };
-@@ -306,11 +306,11 @@ let
- 
-   darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-     inherit pname meta;
--    version = "153.0.8010.37";
-+    version = "153.0.8010.48";
- 
-     src = fetchurl {
--      url = "https://dl.google.com/release2/chrome/mtrht6j77xyruy2gnvuwtsjrcm_153.0.8010.37/GoogleChrome-153.0.8010.37.dmg";
--      hash = "sha256-mNJM1d0Soi8kb3YROZ4SRG24fgA23CIyxaDFXeFY5tw=";
-+      url = "https://dl.google.com/release2/chrome/ad6l2piroiqtckdm7rwkc6givuyq_153.0.8010.48/GoogleChrome-153.0.8010.48.dmg";
-+      hash = "sha256-FgoOxuBiUAFk3X9iBHxlWFsNcO/PU95ObKTTuWLPnpo=";
-     };
- 
-     dontPatch = true;
+Changelog: https://github.com/immich-app/immich/releases/tag/v3.2.2
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563707
+base-commit: e583679a3ceb353a4014dc47b4c0f4d7e9b9ea75
