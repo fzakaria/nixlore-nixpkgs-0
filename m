@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zsh: use absolute path to hostname binary
-Date: Thu, 10 Sep 2026 22:53:08 +0000
-Message-ID: <527145.merged.1789080788@nixpkgs.nixlore.dev>
-In-Reply-To: <527145@nixpkgs.nixlore.dev>
-References: <527145@nixpkgs.nixlore.dev>
+Subject: Re: Symlink Following in Hex Package Export Allows Embedding Files Outside Project Root
+Date: Tue, 15 Sep 2026 09:52:03 +0000
+Message-ID: <527433.closed.1789465923@nixpkgs.nixlore.dev>
+In-Reply-To: <527433@nixpkgs.nixlore.dev>
+References: <527433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527145
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/527433
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02004140958fb1692fb3d4bf98f3bf6f66a5bc80.
+Closed.
