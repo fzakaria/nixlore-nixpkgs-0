@@ -1,95 +1,15 @@
-From: "Paul Scarrone" <paul@scarrone.co>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] crystal_1_21: init at 1.21.0
-Date: Tue, 15 Sep 2026 01:09:32 +0000
-Message-ID: <563401.patch.6e28e01b4c67@nixpkgs.nixlore.dev>
-In-Reply-To: <563401@nixpkgs.nixlore.dev>
-References: <563401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] maintainers/github-teams.json: Automated sync
+Date: Tue, 15 Sep 2026 01:10:40 +0000
+Message-ID: <563351.merged.1789434640@nixpkgs.nixlore.dev>
+In-Reply-To: <563351@nixpkgs.nixlore.dev>
+References: <563351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563401/commits/6e28e01b4c676ba3fd0643665fa4416034b69e67
-X-GitHub-Login: ninjapanzer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563351
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/crystal-lang/crystal/releases/tag/1.21.0
-
-Bootstrapped from the 1.10.1 binary and built against LLVM 22, the
-same shape as crystal_1_19. The default `crystal` attribute is left
-at 1.19; flipping it is #512881's decision and carries the reverse
-dependency rebuilds that PR already surveyed.
-
-Since crystal-lang/crystal#16991 (in 1.21) `man/crystal.1` is no
-longer committed: `make install` renders every page under doc/man/
-from asciidoc with asciidoctor. The install phase now does the same
-for 1.21 and later, and installs every rendered page rather than
-crystal.1 alone, which matches upstream's `install_man`.
----
- .../development/compilers/crystal/default.nix | 21 +++++++++++++++++--
- pkgs/top-level/all-packages.nix               |  1 +
- 2 files changed, 20 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
-index 1a276a9eed70..7165aee268f9 100644
---- a/pkgs/development/compilers/crystal/default.nix
-+++ b/pkgs/development/compilers/crystal/default.nix
-@@ -25,6 +25,7 @@
-   pcre2,
-   pkg-config,
-   installShellFiles,
-+  asciidoctor,
-   readline,
-   tzdata,
-   which,
-@@ -181,7 +182,8 @@ let
-         pkg-config
-         llvmPackages.llvm
-         installShellFiles
--      ];
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast version "1.21") [ asciidoctor ];
-       buildInputs = [
-         boehmgc
-         pcre2
-@@ -238,7 +240,14 @@ let
- 
-         installShellCompletion --cmd ${finalAttrs.meta.mainProgram} etc/completion.*
- 
--        installManPage man/crystal.1
-+        ${lib.optionalString (lib.versionAtLeast version "1.21") ''
-+          mkdir -p man
-+          for adoc in doc/man/*.adoc; do
-+            asciidoctor -a crystal_version=${version} -b manpage \
-+              -o man/$(basename "$adoc" .adoc).1 "$adoc"
-+          done
-+        ''}
-+        installManPage man/*.1
- 
-         install -Dm644 -t $out/share/licenses/crystal LICENSE README.md
- 
-@@ -341,5 +350,13 @@ rec {
-     doCheck = false;
-   };
- 
-+  crystal_1_21 = generic {
-+    version = "1.21.0";
-+    sha256 = "sha256-QnFj6JIWdfkTLKvqT3R9LwdImwunkLz+YTDVmPtKSzk=";
-+    binary = binaryCrystal_1_10;
-+    llvmPackages = llvmPackages_22;
-+    doCheck = false;
-+  };
-+
-   crystal = crystal_1_19;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2148a29c465c..ea668959ebfe 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3170,6 +3170,7 @@ with pkgs;
-     crystal_1_17
-     crystal_1_18
-     crystal_1_19
-+    crystal_1_21
-     crystal
-     ;
- 
+Merged into release-26.05 as a5d670902c7437713f3c8a22d7aa67653795dbba.
