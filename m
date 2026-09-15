@@ -1,12 +1,12 @@
 From: "Perry Huang" <perry.huang@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zcode: init at 3.11.2
-Date: Tue, 15 Sep 2026 20:11:25 +0000
-Message-ID: <563685.patch.f0a8ea11a65b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add perryh
+Date: Tue, 15 Sep 2026 20:11:26 +0000
+Message-ID: <563685.patch.6d81309c5eb7@nixpkgs.nixlore.dev>
 In-Reply-To: <563685@nixpkgs.nixlore.dev>
 References: <563685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563685/commits/f0a8ea11a65b4832de05f8862df68de8c62eff6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563685/commits/6d81309c5eb7a7c2b18261bcd79cae6c11b906f0
 X-GitHub-Login: perryh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,37 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Hermes Agent (AI agent), model qwen3.8-27b
 ---
- pkgs/by-name/zc/zcode/package.nix | 56 +++++++++++++++++++++++++++++++
- 1 file changed, 56 insertions(+)
- create mode 100644 pkgs/by-name/zc/zcode/package.nix
+ maintainers/maintainer-list.nix   | 6 ++++++
+ pkgs/by-name/zc/zcode/package.nix | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5c17b66eb4a4..df0cc67908a5 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22563,6 +22563,12 @@
+     githubId = 13556996;
+     name = "permahorse";
+   };
++  perryh = {
++    email = "perry.huang@gmail.com";
++    github = "perryh";
++    githubId = 997236;
++    name = "Perry Huang";
++  };
+   perstark = {
+     email = "perstark.se@gmail.com";
+     github = "perstarkse";
 diff --git a/pkgs/by-name/zc/zcode/package.nix b/pkgs/by-name/zc/zcode/package.nix
-new file mode 100644
-index 000000000000..995827df2925
---- /dev/null
+index 995827df2925..05c06e16e984 100644
+--- a/pkgs/by-name/zc/zcode/package.nix
 +++ b/pkgs/by-name/zc/zcode/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  appimageTools,
-+  fetchurl,
-+}:
-+
-+let
-+  pname = "zcode";
-+  version = "3.11.2";
-+
-+  arch = if stdenv.hostPlatform.isAarch64 then "arm64" else "x64";
-+
-+  src = fetchurl {
-+    url = "https://cdn-zcode.z.ai/zcode/electron/releases/${version}/linux-${arch}/ZCode-${version}-linux-${arch}.AppImage";
-+    hash =
-+      if stdenv.hostPlatform.isAarch64
-+      then "sha512-GdiCqfNajvQbiWtMIAJoI17f2GEOpsfWcFU0OZ/BpE8ql2in1TA71RN0l8KIglqIlQHQtKyEpTZ7H927MvSapQ=="
-+      else "sha512-XKRHuVwrelpCtJADnH4TlUuU2HBhDTRjDUbR+8/lYAFmovEjqMXWiZ6GdxC3I21+IveW9WpknR2vwANkh/1IHg==";
-+  };
-+
-+  appimageContents = appimageTools.extract {
-+    inherit pname version src;
-+  };
-+in
-+appimageTools.wrapAppImage {
-+  inherit pname version;
-+  src = appimageContents;
-+
-+  extraInstallCommands = ''
-+    install -Dm444 ${appimageContents}/${pname}.desktop -t $out/share/applications
-+    cp -r ${appimageContents}/usr/share/icons $out/share
-+    # Point the desktop entry at the wrapped binary and keep upstream's
-+    # --no-sandbox launch (matches the shipped AppRun invocation).
-+    substituteInPlace $out/share/applications/${pname}.desktop \
-+      --replace-fail 'Exec=AppRun --no-sandbox %U' "Exec=$out/bin/${pname} --no-sandbox %U"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Agentic, multi-agent vibe-coding desktop app by Z.AI (official harness for GLM-5)";
-+    longDescription = ''
-+      ZCode is Z.AI's next-generation "vibe coding" desktop app for complex,
-+      multi-agent development goals. It is the official harness for the GLM
-+      family of coding models and supports running and controlling multiple
-+      agents from anywhere.
-+    '';
-+    homepage = "https://zcode.z.ai";
-+    downloadPage = "https://zcode.z.ai/en";
-+    changelog = "https://zcode.z.ai/en/changelog";
-+    license = licenses.unfree;
-+    sourceProvenance = [ sourceTypes.binaryNativeCode ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    maintainers = [ ];
-+    mainProgram = pname;
-+  };
-+}
+@@ -50,7 +50,7 @@ appimageTools.wrapAppImage {
+     license = licenses.unfree;
+     sourceProvenance = [ sourceTypes.binaryNativeCode ];
+     platforms = [ "x86_64-linux" "aarch64-linux" ];
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ perryh ];
+     mainProgram = pname;
+   };
+ }
