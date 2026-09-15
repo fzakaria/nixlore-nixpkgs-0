@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stackit-cli: 0.72.0 -> 0.73.0
-Date: Tue, 15 Sep 2026 11:34:36 +0000
-Message-ID: <563225.merged.1789472076@nixpkgs.nixlore.dev>
-In-Reply-To: <563225@nixpkgs.nixlore.dev>
-References: <563225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [staging-26.05] libmicrohttpd: 1.0.2 -> 1.0.10
+Date: Tue, 15 Sep 2026 11:35:26 +0000
+Message-ID: <563547.r5209424154@nixpkgs.nixlore.dev>
+In-Reply-To: <563547@nixpkgs.nixlore.dev>
+References: <563547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563225
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563547#pullrequestreview-5209424154
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fa4f1260c92c7fdd2621b00ba9a99d8952d5a27.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
