@@ -1,20 +1,15 @@
-From: "CameronCandau" <CameronCandau@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
-Date: Tue, 15 Sep 2026 04:35:06 +0000
-Message-ID: <557198.c5674790708@nixpkgs.nixlore.dev>
-In-Reply-To: <557198@nixpkgs.nixlore.dev>
-References: <557198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ndpi: 5.0 -> 6.0
+Date: Tue, 15 Sep 2026 07:51:39 +0000
+Message-ID: <557378.c5676712328@nixpkgs.nixlore.dev>
+In-Reply-To: <557378@nixpkgs.nixlore.dev>
+References: <557378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#issuecomment-5674790708
-X-GitHub-Login: CameronCandau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557378#issuecomment-5676712328
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @linusemr618, I'm closing my https://github.com/NixOS/nixpkgs/pull/530138 in favor of yours. This seems simpler, and I've learned some new things by reading through it. :)
-
-I tested `auth login` and some basic usage on x86_64, so looks good to me.
-
-I'd be interested in helping maintain for future bumps, if that would be helpful at all.
-Cheers!
+Some of the dissectors are now under a different license https://www.ntop.org/announcing-ndpi-dual-license-change/
