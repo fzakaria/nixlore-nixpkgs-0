@@ -1,15 +1,15 @@
-From: "DmitrySkibitsky" <DmitrySkibitsky@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifast: rename from fastpotify, 0.7.1 -> 0.8.0
-Date: Tue, 15 Sep 2026 08:34:16 +0000
-Message-ID: <563503.closed.1789461256@nixpkgs.nixlore.dev>
-In-Reply-To: <563503@nixpkgs.nixlore.dev>
-References: <563503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ty: 0.0.80 -> 0.0.81
+Date: Tue, 15 Sep 2026 08:34:39 +0000
+Message-ID: <563432.merged.1789461279@nixpkgs.nixlore.dev>
+In-Reply-To: <563432@nixpkgs.nixlore.dev>
+References: <563432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563503
-X-GitHub-Login: DmitrySkibitsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563432
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging-nixos as 167d2d445273bdf5c7f150f873900d9fd8a3972a.
