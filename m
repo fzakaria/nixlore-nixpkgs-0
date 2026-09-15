@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darling: re init at unstable-2026-06-09
-Date: Tue, 15 Sep 2026 10:06:03 +0000
-Message-ID: <548378.c5678358822@nixpkgs.nixlore.dev>
-In-Reply-To: <548378@nixpkgs.nixlore.dev>
-References: <548378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] culmus-fancy: init at 0.0.20240129.1
+Date: Tue, 15 Sep 2026 16:42:30 +0000
+Message-ID: <552619.rc4018010147@nixpkgs.nixlore.dev>
+In-Reply-To: <552619.patch.f14be098a3e7@nixpkgs.nixlore.dev>
+References: <552619@nixpkgs.nixlore.dev> <552619.patch.f14be098a3e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548378#issuecomment-5678358822
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552619#discussion_r4018010147
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/cu/culmus-fancy/package.nix b/pkgs/by-name/cu/culmus-fancy/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  pname = "culmus-fancy";
+> +  version = "0.0.20240129.1";
+> +
+> +  # Each font is maintained independently from the main Culmus project
+> +  # and the main website <https://culmus.sourceforge.io/fancy/>
+> +  # doesn't provide versioned links. Downloading directly from
+> +  # upstream would break builds on update.
+> +  # We rely on the Debian package for consistent versioning.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7571
+We could use web.archive.org here, too. Please condense the comment to at most 2 lines.
