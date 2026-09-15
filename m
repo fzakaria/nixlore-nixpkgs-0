@@ -1,19 +1,47 @@
-From: "notaclementine" <notaclementine@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plezy: 2.19.1 -> 2.20.0; clean up
-Date: Tue, 15 Sep 2026 14:02:12 +0000
-Message-ID: <563575.c5681481915@nixpkgs.nixlore.dev>
-In-Reply-To: <563575@nixpkgs.nixlore.dev>
-References: <563575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] haskellPackages.proto3-suite: fix build
+Date: Tue, 15 Sep 2026 14:04:46 +0000
+Message-ID: <563594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563575#issuecomment-5681481915
-X-GitHub-Login: notaclementine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563594
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @eConnah hey, seems that upstream adopted the aarch64-linux fixes [edde746/plezy@008528d](https://github.com/edde746/plezy/commit/008528d173af14d81effa20da790242316bf081d) Could you please try if you still have the issue?
+~This does *not* fix the build of proto3-suite itself, which needs source changes to build with swagger 2.9~
 
-it seems to be mostly fixed but the headers in settings are still invisible, all other text is visible though so up to u if you want to keep the patch.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-https://github.com/user-attachments/assets/16d85225-3cf9-47a0-9d19-019a98b0c113
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563594
+base-commit: c84a36caab376227f390d6636e43479429e50d19
