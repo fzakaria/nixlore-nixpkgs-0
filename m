@@ -1,163 +1,85 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.pydantic-monty_1: init at 1.4.0
-Date: Tue, 15 Sep 2026 07:14:56 +0000
-Message-ID: <563493.patch.de3f3e4cd5f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.openapi-pydantic: 0.5.1 -> 0.6.0
+Date: Tue, 15 Sep 2026 07:14:57 +0000
+Message-ID: <563493.patch.cfb961e139cf@nixpkgs.nixlore.dev>
 In-Reply-To: <563493@nixpkgs.nixlore.dev>
 References: <563493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/de3f3e4cd5f86d9339fd5d1fff3db97d4181bbcf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563493/commits/cfb961e139cf54b5edc57228b6c80bd2338674bc
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fastmcp 4 requires `pydantic-monty>=1.1,<2`, while fastmcp 3 and ha-mcp pin
-`pydantic-monty==0.0.x`, so both majors have to coexist.
+Diff: https://github.com/mike-oakley/openapi-pydantic/compare/v0.5.1...v0.6.0
+
+Changelog: https://github.com/mike-oakley/openapi-pydantic/releases/tag/v0.6.0
 
 Assisted-by: Claude Code (claude-opus-5-5)
 ---
- .../python-modules/pydantic-monty/1.nix       | 120 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 122 insertions(+)
- create mode 100644 pkgs/development/python-modules/pydantic-monty/1.nix
+ .../openapi-pydantic/default.nix              | 29 ++++++++++++++-----
+ 1 file changed, 22 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydantic-monty/1.nix b/pkgs/development/python-modules/pydantic-monty/1.nix
-new file mode 100644
-index 000000000000..2a9549712702
---- /dev/null
-+++ b/pkgs/development/python-modules/pydantic-monty/1.nix
-@@ -0,0 +1,120 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/openapi-pydantic/default.nix b/pkgs/development/python-modules/openapi-pydantic/default.nix
+index da4053638982..904981174eff 100644
+--- a/pkgs/development/python-modules/openapi-pydantic/default.nix
++++ b/pkgs/development/python-modules/openapi-pydantic/default.nix
+@@ -2,24 +2,33 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++
++  # build-system
++  hatchling,
++
++  # dependencies
+   pydantic,
++
++  # tests
++  openapi-spec-validator,
 +  pytestCheckHook,
-+  rustPlatform,
-+
-+  anyio,
-+  dirty-equals,
-+  inline-snapshot,
-+  opentelemetry-api,
-+  opentelemetry-sdk,
-+  pytest-examples,
-+  pytest-pretty,
-+  typing-extensions,
-+  websockets,
-+}:
-+
+ }:
+ 
+-buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-+  # Since 0.0.20 the bindings ship as `pydantic-monty-client`; `pydantic-monty`
-+  # itself is only a metapackage pairing them with `pydantic-monty-runtime`,
-+  # whose `monty` binary `postInstall` puts in `$out/bin` below
-+  pname = "pydantic-monty-client";
-+  version = "1.4.0";
-+  pyproject = true;
-+
+   pname = "openapi-pydantic";
+-  version = "0.5.1";
++  version = "0.6.0";
+   pyproject = true;
 +  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pydantic";
-+    repo = "monty";
-+    tag = finalAttrs.version;
-+    hash = "sha256-3hFOGH3tu5u4ZueHcLVV2O2GWVMnSvtgSEx+hSJ4CFw=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname src version;
-+    hash = "sha256-ZoGbNig6/YzHHBZCPnzmQSzOyCvXsY2B8RRgvZ/lffM=";
-+  };
-+
-+  dependencies = [ typing-extensions ];
-+
-+  optional-dependencies = {
-+    opentelemetry = [ opentelemetry-api ];
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  maturinBuildFlags = [
-+    "-m"
-+    "crates/monty-python/Cargo.toml"
-+  ];
-+
-+  # The bindings spawn `monty subprocess` workers, and upstream ships that
-+  # binary in a separate `pydantic-monty-runtime` wheel that the `pydantic-monty`
-+  # metapackage pulls in: https://github.com/pydantic/monty/tree/main/crates/monty-runtime
-+  postBuild = ''
-+    cargo build --release --offline -p monty-runtime
-+  '';
-+
-+  postInstall = ''
-+    install -Dm755 target/release/monty -t $out/bin
-+  '';
-+
-+  pytestFlags = [
-+    "--config-file"
-+    "crates/monty-python/pyproject.toml"
-+    "-Wignore::pytest.PytestRemovedIn10Warning"
-+  ];
-+
-+  # The tests resolve the worker binary the same way the bindings do at runtime
-+  preCheck = ''
-+    export MONTY_BIN=$out/bin/monty
-+  '';
-+
-+  # `scripts/test_fixtures.py` is a helper for the Rust datatest harness, not a
-+  # test module, and importing it swaps `os.environ` for a stub that pytest
-+  # cannot write `PYTEST_CURRENT_TEST` to
-+  enabledTestPaths = [
-+    "crates/monty-python/tests"
-+  ];
-+
-+  disabledTests = [
-+    # Lints the README snippets with whichever ruff is packaged, which is
-+    # stricter than the one upstream pins
-+    "test_readme_examples"
-+
-+    # These tests fails because they expect to have multiple cores
-+    # to produce a predicted speedup measurement, which we cannot
-+    # achieve in the sandbox.
-+    "test_parallel_exec"
-+  ];
-+
+ 
+   src = fetchFromGitHub {
+     owner = "mike-oakley";
+     repo = "openapi-pydantic";
+-    rev = "v${version}";
+-    hash = "sha256-SMAjzHGuu+QVWe/y8jQ4UWJI9f+pLR2BxgjvE6vOT0Q=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-8vjZ2Sy5LY3h5PacLyUIga/xorGM27WmWxAHI6i7wUs=";
+   };
+ 
+   build-system = [
+-    poetry-core
++    hatchling
+   ];
+ 
+   dependencies = [
+@@ -30,10 +39,16 @@ buildPythonPackage rec {
+     "openapi_pydantic"
+   ];
+ 
 +  nativeCheckInputs = [
-+    anyio
-+    dirty-equals
-+    inline-snapshot
-+    opentelemetry-sdk
-+    pytest-examples
-+    pytest-pretty
++    openapi-spec-validator
 +    pytestCheckHook
-+    websockets
-+  ]
-+  ++ lib.concatAttrValues finalAttrs.passthru.optional-dependencies;
++  ];
 +
-+  pythonImportsCheck = [ "pydantic_monty" ];
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "Minimal, secure Python interpreter written in Rust for use by AI";
-+    homepage = "https://github.com/pydantic/monty";
-+    changelog = "https://github.com/pydantic/monty/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ squat ];
-+  };
+   meta = {
+     description = "Pydantic OpenAPI schema implementation";
+     homepage = "https://github.com/mike-oakley/openapi-pydantic";
++    changelog = "https://github.com/mike-oakley/openapi-pydantic/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ taha-yassine ];
+   };
+-}
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b60593afb9bf..aae2acb7dda8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14919,6 +14919,8 @@ self: super: with self; {
- 
-   pydantic-monty = callPackage ../development/python-modules/pydantic-monty { };
- 
-+  pydantic-monty_1 = callPackage ../development/python-modules/pydantic-monty/1.nix { };
-+
-   pydantic-scim = callPackage ../development/python-modules/pydantic-scim { };
- 
-   pydantic-settings = callPackage ../development/python-modules/pydantic-settings { };
