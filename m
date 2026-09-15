@@ -1,27 +1,30 @@
-From: "ricardomaps" <ricardomaps@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twin: init at 1.0.0
-Date: Tue, 15 Sep 2026 18:25:34 +0000
-Message-ID: <563411.rc4018879601@nixpkgs.nixlore.dev>
-In-Reply-To: <563411.rc4012950917@nixpkgs.nixlore.dev>
-References: <563411@nixpkgs.nixlore.dev> <563411.rc4012950917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubo: 0.43.0 -> 0.43.1
+Date: Tue, 15 Sep 2026 18:25:42 +0000
+Message-ID: <563412.c5685763830@nixpkgs.nixlore.dev>
+In-Reply-To: <563412@nixpkgs.nixlore.dev>
+References: <563412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563411#discussion_r4018879601
-X-GitHub-Login: ricardomaps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563412#issuecomment-5685763830
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twin/package.nix b/pkgs/by-name/tw/twin/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "Text mode window environment";
-> +    homepage = "https://github.com/cosmos72/twin";
-> +    changelog = "https://github.com/cosmos72/twin/blob/${finalAttrs.src.rev}/Changelog.txt";
-> +    license = with lib.licenses; [
-> +      gpl2Only
-> +      lgpl2Only
+@Luflosi wants to merge this PR.
 
-I am honestly not sure, the COPYING has a GPL license and the COPYING.LIB has a very old (still named Library GPL) LGPL license. Looking at the files individually, some declare LGPL and others GPL. Should it be an AND?  I think I will also split the outputs
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Luflosi is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Luflosi is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
