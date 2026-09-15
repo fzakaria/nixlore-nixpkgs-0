@@ -1,85 +1,24 @@
-From: "Hong Jiarong" <hongjr03@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rime-frost: init at 1.0.4
-Date: Tue, 15 Sep 2026 06:13:06 +0000
-Message-ID: <563449.patch.bac1405d8325@nixpkgs.nixlore.dev>
-In-Reply-To: <563449@nixpkgs.nixlore.dev>
-References: <563449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/hardware.printers: add ensureClasses option
+Date: Tue, 15 Sep 2026 06:13:30 +0000
+Message-ID: <563450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563449/commits/bac1405d83255a7f4da5ed382497d603b9987673
-X-GitHub-Login: hongjr03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563450
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rime-Frost (白霜拼音) is a simplified Chinese Rime schema based on
-rime-ice, with dictionaries retrained from a large high-quality corpus.
----
- pkgs/by-name/ri/rime-frost/package.nix | 58 ++++++++++++++++++++++++++
- 1 file changed, 58 insertions(+)
- create mode 100644 pkgs/by-name/ri/rime-frost/package.nix
+Bot-based backport to `release-26.05`, triggered by a label in #524127.
 
-diff --git a/pkgs/by-name/ri/rime-frost/package.nix b/pkgs/by-name/ri/rime-frost/package.nix
-new file mode 100644
-index 000000000000..e9f40e06581b
---- /dev/null
-+++ b/pkgs/by-name/ri/rime-frost/package.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  gitUpdater,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "rime-frost";
-+  version = "1.0.4";
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "gaboolic";
-+    repo = "rime-frost";
-+    tag = finalAttrs.version;
-+    hash = "sha256-1yxbLuVcCqgHGS14AecbVL7AQFGC/wbFO7US3Onz/R0=";
-+  };
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    rm -rf others README.md .git*
-+
-+    mv default.yaml rime_frost_suggestion.yaml
-+
-+    mkdir -p $out/share
-+    cp -r . $out/share/rime-data
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = gitUpdater { ignoredVersions = "nightly"; };
-+
-+  meta = {
-+    description = "Simplified Chinese Rime schema with retrained word frequencies";
-+    longDescription = ''
-+      Rime-Frost (白霜拼音) is a simplified Chinese Rime schema based on
-+      rime-ice. Upstream rebuilt the dictionaries from a large high-quality
-+      corpus so word frequencies are cleaner than stock rime-ice.
-+      Full Pinyin and popular Double Pinyin layouts are included.
-+
-+      To enable the upstream `default.yaml`
-+      (provided as `rime_frost_suggestion.yaml`),
-+      add the following to your `default.custom.yaml`:
-+
-+      ```yaml
-+      patch:
-+        __include: rime_frost_suggestion:/
-+      ```
-+    '';
-+    homepage = "https://github.com/gaboolic/rime-frost";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ hongjr03 ];
-+  };
-+})
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563450
+base-commit: a5d670902c7437713f3c8a22d7aa67653795dbba
