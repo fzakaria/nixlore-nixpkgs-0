@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wealthfolio-server: 3.7.0 -> 3.8.0
-Date: Tue, 15 Sep 2026 20:55:50 +0000
-Message-ID: <563701.patch.a34147b364e1@nixpkgs.nixlore.dev>
-In-Reply-To: <563701@nixpkgs.nixlore.dev>
-References: <563701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: update aarch64-darwin DL link from http to https
+Date: Tue, 15 Sep 2026 20:55:59 +0000
+Message-ID: <563670.merged.1789505759@nixpkgs.nixlore.dev>
+In-Reply-To: <563670@nixpkgs.nixlore.dev>
+References: <563670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563701/commits/a34147b364e176b232bbf912c677c245ff8029d9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563670
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/wealthfolio-server/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/we/wealthfolio-server/package.nix b/pkgs/by-name/we/wealthfolio-server/package.nix
-index 919513cfb6d6..406c0cc7f896 100644
---- a/pkgs/by-name/we/wealthfolio-server/package.nix
-+++ b/pkgs/by-name/we/wealthfolio-server/package.nix
-@@ -54,18 +54,18 @@ rustPlatform.buildRustPackage (
-     __structuredAttrs = true;
- 
-     pname = "wealthfolio-server";
--    version = "3.7.0";
-+    version = "3.8.0";
- 
-     src = fetchFromGitHub {
-       owner = "wealthfolio";
-       repo = "wealthfolio";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-GsI2TrPXEiHKUnUxNNmYf2EveWlg5PJBGh5TYILK0yc=";
-+      hash = "sha256-5CqLHnwBzqA+yf/sQM2ie3xuO+5aM5EDA0bhZ6r1VIM=";
-     };
- 
-     cargoRoot = ".";
-     buildAndTestSubdir = "apps/server";
--    cargoHash = "sha256-vnmhaAoF3O5N+y3HpYZz+2j/WU1HAA5uyKtxLCJBqA4=";
-+    cargoHash = "sha256-PFMmpQhQubMzomvLWMJZrriH9emwEzO/rTFCovzFt6w=";
- 
-     nativeBuildInputs = [ makeWrapper ];
- 
+Merged into master as e583679a3ceb353a4014dc47b4c0f4d7e9b9ea75.
