@@ -1,174 +1,51 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] beamPackages.mixRelease: extract mixEscriptSetupHook
+Subject: [PATCH 1/1] ty: 0.0.80 -> 0.0.81
 Date: Tue, 15 Sep 2026 04:38:59 +0000
-Message-ID: <563431.patch.44323b5dcd21@nixpkgs.nixlore.dev>
-In-Reply-To: <563431@nixpkgs.nixlore.dev>
-References: <563431@nixpkgs.nixlore.dev>
+Message-ID: <563432.patch.c6c86bc48b60@nixpkgs.nixlore.dev>
+In-Reply-To: <563432@nixpkgs.nixlore.dev>
+References: <563432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563431/commits/44323b5dcd219511ea969b1d483afb0be9503c48
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563432/commits/c6c86bc48b60e5639e59018eaf217f6764f7d534
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-By: Claude Opus 5 (1M context) <noreply@anthropic.com>
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.81
+Diff: https://github.com/astral-sh/ty/compare/0.0.80...0.0.81
 ---
- pkgs/development/beam-modules/default.nix     |  3 +-
- .../beam-modules/hooks/default.nix            | 11 ++++--
- .../hooks/mix-escript-setup-hook.sh           | 28 +++++++++++++++
- pkgs/development/beam-modules/mix-release.nix | 36 ++++++-------------
- 4 files changed, 48 insertions(+), 30 deletions(-)
- create mode 100644 pkgs/development/beam-modules/hooks/mix-escript-setup-hook.sh
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/default.nix b/pkgs/development/beam-modules/default.nix
-index ac2536a46c92..675521d216d7 100644
---- a/pkgs/development/beam-modules/default.nix
-+++ b/pkgs/development/beam-modules/default.nix
-@@ -82,9 +82,10 @@ makeScopeWithSplicing' {
-       inherit (pkgs.callPackages ./hooks { })
-         beamCopySourceHook
-         beamModuleInstallHook
-+        mixAppConfigPatchHook
-         mixBuildDirHook
-         mixCompileHook
--        mixAppConfigPatchHook
-+        mixEscriptSetupHook
-         rebar3CompileHook
-         rebarDevendorPatchHook
-         ;
-diff --git a/pkgs/development/beam-modules/hooks/default.nix b/pkgs/development/beam-modules/hooks/default.nix
-index cb567537f628..4b87953ab1f4 100644
---- a/pkgs/development/beam-modules/hooks/default.nix
-+++ b/pkgs/development/beam-modules/hooks/default.nix
-@@ -13,6 +13,11 @@
-     meta.license = lib.licenses.mit;
-   } ./beam-module-install-hook.sh;
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 9d6c632bcdfd..51be66815373 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -17,7 +17,7 @@
  
-+  mixAppConfigPatchHook = makeSetupHook {
-+    name = "mix-config-patch-hook.sh";
-+    meta.license = lib.licenses.mit;
-+  } ./mix-app-config-patch-hook.sh;
-+
-   mixBuildDirHook = makeSetupHook {
-     name = "mix-configure-hook.sh";
-     meta.license = lib.licenses.mit;
-@@ -23,10 +28,10 @@
-     meta.license = lib.licenses.mit;
-   } ./mix-compile-hook.sh;
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.80";
++  version = "0.0.81";
+   __structuredAttrs = true;
  
--  mixAppConfigPatchHook = makeSetupHook {
--    name = "mix-config-patch-hook.sh";
-+  mixEscriptSetupHook = makeSetupHook {
-+    name = "mix-escript-setup-hook.sh";
-     meta.license = lib.licenses.mit;
--  } ./mix-app-config-patch-hook.sh;
-+  } ./mix-escript-setup-hook.sh;
+   src = fetchFromGitHub {
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-Fr806UFsB9zLUsqjSeg31x2Gs5sl1G3QNLSLuolb0HI=";
++    hash = "sha256-5jTSF3Fb/mwelgeSlSoYRynII20TuF77DER1WeO38sQ=";
+   };
  
-   rebar3CompileHook = makeSetupHook {
-     name = "rebar3-compile-hook.sh";
-diff --git a/pkgs/development/beam-modules/hooks/mix-escript-setup-hook.sh b/pkgs/development/beam-modules/hooks/mix-escript-setup-hook.sh
-new file mode 100644
-index 000000000000..87f93718ec97
---- /dev/null
-+++ b/pkgs/development/beam-modules/hooks/mix-escript-setup-hook.sh
-@@ -0,0 +1,28 @@
-+# shellcheck shell=bash
-+
-+mixEscriptBuild() {
-+  echo "Executing mixEscriptBuild"
-+
-+  mix escript.build --no-deps-check
-+
-+  echo "Finished mixEscriptBuild"
-+}
-+
-+mixEscriptInstall() {
-+  echo "Executing mixEscriptInstall"
-+
-+  runHook preInstall
-+
-+  mkdir -p "$out/bin"
-+  cp "$escriptBinName" "$out/bin"
-+
-+  runHook postInstall
-+
-+  echo "Finished mixEscriptInstall"
-+}
-+
-+postBuildHooks+=(mixEscriptBuild)
-+
-+if [ -z "${dontMixEscriptInstall-}" ] && [ -z "${installPhase-}" ]; then
-+  installPhase=mixEscriptInstall
-+fi
-diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-index fcb383936249..60505f060993 100644
---- a/pkgs/development/beam-modules/mix-release.nix
-+++ b/pkgs/development/beam-modules/mix-release.nix
-@@ -17,6 +17,7 @@
-   gnugrep,
-   gawk,
-   mixBuildDirHook,
-+  mixEscriptSetupHook,
- }@inputs:
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
- lib.extendMkDerivation {
-@@ -106,20 +107,17 @@ lib.extendMkDerivation {
-             erlang
-             elixir
-             hex
-+
-+            bbe
-+            findutils
-             git
-+            makeWrapper
-+            ripgrep
-+
-             mixBuildDirHook
-           ]
--        ++
--          # Mix deps
--          (builtins.attrValues mixNixDeps)
--        ++
--          # other compile-time deps
--          [
--            findutils
--            ripgrep
--            bbe
--            makeWrapper
--          ];
-+        ++ lib.optionals (escriptBinName != null) [ mixEscriptSetupHook ]
-+        ++ (builtins.attrValues mixNixDeps);
+   cargoBuildFlags = [ "--package=ty" ];
  
-       buildInputs = [
-         bashNonInteractive
-@@ -216,10 +214,6 @@ lib.extendMkDerivation {
+-  cargoHash = "sha256-pPILCWR81PQQrpq6PyFs4z8tQBHhg+WAqthAsfLbMIo=";
++  cargoHash = "sha256-EPVKH8i9fNk9dqEMW/ToN70TqvmzTX6zdgLkWtBf4bA=";
  
-           mix compile --no-deps-check ${lib.concatStringsSep " " compileFlags}
- 
--          ${lib.optionalString (escriptBinName != null) ''
--            mix escript.build --no-deps-check
--          ''}
--
-           runHook postBuild
-         '';
- 
-@@ -227,17 +221,7 @@ lib.extendMkDerivation {
-         attrs.installPhase or ''
-           runHook preInstall
- 
--          ${
--            if (escriptBinName != null) then
--              ''
--                mkdir -p $out/bin
--                cp ${escriptBinName} $out/bin
--              ''
--            else
--              ''
--                mix release ${mixReleaseName} --no-deps-check --path "$out"
--              ''
--          }
-+          mix release ${mixReleaseName} --no-deps-check --path "$out"
- 
-           runHook postInstall
-         '';
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
