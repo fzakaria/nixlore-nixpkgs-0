@@ -1,72 +1,38 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openiscsi: 2.1.12 -> 2.1.13
-Date: Tue, 15 Sep 2026 14:58:08 +0000
-Message-ID: <561403.r5211744795@nixpkgs.nixlore.dev>
-In-Reply-To: <561403@nixpkgs.nixlore.dev>
-References: <561403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libnice: 0.1.23 -> 0.1.24
+Date: Tue, 15 Sep 2026 15:06:11 +0000
+Message-ID: <561344.r5211838479@nixpkgs.nixlore.dev>
+In-Reply-To: <561344@nixpkgs.nixlore.dev>
+References: <561344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561403#pullrequestreview-5211744795
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561344#pullrequestreview-5211838479
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good.
+Ty! Out of curiosity, i did try running the tests on `aarch64-darwin` (with allowed local networking), which expectedly broke:
 
-## `nixpkgs-review` result
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Summary of Failures:
 
-Command: `nixpkgs-review pr 561403 --additional-package openiscsi.tests`
-Commit: `f2b7f7c327dada2940f9306f31fec0893b9a28dd`
+ 3/42 libnice:test-bind                     FAIL            0.24s   killed by signal 6 SIGABRT
+ 9/42 libnice:test-bsd                      FAIL            0.26s   killed by signal 6 SIGABRT
+11/42 libnice:test-address                  FAIL            0.22s   killed by signal 6 SIGABRT
+24/42 libnice:test-fullmode-with-stun       FAIL           31.21s   exit status 1
+42/42 libnice:test-gstreamer                FAIL           90.57s   exit status 3
 
----
-### `x86_64-linux`
+Ok:                37  
+Fail:              5
+```
 
-  ✅ 1 test built:
+Full log (will be auto-deleted in a week or so): https://termbin.com/xq9j
 
-- openiscsi.tests.iscsi-root
+Also built aarch64 and x86_64 linux successfully.
+I started a build on musl, but that'll take a good while, so i'll not wait for that. Should it turn out tests are broken on that, we may need a follow-up, we'll see
 
-  ✅ 36 packages built:
-
-- appvm
-- kraft
-- libguestfs (python314Packages.guestfs)
-- collectd
-- libvirt
-- libvirt-dbus
-- libvirt-glib
-- gnome-boxes
-- libvmi
-- minikube
-- ocamlPackages.ocaml_libvirt (ocamlPackages_latest.ocaml_libvirt)
-- field-monitor
-- ocamlPackages.oxenstored (ocamlPackages_latest.oxenstored)
-- openiscsi
-- mgmt
-- perlPackages.SysVirt (perl5Packages.SysVirt)
-- podman-bootc
-- prometheus-libvirt-exporter
-- python313Packages.libvirt-python
-- python313Packages.xen
-- python313Packages.guestfs
-- xen (python314Packages.xen)
-- python314Packages.libvirt-python
-- rubyPackages.ruby-libvirt (rubyPackages_3_4.ruby-libvirt)
-- rubyPackages_3_3.ruby-libvirt
-- rubyPackages_4_0.ruby-libvirt
-- qemu_xen
-- virt-manager
-- virt-top
-- librenms
-- virt-viewer
-- virtnbdbackup
-- xen-guest-agent
-- virt-v2v
-- vagrant
-- diffoscope
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
