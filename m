@@ -1,24 +1,24 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libmicrohttpd: 1.0.6 -> 1.0.10
-Date: Tue, 15 Sep 2026 10:50:58 +0000
-Message-ID: <554471.c5678972001@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 10:52:44 +0000
+Message-ID: <554471.c5678992212@nixpkgs.nixlore.dev>
 In-Reply-To: <554471@nixpkgs.nixlore.dev>
 References: <554471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554471#issuecomment-5678972001
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554471#issuecomment-5678992212
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From release notes:
+Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin staging-26.05
+git worktree add -d .worktree/backport-554471-to-staging-26.05 origin/staging-26.05
+cd .worktree/backport-554471-to-staging-26.05
+git switch --create backport-554471-to-staging-26.05
+git cherry-pick -x 5f16fc985c621df34e30cee1c56aee1f06a2b550
 ```
-Released GNU libmicrohttpd 1.0.9.
-    This is a bugfix release, fixing minor vulnerabilities [...]
-Released GNU libmicrohttpd 1.0.8.
-    This is a bugfix release, fixing minor security vulnerabilities [...]
-Released GNU libmicrohttpd 1.0.7.
-    This is a bugfix release, fixing modest security vulnerabilities [...]
-```
-Reading commit messages, upstream changed their fuzz harness and started reaping some rewards. No CVEs assigned as far as i can tell, but this is still security-relevant. Adding security and backport tags because of that.
