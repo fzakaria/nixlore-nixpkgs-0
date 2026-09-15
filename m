@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] emacs-macport: patch CVE-2024-53920
-Date: Tue, 15 Sep 2026 17:28:55 +0000
-Message-ID: <563641.merged.1789493335@nixpkgs.nixlore.dev>
-In-Reply-To: <563641@nixpkgs.nixlore.dev>
-References: <563641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux/common-config: don't enable DAMON_STAT by default
+Date: Tue, 15 Sep 2026 17:30:31 +0000
+Message-ID: <563643.r5213567531@nixpkgs.nixlore.dev>
+In-Reply-To: <563643@nixpkgs.nixlore.dev>
+References: <563643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563641
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563643#pullrequestreview-5213567531
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as ab41181d639c91d6d8a8c1f6f51dd2d1cd51d7b8.
+The PR's base branch is set to `master`, but this PR causes 1316 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
