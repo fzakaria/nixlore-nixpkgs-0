@@ -1,43 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abtop: 0.5.3 -> 0.5.5
-Date: Tue, 15 Sep 2026 10:28:19 +0000
-Message-ID: <563534.patch.08f581902fa2@nixpkgs.nixlore.dev>
-In-Reply-To: <563534@nixpkgs.nixlore.dev>
-References: <563534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mailpit: 1.31.0 -> 1.31.1
+Date: Tue, 15 Sep 2026 10:28:54 +0000
+Message-ID: <563535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563534/commits/08f581902fa29910bf99bb63cd0c78e3f20c8efa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563535
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ab/abtop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #563087.
 
-diff --git a/pkgs/by-name/ab/abtop/package.nix b/pkgs/by-name/ab/abtop/package.nix
-index 9d4b703b9b6a..b70ecf3360f2 100644
---- a/pkgs/by-name/ab/abtop/package.nix
-+++ b/pkgs/by-name/ab/abtop/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "abtop";
--  version = "0.5.3";
-+  version = "0.5.5";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "graykode";
-     repo = "abtop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LvN+q7JwmvtbroocoRBEug/J5OZTXwHEPAiaRkj16lM=";
-+    hash = "sha256-8dBAdaZ6SkSSktmk/KejnTJDikEQj1jBQ2LoiK54Pzk=";
-   };
- 
--  cargoHash = "sha256-o5ZHURx+OAQkd7S0TzkLQG5ZsR5HMaqfl8sp639axbg=";
-+  cargoHash = "sha256-EGx/k79B5ceC8/EFfVH9HtZUedkRNsV74vdyAPxh8ro=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563535
+base-commit: b67c7a60c3732edd4b947a7df8af06215851a614
