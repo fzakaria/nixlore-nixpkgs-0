@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/printers: collect provisioning into CUPS' `ExecStartPost`
-Date: Tue, 15 Sep 2026 06:17:12 +0000
-Message-ID: <558981.rc4012534620@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 06:18:40 +0000
+Message-ID: <558981.rc4012547151@nixpkgs.nixlore.dev>
 In-Reply-To: <558981.patch.85e3dd1d485a@nixpkgs.nixlore.dev>
 References: <558981@nixpkgs.nixlore.dev> <558981.patch.85e3dd1d485a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558981#discussion_r4012534620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558981#discussion_r4012547151
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
 > @@ -360,84 +278,141 @@ in
 > [...]
-> -        serviceConfig = {
-> -          Type = "oneshot";
-> -          RemainAfterExit = true;
-> -        };
-> -        path = with pkgs; [ cups ];
-> -        script =
-> +  config.systemd.services = lib.mkIf config.services.printing.enable {
-> +    cups = {
+> -              (attrMap enableClass)
+> -              concatLines
+> -            ];
+> -          in
+> -          ''
+> -            #### CLASS DEFINITIONS ####
+> -            ${classDefs}
+> +            getPrinters =
 
-```suggestion
-  config = lib.mkIf config.services.printing.enable {
-    systemd.services.cups = {
-```
+Not moving functions like this around would make the PR easier to review.
