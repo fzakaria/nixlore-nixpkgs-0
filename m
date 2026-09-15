@@ -1,18 +1,29 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gambit-unstable: unstable-2023-12-04->4.9.8-unstable-2026-08-15
-Date: Tue, 15 Sep 2026 17:59:47 +0000
-Message-ID: <553149.c5685366948@nixpkgs.nixlore.dev>
-In-Reply-To: <553149@nixpkgs.nixlore.dev>
-References: <553149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libcamera: refactor mesonFlags and other improvements
+Date: Tue, 15 Sep 2026 18:24:59 +0000
+Message-ID: <553394.rc4018874819@nixpkgs.nixlore.dev>
+In-Reply-To: <553394.patch.2cb012041b6a@nixpkgs.nixlore.dev>
+References: <553394@nixpkgs.nixlore.dev> <553394.patch.2cb012041b6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553149#issuecomment-5685366948
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553394#discussion_r4018874819
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds 
-> I'm trying to understand the gerbil bump: AFAIU gerbil is a reverse dependency of gambit? Please split the gerbil bumps to separate commits
+> diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+> @@ -112,36 +117,43 @@ stdenv.mkDerivation rec {
+> [...]
+> -    (lib.mesonEnable "rpi-awb-nn" false)
+> -  ];
+> +  mesonFlags =
+> +    lib.mapAttrsToList lib.mesonEnable {
+> +      v4l2 = true;
+> +      tracing = true;
+> +      pycamera = true;
+> +      qcam = true;
 
-I'm not attached to it at all.  It came from a careless `grep` for references to `gambit`.
+```suggestion
+      qcam = withQcam;
+```
