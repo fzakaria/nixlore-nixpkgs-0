@@ -1,51 +1,36 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "rorosen" <robert.rose@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] [Backport release-26.05] k3s: update all packages
-Date: Tue, 15 Sep 2026 20:38:40 +0000
-Message-ID: <563699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] k3s_1_33: mark as vulnerable due to EOL
+Date: Tue, 15 Sep 2026 20:38:41 +0000
+Message-ID: <563699.patch.dffd1008156c@nixpkgs.nixlore.dev>
+In-Reply-To: <563699@nixpkgs.nixlore.dev>
+References: <563699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563699/commits/dffd1008156cb1adf8919cc49dafdc89b3c57c3e
 X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+EOL on 2026-06-28
 
-Manual backport of https://github.com/NixOS/nixpkgs/pull/558147
-
-@NixOS/k3s
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: Package is removed on unstable
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563699
-base-commit: c1eed3efd6e97f1ed19fa7a5c9ffd6628f2c6e33
+ pkgs/applications/networking/cluster/k3s/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/cluster/k3s/default.nix b/pkgs/applications/networking/cluster/k3s/default.nix
+index fafe11745677..378edac6db29 100644
+--- a/pkgs/applications/networking/cluster/k3s/default.nix
++++ b/pkgs/applications/networking/cluster/k3s/default.nix
+@@ -12,7 +12,9 @@ let
+   extraArgs = removeAttrs args [ "callPackage" ];
+ in
+ {
+-  k3s_1_33 = common (import ./1_33/versions.nix) extraArgs;
++  k3s_1_33 = (common (import ./1_33/versions.nix) extraArgs).overrideAttrs {
++    meta.knownVulnerabilities = [ "k3s_1_33 has reached end-of-life on 2026-06-28" ];
++  };
+ 
+   k3s_1_34 = (common (import ./1_34/versions.nix) extraArgs).overrideAttrs {
+     patches = [ ./go_runc_require.patch ];
