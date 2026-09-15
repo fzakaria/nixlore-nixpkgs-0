@@ -1,15 +1,17 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2026.8.6 -> 2026.9.9
-Date: Tue, 15 Sep 2026 21:43:07 +0000
-Message-ID: <563702.c5688497693@nixpkgs.nixlore.dev>
-In-Reply-To: <563702@nixpkgs.nixlore.dev>
-References: <563702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlit-tui: 1.6.3 -> 1.6.4
+Date: Tue, 15 Sep 2026 21:44:03 +0000
+Message-ID: <563650.r5216071259@nixpkgs.nixlore.dev>
+In-Reply-To: <563650@nixpkgs.nixlore.dev>
+References: <563650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563702#issuecomment-5688497693
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563650#pullrequestreview-5216071259
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/561305
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
