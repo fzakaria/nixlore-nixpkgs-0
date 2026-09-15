@@ -1,13 +1,13 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ntpsec: init at 1.2.5
-Date: Tue, 15 Sep 2026 14:49:40 +0000
-Message-ID: <563253.rc4016941755@nixpkgs.nixlore.dev>
-In-Reply-To: <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
-References: <563253@nixpkgs.nixlore.dev> <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 14:53:00 +0000
+Message-ID: <563253.rc4016977041@nixpkgs.nixlore.dev>
+In-Reply-To: <563253.rc4016941755@nixpkgs.nixlore.dev>
+References: <563253@nixpkgs.nixlore.dev> <563253.rc4016941755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563253#discussion_r4016941755
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563253#discussion_r4016977041
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +    python3.pkgs.wrapPython
 > +    waf.hook
 
-my bad, i think based on the docs and usages thru out nixpkgs, wafHook should be the one to go
+Hi,
 
-```suggestion
-    wafHook
-```
+wafHook is in all-packages both are ok ?
+`wafHook = waf.hook;`
+I think i can keep `waf.hook`
+
+Best Regards
