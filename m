@@ -1,33 +1,32 @@
 From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nginxMainline: 1.31.4 -> 1.31.5
-Date: Tue, 15 Sep 2026 16:16:18 +0000
-Message-ID: <563625.patch.d0723cadfde8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nginxStable: 1.30.4 -> 1.30.5
+Date: Tue, 15 Sep 2026 16:16:19 +0000
+Message-ID: <563625.patch.88f208323018@nixpkgs.nixlore.dev>
 In-Reply-To: <563625@nixpkgs.nixlore.dev>
 References: <563625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563625/commits/d0723cadfde8d5bb14fc552084975f5a2b4aa81e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563625/commits/88f208323018b54e901d4dda81f3f182b9aaa896
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nginx/nginx/releases/tag/release-1.31.5
-https://github.com/nginx/nginx/releases/tag/release-1.31.6
+https://github.com/nginx/nginx/releases/tag/release-1.30.5
 ---
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 58bbfb93e598..71e52d995183 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index 68a9d225a8d7..389192e96cd3 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
 @@ -1,6 +1,6 @@
  { callPackage, ... }@args:
  
  callPackage ./generic.nix args {
--  version = "1.31.5";
--  hash = "sha256-6VFgfVNINmJL02trRacdv7BVI33q43ONprvzJw2tonk=";
-+  version = "1.31.6";
-+  hash = "sha256-l07VKYpeOY4AhwTtXbKE5lX8JwxZZJPbzK2kUkSPyfE=";
+-  version = "1.30.4";
+-  hash = "sha256-QmHckOnkfBxAQSdumqo9SOvi5mT3KOFPqVrmxn1XoIs=";
++  version = "1.30.5";
++  hash = "sha256-bCBWWqIyXLgiFq6AT0pP8YdReQFHWaOBxC3cjhHEkG0=";
  }
