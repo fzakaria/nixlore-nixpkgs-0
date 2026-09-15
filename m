@@ -1,56 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] en-croissant: 0.15.0 -> 0.15.1
-Date: Tue, 15 Sep 2026 07:15:38 +0000
-Message-ID: <563495.patch.3affdd739376@nixpkgs.nixlore.dev>
-In-Reply-To: <563495@nixpkgs.nixlore.dev>
-References: <563495@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] netbox: 4.6.8 -> 4.7.1
+Date: Tue, 15 Sep 2026 07:16:11 +0000
+Message-ID: <563496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563495/commits/3affdd7393766d4bc80727f367652dbd75eba366
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563496
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/en-croissant/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Draft because it depends on #550626.
 
-diff --git a/pkgs/by-name/en/en-croissant/package.nix b/pkgs/by-name/en/en-croissant/package.nix
-index 734b88abc458..19881600152f 100644
---- a/pkgs/by-name/en/en-croissant/package.nix
-+++ b/pkgs/by-name/en/en-croissant/package.nix
-@@ -27,13 +27,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "en-croissant";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "franciscoBSalgueiro";
-     repo = "en-croissant";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xP/u3EABj11bylZKDpvBsuUF6QRmtArQV/pTY+0ANb0=";
-+    hash = "sha256-a+UVorsX3A8/NYjXJM+k2uDvCdySLr88UqzTq7ROJEM=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       ;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-icJ5cU0ZNnYSZl+MPASNmGanc9Vaa61sotza8/G/xs4=";
-+    hash = "sha256-U6iJFtbgQV8VV3tvTP0DMUQWZ5FI+QUGpqpEhQJl40E=";
-   };
- 
-   postPatch = ''
-@@ -58,7 +58,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoRoot = "src-tauri";
- 
--  cargoHash = "sha256-/L3URUdUIVrWHlXgRJfmDfFfOKGz9slDe49iE5nPw5k=";
-+  cargoHash = "sha256-B5LAt2SKGZ8ksQZDvajWfkTKDzFZPCWGqRWvQAJPh/c=";
- 
-   buildAndTestSubdir = finalAttrs.cargoRoot;
- 
+@mweinelt you might be interested in the last 4 commits that I had to implement to fix Django 6.1 compatibility. I think it might be better to have them on your PR.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563496
+base-commit: 02f754064dce1a8c2b4b301f25c43b44fe2bbfd0
