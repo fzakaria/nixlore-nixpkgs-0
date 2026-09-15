@@ -1,27 +1,17 @@
 From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib/cli: add detachArg to toCommandLineGNU
-Date: Mon, 14 Sep 2026 21:38:52 +0000
-Message-ID: <495240.rc4009843014@nixpkgs.nixlore.dev>
-In-Reply-To: <495240.patch.62d29d545757@nixpkgs.nixlore.dev>
-References: <495240@nixpkgs.nixlore.dev> <495240.patch.62d29d545757@nixpkgs.nixlore.dev>
+Date: Tue, 15 Sep 2026 16:17:01 +0000
+Message-ID: <495240.c5683834407@nixpkgs.nixlore.dev>
+In-Reply-To: <495240@nixpkgs.nixlore.dev>
+References: <495240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495240#discussion_r4009843014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495240#issuecomment-5683834407
 X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/cli.nix b/lib/cli.nix
-> @@ -208,46 +208,131 @@ rec {
-> [...]
->      ```
-> +    :::
->  
-> +    :::{.example}
-> +    ## `lib.cli.toCommandLineGNU` usage with `detachArg`
-> +
-> +    ```nix
-> +    cli.toCommandLineGNU
+(Sorry to put the real review after a nit)
 
-Nit - add `lib` prefix.
+Isn't this contrary to "gnu-style options"? I thought the whole point of this format is that it _doesn't_ use space separators. Wouldn't this usecase be better solved with a separate, non-gnu wrapper around `toCommandLine`? The usage in the `nix.gc` PR certainly looks like it'd benefit from that.
