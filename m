@@ -1,15 +1,15 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elm-land: patch for elm 0.19.2
-Date: Tue, 15 Sep 2026 14:24:26 +0000
-Message-ID: <558151.merged.1789482266@nixpkgs.nixlore.dev>
-In-Reply-To: <558151@nixpkgs.nixlore.dev>
-References: <558151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-configurations: format to pyproject, enable tests
+Date: Tue, 15 Sep 2026 16:14:44 +0000
+Message-ID: <558173.closed.1789488884@nixpkgs.nixlore.dev>
+In-Reply-To: <558173@nixpkgs.nixlore.dev>
+References: <558173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558151
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558173
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4a6c02204fe0947ff529db6e3b6a23ce17ecdf3d.
+Closed without merging.
