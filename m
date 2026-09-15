@@ -1,24 +1,17 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/traccar: traccar settings serializer does not properly escape stuff for the XML
-Date: Fri, 21 Aug 2026 21:15:27 +0000
-Message-ID: <477548.c5375496736@nixpkgs.nixlore.dev>
-In-Reply-To: <477548@nixpkgs.nixlore.dev>
-References: <477548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] actions-languageserver: init at 0.3.61
+Date: Tue, 15 Sep 2026 18:22:08 +0000
+Message-ID: <477307.c5685711715@nixpkgs.nixlore.dev>
+In-Reply-To: <477307@nixpkgs.nixlore.dev>
+References: <477307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/477548#issuecomment-5375496736
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/477307#issuecomment-5685711715
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@frederictobiasc This is still broken on 26.05, despite what the bot says.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-EDIT And on NixOS unstable.
-
-Also your suggestion about the `\` doesn't work;
-
-- Single `\` results in `FactoryArg` being completely absent
-- Double `\` results in `\$FactoryArg` in the final string. Also the XML generator does not do proper XML encoding for things like `&`.
-
-I think, the XML encoder is fundamentally broken. The proper way would be not using `envsubst`, but rather generating two XML files and using xmlstarlet or something alike to join them.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7574
