@@ -1,36 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gthumb: 3.12.10 -> 3.12.11
-Date: Tue, 15 Sep 2026 16:31:05 +0000
-Message-ID: <563631.patch.6cf712f38df8@nixpkgs.nixlore.dev>
-In-Reply-To: <563631@nixpkgs.nixlore.dev>
-References: <563631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tor-browser: 15.0.22 -> 15.0.23, mullvad-browser: 15.0.21 -> 15.0.23
+Date: Tue, 15 Sep 2026 16:32:49 +0000
+Message-ID: <563582.r5212889563@nixpkgs.nixlore.dev>
+In-Reply-To: <563582@nixpkgs.nixlore.dev>
+References: <563582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563631/commits/6cf712f38df8a34e30f5f11c54831a627e3c46af
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563582#pullrequestreview-5212889563
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gthumb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/gt/gthumb/package.nix b/pkgs/by-name/gt/gthumb/package.nix
-index 4c57fdc73be5..6d41e5848764 100644
---- a/pkgs/by-name/gt/gthumb/package.nix
-+++ b/pkgs/by-name/gt/gthumb/package.nix
-@@ -34,11 +34,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gthumb";
--  version = "3.12.10";
-+  version = "3.12.11";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gthumb/${lib.versions.majorMinor finalAttrs.version}/gthumb-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-MiI0RlPNb7XXmBtzlRrj2QxBT3QiCoschmWyVXQoTHU=";
-+    sha256 = "sha256-HDGuxNoV7Ma6AcAa8LH4JTf7JQuXDIboBm1enDEfZIE=";
-   };
- 
-   strictDeps = true;
+Mullvad changes LGTM. Both browsers run fine on x86_64-linux.
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>
