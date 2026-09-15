@@ -1,15 +1,15 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drawio: 31.3.2 -> 31.4.5
-Date: Tue, 15 Sep 2026 20:13:38 +0000
-Message-ID: <561899.closed.1789503218@nixpkgs.nixlore.dev>
-In-Reply-To: <561899@nixpkgs.nixlore.dev>
-References: <561899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: 1.18.29 -> 1.18.30
+Date: Tue, 15 Sep 2026 20:14:14 +0000
+Message-ID: <561612.c5687457772@nixpkgs.nixlore.dev>
+In-Reply-To: <561612@nixpkgs.nixlore.dev>
+References: <561612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561899
-X-GitHub-Login: DarkOnion0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561612#issuecomment-5687457772
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+See https://github.com/NixOS/nixpkgs/issues/563241
