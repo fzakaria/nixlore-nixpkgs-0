@@ -1,15 +1,15 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] chhoto-url: 7.5.1 -> 7.5.5
-Date: Tue, 15 Sep 2026 07:48:36 +0000
-Message-ID: <563465.merged.1789458516@nixpkgs.nixlore.dev>
-In-Reply-To: <563465@nixpkgs.nixlore.dev>
-References: <563465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cronet-go, sing-box: 1.14.0 -> 1.14.1
+Date: Tue, 15 Sep 2026 07:53:12 +0000
+Message-ID: <563437.merged.1789458792@nixpkgs.nixlore.dev>
+In-Reply-To: <563437@nixpkgs.nixlore.dev>
+References: <563437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563465
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563437
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as c18e298117f3c77ef808abb6b3a20c04ac255445.
+Merged into master as e3ae851c1edf7b569a5ee1f98f4761681572485e.
