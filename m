@@ -1,30 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-protocols: 0-unstable-2026-08-14 -> 0-unstable-2026-09-11
-Date: Tue, 15 Sep 2026 04:46:15 +0000
-Message-ID: <563347.c5674871933@nixpkgs.nixlore.dev>
-In-Reply-To: <563347@nixpkgs.nixlore.dev>
-References: <563347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] octoprint.plugins: fix 5 plugins failing to load on Python 3.13
+Date: Tue, 15 Sep 2026 04:47:14 +0000
+Message-ID: <563428.c5674879368@nixpkgs.nixlore.dev>
+In-Reply-To: <563428@nixpkgs.nixlore.dev>
+References: <563428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563347#issuecomment-5674871933
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563428#issuecomment-5674879368
+X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyabinary wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nyabinary is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyabinary is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 563428 --additional-package octoprint.tests.plugins.curaenginelegacy --additional-package octoprint --additional-package octoprint.tests.plugins.prusaslicerthumbnails --additional-package octoprint.tests.plugins.displaylayerprogress --additional-package octoprint.tests.plugins.printtimegenius --additional-package octoprint.tests.plugins.firmwareupdater`
+Commit: `8285c20fb213d71268fa6ff918c10c28e20f0d08`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- octoprint
+- octoprint.tests.plugins.curaenginelegacy
+- octoprint.tests.plugins.displaylayerprogress
+- octoprint.tests.plugins.firmwareupdater
+- octoprint.tests.plugins.printtimegenius
+- octoprint.tests.plugins.prusaslicerthumbnails
