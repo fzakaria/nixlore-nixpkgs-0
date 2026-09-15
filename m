@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stirling-pdf-desktop: fix mainProgram
-Date: Tue, 15 Sep 2026 13:58:57 +0000
-Message-ID: <563554.c5681433870@nixpkgs.nixlore.dev>
-In-Reply-To: <563554@nixpkgs.nixlore.dev>
-References: <563554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntpsec: init at 1.2.5
+Date: Tue, 15 Sep 2026 14:02:14 +0000
+Message-ID: <563253.rc4016445906@nixpkgs.nixlore.dev>
+In-Reply-To: <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
+References: <563253@nixpkgs.nixlore.dev> <563253.patch.a872dc50200d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563554#issuecomment-5681433870
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563253#discussion_r4016445906
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #563592
+> diff --git a/pkgs/by-name/nt/ntpsec/package.nix b/pkgs/by-name/nt/ntpsec/package.nix
+> @@ -0,0 +1,120 @@
+> [...]
+> +  buildInputs = [
+> +    libcap
+> +    libseccomp
+> +    openssl
+> +    pps-tools
+> +  ];
+> +
+> +  configurePhase = ''
+
+all phases can be replaced with https://github.com/NixOS/nixpkgs/blob/master/doc/hooks/waf.section.md
