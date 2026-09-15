@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jj-starship: 0.7.3 -> 0.7.4
-Date: Tue, 15 Sep 2026 12:08:59 +0000
-Message-ID: <563562.patch.de769897a975@nixpkgs.nixlore.dev>
-In-Reply-To: <563562@nixpkgs.nixlore.dev>
-References: <563562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filen-cli-rs: init at 0.3.1
+Date: Tue, 15 Sep 2026 12:14:48 +0000
+Message-ID: <563557.c5679978866@nixpkgs.nixlore.dev>
+In-Reply-To: <563557@nixpkgs.nixlore.dev>
+References: <563557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563562/commits/de769897a9758a97a3edf7892c4b8b303a172db3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563557#issuecomment-5679978866
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jj/jj-starship/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/jj/jj-starship/package.nix b/pkgs/by-name/jj/jj-starship/package.nix
-index eb92cce2c54c..18d14244c67e 100644
---- a/pkgs/by-name/jj/jj-starship/package.nix
-+++ b/pkgs/by-name/jj/jj-starship/package.nix
-@@ -14,16 +14,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "jj-starship";
--  version = "0.7.3";
-+  version = "0.7.4";
- 
-   src = fetchFromGitHub {
-     owner = "dmmulroy";
-     repo = "jj-starship";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-oI/6zLVvQWJt3+LtVLfv5eCia/Bwmb88NJaY0lpEz1c=";
-+    hash = "sha256-z2nEavoTW+aXc0lbBQe0dTGIP0qKachCUSqa+EbWxfo=";
-   };
- 
--  cargoHash = "sha256-GuZnQOzX24Z9PhEKPYHr44UPCSxem81EWMgGW/ixk2c=";
-+  cargoHash = "sha256-N1kjoQGPmzLwmXwSXhy6kv1e4zl7uq4tBw+U5eFwgSo=";
- 
-   buildNoDefaultFeatures = !withGit;
- 
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563557`
+Commit: `f128f65bb79aeaad11c9cf000d505425403abedd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filen-cli-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- filen-cli-rs
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- filen-cli-rs
