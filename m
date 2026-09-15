@@ -1,70 +1,55 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "vollate" <vollate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geph: 0.2.102 -> 0.3.10
-Date: Tue, 15 Sep 2026 15:06:24 +0000
-Message-ID: <563563.c5682646772@nixpkgs.nixlore.dev>
-In-Reply-To: <563563@nixpkgs.nixlore.dev>
-References: <563563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gui-for-singbox: 1.26.1 -> 1.27.0
+Date: Tue, 15 Sep 2026 15:07:00 +0000
+Message-ID: <563605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563563#issuecomment-5682646772
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563605
+X-GitHub-Login: vollate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+Upstream release: https://github.com/GUI-for-Cores/GUI.for.SingBox/releases/tag/v1.27.0
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Changes:
 
-Command: `nixpkgs-review pr 563563`
-Commit: [`a5c9f5b6711506bedf9559a69c5028436313e4a1`](https://github.com/NixOS/nixpkgs/commit/a5c9f5b6711506bedf9559a69c5028436313e4a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/a5c9f5b6711506bedf9559a69c5028436313e4a1..pull/563563/head))
-Merge: [`89ebeff6053e57d74dd8899814e9eec27335f6a3`](https://github.com/NixOS/nixpkgs/commit/89ebeff6053e57d74dd8899814e9eec27335f6a3)
+   - Update gui-for-singbox from 1.26.1 to 1.27.0 and refresh dependency hashes.
+   - Refresh both runtime-path patches for the new upstream source.
+   - Use `buildGo127Module` to satisfy upstream's Go 1.27.0 requirement.
 
-Logs: https://github.com/MCSeekeri/nixpkgs-review-gha/actions/runs/34981910609/attempts/1
+## Things done
 
-Download packages from cache:
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://naomi.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    naomi.cachix.org-1:hxey2ZitN/9pXiP9hPiZfCI+jzd4jJiaTzJQZIfaj9o=
-  ' \
-  /nix/store/jymi8pb07hsw9j7x4iriq0fm845jl8yk-geph5-0.3.10
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://naomi.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    naomi.cachix.org-1:hxey2ZitN/9pXiP9hPiZfCI+jzd4jJiaTzJQZIfaj9o=
-  ' \
-  /nix/store/irgvyfwfqpva3mpbsmjnrbpm9fnizw3q-geph5-0.3.10
-```
----
-### `x86_64-linux`
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-  :white_check_mark: 1 package built:
-
-- geph
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- geph
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- geph
+GitHub: https://github.com/NixOS/nixpkgs/pull/563605
+base-commit: 0067916d9577c878aba0d2b2299594743b243068
