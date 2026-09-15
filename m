@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dalfox: 3.2.2 -> 3.2.3
-Date: Tue, 15 Sep 2026 21:10:01 +0000
-Message-ID: <563709.patch.96fbaee8fe96@nixpkgs.nixlore.dev>
-In-Reply-To: <563709@nixpkgs.nixlore.dev>
-References: <563709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 153.0.8010.36 -> 153.0.8010.47
+Date: Tue, 15 Sep 2026 21:12:06 +0000
+Message-ID: <563706.c5688156756@nixpkgs.nixlore.dev>
+In-Reply-To: <563706@nixpkgs.nixlore.dev>
+References: <563706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563709/commits/96fbaee8fe96456e21f3aaf3c8d0a8c7f5a42798
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563706#issuecomment-5688156756
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/da/dalfox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · e583679a3ceb353a4014dc47b4c0f4d7e9b9ea75 → 184d0e91da0dd8ad28ccc098db4cb23cd3301e0b
 
-diff --git a/pkgs/by-name/da/dalfox/package.nix b/pkgs/by-name/da/dalfox/package.nix
-index 456d14ffdc04..4e0469d46494 100644
---- a/pkgs/by-name/da/dalfox/package.nix
-+++ b/pkgs/by-name/da/dalfox/package.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dalfox";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "hahwul";
-     repo = "dalfox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cTpZGRBlrZEb5H08UIqrefpE0TGNYH6sIHebhQZHtpk=";
-+    hash = "sha256-NhYoxsV1xxCbteI691ld6rHdlBGyJr6yn0ZJvDHEt8w=";
-   };
- 
--  cargoHash = "sha256-F2JkgwGt7uhl7vq2UI1/l1/C5QTVrPXgBj5mxUu7pYI=";
-+  cargoHash = "sha256-huOPIV2sblLQ5P5dO+qrBDl5F7LokTieyecjhjmhmP0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Expand this for a reproducible command.
+```sh
+npb --base e583679a3ceb353a4014dc47b4c0f4d7e9b9ea75 --head e583679a3ceb353a4014dc47b4c0f4d7e9b9ea75 --patch e583679a3ceb353a4014dc47b4c0f4d7e9b9ea75...184d0e91da0dd8ad28ccc098db4cb23cd3301e0b -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `aarch64-linux`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
