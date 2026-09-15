@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] kernel updates for 2026-09-14
-Date: Tue, 15 Sep 2026 13:38:56 +0000
-Message-ID: <563193.c5681135177@nixpkgs.nixlore.dev>
-In-Reply-To: <563193@nixpkgs.nixlore.dev>
-References: <563193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbird-combined: 0.78.1 -> 0.78.2
+Date: Tue, 15 Sep 2026 13:42:13 +0000
+Message-ID: <563312.merged.1789479733@nixpkgs.nixlore.dev>
+In-Reply-To: <563312@nixpkgs.nixlore.dev>
+References: <563312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563193#issuecomment-5681135177
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563312
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks 6.12: https://hydra.nixos.org/build/345827970/step/1/log/tail
+Merged into master as cb5f8819e1a784ab84bd8efa6997c8163070bafc.
