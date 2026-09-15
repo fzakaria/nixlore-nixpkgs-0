@@ -1,56 +1,473 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/modules/installer/cd-dvd/iso-image: Make GRUB code more modular
-Date: Tue, 15 Sep 2026 01:22:13 +0000
-Message-ID: <563405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/modules/installer/cd-dvd/iso-image: Move config out of bash code
+Date: Tue, 15 Sep 2026 01:22:14 +0000
+Message-ID: <563405.patch.571ef5a36e27@nixpkgs.nixlore.dev>
+In-Reply-To: <563405@nixpkgs.nixlore.dev>
+References: <563405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563405/commits/571ef5a36e27577bf9c124ba6b7e70a37a6bedd5
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes #567389.
-
-Multiple things from #488831, to make that one more of a no-op for other platforms:
-- Embed a tiny config into GRUB that `configfile`s the main one. I don't *think* that this'll do any harm on more common platforms, but for my ppc64 things it was necessary for getting GRUB to find the main config.
-  - Need to check again if this is *really* necessary.
-- Various bits of code that are reusable for non-EFI targets were named / written with only EFI in mind.
-  Rename things more generically (where they apply to GRUB in general), and add some (for now redundant) variables to allow for future swapping of packages / paths.
-  (bits that will only be used in EFI-specific branches / derivations detain their EFI naming & use `efiRoot` directly)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux (built `nixos/modules/installer/cd-dvd/installation-cd-minimal.nix` and booted it via syslinux & EFI GRUB)
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563405
-base-commit: 5600dd5db69245133e3c4e2a15487751e66d92bd
+ nixos/modules/installer/cd-dvd/iso-image.nix | 402 ++++++++++---------
+ 1 file changed, 217 insertions(+), 185 deletions(-)
+
+diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+index e73fa287c45b..a664369dc95e 100644
+--- a/nixos/modules/installer/cd-dvd/iso-image.nix
++++ b/nixos/modules/installer/cd-dvd/iso-image.nix
+@@ -23,7 +23,7 @@ let
+         # Fallback to UEFI console for boot, efifb sometimes has difficulties.
+         terminal_output console
+ 
+-        linux ${image} \''${isoboot} ${params}
++        linux ${image} ''${isoboot} ${params}
+         initrd ${initrd}
+       }
+     '';
+@@ -231,6 +231,9 @@ let
+ 
+   grubPkgs = if config.boot.loader.grub.forcei686 then pkgs.pkgsi686Linux else pkgs;
+ 
++  # Per-(sub)menu GRUB config snippet
++  # * ''${loadFontsCalls} gets substituted via envsubst in a final step, because it
++  #   requires running `find` on the configured theme path
+   grubMenuCfg = ''
+     set textmode=${lib.boolToString (config.isoImage.forceTextMode)}
+ 
+@@ -264,7 +267,7 @@ let
+       ]
+     }
+ 
+-    if [ "\$textmode" == "false" ]; then
++    if [ "$textmode" == "false" ]; then
+       terminal_output gfxterm
+       terminal_input  console
+     else
+@@ -275,210 +278,239 @@ let
+       set menu_color_highlight=white/blue
+     fi
+ 
+-    ${
+-      # When there is a theme configured, use it, otherwise use the background image.
+-      if config.isoImage.grubTheme != null then
+-        ''
+-          # Sets theme.
+-          set theme=(\$root)/EFI/BOOT/grub-theme/theme.txt
+-          # Load theme fonts
+-          $(find ${config.isoImage.grubTheme} -iname '*.pf2' -printf "loadfont (\$root)/EFI/BOOT/grub-theme/%P\n")
+-        ''
+-      else
+-        ''
+-          if background_image (\$root)/EFI/BOOT/efi-background.png; then
+-            # Black background means transparent background when there
+-            # is a background image set... This seems undocumented :(
+-            set color_normal=black/black
+-            set color_highlight=white/blue
+-          else
+-            # Falls back again to proper colors.
+-            set menu_color_normal=cyan/blue
+-            set menu_color_highlight=white/blue
+-          fi
+-        ''
+-    }
++  ''
++  # When there is a theme configured, use it, otherwise use the background image.
++  + (
++    if config.isoImage.grubTheme != null then
++      ''
++        # Sets theme.
++        set theme=($root)/EFI/BOOT/grub-theme/theme.txt
++        # Load theme fonts
++        ''${loadFontsCalls}
++      ''
++    else
++      ''
++        if background_image ($root)/EFI/BOOT/efi-background.png; then
++          # Black background means transparent background when there
++          # is a background image set... This seems undocumented :(
++          set color_normal=black/black
++          set color_highlight=white/blue
++        else
++          # Falls back again to proper colors.
++          set menu_color_normal=cyan/blue
++          set menu_color_highlight=white/blue
++        fi
++      ''
++  )
++  + ''
+ 
+     hiddenentry 'Text mode' --hotkey 't' {
+-      loadfont (\$root)/EFI/BOOT/unicode.pf2
++      loadfont ($root)/EFI/BOOT/unicode.pf2
+       set textmode=true
+       terminal_output console
+     }
+ 
+-    ${lib.optionalString (config.isoImage.grubTheme != null) ''
+-      hiddenentry 'GUI mode' --hotkey 'g' {
+-        $(find ${config.isoImage.grubTheme} -iname '*.pf2' -printf "loadfont (\$root)/EFI/BOOT/grub-theme/%P\n")
+-        set textmode=false
+-        terminal_output gfxterm
+-      }
+-    ''}
++  ''
++  + lib.optionalString (config.isoImage.grubTheme != null) ''
++    hiddenentry 'GUI mode' --hotkey 'g' {
++      ''${loadFontsCalls}
++      set textmode=false
++      terminal_output gfxterm
++    }
+   '';
+ 
+-  # The EFI boot image.
+-  # Notes about grub:
++  # The full GRUB config.
+   #  * Yes, the grubMenuCfg has to be repeated in all submenus. Otherwise you
+   #    will get white-on-black console-like text on sub-menus. *sigh*
+-  efiDir =
+-    pkgs.runCommand "efi-directory"
+-      {
+-        nativeBuildInputs = [ pkgs.buildPackages.grub2_efi ];
+-        strictDeps = true;
+-      }
+-      ''
+-        mkdir -p $out/EFI/BOOT
+-
+-        # Add a marker so GRUB can find the filesystem.
+-        touch $out/EFI/nixos-installer-image
+-
+-        # ALWAYS required modules.
+-        MODULES=(
+-          # Basic modules for filesystems and partition schemes
+-          "fat"
+-          "iso9660"
+-          "part_gpt"
+-          "part_msdos"
+-
+-          # Basic stuff
+-          "normal"
+-          "boot"
+-          "linux"
+-          "configfile"
+-          "loopback"
+-          "chain"
+-          "halt"
+-
+-          # Allows rebooting into firmware setup interface
+-          "efifwsetup"
+-
+-          # EFI Graphics Output Protocol
+-          "efi_gop"
+-
+-          # User commands
+-          "ls"
+-
+-          # System commands
+-          "search"
+-          "search_label"
+-          "search_fs_uuid"
+-          "search_fs_file"
+-          "echo"
+-
+-          # We're not using it anymore, but we'll leave it in so it can be used
+-          # by user, with the console using "C"
+-          "serial"
+-
+-          # Graphical mode stuff
+-          "gfxmenu"
+-          "gfxterm"
+-          "gfxterm_background"
+-          "test"
+-          "loadenv"
+-          "all_video"
+-          "videoinfo"
+-
+-          # File types for graphical mode
+-          "png"
+-        )
+-
+-        echo "Building GRUB with modules:"
+-        for mod in ''${MODULES[@]}; do
+-          echo " - $mod"
+-        done
++  grubFullCfg = pkgs.writers.writeText "grub-full.cfg" (
++    ''
++      set timeout=${toString grubEfiTimeout}
+ 
+-        # Modules that may or may not be available per-platform.
+-        echo "Adding additional modules:"
+-        for mod in efi_uga; do
+-          if [ -f ${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget}/$mod.mod ]; then
+-            echo " - $mod"
+-            MODULES+=("$mod")
+-          fi
+-        done
++      clear
++      # This message will only be viewable on the default (UEFI) console.
++      echo ""
++      echo "Loading graphical boot menu..."
++      echo ""
++      echo "Press 't' to use the text boot menu on this console..."
++      echo ""
+ 
+-        # Make our own efi program, we can't rely on "grub-install" since it seems to
+-        # probe for devices, even with --skip-fs-probe.
+-        grub-mkimage \
+-          --directory=${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget} \
+-          -o $out/EFI/BOOT/BOOT${lib.toUpper targetArch}.EFI \
+-          -p /EFI/BOOT \
+-          -O ${grubPkgs.grub2_efi.grubTarget} \
+-          ''${MODULES[@]}
+-        cp ${grubPkgs.grub2_efi}/share/grub/unicode.pf2 $out/EFI/BOOT/
++    ''
++    + grubMenuCfg
++    + ''
+ 
+-        cat <<EOF > $out/EFI/BOOT/grub.cfg
++      # If the parameter iso_path is set, append the findiso parameter to the kernel
++      # line. We need this to allow the nixos iso to be booted from grub directly.
++      if [ ''${iso_path} ] ; then
++        set isoboot="findiso=''${iso_path}"
++      fi
+ 
+-        set timeout=${toString grubEfiTimeout}
++      #
++      # Menu entries
++      #
+ 
++    ''
++    + (buildMenuGrub2 { })
++    + ''
++      submenu "Options" --class submenu --class hidpi {
++    ''
++    + grubMenuCfg
++    + (lib.concatMapStringsSep "\n" (
++      {
++        title,
++        class,
++        params,
++      }:
++      ''
++        submenu "${title}" --class ${class} {
++          ${grubMenuCfg}
++          ${buildMenuGrub2 { inherit params; }}
++        }
++      ''
++    ) optionsSubMenus)
++    + ''
++      }
++    ''
++    + lib.optionalString (refindBinary != null) ''
++      # GRUB apparently cannot do "chainloader" operations on "CD".
++      if [ "$root" != "cd0" ]; then
++        menuentry 'rEFInd' --class refind {
++          # Force root to be the FAT partition
++          # Otherwise it breaks rEFInd's boot
++          search --set=root --no-floppy --fs-uuid 1234-5678
++          chainloader ($root)/EFI/BOOT/${refindBinary}
++        }
++      fi
++    ''
++    + lib.optionalString config.boot.loader.grub.memtest86.enable ''
++      menuentry 'Memtest86+' --class debug {
++        linux ($root)/boot/memtest.bin ${toString config.boot.loader.grub.memtest86.params}
++      }
++    ''
++    + ''
++      menuentry 'Firmware Setup' --class settings {
++        fwsetup
+         clear
+-        # This message will only be viewable on the default (UEFI) console.
+-        echo ""
+-        echo "Loading graphical boot menu..."
+         echo ""
+-        echo "Press 't' to use the text boot menu on this console..."
++        echo "If you see this message, your EFI system doesn't support this feature."
+         echo ""
++      }
++      menuentry 'Shutdown' --class shutdown {
++        halt
++      }
++    ''
++  );
+ 
+-        ${grubMenuCfg}
+-
+-        # If the parameter iso_path is set, append the findiso parameter to the kernel
+-        # line. We need this to allow the nixos iso to be booted from grub directly.
+-        if [ \''${iso_path} ] ; then
+-          set isoboot="findiso=\''${iso_path}"
+-        fi
+-
+-        #
+-        # Menu entries
+-        #
+-
+-        ${buildMenuGrub2 { }}
+-        submenu "Options" --class submenu --class hidpi {
+-          ${grubMenuCfg}
+-
+-          ${lib.concatMapStringsSep "\n" (
+-            {
+-              title,
+-              class,
+-              params,
+-            }:
+-            ''
+-              submenu "${title}" --class ${class} {
+-                ${grubMenuCfg}
+-                ${buildMenuGrub2 { inherit params; }}
+-              }
+-            ''
+-          ) optionsSubMenus}
+-        }
+-
+-        ${lib.optionalString (refindBinary != null) ''
+-          # GRUB apparently cannot do "chainloader" operations on "CD".
+-          if [ "\$root" != "cd0" ]; then
+-            menuentry 'rEFInd' --class refind {
+-              # Force root to be the FAT partition
+-              # Otherwise it breaks rEFInd's boot
+-              search --set=root --no-floppy --fs-uuid 1234-5678
+-              chainloader (\$root)/EFI/BOOT/${refindBinary}
+-            }
+-          fi
+-        ''}
+-        ${lib.optionalString config.boot.loader.grub.memtest86.enable ''
+-          menuentry 'Memtest86+' --class debug {
+-            linux (\$root)/boot/memtest.bin ${toString config.boot.loader.grub.memtest86.params}
+-          }
+-        ''}
+-        menuentry 'Firmware Setup' --class settings {
+-          fwsetup
+-          clear
+-          echo ""
+-          echo "If you see this message, your EFI system doesn't support this feature."
+-          echo ""
+-        }
+-        menuentry 'Shutdown' --class shutdown {
+-          halt
+-        }
+-        EOF
++  grubModulesRequired = [
++    # Basic modules for filesystems and partition schemes
++    "fat"
++    "iso9660"
++    "part_gpt"
++    "part_msdos"
++
++    # Basic stuff
++    "normal"
++    "boot"
++    "linux"
++    "configfile"
++    "loopback"
++    "chain"
++    "halt"
++
++    # Allows rebooting into firmware setup interface
++    "efifwsetup"
++
++    # EFI Graphics Output Protocol
++    "efi_gop"
++
++    # User commands
++    "ls"
++
++    # System commands
++    "search"
++    "search_label"
++    "search_fs_uuid"
++    "search_fs_file"
++    "echo"
++
++    # We're not using it anymore, but we'll leave it in so it can be used
++    # by user, with the console using "C"
++    "serial"
++
++    # Graphical mode stuff
++    "gfxmenu"
++    "gfxterm"
++    "gfxterm_background"
++    "test"
++    "loadenv"
++    "all_video"
++    "videoinfo"
++
++    # File types for graphical mode
++    "png"
++  ];
+ 
+-        grub-script-check $out/EFI/BOOT/grub.cfg
++  grubModulesOptional = [
++    "efi_uga"
++  ];
+ 
+-        ${refind}
+-      '';
++  # The EFI boot image.
++  efiDir =
++    pkgs.runCommand "efi-directory"
++      {
++        nativeBuildInputs = [
++          pkgs.buildPackages.grub2_efi
++          pkgs.buildPackages.gettext
++        ];
++        strictDeps = true;
++      }
++      (
++        ''
++          mkdir -p $out/EFI/BOOT
++          export loadFontsCalls="$(
++            find ${config.isoImage.grubTheme} \
++              -iname '*.pf2' \
++              -printf 'loadfont ($root)/EFI/BOOT/grub-theme/%P\n'
++          )"
++          envsubst "\''${loadFontsCalls}" <${grubFullCfg} >$out/EFI/BOOT/grub.cfg
++
++          echo "Checking full config: $out/EFI/BOOT/grub.cfg"
++          grub-script-check $out/EFI/BOOT/grub.cfg || (
++            cat --number $out/EFI/BOOT/grub.cfg
++            exit 1
++          )
++
++          # Add a marker so GRUB can find the filesystem.
++          touch $out/EFI/nixos-installer-image
++
++          # ALWAYS required modules.
++          MODULES=(${lib.strings.concatMapStringsSep " " lib.strings.escapeShellArg grubModulesRequired})
++
++          echo "Building GRUB with modules:"
++          for mod in ''${MODULES[@]}; do
++            echo " - $mod"
++          done
++
++          # Modules that may or may not be available per-platform.
++          echo "Adding additional modules:"
++          for mod in ${lib.strings.concatStringsSep " " grubModulesOptional}; do
++            if [ -f ${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget}/$mod.mod ]; then
++              echo " - $mod"
++              MODULES+=("$mod")
++            fi
++          done
++
++          # Make our own efi program, we can't rely on "grub-install" since it seems to
++          # probe for devices, even with --skip-fs-probe.
++          grub-mkimage \
++            --directory=${grubPkgs.grub2_efi}/lib/grub/${grubPkgs.grub2_efi.grubTarget} \
++            -o $out/EFI/BOOT/BOOT${lib.toUpper targetArch}.EFI \
++            -p /EFI/BOOT \
++            -O ${grubPkgs.grub2_efi.grubTarget} \
++            ''${MODULES[@]}
++          cp ${grubPkgs.grub2_efi}/share/grub/unicode.pf2 $out/EFI/BOOT/
++        ''
++        + refind
++      );
+ 
+   efiImg =
+     pkgs.runCommand "efi-image_eltorito"
