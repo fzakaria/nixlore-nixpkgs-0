@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.kislerdm_neon: 0.15.0 -> 0.18.0
-Date: Tue, 15 Sep 2026 09:43:24 +0000
-Message-ID: <563528.patch.d9005bef8466@nixpkgs.nixlore.dev>
-In-Reply-To: <563528@nixpkgs.nixlore.dev>
-References: <563528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-resource-deployments: 1.0.0 -> 2.0.0
+Date: Tue, 15 Sep 2026 09:44:27 +0000
+Message-ID: <563463.r5208273104@nixpkgs.nixlore.dev>
+In-Reply-To: <563463@nixpkgs.nixlore.dev>
+References: <563463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563528/commits/d9005bef8466be619f7ff6533a54ec35c2854dfb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563463#pullrequestreview-5208273104
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index a7458667defe..23f4c2a1b4b9 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -833,13 +833,13 @@
-     "vendorHash": "sha256-xzYkFRBLKGF8lf9vDG/dx4Qel6uGN1XpQLFrpVX2HWo="
-   },
-   "kislerdm_neon": {
--    "hash": "sha256-FdC0WBN9jZsLud0QRiKJkQQI9aPxYhyyLNaxRXPp08Q=",
-+    "hash": "sha256-eK7e4iVdoHQaCYbuT4rtyBmOt/HPRot4iDB1TKds4M4=",
-     "homepage": "https://registry.terraform.io/providers/kislerdm/neon",
-     "owner": "kislerdm",
-     "repo": "terraform-provider-neon",
--    "rev": "v0.15.0",
-+    "rev": "v0.18.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-7mJ+BX7laBKsr4DX1keMXnGi79CZp8M1jD0COQ1lcmU="
-+    "vendorHash": "sha256-i+IPEj4ejYQR9ozkmTv/F4HAqd8m0aTA7nXzDewwBig="
-   },
-   "kreuzwerker_docker": {
-     "hash": "sha256-oNJAmoSV6a29LG4dY217CVtthxBsG9b1JAaCreAFgDY=",
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
