@@ -1,62 +1,40 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] perlPackages: bulk security updates
-Date: Tue, 15 Sep 2026 02:57:23 +0000
-Message-ID: <563418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] perlPackages.DBI: 1.651 -> 1.653
+Date: Tue, 15 Sep 2026 02:57:24 +0000
+Message-ID: <563418.patch.489a75f613fd@nixpkgs.nixlore.dev>
+In-Reply-To: <563418@nixpkgs.nixlore.dev>
+References: <563418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563418/commits/489a75f613fd13643b77e58217512120be1aff5e
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates perlPackages with security fixes and patches
+Fixes CVE-2026-73193, CVE-2026-73194 and CVE-2026-78030.
 
-  - perlPackages.DBI: 1.651 -> 1.653 — CVE-2026-73193, CVE-2026-73194, CVE-2026-78030
-  - perlPackages.HTMLFormHandler: 0.40068 -> 0.410002 — CVE-2022-4993, CVE-2026-19872, CVE-2026-85484, CVE-2026-85485, CVE-2026-85630
-  - perlPackages.NetDNS: 1.56 -> 1.57 — CVE-2026-81928
-  - perlPackages.ProtocolHTTP2: 1.13 -> 1.14 — CVE-2026-16028
-  - perlPackages.CatalystPluginStaticSimple: 0.37 -> 0.38 — CVE-2026-15743
-  - perlPackages.HTMLFormFu: patch for CVE-2026-19873
-  - perlPackages.GDSecurityImage: patch for CVE-2026-13082
-  - perlPackages.Imager: 1.034 -> 1.035 — CVE-2026-73639
-
-Dependencies:
-
-  - perlPackages.CryptURandomMonkeyPatch: init at 0.1.4 — new runtime dependency of GD-SecurityImage
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563418
-base-commit: 0cf5486d8a9a083072854240244fd8b1197c51c1
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 1c9b0036b06c..2deba4065187 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -10129,11 +10129,11 @@ with self;
+ 
+   DBI = buildPerlPackage {
+     pname = "DBI";
+-    version = "1.651";
++    version = "1.653";
+ 
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.651.tgz";
+-      hash = "sha256-2mIaI/po4eBPrIJM/T1B6P+6sqs+umQqEkmSQui+UlM=";
++      url = "mirror://cpan/authors/id/H/HM/HMBRAND/DBI-1.653.tgz";
++      hash = "sha256-qYwh/Tfu2PhBFyh10XXZcv6H8GPX0NKjt3ZZCLsl61g=";
+     };
+ 
+     env = lib.optionalAttrs stdenv.cc.isGNU {
