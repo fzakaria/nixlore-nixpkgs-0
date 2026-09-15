@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wac-cli: 0.10.1 -> 0.11.0
+Subject: Re: [PATCH 0/1] shairport-sync-airplay2: 5.5 -> 5.5.2
 Date: Tue, 15 Sep 2026 20:00:45 +0000
-Message-ID: <563464.r5215159365@nixpkgs.nixlore.dev>
-In-Reply-To: <563464@nixpkgs.nixlore.dev>
-References: <563464@nixpkgs.nixlore.dev>
+Message-ID: <563552.merged.1789502445@nixpkgs.nixlore.dev>
+In-Reply-To: <563552@nixpkgs.nixlore.dev>
+References: <563552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563464#pullrequestreview-5215159365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563552
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 2a241cee7717d14ec0c8d0319a1342bfcf471ec7.
