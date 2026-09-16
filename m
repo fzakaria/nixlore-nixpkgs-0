@@ -1,30 +1,44 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fliiiix" <hi@l33t.name>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libigl: 2.6.3 -> 2.6.4
+Subject: [PATCH 1/1] qtcreator: 19.0.1 -> 20.0.1
 Date: Wed, 16 Sep 2026 10:24:54 +0000
-Message-ID: <563758.c5695952485@nixpkgs.nixlore.dev>
-In-Reply-To: <563758@nixpkgs.nixlore.dev>
-References: <563758@nixpkgs.nixlore.dev>
+Message-ID: <563842.patch.ad9bf6ee59eb@nixpkgs.nixlore.dev>
+In-Reply-To: <563842@nixpkgs.nixlore.dev>
+References: <563842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563758#issuecomment-5695952485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563842/commits/ad9bf6ee59ebee7ded24f758f2c82713b4e0db4d
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nim65s wants to merge this PR.
+(cherry picked from commit bb2d51d1d6ace75f4c953b080bd2d31e7e04dff0)
+---
+ pkgs/by-name/qt/qtcreator/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nim65s is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nim65s is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+diff --git a/pkgs/by-name/qt/qtcreator/package.nix b/pkgs/by-name/qt/qtcreator/package.nix
+index 1eb30a7702cc..332dc2b396a9 100644
+--- a/pkgs/by-name/qt/qtcreator/package.nix
++++ b/pkgs/by-name/qt/qtcreator/package.nix
+@@ -21,10 +21,10 @@
+ }:
+ let
+   pname = "qtcreator";
+-  version = "19.0.1";
++  version = "20.0.1";
+   src = fetchurl {
+     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
+-    hash = "sha256-IAVmOmlQOyQETf7QdwajTETKvBn0dqwcEUTe8cSr+r4=";
++    hash = "sha256-XsO8zwbumhkFqHYKyfunoShWcvFAqX4MUsniSNkFGrg=";
+   };
+   goModules =
+     (buildGoModule {
+@@ -130,6 +130,7 @@ stdenv'.mkDerivation {
+     maintainers = with lib.maintainers; [
+       wineee
+       zatm8
++      l33tname
+     ];
+     platforms = lib.platforms.linux;
+     mainProgram = "qtcreator";
