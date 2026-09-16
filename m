@@ -1,20 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feh: 3.12.4 -> 3.13
-Date: Wed, 16 Sep 2026 20:28:15 +0000
-Message-ID: <563945.r5227961238@nixpkgs.nixlore.dev>
-In-Reply-To: <563945@nixpkgs.nixlore.dev>
-References: <563945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hyponcloud: 1.0.1 -> 1.0.2
+Date: Wed, 16 Sep 2026 20:28:23 +0000
+Message-ID: <563800.r5227962407@nixpkgs.nixlore.dev>
+In-Reply-To: <563800@nixpkgs.nixlore.dev>
+References: <563800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563945#pullrequestreview-5227961238
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563800#pullrequestreview-5227962407
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I tested the binary and upstream changes look good.
-They bundled a noto font which is not big (620k), we have the option to use this font from nixpkgs instead, but it's probably simpler to keep it bundled.
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
