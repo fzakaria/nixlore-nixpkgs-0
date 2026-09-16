@@ -1,17 +1,16 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] blender-oneapi: init
-Date: Wed, 16 Sep 2026 07:00:31 +0000
-Message-ID: <541907.c5693375593@nixpkgs.nixlore.dev>
-In-Reply-To: <541907@nixpkgs.nixlore.dev>
-References: <541907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_4_0: 4.0.5 -> 4.0.6
+Date: Wed, 16 Sep 2026 08:33:33 +0000
+Message-ID: <541715.c5694519982@nixpkgs.nixlore.dev>
+In-Reply-To: <541715@nixpkgs.nixlore.dev>
+References: <541715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541907#issuecomment-5693375593
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541715#issuecomment-5694519982
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I built this branch and tried running it on nixos 26.05 (yes I made sure intel compute runtime was part of graphics.extraPackages).
-
-Since you're on stable, you need to use `pkgs.intel-compute-runtime.drivers` instead.
+Successfully created backport PR for `release-26.05`:
+- #563816
