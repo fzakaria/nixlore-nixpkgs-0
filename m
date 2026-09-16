@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rutwik1221" <rutwik1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] upower: 1.91.3 -> 1.91.4
-Date: Wed, 16 Sep 2026 16:09:09 +0000
-Message-ID: <563700.merged.1789574949@nixpkgs.nixlore.dev>
-In-Reply-To: <563700@nixpkgs.nixlore.dev>
-References: <563700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.efficient-apriori: init at 2.0.6
+Date: Wed, 16 Sep 2026 16:12:39 +0000
+Message-ID: <563786.rc4028197778@nixpkgs.nixlore.dev>
+In-Reply-To: <563786.rc4025213196@nixpkgs.nixlore.dev>
+References: <563786@nixpkgs.nixlore.dev> <563786.rc4025213196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563700
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563786#discussion_r4028197778
+X-GitHub-Login: rutwik1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 3d7d0dd722545fc69f6274c613b0721fcc94a6fc.
+> diff --git a/pkgs/development/python-modules/efficient-apriori/default.nix b/pkgs/development/python-modules/efficient-apriori/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "efficient_apriori"
+> +  ];
+
+Hey I've added the update script, but isn't this redundant as buildPythonPackage defaults to nix-update-script?
