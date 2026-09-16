@@ -1,63 +1,164 @@
 From: "t4ccer" <t4ccer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.pyzotero: 1.13.0 -> 1.16.0
-Date: Wed, 16 Sep 2026 03:29:38 +0000
-Message-ID: <563759.patch.0ebed8dae6c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zotero-mcp: init at 0.15.1
+Date: Wed, 16 Sep 2026 03:29:39 +0000
+Message-ID: <563759.patch.5f4d21235925@nixpkgs.nixlore.dev>
 In-Reply-To: <563759@nixpkgs.nixlore.dev>
 References: <563759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563759/commits/0ebed8dae6c90e4aa8771fb88be779a44b97ea21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563759/commits/5f4d21235925bfd3af3718d6bbd47b1b890f7bac
 X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyzotero/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/zo/zotero-mcp/package.nix | 139 +++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
+ create mode 100644 pkgs/by-name/zo/zotero-mcp/package.nix
 
-diff --git a/pkgs/development/python-modules/pyzotero/default.nix b/pkgs/development/python-modules/pyzotero/default.nix
-index c9a9dfc2d59a..fe26febd5819 100644
---- a/pkgs/development/python-modules/pyzotero/default.nix
-+++ b/pkgs/development/python-modules/pyzotero/default.nix
-@@ -9,7 +9,7 @@
-   # dependencies
-   bibtexparser,
-   feedparser,
--  httpx,
-+  httpx2,
-   whenever,
-   pytest-asyncio,
- 
-@@ -22,19 +22,19 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "pyzotero";
--  version = "1.13.0";
-+  version = "1.16.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "urschrei";
-     repo = "pyzotero";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5Ew5u6+a+8wv0scyQ4IOcZWCimEQLbe9OuKBIKrPoXc=";
-+    hash = "sha256-9iWBGu2VJb+lfDg2By2m2p4zC/4tOHatR5FBP86ntYs=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace-fail "uv_build>=0.8.14,<0.9.0" "uv-build"
-+      --replace-fail "uv_build>=0.8.14,<0.12.0" "uv-build"
-   '';
- 
-   build-system = [
-@@ -44,7 +44,7 @@ buildPythonPackage (finalAttrs: {
-   dependencies = [
-     bibtexparser
-     feedparser
--    httpx
-+    httpx2
-     whenever
-   ];
- 
+diff --git a/pkgs/by-name/zo/zotero-mcp/package.nix b/pkgs/by-name/zo/zotero-mcp/package.nix
+new file mode 100644
+index 000000000000..e12e56202c36
+--- /dev/null
++++ b/pkgs/by-name/zo/zotero-mcp/package.nix
+@@ -0,0 +1,139 @@
++{
++  lib,
++  fetchFromGitHub,
++  fetchurl,
++  python3Packages,
++  versionCheckHook,
++  installAgentSkills,
++  stdenv,
++  withSemantic ? true,
++  withPdf ? true,
++  withScite ? true,
++}:
++
++let
++  # tiktoken lazily downloads the cl100k_base encoding on first use; pre-seed its
++  # cache so the test suite is hermetic (the build sandbox has no network).
++  cl100kCacheKey = "9b5ad71b2ce5302211f9c61530b329a4922fc6a4";
++  tiktokenCl100k = fetchurl {
++    url = "https://openaipublic.blob.core.windows.net/encodings/cl100k_base.tiktoken";
++    hash = "sha256-Ijkht27pm96ZW3/3OFE+7xAPtR0YyTWXoRO8/+hlsqc=";
++    meta.license = lib.licenses.mit;
++  };
++in
++python3Packages.buildPythonApplication (finalAttrs: {
++  # We use PyPI name here to avoid conflict with the `zotero-mcp` package
++  pname = "zotero-mcp-server";
++  version = "0.15.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "54yyyu";
++    repo = "zotero-mcp";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-X4IfIVTp2DWCB5oCzgq8SCHUYjqOQEePq46RPKaQYyw=";
++  };
++
++  build-system = with python3Packages; [
++    hatchling
++  ];
++
++  dependencies =
++    (with python3Packages; [
++      bibtexparser
++      fastmcp
++      httpx
++      markdownify
++      pdf-inspector
++      pydantic
++      python-dotenv
++      pyzotero
++      requests
++      unidecode
++    ])
++    ++ lib.optionals withSemantic finalAttrs.passthru.optional-dependencies.semantic
++    ++ lib.optionals withPdf finalAttrs.passthru.optional-dependencies.pdf
++    ++ lib.optionals withScite finalAttrs.passthru.optional-dependencies.scite;
++
++  optional-dependencies = with python3Packages; {
++    semantic = [
++      chromadb
++      google-genai
++      openai
++      sentence-transformers
++      tiktoken
++    ];
++    pdf = [
++      ebooklib
++      pymupdf
++    ];
++    scite = [
++      requests
++    ];
++  };
++
++  nativeBuildInputs = [
++    installAgentSkills
++  ];
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++  versionCheckProgramArg = "version";
++  __darwinAllowLocalNetworking = true;
++
++  # semantic + pdf extras are needed at check time: chroma_client raises
++  # ImportError without chromadb, and several test modules import
++  # zotero_mcp.semantic_search unguarded. Mirrors upstream [dev] = [all].
++  nativeCheckInputs = with python3Packages; [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-timeout
++    chromadb
++    google-genai
++    openai
++    sentence-transformers
++    tiktoken
++    ebooklib
++    pymupdf
++  ];
++  doCheck = true;
++
++  # Keep the suite hermetic under the build sandbox: give pytest a writable HOME
++  # (the default /homeless-shelter is read-only) and point tiktoken at the cache.
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    export TIKTOKEN_CACHE_DIR=$(mktemp -d)
++    ln -s ${tiktokenCl100k} "$TIKTOKEN_CACHE_DIR"/${cl100kCacheKey}
++  '';
++
++  # We use pytestFlags because `disabledTests` cannot parse `[publisher PDF]` bits
++  pytestFlags = [
++    # Exercises a real PDF download (it deliberately bypasses the SSRF guard).
++    "--deselect=tests/test_pdf_cascade.py::TestTryAttachOaPdf::test_cascade_order"
++    # The SSRF guard resolves example.com before the mocked requests.get is reached.
++    "--deselect=tests/test_user_agent.py::TestEveryWiredClientIdentifiesItselfTheSameWay::test_sends_the_shared_constant[publisher PDF]"
++    "--deselect=tests/test_user_agent.py::TestEveryWiredClientIdentifiesItselfTheSameWay::test_does_not_pose_as_a_browser[publisher PDF]"
++    # Asserts on an error message that depends on the local Zotero install; upstream skips it on CI.
++    "--deselect=tests/test_webdav.py::test_download_attachment_file_falls_back_to_webdav"
++  ];
++
++  pythonImportsCheck = [ "zotero_mcp" ];
++
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Model Context Protocol server for Zotero";
++    homepage = "https://github.com/54yyyu/zotero-mcp";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      t4ccer
++      yzx9
++    ];
++    platforms = with lib.platforms; linux ++ darwin;
++    # Error: terminate called after throwing an instance of 'onnxruntime::OnnxRuntimeException'
++    broken = with stdenv.hostPlatform; (isLinux && isAarch64) || (isDarwin && isx86_64);
++    mainProgram = "zotero-mcp";
++  };
++})
