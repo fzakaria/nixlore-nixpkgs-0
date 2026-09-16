@@ -1,32 +1,44 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice-stable: 26.2.5.2 -> 26.8.0.3
-Date: Wed, 16 Sep 2026 19:13:13 +0000
-Message-ID: <562239.c5703121493@nixpkgs.nixlore.dev>
-In-Reply-To: <562239@nixpkgs.nixlore.dev>
-References: <562239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cypress: 15.19.0 -> 16.2.1
+Date: Wed, 16 Sep 2026 19:50:20 +0000
+Message-ID: <562252.c5703587594@nixpkgs.nixlore.dev>
+In-Reply-To: <562252@nixpkgs.nixlore.dev>
+References: <562252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562239#issuecomment-5703121493
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562252#issuecomment-5703587594
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libreoffice-unwrapped` fails to build on master?
+## `nixpkgs-review` result
 
-```
-libreoffice> Running phase: buildPhase
-libreoffice> build flags: -j10 SHELL=/nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/bash SHELL=/nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash
-libreoffice> mkdir -p /build/libreoffice-26.8.0.3/instdir
-libreoffice> Automatic fetching of external tarballs is disabled.
-libreoffice> /build/libreoffice-26.8.0.3/solenv/bin/install-gdb-printers -a /build/libreoffice-26.8.0.3/instdir -c
-libreoffice> make -j 10  -rs -f /build/libreoffice-26.8.0.3/Makefile.gbuild build  
-libreoffice> make[1]: warning: -j10 forced in submake: resetting jobserver mode.
-libreoffice> /nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash: line 1: git: command not found
-libreoffice> /nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/bash: line 1: /build/libreoffice-26.8.0.3/workdir/UnpackedTarball/dragonbox.version: No such file or directory
-libreoffice> make[1]: *** [/build/libreoffice-26.8.0.3/solenv/gbuild/UnpackedTarball.mk:170: /build/libreoffice-26.8.0.3/workdir/UnpackedTarball/dragonbox.version] Error 1
-libreoffice> make[1]: *** Waiting for unfinished jobs....
-libreoffice> make: *** [Makefile:312: build] Error 2
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-Reverting this bump makes the build succeed again.
+Command: `nixpkgs-review pr 562252`
+Commit: [`c2f0705861b6cb0ad20681b29dc006dd700eb40d`](https://github.com/NixOS/nixpkgs/commit/c2f0705861b6cb0ad20681b29dc006dd700eb40d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c2f0705861b6cb0ad20681b29dc006dd700eb40d..pull/562252/head))
+Merge: [`aa171fcac7db04b662e6a5aa0b95358dc8f27297`](https://github.com/NixOS/nixpkgs/commit/aa171fcac7db04b662e6a5aa0b95358dc8f27297)
+
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/35141760992/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cypress
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cypress
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- cypress
