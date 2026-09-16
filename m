@@ -1,51 +1,91 @@
-From: "cbarlin" <cbarlin@users.noreply.github.com>
+From: "cbarlin" <41846367+cbarlin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zulu27: init at 27.0.0
-Date: Wed, 16 Sep 2026 08:28:01 +0000
-Message-ID: <563815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zulu27: init at 27.0.0
+Date: Wed, 16 Sep 2026 08:28:02 +0000
+Message-ID: <563815.patch.c07980ce4222@nixpkgs.nixlore.dev>
+In-Reply-To: <563815@nixpkgs.nixlore.dev>
+References: <563815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563815/commits/c07980ce42228ab71600833db13ed34030f76922
 X-GitHub-Login: cbarlin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Init Zulu27 at 27.0.0
-
-Also ran some things on my local machine using the built version of zulu27 - everything worked.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563815
-base-commit: d596e2ca627b4f9f446e1da09c5ab47c868ce8aa
+ pkgs/development/compilers/zulu/27.nix | 46 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/compilers/zulu/27.nix
+
+diff --git a/pkgs/development/compilers/zulu/27.nix b/pkgs/development/compilers/zulu/27.nix
+new file mode 100644
+index 000000000000..ba6866f93865
+--- /dev/null
++++ b/pkgs/development/compilers/zulu/27.nix
+@@ -0,0 +1,46 @@
++{
++  callPackage,
++  enableJavaFX ? false,
++  ...
++}@args:
++
++let
++  # For Zulu 27, FX and non-FX versions can differ
++  zuluVersion = if enableJavaFX then "27.28.103" else "27.28.101";
++  jdkVersion = "27.0.0";
++in
++callPackage ./common.nix (
++  {
++    # Details from https://www.azul.com/downloads/?version=java-27&package=jdk
++    # Note that the latest build may differ by platform
++    dists = {
++      x86_64-linux = {
++        inherit zuluVersion jdkVersion;
++        hash =
++          if enableJavaFX then
++            "sha256:19wgslvpcz2jk8gwc4gb5y09cssn1s2cakjfm65ilh1wfdpdrpsj"
++          else
++            "sha256:0rq26lvvpz70xkapvnjczdprxbvd5jma4a9d7k0drpxyxp21bg6c";
++      };
++
++      aarch64-linux = {
++        inherit zuluVersion jdkVersion;
++        hash =
++          if enableJavaFX then
++            "sha256:0rwrn0k0wrd4c4x8kcpg4y5w85vy0yi7plfdw0adrqwpnzskbzbm"
++          else
++            "sha256:0f5sib00gy3v4h36iwhizvsdlq1b4ajw7k8z2103ii43ay3bz9cz";
++      };
++
++      aarch64-darwin = {
++        inherit zuluVersion jdkVersion;
++        hash =
++          if enableJavaFX then
++            "sha256:09rbmk80cyzajsq635gq1fvz4ll7v1yjcbx1yv7zp13iqhmiyck8"
++          else
++            "sha256:01wdi9s09dkv96cdv81awigp51x9lblb37j9jnyqx4zs28civ3qd";
++      };
++    };
++  }
++  // removeAttrs args [ "callPackage" ]
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4cce505519d7..e60ba2f83045 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4190,12 +4190,14 @@ with pkgs;
+       zulu17 = callPackage ../development/compilers/zulu/17.nix { };
+       zulu21 = callPackage ../development/compilers/zulu/21.nix { };
+       zulu25 = callPackage ../development/compilers/zulu/25.nix { };
++      zulu27 = callPackage ../development/compilers/zulu/27.nix { };
+     })
+     zulu8
+     zulu11
+     zulu17
+     zulu21
+     zulu25
++    zulu27
+     ;
+   zulu = zulu21;
+ 
