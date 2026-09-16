@@ -1,24 +1,49 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pgschema: build in sandbox
-Date: Wed, 16 Sep 2026 13:54:32 +0000
-Message-ID: <563904@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgschema: skip tests on darwin
+Date: Wed, 16 Sep 2026 13:54:33 +0000
+Message-ID: <563904.patch.d3973baf0a52@nixpkgs.nixlore.dev>
+In-Reply-To: <563904@nixpkgs.nixlore.dev>
+References: <563904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563904/commits/d3973baf0a5244c8e203f08131919f2bf99a7868
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #560683.
+Using `__darwinAllowLocalNetworking` allows binding to port 0, but
+darwin's sandbox blocks a required syscall
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit a44863928ae35247b635c5f2ef83d74a7a9c8a41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563904
-base-commit: d8d0b73c518e6e4a08c56d978e22ec336e551565
+ pkgs/by-name/pg/pgschema/package.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
+index 397d3bb6a2c7..066faae02adb 100644
+--- a/pkgs/by-name/pg/pgschema/package.nix
++++ b/pkgs/by-name/pg/pgschema/package.nix
+@@ -1,4 +1,5 @@
+ {
++  stdenv,
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+@@ -33,11 +34,15 @@ buildGoModule (finalAttrs: {
+     "github.com/pgplex/pgschema/internal/postgres.binariesPath=${postgresql}"
+   ];
+ 
++  # Tests fail in sandbox on darwin, with:
++  # Could not create shared memory segment: Cannot allocate memory
++  # Failed system call was shmget(key=18446744072262306125, size=56, 03600)
++  doCheck = !stdenv.hostPlatform.isDarwin;
++
+   doInstallCheck = true;
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  versionCheckProgramArg = "--help"; # there is no -v/--version
+ 
+   passthru.updateScript = nix-update-script { };
+ 
