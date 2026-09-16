@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SkyNixty" <SkyNixty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.quarto.quarto: 1.137.0 -> 1.138.0
-Date: Wed, 16 Sep 2026 20:22:06 +0000
-Message-ID: <563972.r5227902527@nixpkgs.nixlore.dev>
-In-Reply-To: <563972@nixpkgs.nixlore.dev>
-References: <563972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tty-clock: 2.3-unstable-2021-04-07 -> 2.4
+Date: Wed, 16 Sep 2026 20:22:27 +0000
+Message-ID: <564011.closed.1789590147@nixpkgs.nixlore.dev>
+In-Reply-To: <564011@nixpkgs.nixlore.dev>
+References: <564011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563972#pullrequestreview-5227902527
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564011
+X-GitHub-Login: SkyNixty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Closed without merging.
