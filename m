@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: add passwordlessSyncUsers option
-Date: Wed, 16 Sep 2026 22:02:56 +0000
-Message-ID: <563958.r5228822376@nixpkgs.nixlore.dev>
-In-Reply-To: <563958@nixpkgs.nixlore.dev>
-References: <563958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: fix CVE-2026-90678
+Date: Wed, 16 Sep 2026 22:03:32 +0000
+Message-ID: <563806.c5705223401@nixpkgs.nixlore.dev>
+In-Reply-To: <563806@nixpkgs.nixlore.dev>
+References: <563806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563958#pullrequestreview-5228822376
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563806#issuecomment-5705223401
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lgtm other than this
+> Change looks good. I wonder if the backport cleanly applies.
+
+Thanks. Probably not. I'll handle the backport manually and remove the label.
