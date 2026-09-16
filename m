@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: babashka: fails to find clojure tools when running jar
-Date: Thu, 27 Aug 2026 13:52:35 +0000
-Message-ID: <431312.closed.1787838755@nixpkgs.nixlore.dev>
-In-Reply-To: <431312@nixpkgs.nixlore.dev>
-References: <431312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nest-cli: 11.0.8 -> 11.0.10
+Date: Wed, 16 Sep 2026 13:06:14 +0000
+Message-ID: <431421.r5223048238@nixpkgs.nixlore.dev>
+In-Reply-To: <431421@nixpkgs.nixlore.dev>
+References: <431421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/431312
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/431421#pullrequestreview-5223048238
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
