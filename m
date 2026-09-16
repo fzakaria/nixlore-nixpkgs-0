@@ -1,42 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] chezmoi: 2.72.1 -> 2.72.2
-Date: Wed, 16 Sep 2026 23:01:00 +0000
-Message-ID: <564045.patch.6f29ba5957a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] gpu-screen-recorder-notification: 1.3.4 -> 1.3.6
+Date: Wed, 16 Sep 2026 23:01:01 +0000
+Message-ID: <564045.patch.bba8246272e7@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/6f29ba5957a30b7c871cd356d7c3a53f9f33f0aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/bba8246272e71fc3e0822e245ea4936cdab60206
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ch/chezmoi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
-index 66f71871cf8b..c1faeb19d227 100644
---- a/pkgs/by-name/ch/chezmoi/package.nix
-+++ b/pkgs/by-name/ch/chezmoi/package.nix
-@@ -8,16 +8,16 @@
+diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+index 702314da9e71..04e33c6ea7d2 100644
+--- a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
++++ b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+@@ -21,12 +21,12 @@
  
- buildGoModule (finalAttrs: {
-   pname = "chezmoi";
--  version = "2.72.1";
-+  version = "2.72.2";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gpu-screen-recorder-notification";
+-  version = "1.3.4";
++  version = "1.3.6";
  
-   src = fetchFromGitHub {
-     owner = "twpayne";
-     repo = "chezmoi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-L476KnX6L/Q36kS3rLr2FfE7dgcVda1pQqh0+GIU12E=";
-+    hash = "sha256-Ne64WoPZ+pICSG78jI63NjxaR9cTveFQFlA42VOHxzw=";
+   src = fetchgit {
+     url = "https://repo.dec05eba.com/gpu-screen-recorder-notification";
+     tag = finalAttrs.version;
+-    hash = "sha256-rGredPrTda6/3pG4+0k6fHr4fRSVCRvTC/+sRFytrWo=";
++    hash = "sha256-UmK9aDVsWgMZx9dCA0LFLmY0NLmhwh3O2VgztUzvPOs=";
    };
  
--  vendorHash = "sha256-LGWpCF29WDTNO/U3m07sVxxwePfAqkgYiENfJyjL39Q=";
-+  vendorHash = "sha256-xp5wzXAEF6qaxdCU2NGlD36ltGsTnxlfrneBAtTN+g4=";
- 
    nativeBuildInputs = [
-     installShellFiles
