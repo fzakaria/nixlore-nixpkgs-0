@@ -1,51 +1,121 @@
-From: "phip1611" <phip1611@users.noreply.github.com>
+From: "Philipp Schuster" <philipp.schuster@cyberus-technology.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libvirt: remove unneeded inputs + cleanup
-Date: Wed, 16 Sep 2026 12:44:35 +0000
-Message-ID: <563882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libvirt: remove unneeded inputs
+Date: Wed, 16 Sep 2026 12:44:36 +0000
+Message-ID: <563882.patch.d393c8ed38b9@nixpkgs.nixlore.dev>
+In-Reply-To: <563882@nixpkgs.nixlore.dev>
+References: <563882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563882/commits/d393c8ed38b98ce4c014f233b2efc7c7238e4886
 X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cleanup of the inputs of libvirt. Remove unneded deps and clean up to increase maintanability.
+None of these are used by libvirt 12.7.0:
 
-The search was assisted by an LLM. All findings manually verified.
+- dbus: there is no libdbus dependency, libvirt uses GDBus from glib.
+  The dbus-daemon substitution has been a silent no-op since [0]
+  (v9.4.0). It used --replace instead of --replace-fail, which is why
+  it never failed the build.
+- numad: never a build dependency, WITH_NUMAD only depends on numactl.
+  numad is invoked by name at runtime and stays in binPath.
+- bridge-utils: brctl is not invoked anywhere, only the kernel BRCTL_*
+  ioctl constants are used.
+- perlPackages.XMLXPath: no Perl script uses XML::XPath.
+- gmp: not referenced at all.
 
-## Things done
+[0]: https://gitlab.com/libvirt/libvirt/-/commit/4400f63636fc279350ec9d8461772d0229dffe85
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
+Assisted-by: Codex:GPT-5.6-Terra
 
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+On-behalf-of: SAP philipp.schuster@sap.com
+Signed-off-by: Philipp Schuster <philipp.schuster@cyberus-technology.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563882
-base-commit: 6e348fdae5fa81cf6ea6c30312a4b76608f3639c
+ pkgs/by-name/li/libvirt/package.nix | 17 +----------------
+ 1 file changed, 1 insertion(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
+index cbca805325e9..49d961067e82 100644
+--- a/pkgs/by-name/li/libvirt/package.nix
++++ b/pkgs/by-name/li/libvirt/package.nix
+@@ -2,11 +2,9 @@
+   lib,
+   bash,
+   bash-completion,
+-  bridge-utils,
+   coreutils,
+   curl,
+   darwin,
+-  dbus,
+   dnsmasq,
+   docutils,
+   fetchFromGitLab,
+@@ -26,7 +24,6 @@
+   openssh,
+   passt,
+   perl,
+-  perlPackages,
+   polkit,
+   pkg-config,
+   pmutils,
+@@ -61,7 +58,6 @@
+   util-linux ? null,
+ 
+   # Darwin
+-  gmp,
+   libiconv,
+   qemu,
+ 
+@@ -86,7 +82,6 @@ let
+       dnsmasq
+     ]
+     ++ lib.optionals isLinux [
+-      bridge-utils
+       dmidecode
+       dnsmasq
+       iproute2
+@@ -154,10 +149,6 @@ stdenv.mkDerivation rec {
+     done
+ 
+   ''
+-  + ''
+-    substituteInPlace meson.build \
+-      --replace "'dbus-daemon'," "'${lib.getBin dbus}/bin/dbus-daemon',"
+-  ''
+   + lib.optionalString isLinux ''
+     sed -i 's,define PARTED "parted",define PARTED "${parted}/bin/parted",' \
+       src/storage/storage_backend_disk.c \
+@@ -212,7 +203,6 @@ stdenv.mkDerivation rec {
+     ninja
+     pkg-config
+     perl
+-    perlPackages.XMLXPath
+   ]
+   ++ lib.optional (!isDarwin) rpcsvc-proto
+   # NOTE: needed for rpcgen
+@@ -222,7 +212,6 @@ stdenv.mkDerivation rec {
+     bash
+     bash-completion
+     curl
+-    dbus
+     glib
+     gnutls
+     libpcap
+@@ -244,15 +233,11 @@ stdenv.mkDerivation rec {
+     libtirpc
+     lvm2
+     numactl
+-    numad
+     parted
+     systemd
+     util-linux
+   ]
+-  ++ lib.optionals isDarwin [
+-    gmp
+-    libiconv
+-  ]
++  ++ lib.optionals isDarwin [ libiconv ]
+   ++ lib.optionals enableCeph [ ceph ]
+   ++ lib.optionals enableGlusterfs [ glusterfs ]
+   ++ lib.optionals enableIscsi [
