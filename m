@@ -1,44 +1,42 @@
-From: "Jhony Angulo" <leohjaf@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] just-lsp: 0.7.1 -> 0.8.0
-Date: Wed, 16 Sep 2026 23:00:59 +0000
-Message-ID: <564045.patch.0783edc22161@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] chezmoi: 2.72.1 -> 2.72.2
+Date: Wed, 16 Sep 2026 23:01:00 +0000
+Message-ID: <564045.patch.6f29ba5957a3@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/0783edc22161e96628666a1716d9ba6c31be422d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/6f29ba5957a30b7c871cd356d7c3a53f9f33f0aa
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ju/just-lsp/package.nix | 6 +++---
+ pkgs/by-name/ch/chezmoi/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
-index c3b19a7d8c8b..7d58624e7422 100644
---- a/pkgs/by-name/ju/just-lsp/package.nix
-+++ b/pkgs/by-name/ju/just-lsp/package.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/by-name/ch/chezmoi/package.nix b/pkgs/by-name/ch/chezmoi/package.nix
+index 66f71871cf8b..c1faeb19d227 100644
+--- a/pkgs/by-name/ch/chezmoi/package.nix
++++ b/pkgs/by-name/ch/chezmoi/package.nix
+@@ -8,16 +8,16 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "just-lsp";
--  version = "0.7.1";
-+  version = "0.8.0";
+ buildGoModule (finalAttrs: {
+   pname = "chezmoi";
+-  version = "2.72.1";
++  version = "2.72.2";
  
-   __structuredAttrs = true;
- 
-@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "terror";
-     repo = "just-lsp";
-     tag = finalAttrs.version;
--    hash = "sha256-MQzXXsosKyFBRJBXB8Om9Su5aZDGSnW8rGdLfvuCo6U=";
-+    hash = "sha256-V075W4jrHGhOraSzoVCVtK3WSTCyb8lm6Vdfxyo8UOY=";
+   src = fetchFromGitHub {
+     owner = "twpayne";
+     repo = "chezmoi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-L476KnX6L/Q36kS3rLr2FfE7dgcVda1pQqh0+GIU12E=";
++    hash = "sha256-Ne64WoPZ+pICSG78jI63NjxaR9cTveFQFlA42VOHxzw=";
    };
  
--  cargoHash = "sha256-D52hr/h2+/GTp95ZZJWxh6wXLa6FU/xVlP/2M8A6KL8=";
-+  cargoHash = "sha256-yp/4n1WR/JqhyGeK7CTvfaeHAu+9yhRiYI0W2ZBF6VY=";
+-  vendorHash = "sha256-LGWpCF29WDTNO/U3m07sVxxwePfAqkgYiENfJyjL39Q=";
++  vendorHash = "sha256-xp5wzXAEF6qaxdCU2NGlD36ltGsTnxlfrneBAtTN+g4=";
  
-   nativeInstallCheckInputs = [
-     versionCheckHook
+   nativeBuildInputs = [
+     installShellFiles
