@@ -1,17 +1,15 @@
-From: "Atemo-C" <Atemo-C@users.noreply.github.com>
+From: "oneingan" <oneingan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nitter: 0-unstable-2026-07-11 -> 0-unstable-2026-10-10
-Date: Wed, 16 Sep 2026 16:18:49 +0000
-Message-ID: <554340.c5700787389@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 18:47:19 +0000
+Message-ID: <554340.c5702781706@nixpkgs.nixlore.dev>
 In-Reply-To: <554340@nixpkgs.nixlore.dev>
 References: <554340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554340#issuecomment-5700787389
-X-GitHub-Login: Atemo-C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554340#issuecomment-5702781706
+X-GitHub-Login: oneingan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> " UPDATE: Following legal advice, the Nitter project will continue. More details will be announced soon." from project README
-
-This was here over a week before everything was fully taken offline and archived. Does anyone with Matrix have any news on the official channel? https://matrix.to/#/#nitter:matrix.org
+Not true: https://github.com/zedeus/nitter/commit/1428b4c2b4246f92a7e5b2673438e5fb39fcc4a3
