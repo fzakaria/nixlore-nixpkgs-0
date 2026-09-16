@@ -1,43 +1,53 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] harlequin: 2.14.0 -> 2.15.0
-Date: Wed, 16 Sep 2026 17:15:14 +0000
-Message-ID: <563969.patch.93f664612763@nixpkgs.nixlore.dev>
-In-Reply-To: <563969@nixpkgs.nixlore.dev>
-References: <563969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] passff-host: fetch pass executable by lib.getExe
+Date: Wed, 16 Sep 2026 17:15:21 +0000
+Message-ID: <563970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563969/commits/93f664612763cc6084d764ac7c088a75331a7c4d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563970
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tconbeer/harlequin/compare/v2.14.0...v2.15.0
+This trivially adds support for `passff-host.override { pass = passage; }` and `passff-host.override { pass = gopass; }`. Upstream recently added support for alternative implementations, which just changes the pass binary being called [1].
 
-Changelog: https://github.com/tconbeer/harlequin/releases/tag/v2.15.0
+[1] https://codeberg.org/PassFF/passff-host/commit/ec10f9c1539d95a0b3bc793f86234f5ac31e22d7
+
+No rebuilds for existing `apssff-host`, just makes the override slightly nicer.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ha/harlequin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ha/harlequin/package.nix b/pkgs/by-name/ha/harlequin/package.nix
-index 843a6a5919f8..0caabc684177 100644
---- a/pkgs/by-name/ha/harlequin/package.nix
-+++ b/pkgs/by-name/ha/harlequin/package.nix
-@@ -13,7 +13,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "harlequin";
--  version = "2.14.0";
-+  version = "2.15.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -21,7 +21,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "tconbeer";
-     repo = "harlequin";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-sInr0zOw2efjbcr5+clzNodODCnzwVH36vOD+LJY0IM=";
-+    hash = "sha256-lxLETZ8lL13D5qWDDUIXl0UBEq0RHz16V8JVO1qOggc=";
-   };
- 
-   postPatch =
+GitHub: https://github.com/NixOS/nixpkgs/pull/563970
+base-commit: d7552af4ee0905162719376cd2b959c43561d46f
