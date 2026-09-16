@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-26.05] vouch-proxy: patch CVE-2026-55149
-Date: Wed, 16 Sep 2026 12:16:04 +0000
-Message-ID: <563827.merged.1789560964@nixpkgs.nixlore.dev>
-In-Reply-To: <563827@nixpkgs.nixlore.dev>
-References: <563827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brook: 20240606 -> 20270101
+Date: Wed, 16 Sep 2026 12:21:58 +0000
+Message-ID: <563847.r5222554684@nixpkgs.nixlore.dev>
+In-Reply-To: <563847@nixpkgs.nixlore.dev>
+References: <563847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563827
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563847#pullrequestreview-5222554684
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 0ee87dbd6efe87ba639882b2360840fea67afd8c.
+Approved.
+
+Reviewed-by: xrelkd <xrelkd@users.noreply.github.com>
