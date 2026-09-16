@@ -1,39 +1,82 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] mastodon: 4.6.7 -> 4.6.8
-Date: Wed, 16 Sep 2026 23:00:44 +0000
-Message-ID: <564045.patch.1408d54b029d@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] netboxPlugins.netbox-peering-manager: init at 0.3.1
+Date: Wed, 16 Sep 2026 23:00:45 +0000
+Message-ID: <564045.patch.30877ba22366@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/1408d54b029dbbc4040ccc87ea9d3e6c485a9dc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/30877ba223669242c8f79986d0b7af22142a380d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/mastodon/source.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../netbox-peering-manager/package.nix        | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix
 
-diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
-index cf938f6c2ade..318078c1d8f7 100644
---- a/pkgs/by-name/ma/mastodon/source.nix
-+++ b/pkgs/by-name/ma/mastodon/source.nix
-@@ -5,14 +5,14 @@
-   patches ? [ ],
- }:
- let
--  version = "4.6.7";
-+  version = "4.6.8";
- in
- applyPatches {
-   src = fetchFromGitHub {
-     owner = "mastodon";
-     repo = "mastodon";
-     rev = "v${version}";
--    hash = "sha256-gSJXe4/uRYYKQTmjMirD2uFA7ymRl2LQP6VHt8nBD9k=";
-+    hash = "sha256-fDbQunhcpnMnIufEX2oRH9vulsHjtlR95boj0M2O3CQ=";
-     passthru = {
-       inherit version;
-       yarnHash = "sha256-VlOG91ZuO+1UXTbtwIrYUbqHjmSfPSfLhrf4TxCJqJ0=";
+diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix
+new file mode 100644
+index 000000000000..8248fa92c48b
+--- /dev/null
++++ b/pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  httpx,
++  tenacity,
++  netbox,
++  python,
++}:
++let
++  inherit (netbox.plugins) netbox-routing;
++in
++buildPythonPackage (finalAttrs: {
++  pname = "netbox-peering-manager";
++  version = "0.3.1";
++  pyproject = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "jsenecal";
++    repo = "netbox-peering-manager";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+sgQo2ahFHNNfSK8MTT75BbFTgf4GqFRxF9DZtBu2yI=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    netbox-routing
++    tenacity
++    httpx
++  ];
++
++  pythonRelaxDeps = [ "netbox-routing" ];
++
++  nativeCheckInputs = [ netbox ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [ "netbox_peering_manager" ];
++
++  passthru.pluginName = "netbox_peering_manager";
++
++  meta = {
++    description = "NetBox plugin for BGP Peering and related objects documentation";
++    homepage = "https://jsenecal.github.io/netbox-peering-manager/";
++    changelog = "https://github.com/jsenecal/netbox-peering-manager/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ felbinger ];
++    platforms = lib.platforms.linux;
++  };
++})
