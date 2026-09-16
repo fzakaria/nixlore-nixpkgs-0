@@ -1,84 +1,190 @@
-From: "Casey Link" <14830+Ramblurr@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] roon-server: 2.70.1671 -> 2.71.1683
-Date: Wed, 16 Sep 2026 23:00:11 +0000
-Message-ID: <564045.patch.c2bb4505e50d@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] bazarr: separate frontend and backend packaging
+Date: Wed, 16 Sep 2026 23:00:12 +0000
+Message-ID: <564045.patch.fe7f97f4c85a@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/c2bb4505e50d8a4d5b0e921bc4b5d6d7564a87da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/fe7f97f4c85a717fc673cefe5647575cd4adb3b0
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.roonlabs.com/t/roon-2-71-hotfix-1683-is-live/323450
-
-Assisted-by: Pi (OpenAI Codex gpt-5.6-sol)
+Builds the backend with buildPythonApplication and the frontend
+separately with buildNpmPackage. This applies language-specific
+tooling to each component and keeps each component independently
+reusable and overridable.
 ---
- pkgs/by-name/ro/roon-server/package.nix | 18 ++++++------------
- 1 file changed, 6 insertions(+), 12 deletions(-)
+ pkgs/by-name/ba/bazarr/package.nix | 117 +++++++++++++++--------------
+ 1 file changed, 62 insertions(+), 55 deletions(-)
 
-diff --git a/pkgs/by-name/ro/roon-server/package.nix b/pkgs/by-name/ro/roon-server/package.nix
-index 7c92324111f7..5eef70809318 100644
---- a/pkgs/by-name/ro/roon-server/package.nix
-+++ b/pkgs/by-name/ro/roon-server/package.nix
-@@ -16,7 +16,7 @@
-   stdenv,
+diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
+index 3b531409b618..b984bf389e43 100644
+--- a/pkgs/by-name/ba/bazarr/package.nix
++++ b/pkgs/by-name/ba/bazarr/package.nix
+@@ -1,29 +1,16 @@
+ {
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchNpmDeps,
+-  nodejs,
+-  npmHooks,
++  buildNpmPackage,
+   dart-sass,
+-  makeBinaryWrapper,
+-  python313,
++  fetchFromGitHub,
+   ffmpeg,
+-  unar,
+-  nixosTests,
++  lib,
+   nix-update-script,
++  nixosTests,
++  nodejs_22,
++  python313Packages,
++  unar,
  }:
- let
--  version = "2.70.1671";
-+  version = "2.71.1683";
-   urlVersion = builtins.replaceStrings [ "." ] [ "0" ] version;
- in
- stdenv.mkDerivation {
-@@ -25,7 +25,7 @@ stdenv.mkDerivation {
+-let
+-  python = python313.withPackages (ps: [
+-    ps.lxml
+-    ps.numpy
+-    ps.pillow
+-    ps.psycopg2
+-    ps.setuptools
+-    ps.webrtcvad
+-  ]);
+-in
+-stdenv.mkDerivation (finalAttrs: {
++python313Packages.buildPythonApplication (finalAttrs: {
+   pname = "bazarr";
+   version = "1.6.0";
  
-   src = fetchurl {
-     url = "https://download.roonlabs.com/updates/production/RoonServer_linuxx64_${urlVersion}.tar.bz2";
--    hash = "sha256-vYFhYMGFyu/eaQnVoRij9aUP9aZvxBj8N7yHmXD7904=";
-+    hash = "sha256-z/8rORTsDUhgh2hfep62jMVeAvX/c5HW4vBkVnvhcQc=";
+@@ -34,41 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-r3H0JEcGYzQOTHVR/zONmtOIF+LnJd+qn2pcAj8vdOA=";
    };
  
-   dontConfigure = true;
-@@ -50,19 +50,14 @@ stdenv.mkDerivation {
-       # NB: While this might seem like odd behavior, it's what Roon expects. The
-       # tarball distribution provides scripts that do a bunch of nonsense on top
-       # of what wrapBin is doing here, so consider it the lesser of two evils.
--      # I didn't bother checking whether the symlinks are really necessary, but
--      # I wouldn't put it past Roon to have custom code based on the binary
--      # name, so we're playing it safe.
-       wrapBin = binPath: ''
-         (
-           binDir="$(dirname "${binPath}")"
-           binName="$(basename "${binPath}")"
--          dotnetDir="$out/RoonDotnet"
-+          actualBin="$binDir/$binName.exe"
+-  npmRoot = "frontend";
+-  npmDeps = fetchNpmDeps {
+-    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
+-    inherit (finalAttrs) src;
+-    sourceRoot = "${finalAttrs.src.name}/frontend";
+-    hash = "sha256-cb++eqVtKZer9B1rwJ9WR4mZImnASeFU2MojgXAPWf4=";
+-  };
+-
+-  nativeBuildInputs = [
+-    nodejs
+-    npmHooks.npmConfigHook
+-    dart-sass
+-    makeBinaryWrapper
++  dependencies = with python313Packages; [
++    lxml
++    numpy
++    pillow
++    psycopg2
++    setuptools
++    webrtcvad
+   ];
  
--          ln -sf "$dotnetDir/dotnet" "$dotnetDir/$binName"
-           rm "${binPath}"
--          makeWrapper "$dotnetDir/$binName" "${binPath}" \
--            --add-flags "$binDir/$binName.dll" \
-+          makeWrapper "$actualBin" "${binPath}" \
-             --argv0 "$binName" \
-             --prefix LD_LIBRARY_PATH : "${
-               lib.makeLibraryPath [
-@@ -72,7 +67,7 @@ stdenv.mkDerivation {
-                 openssl
-               ]
-             }" \
--            --prefix PATH : "$dotnetDir" \
-+            --prefix PATH : "$binDir" \
-             --prefix PATH : "${
-               lib.makeBinPath [
-                 alsa-utils
-@@ -80,8 +75,7 @@ stdenv.mkDerivation {
-                 ffmpeg
-               ]
-             }" \
--            --chdir "$binDir" \
--            --set DOTNET_ROOT "$dotnetDir"
-+            --chdir "$binDir"
-         )
-       '';
-     in
+-  buildPhase = ''
+-    runHook preBuild
+-    pushd frontend
+-    # sass-embedded's bundled Dart compiler won't run in the sandbox; use nixpkgs' dart-sass.
+-    # https://github.com/sass/embedded-host-node/issues/334
+-    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
+-      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
+-    npm run build
+-    popd
+-    runHook postBuild
+-  '';
++  __structuredAttrs = true;
++  dontBuild = true;
++  dontWrapPythonPrograms = true;
++  pyproject = false;
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/share/bazarr/frontend
+-    cp -r bazarr bazarr.py custom_libs libs migrations $out/share/bazarr/
+-    cp -r frontend/build $out/share/bazarr/frontend/build
++    mkdir -p $out/lib/bazarr/frontend
++    cp -r bazarr bazarr.py custom_libs libs migrations $out/lib/bazarr/
++    cp -r ${finalAttrs.passthru.frontend} $out/lib/bazarr/frontend/build
+ 
+-    printf '%s' "${finalAttrs.version}" > $out/share/bazarr/VERSION
++    printf '%s' "${finalAttrs.version}" > $out/lib/bazarr/VERSION
+ 
+     printf '%s' "${
+       lib.generators.toKeyValue { } {
+@@ -77,29 +51,62 @@ stdenv.mkDerivation (finalAttrs: {
+         packageversion = finalAttrs.version;
+         packageauthor = "nixpkgs";
+       }
+-    }" > $out/share/bazarr/package_info
++    }" > $out/lib/bazarr/package_info
+ 
+-    makeWrapper ${lib.getExe python} $out/bin/bazarr \
+-      --add-flags $out/share/bazarr/bazarr.py \
++    makeWrapper ${lib.getExe python313Packages.python} $out/bin/bazarr \
++      --add-flags $out/lib/bazarr/bazarr.py \
+       --prefix PATH : ${
+         lib.makeBinPath [
+           ffmpeg
+           unar
+         ]
+-      }
++      } \
++      --prefix PYTHONPATH : ${python313Packages.makePythonPath finalAttrs.passthru.dependencies} \
++      --set PYTHONNOUSERSITE true
+ 
+     runHook postInstall
+   '';
+ 
+   passthru = {
++    frontend = buildNpmPackage {
++      inherit (finalAttrs) src version;
++      pname = "${finalAttrs.pname}-frontend";
++
++      sourceRoot = "${finalAttrs.src.name}/frontend";
++
++      nodejs = nodejs_22;
++
++      npmDepsHash = "sha256-cb++eqVtKZer9B1rwJ9WR4mZImnASeFU2MojgXAPWf4=";
++
++      nativeBuildInputs = [ dart-sass ];
++
++      # sass-embedded's bundled Dart compiler won't run in the sandbox; use nixpkgs' dart-sass.
++      # https://github.com/sass/embedded-host-node/issues/334
++      preBuild = ''
++        substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
++          --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
++      '';
++
++      installPhase = ''
++        runHook preInstall
++        mv build $out
++        runHook postInstall
++      '';
++
++      dontFixup = true;
++    };
++
+     tests.smoke-test = nixosTests.bazarr;
+-    updateScript = nix-update-script { };
++
++    updateScript = nix-update-script {
++      extraArgs = lib.cli.toCommandLineGNU { } { subpackage = "frontend"; };
++    };
+   };
+ 
+   meta = {
+     description = "Subtitle manager for Sonarr and Radarr";
+     homepage = "https://www.bazarr.media/";
+-    changelog = "https://github.com/morpheus65535/bazarr/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/morpheus65535/bazarr/releases/tag/${finalAttrs.src.tag}";
+     sourceProvenance = with lib.sourceTypes; [ fromSource ];
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [
