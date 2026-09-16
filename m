@@ -1,47 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuicr: 0.25.0 -> 0.26.0
-Date: Wed, 16 Sep 2026 07:10:09 +0000
-Message-ID: <563794.patch.ed6c49013dab@nixpkgs.nixlore.dev>
-In-Reply-To: <563794@nixpkgs.nixlore.dev>
-References: <563794@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "nixos/systemd: enable startSession for run0"
+Date: Wed, 16 Sep 2026 07:12:56 +0000
+Message-ID: <563795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563794/commits/ed6c49013dab50b88198d8cf0254a9417b538949
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563795
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/agavra/tuicr/compare/v0.25.0...v0.26.0
+This reverts commit 0ac20b8d029f5c33f8a0dbc0e121a996233b38ab.
 
-Changelog: https://github.com/agavra/tuicr/blob/v0.26.0/CHANGELOG.md
+Caused issues, see https://github.com/NixOS/nixpkgs/pull/553446#issuecomment-5690794974.
+Happy to try again with more testing once stc properly supports this.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/tu/tuicr/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/tu/tuicr/package.nix b/pkgs/by-name/tu/tuicr/package.nix
-index 1ca9b6bb95c9..8e50cd89d3dd 100644
---- a/pkgs/by-name/tu/tuicr/package.nix
-+++ b/pkgs/by-name/tu/tuicr/package.nix
-@@ -9,7 +9,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tuicr";
--  version = "0.25.0";
-+  version = "0.26.0";
- 
-   __structuredAttrs = true;
- 
-@@ -17,10 +17,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "agavra";
-     repo = "tuicr";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nbjvSRrbJ4LQrn8l0FJ8R5PNpq7gcQR8m78agL59zqs=";
-+    hash = "sha256-eu6+jDsCHLWPqMTSWTgtTr9bFiYYAAPFWfR+5dGgefE=";
-   };
- 
--  cargoHash = "sha256-9L1G0O5kE9EOFAQ092R/C9/SC48K0YcD5D2WjEvkeK0=";
-+  cargoHash = "sha256-WrWoTPgdUNF0xQ/Q0GbPGwcOMP5i3clBmyeHcFMsNso=";
- 
-   strictDeps = true;
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/563795
+base-commit: afd9bf1dffb81e6d60c450a2dd4a95aaf4d74770
