@@ -1,27 +1,27 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "RazYang" <RazYang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] devShell interface
-Date: Wed, 09 Sep 2026 19:19:55 +0000
-Message-ID: <509697.rc3972157683@nixpkgs.nixlore.dev>
-In-Reply-To: <509697.rc3615988450@nixpkgs.nixlore.dev>
-References: <509697@nixpkgs.nixlore.dev> <509697.rc3615988450@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 12:27:38 +0000
+Message-ID: <509697.rc4025990355@nixpkgs.nixlore.dev>
+In-Reply-To: <509697.patch.8cc707845c86@nixpkgs.nixlore.dev>
+References: <509697@nixpkgs.nixlore.dev> <509697.patch.8cc707845c86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509697#discussion_r3972157683
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509697#discussion_r4025990355
+X-GitHub-Login: RazYang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -1727,6 +1727,22 @@ This may cause problems with code that does advanced stack manipulation, and deb
+> diff --git a/pkgs/stdenv/get-env.sh b/pkgs/stdenv/get-env.sh
+> @@ -0,0 +1,306 @@
 > [...]
-> +{
-> +  overlays = [
-> +    (final: prev: prev.mkStdenvDevShell.override { shell = "/run/current-system/sw/bin/bash"; })
-> +  ];
-> +}
-> +```
+> +    printf '\n'
 > +
-> +To completely customize the development shell of a specific package, you can provide a `mkDevShell` argument to `mkDerivation`. `mkDevShell` should take a single named argument, `drvAttrs`, which will be the value of the final package derivation's `.drvAttrs` attribute. Its primary output should be a directory containing a `./bin/run-shell` executable, which `nix develop` runs to enter the shell, a `./env` file containing text that will be printed by `nix print-dev-env`, and a `./env.json` file containing text that will be printed by `nix print-dev-env --json`. The resulting development shell derivation should have `meta.mainProgram = "run-shell"`.
+> +    for var in "${__saved_vars[@]}"; do
+> +        printf '%s="$%s${nix_saved_%s:+:$nix_saved_%s}"\n' "$var" "$var" "$var" "$var"
+> +    done
+> +    printf '\n'
+> +
+> +    printf '%s\n'   'if [[ -z "${NIX_BUILD_TOP:-}" ]]; then'
 
-It might not be though, the way I see it they are completely open-ended and could just as well be in a different shell language because nix doesn't directly consume them. So I like the name that ties them with the command (print-dev-env), rather than the default stdenv bash implementation that someone may or may not be using. I think they should either remain open-ended or be torn out completely, and I think it's a good selling point for this rework.
+IIUC the savedVars logic got ported but [ignoreVars](https://github.com/lisanna-dettwyler/nix/blob/fc618ec26845357841e3bdaa51544457d7181f0e/src/nix/develop.cc#L319) didn't — with nix now exec'ing bin/run-shell as-is there's no second filtering pass anymore, so wouldn't HOME=/homeless-shelter and NIX_BUILD_TOP=/build leak into the dumped env? The latter also seems to make the -z NIX_BUILD_TOP guard below a no-op, leaving TMPDIR pointing at a nonexistent /build
