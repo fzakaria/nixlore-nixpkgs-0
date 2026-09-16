@@ -1,52 +1,42 @@
-From: "Julian Stecklina" <julian.stecklina@cyberus-technology.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] systemd: fix updatectl <-> systemd-updated communication
-Date: Wed, 16 Sep 2026 13:25:49 +0000
-Message-ID: <563894.patch.1c2970c1926d@nixpkgs.nixlore.dev>
-In-Reply-To: <563894@nixpkgs.nixlore.dev>
-References: <563894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 1.10.6 -> 1.12.1
+Date: Wed, 16 Sep 2026 13:26:24 +0000
+Message-ID: <563811.c5698222289@nixpkgs.nixlore.dev>
+In-Reply-To: <563811@nixpkgs.nixlore.dev>
+References: <563811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563894/commits/1c2970c1926d8fb76e0bfa090492e98a7f7ddfa1
-X-GitHub-Login: blitz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563811#issuecomment-5698222289
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-updatectl currently fails to hear back from systemd-updated after an
-update and assumes that no further action is to be taken. This means
-in practice that `updatectl update --reboot` doesn't reboot after an
-update.
+## :white_check_mark: `nixpkgs-review` result
 
-Not-cherry-picked-because: Unstable is already on v261 with the fix
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 563811`
+Commit: [`7b02964eb1cf71bd3c61fed40b9d6d7766c31437`](https://github.com/NixOS/nixpkgs/commit/7b02964eb1cf71bd3c61fed40b9d6d7766c31437) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b02964eb1cf71bd3c61fed40b9d6d7766c31437..pull/563811/head))
+Merge: [`bbbf36830a040159b0465dc0032173c0db64a16b`](https://github.com/NixOS/nixpkgs/commit/bbbf36830a040159b0465dc0032173c0db64a16b)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/35101141297/attempts/1
+
 ---
- pkgs/os-specific/linux/systemd/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index 3bc724c8338d..c5634c5d31a5 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -5,6 +5,7 @@
-   pkgsCross,
-   testers,
-   fetchFromGitHub,
-+  fetchpatch,
-   buildPackages,
-   makeBinaryWrapper,
-   ninja,
-@@ -237,6 +238,15 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0003-add-rootprefix-to-lookup-dir-paths.patch
-     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-     ./0005-core-don-t-taint-on-unmerged-usr.patch
-+
-+    (fetchpatch {
-+      url = "https://github.com/systemd/systemd/commit/db3bfa0c4cd7f5246ca73d399c8f9e2e337bd313.patch";
-+      hash = "sha256-EXg0JV6G4nLc2IrpslooSGzZ9x4dHB+ruX6QsWksUYI=";
-+
-+      excludes = [
-+        "test/units/TEST-72-SYSUPDATE.sh"
-+      ];
-+    })
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
-     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+- omnictl
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- omnictl
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- omnictl
