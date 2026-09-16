@@ -1,82 +1,42 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] netboxPlugins.netbox-peering-manager: init at 0.3.1
-Date: Wed, 16 Sep 2026 23:00:45 +0000
-Message-ID: <564045.patch.30877ba22366@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] go-dnscollector: 3.0.0 -> 3.1.0
+Date: Wed, 16 Sep 2026 23:00:46 +0000
+Message-ID: <564045.patch.08f6dedf130d@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/30877ba223669242c8f79986d0b7af22142a380d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/08f6dedf130d7e4d8914315f82e561a3c7b4604e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../netbox-peering-manager/package.nix        | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix
+ pkgs/by-name/go/go-dnscollector/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix
-new file mode 100644
-index 000000000000..8248fa92c48b
---- /dev/null
-+++ b/pkgs/by-name/ne/netbox/plugins/netbox-peering-manager/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  httpx,
-+  tenacity,
-+  netbox,
-+  python,
-+}:
-+let
-+  inherit (netbox.plugins) netbox-routing;
-+in
-+buildPythonPackage (finalAttrs: {
-+  pname = "netbox-peering-manager";
-+  version = "0.3.1";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jsenecal";
-+    repo = "netbox-peering-manager";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+sgQo2ahFHNNfSK8MTT75BbFTgf4GqFRxF9DZtBu2yI=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    netbox-routing
-+    tenacity
-+    httpx
-+  ];
-+
-+  pythonRelaxDeps = [ "netbox-routing" ];
-+
-+  nativeCheckInputs = [ netbox ];
-+
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
-+
-+  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+
-+  pythonImportsCheck = [ "netbox_peering_manager" ];
-+
-+  passthru.pluginName = "netbox_peering_manager";
-+
-+  meta = {
-+    description = "NetBox plugin for BGP Peering and related objects documentation";
-+    homepage = "https://jsenecal.github.io/netbox-peering-manager/";
-+    changelog = "https://github.com/jsenecal/netbox-peering-manager/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+diff --git a/pkgs/by-name/go/go-dnscollector/package.nix b/pkgs/by-name/go/go-dnscollector/package.nix
+index 5b34322ab586..693488db703e 100644
+--- a/pkgs/by-name/go/go-dnscollector/package.nix
++++ b/pkgs/by-name/go/go-dnscollector/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "go-dnscollector";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dmachard";
+     repo = "DNS-collector";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DUpNgnvCKTGU01Qh3L/foVUDHgXHICtOl6wFpNi1KaA=";
++    hash = "sha256-W0fCI/1aiSbKiFQ/DwNuc2+NSGs+QwN+Gv9OUu5rLOY=";
+   };
+ 
+-  vendorHash = "sha256-DRb/l8sXqugl8zh+QHO7a0KYF/JS4yDQ11L6MJPipd4=";
++  vendorHash = "sha256-6GMoyJy9HtuGjur1VwtgP3G9CXBKiJZlK/4YNPxhIgo=";
+ 
+   subPackages = [ "." ];
+ 
