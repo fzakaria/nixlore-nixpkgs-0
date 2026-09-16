@@ -1,16 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/llama-cpp: add multi-instance support
-Date: Sun, 13 Sep 2026 20:35:37 +0000
-Message-ID: <488117.c5655956594@nixpkgs.nixlore.dev>
-In-Reply-To: <488117@nixpkgs.nixlore.dev>
-References: <488117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] dprint-plugins.dprint-plugin-biome: 0.11.12 -> 0.11.13
+Date: Wed, 16 Sep 2026 13:09:34 +0000
+Message-ID: <488444.r5223093382@nixpkgs.nixlore.dev>
+In-Reply-To: <488444@nixpkgs.nixlore.dev>
+References: <488444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488117#issuecomment-5655956594
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/488444#pullrequestreview-5223093382
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm setting up local inference and naturally encountering this use case of needing multiple llama-cpp services in parallel. This PR, if it had been merged, would probably have answered my use case.
-BTW, I see that we have [modular services](https://nixos.org/manual/nixos/stable/#modular-services) now, and it seems that another way that would have answered my use case would have been if the llama-cpp service had been a modular service (saying this without having read/understood the docs in depth, so maybe there's a catch).
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
