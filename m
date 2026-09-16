@@ -1,17 +1,17 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.letsencrypt:_1.1.0_=E2=86=92_2.1.?= =?utf-8?q?0?=
-Date: Wed, 16 Sep 2026 11:55:32 +0000
-Message-ID: <563329.r5222289569@nixpkgs.nixlore.dev>
-In-Reply-To: <563329@nixpkgs.nixlore.dev>
-References: <563329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 18.21.2 -> 19.0.1, use finalAttrs
+Date: Wed, 16 Sep 2026 11:56:01 +0000
+Message-ID: <563527.c5697018474@nixpkgs.nixlore.dev>
+In-Reply-To: <563527@nixpkgs.nixlore.dev>
+References: <563527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563329#pullrequestreview-5222289569
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563527#issuecomment-5697018474
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> (A little offtopic: how do you build for all architectures at once?)
 
-Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
+If you have [remote builders](https://nix.dev/manual/nix/2.25/advanced-topics/distributed-builds) of those arches configured you can use the `--systems` flag to space-separate multiple arches in nixpkgs-review!
