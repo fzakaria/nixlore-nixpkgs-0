@@ -1,19 +1,17 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Fridolin42" <Fridolin42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Wed, 16 Sep 2026 15:31:02 +0000
-Message-ID: <563175.rc4027797620@nixpkgs.nixlore.dev>
-In-Reply-To: <563175.rc4026925694@nixpkgs.nixlore.dev>
-References: <563175@nixpkgs.nixlore.dev> <563175.rc4026925694@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_tutanota-desktop_357.260812.1_=E2=86=92_359?= =?utf-8?q?.260904.0?=
+Date: Wed, 16 Sep 2026 15:42:05 +0000
+Message-ID: <563292.c5700271227@nixpkgs.nixlore.dev>
+In-Reply-To: <563292@nixpkgs.nixlore.dev>
+References: <563292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4027797620
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563292#issuecomment-5700271227
+X-GitHub-Login: Fridolin42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
+https://github.com/NixOS/nixpkgs/pull/558415
 
-Added it.
-
-About darwin support, I was researching about it again, and I found out about [ATSApplicationFontsPath](https://developer.apple.com/documentation/bundleresources/information-property-list/atsapplicationfontspath), which should simpler, but I'll try it in another PR after we finish this one
+@Shochraos update is completed
