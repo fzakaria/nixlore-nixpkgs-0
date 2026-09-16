@@ -1,15 +1,27 @@
-From: "3j14" <3j14@users.noreply.github.com>
+From: "knightfemale" <knightfemale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitfourchette: init at 1.11.0
-Date: Mon, 14 Sep 2026 12:23:30 +0000
-Message-ID: <533880.c5663843311@nixpkgs.nixlore.dev>
-In-Reply-To: <533880@nixpkgs.nixlore.dev>
-References: <533880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] byterover-cli: init at 3.16.1
+Date: Wed, 16 Sep 2026 05:03:18 +0000
+Message-ID: <533625.c5692307725@nixpkgs.nixlore.dev>
+In-Reply-To: <533625@nixpkgs.nixlore.dev>
+References: <533625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533880#issuecomment-5663843311
-X-GitHub-Login: 3j14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533625#issuecomment-5692307725
+X-GitHub-Login: knightfemale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you all for the support! Was a pleasant experience for my first contribution 😊
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 533625`
+Commit: `334504c4a3d9f567b9adeea6f7bf27a22b77f033`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- byterover-cli
