@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "staticdev" <staticdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amnezia-vpn: 5.0.0.5 -> 5.0.1.5
-Date: Wed, 16 Sep 2026 13:21:28 +0000
-Message-ID: <563456.merged.1789564888@nixpkgs.nixlore.dev>
-In-Reply-To: <563456@nixpkgs.nixlore.dev>
-References: <563456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aurral: 2.8.0 -> 2.9.0
+Date: Wed, 16 Sep 2026 13:23:22 +0000
+Message-ID: <563546.c5698181000@nixpkgs.nixlore.dev>
+In-Reply-To: <563546@nixpkgs.nixlore.dev>
+References: <563546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563456
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563546#issuecomment-5698181000
+X-GitHub-Login: staticdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29452a53b45a8afb1435fe40ea7ba0e04fb67449.
+@NixOS/nixpkgs-merge-bot merge
