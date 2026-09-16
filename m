@@ -1,15 +1,30 @@
-From: "LarsArtmann" <LarsArtmann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [UPSTREAM_MERGED_FIX] imapclient 4.0.1: starttls() assigns read-only imaplib.IMAP4.file, crashes on python 3.14
-Date: Wed, 16 Sep 2026 05:46:14 +0000
-Message-ID: <563652.c5692649412@nixpkgs.nixlore.dev>
-In-Reply-To: <563652@nixpkgs.nixlore.dev>
-References: <563652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarqube-cli: 1.7.0.4638 -> 1.8.0.5274
+Date: Wed, 16 Sep 2026 05:46:24 +0000
+Message-ID: <563688.c5692650818@nixpkgs.nixlore.dev>
+In-Reply-To: <563688@nixpkgs.nixlore.dev>
+References: <563688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563652#issuecomment-5692649412
-X-GitHub-Login: LarsArtmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563688#issuecomment-5692650818
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed the remaining upstream gap at mjs/imapclient#662 — #641 only removed the `open()` override's assignment, `starttls()` at `imapclient.py:387` still sets the property.
+@kmjayadeep wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kmjayadeep is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kmjayadeep is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
