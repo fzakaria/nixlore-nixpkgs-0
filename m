@@ -1,80 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "penalty1083" <penalty1083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/esphome: dashboard is deprecated
-Date: Wed, 16 Sep 2026 18:18:03 +0000
-Message-ID: <563986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geph: 0.2.102 -> 0.3.10
+Date: Wed, 16 Sep 2026 18:19:12 +0000
+Message-ID: <563563.rc4029331381@nixpkgs.nixlore.dev>
+In-Reply-To: <563563.rc4017861142@nixpkgs.nixlore.dev>
+References: <563563@nixpkgs.nixlore.dev> <563563.rc4017861142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563986
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563563#discussion_r4029331381
+X-GitHub-Login: penalty1083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/ge/geph/package.nix b/pkgs/by-name/ge/geph/package.nix
+> @@ -24,25 +24,16 @@ let
+> [...]
+>  
+> -  cargoHash = "sha256-w+1JLxvflb8PQqNi5MnxoEcWctuaC6Ux3oNYJzB6oaE=";
+> -
+> -  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+> -    substituteInPlace binaries/geph5-client/src/vpn/*.sh \
+> -      --replace-fail 'PATH=' 'PATH=${binPath}:'
+> -
+> -    substituteInPlace binaries/geph5-client/src/vpn/linux.rs \
 
-- Unstable (26.11)
-
-### Describe the bug
-
-It appears that esphome dashboard has been removed (replaced by ESPHome Device Builder). Attempting to enable the current module on unstable fails.
-
-<https://github.com/esphome/esphome/blob/3804ec423f2ba3cc0a685a0278031221c8065bec/esphome/__main__.py#L1884>
-
-### Steps to reproduce
-
-`esphome.enable = true;`
-
-### Expected behaviour
-
-In this case, it seems that this module should be removed or perhaps reworked to target <https://github.com/esphome/device-builder>
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-```console
-Sep 16 12:06:39 homeslice esphome[4141653]: ERROR The built-in dashboard has been removed from ESPHome. Install and run ESPHome Device Builder instead:
-Sep 16 12:06:39 homeslice esphome[4141653]:   pip install esphome-device-builder
-Sep 16 12:06:39 homeslice esphome[4141653]:   esphome-device-builder
-Sep 16 12:06:39 homeslice esphome[4141653]: See https://github.com/esphome/device-builder for more information.
-Sep 16 12:06:39 homeslice systemd[1]: esphome.service: Main process exited, code=exited, status=1/FAILURE
-```
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.18.43, NixOS, 26.11 (Zokor), 26.11.20260911.eaad089`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.34.8`
- - channels(root): `""`
- - nixpkgs: `/nix/store/jr0crp0if9q7yxisyzx7nzx53ay7p2bz-source`
-
-### Notify maintainers
-
-@oddlama
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/563986
+https://github.com/search?q=repo%3Ageph-official%2Fgeph5+Command%3A%3Anew&type=code nft and ip is used. Is shadow also used?
