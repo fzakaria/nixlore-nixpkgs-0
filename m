@@ -1,49 +1,50 @@
-From: "misaka10987" <misaka10987@users.noreply.github.com>
+From: "Jiankun Su" <136697326+misaka10987@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Change WeChat Linux download URLs to GitHub releases
-Date: Wed, 16 Sep 2026 01:40:19 +0000
-Message-ID: <563743@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Change WeChat Linux download URLs to GitHub releases
+Date: Wed, 16 Sep 2026 01:40:20 +0000
+Message-ID: <563743.patch.85812ed6ed3c@nixpkgs.nixlore.dev>
+In-Reply-To: <563743@nixpkgs.nixlore.dev>
+References: <563743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563743/commits/85812ed6ed3c6c293c79271c9034d208ddae8c4a
 X-GitHub-Login: misaka10987
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Updated download URLs for WeChat Linux versions to use GitHub releases instead of archive.org.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563743
-base-commit: ef34387ddd751e1ab8857adf4676492d32eb24ec
+ pkgs/by-name/we/wechat/package.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/we/wechat/package.nix b/pkgs/by-name/we/wechat/package.nix
+index 1251c2597f43..58cb123557dc 100644
+--- a/pkgs/by-name/we/wechat/package.nix
++++ b/pkgs/by-name/we/wechat/package.nix
+@@ -41,20 +41,21 @@ let
+           hash = "sha256-45zrtADGKikIfN+BQRMR74Pnmr4VHfXShamWEnOTdOk=";
+         };
+       };
+-    # use https://web.archive.org/save to archive the Linux versions
+-    # add `if_` at the end of timestamps to avoid toolbar insertion
+-    # for a more complicated guide, see https://en.wikipedia.org/wiki/Help:Using_the_Wayback_Machine
++
++    # the wechat official website does not provide downloads for previous versions
++    # https://github.com/Rodert/wechat-linux-versions this project automatically fetches wechat downloads
++    # and archive them with github releases
+     aarch64-linux = {
+       version = "4.1.1.8";
+       src = fetchurl {
+-        url = "https://web.archive.org/web/20260818044444if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_arm64.AppImage";
++        url = "https://github.com/Rodert/wechat-linux-versions/releases/download/v4.1.1.8/WeChatLinux_arm64.AppImage";
+         hash = "sha256-RLHhac3wSS1C9rx3GsA07Tp1EzxSf2LLBMyPtrECnUY=";
+       };
+     };
+     x86_64-linux = {
+       version = "4.1.1.8";
+       src = fetchurl {
+-        url = "https://web.archive.org/web/20260818044436if_/https://dldir1v6.qq.com/weixin/Universal/Linux/WeChatLinux_x86_64.AppImage";
++        url = "https://github.com/Rodert/wechat-linux-versions/releases/download/v4.1.1.8/WeChatLinux_x86_64.AppImage";
+         hash = "sha256-RX26ArkbAxzdRBLu4HT7v/udnQax5Q/Bgi00hw4RSZA=";
+       };
+     };
