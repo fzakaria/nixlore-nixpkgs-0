@@ -1,26 +1,52 @@
-From: "ilovelinux" <ilovelinux@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Bug] Suspend broken on ThinkPad X13 Gen 4, Type 21EX-009FGE
-Date: Wed, 16 Sep 2026 15:07:21 +0000
-Message-ID: <563903.c5699726768@nixpkgs.nixlore.dev>
-In-Reply-To: <563903@nixpkgs.nixlore.dev>
-References: <563903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.shacl2code: cleanup, fix build on darwin
+Date: Wed, 16 Sep 2026 15:08:52 +0000
+Message-ID: <563941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563903#issuecomment-5699726768
-X-GitHub-Login: ilovelinux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563941
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! A few questions to ease triage:
- 
-- Is this issue related to a Nix package? Which one?
-- May this issue be related to the Linux Kernel?
-  - You said you tried the latest mainline but it's **still** broken. Is it a recent behavior? Can you bisect the version that introduced it?
-- You have an Iris Xe Graphics card but you listed both available drivers. Which one are you using?
-- May this issue be caused by your configuration? Could you share it?
-- May https://github.com/NixOS/nixos-hardware/ be a better place for this issue?
-  - I see https://github.com/NixOS/nixos-hardware/tree/master/lenovo/thinkpad/x13/intel exists but it doesn't have anything related to the issue.
+## Things done
 
-Also, I've found a relevant similar issue:
-- https://bbs.archlinux.org/viewtopic.php?id=234913
+- **python3Packages.shacl2code: cleanup**
+- **python3Packages.shacl2code: allow local networking on darwin to fix sandbox build**
+
+---
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563941
+base-commit: 875bdb3243d3309ab12d3cecd63727f4ca70a519
