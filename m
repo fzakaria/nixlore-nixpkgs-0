@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.7 -> 4.6.8
-Date: Wed, 16 Sep 2026 13:45:33 +0000
-Message-ID: <563900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mastodon: 4.6.7 -> 4.6.8
+Date: Wed, 16 Sep 2026 13:45:34 +0000
+Message-ID: <563900.patch.c4cd623d327c@nixpkgs.nixlore.dev>
+In-Reply-To: <563900@nixpkgs.nixlore.dev>
+References: <563900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563900/commits/c4cd623d327c9ddf9343608c9da9a0185e440738
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #563674.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 1408d54b029dbbc4040ccc87ea9d3e6c485a9dc8)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563900
-base-commit: d8d0b73c518e6e4a08c56d978e22ec336e551565
+ pkgs/by-name/ma/mastodon/source.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ma/mastodon/source.nix b/pkgs/by-name/ma/mastodon/source.nix
+index cf938f6c2ade..318078c1d8f7 100644
+--- a/pkgs/by-name/ma/mastodon/source.nix
++++ b/pkgs/by-name/ma/mastodon/source.nix
+@@ -5,14 +5,14 @@
+   patches ? [ ],
+ }:
+ let
+-  version = "4.6.7";
++  version = "4.6.8";
+ in
+ applyPatches {
+   src = fetchFromGitHub {
+     owner = "mastodon";
+     repo = "mastodon";
+     rev = "v${version}";
+-    hash = "sha256-gSJXe4/uRYYKQTmjMirD2uFA7ymRl2LQP6VHt8nBD9k=";
++    hash = "sha256-fDbQunhcpnMnIufEX2oRH9vulsHjtlR95boj0M2O3CQ=";
+     passthru = {
+       inherit version;
+       yarnHash = "sha256-VlOG91ZuO+1UXTbtwIrYUbqHjmSfPSfLhrf4TxCJqJ0=";
