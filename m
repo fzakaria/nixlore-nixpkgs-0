@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgschema: 1.12.3 -> 1.12.4
-Date: Wed, 16 Sep 2026 14:56:40 +0000
-Message-ID: <557105.c5699570759@nixpkgs.nixlore.dev>
-In-Reply-To: <557105@nixpkgs.nixlore.dev>
-References: <557105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dotnetCorePackages: add riscv64-linux support
+Date: Wed, 16 Sep 2026 16:51:41 +0000
+Message-ID: <557475.c5701225112@nixpkgs.nixlore.dev>
+In-Reply-To: <557475@nixpkgs.nixlore.dev>
+References: <557475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557105#issuecomment-5699570759
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557475#issuecomment-5701225112
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #563937
+Sorry if this is a terribly naive question, @corngood, but why is there so much special work needed for the special case of cross-compiling riscv64? Presumably this is because other, existing platforms, are able to leverage some pre-built/released components from the official dotnet releases?
+
+(And again, thanks to all those in this thread working on this!)
