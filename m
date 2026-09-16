@@ -1,27 +1,353 @@
-From: "rrvsh" <rrvsh@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/librechat: set explicit database name in default MONGO_URI
-Date: Wed, 16 Sep 2026 01:13:23 +0000
-Message-ID: <563584.rc4021634079@nixpkgs.nixlore.dev>
-In-Reply-To: <563584.rc4021611425@nixpkgs.nixlore.dev>
-References: <563584@nixpkgs.nixlore.dev> <563584.rc4021611425@nixpkgs.nixlore.dev>
+Subject: Tracking: Darwin packages that have never built successfully on Hydra
+Date: Wed, 16 Sep 2026 01:39:26 +0000
+Message-ID: <563742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563584#discussion_r4021634079
-X-GitHub-Login: rrvsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563742
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-> @@ -219,71 +121,39 @@
-> [...]
-> +  database name (`LibreChat`) in the default `MONGO_URI`, instead of
-> +  relying on MongoDB's implicit fallback to the `test` database. This
-> +  means that on existing deployments, LibreChat will appear to have no
-> +  users or conversations after upgrading, even though the data is still
-> +  present in the `test` database. To migrate existing data to the new
-> +  `LibreChat` database, run (inside the LibreChat container, if
-> +  applicable):
-> +
+_Other tracking issues from the same series:_
 
-Please test out the commands yourself; use `nix run github:nixos/nixpkgs` for easier copying
+- https://github.com/NixOS/nixpkgs/issues/566956
+- https://github.com/NixOS/nixpkgs/issues/565344
+
+The following Darwin packages have never been built successfully on Hydra. To clean up our CI and package set, we need help resolving these.
+
+For each package, the solution will likely be one of the following:
+
+- **Fix the build**: If the package is intended to work on Darwin, fix the package by patching the source or adjusting dependencies/build inputs, using Darwin-specific conditionals such as `lib.optionals stdenv.hostPlatform.isDarwin` where appropriate.
+- **Restrict the platforms**: If the software fundamentally does not support Darwin (for example, it depends on Linux-only functionality), remove Darwin from `meta.platforms` or add Darwin to `meta.badPlatforms`.
+- **Mark as broken**: If the package is intended to support Darwin but currently fails to build there and there is no immediate fix, keep Darwin in `meta.platforms` and set `meta.broken = stdenv.hostPlatform.isDarwin;`.
+
+Some of these packages might be broken across other platforms or across all platforms, so that is also worth investigating.
+
+See the end of the list for already completed packages.
+
+- [ ] [chickenPackages_5.chickenEggs.fusion-arrays](https://hydra.nixos.org/build/345758465)
+- [ ] [chickenPackages_5.chickenEggs.hypergiant](https://hydra.nixos.org/build/345758591)
+- [ ] [dasher.aarch64-darwin](https://hydra.nixos.org/build/345242058)
+- [ ] [discordchatexporter-desktop.aarch64-darwin](https://hydra.nixos.org/build/345243173)
+- [ ] [dleyna.aarch64-darwin](https://hydra.nixos.org/build/345243290)
+- [ ] [ela-widget-tools.aarch64-darwin](https://hydra.nixos.org/build/345245467)
+- [ ] [elmPackages.elm-wrap.aarch64-darwin](https://hydra.nixos.org/build/345245675)
+- [ ] [equalx.aarch64-darwin](https://hydra.nixos.org/build/345246141)
+- [ ] [ete-unwrapped.aarch64-darwin](https://hydra.nixos.org/build/345246282)
+- [ ] [fancy-cat.aarch64-darwin](https://hydra.nixos.org/build/345246788)
+- [ ] [fbv.aarch64-darwin](https://hydra.nixos.org/build/345247029)
+- [ ] [fcron.aarch64-darwin](https://hydra.nixos.org/build/345247128) https://github.com/NixOS/nixpkgs/pull/574126
+- [ ] [flame.aarch64-darwin](https://hydra.nixos.org/build/345247929)
+- [ ] [flet-client-flutter.aarch64-darwin](https://hydra.nixos.org/build/345248227)
+- [ ] [flex-launcher.aarch64-darwin](https://hydra.nixos.org/build/345248068)
+- [ ] [flightcore.aarch64-darwin](https://hydra.nixos.org/build/345248084)
+- [ ] [ford.aarch64-darwin](https://hydra.nixos.org/build/345248592)
+- [ ] [fortitude.aarch64-darwin](https://hydra.nixos.org/build/345248649)
+- [ ] [freebsd.makeMinimal.aarch64-darwin](https://hydra.nixos.org/build/345248876)
+- [ ] [freebsd.xf86-video-scfb.aarch64-darwin](https://hydra.nixos.org/build/345248890)
+- [ ] [freepv.aarch64-darwin](https://hydra.nixos.org/build/345248955)
+- [ ] [g15daemon.aarch64-darwin](https://hydra.nixos.org/build/345249367)
+- [ ] [gccNGPackages.gcc-unwrapped.aarch64-darwin](https://hydra.nixos.org/build/345249765)
+- [ ] [gccNGPackages_15.gcc-unwrapped.aarch64-darwin](https://hydra.nixos.org/build/345249832)
+- [ ] [gccNGPackages_16.gcc-unwrapped.aarch64-darwin](https://hydra.nixos.org/build/345249909)
+- [ ] [goxlr-utility.aarch64-darwin](https://hydra.nixos.org/build/345256325)
+- [ ] [grafx2.aarch64-darwin](https://hydra.nixos.org/build/345256712)
+- [ ] [greenbone-feed-sync.aarch64-darwin](https://hydra.nixos.org/build/345256893)
+- [ ] [hashcash.aarch64-darwin](https://hydra.nixos.org/build/345257915)
+- [ ] [haskellPackages.AppleScript.aarch64-darwin](https://hydra.nixos.org/build/345258122)
+- [ ] [haskellPackages.GOST34112012-Hash.aarch64-darwin](https://hydra.nixos.org/build/345258390)
+- [ ] [haskellPackages.executable-hash.aarch64-darwin](https://hydra.nixos.org/build/345264895)
+- [ ] [haskellPackages.exinst-base.aarch64-darwin](https://hydra.nixos.org/build/345264901)
+- [ ] [haskellPackages.genvalidity-dirforest.aarch64-darwin](https://hydra.nixos.org/build/345265872)
+- [ ] [haskellPackages.gi-gdkx113.aarch64-darwin](https://hydra.nixos.org/build/345266237)
+- [ ] [haskellPackages.gi-gdkx114.aarch64-darwin](https://hydra.nixos.org/build/345266267)
+- [ ] [haskellPackages.gi-gtkosxapplication.aarch64-darwin](https://hydra.nixos.org/build/345266252)
+- [ ] [haskellPackages.gi-soup3.aarch64-darwin](https://hydra.nixos.org/build/345266298)
+- [ ] [haskellPackages.gtk-mac-integration.aarch64-darwin](https://hydra.nixos.org/build/345267210)
+- [ ] [haskellPackages.gtk-traymanager.aarch64-darwin](https://hydra.nixos.org/build/345267225)
+- [ ] [haskellPackages.gtk3-mac-integration.aarch64-darwin](https://hydra.nixos.org/build/345267239)
+- [ ] [haskellPackages.hamid.aarch64-darwin](https://hydra.nixos.org/build/345267393)
+- [ ] [haskellPackages.heph-aligned-storable.aarch64-darwin](https://hydra.nixos.org/build/345267837)
+- [ ] [haskellPackages.highlight.aarch64-darwin](https://hydra.nixos.org/build/345267983)
+- [ ] [haskellPackages.huckleberry.aarch64-darwin](https://hydra.nixos.org/build/345268980)
+- [ ] [haskellPackages.hunspell-hs.aarch64-darwin](https://hydra.nixos.org/build/345269002)
+- [ ] [haskellPackages.hw-json-simd.aarch64-darwin](https://hydra.nixos.org/build/345269033)
+- [ ] [haskellPackages.llvm-tf.aarch64-darwin](https://hydra.nixos.org/build/345270706)
+- [ ] [haskellPackages.memzero.aarch64-darwin](https://hydra.nixos.org/build/345271217)
+- [ ] [haskellPackages.network-can.aarch64-darwin](https://hydra.nixos.org/build/345272181)
+- [ ] [haskellPackages.om-time.aarch64-darwin](https://hydra.nixos.org/build/345272649)
+- [ ] [haskellPackages.persistent-pagination.aarch64-darwin](https://hydra.nixos.org/build/345273359)
+- [ ] [haskellPackages.ping-wrapper.aarch64-darwin](https://hydra.nixos.org/build/345273466)
+- [ ] [haskellPackages.pipes-zlib.aarch64-darwin](https://hydra.nixos.org/build/345273546)
+- [ ] [haskellPackages.posix-socket.aarch64-darwin](https://hydra.nixos.org/build/345273818)
+- [ ] [haskellPackages.posix-timer.aarch64-darwin](https://hydra.nixos.org/build/345273763)
+- [ ] [haskellPackages.posix-waitpid.aarch64-darwin](https://hydra.nixos.org/build/345273766)
+- [ ] [haskellPackages.pthread.aarch64-darwin](https://hydra.nixos.org/build/345274281)
+- [ ] [haskellPackages.select.aarch64-darwin](https://hydra.nixos.org/build/345275625)
+- [ ] [haskellPackages.sha256.aarch64-darwin](https://hydra.nixos.org/build/345275964)
+- [ ] [haskellPackages.system-linux-proc.aarch64-darwin](https://hydra.nixos.org/build/345277393)
+- [ ] [haskellPackages.tailfile-hinotify.aarch64-darwin](https://hydra.nixos.org/build/345277482)
+- [ ] [haskellPackages.trexio-hs.aarch64-darwin](https://hydra.nixos.org/build/345278687)
+- [ ] [haskellPackages.xls.aarch64-darwin](https://hydra.nixos.org/build/345280010)
+- [ ] [haskellPackages.xmonad-utils.aarch64-darwin](https://hydra.nixos.org/build/345280074)
+- [ ] [haskellPackages.zot.aarch64-darwin](https://hydra.nixos.org/build/345280471)
+- [ ] [hexagonrpc.aarch64-darwin](https://hydra.nixos.org/build/345280911)
+- [ ] [icesprog.aarch64-darwin](https://hydra.nixos.org/build/345283282)
+- [ ] [id3.aarch64-darwin](https://hydra.nixos.org/build/345283417)
+- [ ] [idrisPackages.eternal.aarch64-darwin](https://hydra.nixos.org/build/345283522)
+- [ ] [idrisPackages.mhd.aarch64-darwin](https://hydra.nixos.org/build/345283605)
+- [ ] [idrisPackages.pacman.aarch64-darwin](https://hydra.nixos.org/build/345283611)
+- [ ] [jarl.aarch64-darwin](https://hydra.nixos.org/build/345285103)
+- [ ] [jasterix.aarch64-darwin](https://hydra.nixos.org/build/345285123)
+- [ ] [jbofihe.aarch64-darwin](https://hydra.nixos.org/build/345285264)
+- [ ] [jetuml.aarch64-darwin](https://hydra.nixos.org/build/345285444)
+- [ ] [julia_110.aarch64-darwin](https://hydra.nixos.org/build/345286014)
+- [ ] [julia_111.aarch64-darwin](https://hydra.nixos.org/build/345286019)
+- [ ] [kodiPackages.plex-for-kodi.aarch64-darwin](https://hydra.nixos.org/build/345288399)
+- [ ] [kuro.aarch64-darwin](https://hydra.nixos.org/build/345289120)
+- [ ] [ledfx.aarch64-darwin](https://hydra.nixos.org/build/345443992)
+- [ ] [leo-lang.aarch64-darwin](https://hydra.nixos.org/build/345289760)
+- [ ] [libcardiacarrest.aarch64-darwin](https://hydra.nixos.org/build/345290136)
+- [ ] [libcue-lang.aarch64-darwin](https://hydra.nixos.org/build/345290303)
+- [ ] [libeconf.aarch64-darwin](https://hydra.nixos.org/build/345290468)
+- [ ] [libesmtp.aarch64-darwin](https://hydra.nixos.org/build/345290529)
+- [ ] [libexecinfo.aarch64-darwin](https://hydra.nixos.org/build/345290564)
+- [ ] [libigloo.aarch64-darwin](https://hydra.nixos.org/build/345290922)
+- [ ] [liblastfm-vambrose.aarch64-darwin](https://hydra.nixos.org/build/345291094)
+- [ ] [libopensmtpd.aarch64-darwin](https://hydra.nixos.org/build/345291526)
+- [ ] [libpisp.aarch64-darwin](https://hydra.nixos.org/build/345291645)
+- [ ] [libpkgmanifest.aarch64-darwin](https://hydra.nixos.org/build/345291653)
+- [ ] [libsForQt5.qoauth.aarch64-darwin](https://hydra.nixos.org/build/345292250)
+- [ ] [libsForQt5.qtmpris.aarch64-darwin](https://hydra.nixos.org/build/345292314)
+- [ ] [lixPackageSets.git.nix-serve-ng.aarch64-darwin](https://hydra.nixos.org/build/345296913)
+- [ ] [lixPackageSets.latest.nix-serve-ng.aarch64-darwin](https://hydra.nixos.org/build/345296969)
+- [ ] [lixPackageSets.lix_2_94.nix-serve-ng.aarch64-darwin](https://hydra.nixos.org/build/345297028)
+- [ ] [lixPackageSets.lix_2_95.nix-serve-ng.aarch64-darwin](https://hydra.nixos.org/build/345297069)
+- [ ] [lixPackageSets.stable.nix-serve-ng.aarch64-darwin](https://hydra.nixos.org/build/345297147)
+- [ ] [llvmPackages_23.libllvm.aarch64-darwin](https://hydra.nixos.org/build/345298076)
+- [ ] [llvmPackages_23.llvm.aarch64-darwin](https://hydra.nixos.org/build/345298095)
+- [ ] [llvmPackages_23.lldb.aarch64-darwin](https://hydra.nixos.org/build/346521707)
+- [x] [llvmPackages_23.openmp.aarch64-darwin](https://hydra.nixos.org/build/346521709) #575569
+- [ ] [losslesscut.aarch64-darwin](https://hydra.nixos.org/build/345300209) https://github.com/NixOS/nixpkgs/pull/578830
+- [ ] [mayo.aarch64-darwin](https://hydra.nixos.org/build/345304091)
+- [ ] [mediasynclite.aarch64-darwin](https://hydra.nixos.org/build/345304425)
+- [ ] [metapixel.aarch64-darwin](https://hydra.nixos.org/build/345304728)
+- [ ] [mobsql.aarch64-darwin](https://hydra.nixos.org/build/345305579)
+- [ ] [motoc.aarch64-darwin](https://hydra.nixos.org/build/345306048)
+- [ ] [multipart-parser-c.aarch64-darwin](https://hydra.nixos.org/build/345306742)
+- [ ] [nanobench.aarch64-darwin](https://hydra.nixos.org/build/345307167)
+- [ ] [netbsd.libterminfo.aarch64-darwin](https://hydra.nixos.org/build/345307963)
+- [ ] [netbsd.make.aarch64-darwin](https://hydra.nixos.org/build/345307973) https://github.com/NixOS/nixpkgs/pull/565687
+- [ ] [netbsd.man.aarch64-darwin](https://hydra.nixos.org/build/345307982)
+- [ ] [netfoil.aarch64-darwin](https://hydra.nixos.org/build/345308066)
+- [ ] [netron.aarch64-darwin](https://hydra.nixos.org/build/345308139)
+- [ ] [newlib-nano.aarch64-darwin](https://hydra.nixos.org/build/345308232)
+- [ ] [newlib.aarch64-darwin](https://hydra.nixos.org/build/345308228)
+- [ ] [nfswolf.aarch64-darwin](https://hydra.nixos.org/build/345308342)
+- [ ] [ngadmin.aarch64-darwin](https://hydra.nixos.org/build/345308351)
+- [ ] [nmstate.aarch64-darwin](https://hydra.nixos.org/build/345309511)
+- [x] [notepad-next.aarch64-darwin](https://hydra.nixos.org/build/345309749) #573646
+- [ ] [nvidia-mig-parted.aarch64-darwin](https://hydra.nixos.org/build/345310265)
+- [ ] [ocamlPackages.class_group_vdf.aarch64-darwin](https://hydra.nixos.org/build/345311050)
+- [ ] [ocamlPackages.ecaml.aarch64-darwin](https://hydra.nixos.org/build/345311484)
+- [ ] [ocamlPackages.janeStreet.ecaml.aarch64-darwin](https://hydra.nixos.org/build/345312162)
+- [ ] [ocamlPackages.janeStreet.janestreet_cpuid.aarch64-darwin](https://hydra.nixos.org/build/345312219)
+- [ ] [ocamlPackages.janestreet_cpuid.aarch64-darwin](https://hydra.nixos.org/build/345312544)
+- [ ] [ocamlPackages.llvm.aarch64-darwin](https://hydra.nixos.org/build/345312726)
+- [ ] [ocamlPackages.owl.aarch64-darwin](https://hydra.nixos.org/build/345313437)
+- [ ] [ocamlPackages.stog.aarch64-darwin](https://hydra.nixos.org/build/345314207)
+- [ ] [ocamlPackages_latest.class_group_vdf.aarch64-darwin](https://hydra.nixos.org/build/345315023)
+- [ ] [ocamlPackages_latest.ecaml.aarch64-darwin](https://hydra.nixos.org/build/345315440)
+- [ ] [ocamlPackages_latest.janeStreet.ecaml.aarch64-darwin](https://hydra.nixos.org/build/345316116)
+- [ ] [ocamlPackages_latest.janeStreet.janestreet_cpuid.aarch64-darwin](https://hydra.nixos.org/build/345316179)
+- [ ] [ocamlPackages_latest.janestreet_cpuid.aarch64-darwin](https://hydra.nixos.org/build/345316495)
+- [ ] [ocamlPackages_latest.llvm.aarch64-darwin](https://hydra.nixos.org/build/345316682)
+- [ ] [ocamlPackages_latest.owl.aarch64-darwin](https://hydra.nixos.org/build/345317387)
+- [ ] [ocamlPackages_latest.stog.aarch64-darwin](https://hydra.nixos.org/build/345318163)
+- [ ] [octavePackages.ocl.aarch64-darwin](https://hydra.nixos.org/build/345661244)
+- [ ] [open5gs-webui.aarch64-darwin](https://hydra.nixos.org/build/345319305)
+- [ ] [openarc.aarch64-darwin](https://hydra.nixos.org/build/345319347)
+- [ ] [openbsd.cap_mkdb.aarch64-darwin](https://hydra.nixos.org/build/345319391)
+- [ ] [openbsd.makedev.aarch64-darwin](https://hydra.nixos.org/build/345319398)
+- [ ] [openbsd.makefs.aarch64-darwin](https://hydra.nixos.org/build/345319403)
+- [ ] [openbsd.mount.aarch64-darwin](https://hydra.nixos.org/build/345319419)
+- [ ] [openbsd.pfctl.aarch64-darwin](https://hydra.nixos.org/build/345319410)
+- [ ] [openbsd.su.aarch64-darwin](https://hydra.nixos.org/build/345319441)
+- [ ] [openbsd.sysctl.aarch64-darwin](https://hydra.nixos.org/build/345319416)
+- [ ] [opencloud-desktop-shell-integration-resources.aarch64-darwin](https://hydra.nixos.org/build/345319459)
+- [ ] [opencloud-desktop.aarch64-darwin](https://hydra.nixos.org/build/345319479)
+- [ ] [opencomposite.aarch64-darwin](https://hydra.nixos.org/build/345319473)
+- [ ] [openpbs.aarch64-darwin](https://hydra.nixos.org/build/345319800)
+- [ ] [openssh-askpass.aarch64-darwin](https://hydra.nixos.org/build/345320003)
+- [ ] [owncloud-client.aarch64-darwin](https://hydra.nixos.org/build/345320633)
+- [ ] [pam_gnupg.aarch64-darwin](https://hydra.nixos.org/build/345320853)
+- [ ] [pam_xdg.aarch64-darwin](https://hydra.nixos.org/build/345320886)
+- [ ] [partclone-utils.aarch64-darwin](https://hydra.nixos.org/build/345321413)
+- [ ] [pawn-appetit.aarch64-darwin](https://hydra.nixos.org/build/345321604)
+- [ ] [perl5Packages.Gtk3ImageView.aarch64-darwin](https://hydra.nixos.org/build/345324278)
+- [ ] [phytool.aarch64-darwin](https://hydra.nixos.org/build/345335538)
+- [ ] [picat.aarch64-darwin](https://hydra.nixos.org/build/345335558)
+- [ ] [picolibc.aarch64-darwin](https://hydra.nixos.org/build/345335599)
+- [ ] [pint.aarch64-darwin](https://hydra.nixos.org/build/345335801)
+- [ ] [pkgit.aarch64-darwin](https://hydra.nixos.org/build/345336007)
+- [ ] [podofo0.aarch64-darwin](https://hydra.nixos.org/build/345337055)
+- [ ] [powertabeditor.aarch64-darwin](https://hydra.nixos.org/build/345338840)
+- [ ] [pspy.aarch64-darwin](https://hydra.nixos.org/build/345339870)
+- [ ] [python313Packages.aiosonic.aarch64-darwin](https://hydra.nixos.org/build/345341175)
+- [ ] [python313Packages.alphashape.aarch64-darwin](https://hydra.nixos.org/build/345342370)
+- [ ] [python313Packages.blastdns.aarch64-darwin](https://hydra.nixos.org/build/345344053)
+- [ ] [python313Packages.deepspeed.aarch64-darwin](https://hydra.nixos.org/build/345346402)
+- [ ] [python313Packages.deid.aarch64-darwin](https://hydra.nixos.org/build/345346438)
+- [ ] [python313Packages.dicomweb-client.aarch64-darwin](https://hydra.nixos.org/build/345346648)
+- [ ] [python313Packages.djvulibre-python.aarch64-darwin](https://hydra.nixos.org/build/345347441)
+- [ ] [python313Packages.gepa.aarch64-darwin](https://hydra.nixos.org/build/345349831)
+- [ ] [python313Packages.iterfzf.aarch64-darwin](https://hydra.nixos.org/build/345444692)
+- [ ] [python313Packages.line-profiler.aarch64-darwin](https://hydra.nixos.org/build/345354129)
+- [ ] [python313Packages.opentelemetry-instrumentation-system-metrics.aarch64-darwin](https://hydra.nixos.org/build/345358379)
+- [ ] [python313Packages.proton-core.aarch64-darwin](https://hydra.nixos.org/build/345360063)
+- [ ] [python313Packages.py-cpuinfo2.aarch64-darwin](https://hydra.nixos.org/build/345360282)
+- [ ] [python313Packages.pyexiv2.aarch64-darwin](https://hydra.nixos.org/build/345361237)
+- [ ] [python313Packages.pyitachip2ir.aarch64-darwin](https://hydra.nixos.org/build/345361645)
+- [ ] [python313Packages.pylibjpeg-rle.aarch64-darwin](https://hydra.nixos.org/build/345361820)
+- [ ] [python313Packages.python-redis-lock.aarch64-darwin](https://hydra.nixos.org/build/345364245)
+- [ ] [python313Packages.raylib.aarch64-darwin](https://hydra.nixos.org/build/345365152)
+- [ ] [python313Packages.rds2py.aarch64-darwin](https://hydra.nixos.org/build/345365185)
+- [ ] [python313Packages.recoll.aarch64-darwin](https://hydra.nixos.org/build/345365322)
+- [ ] [python313Packages.solidpython2.aarch64-darwin](https://hydra.nixos.org/build/345367220)
+- [ ] [python313Packages.torch-checkpointing.aarch64-darwin](https://hydra.nixos.org/build/345369197)
+- [ ] [python313Packages.vowpalwabbit.aarch64-darwin](https://hydra.nixos.org/build/345372687)
+- [ ] [python314Packages.aiohttp-client-cache.aarch64-darwin](https://hydra.nixos.org/build/345374398)
+- [ ] [python314Packages.aiokef.aarch64-darwin](https://hydra.nixos.org/build/345374352)
+- [ ] [python314Packages.aiosonic.aarch64-darwin](https://hydra.nixos.org/build/345374577)
+- [ ] [python314Packages.alphashape.aarch64-darwin](https://hydra.nixos.org/build/345375830)
+- [ ] [python314Packages.amazon-ion.aarch64-darwin](https://hydra.nixos.org/build/345375641)
+- [ ] [python314Packages.alphashape.aarch64-darwin](https://hydra.nixos.org/build/345375830)
+- [ ] [python314Packages.amazon-ion.aarch64-darwin](https://hydra.nixos.org/build/345375641)
+- [ ] [python314Packages.blastdns.aarch64-darwin](https://hydra.nixos.org/build/345377449)
+- [ ] [python314Packages.class-doc.aarch64-darwin](https://hydra.nixos.org/build/345378333)
+- [ ] [python314Packages.dbt-common.aarch64-darwin](https://hydra.nixos.org/build/345379647)
+- [ ] [python314Packages.deepspeed.aarch64-darwin](https://hydra.nixos.org/build/345379919)
+- [ ] [python314Packages.deid.aarch64-darwin](https://hydra.nixos.org/build/345379802)
+- [ ] [python314Packages.dicomweb-client.aarch64-darwin](https://hydra.nixos.org/build/345379933)
+- [ ] [python314Packages.django-cacheops.aarch64-darwin](https://hydra.nixos.org/build/345380252)
+- [ ] [python314Packages.djvulibre-python.aarch64-darwin](https://hydra.nixos.org/build/345380779)
+- [ ] [python314Packages.elastic-apm.aarch64-darwin](https://hydra.nixos.org/build/345381428)
+- [ ] [python314Packages.exiv2.aarch64-darwin](https://hydra.nixos.org/build/345381820)
+- [ ] [python314Packages.filterpy.aarch64-darwin](https://hydra.nixos.org/build/345382224)
+- [ ] [python314Packages.gepa.aarch64-darwin](https://hydra.nixos.org/build/345383155)
+- [ ] [python314Packages.graphite-web.aarch64-darwin](https://hydra.nixos.org/build/345383759)
+- [ ] [python314Packages.hmmlearn.aarch64-darwin](https://hydra.nixos.org/build/345384353)
+- [ ] [python314Packages.iterfzf.aarch64-darwin](https://hydra.nixos.org/build/345445118)
+- [ ] [python314Packages.libbs.aarch64-darwin](https://hydra.nixos.org/build/345387154)
+- [ ] [python314Packages.line-profiler.aarch64-darwin](https://hydra.nixos.org/build/345387426)
+- [ ] [python314Packages.monosat.aarch64-darwin](https://hydra.nixos.org/build/345389040)
+- [ ] [python314Packages.opentelemetry-instrumentation-system-metrics.aarch64-darwin](https://hydra.nixos.org/build/345391662)
+- [ ] [python314Packages.opentelemetry-instrumentation-urllib3.aarch64-darwin](https://hydra.nixos.org/build/345391674)
+- [ ] [python314Packages.plum-py.aarch64-darwin](https://hydra.nixos.org/build/345392918)
+- [ ] [python314Packages.proton-core.aarch64-darwin](https://hydra.nixos.org/build/345393335)
+- [ ] [python314Packages.pulsar-client.aarch64-darwin](https://hydra.nixos.org/build/345393462)
+- [ ] [python314Packages.py-cpuinfo2.aarch64-darwin](https://hydra.nixos.org/build/345393581)
+- [ ] [python314Packages.pyexiv2.aarch64-darwin](https://hydra.nixos.org/build/345394533)
+- [ ] [python314Packages.pyitachip2ir.aarch64-darwin](https://hydra.nixos.org/build/345394936)
+- [ ] [python314Packages.pylibjpeg-rle.aarch64-darwin](https://hydra.nixos.org/build/345395117)
+- [ ] [python314Packages.pysmbc.aarch64-darwin](https://hydra.nixos.org/build/345396290)
+- [ ] [python314Packages.python-fx.aarch64-darwin](https://hydra.nixos.org/build/345397220)
+- [ ] [python314Packages.python-redis-lock.aarch64-darwin](https://hydra.nixos.org/build/345397538)
+- [ ] [python314Packages.pywebview.aarch64-darwin](https://hydra.nixos.org/build/345398050)
+- [ ] [python314Packages.raylib.aarch64-darwin](https://hydra.nixos.org/build/345398446)
+- [ ] [python314Packages.rds2py.aarch64-darwin](https://hydra.nixos.org/build/345398480)
+- [ ] [python314Packages.recoll.aarch64-darwin](https://hydra.nixos.org/build/345398622)
+- [ ] [python314Packages.requirements-detector.aarch64-darwin](https://hydra.nixos.org/build/345398781)
+- [ ] [qmic.aarch64-darwin](https://hydra.nixos.org/build/345407296)
+- [ ] [qemu-python-utils.aarch64-darwin](https://hydra.nixos.org/build/345407201)
+- [ ] [python314Packages.vowpalwabbit.aarch64-darwin](https://hydra.nixos.org/build/345405915)
+- [x] [python314Packages.torchao.aarch64-darwin](https://hydra.nixos.org/build/345402480) #582395
+- [ ] [python314Packages.torch-checkpointing.aarch64-darwin](https://hydra.nixos.org/build/345402443)
+- [ ] [python314Packages.solidpython2.aarch64-darwin](https://hydra.nixos.org/build/345400490)
+- [ ] [python314Packages.snowflake-connector-python.aarch64-darwin](https://hydra.nixos.org/build/345400410)
+- [ ] [rarezip.aarch64-darwin](https://hydra.nixos.org/build/345408430)
+- [ ] [rdpgw.aarch64-darwin](https://hydra.nixos.org/build/345408636)
+- [ ] [reaper-sws-extension.aarch64-darwin](https://hydra.nixos.org/build/345408745)
+- [ ] [rhvoice.aarch64-darwin](https://hydra.nixos.org/build/345409401)
+- [ ] [rkdeveloptool-pine64.aarch64-darwin](https://hydra.nixos.org/build/345409601)
+- [ ] [rtl_wmbus.aarch64-darwin](https://hydra.nixos.org/build/345410698)
+- [ ] [sbclPackages.cl-gtk2-glib.aarch64-darwin](https://hydra.nixos.org/build/345416885)
+- [ ] [sbclPackages.cl-notify.aarch64-darwin](https://hydra.nixos.org/build/345416935)
+- [ ] [sbclPackages.qt-libs.aarch64-darwin](https://hydra.nixos.org/build/345417611)
+- [ ] [snid.aarch64-darwin](https://hydra.nixos.org/build/345420030)
+- [ ] [stardust-xr-flatland.aarch64-darwin](https://hydra.nixos.org/build/345421404)
+- [ ] [stog.aarch64-darwin](https://hydra.nixos.org/build/345421685)
+- [ ] [switchfin.aarch64-darwin](https://hydra.nixos.org/build/345422563)
+- [ ] [syzkaller.aarch64-darwin](https://hydra.nixos.org/build/345422726)
+- [ ] [tcl9Packages.tclx.aarch64-darwin](https://hydra.nixos.org/build/345423311)
+- [ ] [tests.auto-patchelf-structured-log.aarch64-darwin](https://hydra.nixos.org/build/345424631)
+- [ ] [tests.build-environment-info.aarch64-darwin](https://hydra.nixos.org/build/345424640)
+- [ ] [tests.cc-wrapper.llvmTests.llvmPackages_22.clang.aarch64-darwin](https://hydra.nixos.org/build/345424839)
+- [ ] [tests.hardeningFlags-gcc.fortify3ExplicitEnabledExecTest.aarch64-darwin](https://hydra.nixos.org/build/345425516)
+- [ ] [tests.hardeningFlags-gcc.sfa1explicitEnabledExecTest.aarch64-darwin](https://hydra.nixos.org/build/345425579)
+- [ ] [tests.hardeningFlags-gcc.sfa3StdenvUnsuppDoesntUnsuppSfa1ExecTest.aarch64-darwin](https://hydra.nixos.org/build/345425591)
+- [ ] [tests.hardeningFlags-gcc.sfa3explicitDisabledDoesntDisableSfa1ExecTest.aarch64-darwin](https://hydra.nixos.org/build/345425596)
+- [ ] [tests.hardeningFlags-gcc.sfa3explicitEnabledProtectsDefLen1ExecTest.aarch64-darwin](https://hydra.nixos.org/build/345425606)
+- [ ] [tests.testers.hasCmakeConfigModules.eigen-does-not-have-eigen.aarch64-darwin](https://hydra.nixos.org/build/345429111)
+- [ ] [tpm2-totp.aarch64-darwin](https://hydra.nixos.org/build/345431633)
+- [ ] [ts-warp.aarch64-darwin](https://hydra.nixos.org/build/345432413)
+- [ ] [turnstile.aarch64-darwin](https://hydra.nixos.org/build/345432700)
+- [ ] [ulfius.aarch64-darwin](https://hydra.nixos.org/build/345433314)
+- [ ] [uxn11.aarch64-darwin](https://hydra.nixos.org/build/345434135)
+- [ ] [varnish80.aarch64-darwin](https://hydra.nixos.org/build/345434297)
+- [ ] [varnish80Packages.varnish.aarch64-darwin](https://hydra.nixos.org/build/345434302)
+- [ ] [varnishPackages.varnish.aarch64-darwin](https://hydra.nixos.org/build/345434312)
+- [ ] [vc4-newlib.aarch64-darwin](https://hydra.nixos.org/build/345434365)
+- [ ] [vesta.aarch64-darwin](https://hydra.nixos.org/build/345434596)
+- [ ] [vodozemac-bindings-cpp.aarch64-darwin](https://hydra.nixos.org/build/345436269)
+- [ ] [whale.aarch64-darwin](https://hydra.nixos.org/build/345438723)
+- [ ] [whitesur-gtk-theme.aarch64-darwin](https://hydra.nixos.org/build/345438797)
+- [ ] [wxc.aarch64-darwin](https://hydra.nixos.org/build/345439660)
+- [ ] [xdriinfo.aarch64-darwin](https://hydra.nixos.org/build/345440062)
+- [x] [xhosts.aarch64-darwin](https://hydra.nixos.org/build/345440352) https://github.com/NixOS/nixpkgs/pull/573875
+
+## Completed
+
+Show completed packages
+
+- [x] [aerion.aarch64-darwin](https://hydra.nixos.org/build/345227726) https://github.com/NixOS/nixpkgs/pull/565273
+- [x] [bootil.aarch64-darwin](https://hydra.nixos.org/build/345234237) https://github.com/NixOS/nixpkgs/pull/502518
+- [x] [candle.aarch64-darwin](https://hydra.nixos.org/build/345235330) https://github.com/NixOS/nixpkgs/pull/564550
+- [x] [capa.aarch64-darwin](https://hydra.nixos.org/build/345235630) https://github.com/NixOS/nixpkgs/pull/568169
+- [x] [cfv.aarch64-darwin](https://hydra.nixos.org/build/345236480) https://github.com/NixOS/nixpkgs/pull/564348
+- [x] [cp437.aarch64-darwin](https://hydra.nixos.org/build/345240946) https://github.com/NixOS/nixpkgs/pull/563851
+- [x] [cpond.aarch64-darwin](https://hydra.nixos.org/build/345240974) https://github.com/NixOS/nixpkgs/pull/564386
+- [x] [dnadd.aarch64-darwin](https://hydra.nixos.org/build/345243369) https://github.com/NixOS/nixpkgs/pull/564590
+- [x] [dockapps.wmsm-app.aarch64-darwin](https://hydra.nixos.org/build/345243571) https://github.com/NixOS/nixpkgs/pull/564626
+- [x] [egoboo.aarch64-darwin](https://hydra.nixos.org/build/345245398) https://github.com/NixOS/nixpkgs/pull/565409
+- [x] [hdate.aarch64-darwin](https://hydra.nixos.org/build/345280643) https://github.com/NixOS/nixpkgs/pull/563936
+- [x] [mrpack-install.aarch64-darwin](https://hydra.nixos.org/build/345306507) https://github.com/NixOS/nixpkgs/pull/563889
+- [x] [river-filtile.aarch64-darwin](https://hydra.nixos.org/build/345409566) https://github.com/NixOS/nixpkgs/pull/563906
+- [x] [urn-timer.aarch64-darwin](https://hydra.nixos.org/build/345433899) https://github.com/NixOS/nixpkgs/pull/563992
+- [x] [llvmPackages_23.lldb-manpages.aarch64-darwin](https://hydra.nixos.org/build/345298104) https://github.com/NixOS/nixpkgs/pull/567728
+- [x] [llvmPackages_23.llvm-manpages.aarch64-darwin](https://hydra.nixos.org/build/345298104) https://github.com/NixOS/nixpkgs/pull/567728
+- [x] [llvmPackages_23.clang-manpages.aarch64-darwin](https://hydra.nixos.org/build/346521680) https://github.com/NixOS/nixpkgs/pull/567728
+- [x] [mullvad-vpn.aarch64-darwin](https://hydra.nixos.org/build/345306727) https://github.com/NixOS/nixpkgs/pull/566202
+- [x] [python313Packages.capa.aarch64-darwin](https://hydra.nixos.org/build/345344598) https://github.com/NixOS/nixpkgs/pull/568169
+- [x] [python313Packages.donut-shellcode.aarch64-darwin](https://hydra.nixos.org/build/345347608) https://github.com/NixOS/nixpkgs/pull/566950
+- [x] [python314Packages.base64io.aarch64-darwin](https://hydra.nixos.org/build/345377077) https://github.com/NixOS/nixpkgs/pull/566228
+- [x] [python314Packages.capa.aarch64-darwin](https://hydra.nixos.org/build/345378011) https://github.com/NixOS/nixpkgs/pull/568169
+- [x] [python314Packages.donut-shellcode.aarch64-darwin](https://hydra.nixos.org/build/345380952) https://github.com/NixOS/nixpkgs/pull/566950
+- [x] [xonotic-dedicated-unwrapped.aarch64-darwin](https://hydra.nixos.org/build/345440626) https://github.com/NixOS/nixpkgs/pull/566246
+- [x] [xonotic-sdl-unwrapped.aarch64-darwin](https://hydra.nixos.org/build/345440631) https://github.com/NixOS/nixpkgs/pull/566246
+- [x] [stoat-desktop.aarch64-darwin](https://hydra.nixos.org/build/345421674) https://github.com/NixOS/nixpkgs/pull/566249
+- [x] [quassel.aarch64-darwin](https://hydra.nixos.org/build/345408042) https://github.com/NixOS/nixpkgs/pull/566866
+- [x] [quasselClient.aarch64-darwin](https://hydra.nixos.org/build/345408045) https://github.com/NixOS/nixpkgs/pull/566866
+- [x] [quasselDaemon.aarch64-darwin](https://hydra.nixos.org/build/345408050) https://github.com/NixOS/nixpkgs/pull/566866
+- [x] [csol.aarch64-darwin](https://hydra.nixos.org/build/345990385) https://github.com/NixOS/nixpkgs/pull/566939
+- [x] [cups-dymo.aarch64-darwin](https://hydra.nixos.org/build/345241616) https://github.com/NixOS/nixpkgs/pull/566951
+- [x] [dnslink-std-go.aarch64-darwin](https://hydra.nixos.org/build/345243432) https://github.com/NixOS/nixpkgs/pull/564594
+- [x] [eggnog-mapper.aarch64-darwin](https://hydra.nixos.org/build/345245387) https://github.com/NixOS/nixpkgs/pull/565338
+- [x] [supertuxkart-server.aarch64-darwin](https://hydra.nixos.org/build/345422087) https://github.com/NixOS/nixpkgs/pull/566268
+
+Note: `postgresql19Packages.*` are currently expected to fail. They should only be added to this list once PostgreSQL 19 is out of beta.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563742
