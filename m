@@ -1,32 +1,15 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s_1_37: init at 1.37.0+k3s1
-Date: Wed, 16 Sep 2026 20:32:09 +0000
-Message-ID: <563705.r5227995407@nixpkgs.nixlore.dev>
-In-Reply-To: <563705@nixpkgs.nixlore.dev>
-References: <563705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovhcloud-cli: 0.14.0 -> 0.15.0
+Date: Wed, 16 Sep 2026 20:32:26 +0000
+Message-ID: <564004.merged.1789590746@nixpkgs.nixlore.dev>
+In-Reply-To: <564004@nixpkgs.nixlore.dev>
+References: <564004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563705#pullrequestreview-5227995407
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564004
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563705`
-Commit: `debd9e764e527a3bd3c3b3fa61759f862f201fb3`
-
----
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- k3s_1_37
-- k3s
-
-Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>
+Merged into master as f7dba56ce45ca4cf3e8f6f896c48c08955eac521.
