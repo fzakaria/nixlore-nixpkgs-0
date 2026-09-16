@@ -1,15 +1,17 @@
-From: "lbeierlieb" <lbeierlieb@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbvfiod: 0.2.0 -> 0.3.0
-Date: Wed, 16 Sep 2026 05:54:52 +0000
-Message-ID: <563757.c5692724335@nixpkgs.nixlore.dev>
-In-Reply-To: <563757@nixpkgs.nixlore.dev>
-References: <563757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vacuum-go: 0.30.3 -> 0.30.6
+Date: Wed, 16 Sep 2026 05:58:18 +0000
+Message-ID: <563766.r5218995263@nixpkgs.nixlore.dev>
+In-Reply-To: <563766@nixpkgs.nixlore.dev>
+References: <563766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563757#issuecomment-5692724335
-X-GitHub-Login: lbeierlieb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563766#pullrequestreview-5218995263
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
