@@ -1,39 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] python3Packages.claude-agent-sdk: 0.2.152 -> 0.2.153
-Date: Wed, 16 Sep 2026 23:00:49 +0000
-Message-ID: <564045.patch.4c17ca6e6ee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] n8n-task-runner-launcher: 1.4.7 -> 1.5.0
+Date: Wed, 16 Sep 2026 23:00:50 +0000
+Message-ID: <564045.patch.de5262cb1448@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/4c17ca6e6ee142d42951addf5b024301facd8934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/de5262cb1448dfd2949b914c844407bbfef6439a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/claude-agent-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/n8/n8n-task-runner-launcher/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/claude-agent-sdk/default.nix b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-index b180aa7d02d5..776baec8032c 100644
---- a/pkgs/development/python-modules/claude-agent-sdk/default.nix
-+++ b/pkgs/development/python-modules/claude-agent-sdk/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "claude-agent-sdk";
--  version = "0.2.152";
-+  version = "0.2.153";
-   pyproject = true;
+diff --git a/pkgs/by-name/n8/n8n-task-runner-launcher/package.nix b/pkgs/by-name/n8/n8n-task-runner-launcher/package.nix
+index ccf65ad3e035..d2007c826601 100644
+--- a/pkgs/by-name/n8/n8n-task-runner-launcher/package.nix
++++ b/pkgs/by-name/n8/n8n-task-runner-launcher/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "n8n-task-runner-launcher";
+-  version = "1.4.7";
++  version = "1.5.0";
  
    src = fetchFromGitHub {
-     owner = "anthropics";
-     repo = "claude-agent-sdk-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h3LjBolK1hpcATNX45ftYZBTKWQtSF34o78E6fRab2M=";
-+    hash = "sha256-lGLTNY+XtudqR0SzkDw+HrU1k53mm37inmczfB5jw4I=";
+     owner = "n8n-io";
+     repo = "task-runner-launcher";
+     tag = finalAttrs.version;
+-    hash = "sha256-URIFMc/VSMuuI4Hi7jB9eFlP4/GjEvDRhoTAjEhT988=";
++    hash = "sha256-mAttwzQFzfth4UlxcpCbQsPw/ruOZXZuuW+JzVtzNlc=";
    };
  
-   build-system = [ hatchling ];
+-  vendorHash = "sha256-5dcIELsNFGB5qTmfpY/YRWeN2z9GdanysGw4Lqpfsi0=";
++  vendorHash = "sha256-bape7CPvVImmNdj5jso/BfHs17TDIfENTmCvMAT70Es=";
+ 
+   postInstall = ''
+     mv $out/bin/launcher $out/bin/n8n-task-runner-launcher
