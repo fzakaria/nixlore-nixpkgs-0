@@ -1,17 +1,16 @@
-From: "utopiatopia" <utopiatopia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-drive-cli: init at 0.9.0
-Date: Wed, 16 Sep 2026 13:10:48 +0000
-Message-ID: <557198.r5222813033@nixpkgs.nixlore.dev>
-In-Reply-To: <557198@nixpkgs.nixlore.dev>
-References: <557198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgschema: 1.12.3 -> 1.12.4
+Date: Wed, 16 Sep 2026 14:56:40 +0000
+Message-ID: <557105.c5699570759@nixpkgs.nixlore.dev>
+In-Reply-To: <557105@nixpkgs.nixlore.dev>
+References: <557105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557198#pullrequestreview-5222813033
-X-GitHub-Login: utopiatopia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557105#issuecomment-5699570759
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiles and downloads a file fine on `aarch64-linux`.
-
-Works fine with `aarch64-darwin` when changing the dependency output hash. Again, feel free to add me to the maintainers list for Darwin support.
+Successfully created backport PR for `release-26.05`:
+- #563937
