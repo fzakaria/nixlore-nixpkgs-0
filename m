@@ -1,32 +1,62 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: remove stale disabled tests
-Date: Wed, 16 Sep 2026 06:39:36 +0000
-Message-ID: <563789.patch.0d8452321dd8@nixpkgs.nixlore.dev>
-In-Reply-To: <563789@nixpkgs.nixlore.dev>
-References: <563789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onnxscript: 0.7.1 -> 0.7.2
+Date: Wed, 16 Sep 2026 06:43:44 +0000
+Message-ID: <563784.c5693203338@nixpkgs.nixlore.dev>
+In-Reply-To: <563784@nixpkgs.nixlore.dev>
+References: <563784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563789/commits/0d8452321dd894b68207a90611f35d5809b58af5
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563784#issuecomment-5693203338
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 2c6bf087f87f..2f3544522445 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -470,9 +470,6 @@ python3Packages.buildPythonApplication rec {
-     "tests/util/test_package.py::test_check_package_fragment"
-     # flaky
-     "tests/test_bootstrap.py::test_setup_hass_takes_longer_than_log_slow_startup"
--    "tests/test_test_fixtures.py::test_evict_faked_translations"
--    "tests/helpers/test_backup.py::test_async_get_manager"
--    "tests/helpers/test_trigger.py::test_platform_multiple_triggers[sync_action]"
-   ];
- 
-   preCheck = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563784`
+Commit: `9674fa3245a648eeee802a99f0e2784c09bc3860`
+
+---
+### `x86_64-linux`
+
+  ✅ 8 packages built:
+
+- python314Packages.onnxscript
+- python314Packages.onnx-asr
+- python314Packages.torchlensmaker
+- python313Packages.onnxscript
+- python313Packages.onnx-asr
+- python313Packages.torchlensmaker
+- python314Packages.amd-quark
+- python313Packages.amd-quark
+
+---
+### `aarch64-linux`
+
+  ✅ 8 packages built:
+
+- python313Packages.onnxscript
+- python314Packages.onnxscript
+- python314Packages.onnx-asr
+- python313Packages.onnx-asr
+- python314Packages.torchlensmaker
+- python313Packages.torchlensmaker
+- python313Packages.amd-quark
+- python314Packages.amd-quark
+
+---
+### `aarch64-darwin`
+
+  ✅ 8 packages built:
+
+- python314Packages.onnxscript
+- python314Packages.torchlensmaker
+- python314Packages.onnx-asr
+- python314Packages.amd-quark
+- python313Packages.onnxscript
+- python313Packages.onnx-asr
+- python313Packages.torchlensmaker
+- python313Packages.amd-quark
