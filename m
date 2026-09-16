@@ -1,15 +1,15 @@
-From: "im-secret-star" <im-secret-star@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Add alternative init system backends and NixOS compatibility toggles for FreeBSD systems
-Date: Wed, 16 Sep 2026 20:29:20 +0000
-Message-ID: <564014.c5704059935@nixpkgs.nixlore.dev>
-In-Reply-To: <564014@nixpkgs.nixlore.dev>
-References: <564014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flash-attn-4: 4.0.0.beta30 -> 4.0.0.beta31
+Date: Wed, 16 Sep 2026 20:30:32 +0000
+Message-ID: <563895.merged.1789590632@nixpkgs.nixlore.dev>
+In-Reply-To: <563895@nixpkgs.nixlore.dev>
+References: <563895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564014#issuecomment-5704059935
-X-GitHub-Login: im-secret-star
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563895
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixing
+Merged into master as b169007fbd4ceb3566b56890663cb4702328428f.
