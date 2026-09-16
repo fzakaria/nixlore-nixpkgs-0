@@ -1,254 +1,139 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.wandb: 0.28.0 -> 0.28.1
-Date: Wed, 16 Sep 2026 21:41:51 +0000
-Message-ID: <564033.patch.59e5e71269ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python3Packages.wandb: 0.28.1 -> 0.28.2
+Date: Wed, 16 Sep 2026 21:41:52 +0000
+Message-ID: <564033.patch.fa0a783af8ce@nixpkgs.nixlore.dev>
 In-Reply-To: <564033@nixpkgs.nixlore.dev>
 References: <564033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564033/commits/59e5e71269ab18bce43cc2cc6916ce426696a4f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564033/commits/fa0a783af8ced948ebcef6b79958c2be688c3103
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wandb/wandb/compare/v0.28.0...v0.28.1
+Diff: https://github.com/wandb/wandb/compare/v0.28.1...v0.28.2
 
-Changelog: https://github.com/wandb/wandb/blob/v0.28.1/CHANGELOG.md
-(cherry picked from commit bff275dfcb3c66bb47f817163b315a5bbb3fa633)
+Changelog: https://github.com/wandb/wandb/blob/v0.28.2/CHANGELOG.md
+(cherry picked from commit 3fadb70abfcce2dfdb011bc4e15f9d7c25ec5202)
 ---
- .../python-modules/wandb/default.nix          | 39 ++++++------
- .../wandb/hardcode-git-path.patch             | 62 -------------------
- 2 files changed, 20 insertions(+), 81 deletions(-)
- delete mode 100644 pkgs/development/python-modules/wandb/hardcode-git-path.patch
+ .../python-modules/wandb/default.nix          | 40 ++++++++++++-------
+ 1 file changed, 26 insertions(+), 14 deletions(-)
 
 diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
-index ef48cfe56e18..d79361ccbb7c 100644
+index d79361ccbb7c..2709117eccbc 100644
 --- a/pkgs/development/python-modules/wandb/default.nix
 +++ b/pkgs/development/python-modules/wandb/default.nix
-@@ -15,14 +15,13 @@
+@@ -13,6 +13,9 @@
+   ## wandb-xpu
+   rustPlatform,
  
++  ## parquet-rust-wrapper
++  cacert,
++
    ## wandb
    buildPythonPackage,
--  replaceVars,
  
-   # build-system
-   hatchling,
+@@ -21,6 +24,7 @@
  
    # dependencies
    click,
--  gitpython,
-+  packaging,
++  opentelemetry-api,
+   packaging,
    platformdirs,
    protobuf,
-   pydantic,
-@@ -30,14 +29,12 @@
-   requests,
-   sentry-sdk,
-   setproctitle,
--  setuptools,
-   pythonOlder,
-   typing-extensions,
- 
-   # tests
--  pytestCheckHook,
--  azure-core,
-   azure-containerregistry,
-+  azure-core,
-   azure-identity,
-   azure-storage-blob,
-   bokeh,
-@@ -54,6 +51,7 @@
-   kubernetes-asyncio,
-   looptime,
-   matplotlib,
-+  moto,
-   moviepy,
-   pandas,
-   parameterized,
-@@ -66,6 +64,7 @@
-   pytest-mock,
-   pytest-timeout,
-   pytest-xdist,
-+  pytestCheckHook,
-   rdkit,
-   responses,
-   scikit-learn,
-@@ -77,12 +76,12 @@
+@@ -76,22 +80,22 @@
  }:
  
  let
--  version = "0.28.0";
-+  version = "0.28.1";
+-  version = "0.28.1";
++  version = "0.28.2";
    src = fetchFromGitHub {
      owner = "wandb";
      repo = "wandb";
      tag = "v${version}";
--    hash = "sha256-YdM/LrrWQFup/1Fkv49//eOFfYFCRgpuuH7+DZIOT1M=";
-+    hash = "sha256-yXsSHyPOh3QXRRkTL4Rj8lLuFjp1LIKfPiacy4+obAk=";
+-    hash = "sha256-yXsSHyPOh3QXRRkTL4Rj8lLuFjp1LIKfPiacy4+obAk=";
++    hash = "sha256-kmgLHb+1NjStqcjMOYPPU2v2js4m8O3b2OpM6BiSbXI=";
    };
  
    wandb-xpu = rustPlatform.buildRustPackage {
-@@ -198,13 +197,6 @@ buildPythonPackage (finalAttrs: {
+     pname = "wandb-xpu";
+-    version = "0.7.0";
++    version = "0.7.1";
+     inherit src;
  
-   inherit src version;
+     sourceRoot = "${src.name}/xpu";
  
--  patches = [
--    # Replace git paths
--    (replaceVars ./hardcode-git-path.patch {
--      git = lib.getExe gitMinimal;
--    })
--  ];
--
-   postPatch =
-     # Prevent hatch from building wandb-core and arrow-rs-wrapper
-     ''
-@@ -218,6 +210,13 @@ buildPythonPackage (finalAttrs: {
-         --replace-fail \
-           'bin_path = pathlib.Path(__file__).parent / "bin" / "wandb-core"' \
-           'bin_path = pathlib.Path("${lib.getExe wandb-core}")'
-+    ''
-+    # Hard-code the path to git in the python code
-+    + ''
-+      substituteInPlace wandb/cli/cli.py \
-+        --replace-fail \
-+          '["git", "apply",' \
-+          '["${lib.getExe gitMinimal}", "apply",' \
-     '';
+-    cargoHash = "sha256-vB0LZjfnf//U1BXCzvaQBjlXLlGx/4g+emSZWcS+oGU=";
++    cargoHash = "sha256-YKuXtttLam4NmJsJPQH8sFbj1Qs5Gc2uoFJEvTYxkew=";
  
-   env = {
-@@ -235,7 +234,7 @@ buildPythonPackage (finalAttrs: {
+     checkFlags = [
+       # fails in sandbox
+@@ -116,12 +120,19 @@ let
+ 
+   parquet-rust-wrapper = rustPlatform.buildRustPackage {
+     pname = "arrow-rs-wrapper";
+-    version = "0.1.0";
++    version = "0.1.1";
+     inherit src;
+ 
+     sourceRoot = "${src.name}/parquet-rust-wrapper";
+ 
+-    cargoHash = "sha256-BkeSRbZoehYGHj15KcInugRBvOLXJlh1NqTHhRnNOK8=";
++    cargoHash = "sha256-F68Rvfc04eI/y0Z5tGtQn4zEmqLuMZGZiKEh2HMFi/g=";
++
++    nativeCheckInputs = [
++      # The `httpfile` tests serve a local HTTP server, but reqwest's rustls backend refuses to
++      # build a client at all without system CA certificates.
++      # Its setup hook exports `SSL_CERT_FILE`.
++      cacert
++    ];
+ 
+     # The original build script renames the library:
+     # https://github.com/wandb/wandb/blob/v0.26.0/parquet-rust-wrapper/build.sh#L37-L68
+@@ -139,15 +150,8 @@ let
+     sourceRoot = "${src.name}/core";
+ 
+     postPatch =
+-      # Relax the Go toolchain requirement; nixpkgs ships 1.26.2.
+-      ''
+-        substituteInPlace go.mod \
+-          --replace-fail \
+-            "go 1.26.4" \
+-            "go 1.26.2"
+-      ''
+       # hardcode the `wandb-xpu` binary path.
+-      + ''
++      ''
+         substituteInPlace internal/monitor/xpuresourcemanager.go \
+           --replace-fail \
+             'cmdPath, err := getXPUCmdPath()' \
+@@ -234,6 +238,7 @@ buildPythonPackage (finalAttrs: {
  
    dependencies = [
      click
--    gitpython
-+    packaging
++    opentelemetry-api
+     packaging
      platformdirs
      protobuf
-     pydantic
-@@ -243,8 +242,6 @@ buildPythonPackage (finalAttrs: {
-     requests
-     sentry-sdk
-     setproctitle
--    # setuptools is necessary since pkg_resources is required at runtime.
--    setuptools
-   ]
-   ++ lib.optionals (pythonOlder "3.12") [
-     typing-extensions
-@@ -253,9 +250,8 @@ buildPythonPackage (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
+@@ -322,6 +327,12 @@ buildPythonPackage (finalAttrs: {
+   ];
  
-   nativeCheckInputs = [
--    pytestCheckHook
--    azure-core
-     azure-containerregistry
-+    azure-core
-     azure-identity
-     azure-storage-blob
-     bokeh
-@@ -263,6 +259,7 @@ buildPythonPackage (finalAttrs: {
-     cloudpickle
-     cwsandbox
-     flask
-+    gitMinimal
-     google-cloud-artifact-registry
-     google-cloud-compute
-     google-cloud-storage
-@@ -272,6 +269,7 @@ buildPythonPackage (finalAttrs: {
-     kubernetes-asyncio
-     looptime
-     matplotlib
-+    moto
-     moviepy
-     pandas
-     parameterized
-@@ -284,11 +282,13 @@ buildPythonPackage (finalAttrs: {
-     pytest-mock
-     pytest-timeout
-     pytest-xdist
-+    pytestCheckHook
-     rdkit
-     responses
-     scikit-learn
-     soundfile
-     tenacity
-+    versionCheckHook
-     torch
-     torchvision
-     tqdm
-@@ -448,6 +448,7 @@ buildPythonPackage (finalAttrs: {
-     changelog = "https://github.com/wandb/wandb/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ samuela ];
-+    mainProgram = "wandb";
-     broken = wandb-xpu.meta.broken || wandb-core.meta.broken;
-   };
- })
-diff --git a/pkgs/development/python-modules/wandb/hardcode-git-path.patch b/pkgs/development/python-modules/wandb/hardcode-git-path.patch
-deleted file mode 100644
-index cf1fb4e0d48c..000000000000
---- a/pkgs/development/python-modules/wandb/hardcode-git-path.patch
-+++ /dev/null
-@@ -1,62 +0,0 @@
--diff --git a/tests/unit_tests/test_wandb_settings.py b/tests/unit_tests/test_wandb_settings.py
--index 4089d0719..694715290 100644
----- a/tests/unit_tests/test_wandb_settings.py
--+++ b/tests/unit_tests/test_wandb_settings.py
--@@ -698,7 +698,7 @@ def test_reports_invalid_system_settings(
-- def test_infer_git_root_finds_repo(tmp_path):
--     git_root = tmp_path / "repo"
--     git_root.mkdir()
---    subprocess.run(["git", "init", str(git_root)], check=True, capture_output=True)
--+    subprocess.run(["@git@", "init", str(git_root)], check=True, capture_output=True)
--     subdir = git_root / "subdir"
--     subdir.mkdir()
-- 
--@@ -718,7 +718,7 @@ def test_infer_git_root_no_repo(tmp_path):
-- def test_infer_git_root_skips_if_already_set(tmp_path):
--     git_root = tmp_path / "repo"
--     git_root.mkdir()
---    subprocess.run(["git", "init", str(git_root)], check=True, capture_output=True)
--+    subprocess.run(["@git@", "init", str(git_root)], check=True, capture_output=True)
-- 
--     preset = "/some/other/path"
--     s = Settings(root_dir=str(git_root), git_root=preset)
--@@ -730,7 +730,7 @@ def test_infer_git_root_skips_if_already_set(tmp_path):
-- def test_infer_git_root_skips_if_disable_git(tmp_path):
--     git_root = tmp_path / "repo"
--     git_root.mkdir()
---    subprocess.run(["git", "init", str(git_root)], check=True, capture_output=True)
--+    subprocess.run(["@git@", "init", str(git_root)], check=True, capture_output=True)
-- 
--     s = Settings(root_dir=str(git_root), disable_git=True)
--     s.infer_git_root()
--diff --git a/wandb/cli/cli.py b/wandb/cli/cli.py
--index 0ec7996cc..973b10643 100644
----- a/wandb/cli/cli.py
--+++ b/wandb/cli/cli.py
--@@ -3265,7 +3265,7 @@ def restore(ctx, run, no_git, branch, project, entity):
--     commit, json_config, patch_content, metadata = api.run_config(
--         project, run=run, entity=entity
--     )
---    repo = metadata.get("git", {}).get("repo")
--+    repo = metadata.get("@git@", {}).get("repo")
--     image = metadata.get("docker")
--     restore_message = f"""`wandb restore` needs to be run from the same git repository as the original run.
-- Run `git clone {repo}` and restore from there or pass the --no-git flag."""
--@@ -3284,7 +3284,7 @@ Run `git clone {repo}` and restore from there or pass the --no-git flag."""
-- 
--     if commit and git.enabled:
--         wandb.termlog(f"Fetching origin and finding commit: {commit}")
---        subprocess.check_call(["git", "fetch", "--all"])
--+        subprocess.check_call(["@git@", "fetch", "--all"])
--         try:
--             git.repo.commit(commit)
--         except ValueError:
--@@ -3337,7 +3337,7 @@ Run `git clone {repo}` and restore from there or pass the --no-git flag."""
--             # --reject is necessary or else this fails any time a binary file
--             # occurs in the diff
--             exit_code = subprocess.call(
---                ["git", "apply", "--reject", patch_rel_path], cwd=root
--+                ["@git@", "apply", "--reject", patch_rel_path], cwd=root
--             )
--             if exit_code == 0:
--                 wandb.termlog("Applied patch")
+   disabledTests = [
++    # The conftest mocks out `read_many_from_queue`, which is the agent loop's only throttle.
++    # It then spins while the child runs, and the `MagicMock` API retains every heartbeat
++    # call (~270MiB/s), OOM-killing the pytest worker.
++    "test_agent_config_whitespace_cli_agent"
++    "test_agent_subprocess_with_import_readline"
++
+     # Probably failing because of lack of internet access
+     # AttributeError: module 'wandb.sdk.launch.registry' has no attribute 'azure_container_registry'. Did you mean: 'elastic_container_registry'?
+     "test_registry_from_uri"
+@@ -392,6 +403,7 @@ buildPythonPackage (finalAttrs: {
+     "test_log_media_prefixed_with_multiple_slashes"
+     "test_log_media_saves_to_run_directory"
+     "test_log_media_with_path_traversal"
++    "test_table_logging_mode_incremental_warns_after_100_increments"
+ 
+     # HandleAbandonedError / SystemExit when run in sandbox
+     "test_makedirs_raises_oserror__uses_temp_dir"
