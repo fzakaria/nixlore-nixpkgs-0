@@ -1,33 +1,80 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs_26: 26.8.2 -> 26.9.0
-Date: Wed, 16 Sep 2026 18:17:52 +0000
-Message-ID: <563985.patch.0f6531efa2a7@nixpkgs.nixlore.dev>
-In-Reply-To: <563985@nixpkgs.nixlore.dev>
-References: <563985@nixpkgs.nixlore.dev>
+Subject: nixos/esphome: dashboard is deprecated
+Date: Wed, 16 Sep 2026 18:18:03 +0000
+Message-ID: <563986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563985/commits/0f6531efa2a7fd0df616c2160370e845ea6536d8
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563986
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v26.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
-index c6e7ed20dab4..e204d6b3e4b6 100644
---- a/pkgs/development/web/nodejs/v26.nix
-+++ b/pkgs/development/web/nodejs/v26.nix
-@@ -23,8 +23,8 @@ let
-       [ ];
- in
- buildNodejs {
--  version = "26.8.2";
--  sha256 = "36b37bf5ee4d092b9d9dff2d1a90b1444f8b453eddf6ff96cabdebb97d32f41d";
-+  version = "26.9.0";
-+  sha256 = "47b970d88511b429e587b740fa733176909d2a2005a29662f01b05205f58468b";
-   patches =
-     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
-       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
+- Unstable (26.11)
+
+### Describe the bug
+
+It appears that esphome dashboard has been removed (replaced by ESPHome Device Builder). Attempting to enable the current module on unstable fails.
+
+<https://github.com/esphome/esphome/blob/3804ec423f2ba3cc0a685a0278031221c8065bec/esphome/__main__.py#L1884>
+
+### Steps to reproduce
+
+`esphome.enable = true;`
+
+### Expected behaviour
+
+In this case, it seems that this module should be removed or perhaps reworked to target <https://github.com/esphome/device-builder>
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+Sep 16 12:06:39 homeslice esphome[4141653]: ERROR The built-in dashboard has been removed from ESPHome. Install and run ESPHome Device Builder instead:
+Sep 16 12:06:39 homeslice esphome[4141653]:   pip install esphome-device-builder
+Sep 16 12:06:39 homeslice esphome[4141653]:   esphome-device-builder
+Sep 16 12:06:39 homeslice esphome[4141653]: See https://github.com/esphome/device-builder for more information.
+Sep 16 12:06:39 homeslice systemd[1]: esphome.service: Main process exited, code=exited, status=1/FAILURE
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.43, NixOS, 26.11 (Zokor), 26.11.20260911.eaad089`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/jr0crp0if9q7yxisyzx7nzx53ay7p2bz-source`
+
+### Notify maintainers
+
+@oddlama
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563986
