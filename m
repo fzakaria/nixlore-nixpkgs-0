@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "recutita" <recutita@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sandbox-runtime: 0.0.75 -> 0.0.76
-Date: Wed, 16 Sep 2026 07:59:08 +0000
-Message-ID: <563802.c5694059616@nixpkgs.nixlore.dev>
-In-Reply-To: <563802@nixpkgs.nixlore.dev>
-References: <563802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blesh: 0.4.0-devel3-unstable-2026-09-05 -> 0.4.0-devel3-unstable-2026-09-08
+Date: Wed, 16 Sep 2026 07:59:13 +0000
+Message-ID: <563804.c5694060843@nixpkgs.nixlore.dev>
+In-Reply-To: <563804@nixpkgs.nixlore.dev>
+References: <563804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563802#issuecomment-5694059616
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563804#issuecomment-5694060843
+X-GitHub-Login: recutita
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,26 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 563802`
-Commit: `85c466a7dc5440447fe3ebb52aeb193ac85f5365`
+Command: `nixpkgs-review pr 563804`
+Commit: `acf39a4900843faa7d992cc25b26816e81a0c8b4`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- sandbox-runtime
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- sandbox-runtime
+- blesh
 
 ---
 ### `aarch64-darwin`
 
-  ✅ 1 package built:
+  :white_check_mark: 1 package built:
 
-- sandbox-runtime
+- blesh
