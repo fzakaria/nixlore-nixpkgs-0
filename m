@@ -1,15 +1,15 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "me-and" <me-and@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jetbrains.webstorm: 2026.2.0.1 -> 2026.2.3
-Date: Wed, 16 Sep 2026 17:08:09 +0000
-Message-ID: <551555.c5701442121@nixpkgs.nixlore.dev>
-In-Reply-To: <551555@nixpkgs.nixlore.dev>
-References: <551555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/quake3-server: add default baseq3
+Date: Wed, 16 Sep 2026 18:58:35 +0000
+Message-ID: <551446.c5702937181@nixpkgs.nixlore.dev>
+In-Reply-To: <551446@nixpkgs.nixlore.dev>
+References: <551446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551555#issuecomment-5701442121
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551446#issuecomment-5702937181
+X-GitHub-Login: me-and
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, ofborg usually takes a very very long time.
+@onny I can take a look at this, but is there any particular reason you've tagged me to review? I want to check if there's something specific I should be looking at/for!
