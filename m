@@ -1,27 +1,31 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 4th: fix build for structuredAttrs
-Date: Wed, 16 Sep 2026 17:50:18 +0000
-Message-ID: <529404.rc4029070369@nixpkgs.nixlore.dev>
-In-Reply-To: <529404.rc4026825618@nixpkgs.nixlore.dev>
-References: <529404@nixpkgs.nixlore.dev> <529404.rc4026825618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma6: allow excluding more packages
+Date: Wed, 16 Sep 2026 18:44:14 +0000
+Message-ID: <529094.rc4029566585@nixpkgs.nixlore.dev>
+In-Reply-To: <529094.rc3371225405@nixpkgs.nixlore.dev>
+References: <529094@nixpkgs.nixlore.dev> <529094.rc3371225405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529404#discussion_r4029070369
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529094#discussion_r4029566585
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/telegram-desktop/default.nix
-> @@ -43,15 +43,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +      "--prefix"
-> +      "LD_LIBRARY_PATH"
-> +      ":"
-> +      (lib.makeLibraryPath [
-> +        geoclue2
-> +        webkitgtk_4_1
-> +      ])
-> +    ]
+> diff --git a/nixos/modules/services/desktop-managers/plasma6.nix b/nixos/modules/services/desktop-managers/plasma6.nix
+> @@ -45,7 +45,7 @@ in
+>      };
+>  
+>      environment.plasma6.excludePackages = mkOption {
+> -      description = "List of default packages to exclude from the configuration";
+> +      description = "List of packages to exclude from the configuration. You can use this to remove some optional parts of Plasma, and also to remove packages automatically added to support other enabled options.";
 
-I'm not sure, but I can confirm that it breaks if it's just a list unless structuredAttrs is disabled.
+Maybe:
+```suggestion
+      description = "List of optional packages to exclude from the configuration, which would normally be installed by default or enabled through NixOS options like 'hardware.bluetooth' or 'services.pipewire'.";
+```
+
+Or just:
+```suggestion
+      description = "List of optional packages to exclude from the configuration, which would normally be installed by default.";
+```
