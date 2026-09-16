@@ -1,43 +1,87 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] mullvad-browser: 15.0.21 -> 15.0.23
-Date: Wed, 16 Sep 2026 23:00:38 +0000
-Message-ID: <564045.patch.58b12ab110e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] wgnord: 0.2.1 -> 0.2.2
+Date: Wed, 16 Sep 2026 23:00:39 +0000
+Message-ID: <564045.patch.0d761b20d3d2@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/58b12ab110e4bf19d86be5180fa27473dd005936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/0d761b20d3d2b3b0470e8a41ca47a2d7c52b959f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://gitlab.torproject.org/tpo/applications/tor-browser-build/-/raw/mb-15.0.23-build1/projects/browser/Bundle-Data/Docs-MB/ChangeLog.txt
-firefox esr: https://www.firefox.com/en-US/firefox/140.16.0/releasenotes/
-firefox security advisories: https://www.mozilla.org/en-US/security/advisories/mfsa2026-92/
----
- pkgs/by-name/mu/mullvad-browser/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Update src.hash, install template.conf, turn the new query alias
+into a function so resholve can see curl, add gawk for status,
+and adopt the package.
 
-diff --git a/pkgs/by-name/mu/mullvad-browser/package.nix b/pkgs/by-name/mu/mullvad-browser/package.nix
-index 3423f0c606ed..7278216666bd 100644
---- a/pkgs/by-name/mu/mullvad-browser/package.nix
-+++ b/pkgs/by-name/mu/mullvad-browser/package.nix
-@@ -97,7 +97,7 @@ let
-     ++ lib.optionals mediaSupport [ ffmpeg_7 ]
-   );
+Resolves #438189
+Supersedes #453208
+---
+ pkgs/by-name/wg/wgnord/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/wg/wgnord/package.nix b/pkgs/by-name/wg/wgnord/package.nix
+index 6fbaf93240be..e2eaeb6a0fad 100644
+--- a/pkgs/by-name/wg/wgnord/package.nix
++++ b/pkgs/by-name/wg/wgnord/package.nix
+@@ -2,6 +2,7 @@
+   bash,
+   coreutils,
+   curl,
++  gawk,
+   fetchFromGitHub,
+   gnugrep,
+   gnused,
+@@ -14,19 +15,21 @@
  
--  version = "15.0.21";
-+  version = "15.0.23";
+ resholve.mkDerivation (finalAttrs: {
+   pname = "wgnord";
+-  version = "0.2.1";
++  version = "0.2.2";
  
-   sources = {
-     x86_64-linux = fetchurl {
-@@ -109,7 +109,7 @@ let
-         "https://tor.eff.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-         "https://tor.calyxinstitute.org/dist/mullvadbrowser/${version}/mullvad-browser-linux-x86_64-${version}.tar.xz"
-       ];
--      hash = "sha256-LHv/hY/abmy7/8nsNkKiwJh+SvRLzEO97fNNvPuYXQo=";
-+      hash = "sha256-Bzd0atOeqHFhmIlpN3cbGogkwg6SwpNhn5m4yscpIzo=";
-     };
+   src = fetchFromGitHub {
+     owner = "phirecc";
+     repo = "wgnord";
+     rev = finalAttrs.version;
+-    hash = "sha256-26cfYXtZVQ7kIRxY6oNGCqIjdw/hjwXhVKimVgolLgk=";
++    hash = "sha256-K7O3SI24bkaLuEF+7FmbXUx7H0gPKsLttEmSCc3PT2c=";
    };
  
+   postPatch = ''
++    sed -i 's|^alias query=.*|query() { curl -s -H "User-Agent: NordApp Linux $version $kernel-generic" "$@"; }|' wgnord
+     substituteInPlace wgnord \
+-      --replace '$conf_dir/countries.txt' "$out/share/countries.txt" \
+-      --replace '$conf_dir/countries_iso31662.txt' "$out/share/countries_iso31662.txt"
++      --replace-fail '$conf_dir/countries.txt' "$out/share/countries.txt" \
++      --replace-fail '$conf_dir/countries_iso31662.txt' "$out/share/countries_iso31662.txt" \
++      --replace-fail '$conf_dir/template.conf' "$out/share/template.conf"
+   '';
+ 
+   dontBuild = true;
+@@ -35,6 +38,7 @@ resholve.mkDerivation (finalAttrs: {
+     install -Dm 755 wgnord -t $out/bin/
+     install -Dm 644 countries.txt -t $out/share/
+     install -Dm 644 countries_iso31662.txt -t $out/share/
++    install -Dm 644 template.conf -t $out/share/
+   '';
+ 
+   solutions.default = {
+@@ -43,6 +47,7 @@ resholve.mkDerivation (finalAttrs: {
+     inputs = [
+       coreutils
+       curl
++      gawk
+       gnugrep
+       gnused
+       iproute2
+@@ -59,7 +64,7 @@ resholve.mkDerivation (finalAttrs: {
+   meta = {
+     description = "NordVPN Wireguard (NordLynx) client in POSIX shell";
+     homepage = "https://github.com/phirecc/wgnord";
+-    maintainers = [ ];
++    maintainers = with lib.maintainers; [ novalkun ];
+     license = lib.licenses.mit;
+     mainProgram = "wgnord";
+     platforms = lib.platforms.linux;
