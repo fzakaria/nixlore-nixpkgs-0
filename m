@@ -1,24 +1,30 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] networkmanager: drop libgcrypt
-Date: Wed, 16 Sep 2026 10:58:45 +0000
-Message-ID: <563825.rc4025243448@nixpkgs.nixlore.dev>
-In-Reply-To: <563825.rc4024869947@nixpkgs.nixlore.dev>
-References: <563825@nixpkgs.nixlore.dev> <563825.rc4024869947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelter: 0-unstable-2026-08-14 -> 0-unstable-2026-09-06
+Date: Wed, 16 Sep 2026 11:00:14 +0000
+Message-ID: <563838.c5696379530@nixpkgs.nixlore.dev>
+In-Reply-To: <563838@nixpkgs.nixlore.dev>
+References: <563838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563825#discussion_r4025243448
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563838#issuecomment-5696379530
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
-> @@ -231,7 +230,6 @@ stdenv.mkDerivation (finalAttrs: {
->  
->    propagatedBuildInputs = [
->      gnutls
-> -    libgcrypt
+@bandithedoge wants to merge this PR.
 
-Okay this isn't feasible, not even with the remote builders i happen to have access on. ~600 packages to compile from source, including heavy hitters such as firefox.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bandithedoge is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bandithedoge is a maintainer of all touched packages on the master branch.
 
-I built a subset (`lomiri.lomiri-indicator-network CuboCore.coretoppings pantheon.wingpanel  kdePackages.networkmanager-qt phosh tlp kdePackages.libqtdbusmock python314Packages.proton-vpn-api-core python314Packages.nmcli python314Packages.sdbus-networkmanager`), this should be good enough.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
