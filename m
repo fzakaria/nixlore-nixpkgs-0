@@ -1,13 +1,13 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.clang-tools: use bash for wrapper
-Date: Wed, 16 Sep 2026 08:21:48 +0000
-Message-ID: <563394.rc4023958084@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 08:27:09 +0000
+Message-ID: <563394.rc4023999530@nixpkgs.nixlore.dev>
 In-Reply-To: <563394.rc4023813668@nixpkgs.nixlore.dev>
 References: <563394@nixpkgs.nixlore.dev> <563394.rc4023813668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563394#discussion_r4023958084
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563394#discussion_r4023999530
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,18 +17,13 @@ Content-Transfer-Encoding: 8bit
 > -#!/bin/sh
 > +#!/usr/bin/env bash
 
-It's just a feature of the bash package itself (in nixpkgs): `sh` is a symlink to `bash`:
-
+Counter example:
 ```
-$ ls -l /bin/sh
-lrwxrwxrwx 1 root root 74 Sep 16 09:57 /bin/sh -> /nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin/sh
-~ $ ls -l /nix/store/2ndah67h0z5m31v2wkdmg2md4380ggr5-bash-interactive-5.3p15/bin
-total 1196
--r-xr-xr-x 1 root root 1213640 Jan  1  1970 bash
--r-xr-xr-x 1 root root    6874 Jan  1  1970 bashbug
-lrwxrwxrwx 1 root root       4 Jan  1  1970 sh -> bash
-$ ls -l /nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/sh
-lrwxrwxrwx 1 root root 4 Jan  1  1970 /nix/store/svx59425zxp552p2b8gm11qj5r09b56i-bash-5.3p15/bin/sh -> bash
+$ cat "$(nix-build --no-out-link --expr 'with import <nixpkgs> {}; runCommand "identify-sandbox-sh" {} "readlink -f /bin/sh > $out; grep -aoE \"BusyBox v[0-9.]+\" /bin/sh >> $out"')"
+this derivation will be built:
+  /nix/store/rdi84hgiw4vy3chh0qp6d01bh6npqb1l-identify-sandbox-sh.drv
+building '/nix/store/rdi84hgiw4vy3chh0qp6d01bh6npqb1l-identify-sandbox-sh.drv'...
+/bin/sh
+BusyBox v1.37.0
 ```
-
-The symlink is created in the `postInstall` phase of the `bash` package and I don't see any obvious conditionals around it, so you'd have to resort to `overrideAttrs` or something. But why would you want to?
+Ref: https://github.com/NixOS/nixpkgs/blob/b1b875982b17dabde9b4a37f3e229e74913e6db3/pkgs/tools/package-management/nix/modular/src/libstore/package.nix#L34
