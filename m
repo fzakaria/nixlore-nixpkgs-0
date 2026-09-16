@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.appium-python-client: 6.0.0 -> 6.0.6
-Date: Wed, 16 Sep 2026 18:41:00 +0000
-Message-ID: <563988.patch.2ca2f48b1bf0@nixpkgs.nixlore.dev>
-In-Reply-To: <563988@nixpkgs.nixlore.dev>
-References: <563988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npb: 1.1.0 -> 1.1.3
+Date: Wed, 16 Sep 2026 18:42:58 +0000
+Message-ID: <563944.c5702722761@nixpkgs.nixlore.dev>
+In-Reply-To: <563944@nixpkgs.nixlore.dev>
+References: <563944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563988/commits/2ca2f48b1bf07daf35089a518c2ed24b39ad994a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563944#issuecomment-5702722761
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/appium-python-client/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@me-and wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/appium-python-client/default.nix b/pkgs/development/python-modules/appium-python-client/default.nix
-index a8cbba46584e..468852a7c492 100644
---- a/pkgs/development/python-modules/appium-python-client/default.nix
-+++ b/pkgs/development/python-modules/appium-python-client/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "appium-python-client";
--  version = "6.0.0";
-+  version = "6.0.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "appium";
-     repo = "python-client";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ARpXFpBufMjboYXsru4I5PDWXNbqJJH3Pj8Oq1sVlMQ=";
-+    hash = "sha256-NRka/iDw0oimgD95EqSV6FHRJnQJfNwD2sp81yX27vg=";
-   };
- 
-   build-system = [ hatchling ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: me-and is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: me-and is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
