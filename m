@@ -1,44 +1,29 @@
-From: "fliiiix" <hi@l33t.name>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qtcreator: 19.0.1 -> 20.0.1
-Date: Wed, 16 Sep 2026 10:24:54 +0000
-Message-ID: <563842.patch.ad9bf6ee59eb@nixpkgs.nixlore.dev>
-In-Reply-To: <563842@nixpkgs.nixlore.dev>
-References: <563842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rundeck: fix module for rundeck 6.x
+Date: Wed, 16 Sep 2026 10:25:34 +0000
+Message-ID: <563823.rc4024959541@nixpkgs.nixlore.dev>
+In-Reply-To: <563823.rc4024823884@nixpkgs.nixlore.dev>
+References: <563823@nixpkgs.nixlore.dev> <563823.rc4024823884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563842/commits/ad9bf6ee59ebee7ded24f758f2c82713b4e0db4d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563823#discussion_r4024959541
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb2d51d1d6ace75f4c953b080bd2d31e7e04dff0)
----
- pkgs/by-name/qt/qtcreator/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/rundeck.nix b/nixos/modules/services/web-apps/rundeck.nix
+> @@ -631,7 +673,7 @@ in
+>            replaceSecret "@SERVER_UUID@" "${cfg.dataDir}/.uuid" "${cfg.configDir}/framework.properties"
+>          )}
+>  
+> -        if [ -f ${cfg.dataDir}/etc/framework.properties ]; then
+> +        if ! cmp -s ${cfg.configDir}/framework.properties ${cfg.dataDir}/etc/framework.properties; then
+>            install -m 0640 ${cfg.configDir}/framework.properties ${cfg.dataDir}/etc/framework.properties
+>          fi
 
-diff --git a/pkgs/by-name/qt/qtcreator/package.nix b/pkgs/by-name/qt/qtcreator/package.nix
-index 1eb30a7702cc..332dc2b396a9 100644
---- a/pkgs/by-name/qt/qtcreator/package.nix
-+++ b/pkgs/by-name/qt/qtcreator/package.nix
-@@ -21,10 +21,10 @@
- }:
- let
-   pname = "qtcreator";
--  version = "19.0.1";
-+  version = "20.0.1";
-   src = fetchurl {
-     url = "mirror://qt/official_releases/${pname}/${lib.versions.majorMinor version}/${version}/qt-creator-opensource-src-${version}.tar.xz";
--    hash = "sha256-IAVmOmlQOyQETf7QdwajTETKvBn0dqwcEUTe8cSr+r4=";
-+    hash = "sha256-XsO8zwbumhkFqHYKyfunoShWcvFAqX4MUsniSNkFGrg=";
-   };
-   goModules =
-     (buildGoModule {
-@@ -130,6 +130,7 @@ stdenv'.mkDerivation {
-     maintainers = with lib.maintainers; [
-       wineee
-       zatm8
-+      l33tname
-     ];
-     platforms = lib.platforms.linux;
-     mainProgram = "qtcreator";
+Hi,
+
+That is ok for me.
+
+Best Regards
