@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: simplify unpackPhase existing dirs detection
-Date: Wed, 16 Sep 2026 03:03:49 +0000
-Message-ID: <563756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: simplify unpackPhase existing dirs detection
+Date: Wed, 16 Sep 2026 03:03:50 +0000
+Message-ID: <563756.patch.9b5555228dc5@nixpkgs.nixlore.dev>
+In-Reply-To: <563756@nixpkgs.nixlore.dev>
+References: <563756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563756/commits/9b5555228dc550a65c50b86d7c33f762d9a8d789
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,39 +20,54 @@ single string where elements are separated by two space characters.
 This is slightly unclear to a casual reader, plus it can fail in some
 corner cases (e.g. when a newly unpacked directory has two space
 characters in its name, or special characters like `*`).
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563756
-base-commit: 14d9dae8f60e1105f76c383fff0af2fd5e18a91e
+ pkgs/stdenv/generic/setup.sh | 27 ++++++++++++++-------------
+ 1 file changed, 14 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 98eeded49b8c..9daea9ca9fb4 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1318,10 +1318,11 @@ unpackPhase() {
+     # source archives, we record the contents of the current
+     # directory, then look below which directory got added.  Yeah,
+     # it's rather hacky.
+-    local dirsBefore=""
++    local -a dirsBefore=()
++    local dirBefore
+     for i in *; do
+         if [ -d "$i" ]; then
+-            dirsBefore="$dirsBefore $i "
++            dirsBefore+=("$i")
+         fi
+     done
+ 
+@@ -1340,17 +1341,17 @@ unpackPhase() {
+     elif [ -z "$sourceRoot" ]; then
+         for i in *; do
+             if [ -d "$i" ]; then
+-                case $dirsBefore in
+-                    *\ $i\ *)
+-                        ;;
+-                    *)
+-                        if [ -n "$sourceRoot" ]; then
+-                            echo "unpacker produced multiple directories"
+-                            exit 1
+-                        fi
+-                        sourceRoot="$i"
+-                        ;;
+-                esac
++                for dirBefore in "${dirsBefore[@]}"; do
++                    if [ "$i" = "$dirBefore" ]; then
++                        continue 2
++                    fi
++                done
++
++                if [ -n "$sourceRoot" ]; then
++                    echo "unpacker produced multiple directories"
++                    exit 1
++                fi
++                sourceRoot="$i"
+             fi
+         done
+     fi
