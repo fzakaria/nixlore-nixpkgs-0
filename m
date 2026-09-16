@@ -1,15 +1,17 @@
-From: "ismay-tue" <ismay-tue@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] noctalia: 5.0.1 -> 5.1.0
-Date: Wed, 16 Sep 2026 21:13:36 +0000
-Message-ID: <561944.c5704594684@nixpkgs.nixlore.dev>
-In-Reply-To: <561944@nixpkgs.nixlore.dev>
-References: <561944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dotnet: september 2026 releases
+Date: Wed, 16 Sep 2026 21:27:35 +0000
+Message-ID: <561926.r5228541584@nixpkgs.nixlore.dev>
+In-Reply-To: <561926@nixpkgs.nixlore.dev>
+References: <561926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561944#issuecomment-5704594684
-X-GitHub-Login: ismay-tue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561926#pullrequestreview-5228541584
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samiser I think someone created a PR for it just a couple hours ago: https://github.com/NixOS/nixpkgs/pull/563995
+Approved.
+
+Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
