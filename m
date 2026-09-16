@@ -1,40 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] malwoverview: 8.0.5 -> 8.1.0
-Date: Wed, 16 Sep 2026 23:00:40 +0000
-Message-ID: <564045.patch.8a3f3c9032f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] gthumb: 3.12.10 -> 3.12.11
+Date: Wed, 16 Sep 2026 23:00:41 +0000
+Message-ID: <564045.patch.6cf712f38df8@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/8a3f3c9032f707eb6a5d8dcf5ed29a9691ac79d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/6cf712f38df8a34e30f5f11c54831a627e3c46af
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/malwoverview/package.nix | 4 ++--
+ pkgs/by-name/gt/gthumb/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/malwoverview/package.nix b/pkgs/by-name/ma/malwoverview/package.nix
-index 72d1499c537a..2e82f02f6793 100644
---- a/pkgs/by-name/ma/malwoverview/package.nix
-+++ b/pkgs/by-name/ma/malwoverview/package.nix
-@@ -6,7 +6,7 @@
+diff --git a/pkgs/by-name/gt/gthumb/package.nix b/pkgs/by-name/gt/gthumb/package.nix
+index 4c57fdc73be5..6d41e5848764 100644
+--- a/pkgs/by-name/gt/gthumb/package.nix
++++ b/pkgs/by-name/gt/gthumb/package.nix
+@@ -34,11 +34,11 @@
  
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "malwoverview";
--  version = "8.0.5";
-+  version = "8.1.0";
-   pyproject = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gthumb";
+-  version = "3.12.10";
++  version = "3.12.11";
  
-   __structuredAttrs = true;
-@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     owner = "alexandreborges";
-     repo = "malwoverview";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BIuz7QitSM7xOSwiIsitIdYXaBoENhzrOLVfyVcoy3M=";
-+    hash = "sha256-Dd2phAb1xNNkWVQ8b52HnkOQ8BU5UxnuvcF/3dmec+w=";
+   src = fetchurl {
+     url = "mirror://gnome/sources/gthumb/${lib.versions.majorMinor finalAttrs.version}/gthumb-${finalAttrs.version}.tar.xz";
+-    sha256 = "sha256-MiI0RlPNb7XXmBtzlRrj2QxBT3QiCoschmWyVXQoTHU=";
++    sha256 = "sha256-HDGuxNoV7Ma6AcAa8LH4JTf7JQuXDIboBm1enDEfZIE=";
    };
  
-   build-system = with python3Packages; [
+   strictDeps = true;
