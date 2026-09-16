@@ -1,36 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coolcuber" <rpgeorg@clemson.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] gthumb: 3.12.10 -> 3.12.11
-Date: Wed, 16 Sep 2026 23:00:41 +0000
-Message-ID: <564045.patch.6cf712f38df8@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] gambit-unstable: unstable-2023-12-04 -> 4.9.8-unstable-2026-08-15
+Date: Wed, 16 Sep 2026 23:00:42 +0000
+Message-ID: <564045.patch.97970e5e04e7@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/6cf712f38df8a34e30f5f11c54831a627e3c46af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/97970e5e04e7b2631a7593645979ad4c64656343
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gt/gthumb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/gambit/unstable.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/gt/gthumb/package.nix b/pkgs/by-name/gt/gthumb/package.nix
-index 4c57fdc73be5..6d41e5848764 100644
---- a/pkgs/by-name/gt/gthumb/package.nix
-+++ b/pkgs/by-name/gt/gthumb/package.nix
-@@ -34,11 +34,11 @@
+diff --git a/pkgs/development/compilers/gambit/unstable.nix b/pkgs/development/compilers/gambit/unstable.nix
+index e1cfebb14700..01a072bc0c99 100644
+--- a/pkgs/development/compilers/gambit/unstable.nix
++++ b/pkgs/development/compilers/gambit/unstable.nix
+@@ -5,16 +5,16 @@
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gthumb";
--  version = "3.12.10";
-+  version = "3.12.11";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gthumb/${lib.versions.majorMinor finalAttrs.version}/gthumb-${finalAttrs.version}.tar.xz";
--    sha256 = "sha256-MiI0RlPNb7XXmBtzlRrj2QxBT3QiCoschmWyVXQoTHU=";
-+    sha256 = "sha256-HDGuxNoV7Ma6AcAa8LH4JTf7JQuXDIboBm1enDEfZIE=";
+ callPackage ./build.nix rec {
+-  version = "unstable-2023-12-04";
+-  git-version = "4.9.5-84-g6b19d0c9";
+-  stampYmd = 20231204;
+-  stampHms = 204859;
+-  rev = "6b19d0c9084341306bbb7d6895321090a82988a0";
++  version = "4.9.8-unstable-2026-08-15";
++  git-version = "v4.9.8-3-g2c1accee";
++  stampYmd = 20260815;
++  stampHms = 191450;
++  rev = "2c1acceed6ccf1895d9aaf9b03c7a836ce2cc59d";
+   src = fetchFromGitHub {
+     owner = "gambit";
+     repo = "gambit";
+     inherit rev;
+-    sha256 = "0njcz9krak8nfyk3x6bc6m1rixzsjc1fyzhbz2g3aq5v8kz9mkl5";
++    hash = "sha256-VYt7eH4c3CA66a3InF2EJ9vzkeJMpvN4WZjNW4tQlAM=";
    };
- 
-   strictDeps = true;
+   gambit-params = gambit-support.unstable-params;
+ }
