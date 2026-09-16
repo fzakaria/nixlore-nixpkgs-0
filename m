@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/qemu-vm: build an ESP-only image with useBootLoader + systemd-boot
-Date: Wed, 16 Sep 2026 06:14:46 +0000
-Message-ID: <560887.closed.1789539286@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 06:14:48 +0000
+Message-ID: <560887.reopened.1789539288@nixpkgs.nixlore.dev>
 In-Reply-To: <560887@nixpkgs.nixlore.dev>
 References: <560887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
