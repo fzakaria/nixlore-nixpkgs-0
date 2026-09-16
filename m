@@ -1,15 +1,17 @@
-From: "MishowHD" <MishowHD@users.noreply.github.com>
+From: "terrorbyte" <terrorbyte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: networkmanager/iwd: Wi-Fi with iwd backend not working after boot, requires manual restart of iwd+NetworkManager
-Date: Wed, 16 Sep 2026 15:35:40 +0000
-Message-ID: <551427.c5700163395@nixpkgs.nixlore.dev>
-In-Reply-To: <551427@nixpkgs.nixlore.dev>
-References: <551427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stinkpot: init at 0.1.0
+Date: Wed, 16 Sep 2026 16:11:55 +0000
+Message-ID: <551548.c5700691455@nixpkgs.nixlore.dev>
+In-Reply-To: <551548@nixpkgs.nixlore.dev>
+References: <551548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551427#issuecomment-5700163395
-X-GitHub-Login: MishowHD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551548#issuecomment-5700691455
+X-GitHub-Login: terrorbyte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Spot on! I tested disabling `wantedBy` on `iwd.service` (`systemd.services.iwd.wantedBy = lib.mkForce [ ];`) so that NetworkManager handles starting iwd on-demand via D-Bus activation, and it completely solves the problem. I'm opening a PR to update `nixos/modules/services/networking/iwd.nix` to omit `wantedBy = [ "multi-user.target" ]` when `networking. networkmanager.enable && networking.networkmanager.wifi.backend == "iwd"`. Hoping it would fix the issue.
+> Yeah I'm with you there, let me open an issue on Tangled
+
+Looks like the project has a license now (MIT): https://tangled.org/oppi.li/stinkpot/commit/9bc8ad17ddf66095b28f3a9bb9ca3a01c1e2092d
