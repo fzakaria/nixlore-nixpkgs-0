@@ -1,33 +1,32 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
-Date: Wed, 16 Sep 2026 13:52:10 +0000
-Message-ID: <563175.rc4026803227@nixpkgs.nixlore.dev>
-In-Reply-To: <563175.r5223298569@nixpkgs.nixlore.dev>
-References: <563175@nixpkgs.nixlore.dev> <563175.r5223298569@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 13:52:26 +0000
+Message-ID: <563175.rc4026805781@nixpkgs.nixlore.dev>
+In-Reply-To: <563175.patch.569e3181317d@nixpkgs.nixlore.dev>
+References: <563175@nixpkgs.nixlore.dev> <563175.patch.569e3181317d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4026803227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4026805781
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
-> @@ -45,7 +59,16 @@ runCommand "test-emacs-withPackages-wrapper"
+> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
+> @@ -41,170 +42,177 @@ let
 > [...]
->      emacs --batch --load=with-packages \
->        --eval="(setq with-packages-non-batch-emacs-socket \"$nonBatchEmacsSocket\")" \
-> +      --eval="(message \"daemon frame: %s\"
-> +               (server-eval-at with-packages-non-batch-emacs-socket
-> +                '(progn
-> +                    (select-frame
-> +                     (make-frame-on-display (getenv \"DISPLAY\")))
-> +                    (framep (selected-frame)))))" \
+> -                exit 1
+> -            fi
+> +            local pkgNext
+> +            for pkgNext in $(< "$file"); do
+> +              findInputsOld "$pkgNext" "$var" "''${propagatedBuildInputsFiles[@]}"
+> +            done
+> +          done
+> +        }
 
-This is specific to the font test.  Could you move it into the font test?
+I find it a bit difficult to review the diff of this file.  IIRC, the initial implementation had a very clear diff.  Could you make the diff clear again?  If that's not possible, could you split this commit into two:
 
----
+- the first one does the non-font-specific refactoring, such as moving `deps` into `let`
+- the second one does font related things
 
-Tests should try to be side-effects-free.  Since `font-family-list` accepts a FRAME parameter, there is no need to call `select-frame`.
-
-Maybe also delete that frame at the end of the font test?
+(I know GitHub can "Hide whitespace".  But I still think it is valuable to have a clear diff.)
