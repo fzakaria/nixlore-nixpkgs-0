@@ -1,67 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r0chd" <oskarrochowiak@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] portmaster: 2.2.1 -> 2.2.3
-Date: Wed, 16 Sep 2026 23:00:13 +0000
-Message-ID: <564045.patch.b1377830a147@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] sessiond-hooks: init at 0.1.0
+Date: Wed, 16 Sep 2026 23:00:14 +0000
+Message-ID: <564045.patch.cdb86f5c1ed1@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/b1377830a14735c06dbed5d78a79a727bf3363cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/cdb86f5c1ed1e1eccaba1263c7f5f1d42bd11365
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/portmaster/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/se/sessiond-hooks/package.nix | 27 ++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+ create mode 100644 pkgs/by-name/se/sessiond-hooks/package.nix
 
-diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
-index 43c06c36054d..3c73d12dd37b 100644
---- a/pkgs/by-name/po/portmaster/package.nix
-+++ b/pkgs/by-name/po/portmaster/package.nix
-@@ -26,7 +26,7 @@
- }:
- 
- let
--  version = "2.2.1";
-+  version = "2.2.3";
- 
-   nodejsPython = buildPackages.nodejs.python.withPackages (ps: [ ps.setuptools ]);
- 
-@@ -34,7 +34,7 @@ let
-     owner = "safing";
-     repo = "portmaster";
-     tag = "v${version}";
--    hash = "sha256-MkVVRPI0yoQ9dl2vyluSz+eNgErfcMveLmeaReJuYIM=";
-+    hash = "sha256-MVcynhN8svv83TDOx54dZ/zFyl4lDfUT1bIgHcmeKYE=";
-   };
- 
-   portmasterUI = buildNpmPackage {
-@@ -49,7 +49,7 @@ let
-     ];
- 
-     sourceRoot = "${src.name}/desktop/angular";
--    npmDepsHash = "sha256-MVlOjD/rKtR+bcCz51mDhZo65jyqTAa1Al+sK/1hJgw=";
-+    npmDepsHash = "sha256-TvH3dIrSFmkfuHoJfUjEfPoOJcIzximFQ8vkwQHJXac=";
- 
-     nativeBuildInputs = [ nodejsPython ];
- 
-@@ -85,7 +85,7 @@ let
-     pname = "portmaster-desktop";
-     inherit version src;
- 
--    cargoHash = "sha256-QK/L3vUD+MZjFVLgwWm+kZIgXY9ol0y9EIP7aSD45sU=";
-+    cargoHash = "sha256-9xJMNkihi+v5eRl6CfcxN4WTMrE/x+jp/isgwNwq1Cs=";
-     cargoRoot = "desktop/tauri/src-tauri";
-     buildAndTestSubdir = finalAttrs.cargoRoot;
- 
-@@ -153,7 +153,7 @@ buildGoModule (finalAttrs: {
-     ./disable-software-updates.patch
-   ];
- 
--  vendorHash = "sha256-22sIbmpbgYtOwrnxcrKfksgbyqaFRH5DZ/UNXr8723I=";
-+  vendorHash = "sha256-sxjARIwy46mJhqgrafj+nGG231Vvq4/iuC+ECXyAU9U=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+diff --git a/pkgs/by-name/se/sessiond-hooks/package.nix b/pkgs/by-name/se/sessiond-hooks/package.nix
+new file mode 100644
+index 000000000000..cdecb6f1ede8
+--- /dev/null
++++ b/pkgs/by-name/se/sessiond-hooks/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchgit,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "sessiond-hooks";
++  version = "0.1.0";
++
++  cargoHash = "sha256-XD2g3nkV4iz9ZQlb0+0YDuJl+8XdMOdwbMcCnCjKGT8=";
++
++  src = fetchgit {
++    url = "https://tangled.org/did:plc:ujej26vte653yzllxk3q2dtf";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zVEHxDNjF0xRydp2Y+oqM6O5KqM4zZTv0IqlHGXCgsA=";
++  };
++
++  meta = {
++    description = "Launch and supervise per-user session hooks with sessiond";
++    homepage = "https://tangled.org/did:plc:ujej26vte653yzllxk3q2dtf";
++    license = lib.licenses.gpl3Only;
++    maintainers = builtins.attrValues { inherit (lib.maintainers) r0chd; };
++    platforms = lib.platforms.linux;
++    mainProgram = "sessiond-hooks";
++  };
++})
