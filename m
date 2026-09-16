@@ -1,15 +1,20 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2527 -> 0.24.2586
-Date: Wed, 16 Sep 2026 09:35:30 +0000
-Message-ID: <563497.merged.1789551330@nixpkgs.nixlore.dev>
-In-Reply-To: <563497@nixpkgs.nixlore.dev>
-References: <563497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.clang-tools: use bash for wrapper
+Date: Wed, 16 Sep 2026 09:37:08 +0000
+Message-ID: <563394.rc4024559024@nixpkgs.nixlore.dev>
+In-Reply-To: <563394.rc4023813668@nixpkgs.nixlore.dev>
+References: <563394@nixpkgs.nixlore.dev> <563394.rc4023813668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563497
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563394#discussion_r4024559024
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as db6524a4bb879e39d64dcaf01156a118313e1692.
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -1,4 +1,4 @@
+> -#!/bin/sh
+> +#!/usr/bin/env bash
+
+This is a script defined by nixpkgs for nixpkgs benefit. We should declare the shell dialect of it in there IMO.
