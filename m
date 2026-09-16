@@ -1,43 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] usbvfiod: 0.2.0 -> 0.3.0
-Date: Wed, 16 Sep 2026 07:13:23 +0000
-Message-ID: <563796.patch.d0370e7edc84@nixpkgs.nixlore.dev>
-In-Reply-To: <563796@nixpkgs.nixlore.dev>
-References: <563796@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09
+Date: Wed, 16 Sep 2026 07:14:46 +0000
+Message-ID: <563797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563796/commits/d0370e7edc84e6f573a0b8480eeadd537c093027
-X-GitHub-Login: snue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4f0ae3f517111024ebaedd4cd85535772466c379)
----
- pkgs/by-name/us/usbvfiod/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/us/usbvfiod/package.nix b/pkgs/by-name/us/usbvfiod/package.nix
-index 5547c1948b70..706b04da98aa 100644
---- a/pkgs/by-name/us/usbvfiod/package.nix
-+++ b/pkgs/by-name/us/usbvfiod/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "usbvfiod";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "cyberus-technology";
-     repo = "usbvfiod";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-gus0Bdsd0zUuhsAQ4I1Z/BphKOjAlmbpqND6W+6cNbg=";
-+    hash = "sha256-gYKWmUaB7c5netQjR7qHKuBq82X3J+o4gQCsB/3cq50=";
-   };
- 
--  cargoHash = "sha256-7RTaWi93WJV2HEVyljSzRVG+eCwo6+Ywq4Y+ng1UMww=";
-+  cargoHash = "sha256-B4iyADjXjX7VdGaTIdCKUalwJt6vMVnqqUCyLsu5wUI=";
- 
-   nativeInstallCheckInputs = [
-     versionCheckHook
+Update Hydra (and the associated NixOS modules) to the Rust rewrite
+
+- **hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09**
+- **hydra-queue-runner: init at 0-unstable-2026-09-09**
+- **hydra-builder: init at 0-unstable-2026-09-09**
+- **hydra-evaluator: init at 0-unstable-2026-09-09**
+- **hydra-ws: init at 0-unstable-2026-09-09**
+- **nixos/hydra: adapt to the Rust queue runner, evaluator and ws server**
+
+cc @Mic92
+
+---
+
+Disclaimer: Assisted by Claude.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563797
+base-commit: ec9cf16a35afbedd4a7030c8746ad4cdacf97690
