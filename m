@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libimobiledevice: drop unused libgcrypt dependency, modernize
-Date: Wed, 16 Sep 2026 23:22:04 +0000
-Message-ID: <563848.closed.1789600924@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 23:22:05 +0000
+Message-ID: <563848.reopened.1789600925@nixpkgs.nixlore.dev>
 In-Reply-To: <563848@nixpkgs.nixlore.dev>
 References: <563848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
