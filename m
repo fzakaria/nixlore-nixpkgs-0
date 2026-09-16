@@ -1,15 +1,20 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "peterwaller-arm" <peterwaller-arm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/knot-resolver: use structuredAttrs instead of passAsFile
-Date: Wed, 16 Sep 2026 08:11:04 +0000
-Message-ID: <563198.c5694238423@nixpkgs.nixlore.dev>
-In-Reply-To: <563198@nixpkgs.nixlore.dev>
-References: <563198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.clang-tools: use bash for wrapper
+Date: Wed, 16 Sep 2026 08:13:44 +0000
+Message-ID: <563394.rc4023897771@nixpkgs.nixlore.dev>
+In-Reply-To: <563394.rc4023813668@nixpkgs.nixlore.dev>
+References: <563394@nixpkgs.nixlore.dev> <563394.rc4023813668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563198#issuecomment-5694238423
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563394#discussion_r4023897771
+X-GitHub-Login: peterwaller-arm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `__structuredAttrs` the (possibly large) variable is no longer passed to the builder as an argument, and then inside the builder, `printf` is a shell builtin which also doesn't use the arg list that causes the "argument too large" errors. This is one of the "standard" replacements that have worked well so far for many `passAsFile` removals. But I would prefer to have a way to test this.
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -1,4 +1,4 @@
+> -#!/bin/sh
+> +#!/usr/bin/env bash
+
+Is that so? I thought /bin/sh is supplied by the nix sandbox and is some non-bash. Assuming I'm right, is there something that makes this conditional?
