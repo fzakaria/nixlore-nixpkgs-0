@@ -1,17 +1,28 @@
-From: "charlycoste" <charlycoste@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ast-metrics: init at 0.43.1
-Date: Wed, 16 Sep 2026 11:55:46 +0000
-Message-ID: <562000.c5697015736@nixpkgs.nixlore.dev>
-In-Reply-To: <562000@nixpkgs.nixlore.dev>
-References: <562000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] garage_2: 2.3.0 -> 2.4.1
+Date: Wed, 16 Sep 2026 12:44:39 +0000
+Message-ID: <561802.c5697628578@nixpkgs.nixlore.dev>
+In-Reply-To: <561802@nixpkgs.nixlore.dev>
+References: <561802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562000#issuecomment-5697015736
-X-GitHub-Login: charlycoste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561802#issuecomment-5697628578
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, then…
+## `nixpkgs-review` result
 
-By the way, are you able to review this PR, or advise me someone to ask ? Thank you by advance.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561802 --package nixosTests.garage_2`
+Commit: `e695743e7858bf82f432e10bbce11670e7a80185`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.garage_2.basic
+- nixosTests.garage_2.with-3node-replication
