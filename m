@@ -1,64 +1,199 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] apple-sdk_27: init at 27.0
-Date: Wed, 16 Sep 2026 22:23:08 +0000
-Message-ID: <564039.patch.041da8cd7892@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] apple-sdk: add tests for different versions
+Date: Wed, 16 Sep 2026 22:23:09 +0000
+Message-ID: <564039.patch.927856c7c3b9@nixpkgs.nixlore.dev>
 In-Reply-To: <564039@nixpkgs.nixlore.dev>
 References: <564039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564039/commits/041da8cd789202a4ba02c5e02416bd91b4c31c81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564039/commits/927856c7c3b95fe8d111e3676ce8a8e7037220d9
 X-GitHub-Login: sempiternal-aurora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/stdenv/platform-notes.chapter.md             | 3 ++-
- pkgs/by-name/ap/apple-sdk/metadata/versions.json | 8 ++++++++
- pkgs/top-level/all-packages.nix                  | 1 +
- 3 files changed, 11 insertions(+), 1 deletion(-)
+ pkgs/by-name/ap/apple-sdk/package.nix         |  1 +
+ .../ap/apple-sdk/tests/15/apple-sdk_15-test.m | 10 +++
+ .../by-name/ap/apple-sdk/tests/15/meson.build |  2 +
+ .../ap/apple-sdk/tests/26/apple-sdk_26-test.m | 21 +++++++
+ .../by-name/ap/apple-sdk/tests/26/meson.build |  2 +
+ .../ap/apple-sdk/tests/27/apple-sdk_27-test.m | 15 +++++
+ .../by-name/ap/apple-sdk/tests/27/meson.build |  2 +
+ pkgs/by-name/ap/apple-sdk/tests/default.nix   | 61 +++++++++++++++++++
+ 8 files changed, 114 insertions(+)
+ create mode 100644 pkgs/by-name/ap/apple-sdk/tests/15/apple-sdk_15-test.m
+ create mode 100644 pkgs/by-name/ap/apple-sdk/tests/15/meson.build
+ create mode 100644 pkgs/by-name/ap/apple-sdk/tests/26/apple-sdk_26-test.m
+ create mode 100644 pkgs/by-name/ap/apple-sdk/tests/26/meson.build
+ create mode 100644 pkgs/by-name/ap/apple-sdk/tests/27/apple-sdk_27-test.m
+ create mode 100644 pkgs/by-name/ap/apple-sdk/tests/27/meson.build
+ create mode 100644 pkgs/by-name/ap/apple-sdk/tests/default.nix
 
-diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
-index fac864ad210b..7b18ef044745 100644
---- a/doc/stdenv/platform-notes.chapter.md
-+++ b/doc/stdenv/platform-notes.chapter.md
-@@ -121,7 +121,8 @@ Generally, only the last SDK release for a major version is packaged.
- |---------------|-------------|------------------------------|
- | 15.0–15.4     | 14.4        | `apple-sdk_14` / `apple-sdk` |
- | 16.0          | 15.0        | `apple-sdk_15`               |
--| 26.0+         | 26.0+       | `apple-sdk_26`, etc          |
-+| 26.0          | 26.0        | `apple-sdk_26`               |
-+| 27.0+         | 27.0+       | `apple-sdk_27`, etc          |
+diff --git a/pkgs/by-name/ap/apple-sdk/package.nix b/pkgs/by-name/ap/apple-sdk/package.nix
+index 761ebb903e8f..04a0fdee1e0a 100644
+--- a/pkgs/by-name/ap/apple-sdk/package.nix
++++ b/pkgs/by-name/ap/apple-sdk/package.nix
+@@ -100,6 +100,7 @@ stdenvNoCC.mkDerivation (
  
+     passthru = {
+       sdkroot = finalAttrs.finalPackage + "/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk";
++      tests = callPackage ./tests { };
+     };
  
- #### Darwin Default SDK versions {#sec-darwin-troubleshooting-darwin-defaults}
-diff --git a/pkgs/by-name/ap/apple-sdk/metadata/versions.json b/pkgs/by-name/ap/apple-sdk/metadata/versions.json
-index d655c7ebada9..d589cc6940cf 100644
---- a/pkgs/by-name/ap/apple-sdk/metadata/versions.json
-+++ b/pkgs/by-name/ap/apple-sdk/metadata/versions.json
-@@ -22,5 +22,13 @@
-     ],
-     "version": "26.5",
-     "hash": "sha256-IkDNtiO7PP4GI6OszCNWE1Xb4iepCUKwQHYUyc9NgNA="
-+  },
-+  "27": {
-+    "urls": [
-+      "https://swcdn.apple.com/content/downloads/58/48/082-83364-A_KCEBOO2NJS/0d2rj4y5ucjlkgcvqt6f6a4pergug5tu2b/CLTools_macOSNMOS_SDK.pkg",
-+      "https://web.archive.org/web/20260910221111/https://swcdn.apple.com/content/downloads/58/48/082-83364-A_KCEBOO2NJS/0d2rj4y5ucjlkgcvqt6f6a4pergug5tu2b/CLTools_macOSNMOS_SDK.pkg"
-+    ],
-+    "version": "27.0",
-+    "hash": "sha256-qTDE8wu3pfk21WtgboKHYH/MiJnC8gKpDeMyrRJZaP8="
-   }
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index df927440ac02..c98ea37d5d42 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6774,6 +6774,7 @@ with pkgs;
-   apple-sdk_14 = apple-sdk.override { darwinSdkMajorVersion = "14"; };
-   apple-sdk_15 = apple-sdk.override { darwinSdkMajorVersion = "15"; };
-   apple-sdk_26 = apple-sdk.override { darwinSdkMajorVersion = "26"; };
-+  apple-sdk_27 = apple-sdk.override { darwinSdkMajorVersion = "27"; };
- 
-   darwinMinVersionHook =
-     deploymentTarget:
+     __structuredAttrs = true;
+diff --git a/pkgs/by-name/ap/apple-sdk/tests/15/apple-sdk_15-test.m b/pkgs/by-name/ap/apple-sdk/tests/15/apple-sdk_15-test.m
+new file mode 100644
+index 000000000000..f2e55a76e92f
+--- /dev/null
++++ b/pkgs/by-name/ap/apple-sdk/tests/15/apple-sdk_15-test.m
+@@ -0,0 +1,10 @@
++#include <math.h>
++#include <stdio.h>
++
++int main() {
++    if (@available(macOS 15, *)) {
++        printf("%f\n", (double) __sqrtf16(2));
++    } else {
++        printf(":(\n");
++    }
++}
+diff --git a/pkgs/by-name/ap/apple-sdk/tests/15/meson.build b/pkgs/by-name/ap/apple-sdk/tests/15/meson.build
+new file mode 100644
+index 000000000000..c2d56fd595d2
+--- /dev/null
++++ b/pkgs/by-name/ap/apple-sdk/tests/15/meson.build
+@@ -0,0 +1,2 @@
++project('apple-sdk_15-test', 'objc')
++executable('apple-sdk_15-test', 'apple-sdk_15-test.m', install : true)
+diff --git a/pkgs/by-name/ap/apple-sdk/tests/26/apple-sdk_26-test.m b/pkgs/by-name/ap/apple-sdk/tests/26/apple-sdk_26-test.m
+new file mode 100644
+index 000000000000..21fc3af5253a
+--- /dev/null
++++ b/pkgs/by-name/ap/apple-sdk/tests/26/apple-sdk_26-test.m
+@@ -0,0 +1,21 @@
++#include <stdio.h>
++#include <spawn.h>
++
++int main(int argc, char** argv, char** env) {
++    if (@available(macOS 26, *)) {
++        int ret;
++        pid_t pid;
++        posix_spawn_file_actions_t actions;
++        if ((ret = posix_spawn_file_actions_init(&actions))) {
++            printf("cannot create file_actions\n");
++        }
++        if ((ret = posix_spawn_file_actions_addchdir(&actions, "/tmp"))) {
++            printf("cannot add_chdir\n");
++        }
++        if ((ret = posix_spawnp(&pid, "pwd", &actions, NULL, argv, env))) {
++            printf("cannot spawn\n");
++        }
++    } else {
++        printf(":(\n");
++    }
++}
+diff --git a/pkgs/by-name/ap/apple-sdk/tests/26/meson.build b/pkgs/by-name/ap/apple-sdk/tests/26/meson.build
+new file mode 100644
+index 000000000000..ef3a4c6179aa
+--- /dev/null
++++ b/pkgs/by-name/ap/apple-sdk/tests/26/meson.build
+@@ -0,0 +1,2 @@
++project('apple-sdk_26-test', 'objc')
++executable('apple-sdk_26-test', 'apple-sdk_26-test.m', install : true)
+diff --git a/pkgs/by-name/ap/apple-sdk/tests/27/apple-sdk_27-test.m b/pkgs/by-name/ap/apple-sdk/tests/27/apple-sdk_27-test.m
+new file mode 100644
+index 000000000000..6ae05bc7bc69
+--- /dev/null
++++ b/pkgs/by-name/ap/apple-sdk/tests/27/apple-sdk_27-test.m
+@@ -0,0 +1,15 @@
++#include <sys/unistd.h>
++#include <stdio.h>
++
++int main() {
++    if (@available(macOS 27, *)) {
++        int ret = dup3(1, 3, 0);
++        if (ret < 0) {
++            printf("dup3(1,3,0) failed with error\n");
++            return -1;
++        }
++        dprintf(3, ":)\n");
++    } else {
++        printf(":(\n");
++    }
++}
+diff --git a/pkgs/by-name/ap/apple-sdk/tests/27/meson.build b/pkgs/by-name/ap/apple-sdk/tests/27/meson.build
+new file mode 100644
+index 000000000000..9169cd8d251b
+--- /dev/null
++++ b/pkgs/by-name/ap/apple-sdk/tests/27/meson.build
+@@ -0,0 +1,2 @@
++project('apple-sdk_27-test', 'objc')
++executable('apple-sdk_27-test', 'apple-sdk_27-test.m', install : true)
+diff --git a/pkgs/by-name/ap/apple-sdk/tests/default.nix b/pkgs/by-name/ap/apple-sdk/tests/default.nix
+new file mode 100644
+index 000000000000..5cb2f5cf7c99
+--- /dev/null
++++ b/pkgs/by-name/ap/apple-sdk/tests/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  ninja,
++  meson,
++  apple-sdk_15,
++  apple-sdk_26,
++  apple-sdk_27,
++}:
++{
++  apple-sdk_15 = stdenv.mkDerivation {
++    name = "apple-sdk_15-test";
++
++    src = ./15;
++
++    nativeBuildInputs = [
++      meson
++      ninja
++    ];
++
++    buildInputs = [
++      apple-sdk_15
++    ];
++
++    meta.mainProgram = "apple-sdk_15-test";
++  };
++
++  apple-sdk_26 = stdenv.mkDerivation {
++    name = "apple-sdk_26-test";
++
++    src = ./26;
++
++    nativeBuildInputs = [
++      meson
++      ninja
++    ];
++
++    buildInputs = [
++      apple-sdk_26
++    ];
++
++    meta.mainProgram = "apple-sdk_26-test";
++  };
++
++  apple-sdk_27 = stdenv.mkDerivation {
++    name = "apple-sdk_27-test";
++
++    src = ./27;
++
++    nativeBuildInputs = [
++      meson
++      ninja
++    ];
++
++    buildInputs = [
++      apple-sdk_27
++    ];
++
++    meta.mainProgram = "apple-sdk_27-test";
++  };
++}
