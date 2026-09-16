@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.claude-agent-sdk: 0.2.152 -> 0.2.153
-Date: Wed, 16 Sep 2026 17:55:55 +0000
-Message-ID: <563714.r5226351836@nixpkgs.nixlore.dev>
-In-Reply-To: <563714@nixpkgs.nixlore.dev>
-References: <563714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-firmware: 20260910 -> 20260916
+Date: Wed, 16 Sep 2026 17:57:19 +0000
+Message-ID: <563977.merged.1789581439@nixpkgs.nixlore.dev>
+In-Reply-To: <563977@nixpkgs.nixlore.dev>
+References: <563977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563714#pullrequestreview-5226351836
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563977
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as c225517d62b5fe5e0aaebb5d618ad628d1fe6bb0.
