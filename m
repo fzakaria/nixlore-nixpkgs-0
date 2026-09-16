@@ -1,15 +1,17 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfs: 1.0.2 -> 1.0.3
-Date: Wed, 16 Sep 2026 14:04:54 +0000
-Message-ID: <563801.c5698794279@nixpkgs.nixlore.dev>
-In-Reply-To: <563801@nixpkgs.nixlore.dev>
-References: <563801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsecret: switch to gnutls
+Date: Wed, 16 Sep 2026 14:04:55 +0000
+Message-ID: <563817.c5698794621@nixpkgs.nixlore.dev>
+In-Reply-To: <563817@nixpkgs.nixlore.dev>
+References: <563817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563801#issuecomment-5698794279
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563817#issuecomment-5698794621
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rustfs/rustfs/releases/tag/1.0.0
+> libgcrypt being based on gnupg codebase has had a few "interesting" security incidents recently
+
+Can you elaborate? I'm not sure we should change from the default option without good reason.
