@@ -1,31 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zammad: 7.1.2 -> 7.1.3
-Date: Wed, 16 Sep 2026 05:42:11 +0000
-Message-ID: <563776.c5692615671@nixpkgs.nixlore.dev>
-In-Reply-To: <563776@nixpkgs.nixlore.dev>
-References: <563776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codex-acp: 1.10.0 -> 1.12.0
+Date: Wed, 16 Sep 2026 05:43:20 +0000
+Message-ID: <563734.merged.1789537400@nixpkgs.nixlore.dev>
+In-Reply-To: <563734@nixpkgs.nixlore.dev>
+References: <563734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563776#issuecomment-5692615671
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563776 --additional-package zammad.tests`
-Commit: `cb1bb06e75230ab562743394af27a6251dfc2b95`
-
----
-### `x86_64-linux`
-
-  ✅ 1 test built:
-
-- zammad.tests.zammad
-
-  ✅ 1 package built:
-
-- zammad
+Merged into master as b65c2d7bb18f5ba367f8f1ba9ff1d4e35a223718.
