@@ -1,57 +1,40 @@
-From: "Ali Heydari" <aliheidary1381@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] antigravity-acp: fix SSL cert
-Date: Wed, 16 Sep 2026 14:07:26 +0000
-Message-ID: <563911.patch.bfb00e5a41e2@nixpkgs.nixlore.dev>
-In-Reply-To: <563911@nixpkgs.nixlore.dev>
-References: <563911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] river-filtile: restrict to linux platform
+Date: Wed, 16 Sep 2026 14:08:19 +0000
+Message-ID: <563906.c5698844618@nixpkgs.nixlore.dev>
+In-Reply-To: <563906@nixpkgs.nixlore.dev>
+References: <563906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563911/commits/bfb00e5a41e2e57ab02a33845c0e4621d4345865
-X-GitHub-Login: aliheidary1381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563906#issuecomment-5698844618
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/antigravity-acp/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/an/antigravity-acp/package.nix b/pkgs/by-name/an/antigravity-acp/package.nix
-index cb2c79affc3f..344019d271ca 100644
---- a/pkgs/by-name/an/antigravity-acp/package.nix
-+++ b/pkgs/by-name/an/antigravity-acp/package.nix
-@@ -4,6 +4,8 @@
-   fetchurl,
-   unzip,
-   autoPatchelfHook,
-+  makeBinaryWrapper,
-+  cacert,
- }:
- let
-   sources = {
-@@ -35,6 +37,7 @@ stdenv.mkDerivation {
- 
-   nativeBuildInputs = [
-     unzip
-+    makeBinaryWrapper
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isLinux [
-     autoPatchelfHook
-@@ -53,11 +56,16 @@ stdenv.mkDerivation {
-     install -m755 agy_acp_server.par $out/bin/agy_acp_server.par
-     install -m555 localharness_external $out/bin/localharness_external
- 
--    ln -s $out/bin/agy_acp_server.par $out/bin/agy_acp_server
-+    ln -s agy_acp_server.par $out/bin/agy_acp_server
- 
-     runHook postInstall
-   '';
- 
-+  postFixup = ''
-+    wrapProgram $out/bin/agy_acp_server.par \
-+      --set-default SSL_CERT_FILE "${cacert}/etc/ssl/certs/ca-bundle.crt"
-+  '';
-+
-   meta = {
-     description = "Google's AI coding agent. Official ACP server powered by Antigravity";
-     homepage = "https://antigravity.google/docs/ide/extensions";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563906`
+Commit: [`7ef68076096bf755484bf66812c2207d5297dc29`](https://github.com/NixOS/nixpkgs/commit/7ef68076096bf755484bf66812c2207d5297dc29) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ef68076096bf755484bf66812c2207d5297dc29..pull/563906/head))
+Merge: [`d48b548ffd96e5bf1417c6d2668560c1a337b0f2`](https://github.com/NixOS/nixpkgs/commit/d48b548ffd96e5bf1417c6d2668560c1a337b0f2)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35106018124/attempts/1
+
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
