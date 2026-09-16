@@ -1,15 +1,15 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.bpftrace: 0.26.1 -> 0.27.0
-Date: Wed, 16 Sep 2026 11:25:13 +0000
-Message-ID: <562058.c5696665739@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 11:25:23 +0000
+Message-ID: <562058.merged.1789557923@nixpkgs.nixlore.dev>
 In-Reply-To: <562058@nixpkgs.nixlore.dev>
 References: <562058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562058#issuecomment-5696665739
-X-GitHub-Login: mfrw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562058
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8c8052288cf222c80cb0c95c6aed5ef0293add1b.
