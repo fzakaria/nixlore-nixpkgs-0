@@ -1,30 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aurral: 2.8.0 -> 2.9.0
-Date: Wed, 16 Sep 2026 13:28:34 +0000
-Message-ID: <563546.c5698254295@nixpkgs.nixlore.dev>
-In-Reply-To: <563546@nixpkgs.nixlore.dev>
-References: <563546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] emacs/wrapper: add support for fonts in Linux
+Date: Wed, 16 Sep 2026 13:51:17 +0000
+Message-ID: <563175.rc4026794895@nixpkgs.nixlore.dev>
+In-Reply-To: <563175.r5223298569@nixpkgs.nixlore.dev>
+References: <563175@nixpkgs.nixlore.dev> <563175.r5223298569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563546#issuecomment-5698254295
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563175#discussion_r4026794895
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@staticdev wants to merge this PR.
+> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix b/pkgs/applications/editors/emacs/build-support/wrapper-test/default.nix
+> @@ -37,6 +41,16 @@ runCommand "test-emacs-withPackages-wrapper"
+> [...]
+>    }
+>    ''
+> +    # The sandbox has no display server, but `font-family-list' (used by
+> +    # `with-packages-fonts-of-requested-packages-are-available') needs a
+> +    # GUI frame: a `--daemon' starts frameless, and `font-family-list' is
+> +    # answered by the selected frame's font backend (nil on a frameless
+> +    # daemon, as in `emacs -nw').  So run everything under Xvfb and give
+> +    # the daemon a frame on that display before the tests run.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :x: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: staticdev is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: staticdev is a maintainer of all touched packages on the master branch.
+Something like this should be enough and to the point.
 
-:x: Pull Request could not be merged (#305350)
+
+```suggestion
+    # Some tests, such as the font test, need a GUI frame.
+```
+
+---
+
+> nil on a frameless daemon, as in `emacs -nw'
+
+This is a bit confusing:  `emacs -nw` is not frameless.
