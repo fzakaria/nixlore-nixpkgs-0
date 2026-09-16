@@ -1,44 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] essh: 0.3.3 -> 0.4.0
-Date: Wed, 16 Sep 2026 15:24:39 +0000
-Message-ID: <563946.patch.2147fff8c863@nixpkgs.nixlore.dev>
-In-Reply-To: <563946@nixpkgs.nixlore.dev>
-References: <563946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: add option to set shared directory cache policy
+Date: Wed, 16 Sep 2026 15:26:02 +0000
+Message-ID: <563922.rc4027745430@nixpkgs.nixlore.dev>
+In-Reply-To: <563922.patch.159ea64de640@nixpkgs.nixlore.dev>
+References: <563922@nixpkgs.nixlore.dev> <563922.patch.159ea64de640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563946/commits/2147fff8c863fbc2f37ef9d940f96a04388fd981
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922#discussion_r4027745430
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/es/essh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -585,6 +585,23 @@ in
+> [...]
+> +          options.cache = mkOption {
+> +            type = types.enum [
+> +              "auto"
+> +              "always"
+> +              "metadata"
+> +              "never"
+> +            ];
+> +            default = "always";
 
-diff --git a/pkgs/by-name/es/essh/package.nix b/pkgs/by-name/es/essh/package.nix
-index 82424e24d327..038d67584121 100644
---- a/pkgs/by-name/es/essh/package.nix
-+++ b/pkgs/by-name/es/essh/package.nix
-@@ -10,18 +10,18 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "essh";
--  version = "0.3.3";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "matthart1983";
-     repo = "essh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-dK9M730LgS4CG/BAOSfvH2T06RJsEWHVFT0/VoFvt3Q=";
-+    hash = "sha256-+NBKATXTaKaXjkVIrXJvYibI/Xbcuh048kuMZShVjo8=";
-   };
- 
-   __structuredAttrs = true;
- 
--  cargoHash = "sha256-2ZAvm3LJHpLF99ahLdTFKuneRMLn6XryNd+ZT2uSawE=";
-+  cargoHash = "sha256-IU9TNPJPGT+KgrCTt6tcgLHudNpJeAtus4NAcjaQYAE=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+This feels like a questionable default to me. Upstream's default for this seems to be "auto". I suspect we used `cache=always` as a performance benefit for the readonly /nix/store mount.
+
+Suggestion: change the default here to "auto", matching upstream. Update our existing useage(s) of this to explicitly set `cache = "always"` where appropriate. I think there are currently only 3:
+
+- Two shared directories for tests which probably should *not* use `always`
+- The readonly mount of the /nix/store, which should probably continue to use "always". (I'm not sure this mount is always readonly, so perhaps the caching logic should be more nuanced.)
