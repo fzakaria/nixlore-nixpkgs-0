@@ -1,49 +1,38 @@
-From: "Antoine Cotten" <hello@acotten.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/kubernetes: disambiguate kubelet cluster DNS options
-Date: Wed, 16 Sep 2026 23:00:06 +0000
-Message-ID: <564045.patch.121d1ddf97e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] rpi-imager: 2.0.10-1-proto1 -> 2.0.11.1
+Date: Wed, 16 Sep 2026 23:00:07 +0000
+Message-ID: <564045.patch.c4fd1b6ac097@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/121d1ddf97e7ff04b8859e7754a4bac06a1226e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/c4fd1b6ac097bcf260cfb31a75b57e19637d7a0f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/cluster/kubernetes/kubelet.nix       | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)
+ pkgs/by-name/rp/rpi-imager/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/kubelet.nix b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-index 9290ba8e7237..b54cde9aa08a 100644
---- a/nixos/modules/services/cluster/kubernetes/kubelet.nix
-+++ b/nixos/modules/services/cluster/kubernetes/kubelet.nix
-@@ -129,13 +129,24 @@ in
-     };
+diff --git a/pkgs/by-name/rp/rpi-imager/package.nix b/pkgs/by-name/rp/rpi-imager/package.nix
+index 8f522ad185da..4a0a6f9dbc0e 100644
+--- a/pkgs/by-name/rp/rpi-imager/package.nix
++++ b/pkgs/by-name/rp/rpi-imager/package.nix
+@@ -23,13 +23,13 @@
  
-     clusterDns = mkOption {
--      description = "Use alternative DNS.";
-+      description = ''
-+        List of DNS resolvers (IP addresses) used inside containers.
-+
-+        Defaulted to {option}`services.kubernetes.addons.dns.clusterIp`
-+        when {option}`services.kubernetes.addons.dns.enable` is `true`.
-+
-+        Refer to the list of configuration attributes for [KubeletConfiguration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/#kubelet-config-k8s-io-v1beta1-KubeletConfiguration).
-+      '';
-       default = [ "10.1.0.1" ];
-       type = listOf str;
-     };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rpi-imager";
+-  version = "2.0.10-1-proto1";
++  version = "2.0.11.1";
  
-     clusterDomain = mkOption {
--      description = "Use alternative domain.";
-+      description = ''
-+        Search DNS domain used inside containers.
-+
-+        Refer to the list of configuration attributes for [KubeletConfiguration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/#kubelet-config-k8s-io-v1beta1-KubeletConfiguration).
-+      '';
-       default = config.services.kubernetes.addons.dns.clusterDomain;
-       defaultText = literalExpression "config.${options.services.kubernetes.addons.dns.clusterDomain}";
-       type = str;
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "rpi-imager";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-5EmriYrjm73fEgcbL/WJ5ggnFqyPQ/DXLBOnhDq1NxA=";
++    hash = "sha256-FjFbDRwykY9q+aDJsEiXhRXjmy12DNpAQTUuF3tRIu4=";
+   };
+ 
+   patches = [ ./remove-vendoring.patch ];
