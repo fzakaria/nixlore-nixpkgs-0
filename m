@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo-workflows: 3.6.10 -> 4.0.5
-Date: Tue, 08 Sep 2026 20:36:50 +0000
-Message-ID: <520934.merged.1788899810@nixpkgs.nixlore.dev>
-In-Reply-To: <520934@nixpkgs.nixlore.dev>
-References: <520934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsite: 0-unstable-2026-05-08 -> 0-unstable-2026-05-14
+Date: Wed, 16 Sep 2026 13:30:19 +0000
+Message-ID: <521050.r5223338341@nixpkgs.nixlore.dev>
+In-Reply-To: <521050@nixpkgs.nixlore.dev>
+References: <521050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/520934
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521050#pullrequestreview-5223338341
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9331d5b13d9be89ff34aa9e7a98d71ce7c8b1a4d.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
