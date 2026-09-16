@@ -1,17 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tutanota-desktop: 357.260812.1 -> 359.260904.0
-Date: Wed, 16 Sep 2026 15:54:15 +0000
-Message-ID: <558415.c5700447529@nixpkgs.nixlore.dev>
-In-Reply-To: <558415@nixpkgs.nixlore.dev>
-References: <558415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] agent-client-protocol: 0.12.0 -> 0.12.1
+Date: Wed, 16 Sep 2026 19:05:01 +0000
+Message-ID: <558455.c5703020188@nixpkgs.nixlore.dev>
+In-Reply-To: <558455@nixpkgs.nixlore.dev>
+References: <558455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558415#issuecomment-5700447529
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558455#issuecomment-5703020188
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you want to backport this, please make sure to pull in all the changes made to unstable since version `348.260506.0`.
-
-cc @Blooym @s0ssh
+Is this a duplicate of https://github.com/NixOS/nixpkgs/pull/555416 ?
