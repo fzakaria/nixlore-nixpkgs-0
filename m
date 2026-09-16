@@ -1,15 +1,17 @@
-From: "philocalyst" <philocalyst@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] naps2: fix darwin build
-Date: Sat, 12 Sep 2026 02:43:02 +0000
-Message-ID: <531150.closed.1789180982@nixpkgs.nixlore.dev>
-In-Reply-To: <531150@nixpkgs.nixlore.dev>
-References: <531150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.12 -> 0.13.0
+Date: Wed, 16 Sep 2026 12:35:15 +0000
+Message-ID: <531459.r5222690134@nixpkgs.nixlore.dev>
+In-Reply-To: <531459@nixpkgs.nixlore.dev>
+References: <531459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531150
-X-GitHub-Login: philocalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/531459#pullrequestreview-5222690134
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
