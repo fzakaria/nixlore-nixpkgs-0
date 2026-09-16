@@ -1,62 +1,63 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ToolHive: SSRF in remote MCP server authentication discovery (host-side, bypasses container isolation)
-Date: Wed, 16 Sep 2026 11:42:05 +0000
-Message-ID: <563860@nixpkgs.nixlore.dev>
+Subject: Singularity: Incorrect path matching for 'limit container paths' directive
+Date: Wed, 16 Sep 2026 11:42:07 +0000
+Message-ID: <563861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563861
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2601)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2602)
 
-## [CVE-2026-58196](https://nvd.nist.gov/vuln/detail/CVE-2026-58196)
+## [CVE-2026-47215](https://nvd.nist.gov/vuln/detail/CVE-2026-47215)
 
-**4.7 MEDIUM** | CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:N/A:N
+**4.8 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:L/A:L
 - CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
+- Attack Vector (AV): Local (L)
 - Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
+- Privileges Required (PR): Low (L)
 - User Interaction (UI): Required (R)
-- Scope (S): Changed (C)
+- Scope (S): Unchanged (U)
 - Confidentiality (C): Low (L)
-- Integrity (I): None (N)
-- Availability (A): None (N)
-- Modified Attack Vector (MAV): Network (N)
+- Integrity (I): Low (L)
+- Availability (A): Low (L)
+- Modified Attack Vector (MAV): Local (L)
 - Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
+- Modified Privileges Required (MPR): Low (L)
 - Modified User Interaction (MUI): Required (R)
 - Modified Confidentiality (MC): Low (L)
-- Modified Scope (MS): Changed (C)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): Low (L)
+- Modified Availability (MA): Low (L)
 
-**ToolHive: SSRF in remote MCP server authentication discovery (host-side, bypasses container isolation)**
-ToolHive is a utility designed to simplify the deployment and management of Model Context Protocol (MCP) servers. Prior to 0.31.0, remote.Handler.Authenticate in pkg/auth/remote/handler.go invokes discovery.DetectAuthenticationFromServer in pkg/auth/discovery/discovery.go, whose host-side HTTP clients trust remote-server-controlled authentication discovery destinations, follow redirects without host or scheme restrictions, and do not consistently block private addresses. A malicious or compromised remote MCP server can place a resource_metadata URL in WWW-Authenticate for ParseWWWAuthenticate to extract, after which FetchResourceMetadata, OIDC issuer discovery, and well-known discovery can issue GET requests to link-local, RFC1918, or other internal services outside the server's container. The user connects to a server that the user intends to use, but the server controls the internal destination; this path does not depend on the separate NAT64 guard omission because the affected clients did not invoke IsPrivateIP, and it differs from the DCR resolver path that already refused redirects. The demonstrated primitive reaches internal-only HTTP services and reachability or error oracles, and can retrieve AWS metadata credentials where IMDSv1 accepts an unauthenticated GET, while IMDSv2 and GCP metadata prerequisites are not satisfied by the demonstrated request. This vulnerability is fixed in 0.31.0.
+**Singularity: Incorrect path matching for 'limit container paths' directive**
+SingularityCE and SingularityPRO are open source container platforms. Prior to SingularityCE 4.4.2 and SingularityPRO 4.3.9 and 4.1.14, incorrect path-string matching in the singularity.conf limit container paths directive allows a container in a sibling directory such as /data/safe-but-unsafe to be run when /data/safe is allowed under setuid mode. This permits a user to run a container from outside the administrator's configured path allowlist. Installations that do not use limit container paths are not affected. This issue is fixed in SingularityCE 4.4.2 and SingularityPRO 4.3.9 and 4.1.14.
 
 ### References
 
-- [https://github.com/stacklok/toolhive/security/advisories/GHSA-pr64-jmmf-jp54](https://github.com/stacklok/toolhive/security/advisories/GHSA-pr64-jmmf-jp54) (`exploit`, `x_refsource_CONFIRM`)
-- [https://github.com/stacklok/toolhive/commit/4ea6afb9048ddec1d56875fa9e0da36d65c15966](https://github.com/stacklok/toolhive/commit/4ea6afb9048ddec1d56875fa9e0da36d65c15966) (`x_refsource_MISC`)
-- [https://github.com/stacklok/toolhive/releases/tag/v0.31.0](https://github.com/stacklok/toolhive/releases/tag/v0.31.0) (`x_refsource_MISC`)
+- [https://github.com/sylabs/singularity/security/advisories/GHSA-wqcr-7rf3-f64m](https://github.com/sylabs/singularity/security/advisories/GHSA-wqcr-7rf3-f64m) (`x_refsource_CONFIRM`)
+- [https://github.com/sylabs/singularity/pull/4152](https://github.com/sylabs/singularity/pull/4152) (`x_refsource_MISC`)
+- [https://github.com/sylabs/singularity/commit/c08791793e843d4c9c1f2fc1d9d12abef747378f](https://github.com/sylabs/singularity/commit/c08791793e843d4c9c1f2fc1d9d12abef747378f) (`x_refsource_MISC`)
+- [https://github.com/sylabs/singularity/commit/c1dc9470a769e6e534b588a4ed521768ca4fc0d1](https://github.com/sylabs/singularity/commit/c1dc9470a769e6e534b588a4ed521768ca4fc0d1) (`x_refsource_MISC`)
+- [https://github.com/sylabs/singularity/releases/tag/v4.4.2](https://github.com/sylabs/singularity/releases/tag/v4.4.2) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `toolhive` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+toolhive+in%3Atitle+-%3E+in%3Atitle))
-  - 0.26.1@nixos-26.05
-  - 0.29.1@nixos-unstable
-Affected package maintainers: cc @thrix
+- `singularity` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+singularity+in%3Atitle+-%3E+in%3Atitle))
+  - 4.4.1@nixos-26.05
+  - 4.4.1@nixos-unstable
+- `singularity-overriden-nixos` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+singularity-overriden-nixos+in%3Atitle+-%3E+in%3Atitle))
+  - 4.4.1@nixos-26.05
+  - 4.4.1@nixos-unstable
+Affected package maintainers: cc @jbedo, @ShamrockLee
 
-### Additional comment
-```
-Needs a backport
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563860
+GitHub: https://github.com/NixOS/nixpkgs/issues/563861
