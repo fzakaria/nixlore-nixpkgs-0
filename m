@@ -1,12 +1,12 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.torchrunx: init at 0.4.0
-Date: Wed, 16 Sep 2026 23:01:27 +0000
-Message-ID: <564045.patch.d4fbf11754ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.rsl-rl-lib: init at 5.4.2
+Date: Wed, 16 Sep 2026 23:01:28 +0000
+Message-ID: <564045.patch.78dd42f03429@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/d4fbf11754eaed2d56d212676a1e318911a7cc88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/78dd42f03429cfca1213452ffe648f400a687c6b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,108 +14,104 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Gaétan Lepage <gaetan@glepage.com>
 ---
- .../python-modules/torchrunx/default.nix      | 81 +++++++++++++++++++
+ .../python-modules/rsl-rl-lib/default.nix     | 77 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/development/python-modules/torchrunx/default.nix
+ 2 files changed, 79 insertions(+)
+ create mode 100644 pkgs/development/python-modules/rsl-rl-lib/default.nix
 
-diff --git a/pkgs/development/python-modules/torchrunx/default.nix b/pkgs/development/python-modules/torchrunx/default.nix
+diff --git a/pkgs/development/python-modules/rsl-rl-lib/default.nix b/pkgs/development/python-modules/rsl-rl-lib/default.nix
 new file mode 100644
-index 000000000000..42a8aaacbe9f
+index 000000000000..debadb023121
 --- /dev/null
-+++ b/pkgs/development/python-modules/torchrunx/default.nix
-@@ -0,0 +1,81 @@
++++ b/pkgs/development/python-modules/rsl-rl-lib/default.nix
+@@ -0,0 +1,77 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  uv-build,
++  setuptools,
 +
 +  # dependencies
-+  cloudpickle,
-+  fabric,
++  gitpython,
 +  numpy,
++  onnx,
++  onnxscript,
++  tensorboard,
++  tensordict,
 +  torch,
++  torchvision,
++
++  # optional-dependencies
++  wandb,
 +
 +  # tests
 +  pytestCheckHook,
-+  submitit,
-+  transformers,
 +}:
 +
 +buildPythonPackage (finalAttrs: {
-+  pname = "torchrunx";
-+  version = "0.4.0";
++  pname = "rsl-rl-lib";
++  version = "5.4.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "apoorvkh";
-+    repo = "torchrunx";
-+    tag = finalAttrs.version;
-+    hash = "sha256-cb9X65rnacgB59NdjEVpReFZD1wvC9GWmE0BULnCTow=";
++    owner = "leggedrobotics";
++    repo = "rsl_rl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-m9M9yWCKs5vLHb7k5A7AFfHko980HDeF3qr1x7s1KGE=";
 +  };
 +
 +  build-system = [
-+    uv-build
++    setuptools
 +  ];
 +
 +  dependencies = [
-+    cloudpickle
-+    fabric
++    gitpython
 +    numpy
++    onnx
++    onnxscript
++    tensorboard
++    tensordict
 +    torch
++    torchvision
 +  ];
 +
-+  pythonImportsCheck = [ "torchrunx" ];
++  optional-dependencies = {
++    # https://github.com/neptune-ai/neptune-client is archived
++    # neptune = [
++    #   neptune
++    # ];
++    wandb = [
++      wandb
++    ];
++  };
++
++  pythonImportsCheck = [ "rsl_rl" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
-+    submitit
-+    transformers
 +  ];
-+
-+  disabledTests = [
-+    # RuntimeError: Not in a SLURM job
-+    "test_launch"
-+
-+    # RuntimeError: Could not detect "srun", are you indeed on a slurm cluster?
-+    "test_submitit"
-+
-+    #  RuntimeError: workers_per_host="gpu", but no GPUs detected on: ['localhost'].
-+    "test_distributed_train"
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    # torch.distributed.DistNetworkError: The client socket has timed out after 300000ms while
-+    # trying to connect to (build03, 63972).
-+    "test_error"
-+    "test_logging"
-+    "test_simple_localhost"
-+  ];
-+
-+  __darwinAllowLocalNetworking = true;
 +
 +  meta = {
-+    description = "Easily run PyTorch on multiple GPUs & machines";
-+    homepage = "https://github.com/apoorvkh/torchrunx";
-+    changelog = "https://github.com/apoorvkh/torchrunx/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.gpl3Only;
++    description = "Fast and simple implementation of learning algorithms for robotics";
++    homepage = "https://github.com/leggedrobotics/rsl_rl";
++    changelog = "https://github.com/leggedrobotics/rsl_rl/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35143f8c6dd9..675c71ce6c6f 100644
+index 675c71ce6c6f..235ee8f8e0ed 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -20962,6 +20962,8 @@ self: super: with self; {
+@@ -18344,6 +18344,8 @@ self: super: with self; {
  
-   torchrl = callPackage ../development/python-modules/torchrl { };
+   rsa = callPackage ../development/python-modules/rsa { };
  
-+  torchrunx = callPackage ../development/python-modules/torchrunx { };
++  rsl-rl-lib = callPackage ../development/python-modules/rsl-rl-lib { };
 +
-   torchsde = callPackage ../development/python-modules/torchsde { };
+   rsskey = callPackage ../development/python-modules/rsskey { };
  
-   torchsnapshot = callPackage ../development/python-modules/torchsnapshot { };
+   rst2ansi = callPackage ../development/python-modules/rst2ansi { };
