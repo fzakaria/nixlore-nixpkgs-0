@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Letgamer" <Letgamer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] networkmanager: drop libgcrypt
-Date: Wed, 16 Sep 2026 10:01:17 +0000
-Message-ID: <563825.reopened.1789552877@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 10:01:37 +0000
+Message-ID: <563825.c5695648209@nixpkgs.nixlore.dev>
 In-Reply-To: <563825@nixpkgs.nixlore.dev>
 References: <563825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563825
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563825#issuecomment-5695648209
+X-GitHub-Login: Letgamer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+wow, I now really fucked up the git history, maybe just create a new PR and merge it @LordGrimmauld haha
