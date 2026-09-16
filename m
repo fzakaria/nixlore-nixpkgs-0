@@ -1,15 +1,17 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex-acp: update 0.13 -> 0.16.0
-Date: Tue, 15 Sep 2026 20:41:55 +0000
-Message-ID: <536201.closed.1789504915@nixpkgs.nixlore.dev>
-In-Reply-To: <536201@nixpkgs.nixlore.dev>
-References: <536201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opengist: 1.12.2 -> 1.13.1
+Date: Wed, 16 Sep 2026 11:31:26 +0000
+Message-ID: <536217.r5222047931@nixpkgs.nixlore.dev>
+In-Reply-To: <536217@nixpkgs.nixlore.dev>
+References: <536217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536201
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536217#pullrequestreview-5222047931
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
