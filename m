@@ -1,39 +1,63 @@
-From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coroot: 1.26.1 -> 1.26.3
-Date: Wed, 16 Sep 2026 14:13:43 +0000
-Message-ID: <563914.patch.f8ac764e8801@nixpkgs.nixlore.dev>
-In-Reply-To: <563914@nixpkgs.nixlore.dev>
-References: <563914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aiosmtplib: cleanup, fix build on darwin
+Date: Wed, 16 Sep 2026 14:14:00 +0000
+Message-ID: <563909.c5698930216@nixpkgs.nixlore.dev>
+In-Reply-To: <563909@nixpkgs.nixlore.dev>
+References: <563909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563914/commits/f8ac764e880115e9e7159e7114dc7e024de758c2
-X-GitHub-Login: Holiu618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563909#issuecomment-5698930216
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/coroot/coroot/compare/v1.26.1...v1.26.3
----
- pkgs/by-name/co/coroot/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/co/coroot/package.nix b/pkgs/by-name/co/coroot/package.nix
-index 12f9ff84c422..ce51e201ff35 100644
---- a/pkgs/by-name/co/coroot/package.nix
-+++ b/pkgs/by-name/co/coroot/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "coroot";
--  version = "1.26.1";
-+  version = "1.26.3";
- 
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BN76EkYw8YIz+BRio1GPzO071EAkum3QIqrsmgmG5kk=";
-+    hash = "sha256-FRrtfbDS1qygHZp6tP7VnNob4V3IMJ9acG1HM27uxPY=";
-   };
- 
-   vendorHash = "sha256-qKqfPRmp9hdlug9O90R5zRgslHOANcxGBoEzFipf7+w=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 563909`
+Commit: [`cbd44e0959504849a397a2d9bc64de0a888ae04d`](https://github.com/NixOS/nixpkgs/commit/cbd44e0959504849a397a2d9bc64de0a888ae04d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/cbd44e0959504849a397a2d9bc64de0a888ae04d..pull/563909/head))
+Merge: [`186f24819b8451db18f49be63c7969b02f3ac576`](https://github.com/NixOS/nixpkgs/commit/186f24819b8451db18f49be63c7969b02f3ac576)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35106354327/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- apache-airflow
+- python313Packages.aiosmtplib
+- python313Packages.fastapi-mail
+- python314Packages.aiosmtplib
+- python314Packages.fastapi-mail
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- apache-airflow
+- python313Packages.aiosmtplib
+- python313Packages.fastapi-mail
+- python314Packages.aiosmtplib
+- python314Packages.fastapi-mail
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 3 packages failed to build:
+
+- apache-airflow
+- python314Packages.aiosmtplib
+- python314Packages.fastapi-mail
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.aiosmtplib
+- python313Packages.fastapi-mail
