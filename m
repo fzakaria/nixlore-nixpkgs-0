@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pgschema: 1.12.4 -> 1.12.5
-Date: Wed, 16 Sep 2026 16:42:05 +0000
-Message-ID: <560577.c5701094941@nixpkgs.nixlore.dev>
-In-Reply-To: <560577@nixpkgs.nixlore.dev>
-References: <560577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] andika: use installFonts
+Date: Wed, 16 Sep 2026 21:57:47 +0000
+Message-ID: <560702.r5228776414@nixpkgs.nixlore.dev>
+In-Reply-To: <560702@nixpkgs.nixlore.dev>
+References: <560702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560577#issuecomment-5701094941
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560702#pullrequestreview-5228776414
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #563961
+Approved.
+
+Reviewed-by: eveeifyeve <eveeifyeve@users.noreply.github.com>
