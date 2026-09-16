@@ -1,97 +1,49 @@
-From: "zazedd" <leomendesantos@gmail.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] farmhash: init at 1.1.0-unstable-2019-05-13
-Date: Wed, 16 Sep 2026 14:22:53 +0000
-Message-ID: <563921.patch.497014451963@nixpkgs.nixlore.dev>
-In-Reply-To: <563921@nixpkgs.nixlore.dev>
-References: <563921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/qemu-vm: add option to set shared directory cache policy
+Date: Wed, 16 Sep 2026 14:23:17 +0000
+Message-ID: <563922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563921/commits/4970144519634f834f571ab4fecf8272cdc2d965
-X-GitHub-Login: zazedd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fa/farmhash/package.nix          | 34 +++++++++++++++++++
- .../sp/speech-to-phrase/stt-onlyprobs.nix     | 12 ++-----
- 2 files changed, 36 insertions(+), 10 deletions(-)
- create mode 100644 pkgs/by-name/fa/farmhash/package.nix
+Hard-coding the cache mode to "always" broke my spacebar heating: Updating files on the host would not propagate to the guest, which I would expect from a shared directory.
 
-diff --git a/pkgs/by-name/fa/farmhash/package.nix b/pkgs/by-name/fa/farmhash/package.nix
-new file mode 100644
-index 000000000000..233ecdc36440
---- /dev/null
-+++ b/pkgs/by-name/fa/farmhash/package.nix
-@@ -0,0 +1,34 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "farmhash";
-+  version = "1.1.0-unstable-2019-05-13";
-+
-+  src = fetchFromGitHub {
-+    owner = "google";
-+    repo = "farmhash";
-+    rev = "0d859a811870d10f53a594927d0d0b97573ad06d";
-+    hash = "sha256-J0AhHVOvPFT2SqvQ+evFiBoVfdHthZSBXzAhUepARfA=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+  configureFlags = [ "--enable-shared" ];
-+  env.CXXFLAGS = "-std=c++14";
-+
-+  doCheck = true;
-+
-+  meta = {
-+    description = "Family of hash functions from Google";
-+    homepage = "https://github.com/google/farmhash";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/by-name/sp/speech-to-phrase/stt-onlyprobs.nix b/pkgs/by-name/sp/speech-to-phrase/stt-onlyprobs.nix
-index 5ba23843cb28..524d13440df5 100644
---- a/pkgs/by-name/sp/speech-to-phrase/stt-onlyprobs.nix
-+++ b/pkgs/by-name/sp/speech-to-phrase/stt-onlyprobs.nix
-@@ -6,6 +6,7 @@
-   cmake,
-   cpuinfo,
-   eigen,
-+  farmhash,
-   fetchFromGitHub,
-   fp16,
-   lib,
-@@ -13,15 +14,6 @@
- }:
- 
- let
--  # https://github.com/coqui-ai/tensorflow/blob/f8242ebc005f6195b67d58349724e608d4fe45da/tensorflow/lite/tools/cmake/modules/farmhash.cmake#L22
--  farmhash = fetchFromGitHub {
--    name = "farmhash-source";
--    owner = "google";
--    repo = "farmhash";
--    rev = "0d859a811870d10f53a594927d0d0b97573ad06d";
--    hash = "sha256-J0AhHVOvPFT2SqvQ+evFiBoVfdHthZSBXzAhUepARfA=";
--  };
--
-   # https://github.com/coqui-ai/tensorflow/blob/f8242ebc005f6195b67d58349724e608d4fe45da/tensorflow/lite/tools/cmake/modules/fft2d.cmake#L22
-   fft2d = fetchFromGitHub {
-     name = "fft2d-source";
-@@ -118,7 +110,7 @@ stdenv.mkDerivation {
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CLOG" "${cpuinfo.src}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_CPUINFO" "${cpuinfo.src}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_EIGEN" "/build/eigen")
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FARMHASH" "${farmhash}")
-+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FARMHASH" "${farmhash.src}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FFT2D" "${fft2d}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_FLATBUFFERS" "${flatbuffers}")
-     (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_GEMMLOWP" "${gemmlowp}")
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563922
+base-commit: a47c078a2365013989eea33bb293ffd95ac99b0e
