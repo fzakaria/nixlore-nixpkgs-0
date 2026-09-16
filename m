@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] dalfox: 3.2.2 -> 3.2.3
-Date: Wed, 16 Sep 2026 23:00:47 +0000
-Message-ID: <564045.patch.96fbaee8fe96@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.fastgit: 0.1.3 -> 0.1.4
+Date: Wed, 16 Sep 2026 23:00:48 +0000
+Message-ID: <564045.patch.5ae815d80220@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/96fbaee8fe96456e21f3aaf3c8d0a8c7f5a42798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/5ae815d80220e8ebecfe90c7127874c6e45311d2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/da/dalfox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/fastgit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/da/dalfox/package.nix b/pkgs/by-name/da/dalfox/package.nix
-index 456d14ffdc04..4e0469d46494 100644
---- a/pkgs/by-name/da/dalfox/package.nix
-+++ b/pkgs/by-name/da/dalfox/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/fastgit/default.nix b/pkgs/development/python-modules/fastgit/default.nix
+index 0d51957dfdde..a9b86fc6f27a 100644
+--- a/pkgs/development/python-modules/fastgit/default.nix
++++ b/pkgs/development/python-modules/fastgit/default.nix
+@@ -8,14 +8,14 @@
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dalfox";
--  version = "3.2.2";
-+  version = "3.2.3";
+ buildPythonPackage (finalAttrs: {
+   pname = "fastgit";
+-  version = "0.1.3";
++  version = "0.1.4";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "hahwul";
-     repo = "dalfox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-cTpZGRBlrZEb5H08UIqrefpE0TGNYH6sIHebhQZHtpk=";
-+    hash = "sha256-NhYoxsV1xxCbteI691ld6rHdlBGyJr6yn0ZJvDHEt8w=";
+     owner = "AnswerDotAI";
+     repo = "fastgit";
+     tag = finalAttrs.version;
+-    hash = "sha256-yN471RY02Ccpct0zrHxhHkiz5Fpbmpgwx+fzSktib4E=";
++    hash = "sha256-sBnl4CWYts4cjQ/etfPN1IZWlT1TPDGW+aM/oPukR0E=";
    };
  
--  cargoHash = "sha256-F2JkgwGt7uhl7vq2UI1/l1/C5QTVrPXgBj5mxUu7pYI=";
-+  cargoHash = "sha256-huOPIV2sblLQ5P5dO+qrBDl5F7LokTieyecjhjmhmP0=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   build-system = [ setuptools ];
