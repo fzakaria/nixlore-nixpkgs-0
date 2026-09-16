@@ -1,51 +1,56 @@
-From: "zazedd" <zazedd@users.noreply.github.com>
+From: "zazedd" <leomendesantos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kelbt: init at 0.16
-Date: Wed, 16 Sep 2026 14:05:19 +0000
-Message-ID: <563910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kelbt: init at 0.16
+Date: Wed, 16 Sep 2026 14:05:20 +0000
+Message-ID: <563910.patch.9726ef6b61a8@nixpkgs.nixlore.dev>
+In-Reply-To: <563910@nixpkgs.nixlore.dev>
+References: <563910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563910/commits/9726ef6b61a81857401848d4bafa9283c95bae9a
 X-GitHub-Login: zazedd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backtracking LR parser generator
-
-Includes a small patch to make `Parser_indicies` explicitly `signed char` which allows building in aarch64 machines
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563910
-base-commit: 7643f4750746b406e84314ebb296080949875c09
+ pkgs/by-name/ke/kelbt/package.nix | 31 +++++++++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/ke/kelbt/package.nix
+
+diff --git a/pkgs/by-name/ke/kelbt/package.nix b/pkgs/by-name/ke/kelbt/package.nix
+new file mode 100644
+index 000000000000..13a779f2dd1e
+--- /dev/null
++++ b/pkgs/by-name/ke/kelbt/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "kelbt";
++  version = "0.16";
++
++  src = fetchurl {
++    url = "https://www.colm.net/files/kelbt/kelbt-${version}.tar.gz";
++    hash = "sha256-JSVmsXABsIKtA7jrWuDN6UKbZhR4tgXsAYhAy6eixLM=";
++  };
++
++  postPatch = ''
++    substituteInPlace src/klparse.cpp \
++      --replace-fail "char Parser_indicies[]" "signed char Parser_indicies[]"
++  '';
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  meta = {
++    description = "Backtracking LR parser generator";
++    homepage = "https://www.colm.net/open-source/kelbt/";
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "kelbt";
++  };
++}
