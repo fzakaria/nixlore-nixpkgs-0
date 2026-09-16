@@ -1,30 +1,17 @@
-From: "kafu-densha" <kafu-densha@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: fix macOS "app is damaged" issue
-Date: Wed, 16 Sep 2026 06:58:55 +0000
-Message-ID: <561388.c5693359381@nixpkgs.nixlore.dev>
-In-Reply-To: <561388@nixpkgs.nixlore.dev>
-References: <561388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] bloodhound: mark as insecure
+Date: Wed, 16 Sep 2026 09:54:12 +0000
+Message-ID: <561517.r5221138923@nixpkgs.nixlore.dev>
+In-Reply-To: <561517@nixpkgs.nixlore.dev>
+References: <561517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561388#issuecomment-5693359381
-X-GitHub-Login: kafu-densha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561517#pullrequestreview-5221138923
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 561388`
-Commit: `cfef16aaffd311b4819b20290c6925fe9cbf79d2`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+Reviewed-by: AkechiShiro <AkechiShiro@users.noreply.github.com>
