@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vouch Proxy: Unbounded Multipart Cookie Allocation DoS
-Date: Wed, 16 Sep 2026 19:28:32 +0000
-Message-ID: <563819.closed.1789586912@nixpkgs.nixlore.dev>
-In-Reply-To: <563819@nixpkgs.nixlore.dev>
-References: <563819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_26: reuse abseil-cpp and libhwy
+Date: Wed, 16 Sep 2026 19:28:44 +0000
+Message-ID: <563998.merged.1789586924@nixpkgs.nixlore.dev>
+In-Reply-To: <563998@nixpkgs.nixlore.dev>
+References: <563998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563819
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563998
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as bb9b082416860e974a9f49e4bd156f93ba5b5ecb.
