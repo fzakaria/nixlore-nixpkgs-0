@@ -1,58 +1,199 @@
-From: "larry0x" <larry0x@users.noreply.github.com>
+From: "larry" <26318510+larry0x@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-safety-net: init at 2.4.1
-Date: Wed, 16 Sep 2026 21:42:25 +0000
-Message-ID: <564034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-safety-net: init at 2.4.1
+Date: Wed, 16 Sep 2026 21:42:26 +0000
+Message-ID: <564034.patch.fe8df9bcec7f@nixpkgs.nixlore.dev>
+In-Reply-To: <564034@nixpkgs.nixlore.dev>
+References: <564034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564034/commits/fe8df9bcec7f60d30a4795de561f41f7382b6dbd
 X-GitHub-Login: larry0x
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [cc-safety-net](https://github.com/kenryu42/cc-safety-net), a hook for coding agent CLIs (Claude Code and others) that blocks destructive commands and secret file access before a tool call runs. Homepage: <https://ccsafetynet.com>.
+A hook for coding agent CLIs (Claude Code and others) that blocks
+destructive commands and secret file access before a tool call runs.
 
-Packaging notes:
+https://github.com/kenryu42/cc-safety-net
+https://ccsafetynet.com
 
-- Built from the tagged source with bun, following the handrolled pattern of existing bun packages (opencode, gitlab-ci-local): a fixed-output `node_modules` derivation, then the upstream build script.
-- The build script is invoked directly instead of through `bun run build`, because upstream's wrapper (`scripts/project-bun.ts`) downloads its pinned bun release from the network when the running bun's version differs.
-- `bun install --cpu="*" --os="*"` makes the `node_modules` output platform-independent, so a single `outputHash` serves all systems.
-- The upstream repository commits `dist/`; the build removes it first, so the install ships what the build produced. The rebuilt `dist/` is byte-for-byte identical to the npm 2.4.1 tarball.
-- Runtime is plain nodejs; the two bin names (`cc-safety-net`, `ccsn`) match the npm package.
-
-AI disclosure, per the automation/AI policy: the package expression and this PR description were drafted with Claude Code (model: Claude Fable 5, claude-fable-5), then reviewed, built, and tested by the author, who runs the package daily.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Fable 5 (claude-fable-5) via Claude Code
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564034
-base-commit: 23abd97a6a3e5e442fb97571e8a3eae63c9c87e6
+ pkgs/by-name/cc/cc-safety-net/package.nix | 167 ++++++++++++++++++++++
+ 1 file changed, 167 insertions(+)
+ create mode 100644 pkgs/by-name/cc/cc-safety-net/package.nix
+
+diff --git a/pkgs/by-name/cc/cc-safety-net/package.nix b/pkgs/by-name/cc/cc-safety-net/package.nix
+new file mode 100644
+index 000000000000..1257ff25e832
+--- /dev/null
++++ b/pkgs/by-name/cc/cc-safety-net/package.nix
+@@ -0,0 +1,167 @@
++{
++  lib,
++  stdenv,
++  bun,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++  nix-update-script,
++  nodejs,
++  versionCheckHook,
++  writableTmpDirAsHomeHook,
++}:
++let
++  node_modules =
++    finalAttrs:
++    stdenv.mkDerivation {
++      pname = "${finalAttrs.pname}-node_modules";
++      inherit (finalAttrs) version src;
++
++      __structuredAttrs = true;
++      strictDeps = true;
++
++      impureEnvVars = lib.fetchers.proxyImpureEnvVars ++ [
++        "GIT_PROXY_COMMAND"
++        "SOCKS_SERVER"
++      ];
++
++      nativeBuildInputs = [
++        bun
++        writableTmpDirAsHomeHook
++      ];
++
++      dontConfigure = true;
++
++      buildPhase = ''
++        runHook preBuild
++
++        export BUN_INSTALL_CACHE_DIR=$(mktemp -d)
++        # --cpu="*" and --os="*" fetch every platform's packages, so a single
++        # outputHash serves all systems. --ignore-scripts also skips
++        # upstream's prepare script, which installs lefthook's git hooks.
++        bun install \
++          --cpu="*" \
++          --frozen-lockfile \
++          --ignore-scripts \
++          --no-progress \
++          --os="*"
++
++        runHook postBuild
++      '';
++
++      installPhase = ''
++        runHook preInstall
++
++        mkdir -p $out
++        cp -R node_modules $out/
++
++        # Windows executables, shipped by the biome and lefthook platform
++        # packages that --os="*" pulls in, are never run on the supported
++        # platforms and can be quarantined by endpoint security software
++        # that scans the store. Drop them.
++        find $out -type f -name '*.exe' -delete
++
++        runHook postInstall
++      '';
++
++      # Required, otherwise the fixed-output derivation references store paths.
++      dontFixup = true;
++
++      outputHash = "sha256-CHYiIWNNu28AOgdypqlqx5apbZKRo2MTHJcujJakWVI=";
++      outputHashAlgo = "sha256";
++      outputHashMode = "recursive";
++    };
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cc-safety-net";
++  version = "2.4.1";
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "kenryu42";
++    repo = "cc-safety-net";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-EhAw23cmIf7R9n8AQC7zayyYe0OGoNudMW+uZaYZWQU=";
++  };
++
++  nativeBuildInputs = [
++    bun
++    makeBinaryWrapper
++    # scripts/build.ts runs tsc for the declaration files, and tsc's shebang
++    # is `#!/usr/bin/env node`.
++    nodejs
++  ];
++
++  configurePhase = ''
++    runHook preConfigure
++
++    cp -R ${finalAttrs.passthru.node_modules}/node_modules .
++    patchShebangs node_modules
++
++    runHook postConfigure
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    # The repository commits dist/ (upstream CI rebuilds and diffs it on
++    # every commit); remove it so the install ships what this build
++    # produced. Upstream's build script starts with the same clean.
++    rm -rf dist
++
++    # Run the build script directly. Upstream's `bun run build` goes through
++    # scripts/project-bun.ts, which downloads its pinned bun release from
++    # the network whenever the running bun's version differs.
++    bun scripts/build.ts
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    # tsc leaves empty directory skeletons behind for the declaration files
++    # the build relocates; drop them, so the install equals an npm install
++    # of the tarball, whose git-tracked dist cannot carry empty directories.
++    find dist -type d -empty -delete
++
++    # dist/{index,api,cli}.js are ESM only through the root package.json's
++    # `"type": "module"`, so the two are installed side by side.
++    mkdir -p $out/lib/cc-safety-net
++    cp -R dist $out/lib/cc-safety-net/dist
++    install -Dm644 package.json $out/lib/cc-safety-net/package.json
++
++    # The same two bin names npm installs, both to the CommonJS bin loader.
++    for bin in cc-safety-net ccsn; do
++      makeBinaryWrapper ${lib.getExe nodejs} $out/bin/$bin \
++        --add-flags $out/lib/cc-safety-net/dist/bin/cc-safety-net.js
++    done
++
++    runHook postInstall
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru = {
++    node_modules = node_modules finalAttrs;
++    updateScript = nix-update-script {
++      extraArgs = [
++        "--subpackage"
++        "node_modules"
++      ];
++    };
++  };
++
++  meta = {
++    description = "Coding agent hook that blocks destructive commands and secret file access";
++    homepage = "https://ccsafetynet.com";
++    changelog = "https://github.com/kenryu42/cc-safety-net/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.larry0x ];
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    platforms = bun.meta.platforms;
++    mainProgram = "cc-safety-net";
++  };
++})
