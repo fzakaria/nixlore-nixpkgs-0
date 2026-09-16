@@ -1,19 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Packages.unidiff: 1.0.0 -> 1.0.1
-Date: Wed, 16 Sep 2026 23:05:29 +0000
-Message-ID: <564045.r5229215570@nixpkgs.nixlore.dev>
-In-Reply-To: <564045@nixpkgs.nixlore.dev>
-References: <564045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq2: 2.1.12 -> 2.1.13
+Date: Wed, 16 Sep 2026 23:06:06 +0000
+Message-ID: <563920.merged.1789599966@nixpkgs.nixlore.dev>
+In-Reply-To: <563920@nixpkgs.nixlore.dev>
+References: <563920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045#pullrequestreview-5229215570
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563920
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The PR's base branch is set to `master`, but this PR causes 1364 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Merged into master as 242e8d73f41d4718643e8ac95e997e8f44153709.
