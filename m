@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "benjamb" <benjamb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GD::SecurityImage versions through 1.75 for Perl use rand to generate secrets
-Date: Tue, 15 Sep 2026 14:43:36 +0000
-Message-ID: <544183.closed.1789483416@nixpkgs.nixlore.dev>
-In-Reply-To: <544183@nixpkgs.nixlore.dev>
-References: <544183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.detect-secrets: disable tests for optional dependencies
+Date: Wed, 16 Sep 2026 12:01:21 +0000
+Message-ID: <544215.c5697079566@nixpkgs.nixlore.dev>
+In-Reply-To: <544215@nixpkgs.nixlore.dev>
+References: <544215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/544183
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/544215#issuecomment-5697079566
+X-GitHub-Login: benjamb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Anything further to be done on my end for this?
