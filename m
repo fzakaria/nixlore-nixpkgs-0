@@ -1,51 +1,42 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bookstack: 26.05.4 -> 26.05.5
-Date: Wed, 16 Sep 2026 17:32:20 +0000
-Message-ID: <563974@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bookstack: 26.05.4 -> 26.05.5
+Date: Wed, 16 Sep 2026 17:32:21 +0000
+Message-ID: <563974.patch.017abb8d2366@nixpkgs.nixlore.dev>
+In-Reply-To: <563974@nixpkgs.nixlore.dev>
+References: <563974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563974/commits/017abb8d2366c2cad054a586416af1dc89b68553
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://codeberg.org/bookstack/bookstack/compare/v26.05.4...v26.05.5
-
-Fix for https://github.com/NixOS/nixpkgs/issues/563866 in unstable.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563974
-base-commit: 8325a97162cbd8696480819b63189568c164295d
+ pkgs/by-name/bo/bookstack/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bookstack/package.nix b/pkgs/by-name/bo/bookstack/package.nix
+index 67f9702d5222..77380b1e9d33 100644
+--- a/pkgs/by-name/bo/bookstack/package.nix
++++ b/pkgs/by-name/bo/bookstack/package.nix
+@@ -8,16 +8,16 @@
+ 
+ php83.buildComposerProject2 (finalAttrs: {
+   pname = "bookstack";
+-  version = "26.05.4";
++  version = "26.05.5";
+ 
+   src = fetchFromGitHub {
+     owner = "bookstackapp";
+     repo = "bookstack";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-DDjJZehRUf1GP19S+RqhqZSSGOMF/SzItt2GFXi4+1U=";
++    hash = "sha256-9E0hewzzN4prXUOrokIY6vDZUttv1HpPEd2/sLc0mhM=";
+   };
+ 
+-  vendorHash = "sha256-Ioth8Kp5fx4iwfy0p7N8xE0L41oWcp+ATfhmq3PUYyY=";
++  vendorHash = "sha256-usRZ70uiD54jlXkKcikvkNmFQbw7/r9F9Dg3QN/gdts=";
+ 
+   passthru = {
+     phpPackage = php83;
