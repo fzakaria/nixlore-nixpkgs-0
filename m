@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JeffersonBledsoe" <JeffersonBledsoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.materialx: 1.39.4 -> 1.39.5
-Date: Tue, 08 Sep 2026 00:19:00 +0000
-Message-ID: <523211.closed.1788826740@nixpkgs.nixlore.dev>
-In-Reply-To: <523211@nixpkgs.nixlore.dev>
-References: <523211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_18.compiler-rt: fix Darwin build
+Date: Wed, 16 Sep 2026 13:23:32 +0000
+Message-ID: <523142.c5698183103@nixpkgs.nixlore.dev>
+In-Reply-To: <523142@nixpkgs.nixlore.dev>
+References: <523142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523211
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/523142#issuecomment-5698183103
+X-GitHub-Login: JeffersonBledsoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there anything stopping this being merged?
