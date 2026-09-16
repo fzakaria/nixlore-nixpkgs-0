@@ -1,42 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] brook: 20240606 -> 20270101
-Date: Wed, 16 Sep 2026 23:01:04 +0000
-Message-ID: <564045.patch.34c9f04085cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] python3Packages.msmart-ng: 2026.8.0 -> 2026.9.0
+Date: Wed, 16 Sep 2026 23:01:05 +0000
+Message-ID: <564045.patch.6f225e41a2bb@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/34c9f04085cca7b1354a464efd1ee2ae5558724f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/6f225e41a2bbfba2ab6221d5d6b5e2193d49def2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/br/brook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/msmart-ng/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/br/brook/package.nix b/pkgs/by-name/br/brook/package.nix
-index 7e8f9e8b7f6f..3bb8dce7ae04 100644
---- a/pkgs/by-name/br/brook/package.nix
-+++ b/pkgs/by-name/br/brook/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/development/python-modules/msmart-ng/default.nix b/pkgs/development/python-modules/msmart-ng/default.nix
+index 0e19cc41e0f3..b1aec60f27af 100644
+--- a/pkgs/development/python-modules/msmart-ng/default.nix
++++ b/pkgs/development/python-modules/msmart-ng/default.nix
+@@ -17,14 +17,14 @@
  
- buildGoModule (finalAttrs: {
-   pname = "brook";
--  version = "20240606";
-+  version = "20270101";
+ buildPythonPackage rec {
+   pname = "msmart-ng";
+-  version = "2026.8.0";
++  version = "2026.9.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "txthinking";
-     repo = "brook";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-rfCqYI0T/nbK+rlPGl5orLo3qHKITesdFNtXc/ECATA=";
-+    sha256 = "sha256-OIuEJFGOUkvHjxI4FPKWU65VFvgXG0+pu9giGJXYS0w=";
+     owner = "mill1000";
+     repo = "midea-msmart";
+     tag = version;
+-    hash = "sha256-UbRL42jQk3A8VYe/eLj3XNTFPhyVjBMzB/lTNs0tyRM=";
++    hash = "sha256-pTL7Kn+m5HP1xJ2cvxWaj8700c7bGPonS4nku+SwsRI=";
    };
  
--  vendorHash = "sha256-dYiifLUOq6RKAVSXuoGlok9Jp8jHmbXN/EjQeQpoqWw=";
-+  vendorHash = "sha256-974jdNwpQbdTbYjY/6KaicwNclizeIQXfyMZI3v/9aA=";
- 
-   meta = {
-     homepage = "https://github.com/txthinking/brook";
+   build-system = [
