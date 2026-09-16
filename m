@@ -1,35 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jhony Angulo" <leohjaf@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] lmath: 1.11.1 -> 1.11.2
-Date: Wed, 16 Sep 2026 23:00:58 +0000
-Message-ID: <564045.patch.446e94f9fffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] just-lsp: 0.7.1 -> 0.8.0
+Date: Wed, 16 Sep 2026 23:00:59 +0000
+Message-ID: <564045.patch.0783edc22161@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/446e94f9fffa7cf0aa15cd4f10cd0779eb7a66b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/0783edc22161e96628666a1716d9ba6c31be422d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/lm/lmath/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ju/just-lsp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
-index b5b68531f334..b74228ed693f 100644
---- a/pkgs/by-name/lm/lmath/package.nix
-+++ b/pkgs/by-name/lm/lmath/package.nix
-@@ -7,10 +7,10 @@
- }:
- let
-   pname = "lmath";
--  version = "1.11.1";
-+  version = "1.11.2";
-   src = fetchurl {
-     url = "https://github.com/lehtoroni/lmath-issues/releases/download/v${version}/LMath_Linux_r${version}-release.AppImage";
--    hash = "sha256-GkEE+rrrCiX1gBDB7HpWZ2pYPA3YGVTt5zZdbw3u+S4=";
-+    hash = "sha256-NHfNnBYxKXRk4IQonQTjYtIIk3apZs45BbWGIvLfl3w=";
+diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
+index c3b19a7d8c8b..7d58624e7422 100644
+--- a/pkgs/by-name/ju/just-lsp/package.nix
++++ b/pkgs/by-name/ju/just-lsp/package.nix
+@@ -8,7 +8,7 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "just-lsp";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -16,10 +16,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     owner = "terror";
+     repo = "just-lsp";
+     tag = finalAttrs.version;
+-    hash = "sha256-MQzXXsosKyFBRJBXB8Om9Su5aZDGSnW8rGdLfvuCo6U=";
++    hash = "sha256-V075W4jrHGhOraSzoVCVtK3WSTCyb8lm6Vdfxyo8UOY=";
    };
  
-   appimageContents = appimageTools.extract {
+-  cargoHash = "sha256-D52hr/h2+/GTp95ZZJWxh6wXLa6FU/xVlP/2M8A6KL8=";
++  cargoHash = "sha256-yp/4n1WR/JqhyGeK7CTvfaeHAu+9yhRiYI0W2ZBF6VY=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook
