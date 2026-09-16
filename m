@@ -1,44 +1,51 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.lifelines: cleanup, fix
-Date: Wed, 16 Sep 2026 16:35:13 +0000
-Message-ID: <563953.c5701003127@nixpkgs.nixlore.dev>
-In-Reply-To: <563953@nixpkgs.nixlore.dev>
-References: <563953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytorch-tokenizers: 1.4.1 -> 1.5.0
+Date: Wed, 16 Sep 2026 16:36:31 +0000
+Message-ID: <563959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563953#issuecomment-5701003127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563959
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 563953`
-Commit: `6750d8f5ad7468976f805863ac73387de438fa6b`
+Diff: https://github.com/meta-pytorch/tokenizers/compare/v1.4.1...v1.5.0
+Changelog: https://github.com/meta-pytorch/tokenizers/releases/tag/v1.5.0
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.lifelines
-- python313Packages.lifelines
-
----
-### `aarch64-linux`
-
-  ✅ 2 packages built:
-
-- python314Packages.lifelines
-- python313Packages.lifelines
-
----
-### `aarch64-darwin`
-
-  ✅ 2 packages built:
-
-- python314Packages.lifelines
-- python313Packages.lifelines
+GitHub: https://github.com/NixOS/nixpkgs/pull/563959
+base-commit: 0fc63129a6b1530565538785156fbbfb82bc0022
