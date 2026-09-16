@@ -1,19 +1,31 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.22.1 -> 2.22.3; add updateScript, drop upstreamed patch
-Date: Wed, 16 Sep 2026 21:21:24 +0000
-Message-ID: <563635.r5228482962@nixpkgs.nixlore.dev>
-In-Reply-To: <563635@nixpkgs.nixlore.dev>
-References: <563635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tesla-fleet-api: 1.12.1 -> 1.13.0
+Date: Wed, 16 Sep 2026 21:22:41 +0000
+Message-ID: <563624.c5704707734@nixpkgs.nixlore.dev>
+In-Reply-To: <563624@nixpkgs.nixlore.dev>
+References: <563624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563635#pullrequestreview-5228482962
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563624#issuecomment-5704707734
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: iedame <iedame@users.noreply.github.com>
+Command: `nixpkgs-review pr 563624`
+Commit: `b1073569732bf2f50c340b7a9100edf247e4b189`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- python313Packages.tesla-fleet-api
+- python314Packages.tesla-fleet-api
+- tests.home-assistant-components.tesla_fleet
+- tests.home-assistant-components.teslemetry
+- tests.home-assistant-components.tessie
