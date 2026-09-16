@@ -1,17 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] d2: 0.8.1 -> 0.9.0
-Date: Wed, 16 Sep 2026 08:06:38 +0000
-Message-ID: <563115.c5694168435@nixpkgs.nixlore.dev>
-In-Reply-To: <563115@nixpkgs.nixlore.dev>
-References: <563115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/knot-resolver: use structuredAttrs instead of passAsFile
+Date: Wed, 16 Sep 2026 08:11:04 +0000
+Message-ID: <563198.c5694238423@nixpkgs.nixlore.dev>
+In-Reply-To: <563198@nixpkgs.nixlore.dev>
+References: <563198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563115#issuecomment-5694168435
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563198#issuecomment-5694238423
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should also be able to get rid of playwright dependency:
-https://github.com/d2lang/d2/issues/2865#issuecomment-5528038462
-> Closing as resolved by https://github.com/d2lang/d2/pull/2868: D2 no longer uses Playwright or Chromium for PNG, GIF, PDF, or PPTX rendering.
+With `__structuredAttrs` the (possibly large) variable is no longer passed to the builder as an argument, and then inside the builder, `printf` is a shell builtin which also doesn't use the arg list that causes the "argument too large" errors. This is one of the "standard" replacements that have worked well so far for many `passAsFile` removals. But I would prefer to have a way to test this.
