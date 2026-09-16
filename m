@@ -1,130 +1,55 @@
-From: "whispers" <whispersofthedawn@duck.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_013/100]_python3Packages.xmlsec:_fix_build_with_xmlsec_?= =?utf-8?q?=E2=89=A51.3.11?=
-Date: Wed, 16 Sep 2026 23:00:18 +0000
-Message-ID: <564045.patch.fcce7ff567e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] swayimg: 5.5 -> 5.6
+Date: Wed, 16 Sep 2026 23:00:19 +0000
+Message-ID: <564045.patch.6f7a42550ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/fcce7ff567e1237461bec14d032c970fbe345010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/6f7a42550ab818811302a4ce21efb94c06543239
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/artemsen/swayimg/releases/tag/v5.6
 ---
- pkgs/by-name/xm/xmlsec/package.nix            | 60 ++++++++++---------
- .../python-modules/xmlsec/default.nix         | 15 +++++
- 2 files changed, 47 insertions(+), 28 deletions(-)
+ pkgs/by-name/sw/swayimg/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/xm/xmlsec/package.nix b/pkgs/by-name/xm/xmlsec/package.nix
-index 3addd0afb5fc..6f9fa280756c 100644
---- a/pkgs/by-name/xm/xmlsec/package.nix
-+++ b/pkgs/by-name/xm/xmlsec/package.nix
-@@ -9,6 +9,7 @@
-   openssl,
-   nss,
-   lib,
-+  python3Packages,
-   runCommandCC,
-   writeText,
- }:
-@@ -76,34 +77,37 @@ stdenv.mkDerivation (finalAttrs: {
-     moveToOutput "lib/xmlsec1Conf.sh" "$dev"
-   '';
+diff --git a/pkgs/by-name/sw/swayimg/package.nix b/pkgs/by-name/sw/swayimg/package.nix
+index e260e2cddbfe..f43f83b9d08c 100644
+--- a/pkgs/by-name/sw/swayimg/package.nix
++++ b/pkgs/by-name/sw/swayimg/package.nix
+@@ -13,6 +13,7 @@
+   exiv2,
+   fontconfig,
+   giflib,
++  ffmpeg,
+   libheif,
+   libjpeg,
+   libwebp,
+@@ -34,13 +35,13 @@
  
--  passthru.tests.libxmlsec1-crypto =
--    runCommandCC "libxmlsec1-crypto-test"
--      {
--        nativeBuildInputs = [ pkg-config ];
--        buildInputs = [
--          finalAttrs.finalPackage
--          libxml2
--          libxslt
--          libtool
--        ];
--      }
--      ''
--        $CC $(pkg-config --cflags --libs xmlsec1) -o crypto-test ${writeText "crypto-test.c" ''
--          #include <xmlsec/xmlsec.h>
--          #include <xmlsec/crypto.h>
--
--          int main(int argc, char **argv) {
--            return xmlSecInit() ||
--              xmlSecCryptoDLLoadLibrary(argc > 1 ? argv[1] : 0) ||
--              xmlSecCryptoInit();
--          }
--        ''}
--
--        for crypto in "" gnutls nss openssl; do
--          ./crypto-test $crypto
--        done
--        touch $out
--      '';
-+  passthru.tests = {
-+    python-xmlsec = python3Packages.xmlsec;
-+    libxmlsec1-crypto =
-+      runCommandCC "libxmlsec1-crypto-test"
-+        {
-+          nativeBuildInputs = [ pkg-config ];
-+          buildInputs = [
-+            finalAttrs.finalPackage
-+            libxml2
-+            libxslt
-+            libtool
-+          ];
-+        }
-+        ''
-+          $CC $(pkg-config --cflags --libs xmlsec1) -o crypto-test ${writeText "crypto-test.c" ''
-+            #include <xmlsec/xmlsec.h>
-+            #include <xmlsec/crypto.h>
-+
-+            int main(int argc, char **argv) {
-+              return xmlSecInit() ||
-+                xmlSecCryptoDLLoadLibrary(argc > 1 ? argv[1] : 0) ||
-+                xmlSecCryptoInit();
-+            }
-+          ''}
-+
-+          for crypto in "" gnutls nss openssl; do
-+            ./crypto-test $crypto
-+          done
-+          touch $out
-+        '';
-+  };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "swayimg";
+-  version = "5.5";
++  version = "5.6";
  
-   meta = {
-     description = "XML Security Library in C based on libxml2";
-diff --git a/pkgs/development/python-modules/xmlsec/default.nix b/pkgs/development/python-modules/xmlsec/default.nix
-index 81f4571b32e6..ab677396f6df 100644
---- a/pkgs/development/python-modules/xmlsec/default.nix
-+++ b/pkgs/development/python-modules/xmlsec/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
- 
-   # build-system
-   pkgconfig,
-@@ -38,6 +39,20 @@ buildPythonPackage (finalAttrs: {
-     hash = "sha256-p3V75DLUI2PKdharP3/0HrKOgma9Kh3lAOZLRAQjo80=";
+   src = fetchFromGitHub {
+     owner = "artemsen";
+     repo = "swayimg";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-PaxVcuEafLdUETSG78lGSaDukPv/2m1TUbfvpBZTT40=";
++    hash = "sha256-R+tdrKnQXLMu+nrcZRiH9SoiMYoV2LTFHS+jYXLJb7g=";
    };
  
-+  patches = [
-+    # https://github.com/lsh123/xmlsec/issues/1148
-+    # https://github.com/xmlsec/python-xmlsec/pull/422
-+    (fetchpatch {
-+      name = "xmlsec-1.3.11-test-compatibility.patch";
-+      url = "https://github.com/xmlsec/python-xmlsec/commit/5e8b4e6aa133c358b8aaf8e17ceb5b3b7fea78e8.patch";
-+      includes = [
-+        "src/*"
-+        "tests/*"
-+      ];
-+      hash = "sha256-+J2L6oq802/534qIDvFqsWYfn9LExRlXXIeDvVqZEYk=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace-fail "lxml==" "lxml>=" \
+   strictDeps = true;
+@@ -69,6 +70,7 @@ stdenv.mkDerivation (finalAttrs: {
+     exiv2
+     fontconfig
+     giflib
++    ffmpeg
+     libheif
+     libjpeg
+     libwebp
