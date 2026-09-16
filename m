@@ -1,60 +1,162 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <hatchchien@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netlogo: 6.4.0 -> 7.0.4
-Date: Wed, 16 Sep 2026 13:10:01 +0000
-Message-ID: <563888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netlogo: 6.4.0 -> 7.0.4
+Date: Wed, 16 Sep 2026 13:10:02 +0000
+Message-ID: <563888.patch.9ff2e855b95c@nixpkgs.nixlore.dev>
+In-Reply-To: <563888@nixpkgs.nixlore.dev>
+References: <563888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563888/commits/9ff2e855b95c3f8fec07596dd1e44dbfe99dfe65
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update NetLogo from 6.4.0 to 7.0.4.
-
-NetLogo 7 changed its distribution layout and runtime stack:
-- Downloads moved to `downloads.netlogo.org` and the archive now extracts to a `NetLogo 7.0.4/` directory.
-- The app now ships JavaFX (21) + JOGL 3D natives and launches `org.nlogo.app.App` from `lib/app/netlogo-7.0.4.jar` instead of the old `-jar` entry point.
-- A bundled JRE (`lib/runtime`) is included upstream; it is discarded so the package keeps using the nixpkgs `jre`.
-
-## Fixes
-
-- **GSettings crash (`GLib-GIO-ERROR: No GSettings schemas are installed`)** that aborted NetLogo at startup and made dialogs fail to open: the wrapper now adds `gsettings-desktop-schemas` and `gtk3` schemas to `XDG_DATA_DIRS`, plus `dconf` and `glib-networking` GIO modules.
-- **Missing popups / broken Open button**: added the JavaFX/JOGL runtime closure to `LD_LIBRARY_PATH` (GTK/GLib, X11, fontconfig, OpenGL, alsa, ffmpeg, libstdc++).
-- The desktop icon now ships from the release tarball (`icons/NetLogo.png`) instead of a separate web fetch.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+assisted-by: opencode Big Pickle
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563888
-base-commit: 88142f2dc8f2727eec89047694ec8000f92ce542
+ pkgs/by-name/ne/netlogo/package.nix | 106 +++++++++++++++++++++++-----
+ 1 file changed, 90 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/by-name/ne/netlogo/package.nix b/pkgs/by-name/ne/netlogo/package.nix
+index 1aae1f9b8288..7195a2e28769 100644
+--- a/pkgs/by-name/ne/netlogo/package.nix
++++ b/pkgs/by-name/ne/netlogo/package.nix
+@@ -1,34 +1,65 @@
+ {
+-  lib,
+-  stdenv,
++  alsa-lib,
++  atk,
++  cairo,
++  ffmpeg,
+   fetchurl,
++  fontconfig,
++  freetype,
++  gdk-pixbuf,
++  glib,
++  glib-networking,
++  gsettings-desktop-schemas,
++  gtk3,
++  harfbuzz,
+   jre,
++  lib,
++  libGL,
++  libglvnd,
++  libx11,
++  libxext,
++  libxinerama,
++  libxrandr,
++  libxrender,
++  libxxf86vm,
++  libxcursor,
++  libxi,
++  libxtst,
+   makeBinaryWrapper,
+   copyDesktopItems,
+   makeDesktopItem,
++  pango,
++  stdenv,
++  wrapGAppsHook3,
+ }:
+ 
+-let
+-  desktopicon = fetchurl {
+-    name = "netlogo.png";
+-    url = "https://netlogoweb.org/assets/images/desktopicon.png";
+-    hash = "sha256-KCsXt1dnBNUEBKvusp5JpKOSH7u9gSwaUvvTMDKkg8Q=";
+-  };
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "netlogo";
+-  version = "6.4.0";
++  version = "7.0.4";
+ 
+   src = fetchurl {
+-    url = "https://ccl.northwestern.edu/netlogo/${finalAttrs.version}/NetLogo-${finalAttrs.version}-64.tgz";
+-    hash = "sha256-hkciO0KC4L4+YtycRSB/gkELpj3SiSsIrylAy6pq0d4=";
++    url = "https://downloads.netlogo.org/${finalAttrs.version}/NetLogo-${finalAttrs.version}-64.tgz";
++    hash = "sha256-dWNrhGnqSZXsBRz7yR5SXxcb6EuPlZuGvAgPv/cC37w=";
+   };
+ 
++  sourceRoot = "NetLogo ${finalAttrs.version}";
++
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     copyDesktopItems
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    glib
++    gtk3
++    gsettings-desktop-schemas
+   ];
+ 
++  dontBuild = true;
++  dontConfigure = true;
++  dontWrapGApps = true;
++
+   desktopItems = [
+     (makeDesktopItem {
+       name = "netlogo";
+@@ -43,13 +74,56 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+ 
+-    mkdir -p $out/opt
+-    cp -r lib/app $out/opt/netlogo
++    mkdir -p $out/opt/netlogo
++    cp -r . $out/opt/netlogo
++    # the bundled JRE is not used: the package runs on the nixpkgs `jre`
++    rm -rf $out/opt/netlogo/lib/runtime
++
+     # launcher with `cd` is required b/c otherwise the model library isn't usable
+     makeWrapper ${jre}/bin/java $out/bin/netlogo \
++      "''${gappsWrapperArgs[@]}" \
+       --chdir $out/opt/netlogo \
+-      --add-flags "-jar netlogo-${finalAttrs.version}.jar"
+-    install -Dm644 ${desktopicon} $out/share/icons/hicolor/256x256/apps/netlogo.png
++      --prefix XDG_DATA_DIRS : ${gsettings-desktop-schemas}/share/gsettings-schemas/${gsettings-desktop-schemas.name} \
++      --prefix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name} \
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          gtk3
++          glib
++          gdk-pixbuf
++          cairo
++          pango
++          atk
++          harfbuzz
++          fontconfig
++          freetype
++          libGL
++          libglvnd
++          libx11
++          libxext
++          libxrender
++          libxtst
++          libxinerama
++          libxcursor
++          libxi
++          libxrandr
++          libxxf86vm
++          alsa-lib
++          ffmpeg
++          stdenv.cc.cc
++        ]
++      } \
++      --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
++      --add-flags "-XX:MaxRAMPercentage=50" \
++      --add-flags "-Dfile.encoding=UTF-8" \
++      --add-flags "-Dnetlogo.docs.dir=$out/opt/netlogo" \
++      --add-flags "-Dnetlogo.extensions.dir=$out/opt/netlogo/extensions" \
++      --add-flags "-Dnetlogo.models.dir=$out/opt/netlogo/models" \
++      --add-flags "-Djava.library.path=$out/opt/netlogo/natives/linux-amd64" \
++      --add-flags "--add-exports=java.base/java.lang=ALL-UNNAMED" \
++      --add-flags "--add-exports=java.desktop/sun.awt=ALL-UNNAMED" \
++      --add-flags "--add-exports=java.desktop/sun.java2d=ALL-UNNAMED" \
++      --add-flags "-classpath lib/app/netlogo-${finalAttrs.version}.jar org.nlogo.app.App"
++    install -Dm644 icons/NetLogo.png $out/share/icons/hicolor/1024x1024/apps/netlogo.png
+ 
+     runHook postInstall
+   '';
