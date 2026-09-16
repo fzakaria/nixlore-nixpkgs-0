@@ -1,17 +1,17 @@
-From: "tree-sapii" <tree-sapii@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] solidtime-desktop: 0.2.7 -> 0.3.2, bump to electron v43
-Date: Wed, 16 Sep 2026 15:53:57 +0000
-Message-ID: <555567.c5700443523@nixpkgs.nixlore.dev>
-In-Reply-To: <555567@nixpkgs.nixlore.dev>
-References: <555567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {python3Packages.,}oidc-provider-mock: init at 0.4.8
+Date: Wed, 16 Sep 2026 20:58:02 +0000
+Message-ID: <555638.c5704410395@nixpkgs.nixlore.dev>
+In-Reply-To: <555638@nixpkgs.nixlore.dev>
+References: <555638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555567#issuecomment-5700443523
-X-GitHub-Login: tree-sapii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555638#issuecomment-5704410395
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Even after hash correction, the build still fails offline on `zod-validation-error`, since 949/1110 lock entries lack `resolved` URLs. Please regenerate the lockfile.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I would have to patch theirs with a new one?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7579
