@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.redis: drop version suffix from test name
-Date: Wed, 16 Sep 2026 11:16:59 +0000
-Message-ID: <562805.merged.1789557419@nixpkgs.nixlore.dev>
-In-Reply-To: <562805@nixpkgs.nixlore.dev>
-References: <562805@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Wed, 16 Sep 2026 12:14:43 +0000
+Message-ID: <562905.c5697240599@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562805
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-5697240599
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5707a7bd49317a077689f45298029bcc0bdae98.
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/35094604569).
