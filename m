@@ -1,17 +1,17 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beads: 1.2.2 -> 1.3.0
-Date: Wed, 16 Sep 2026 20:25:53 +0000
-Message-ID: <564007.r5227939513@nixpkgs.nixlore.dev>
-In-Reply-To: <564007@nixpkgs.nixlore.dev>
-References: <564007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmalloc: remove unused stdenv
+Date: Wed, 16 Sep 2026 20:26:03 +0000
+Message-ID: <563856.r5227940998@nixpkgs.nixlore.dev>
+In-Reply-To: <563856@nixpkgs.nixlore.dev>
+References: <563856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564007#pullrequestreview-5227939513
-X-GitHub-Login: imcvampire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563856#pullrequestreview-5227940998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: imcvampire <imcvampire@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
