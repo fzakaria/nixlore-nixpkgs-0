@@ -1,23 +1,30 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsecret: switch to gnutls
-Date: Wed, 16 Sep 2026 14:44:39 +0000
-Message-ID: <563817.c5699384270@nixpkgs.nixlore.dev>
-In-Reply-To: <563817@nixpkgs.nixlore.dev>
-References: <563817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pgschema: build in sandbox
+Date: Wed, 16 Sep 2026 14:45:06 +0000
+Message-ID: <563904.c5699390428@nixpkgs.nixlore.dev>
+In-Reply-To: <563904@nixpkgs.nixlore.dev>
+References: <563904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563817#issuecomment-5699384270
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563904#issuecomment-5699390428
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://media.ccc.de/v/2026-728-the-gpg-fail-aftermath-on-responsible-disclosure-gpg-and-the-state-of-security-in-2026
-https://media.ccc.de/v/39c3-to-sign-or-not-to-sign-practical-vulnerabilities-i
-https://gpg.fail/
+@bengsparks wants to merge this PR.
 
-The tl;dr is: gnupg upstream doesn't have their act together and it is a giant disaster. [The homepage](https://gnupg.org/related_software/libgcrypt/) for libgcrypt has this to say:
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages on the release-26.05 branch.
 
-> Libgcrypt is a general purpose cryptographic library originally based on code from GnuPG
-
-A LOT of projects (including systemd, microhttpd, libvirt, xmlsec, networkmanager, tpm2-tss) either already migrated away from `libgcrypt`, or are currently doing so. Seeing `libsecret` only uses `libgcrypt` for `service_decode_aes_secret`, and has alternative support to use `gnutls` instead (which is already part of the closure anyways), that seems the much more preferable option to me. Of course this is less clear cut than all the places where `libgcrypt` already was fully deprecated and removed by upstreams, but i still believe there is value in migrating away wherever it doesn't cost us anything. I'd argue the contrary is true: Keeping `libgcrypt` around unnecessarily opens extra attack surface we can avoid by just using the libraries we need to have in the closure anyways.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
