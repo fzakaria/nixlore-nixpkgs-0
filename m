@@ -1,42 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zotero-mcp: init at 0.15.1
-Date: Wed, 16 Sep 2026 13:20:24 +0000
-Message-ID: <563759.c5698138198@nixpkgs.nixlore.dev>
-In-Reply-To: <563759@nixpkgs.nixlore.dev>
-References: <563759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.22.1 -> 2.22.3; add updateScript, drop upstreamed patch
+Date: Wed, 16 Sep 2026 13:20:26 +0000
+Message-ID: <563635.c5698138739@nixpkgs.nixlore.dev>
+In-Reply-To: <563635@nixpkgs.nixlore.dev>
+References: <563635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563759#issuecomment-5698138198
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563635#issuecomment-5698138739
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Did you determine what was going on with your game? looks like there was quite a big change with how games are launched in this point release... [Heroic-Games-Launcher/HeroicGamesLauncher#5832](https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/pull/5832)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563759`
-Commit: `83d5ca0fa2f3a29c32797c0c4abb5b583e4d3f44`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pdf-inspector
-- python313Packages.pyzotero
-- python314Packages.pdf-inspector
-- python314Packages.pyzotero
-- zotero-mcp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- python313Packages.pdf-inspector
-- python313Packages.pyzotero
-- python314Packages.pdf-inspector
-- python314Packages.pyzotero
-- zotero-mcp
+Not yet, but I imagine it's exactly this change. I'll test from a fresh state. If others could confirm the same behavior, that'd help as well. I use `proton-cachyos` from ProtonPlus and overlay `umu-launcher` from the upstream repo.
