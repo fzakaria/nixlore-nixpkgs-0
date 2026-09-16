@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Periodic merge failure reporting
-Date: Wed, 16 Sep 2026 18:11:39 +0000
-Message-ID: <562905.c5702291672@nixpkgs.nixlore.dev>
-In-Reply-To: <562905@nixpkgs.nixlore.dev>
-References: <562905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wgnord: 0.2.1 -> 0.2.2
+Date: Wed, 16 Sep 2026 18:50:01 +0000
+Message-ID: <562767.merged.1789584601@nixpkgs.nixlore.dev>
+In-Reply-To: <562767@nixpkgs.nixlore.dev>
+References: <562767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-5702291672
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562767
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/35132738897).
+Merged into master as aabb9c02b5483105271283186a71dfb1f1d31bfa.
