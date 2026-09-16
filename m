@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mailsuite: 2.3.1 -> 2.3.2
-Date: Wed, 16 Sep 2026 13:45:13 +0000
-Message-ID: <563899.patch.1e5e4476134b@nixpkgs.nixlore.dev>
-In-Reply-To: <563899@nixpkgs.nixlore.dev>
-References: <563899@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mastodon: 4.6.7 -> 4.6.8
+Date: Wed, 16 Sep 2026 13:45:33 +0000
+Message-ID: <563900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563899/commits/1e5e4476134b06224faca45ba77ff98b16f7847e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563900
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mailsuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #563674.
 
-diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
-index a25738907055..5ecb8e361e9f 100644
---- a/pkgs/development/python-modules/mailsuite/default.nix
-+++ b/pkgs/development/python-modules/mailsuite/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "mailsuite";
--  version = "2.3.1";
-+  version = "2.3.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "seanthegeek";
-     repo = "mailsuite";
-     tag = finalAttrs.version;
--    hash = "sha256-u/o5XcRYB5Nck6XakQkjev3EhsjHJPq9Q+Nx1C8EvqM=";
-+    hash = "sha256-idpgHGvUeg7QIrc9J6IHqcxvqLUcNQNLUSiixMovIbQ=";
-   };
- 
-   pythonRelaxDeps = [ "mail-parser" ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563900
+base-commit: d8d0b73c518e6e4a08c56d978e22ec336e551565
