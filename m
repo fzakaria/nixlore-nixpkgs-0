@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "LarsArtmann" <LarsArtmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnote: 50.1 -> 51.0
-Date: Wed, 16 Sep 2026 10:36:01 +0000
-Message-ID: <563846.patch.a71bf0c2c5c1@nixpkgs.nixlore.dev>
-In-Reply-To: <563846@nixpkgs.nixlore.dev>
-References: <563846@nixpkgs.nixlore.dev>
+Subject: Re: [UPSTREAM_MERGED_FIX] imapclient 4.0.1: starttls() assigns read-only imaplib.IMAP4.file, crashes on python 3.14
+Date: Wed, 16 Sep 2026 10:37:54 +0000
+Message-ID: <563652.c5696115368@nixpkgs.nixlore.dev>
+In-Reply-To: <563652@nixpkgs.nixlore.dev>
+References: <563652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563846/commits/a71bf0c2c5c196696dfa289d6c9c406f515c4819
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563652#issuecomment-5696115368
+X-GitHub-Login: LarsArtmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnote/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream PR: mjs/imapclient#663
 
-diff --git a/pkgs/by-name/gn/gnote/package.nix b/pkgs/by-name/gn/gnote/package.nix
-index 186d68a42163..a5b7700c5a6f 100644
---- a/pkgs/by-name/gn/gnote/package.nix
-+++ b/pkgs/by-name/gn/gnote/package.nix
-@@ -20,11 +20,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnote";
--  version = "50.1";
-+  version = "51.0";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/gnote/${lib.versions.major version}/gnote-${version}.tar.xz";
--    hash = "sha256-vtc0VUrPMXuSK3RiNprlLbzNzV9NInFMJnxeMFW9mLI=";
-+    hash = "sha256-KkXmu+HLX3mdeZvRehcT7h+Q4GdF974hbjDAdD2UZrw=";
-   };
- 
-   buildInputs = [
+@dotlambda I used GLM-5.3-Flash via Crush to fix it upstream and manually looked over the PR.
