@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-ffmpeg: 8.1.2-4 -> 8.1.2-5
-Date: Wed, 16 Sep 2026 21:09:52 +0000
-Message-ID: <563626.merged.1789592992@nixpkgs.nixlore.dev>
-In-Reply-To: <563626@nixpkgs.nixlore.dev>
-References: <563626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.4.8 -> 10.4.9
+Date: Wed, 16 Sep 2026 21:10:19 +0000
+Message-ID: <564009.r5228371502@nixpkgs.nixlore.dev>
+In-Reply-To: <564009@nixpkgs.nixlore.dev>
+References: <564009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563626
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564009#pullrequestreview-5228371502
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 298bb668ee678d41fb3710770946d8313837e5b8.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
