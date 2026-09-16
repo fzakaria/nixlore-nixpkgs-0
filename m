@@ -1,15 +1,96 @@
-From: "oneingan" <oneingan@users.noreply.github.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nitter: 0-unstable-2026-07-11 -> 0-unstable-2026-10-10
-Date: Wed, 16 Sep 2026 14:35:55 +0000
-Message-ID: <554340.c5699257851@nixpkgs.nixlore.dev>
-In-Reply-To: <554340@nixpkgs.nixlore.dev>
-References: <554340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bind: 9.20.26 -> 9.20.29
+Date: Wed, 16 Sep 2026 14:47:29 +0000
+Message-ID: <554229.c5699424735@nixpkgs.nixlore.dev>
+In-Reply-To: <554229@nixpkgs.nixlore.dev>
+References: <554229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554340#issuecomment-5699257851
-X-GitHub-Login: oneingan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554229#issuecomment-5699424735
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-" UPDATE: Following legal advice, the Nitter project will continue. More details will be announced soon." from project README
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 554229 --additional-package bind.tests`
+Commit: `b7c6868c732b93b2bcb0cfbfc8d588e9fd232be8`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.simple-container
+- nixosTests.simple-vm
+
+  :white_check_mark: 61 packages built:
+
+- acme-sh
+- asn
+- autofs5
+- bash-snippets
+- bind (bind.tests.withCheck, dnsutils, host)
+- bind.tests.bind
+- bind.tests.kubernetes-dns-multi-node
+- bind.tests.kubernetes-dns-single-node
+- bind.tests.prometheus-exporter
+- cinnamon
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- cinnamon-session
+- dig
+- dwm-status
+- freeipa
+- hw-probe
+- hypnotix
+- inxi
+- lbd
+- librenms
+- monitoring-plugins
+- nagiosPlugins.check_ssl_cert
+- nagiosPlugins.check_wmi_plus
+- nemo
+- nemo-fileroller
+- nemo-preview
+- nemo-python
+- nemo-seahorse
+- nemo-with-extensions
+- nsdiff (perl5Packages.nsdiff, perlPackages.nsdiff)
+- pihole
+- pihole-web
+- pix
+- python313Packages.pydig
+- python313Packages.python-xapp
+- python313Packages.sss
+- python314Packages.pydig
+- python314Packages.python-xapp
+- python314Packages.sss
+- sssd
+- sticky
+- tests.testers.lycheeLinkCheck.network
+- tests.testers.nixosTest-example
+- tests.testers.runNixOSTest-example (tests.testers.runNixOSTest-extendNixOS)
+- tests.trivial-builders.references
+- testssl
+- themechanger
+- timeshift
+- timeshift-minimal
+- timeshift-unwrapped
+- twa
+- warpinator
+- wsl-vpnkit
+- xapp
+- xapp-thumbnailers
+- xdg-desktop-portal-xapp
+- xed-editor
+- xfce4-settings
+- xreader
+- xviewer
