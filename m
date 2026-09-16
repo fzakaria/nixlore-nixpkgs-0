@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dconf: modernize
-Date: Wed, 16 Sep 2026 13:43:17 +0000
-Message-ID: <530541.merged.1789566197@nixpkgs.nixlore.dev>
-In-Reply-To: <530541@nixpkgs.nixlore.dev>
-References: <530541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-peering-manager: init at 0.3.1
+Date: Wed, 16 Sep 2026 20:17:01 +0000
+Message-ID: <530507.merged.1789589821@nixpkgs.nixlore.dev>
+In-Reply-To: <530507@nixpkgs.nixlore.dev>
+References: <530507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530541
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/530507
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as df370ba7561f12b696a2433a2b5e2dcec2ee73c9.
+Merged into master as cbe158f3630875864dbd316984c771eed093084c.
