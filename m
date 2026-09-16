@@ -1,38 +1,15 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvirt: drop unused libgcrypt dependency
-Date: Wed, 16 Sep 2026 11:24:32 +0000
-Message-ID: <563853.patch.10318b90a623@nixpkgs.nixlore.dev>
-In-Reply-To: <563853@nixpkgs.nixlore.dev>
-References: <563853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.6.1 -> 0.7.1
+Date: Wed, 16 Sep 2026 11:27:19 +0000
+Message-ID: <563832.merged.1789558039@nixpkgs.nixlore.dev>
+In-Reply-To: <563832@nixpkgs.nixlore.dev>
+References: <563832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563853/commits/10318b90a623c0a123de431908fec2aa8fb7a3c1
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563832
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libvirt/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libvirt/package.nix b/pkgs/by-name/li/libvirt/package.nix
-index 1b81ebaf1b1f..2cc4abee7184 100644
---- a/pkgs/by-name/li/libvirt/package.nix
-+++ b/pkgs/by-name/li/libvirt/package.nix
-@@ -15,7 +15,6 @@
-   gnutls,
-   iproute2,
-   iptables,
--  libgcrypt,
-   libpcap,
-   libtasn1,
-   libxml2,
-@@ -226,7 +225,6 @@ stdenv.mkDerivation rec {
-     dbus
-     glib
-     gnutls
--    libgcrypt
-     libpcap
-     libtasn1
-     libxml2
+Merged into master as e30dfca943e7165eeaa754de73d258bc140141b4.
