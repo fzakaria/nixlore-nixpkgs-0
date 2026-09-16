@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] jackett: 0.24.2527 -> 0.24.2586
-Date: Wed, 16 Sep 2026 09:30:04 +0000
-Message-ID: <563497.c5695235317@nixpkgs.nixlore.dev>
-In-Reply-To: <563497@nixpkgs.nixlore.dev>
-References: <563497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] llvmPackages.clang-tools: use bash for wrapper
+Date: Wed, 16 Sep 2026 09:32:56 +0000
+Message-ID: <563394.rc4024525415@nixpkgs.nixlore.dev>
+In-Reply-To: <563394.rc4023813668@nixpkgs.nixlore.dev>
+References: <563394@nixpkgs.nixlore.dev> <563394.rc4023813668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563497#issuecomment-5695235317
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563394#discussion_r4024525415
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nyanloutre wants to merge this PR.
+> diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+> @@ -1,4 +1,4 @@
+> -#!/bin/sh
+> +#!/usr/bin/env bash
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: nyanloutre is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: nyanloutre is a maintainer of all touched packages on the release-26.05 branch.
+> But it's worth noting that `#!/bin/sh` inside a nix sandbox is not bash, and it seems good discipline to document the shell dialect we are intending to use, so I would argue #!/usr/bin/env bash is preferable here?
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+I didn't see this reply yet when I wrote my previous one (I was looking into stdenv), but I don't see what the sandbox has to do with it at this level: `patchShebangs` will use whatever `stdenv` has put on the `(HOST_)PATH`, which is the bash package, in which `sh` == `bash`. Manually patching a script to change the shebang from one to the other beforehand is not done anywhere else in nixpkgs, is it?
