@@ -1,15 +1,16 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_23.lldb: update gnu-install-dirs.patch to fix build
-Date: Wed, 16 Sep 2026 16:21:55 +0000
-Message-ID: <560655.merged.1789575715@nixpkgs.nixlore.dev>
-In-Reply-To: <560655@nixpkgs.nixlore.dev>
-References: <560655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgschema: 1.12.4 -> 1.12.5
+Date: Wed, 16 Sep 2026 16:42:05 +0000
+Message-ID: <560577.c5701094941@nixpkgs.nixlore.dev>
+In-Reply-To: <560577@nixpkgs.nixlore.dev>
+References: <560577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560655
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560577#issuecomment-5701094941
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fc63129a6b1530565538785156fbbfb82bc0022.
+Successfully created backport PR for `release-26.05`:
+- #563961
