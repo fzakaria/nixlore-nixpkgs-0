@@ -1,48 +1,17 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcr_4: build with gnutls
-Date: Wed, 16 Sep 2026 12:33:20 +0000
-Message-ID: <563880.patch.2d08f011a4e7@nixpkgs.nixlore.dev>
-In-Reply-To: <563880@nixpkgs.nixlore.dev>
-References: <563880@nixpkgs.nixlore.dev>
+Subject: Re: Nextflow: Incorrect default permissions in the nextflow auth login command
+Date: Wed, 16 Sep 2026 12:34:24 +0000
+Message-ID: <563872.c5697496267@nixpkgs.nixlore.dev>
+In-Reply-To: <563872@nixpkgs.nixlore.dev>
+References: <563872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563880/commits/2d08f011a4e74e6203722eb597cfdd8d885cbb72
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563872#issuecomment-5697496267
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gc/gcr_4/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+nixos-unstable already contains 26.04.4. I verified that the version bump commit is reachable from both master and nixos-unstable. The affected-version entry for 25.10.2@nixos-unstable therefore appears to be stale. The remaining affected branch is `nixos-26.05`, which still has 25.10.2.
 
-diff --git a/pkgs/by-name/gc/gcr_4/package.nix b/pkgs/by-name/gc/gcr_4/package.nix
-index 229d8e89d4a4..5ab314582b64 100644
---- a/pkgs/by-name/gc/gcr_4/package.nix
-+++ b/pkgs/by-name/gc/gcr_4/package.nix
-@@ -10,7 +10,7 @@
-   gnupg,
-   p11-kit,
-   glib,
--  libgcrypt,
-+  gnutls,
-   libtasn1,
-   gtk4,
-   pango,
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   buildInputs = [
--    libgcrypt
-+    gnutls
-     libtasn1
-     pango
-     libsecret
-@@ -85,6 +85,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   mesonFlags = [
-     "-Dgpg_path=${lib.getBin gnupg}/bin/gpg"
-+    "-Dcrypto=gnutls"
-     (lib.mesonEnable "systemd" systemdSupport)
-     "--cross-file=${
-       ini.generate "cross-file.conf" {
+I am preparing a minimal backport to update nixos-26.05 to 25.10.6 rather than bringing the 26.04 release series into the stable branch.
