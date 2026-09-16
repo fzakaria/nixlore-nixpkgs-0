@@ -1,49 +1,59 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cp437: fix build on darwin, modernize
-Date: Wed, 16 Sep 2026 11:16:04 +0000
-Message-ID: <563851@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cp437: fix build on darwin, modernize
+Date: Wed, 16 Sep 2026 11:16:05 +0000
+Message-ID: <563851.patch.597b417dfc05@nixpkgs.nixlore.dev>
+In-Reply-To: <563851@nixpkgs.nixlore.dev>
+References: <563851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563851/commits/597b417dfc0560dfa0f54a6457ad990a8bc66762
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/563742
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563851
-base-commit: c07bc6e2f86fc6f0f7cb327905fea0dc42fc7b6e
+ pkgs/by-name/cp/cp437/package.nix | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/cp/cp437/package.nix b/pkgs/by-name/cp/cp437/package.nix
+index 1f45365ca434..bb50be457a84 100644
+--- a/pkgs/by-name/cp/cp437/package.nix
++++ b/pkgs/by-name/cp/cp437/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  libiconv,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -11,10 +12,19 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "keaston";
+     repo = "cp437";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "18f4mnfnyviqclbhmbhix80k823481ypkwbp26qfvhnxdgzbggcc";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-jL23/mvdwu2wEXfxeX1AZAg0AeoRrgoXZThub52txKE=";
+   };
+ 
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
++    libiconv
++  ];
++
++  makeFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "SYSTEM=${stdenv.hostPlatform.uname.system}"
++  ];
++
+   installPhase = ''
+     install -Dm755 cp437 -t $out/bin
+   '';
+@@ -28,5 +38,6 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ jb55 ];
+     mainProgram = "cp437";
++    platforms = lib.platforms.unix;
+   };
+ })
