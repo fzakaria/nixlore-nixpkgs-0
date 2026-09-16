@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-lts: 26.8.2.7-lts -> 26.8.5.13-lts
-Date: Wed, 16 Sep 2026 18:06:48 +0000
-Message-ID: <563901.merged.1789582008@nixpkgs.nixlore.dev>
-In-Reply-To: <563901@nixpkgs.nixlore.dev>
-References: <563901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] linux-firmware: 20260910 -> 20260916
+Date: Wed, 16 Sep 2026 18:09:16 +0000
+Message-ID: <563980.merged.1789582156@nixpkgs.nixlore.dev>
+In-Reply-To: <563980@nixpkgs.nixlore.dev>
+References: <563980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563901
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563980
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08629c27ab5737ca32746ba7ffce298f7f2464f0.
+Merged into release-26.05 as d198b023a841a9cb92125073e48cd160dd24bb1b.
