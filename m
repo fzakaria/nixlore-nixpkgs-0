@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] malwoverview: 8.0.5 -> 8.1.0
+Subject: Re: [PATCH 0/1] dalfox: 3.2.2 -> 3.2.3
 Date: Wed, 16 Sep 2026 18:00:39 +0000
-Message-ID: <563628.merged.1789581639@nixpkgs.nixlore.dev>
-In-Reply-To: <563628@nixpkgs.nixlore.dev>
-References: <563628@nixpkgs.nixlore.dev>
+Message-ID: <563709.merged.1789581639@nixpkgs.nixlore.dev>
+In-Reply-To: <563709@nixpkgs.nixlore.dev>
+References: <563709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563709
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 332e805520f2f3cd07faf63b5b4c4871b7406d25.
+Merged into master as 114eaf4377bade200ad4b89bc7bc70babab9d2f2.
