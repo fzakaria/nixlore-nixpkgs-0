@@ -1,51 +1,49 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "Emmanuel Rosa" <emmanuelrosa@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bisq2: 2.1.12 -> 2.1.13
-Date: Wed, 16 Sep 2026 14:19:50 +0000
-Message-ID: <563920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bisq2: 2.1.12 -> 2.1.13
+Date: Wed, 16 Sep 2026 14:19:51 +0000
+Message-ID: <563920.patch.11f825c25cce@nixpkgs.nixlore.dev>
+In-Reply-To: <563920@nixpkgs.nixlore.dev>
+References: <563920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563920/commits/11f825c25cce54bca6a69b09407f9cb734d4283d
 X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change updates bisq2 to version 2.1.13. The motivation behind this update is to upgrade tor to version 0.4.9.12, to mitigate various security vulnerabilities. See https://github.com/bisq-network/bisq2/releases/tag/v2.1.13
-
-It's worth nothing that this package replaces the tor binary that's shipped with Bisq2, with tor from Nixpkgs. This PR is on top of a Nixpkgs commit which contains tor 0.4.9.12.
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563920
-base-commit: 67834cc3b736e0bed98a2ea268a82dfd9986e3f6
+ pkgs/by-name/bi/bisq2/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bisq2/package.nix b/pkgs/by-name/bi/bisq2/package.nix
+index f35b58e4820c..375a4475aed4 100644
+--- a/pkgs/by-name/bi/bisq2/package.nix
++++ b/pkgs/by-name/bi/bisq2/package.nix
+@@ -26,7 +26,7 @@
+ }:
+ 
+ let
+-  version = "2.1.12";
++  version = "2.1.13";
+ 
+   jdk = zulu25.override { enableJavaFX = true; };
+ 
+@@ -77,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+   # nixpkgs-update: no auto update
+   src = fetchurl {
+     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb";
+-    hash = "sha256-oLNvCc52lkp/efh7ehnV/0JjkY5+oKv0A2Dj0xtBK7Y=";
++    hash = "sha256-B708w9aC5ERXCE1QnIMPkvl8clJbhyKW7+GC7Fdkyno=";
+ 
+     # Verify the upstream Debian package prior to extraction.
+     # See https://bisq.wiki/Bisq_2#Installation
+@@ -102,7 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   signature = fetchurl {
+     url = "https://github.com/bisq-network/bisq2/releases/download/v${version}/Bisq-${version}.deb.asc";
+-    hash = "sha256-dydNfzk8EMUPGP9W6GI5H0iZA+SCP9PHw+RbWCmMlTM=";
++    hash = "sha256-8FQ/HVWYENCbqtG4MD40QF6eQp3iUyqPNfZkRMAUc2A=";
+   };
+ 
+   nativeBuildInputs = [
