@@ -1,47 +1,50 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] getmail6: run versionCheckHook
-Date: Wed, 16 Sep 2026 20:43:54 +0000
-Message-ID: <564020@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] getmail6: run versionCheckHook
+Date: Wed, 16 Sep 2026 20:43:55 +0000
+Message-ID: <564020.patch.968fc6762f18@nixpkgs.nixlore.dev>
+In-Reply-To: <564020@nixpkgs.nixlore.dev>
+References: <564020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564020
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564020/commits/968fc6762f180f9dc05a49aae1a2c3ae1bf0b759
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564020
-base-commit: 6ae88740575d77caf48a612284df89a91374af6d
+ pkgs/by-name/ge/getmail6/package.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ge/getmail6/package.nix b/pkgs/by-name/ge/getmail6/package.nix
+index c193e3039618..d700b001e59f 100644
+--- a/pkgs/by-name/ge/getmail6/package.nix
++++ b/pkgs/by-name/ge/getmail6/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   python3,
+   fetchFromGitHub,
++  versionCheckHook,
+ }:
+ 
+ python3.pkgs.buildPythonApplication (finalAttrs: {
+@@ -20,8 +21,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     setuptools
+   ];
+ 
+-  # needs a Docker setup
+-  doCheck = false;
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
+ 
+   pythonImportsCheck = [ "getmailcore" ];
+ 
+@@ -37,6 +39,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+     homepage = "https://getmail6.org";
+     changelog = "https://github.com/getmail6/getmail6/blob/${finalAttrs.src.tag}/docs/CHANGELOG";
+     license = lib.licenses.gpl2Plus;
++    mainProgram = "getmail";
+     maintainers = with lib.maintainers; [
+       abbe
+       dotlambda
