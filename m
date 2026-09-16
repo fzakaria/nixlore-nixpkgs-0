@@ -1,17 +1,15 @@
-From: "stealthybox" <stealthybox@users.noreply.github.com>
+From: "kmjayadeep" <kmjayadeep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] fluxcd: 2.9.4 -> 2.9.5
-Date: Wed, 16 Sep 2026 05:34:07 +0000
-Message-ID: <563770.r5218848824@nixpkgs.nixlore.dev>
-In-Reply-To: <563770@nixpkgs.nixlore.dev>
-References: <563770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonarqube-cli: 1.7.0.4638 -> 1.8.0.5274
+Date: Wed, 16 Sep 2026 05:34:34 +0000
+Message-ID: <563688.c5692553747@nixpkgs.nixlore.dev>
+In-Reply-To: <563688@nixpkgs.nixlore.dev>
+References: <563688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563770#pullrequestreview-5218848824
-X-GitHub-Login: stealthybox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563688#issuecomment-5692553747
+X-GitHub-Login: kmjayadeep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: stealthybox <stealthybox@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
