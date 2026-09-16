@@ -1,15 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] gdk-pixbuf: 2.44.7 -> 2.44.8
-Date: Wed, 16 Sep 2026 21:57:03 +0000
-Message-ID: <563875.merged.1789595823@nixpkgs.nixlore.dev>
-In-Reply-To: <563875@nixpkgs.nixlore.dev>
-References: <563875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [release-26.05] python3Packages.starlette-admin: 0.16.0 -> 1.0.1
+Date: Wed, 16 Sep 2026 21:58:09 +0000
+Message-ID: <564036.c5705161960@nixpkgs.nixlore.dev>
+In-Reply-To: <564036@nixpkgs.nixlore.dev>
+References: <564036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563875
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564036#issuecomment-5705161960
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-26.05 as 5315ee91315e652b087009d508ad68f52ddb58bf.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564036`
+Commit: `3f2d5210a5d743f7dfb25d5101250acd72397c14`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.reflex
+- python313Packages.starlette-admin
