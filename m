@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vikunja: security issues < 2.6.0
-Date: Wed, 16 Sep 2026 14:47:02 +0000
-Message-ID: <563852.closed.1789570022@nixpkgs.nixlore.dev>
-In-Reply-To: <563852@nixpkgs.nixlore.dev>
-References: <563852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-notify_push: 1.4.0 -> 1.4.1
+Date: Wed, 16 Sep 2026 14:48:35 +0000
+Message-ID: <563684.c5699440662@nixpkgs.nixlore.dev>
+In-Reply-To: <563684@nixpkgs.nixlore.dev>
+References: <563684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563852
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563684#issuecomment-5699440662
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+https://github.com/NixOS/nixpkgs/pull/563423
