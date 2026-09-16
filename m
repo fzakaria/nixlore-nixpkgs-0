@@ -1,15 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefect: 3.7.0 -> 3.8.4.dev1
-Date: Sun, 06 Sep 2026 09:47:39 +0000
-Message-ID: <521358.closed.1788688059@nixpkgs.nixlore.dev>
-In-Reply-To: <521358@nixpkgs.nixlore.dev>
-References: <521358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-25.11] mailpit: 1.29.6 -> 1.29.7
+Date: Wed, 16 Sep 2026 13:30:24 +0000
+Message-ID: <521444.r5223339508@nixpkgs.nixlore.dev>
+In-Reply-To: <521444@nixpkgs.nixlore.dev>
+References: <521444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521358
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521444#pullrequestreview-5223339508
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
