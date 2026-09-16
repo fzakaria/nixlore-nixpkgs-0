@@ -1,15 +1,22 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llama-cpp-rocm: 0.4.0 -> 0.4.1
-Date: Wed, 16 Sep 2026 10:22:39 +0000
-Message-ID: <563831.closed.1789554159@nixpkgs.nixlore.dev>
-In-Reply-To: <563831@nixpkgs.nixlore.dev>
-References: <563831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: drop libgcrypt
+Date: Wed, 16 Sep 2026 10:24:23 +0000
+Message-ID: <563825.rc4024949978@nixpkgs.nixlore.dev>
+In-Reply-To: <563825.rc4024869947@nixpkgs.nixlore.dev>
+References: <563825@nixpkgs.nixlore.dev> <563825.rc4024869947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563831
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563825#discussion_r4024949978
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ne/networkmanager/package.nix b/pkgs/by-name/ne/networkmanager/package.nix
+> @@ -231,7 +230,6 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    propagatedBuildInputs = [
+>      gnutls
+> -    libgcrypt
+
+i suspect it'll take more time/compute than gha gives you, but we'll see
