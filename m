@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tui-journal: 0.16.1 -> 0.17.0
-Date: Wed, 16 Sep 2026 11:27:35 +0000
-Message-ID: <540670.r5222015022@nixpkgs.nixlore.dev>
-In-Reply-To: <540670@nixpkgs.nixlore.dev>
-References: <540670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: update to 3.6.11
+Date: Wed, 16 Sep 2026 18:04:31 +0000
+Message-ID: <540605.c5702193410@nixpkgs.nixlore.dev>
+In-Reply-To: <540605@nixpkgs.nixlore.dev>
+References: <540605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540670#pullrequestreview-5222015022
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/540605#issuecomment-5702193410
+X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+superseded by iterm2 3.7.2.
