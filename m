@@ -1,21 +1,15 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ONLYOFFICE DesktopEditors: updates
-Date: Wed, 16 Sep 2026 13:48:31 +0000
-Message-ID: <526315.c5698553486@nixpkgs.nixlore.dev>
-In-Reply-To: <526315@nixpkgs.nixlore.dev>
-References: <526315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cheese-paper: init at 1.0.0-unstable-2026-08-16
+Date: Wed, 16 Sep 2026 16:28:32 +0000
+Message-ID: <526096.c5700914890@nixpkgs.nixlore.dev>
+In-Reply-To: <526096@nixpkgs.nixlore.dev>
+References: <526096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526315#issuecomment-5698553486
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526096#issuecomment-5700914890
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well...  this is the end of the road for me.
-
-This PR has reviews, desire from users, and mentions on Discourse and Matrix. I don't think there's anything else that can be done.
-
-It's time for me to move on from this 4-year-long outstanding issue. I'll be closing this PR in the coming days.
-
-Thank you all who have participated and waited patiently.
+please fix the ci
