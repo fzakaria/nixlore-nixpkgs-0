@@ -1,42 +1,35 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] prometheus-speedtest-exporter: 1.1.0 -> 1.2.0
-Date: Wed, 16 Sep 2026 23:00:57 +0000
-Message-ID: <564045.patch.97429bee0f02@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] lmath: 1.11.1 -> 1.11.2
+Date: Wed, 16 Sep 2026 23:00:58 +0000
+Message-ID: <564045.patch.446e94f9fffa@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/97429bee0f0281d1962ed92b5f5bc634cadc18b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/446e94f9fffa7cf0aa15cd4f10cd0779eb7a66b2
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/lm/lmath/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
-index 35418e89eae5..818f5c01ea55 100644
---- a/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-speedtest-exporter/package.nix
-@@ -7,16 +7,16 @@
- buildGoModule (finalAttrs: {
-   __structuredAttrs = true;
-   pname = "prometheus-speedtest-exporter";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "podocarp";
-     repo = "speedtest_exporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-xXTyxwECGlYv9bBco09zvlOpF4GcHeT3yZMNUQTPPoo=";
-+    hash = "sha256-ZYdQWEEn+zYp0kA6h34fdy1KxQ1PxqWpt0RpXBrd7pE=";
+diff --git a/pkgs/by-name/lm/lmath/package.nix b/pkgs/by-name/lm/lmath/package.nix
+index b5b68531f334..b74228ed693f 100644
+--- a/pkgs/by-name/lm/lmath/package.nix
++++ b/pkgs/by-name/lm/lmath/package.nix
+@@ -7,10 +7,10 @@
+ }:
+ let
+   pname = "lmath";
+-  version = "1.11.1";
++  version = "1.11.2";
+   src = fetchurl {
+     url = "https://github.com/lehtoroni/lmath-issues/releases/download/v${version}/LMath_Linux_r${version}-release.AppImage";
+-    hash = "sha256-GkEE+rrrCiX1gBDB7HpWZ2pYPA3YGVTt5zZdbw3u+S4=";
++    hash = "sha256-NHfNnBYxKXRk4IQonQTjYtIIk3apZs45BbWGIvLfl3w=";
    };
  
--  vendorHash = "sha256-HBg44D0CUc4HYCBwGrswnrqG5o5ltA6UT8L0oWetlIc=";
-+  vendorHash = "sha256-42xxNgYeRXGCyRpz6D4E68l2mm+gE2RSyOeLHOIQrjI=";
- 
-   meta = {
-     description = "Speedtest.net Exporter for the Prometheus monitoring system";
+   appimageContents = appimageTools.extract {
