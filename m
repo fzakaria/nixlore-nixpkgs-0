@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.icalendar-compatibility: 0.1.4 -> 0.1.5
-Date: Wed, 16 Sep 2026 23:24:17 +0000
-Message-ID: <564048.patch.f9f733e5b001@nixpkgs.nixlore.dev>
-In-Reply-To: <564048@nixpkgs.nixlore.dev>
-References: <564048@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.compressed-tensors: 0.17.1 -> 0.18.0
+Date: Wed, 16 Sep 2026 23:28:08 +0000
+Message-ID: <564049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564048/commits/f9f733e5b001653a5a4a118670ba4fa2387122ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564049
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/icalendar-compatibility/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+1. Version update
+2. Disabled tests that use Huggingface, need better error checking, or require CUDA.
 
-diff --git a/pkgs/development/python-modules/icalendar-compatibility/default.nix b/pkgs/development/python-modules/icalendar-compatibility/default.nix
-index fdbfe2ad54a4..8db36d809ef2 100644
---- a/pkgs/development/python-modules/icalendar-compatibility/default.nix
-+++ b/pkgs/development/python-modules/icalendar-compatibility/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "icalendar-compatibility";
--  version = "0.1.4";
-+  version = "0.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "niccokunzmann";
-     repo = "icalendar_compatibility";
-     tag = "v${version}";
--    hash = "sha256-h9rpbltNEPMteicPJ6oC32NsZS8QXQphLbC0Qiu7j5Q=";
-+    hash = "sha256-rHx4wuLKSBI3/3ShxtpyyuK+iWULpbzfDN8DCNUryHg=";
-   };
- 
-   # hatch-vcs tries to read the current git commit hash
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564049
+base-commit: 242e8d73f41d4718643e8ac95e997e8f44153709
