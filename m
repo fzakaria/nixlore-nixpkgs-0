@@ -1,15 +1,17 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.bpftrace: 0.26.1 -> 0.27.0
-Date: Wed, 16 Sep 2026 11:25:23 +0000
-Message-ID: <562058.merged.1789557923@nixpkgs.nixlore.dev>
-In-Reply-To: <562058@nixpkgs.nixlore.dev>
-References: <562058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gi-crystal: add license
+Date: Wed, 16 Sep 2026 12:16:57 +0000
+Message-ID: <562087.r5222499149@nixpkgs.nixlore.dev>
+In-Reply-To: <562087@nixpkgs.nixlore.dev>
+References: <562087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562058
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562087#pullrequestreview-5222499149
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c8052288cf222c80cb0c95c6aed5ef0293add1b.
+Approved.
+
+Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>
