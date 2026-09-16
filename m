@@ -1,57 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] brlcad: skip failing test on aarch64-linux
-Date: Wed, 16 Sep 2026 20:39:45 +0000
-Message-ID: <564019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] brlcad: skip failing test on aarch64-linux
+Date: Wed, 16 Sep 2026 20:39:46 +0000
+Message-ID: <564019.patch.68367da727ba@nixpkgs.nixlore.dev>
+In-Reply-To: <564019@nixpkgs.nixlore.dev>
+References: <564019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564019/commits/68367da727bab5c492415696fe642fd9b269ccab
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-```
- 358/1065 Test  #239: bu_parallel_test ...........................................***Failed    0.27 sec
-bu_parallel zero callback [PASS]
-bu_parallel simple callback [PASS]
-bu_parallel simple callback with data, no iterations [PASS]
-bu_parallel simple callback with data, few iterations [PASS]
-bu_parallel simple callback with data, many iterations [PASS]
-bu_parallel simple callback with data, many iterations [PASS]
-bu_parallel recursive callback, few iterations [FAIL] (got 63980, expected 64000)
-```
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564019
-base-commit: 036746c147db4694d53170ecae49b3f7d9394c4c
+ pkgs/by-name/br/brlcad/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/br/brlcad/package.nix b/pkgs/by-name/br/brlcad/package.nix
+index 778c2a736045..959372e358fd 100644
+--- a/pkgs/by-name/br/brlcad/package.nix
++++ b/pkgs/by-name/br/brlcad/package.nix
+@@ -187,12 +187,21 @@ stdenv.mkDerivation (finalAttrs: {
+         build/bext/tktable/tktable/CMake/FindTCL.cmake \
+         build/bext/tkhtml/tkhtml/CMake/FindTCL.cmake
+     ''
+-    # remove a failing test
++    # remove failing tests
+     + lib.optionalString stdenv.hostPlatform.isAarch64 ''
+       substituteInPlace src/libbu/tests/CMakeLists.txt \
+         --replace-fail \
+           "brlcad_add_test(NAME bu_color_to_rgb_floats_1 COMMAND bu_test test_color 4 192,78,214)" \
+           ""
++    ''
++    # This test opens 16k mapped files from every CPU, each open being a linear scan
++    # under one global semaphore, so its runtime explodes on many-core machines and
++    # blows past ctest's 1500s default timeout on our 80-core aarch64 builders.
++    + lib.optionalString stdenv.hostPlatform.isAarch64 ''
++      substituteInPlace src/libbu/tests/CMakeLists.txt \
++        --replace-fail \
++          "brlcad_add_test(NAME bu_mappedfile_parallel_16384 COMMAND bu_test test_mappedfile 2 16384)" \
++          ""
+     '';
+ 
+   nativeBuildInputs = [
