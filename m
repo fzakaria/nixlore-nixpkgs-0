@@ -1,32 +1,94 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickhouse-lts: 26.8.2.7-lts -> 26.8.5.13-lts
-Date: Wed, 16 Sep 2026 13:46:57 +0000
-Message-ID: <563901.patch.25c183e5f27a@nixpkgs.nixlore.dev>
-In-Reply-To: <563901@nixpkgs.nixlore.dev>
-References: <563901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.torchrunx: init at 0.4.0, python3Packages.rsl-rl-lib: init at 5.4.2, python3Packages.mujoco-warp: init at 3.13.0, python3Packages.mjviser: init at 0.0.14, mujoco: install plugins
+Date: Wed, 16 Sep 2026 13:48:35 +0000
+Message-ID: <563696.c5698554535@nixpkgs.nixlore.dev>
+In-Reply-To: <563696@nixpkgs.nixlore.dev>
+References: <563696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563901/commits/25c183e5f27aa172f5957d86885a9ce10d6e8642
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563696#issuecomment-5698554535
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickhouse/lts.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickhouse/lts.nix b/pkgs/by-name/cl/clickhouse/lts.nix
-index 0b76486fbafc..4df5b00d4f99 100644
---- a/pkgs/by-name/cl/clickhouse/lts.nix
-+++ b/pkgs/by-name/cl/clickhouse/lts.nix
-@@ -1,6 +1,6 @@
- import ./generic.nix {
--  version = "26.8.2.7-lts";
--  rev = "c2930599c56702022276de06657ed51d83f31a05";
--  hash = "sha256-AKEzqbWWfi04Llhw7R4MCEuWPrcyym1z59LR14OluRI=";
-+  version = "26.8.5.13-lts";
-+  rev = "ec5605431dacfc812affc406cc81ca398ca68174";
-+  hash = "sha256-PKvk9iJoPFHB4dTHSWox2hPiTNt2EPlwZ/t3+Up9GsY=";
-   lts = true;
- }
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563696 --skip-package python313Packages.torchrl`
+Commit: `fca10e64342ecefde4e74c0606dbedec431ea246`
+
+---
+### `x86_64-linux`
+
+  ✅ 26 packages built:
+
+- mujoco
+- python313Packages.mujoco
+- python313Packages.dm-control
+- python313Packages.rsl-rl-lib
+- python313Packages.gymnasium
+- python313Packages.lerobot
+- python313Packages.stable-baselines3
+- python313Packages.tianshou
+- python313Packages.torchrunx
+- python313Packages.mjviser
+- python313Packages.pettingzoo
+- python313Packages.skrl
+- python313Packages.minari
+- python313Packages.shimmy
+- python313Packages.ale-py
+- python313Packages.vmas
+- python313Packages.brax
+- python314Packages.dm-control
+- python314Packages.torchrunx
+- python314Packages.rsl-rl-lib
+- python314Packages.mujoco
+- python314Packages.mujoco-mjx
+- python313Packages.mujoco-warp
+- python314Packages.mujoco-warp
+- python313Packages.mujoco-mjx
+- python314Packages.mjviser
+
+---
+### `aarch64-linux`
+
+  ✅ 26 packages built:
+
+- mujoco
+- python313Packages.mujoco
+- python313Packages.dm-control
+- python313Packages.rsl-rl-lib
+- python313Packages.mjviser
+- python313Packages.pettingzoo
+- python313Packages.stable-baselines3
+- python313Packages.minari
+- python313Packages.tianshou
+- python313Packages.lerobot
+- python313Packages.torchrunx
+- python313Packages.brax
+- python313Packages.ale-py
+- python313Packages.gymnasium
+- python313Packages.vmas
+- python313Packages.shimmy
+- python314Packages.rsl-rl-lib
+- python314Packages.mujoco
+- python314Packages.dm-control
+- python314Packages.torchrunx
+- python314Packages.mujoco-mjx
+- python313Packages.skrl
+- python314Packages.mujoco-warp
+- python314Packages.mjviser
+- python313Packages.mujoco-warp
+- python313Packages.mujoco-mjx
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python313Packages.rsl-rl-lib
+- python314Packages.rsl-rl-lib
+- python314Packages.torchrunx
+- python313Packages.torchrunx
