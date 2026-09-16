@@ -1,52 +1,34 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] harlequin: 2.14.0 -> 2.15.0
-Date: Wed, 16 Sep 2026 20:26:41 +0000
-Message-ID: <563969.c5704028485@nixpkgs.nixlore.dev>
-In-Reply-To: <563969@nixpkgs.nixlore.dev>
-References: <563969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plink2: init at 2.0.0-a.7.6
+Date: Wed, 16 Sep 2026 20:26:52 +0000
+Message-ID: <563938.c5704030546@nixpkgs.nixlore.dev>
+In-Reply-To: <563938@nixpkgs.nixlore.dev>
+References: <563938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563969#issuecomment-5704028485
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563938#issuecomment-5704030546
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
-
-Command: `nixpkgs-review pr 563969`
-Commit: [`93f664612763cc6084d764ac7c088a75331a7c4d`](https://github.com/NixOS/nixpkgs/commit/93f664612763cc6084d764ac7c088a75331a7c4d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/93f664612763cc6084d764ac7c088a75331a7c4d..pull/563969/head))
-Merge: [`37346356666b12eb417acca66daa92797d94b052`](https://github.com/NixOS/nixpkgs/commit/37346356666b12eb417acca66daa92797d94b052)
-
-Triggered by @NickCao (15247171)
-Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/35146022062/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- harlequin
-- python313Packages.textual-textarea
-- python314Packages.textual-textarea
-
----
-### `aarch64-linux`
-:white_check_mark: 3 packages built:
-
-- harlequin
-- python313Packages.textual-textarea
-- python314Packages.textual-textarea
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 3 packages built:
-
-- harlequin
-- python313Packages.textual-textarea
-- python314Packages.textual-textarea
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+    * matches debian, to verify this i used https://pkgs.org/search/?q=plink2 since repology is down
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [ ] executables tested on x86_64-linux
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.platforms` is set
+- [x] `meta.maintainers` is set
+- [x] `meta.mainProgram` is set, if applicable.
+- [x] build time only dependencies are declared in `nativeBuildInputs`
+- [x] source is fetched from an official or trusted location
+    * matches debian 
+- [x] source is fetched using the appropriate function
+- [x] the motives for any special packaging choices are documented
+- [x] the list of `phases` is not overridden
+- [x] when a phase (like `installPhase`) is overridden it starts with `runHook preInstall` and ends with `runHook postInstall`.
+- [x] patches have a comment describing either the upstream URL or a reason why the patch wasn't upstreamed
+- [x] patches that are remotely available are fetched rather than vendored
