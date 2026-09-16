@@ -1,13 +1,13 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: "luuumine" <luuumine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoist-cli: 5.2.1 -> 5.3.6
-Date: Wed, 16 Sep 2026 06:34:19 +0000
-Message-ID: <563755.c5693108295@nixpkgs.nixlore.dev>
-In-Reply-To: <563755@nixpkgs.nixlore.dev>
-References: <563755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wealthfolio-server: 3.7.0 -> 3.8.0
+Date: Wed, 16 Sep 2026 06:37:34 +0000
+Message-ID: <563701.c5693139489@nixpkgs.nixlore.dev>
+In-Reply-To: <563701@nixpkgs.nixlore.dev>
+References: <563701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563755#issuecomment-5693108295
-X-GitHub-Login: joaosreis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563701#issuecomment-5693139489
+X-GitHub-Login: luuumine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
