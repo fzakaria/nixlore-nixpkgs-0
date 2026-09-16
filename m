@@ -1,35 +1,27 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "rrvsh" <rrvsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] try: 0.2.0-unstable-2025-02-25 -> 0.2.1
-Date: Wed, 16 Sep 2026 01:01:56 +0000
-Message-ID: <563740.c5690437336@nixpkgs.nixlore.dev>
-In-Reply-To: <563740@nixpkgs.nixlore.dev>
-References: <563740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/librechat: set explicit database name in default MONGO_URI
+Date: Wed, 16 Sep 2026 01:07:45 +0000
+Message-ID: <563584.rc4021611425@nixpkgs.nixlore.dev>
+In-Reply-To: <563584.patch.92e39cc6bb26@nixpkgs.nixlore.dev>
+References: <563584@nixpkgs.nixlore.dev> <563584.patch.92e39cc6bb26@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563740#issuecomment-5690437336
-X-GitHub-Login: ezrizhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563584#discussion_r4021611425
+X-GitHub-Login: rrvsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+> @@ -219,71 +121,39 @@
+> [...]
+> +  database name (`LibreChat`) in the default `MONGO_URI`, instead of
+> +  relying on MongoDB's implicit fallback to the `test` database. This
+> +  means that on existing deployments, LibreChat will appear to have no
+> +  users or conversations after upgrading, even though the data is still
+> +  present in the `test` database. To migrate existing data to the new
+> +  `LibreChat` database, run (inside the LibreChat container, if
+> +  applicable):
+> +
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 563740`
-
-Logs: https://github.com/ezrizhu/nixpkgs-review-gha/actions/runs/35042292475
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- try
-
----
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- try
+we don't use container for librechat
