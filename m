@@ -1,27 +1,24 @@
-From: "cbarlin" <cbarlin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zulu27: init at 27.0.0
-Date: Wed, 16 Sep 2026 08:33:30 +0000
-Message-ID: <563815.c5694519287@nixpkgs.nixlore.dev>
-In-Reply-To: <563815@nixpkgs.nixlore.dev>
-References: <563815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] ruby_4_0: 4.0.5 -> 4.0.6
+Date: Wed, 16 Sep 2026 08:33:32 +0000
+Message-ID: <563816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563815#issuecomment-5694519287
-X-GitHub-Login: cbarlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563816
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #541715.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 563815`
-Commit: `8ce6a917a18cef0205ab64c0bc66d47e0256057d`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zulu27
+GitHub: https://github.com/NixOS/nixpkgs/pull/563816
+base-commit: cf50f3747d1f6ae757e814d9e95d86e1fb7fdc81
