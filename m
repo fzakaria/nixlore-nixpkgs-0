@@ -1,8 +1,8 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wavelog: 3.1.0 -> 3.2.2
-Date: Wed, 16 Sep 2026 19:53:35 +0000
-Message-ID: <560381.closed.1789588415@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 19:53:38 +0000
+Message-ID: <560381.reopened.1789588418@nixpkgs.nixlore.dev>
 In-Reply-To: <560381@nixpkgs.nixlore.dev>
 References: <560381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
