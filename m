@@ -1,15 +1,17 @@
-From: "fail600time" <fail600time@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flacon 12.0.0 does not include sox utility
-Date: Tue, 15 Sep 2026 09:01:11 +0000
-Message-ID: <555522.c5677538795@nixpkgs.nixlore.dev>
-In-Reply-To: <555522@nixpkgs.nixlore.dev>
-References: <555522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yffi: 0.27.3 -> 0.27.4
+Date: Wed, 16 Sep 2026 11:18:55 +0000
+Message-ID: <555367.r5221941422@nixpkgs.nixlore.dev>
+In-Reply-To: <555367@nixpkgs.nixlore.dev>
+References: <555367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/555522#issuecomment-5677538795
-X-GitHub-Login: fail600time
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555367#pullrequestreview-5221941422
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently sox utilities and all the dependecy is already installed, but for some reason the hash on the program path is wrong. Manually can be fixed by changing program path to correct directory
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
