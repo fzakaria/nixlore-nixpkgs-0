@@ -1,13 +1,13 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "juliendiot42" <juliendiot42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.cyvcf2: init at 0.34.0
-Date: Wed, 16 Sep 2026 04:46:23 +0000
-Message-ID: <560810.rc4022577454@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 05:22:46 +0000
+Message-ID: <560810.rc4022752409@nixpkgs.nixlore.dev>
 In-Reply-To: <560810.rc4021147370@nixpkgs.nixlore.dev>
 References: <560810@nixpkgs.nixlore.dev> <560810.rc4021147370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560810#discussion_r4022577454
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560810#discussion_r4022752409
+X-GitHub-Login: juliendiot42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mainProgram = "cyvcf2";
 > +    maintainers = [ ];
 
-Please add yourself.
+done
