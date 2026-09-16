@@ -1,38 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] rpi-imager: 2.0.10-1-proto1 -> 2.0.11.1
-Date: Wed, 16 Sep 2026 23:00:07 +0000
-Message-ID: <564045.patch.c4fd1b6ac097@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] poke: 4.3 -> 5.0
+Date: Wed, 16 Sep 2026 23:00:08 +0000
+Message-ID: <564045.patch.9672b60ee4ef@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/c4fd1b6ac097bcf260cfb31a75b57e19637d7a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/9672b60ee4ef1f0af13a055e1b35a24484c5e7a7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/rp/rpi-imager/package.nix | 4 ++--
+ pkgs/by-name/po/poke/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/rp/rpi-imager/package.nix b/pkgs/by-name/rp/rpi-imager/package.nix
-index 8f522ad185da..4a0a6f9dbc0e 100644
---- a/pkgs/by-name/rp/rpi-imager/package.nix
-+++ b/pkgs/by-name/rp/rpi-imager/package.nix
-@@ -23,13 +23,13 @@
- 
+diff --git a/pkgs/by-name/po/poke/package.nix b/pkgs/by-name/po/poke/package.nix
+index ec0f4bb995fe..2daf1b7c131a 100644
+--- a/pkgs/by-name/po/poke/package.nix
++++ b/pkgs/by-name/po/poke/package.nix
+@@ -22,11 +22,11 @@ let
+ in
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rpi-imager";
--  version = "2.0.10-1-proto1";
-+  version = "2.0.11.1";
+   pname = "poke";
+-  version = "4.3";
++  version = "5.0";
  
-   src = fetchFromGitHub {
-     owner = "raspberrypi";
-     repo = "rpi-imager";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5EmriYrjm73fEgcbL/WJ5ggnFqyPQ/DXLBOnhDq1NxA=";
-+    hash = "sha256-FjFbDRwykY9q+aDJsEiXhRXjmy12DNpAQTUuF3tRIu4=";
+   src = fetchurl {
+     url = "mirror://gnu/poke/poke-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-qEy5F11Q1FpBHySB/QZiuDyzLOUXMWuInPtXCBlXk3M=";
++    hash = "sha256-aHPVmr6CHIERuIYj6nrZ4JCJL6lcdVYmBt2IN04vW48=";
    };
  
-   patches = [ ./remove-vendoring.patch ];
+   outputs = [
