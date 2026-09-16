@@ -1,19 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torchrunx: init at 0.4.0, python3Packages.rsl-rl-lib: init at 5.4.2, python3Packages.mujoco-warp: init at 3.13.0, python3Packages.mjviser: init at 0.0.14, mujoco: install plugins
-Date: Wed, 16 Sep 2026 13:48:52 +0000
-Message-ID: <563696.r5223565812@nixpkgs.nixlore.dev>
-In-Reply-To: <563696@nixpkgs.nixlore.dev>
-References: <563696@nixpkgs.nixlore.dev>
+Subject: [Bug] Suspend broken on ThinkPad X13 Gen 4, Type 21EX-009FGE
+Date: Wed, 16 Sep 2026 13:50:49 +0000
+Message-ID: <563903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563696#pullrequestreview-5223565812
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563903
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Tried the latest mainline kernel 7.3 RC3 but suspend still seems broken. Screen is blank and suspend LED pulsing but fan still spinning. Can resume with any key press.
 
-Thanks!
+- BIOS: N3OET40W (1.23)
+- CPU/GPU: Intel Raptor Lake-P, Iris Xe Graphics (i915/xe)
+- WiFi/BT: Intel AX211 (iwlwifi)
+- WWAN: Quectel EM05-G
+- Fingerprint: Goodix USB2.0 MISC
+- Smartcard: Alcor Micro AU9540
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+mem_sleep: s2idle only (no deep/S3)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563903
