@@ -1,24 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] gdk-pixbuf: 2.44.7 -> 2.44.8
-Date: Wed, 16 Sep 2026 11:54:09 +0000
-Message-ID: <563875@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gdk-pixbuf: 2.44.7 -> 2.44.8
+Date: Wed, 16 Sep 2026 11:54:10 +0000
+Message-ID: <563875.patch.27760cd7c62f@nixpkgs.nixlore.dev>
+In-Reply-To: <563875@nixpkgs.nixlore.dev>
+References: <563875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563875/commits/27760cd7c62f70cfa30190422be30906958ebd6b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #556525.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changes: https://gitlab.gnome.org/GNOME/gdk-pixbuf/-/compare/2.44.7...2.44.8
+(cherry picked from commit 77e807267494e63bd8d256a4567c8c8d5ef14095)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563875
-base-commit: b0493588b78fd8aef06d60dc845ad6990cc2f565
+ pkgs/by-name/gd/gdk-pixbuf/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gd/gdk-pixbuf/package.nix b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+index a55bfa0909c6..618f24b74f4b 100644
+--- a/pkgs/by-name/gd/gdk-pixbuf/package.nix
++++ b/pkgs/by-name/gd/gdk-pixbuf/package.nix
+@@ -28,7 +28,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gdk-pixbuf";
+-  version = "2.44.7";
++  version = "2.44.8";
+ 
+   outputs = [
+     "out"
+@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/gdk-pixbuf/${lib.versions.majorMinor finalAttrs.version}/gdk-pixbuf-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-Fy+A42JuwxUgqXBADxo2lOBHGPbCzSiF91JQ+1pplaQ=";
++    hash = "sha256-kZ9SlRKWGhLoHNS0tGakjDkzRp5/mjEMZRPNT7JSujw=";
+   };
+ 
+   patches = [
