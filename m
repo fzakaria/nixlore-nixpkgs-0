@@ -1,32 +1,40 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.lomiri-system-settings: Add OCR for configured printers
-Date: Wed, 16 Sep 2026 01:53:18 +0000
-Message-ID: <563747.patch.226d3d268317@nixpkgs.nixlore.dev>
-In-Reply-To: <563747@nixpkgs.nixlore.dev>
-References: <563747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
+Date: Wed, 16 Sep 2026 02:01:48 +0000
+Message-ID: <563730.c5690896027@nixpkgs.nixlore.dev>
+In-Reply-To: <563730@nixpkgs.nixlore.dev>
+References: <563730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563747/commits/226d3d268317466059fd72831beaa2a7857d3e92
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#issuecomment-5690896027
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like there is now a default "_tmp" printer registered, so this check started failing.
----
- nixos/tests/lomiri-system-settings.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/nixos/tests/lomiri-system-settings.nix b/nixos/tests/lomiri-system-settings.nix
-index c267a0ef3157..82acd44c6d97 100644
---- a/nixos/tests/lomiri-system-settings.nix
-+++ b/nixos/tests/lomiri-system-settings.nix
-@@ -93,7 +93,7 @@
-         {
-           name = "printing";
-           type = "internal";
--          element = "no printers configured";
-+          element = "Configured printers|no printers configured";
-         }
-         {
-           name = "mouse";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 563730`
+Commit: [`ca3772439247f082549d1965d873312114d2e5e6`](https://github.com/NixOS/nixpkgs/commit/ca3772439247f082549d1965d873312114d2e5e6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ca3772439247f082549d1965d873312114d2e5e6..pull/563730/head))
+Merge: [`30beedcb5066824a9135a00479034c3f321c54c7`](https://github.com/NixOS/nixpkgs/commit/30beedcb5066824a9135a00479034c3f321c54c7)
+
+Triggered by @stefanboca (45266795)
+Logs: https://github.com/stefanboca/nixpkgs-review-gha/actions/runs/35046071891/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- rhine
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- rhine
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
