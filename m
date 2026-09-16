@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FraioVeio" <FraioVeio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torchrunx: init at 0.4.0, python3Packages.rsl-rl-lib: init at 5.4.2, python3Packages.mujoco-warp: init at 3.13.0, python3Packages.mjviser: init at 0.0.14, mujoco: install plugins
-Date: Wed, 16 Sep 2026 12:54:20 +0000
-Message-ID: <563696.rc4026224482@nixpkgs.nixlore.dev>
-In-Reply-To: <563696.rc4025782425@nixpkgs.nixlore.dev>
-References: <563696@nixpkgs.nixlore.dev> <563696.rc4025782425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] mimir-sleep: init at 2.0.0
+Date: Wed, 16 Sep 2026 12:57:36 +0000
+Message-ID: <563885.c5697806876@nixpkgs.nixlore.dev>
+In-Reply-To: <563885@nixpkgs.nixlore.dev>
+References: <563885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563696#discussion_r4026224482
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563885#issuecomment-5697806876
+X-GitHub-Login: FraioVeio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mu/mujoco/package.nix b/pkgs/by-name/mu/mujoco/package.nix
-> @@ -108,6 +108,29 @@ stdenv.mkDerivation (finalAttrs: {
->      ./mujoco-system-deps-dont-fetch.patch
->    ];
->  
-> +  postPatch = ''
-
-I let you force-push?
+@NixOS/nixpkgs-merge-bot merge
