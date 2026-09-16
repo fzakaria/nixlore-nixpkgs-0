@@ -1,55 +1,35 @@
-From: "Vonfry" <dev@vonfry.name>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] fcitx5: 5.1.21 -> 5.1.22
-Date: Wed, 16 Sep 2026 23:00:20 +0000
-Message-ID: <564045.patch.a913cedba13e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] gremlin-console: 3.8.1 -> 3.8.2
+Date: Wed, 16 Sep 2026 23:00:21 +0000
+Message-ID: <564045.patch.fad3f00b01d1@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/a913cedba13e1915dea532b067f041e679fd9efd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/fad3f00b01d14bcc9655f99e7a7dfc459f32c68f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/fcitx/fcitx5/compare/5.1.21...5.1.22
 ---
- pkgs/by-name/fc/fcitx5/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/gr/gremlin-console/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fc/fcitx5/package.nix b/pkgs/by-name/fc/fcitx5/package.nix
-index d2b0dd7b63e2..39d55091b4e2 100644
---- a/pkgs/by-name/fc/fcitx5/package.nix
-+++ b/pkgs/by-name/fc/fcitx5/package.nix
-@@ -35,6 +35,7 @@
-   libxkbfile,
-   nixosTests,
-   gettext,
-+  librsvg,
- }:
- let
-   enDictVer = "20121020";
-@@ -45,13 +46,13 @@ let
+diff --git a/pkgs/by-name/gr/gremlin-console/package.nix b/pkgs/by-name/gr/gremlin-console/package.nix
+index 58e8c058de91..91b308f3c063 100644
+--- a/pkgs/by-name/gr/gremlin-console/package.nix
++++ b/pkgs/by-name/gr/gremlin-console/package.nix
+@@ -10,10 +10,10 @@ let
  in
- stdenv.mkDerivation rec {
-   pname = "fcitx5";
--  version = "5.1.21";
-+  version = "5.1.22";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
-     repo = pname;
-     rev = version;
--    hash = "sha256-IR5mKOsVJ/GPL2czdztLVXGJTNk1JXnWpzmqC/UIwuw=";
-+    hash = "sha256-t0Xn15su7nij9ll7EbQeIC75ScSwCoPOgPtTbuP4xN8=";
-     fetchSubmodules = true;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "gremlin-console";
+-  version = "3.8.1";
++  version = "3.8.2";
+   src = fetchzip {
+     url = "https://downloads.apache.org/tinkerpop/${finalAttrs.version}/apache-tinkerpop-gremlin-console-${finalAttrs.version}-bin.zip";
+-    sha256 = "sha256-43coWvunyzOrFKzkUx5hUHiiXynkaCiV1WVkJvIgwd0=";
++    sha256 = "sha256-U2sorMLLFcYV9dRX64uHR+eUu92ZmxhYgOK4CBsL5YE=";
    };
  
-@@ -94,6 +95,7 @@ stdenv.mkDerivation rec {
-     xcb-imdkit
-     xkeyboard_config
-     libxkbfile
-+    librsvg
-   ];
- 
-   cmakeFlags = lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+   nativeBuildInputs = [ makeWrapper ];
