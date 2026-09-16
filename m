@@ -1,19 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "stefanboca" <stefanboca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qwen-code: 0.16.0 -> 0.23.4
-Date: Wed, 16 Sep 2026 02:21:56 +0000
-Message-ID: <563550.r5217816906@nixpkgs.nixlore.dev>
-In-Reply-To: <563550@nixpkgs.nixlore.dev>
-References: <563550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
+Date: Wed, 16 Sep 2026 02:25:21 +0000
+Message-ID: <563555.r5217759914@nixpkgs.nixlore.dev>
+In-Reply-To: <563555@nixpkgs.nixlore.dev>
+References: <563555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563550#pullrequestreview-5217816906
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563555#pullrequestreview-5217759914
+X-GitHub-Login: stefanboca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @stefanboca (45266795) following the successful run of `nixpkgs-review` ([Logs](https://github.com/stefanboca/nixpkgs-review-gha/actions/runs/35046760637/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Changes requested.
