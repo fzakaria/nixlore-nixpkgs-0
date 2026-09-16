@@ -1,27 +1,18 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.efficient-apriori: init at 2.0.6
-Date: Wed, 16 Sep 2026 10:56:04 +0000
-Message-ID: <563786.rc4025217396@nixpkgs.nixlore.dev>
-In-Reply-To: <563786.patch.649cf125b850@nixpkgs.nixlore.dev>
-References: <563786@nixpkgs.nixlore.dev> <563786.patch.649cf125b850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libimobiledevice: drop unused libgcrypt dependency, modernize
+Date: Wed, 16 Sep 2026 10:56:12 +0000
+Message-ID: <563848.r5221738789@nixpkgs.nixlore.dev>
+In-Reply-To: <563848@nixpkgs.nixlore.dev>
+References: <563848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563786#discussion_r4025217396
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563848#pullrequestreview-5221738789
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/efficient-apriori/default.nix b/pkgs/development/python-modules/efficient-apriori/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  pythonImportsCheck = [
-> +    "efficient_apriori"
-> +  ];
-> +
-> +  meta = {
-> +    description = "An efficient Python implementation of the Apriori algorithm";
-> +    homepage = "https://github.com/tommyod/Efficient-Apriori";
-
-Add link to change log of current version
+The PR's base branch is set to `master`, and this PR causes 527 rebuilds.
+Please consider whether this PR causes a mass rebuild according to [our conventions](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions).
+If it does cause a mass rebuild, please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+If it does not cause a mass rebuild, this message can be ignored.
