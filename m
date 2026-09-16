@@ -1,15 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpu-screen-recorder-notification: 1.3.4 -> 1.3.6
-Date: Wed, 16 Sep 2026 13:16:58 +0000
-Message-ID: <563781.c5698091686@nixpkgs.nixlore.dev>
-In-Reply-To: <563781@nixpkgs.nixlore.dev>
-References: <563781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trash-cli: 0.24.5.26 -> 0.26.9.14
+Date: Wed, 16 Sep 2026 13:17:13 +0000
+Message-ID: <563844.merged.1789564633@nixpkgs.nixlore.dev>
+In-Reply-To: <563844@nixpkgs.nixlore.dev>
+References: <563844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563781#issuecomment-5698091686
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563844
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b55672ac8035ec285cca735c93ee470f0fdcf01d.
