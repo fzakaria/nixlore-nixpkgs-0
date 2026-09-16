@@ -1,44 +1,30 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nest-cli: 12.0.0 -> 12.0.3
-Date: Wed, 16 Sep 2026 18:58:48 +0000
-Message-ID: <563987.c5702940223@nixpkgs.nixlore.dev>
-In-Reply-To: <563987@nixpkgs.nixlore.dev>
-References: <563987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tusd: 2.10.0 -> 2.10.1
+Date: Wed, 16 Sep 2026 19:00:15 +0000
+Message-ID: <563990.c5702959390@nixpkgs.nixlore.dev>
+In-Reply-To: <563990@nixpkgs.nixlore.dev>
+References: <563990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563987#issuecomment-5702940223
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563990#issuecomment-5702959390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@Acconut wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Acconut is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Acconut is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 563987`
-Commit: [`920679a2f1f89c11ad17e59751b44008a46cc6ac`](https://github.com/NixOS/nixpkgs/commit/920679a2f1f89c11ad17e59751b44008a46cc6ac) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/920679a2f1f89c11ad17e59751b44008a46cc6ac..pull/563987/head))
-Merge: [`e7428aa82a6e60b4f950b3f11796d367c8ddbeca`](https://github.com/NixOS/nixpkgs/commit/e7428aa82a6e60b4f950b3f11796d367c8ddbeca)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/35137165627/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nest-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- nest-cli
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- nest-cli
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
