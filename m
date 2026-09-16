@@ -1,45 +1,34 @@
-From: "coolcuber" <rpgeorg@clemson.edu>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gambit-unstable: unstable-2023-12-04 -> 4.9.8-unstable-2026-08-15
-Date: Wed, 16 Sep 2026 23:00:42 +0000
-Message-ID: <564045.patch.97970e5e04e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] tree-sitter-grammars.tree-sitter-cuda: 0.21.1 -> 0.21.2
+Date: Wed, 16 Sep 2026 23:00:43 +0000
+Message-ID: <564045.patch.e7b7398504b9@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/97970e5e04e7b2631a7593645979ad4c64656343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/e7b7398504b9aff0ee85efd166460826fefb3ed5
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gambit/unstable.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/gambit/unstable.nix b/pkgs/development/compilers/gambit/unstable.nix
-index e1cfebb14700..01a072bc0c99 100644
---- a/pkgs/development/compilers/gambit/unstable.nix
-+++ b/pkgs/development/compilers/gambit/unstable.nix
-@@ -5,16 +5,16 @@
- }:
- 
- callPackage ./build.nix rec {
--  version = "unstable-2023-12-04";
--  git-version = "4.9.5-84-g6b19d0c9";
--  stampYmd = 20231204;
--  stampHms = 204859;
--  rev = "6b19d0c9084341306bbb7d6895321090a82988a0";
-+  version = "4.9.8-unstable-2026-08-15";
-+  git-version = "v4.9.8-3-g2c1accee";
-+  stampYmd = 20260815;
-+  stampHms = 191450;
-+  rev = "2c1acceed6ccf1895d9aaf9b03c7a836ce2cc59d";
-   src = fetchFromGitHub {
-     owner = "gambit";
-     repo = "gambit";
-     inherit rev;
--    sha256 = "0njcz9krak8nfyk3x6bc6m1rixzsjc1fyzhbz2g3aq5v8kz9mkl5";
-+    hash = "sha256-VYt7eH4c3CA66a3InF2EJ9vzkeJMpvN4WZjNW4tQlAM=";
+diff --git a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+index 238644870d58..58647316ca75 100644
+--- a/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
++++ b/pkgs/by-name/tr/tree-sitter/grammars/grammar-sources.nix
+@@ -407,9 +407,9 @@
    };
-   gambit-params = gambit-support.unstable-params;
- }
+ 
+   cuda = {
+-    version = "0.21.1";
++    version = "0.21.2";
+     url = "github:tree-sitter-grammars/tree-sitter-cuda";
+-    hash = "sha256-sX9AOe8dJJsRbzGq20qakWBnLiwYQ90mQspAuYxQzoQ=";
++    hash = "sha256-QGNCld6J0eTPDv+VjjtGuv5/6SCJx8iSMECQTN01V6Q=";
+     meta = {
+       license = lib.licenses.mit;
+     };
