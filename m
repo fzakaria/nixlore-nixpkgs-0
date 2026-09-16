@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "agustinmista" <agustinmista@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poke: 4.3 -> 5.0
-Date: Wed, 16 Sep 2026 10:34:20 +0000
-Message-ID: <554935.c5696071659@nixpkgs.nixlore.dev>
-In-Reply-To: <554935@nixpkgs.nixlore.dev>
-References: <554935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpi-imager: 2.0.10-1-proto1 -> 2.0.11.1
+Date: Wed, 16 Sep 2026 10:56:39 +0000
+Message-ID: <554865.r5221743829@nixpkgs.nixlore.dev>
+In-Reply-To: <554865@nixpkgs.nixlore.dev>
+References: <554865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554935#issuecomment-5696071659
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554865#pullrequestreview-5221743829
+X-GitHub-Login: agustinmista
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3329
+Reviewed-by: agustinmista <agustinmista@users.noreply.github.com>
