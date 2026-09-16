@@ -1,17 +1,15 @@
-From: "spiage" <spiage@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] omnissa-horizon-client: 2605 -> 2606
-Date: Wed, 16 Sep 2026 07:55:44 +0000
-Message-ID: <559544.c5694010070@nixpkgs.nixlore.dev>
-In-Reply-To: <559544@nixpkgs.nixlore.dev>
-References: <559544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Gnustep: drop toolchain closure
+Date: Wed, 16 Sep 2026 11:51:07 +0000
+Message-ID: <559551.merged.1789559467@nixpkgs.nixlore.dev>
+In-Reply-To: <559551@nixpkgs.nixlore.dev>
+References: <559551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559544#issuecomment-5694010070
-X-GitHub-Login: spiage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559551
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @spiage, thanks for the Report. Is this something that broke recently? I don't usually use sound, so I couldn't tell...
-
-Yes, it's a regression — 2603 worked fine, broke in 2606.
+Merged into master as 3e2b669b1329aac88381f3b13bbc39c1f6a129ba.
