@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] pgschema: 1.12.3 -> 1.12.4
-Date: Wed, 16 Sep 2026 14:56:38 +0000
-Message-ID: <563937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pgschema: 1.12.3 -> 1.12.4
+Date: Wed, 16 Sep 2026 14:56:39 +0000
+Message-ID: <563937.patch.2c116702b349@nixpkgs.nixlore.dev>
+In-Reply-To: <563937@nixpkgs.nixlore.dev>
+References: <563937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563937/commits/2c116702b34931df61075388ca37fe55d53d4f37
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #557105.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 7fc76fc492b0d93e7a8c6cc4c1dd383c846ab651)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563937
-base-commit: ef7ab92047f01b2f1c28a3aa46744e2325bfb162
+ pkgs/by-name/pg/pgschema/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
+index 066faae02adb..4ece50ce711a 100644
+--- a/pkgs/by-name/pg/pgschema/package.nix
++++ b/pkgs/by-name/pg/pgschema/package.nix
+@@ -10,14 +10,14 @@
+ 
+ buildGoModule (finalAttrs: {
+   pname = "pgschema";
+-  version = "1.12.3";
++  version = "1.12.4";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pgplex";
+     repo = "pgschema";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-zfG87Uc5bx14zhYnuT3CF+sW5EEQLBRRMyBe57FBHJ4=";
++    hash = "sha256-xURQHIkvEWaYko9RvEhYl1TPqc5ABx9WTMVKuWYGfwE=";
+   };
+ 
+   # Adapted from $src/nix/pgschema.nix
