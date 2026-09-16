@@ -1,19 +1,15 @@
-From: "terlar" <terlar@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {d2, tala}: init and add support for tala layout engine
-Date: Wed, 16 Sep 2026 08:10:05 +0000
-Message-ID: <532664.c5694224031@nixpkgs.nixlore.dev>
-In-Reply-To: <532664@nixpkgs.nixlore.dev>
-References: <532664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchYarnDeps: make registry URL configurable
+Date: Wed, 16 Sep 2026 09:22:01 +0000
+Message-ID: <532667.merged.1789550521@nixpkgs.nixlore.dev>
+In-Reply-To: <532667@nixpkgs.nixlore.dev>
+References: <532667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532664#issuecomment-5694224031
-X-GitHub-Login: terlar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/532667
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This won't be needed anymore, since the latest release is bundled with tala:
-https://github.com/d2lang/d2/releases#release-v0.9.0
-
-So better focus on getting the version bump merged:
-https://github.com/NixOS/nixpkgs/pull/563115
+Merged into master as 1dec9ab5456ac8fe6dd1ed57e1562e1855991c2f.
