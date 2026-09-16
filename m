@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/formats.nix JSON to YAML conversion seems unable to produce literal block scalar values
-Date: Wed, 26 Aug 2026 22:56:18 +0000
-Message-ID: <465776.c5432056952@nixpkgs.nixlore.dev>
-In-Reply-To: <465776@nixpkgs.nixlore.dev>
-References: <465776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-typescript: 0.95.12 -> 0.95.13
+Date: Wed, 16 Sep 2026 13:07:06 +0000
+Message-ID: <465811.r5223059614@nixpkgs.nixlore.dev>
+In-Reply-To: <465811@nixpkgs.nixlore.dev>
+References: <465811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/465776#issuecomment-5432056952
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/465811#pullrequestreview-5223059614
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are using a newer remarshal version for yaml_1_1, so maybe the yaml formatter can be adapted to your need now? 
+Approved.
 
-Fwiw: While I maintain remarshal, I do not maintain `pkgs.formats`.
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
