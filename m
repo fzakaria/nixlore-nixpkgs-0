@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] docker: 29.7.2 -> 29.8.0
-Date: Wed, 16 Sep 2026 11:04:27 +0000
-Message-ID: <561218.merged.1789556667@nixpkgs.nixlore.dev>
-In-Reply-To: <561218@nixpkgs.nixlore.dev>
-References: <561218@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_joplin-desktop_3.6.16_=E2=86=92_3.7.0+?=
+Date: Wed, 16 Sep 2026 11:41:01 +0000
+Message-ID: <561351.c5696844505@nixpkgs.nixlore.dev>
+In-Reply-To: <561351@nixpkgs.nixlore.dev>
+References: <561351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561218
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561351#issuecomment-5696844505
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 95fa5a681e84d67883c1cd25b9a6354bcd7cdc13.
+resolved via #562806
