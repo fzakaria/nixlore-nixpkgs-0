@@ -1,29 +1,61 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: add option to set shared directory cache policy
-Date: Wed, 16 Sep 2026 15:40:53 +0000
-Message-ID: <563922.rc4027898809@nixpkgs.nixlore.dev>
-In-Reply-To: <563922.patch.159ea64de640@nixpkgs.nixlore.dev>
-References: <563922@nixpkgs.nixlore.dev> <563922.patch.159ea64de640@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] {,ungoogled-}chromium,chromedriver: 153.0.8010.36 -> 153.0.8010.47
+Date: Wed, 16 Sep 2026 15:41:49 +0000
+Message-ID: <563874.r5224925236@nixpkgs.nixlore.dev>
+In-Reply-To: <563874@nixpkgs.nixlore.dev>
+References: <563874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922#discussion_r4027898809
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563874#pullrequestreview-5224925236
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-> @@ -1157,10 +1174,21 @@ in
-> [...]
-> -      `useBootLoader` useless. You might want to disable one of those options.
-> -    '';
-> +    warnings =
-> +      lib.optionals (!useVirtiofs) (
-> +        lib.filter (s: s != "") (
-> +          lib.mapAttrsToList (
-> +            tag: share:
-> +            lib.optionalString (share.cache != "always") ''
+Approved.
 
-TIL that it's pretty awkward to write a warning like this, as it involves hardcoding the default value, and wouldn't detect situations where people explicitly set `cache = "always";`.
+~~~shellSession
+$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix
+/nix/store/siapx7si52y2x82s8bql9jdj81rhw7rc-vm-test-run-chromium-stable
+/nix/store/rrl1wdik3s76bh69zn9d7bbcbhykl79f-vm-test-run-chromium-ungoogled
+~~~
 
-Would it be possible to look at `options` instead of `config` and actually check if the current value is a default or not?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563874`
+Commit: `c2d641dd31e9fbe3b4d23a7fdadcf1646f92c2ff`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- decktape
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- repath-studio
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- ungoogled-chromium
+- vhs
+- vscode-extensions.yzane.markdown-pdf
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
