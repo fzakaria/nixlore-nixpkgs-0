@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torchrunx: init at 0.4.0, python3Packages.rsl-rl-lib: init at 5.4.2, python3Packages.mujoco-warp: init at 3.13.0, python3Packages.mjviser: init at 0.0.14, mujoco: install plugins
-Date: Wed, 16 Sep 2026 08:18:40 +0000
-Message-ID: <563696.c5694344164@nixpkgs.nixlore.dev>
-In-Reply-To: <563696@nixpkgs.nixlore.dev>
-References: <563696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-analyse: drop package
+Date: Wed, 16 Sep 2026 08:19:06 +0000
+Message-ID: <563810.c5694349137@nixpkgs.nixlore.dev>
+In-Reply-To: <563810@nixpkgs.nixlore.dev>
+References: <563810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563696#issuecomment-5694344164
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563810#issuecomment-5694349137
+X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,49 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 563696`
-Commit: `bd02f66823e0ed8bb4e4aa7ebefbe983309e717b`
+Command: `nixpkgs-review pr 563810`
+Commit: `5f330bf30598f3aa8ff8d5d52fce2f11f2aab20f`
 
 ---
 ### `x86_64-linux`
 
-  ❌ 2 packages failed to build:
+  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
 
-- python314Packages.mjviser
-- python313Packages.mjviser
-
-  ✅ 6 packages built:
-
-- python314Packages.torchrunx
-- python313Packages.torchrunx
-- python314Packages.rsl-rl-lib
-- python313Packages.rsl-rl-lib
-- python314Packages.mujoco-warp
-- python313Packages.mujoco-warp
-
----
-### `aarch64-linux`
-
-  ❌ 2 packages failed to build:
-
-- python314Packages.mjviser
-- python313Packages.mjviser
-
-  ✅ 6 packages built:
-
-- python314Packages.rsl-rl-lib
-- python314Packages.torchrunx
-- python313Packages.rsl-rl-lib
-- python313Packages.torchrunx
-- python314Packages.mujoco-warp
-- python313Packages.mujoco-warp
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python314Packages.rsl-rl-lib
-- python314Packages.torchrunx
-- python313Packages.rsl-rl-lib
-- python313Packages.torchrunx
+- elmPackages.elm-analyse
