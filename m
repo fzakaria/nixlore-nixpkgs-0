@@ -1,34 +1,24 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdate: fix build on darwin
-Date: Wed, 16 Sep 2026 14:53:45 +0000
-Message-ID: <563936.patch.acbac2a7bd2b@nixpkgs.nixlore.dev>
-In-Reply-To: <563936@nixpkgs.nixlore.dev>
-References: <563936@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] pgschema: 1.12.3 -> 1.12.4
+Date: Wed, 16 Sep 2026 14:56:38 +0000
+Message-ID: <563937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563936/commits/acbac2a7bd2bfbf854d1a0b43c41174a9f9cd3f0
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563937
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hd/hdate/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #557105.
 
-diff --git a/pkgs/by-name/hd/hdate/package.nix b/pkgs/by-name/hd/hdate/package.nix
-index f54a9f2951e6..f2d6a23ecddd 100644
---- a/pkgs/by-name/hd/hdate/package.nix
-+++ b/pkgs/by-name/hd/hdate/package.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation (finalAttrs: {
-     url = "https://sourceforge.net/projects/libhdate/files/libhdate/libhdate-${finalAttrs.version}/libhdate-${finalAttrs.version}.tar.bz2";
-     sha256 = "3c930a8deb57c01896dc37f0d7804e5a330ee8e88c4ff610b71f9d2b02c17762";
-   };
-+
-+  configureFlags = lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--disable-hcal"
-+  ];
-+
-   meta = {
-     description = "Hebrew calendar and solar astronomical times library and utilities";
-     homepage = "https://sourceforge.net/projects/libhdate/";
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563937
+base-commit: ef7ab92047f01b2f1c28a3aa46744e2325bfb162
