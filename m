@@ -1,39 +1,27 @@
-From: "Carl Richard Theodor Schneider" <dev.github@crtified.me>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rlottie: 0.2-unstable-2026-09-01 -> 0.2-unstable-2026-09-11
-Date: Wed, 16 Sep 2026 16:29:43 +0000
-Message-ID: <563957.patch.f68cde7e9495@nixpkgs.nixlore.dev>
-In-Reply-To: <563957@nixpkgs.nixlore.dev>
-References: <563957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.efficient-apriori: init at 2.0.6
+Date: Wed, 16 Sep 2026 16:30:07 +0000
+Message-ID: <563786.rc4028352123@nixpkgs.nixlore.dev>
+In-Reply-To: <563786.rc4025213196@nixpkgs.nixlore.dev>
+References: <563786@nixpkgs.nixlore.dev> <563786.rc4025213196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563957/commits/f68cde7e9495dd92b4cde2d6b5d1e0a3ab46ec85
-X-GitHub-Login: CRTified
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563786#discussion_r4028352123
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rl/rlottie/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/efficient-apriori/default.nix b/pkgs/development/python-modules/efficient-apriori/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +
+> +  build-system = [
+> +    setuptools
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "efficient_apriori"
+> +  ];
 
-diff --git a/pkgs/by-name/rl/rlottie/package.nix b/pkgs/by-name/rl/rlottie/package.nix
-index ee883a52fc86..fb0031f3a7a2 100644
---- a/pkgs/by-name/rl/rlottie/package.nix
-+++ b/pkgs/by-name/rl/rlottie/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation {
-   pname = "rlottie";
--  version = "0.2-unstable-2026-09-01";
-+  version = "0.2-unstable-2026-09-11";
- 
-   src = fetchFromGitHub {
-     owner = "Samsung";
-     repo = "rlottie";
--    rev = "25648aef19187b3f87f4d9420b8d761453ad4630";
--    hash = "sha256-sLjunpnQh1HCy5VLB8EpCTaGuBRPGCLhDovTzAAjAK0=";
-+    rev = "683bbaa39dd0d366cf6b4bc300b4dfbee677ea6b";
-+    hash = "sha256-4XP/bqMWgJW/XbR0rb8N3U5YMpXhwaQ6oQG9+7Jw5bs=";
-   };
- 
-   nativeBuildInputs = [
+Oh, right. I need to brush up my knowledge about when it's needed and when it's redundant :)
