@@ -1,15 +1,17 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SIPp through 3.7.7 Buffer Overflow via Oversized SIP Header Content
-Date: Wed, 16 Sep 2026 17:59:26 +0000
-Message-ID: <563488.c5702123850@nixpkgs.nixlore.dev>
-In-Reply-To: <563488@nixpkgs.nixlore.dev>
-References: <563488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libcap: enable structuredAttrs, modernize
+Date: Wed, 16 Sep 2026 18:16:39 +0000
+Message-ID: <563383.r5226587794@nixpkgs.nixlore.dev>
+In-Reply-To: <563383@nixpkgs.nixlore.dev>
+References: <563383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563488#issuecomment-5702123850
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563383#pullrequestreview-5226587794
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/563981
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
