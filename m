@@ -1,17 +1,25 @@
-From: "stefanboca" <stefanboca@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ida-domain: 0.5.0 -> 0.5.1, python3Packages.ida-hcli: 0.18.5 -> 0.21.0
-Date: Wed, 16 Sep 2026 05:09:55 +0000
-Message-ID: <560048.r5218720455@nixpkgs.nixlore.dev>
-In-Reply-To: <560048@nixpkgs.nixlore.dev>
-References: <560048@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pprof: 0-unstable-2026-03-02 -> 0-unstable-2026-09-03
+Date: Wed, 16 Sep 2026 07:38:39 +0000
+Message-ID: <559856.rc4023598815@nixpkgs.nixlore.dev>
+In-Reply-To: <559856.rc4022542658@nixpkgs.nixlore.dev>
+References: <559856@nixpkgs.nixlore.dev> <559856.rc4022542658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560048#pullrequestreview-5218720455
-X-GitHub-Login: stefanboca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559856#discussion_r4023598815
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pp/pprof/package.nix b/pkgs/by-name/pp/pprof/package.nix
+> @@ -51,6 +51,9 @@ buildGoModule {
+>        This is not an official Google product.
+>      '';
+>      mainProgram = "pprof";
+> -    maintainers = with lib.maintainers; [ hzeller ];
+> +    maintainers = with lib.maintainers; [
+> +      hzeller
+> +      lromor
 
-Reviewed-by: stefanboca <stefanboca@users.noreply.github.com>
+Yes! All good from my side!
