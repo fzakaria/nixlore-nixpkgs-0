@@ -1,24 +1,27 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-26.05] gdk-pixbuf: 2.44.7 -> 2.44.8
-Date: Wed, 16 Sep 2026 21:46:38 +0000
-Message-ID: <563875.r5228684774@nixpkgs.nixlore.dev>
-In-Reply-To: <563875@nixpkgs.nixlore.dev>
-References: <563875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: add setting
+Date: Wed, 16 Sep 2026 21:47:41 +0000
+Message-ID: <563995.rc4031085161@nixpkgs.nixlore.dev>
+In-Reply-To: <563995.patch.eb1f0cfbf9d6@nixpkgs.nixlore.dev>
+References: <563995@nixpkgs.nixlore.dev> <563995.patch.eb1f0cfbf9d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563875#pullrequestreview-5228684774
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563995#discussion_r4031085161
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/display-managers/noctalia-greeter.nix b/nixos/modules/services/display-managers/noctalia-greeter.nix
+> @@ -85,43 +99,64 @@ in
+> [...]
+> -    mkIf cfg.enable {
+> -      assertions = [
+> -        {
+> -          assertion = (config.users.users.${user} or { }) != { };
+> -          message = "noctalia-greeter: user ${user} does not exist. Please create it before referencing it.";
+> -        }
+> -      ];
+> +    mkMerge [
 
-- Change should be acceptable for the release
-- After rebasing on the merge base between `release-26.05` and `staging-26.05` (ea9dd423745ee1c6babe19d64cd5d97da1003fe4 at the time of writing) on `x86_64-linux`:
-  - Verified that all of `gdk-pixbuf{,.passthru.tests}` build
-  - Verified basic functionality of the `gdk-pixbuf-thumbnailer` binary
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Why `mkMerge`? You can just put the `mkIf (cfg.passwordless-sync-users != [ ])` inside of the `mkIf cfg.enable`, no?
