@@ -1,16 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/qemu-vm: build an ESP-only image with useBootLoader + systemd-boot
-Date: Wed, 16 Sep 2026 07:12:12 +0000
-Message-ID: <560887.c5693500919@nixpkgs.nixlore.dev>
-In-Reply-To: <560887@nixpkgs.nixlore.dev>
-References: <560887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_23.lldb: update gnu-install-dirs.patch to fix build
+Date: Wed, 16 Sep 2026 08:21:13 +0000
+Message-ID: <560655.r5220266740@nixpkgs.nixlore.dev>
+In-Reply-To: <560655@nixpkgs.nixlore.dev>
+References: <560655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560887#issuecomment-5693500919
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560655#pullrequestreview-5220266740
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/eval/1829207?compare=1829163
-(in progress; will need to look at new+removed jobs, too)
+Approved.
+
+Fixes the build for me :)
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
