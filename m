@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "mulatta" <mulatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.torchrunx: init at 0.4.0, python3Packages.rsl-rl-lib: init at 5.4.2, python3Packages.mujoco-warp: init at 3.13.0, python3Packages.mjviser: init at 0.0.14, mujoco: install plugins
-Date: Wed, 16 Sep 2026 12:12:50 +0000
-Message-ID: <563696.reopened.1789560770@nixpkgs.nixlore.dev>
-In-Reply-To: <563696@nixpkgs.nixlore.dev>
-References: <563696@nixpkgs.nixlore.dev>
+Subject: Re: Nextflow: Incorrect default permissions in the nextflow auth login command
+Date: Wed, 16 Sep 2026 12:13:06 +0000
+Message-ID: <563872.c5697219670@nixpkgs.nixlore.dev>
+In-Reply-To: <563872@nixpkgs.nixlore.dev>
+References: <563872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563696
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563872#issuecomment-5697219670
+X-GitHub-Login: mulatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Agree. I'm testing 25.10.6 build and login regressions.
