@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ramblurr" <Ramblurr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libcs50: 11.0.3 -> 11.0.4
-Date: Wed, 16 Sep 2026 11:21:20 +0000
-Message-ID: <563681.c5696621021@nixpkgs.nixlore.dev>
-In-Reply-To: <563681@nixpkgs.nixlore.dev>
-References: <563681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/davis: fix Doctrine unix-socket DSN parameter name
+Date: Wed, 16 Sep 2026 11:21:30 +0000
+Message-ID: <563787.r5221963106@nixpkgs.nixlore.dev>
+In-Reply-To: <563787@nixpkgs.nixlore.dev>
+References: <563787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563681#issuecomment-5696621021
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563787#pullrequestreview-5221963106
+X-GitHub-Login: Ramblurr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 wants to merge this PR.
+Changes requested.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
+Good catch! Thanks for the fix. 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+The test passes with both `socket` and `unix_socket`, so it doesn’t actually catch the regression.
+
+Doctrine ignores the unrecognized `socket` parameter. The connection still works here because `localhost` selects PHP’s default Unix socket, which matches MySQL’s socket path. Using  `unix_socket` explicitly selects the intended socket instead of relying on that default.
+
+Please make the test an actual regression test and update the comments.. or just remove them. Those are redundant AI generated comments that are really not necessary in my opinion, especially when they're false.
