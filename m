@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
-Date: Wed, 16 Sep 2026 02:29:49 +0000
-Message-ID: <563555.c5691122277@nixpkgs.nixlore.dev>
-In-Reply-To: <563555@nixpkgs.nixlore.dev>
-References: <563555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustical: 0.16.1 -> 0.16.2
+Date: Wed, 16 Sep 2026 02:32:26 +0000
+Message-ID: <563302.c5691145211@nixpkgs.nixlore.dev>
+In-Reply-To: <563302@nixpkgs.nixlore.dev>
+References: <563302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563555#issuecomment-5691122277
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563302#issuecomment-5691145211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+@poperigby wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: poperigby is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: poperigby is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 563555`
-Commit: [`4084f6ec691213e644366cbc7ace2734fca36bab`](https://github.com/NixOS/nixpkgs/commit/4084f6ec691213e644366cbc7ace2734fca36bab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4084f6ec691213e644366cbc7ace2734fca36bab..pull/563555/head))
-Merge: [`7867dc49e5228256f911081f0e34f56ee1f414bb`](https://github.com/NixOS/nixpkgs/commit/7867dc49e5228256f911081f0e34f56ee1f414bb)
-
-Triggered by @stefanboca (45266795)
-Logs: https://github.com/stefanboca/nixpkgs-review-gha/actions/runs/35047950815/attempts/1
-
----
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- python313Packages.buildstream-plugins-community
-:white_check_mark: 1 package built:
-
-- python314Packages.buildstream-plugins-community
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- python313Packages.buildstream-plugins-community
-:white_check_mark: 1 package built:
-
-- python314Packages.buildstream-plugins-community
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
