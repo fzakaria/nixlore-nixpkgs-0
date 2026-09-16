@@ -1,58 +1,57 @@
-From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
+From: "lucaszhuang1210" <lucaszhuang1210@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vouch Proxy: Unbounded Multipart Cookie Allocation DoS
-Date: Wed, 16 Sep 2026 08:50:07 +0000
-Message-ID: <563819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zeroclaw: include zerocode terminal interface
+Date: Wed, 16 Sep 2026 08:50:23 +0000
+Message-ID: <563820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563819
-X-GitHub-Login: nixpkgs-security-tracker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563820
+X-GitHub-Login: lucaszhuang1210
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2595)
+The `zeroclaw` package currently builds the root Cargo package but omits the separate `zerocode` workspace member, so users do not get the upstream terminal interface.
 
-## [CVE-2026-55149](https://nvd.nist.gov/vuln/detail/CVE-2026-55149)
+Build and test both workspace members and install their executables together. Keeping `zerocode` beside `zeroclaw` also preserves the TUI's sibling-executable lookup when it starts an ephemeral daemon. Add `which` for the TUI's clipboard-tool discovery, including its unit test. The existing daemon features, web dashboard build, and default version check for `zeroclaw` are preserved.
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
-- CVSS version (CVSS): 3.1
-- Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): None (N)
-- Scope (S): Unchanged (U)
-- Confidentiality (C): None (N)
-- Integrity (I): None (N)
-- Availability (A): High (H)
-- Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): None (N)
-- Modified Confidentiality (MC): None (N)
-- Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): None (N)
-- Modified Availability (MA): High (H)
+Upstream references for the packaged version:
 
-**Vouch Proxy: Unbounded Multipart Cookie Allocation DoS**
-Vouch Proxy is an SSO and OAuth/OIDC login solution for Nginx using the auth_request module. Prior to 0.48.0, Cookie in pkg/cookie/cookie.go parses the total part count from an attacker-controlled multipart cookie name and passes the value to make([]string, numParts) without checking that the value is positive or reasonably bounded. Requests to /validate and /_external-auth-:id reach JWTCacheHandler in pkg/jwtmanager/jwtcache.go, FindJWT in pkg/jwtmanager/jwtmanager.go, and the vulnerable cookie reassembly before JWT validation, so no account or valid session is required. A cookie name such as VouchCookie_1of10000000000 causes an attempted slice allocation of roughly 160 GB and a fatal Go runtime out-of-memory condition, allowing one request to crash the authentication proxy and repeated requests to sustain unavailability. This vulnerability is fixed in 0.48.0.
+- [zerocode workspace package](https://github.com/zeroclaw-labs/zeroclaw/blob/v0.8.3/apps/zerocode/Cargo.toml)
+- [Sibling daemon lookup](https://github.com/zeroclaw-labs/zeroclaw/blob/v0.8.3/apps/zerocode/src/main.rs#L407-L417)
+- [Clipboard tool discovery](https://github.com/zeroclaw-labs/zeroclaw/blob/v0.8.3/apps/zerocode/src/clipboard.rs#L117-L127)
 
-### References
+## Validation
 
-- [https://github.com/vouch/vouch-proxy/security/advisories/GHSA-qqff-5854-px68](https://github.com/vouch/vouch-proxy/security/advisories/GHSA-qqff-5854-px68) (`x_refsource_CONFIRM`)
-- [https://github.com/vouch/vouch-proxy/commit/fa18ce30ba50a4863a436acad044c22965329c4f](https://github.com/vouch/vouch-proxy/commit/fa18ce30ba50a4863a436acad044c22965329c4f) (`x_refsource_MISC`)
-- [https://github.com/vouch/vouch-proxy/releases/tag/v0.48.0](https://github.com/vouch/vouch-proxy/releases/tag/v0.48.0) (`x_refsource_MISC`)
+- `nix-build -A zeroclaw --no-out-link`: passed on x86_64-linux with the Nix daemon configured with `sandbox = true` and `sandbox-fallback = false`. All selected Cargo test suites passed (1,612 tests passed, including 510 zerocode tests); existing skips and ignored tests are unchanged.
+- The installation-time `versionCheckHook` check passed for `zeroclaw`, using the default target from `meta.mainProgram`. The built `zerocode` executable was checked separately with `--version` and reported `0.8.3`.
+- `nixfmt --check pkgs/by-name/ze/zeroclaw/package.nix` and `git diff --check`: passed.
+- `zeroclaw --help` and `zerocode --help`: passed on revision `5ba3eedce` using `makeBinaryWrapper`; not rerun after the subsequent version-check-only changes.
+- A local Python PTY smoke check used a fresh temporary config with no agents or provider credentials and a loopback gateway on an automatically assigned port. It observed zerocode starting the sibling zeroclaw executable, connecting over the private daemon socket, and rendering the Config UI. The ephemeral daemon exited after the TUI disconnected. This test passed on revision `5ba3eedce` using `makeBinaryWrapper`; it was not rerun after the subsequent version-check-only changes.
 
-### Affected packages
+Other architectures, the ACP bridge protocol, and `nixpkgs-review` were not tested.
 
-- `vouch-proxy` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+vouch-proxy+in%3Atitle+-%3E+in%3Atitle))
-  - 0.45.1@nixos-26.05
-  - 0.48.0@nixos-unstable
-Affected package maintainers: cc @leona-ya, @erictapen
+## Things done
 
-# Next steps
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] NixOS tests.
+  - [ ] Package tests at `passthru.tests`.
+  - [ ] Tests in `lib/tests` or `pkgs/test` for functions and core functionality.
+- [ ] Ran `nixpkgs-review` on this PR.
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits CONTRIBUTING.md, pkgs/README.md, maintainers/README.md and other READMEs.
+- [x] Follows the automation/AI policy.
 
-- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
-- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+AI assistance disclosure: OpenAI Codex (GPT-6) assisted with the patch, investigation, validation script, and this PR description. The submitting contributor reviewed and approved the final patch, validation, and description before submission.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/563819
+GitHub: https://github.com/NixOS/nixpkgs/pull/563820
+base-commit: af6d987d93434a4db3c1157de372ec74cd2839be
