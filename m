@@ -1,141 +1,69 @@
-From: "Valentin Gagarin" <valentin.gagarin@tweag.io>
+From: "Fridolin42" <Fridolin42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/qemu-vm: add option to set shared directory cache policy
-Date: Wed, 16 Sep 2026 14:23:18 +0000
-Message-ID: <563922.patch.159ea64de640@nixpkgs.nixlore.dev>
-In-Reply-To: <563922@nixpkgs.nixlore.dev>
-References: <563922@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_jetbrains.webstorm_2026.2.0.1_=E2=86=92_2026.2.?= =?utf-8?q?2?=
+Date: Wed, 16 Sep 2026 14:24:53 +0000
+Message-ID: <563923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922/commits/159ea64de6409c3ad9032c8854775383a207e396
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563923
+X-GitHub-Login: Fridolin42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also sets the caching default to "auto", since this is probably what we want.
----
- nixos/modules/virtualisation/qemu-vm.nix   | 20 +++++++-
- nixos/tests/all-tests.nix                  |  1 +
- nixos/tests/qemu-vm-shared-directories.nix | 56 ++++++++++++++++++++++
- 3 files changed, 76 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/qemu-vm-shared-directories.nix
+### Nixpkgs version
 
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index 3afe34f0a2a7..8446861a4ea4 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -337,7 +337,7 @@ let
-             ${if share.writable then "--writeback" else "--readonly"} \
-             --sandbox=none \
-             --seccomp=none \
--            --cache=always \
-+            --cache=${share.cache} \
-             --no-announce-submounts \
-             --translate-uid=host:65534:0:1 \
-             --translate-gid=host:65534:0:1 \
-@@ -585,6 +585,23 @@ in
-           options.writable = lib.mkEnableOption "" // {
-             description = "Whether the directory is writable on the host and guest.";
-           };
-+          options.cache = mkOption {
-+            type = types.enum [
-+              "auto"
-+              "always"
-+              "metadata"
-+              "never"
-+            ];
-+            default = "auto";
-+            description = ''
-+              Cache policy for the virtiofs daemon.
-+
-+              For details refer to the [virtiofsd documentation](https://virtio-fs.gitlab.io/virtiofsd/doc/virtiofsd/passthrough/enum.CachePolicy.html).
-+
-+              Effective on Linux hosts only.
-+              Ignored when using VirtFS (9P) (the default on non-Linux hosts).
-+            '';
-+          };
-         }
-       );
-       default = { };
-@@ -1227,6 +1244,7 @@ in
-         # Always mount this to /nix/.ro-store because we never want to actually
-         # write to the host Nix Store.
-         target = "/nix/.ro-store";
-+        cache = mkIf useVirtiofs "always";
-       };
-       xchg = {
-         source = ''"$TMPDIR"/xchg'';
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7935904ddb11..15131bd4513e 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -1578,6 +1578,7 @@ in
-   qemu-firmware = runTestOn [ "x86_64-linux" ] ./qemu-firmware.nix;
-   qemu-vm-external-disk-image = runTest ./qemu-vm-external-disk-image.nix;
-   qemu-vm-restrictnetwork = handleTest ./qemu-vm-restrictnetwork.nix { };
-+  qemu-vm-shared-directories = runTest ./qemu-vm-shared-directories.nix;
-   qemu-vm-store = runTest ./qemu-vm-store.nix;
-   qemu-vm-volatile-root = runTest ./qemu-vm-volatile-root.nix;
-   qgis = handleTest ./qgis.nix { package = pkgs.qgis; };
-diff --git a/nixos/tests/qemu-vm-shared-directories.nix b/nixos/tests/qemu-vm-shared-directories.nix
-new file mode 100644
-index 000000000000..e4286f3d95bb
---- /dev/null
-+++ b/nixos/tests/qemu-vm-shared-directories.nix
-@@ -0,0 +1,56 @@
-+{
-+  config,
-+  lib,
-+  ...
-+}:
-+{
-+  name = "qemu-vm-shared-directories";
-+
-+  meta.maintainers = with lib.maintainers; [
-+    fricklerhandwerk
-+  ];
-+
-+  meta.platforms = lib.platforms.linux;
-+
-+  nodes = lib.listToAttrs (
-+    map
-+      (policy: {
-+        name = policy;
-+        value.virtualisation.sharedDirectories.test = {
-+          source = "/tmp/${policy}";
-+          target = "/mnt/test";
-+          cache = policy;
-+          writable = true;
-+        };
-+      })
-+      [
-+        "never"
-+        "metadata"
-+        "auto"
-+        "always"
-+      ]
-+  );
-+
-+  testScript = ''
-+    import os
-+
-+    for policy in ${with builtins; toJSON (attrNames config.nodes)}:
-+        os.makedirs(f"/tmp/{policy}", exist_ok=True)
-+        with open(f"/tmp/{policy}/hello.txt", "w") as f:
-+            f.write("before")
-+
-+    start_all()
-+
-+    for machine, policy in [${
-+      lib.concatMapStringsSep ", " (p: ''(${p}, "${p}")'') (builtins.attrNames config.nodes)
-+    }]:
-+        with subtest(f"cache={policy} propagates host file changes to the guest as expected"):
-+            machine.succeed("grep before /mnt/test/hello.txt")
-+            with open(f"/tmp/{policy}/hello.txt", "w") as f:
-+                f.write("after")
-+            if policy == "always":
-+                always.succeed("grep before /mnt/test/hello.txt")
-+            else:
-+                machine.succeed("grep after /mnt/test/hello.txt")
-+  '';
-+}
+- Unstable (26.11)
+
+### Package name
+
+jetbrains.webstorm
+
+### Upstream version
+
+2026.2.2
+
+### Nixpkgs version
+
+2026.2.0.1
+
+### Changelog
+
+_No response_
+
+### Additional context
+
+New link for webstorm ( x86_64-linux ):
+https://download-cdn.jetbrains.com/webstorm/WebStorm-2026.2.2.tar.gz
+Old link:
+https://download.jetbrains.com/webstorm/WebStorm-2026.2.0.1.tar.gz
+
+
+
+### Notify maintainers
+
+@baldo 
+@tymscar 
+@leona-ya 
+@theCapypara 
+@jamesward 
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/563923
