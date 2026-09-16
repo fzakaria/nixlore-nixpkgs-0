@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vorta: 0.11.5 -> 0.11.6
-Date: Wed, 16 Sep 2026 21:25:50 +0000
-Message-ID: <564029.patch.ec64bcf50005@nixpkgs.nixlore.dev>
-In-Reply-To: <564029@nixpkgs.nixlore.dev>
-References: <564029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: add option to set shared directory cache policy
+Date: Wed, 16 Sep 2026 21:26:27 +0000
+Message-ID: <563922.rc4030939182@nixpkgs.nixlore.dev>
+In-Reply-To: <563922.rc4029635975@nixpkgs.nixlore.dev>
+References: <563922@nixpkgs.nixlore.dev> <563922.rc4029635975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564029/commits/ec64bcf500054347aa02aa970c91955a412ac176
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922#discussion_r4030939182
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/vorta/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -585,6 +585,25 @@ in
+>            options.writable = lib.mkEnableOption "" // {
+>              description = "Whether the directory is writable on the host and guest.";
+>            };
+> +          options.cache = mkOption {
 
-diff --git a/pkgs/by-name/vo/vorta/package.nix b/pkgs/by-name/vo/vorta/package.nix
-index f61d71b3168d..8544968dfcb2 100644
---- a/pkgs/by-name/vo/vorta/package.nix
-+++ b/pkgs/by-name/vo/vorta/package.nix
-@@ -12,14 +12,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "vorta";
--  version = "0.11.5";
-+  version = "0.11.6";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "borgbase";
-     repo = "vorta";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6WY1UAB5Vr+5Az6UYq2DwXwjabcQr7A3QAEQ2/aIzfg=";
-+    hash = "sha256-7vV4jv8Gy+viZhQmWECJ02VjoWGWDKTMnzrYkA60OzE=";
-   };
- 
-   nativeBuildInputs = [
+(sorry, on my phone and can't check right now) I can't even imagine how they'd be able to do that. How would you prevent the directory from being writeable on the host?
