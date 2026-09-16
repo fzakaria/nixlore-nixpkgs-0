@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/systems: Adjust stdenv.*Platform.rust.rustcTargetSpec for ELFv2 glibc ppc64
-Date: Sat, 12 Sep 2026 23:15:14 +0000
-Message-ID: <493084.reopened.1789254914@nixpkgs.nixlore.dev>
-In-Reply-To: <493084@nixpkgs.nixlore.dev>
-References: <493084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gogup: 0.28.3 -> 1.1.2
+Date: Wed, 16 Sep 2026 13:12:41 +0000
+Message-ID: <493080.r5223135674@nixpkgs.nixlore.dev>
+In-Reply-To: <493080@nixpkgs.nixlore.dev>
+References: <493080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493084
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/493080#pullrequestreview-5223135674
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
