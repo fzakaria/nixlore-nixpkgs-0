@@ -1,55 +1,51 @@
-From: "Stefan Haan" <stefan@kikeriki.at>
+From: "lineargraph" <lineargraph@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluux-messenger: 0.17.3 -> 0.17.4
-Date: Wed, 16 Sep 2026 09:42:59 +0000
-Message-ID: <563834.patch.cef9420cd686@nixpkgs.nixlore.dev>
-In-Reply-To: <563834@nixpkgs.nixlore.dev>
-References: <563834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cinny-{desktop,unwrapped}: 4.12.6 -> 4.12.7
+Date: Wed, 16 Sep 2026 09:45:42 +0000
+Message-ID: <563835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563834/commits/cef9420cd6868d53359447dabf5b55ef78a515a2
-X-GitHub-Login: haansn08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563835
+X-GitHub-Login: lineargraph
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/fluux-messenger/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/fl/fluux-messenger/package.nix b/pkgs/by-name/fl/fluux-messenger/package.nix
-index 5fd2b01cdaf6..3c16a0a0f407 100644
---- a/pkgs/by-name/fl/fluux-messenger/package.nix
-+++ b/pkgs/by-name/fl/fluux-messenger/package.nix
-@@ -18,7 +18,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "fluux-messenger";
--  version = "0.17.3";
-+  version = "0.17.4";
-   __structuredAttrs = true;
-   strictDeps = true;
- 
-@@ -27,18 +27,18 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "processone";
-     repo = "fluux-messenger";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RXu5eir1VhezblHCBsdJiZHjJyzxiqIUNs962lezdxE=";
-+    hash = "sha256-HHXdWdKXf0qLKNJQEA1oPPpv4kxpfNuPH2uXEMo3DHg=";
-   };
- 
--  cargoRoot = "apps/fluux/src-tauri";
--  cargoHash = "sha256-EirsNTfAMm0xCrN5JKokbtCCdUBWBprs8OzOiHL1zq4=";
--
-   npmDeps = fetchNpmDeps {
-     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-     inherit (finalAttrs) src;
--    hash = "sha256-/iwHjfsLB1c/QOo/I9oymDsYfhOfn7iJm0IhSIA4xNI=";
-+    hash = "sha256-Gy1zXHsclHo0FNfZh8v0GLfSKel4boSAKBKIYxGfSW0=";
-   };
- 
-+  cargoRoot = "apps/fluux/src-tauri";
-+  cargoHash = "sha256-/Gx4fu9fBL8IEZqMP+ePpv5hvTwLrl2Nywf76g0d/Fw=";
-+
-   nativeBuildInputs = [
-     cargo-tauri.hook
-     nodejs
+- cinny: 4.12.6 -> [4.12.7](https://github.com/cinnyapp/cinny/releases/tag/v4.12.7) (security update in transitive dependency)
+- cinny-desktop 4.12.6 -> [4.12.7](https://github.com/cinnyapp/cinny-desktop/releases/tag/v4.12.7) (security update in transitive dependency)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/563835
+base-commit: 1dec9ab5456ac8fe6dd1ed57e1562e1855991c2f
