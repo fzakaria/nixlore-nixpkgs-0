@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bandithedoge" <bandithedoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brook: 20240606 -> 20270101
-Date: Wed, 16 Sep 2026 10:44:21 +0000
-Message-ID: <563847.patch.34c9f04085cc@nixpkgs.nixlore.dev>
-In-Reply-To: <563847@nixpkgs.nixlore.dev>
-References: <563847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shelter: 0-unstable-2026-08-14 -> 0-unstable-2026-09-06
+Date: Wed, 16 Sep 2026 10:50:19 +0000
+Message-ID: <563838.r5221679658@nixpkgs.nixlore.dev>
+In-Reply-To: <563838@nixpkgs.nixlore.dev>
+References: <563838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563847/commits/34c9f04085cca7b1354a464efd1ee2ae5558724f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563838#pullrequestreview-5221679658
+X-GitHub-Login: bandithedoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/br/brook/package.nix b/pkgs/by-name/br/brook/package.nix
-index 7e8f9e8b7f6f..3bb8dce7ae04 100644
---- a/pkgs/by-name/br/brook/package.nix
-+++ b/pkgs/by-name/br/brook/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "brook";
--  version = "20240606";
-+  version = "20270101";
- 
-   src = fetchFromGitHub {
-     owner = "txthinking";
-     repo = "brook";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-rfCqYI0T/nbK+rlPGl5orLo3qHKITesdFNtXc/ECATA=";
-+    sha256 = "sha256-OIuEJFGOUkvHjxI4FPKWU65VFvgXG0+pu9giGJXYS0w=";
-   };
- 
--  vendorHash = "sha256-dYiifLUOq6RKAVSXuoGlok9Jp8jHmbXN/EjQeQpoqWw=";
-+  vendorHash = "sha256-974jdNwpQbdTbYjY/6KaicwNclizeIQXfyMZI3v/9aA=";
- 
-   meta = {
-     homepage = "https://github.com/txthinking/brook";
+Reviewed-by: bandithedoge <bandithedoge@users.noreply.github.com>
