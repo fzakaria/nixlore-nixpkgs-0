@@ -1,190 +1,67 @@
-From: "Connor Grady" <connor.grady@gmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] bazarr: separate frontend and backend packaging
-Date: Wed, 16 Sep 2026 23:00:12 +0000
-Message-ID: <564045.patch.fe7f97f4c85a@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] portmaster: 2.2.1 -> 2.2.3
+Date: Wed, 16 Sep 2026 23:00:13 +0000
+Message-ID: <564045.patch.b1377830a147@nixpkgs.nixlore.dev>
 In-Reply-To: <564045@nixpkgs.nixlore.dev>
 References: <564045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/fe7f97f4c85a717fc673cefe5647575cd4adb3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564045/commits/b1377830a14735c06dbed5d78a79a727bf3363cd
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds the backend with buildPythonApplication and the frontend
-separately with buildNpmPackage. This applies language-specific
-tooling to each component and keeps each component independently
-reusable and overridable.
 ---
- pkgs/by-name/ba/bazarr/package.nix | 117 +++++++++++++++--------------
- 1 file changed, 62 insertions(+), 55 deletions(-)
+ pkgs/by-name/po/portmaster/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bazarr/package.nix b/pkgs/by-name/ba/bazarr/package.nix
-index 3b531409b618..b984bf389e43 100644
---- a/pkgs/by-name/ba/bazarr/package.nix
-+++ b/pkgs/by-name/ba/bazarr/package.nix
-@@ -1,29 +1,16 @@
- {
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchNpmDeps,
--  nodejs,
--  npmHooks,
-+  buildNpmPackage,
-   dart-sass,
--  makeBinaryWrapper,
--  python313,
-+  fetchFromGitHub,
-   ffmpeg,
--  unar,
--  nixosTests,
-+  lib,
-   nix-update-script,
-+  nixosTests,
-+  nodejs_22,
-+  python313Packages,
-+  unar,
+diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+index 43c06c36054d..3c73d12dd37b 100644
+--- a/pkgs/by-name/po/portmaster/package.nix
++++ b/pkgs/by-name/po/portmaster/package.nix
+@@ -26,7 +26,7 @@
  }:
--let
--  python = python313.withPackages (ps: [
--    ps.lxml
--    ps.numpy
--    ps.pillow
--    ps.psycopg2
--    ps.setuptools
--    ps.webrtcvad
--  ]);
--in
--stdenv.mkDerivation (finalAttrs: {
-+python313Packages.buildPythonApplication (finalAttrs: {
-   pname = "bazarr";
-   version = "1.6.0";
  
-@@ -34,41 +21,28 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-r3H0JEcGYzQOTHVR/zONmtOIF+LnJd+qn2pcAj8vdOA=";
+ let
+-  version = "2.2.1";
++  version = "2.2.3";
+ 
+   nodejsPython = buildPackages.nodejs.python.withPackages (ps: [ ps.setuptools ]);
+ 
+@@ -34,7 +34,7 @@ let
+     owner = "safing";
+     repo = "portmaster";
+     tag = "v${version}";
+-    hash = "sha256-MkVVRPI0yoQ9dl2vyluSz+eNgErfcMveLmeaReJuYIM=";
++    hash = "sha256-MVcynhN8svv83TDOx54dZ/zFyl4lDfUT1bIgHcmeKYE=";
    };
  
--  npmRoot = "frontend";
--  npmDeps = fetchNpmDeps {
--    name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
--    inherit (finalAttrs) src;
--    sourceRoot = "${finalAttrs.src.name}/frontend";
--    hash = "sha256-cb++eqVtKZer9B1rwJ9WR4mZImnASeFU2MojgXAPWf4=";
--  };
--
--  nativeBuildInputs = [
--    nodejs
--    npmHooks.npmConfigHook
--    dart-sass
--    makeBinaryWrapper
-+  dependencies = with python313Packages; [
-+    lxml
-+    numpy
-+    pillow
-+    psycopg2
-+    setuptools
-+    webrtcvad
+   portmasterUI = buildNpmPackage {
+@@ -49,7 +49,7 @@ let
+     ];
+ 
+     sourceRoot = "${src.name}/desktop/angular";
+-    npmDepsHash = "sha256-MVlOjD/rKtR+bcCz51mDhZo65jyqTAa1Al+sK/1hJgw=";
++    npmDepsHash = "sha256-TvH3dIrSFmkfuHoJfUjEfPoOJcIzximFQ8vkwQHJXac=";
+ 
+     nativeBuildInputs = [ nodejsPython ];
+ 
+@@ -85,7 +85,7 @@ let
+     pname = "portmaster-desktop";
+     inherit version src;
+ 
+-    cargoHash = "sha256-QK/L3vUD+MZjFVLgwWm+kZIgXY9ol0y9EIP7aSD45sU=";
++    cargoHash = "sha256-9xJMNkihi+v5eRl6CfcxN4WTMrE/x+jp/isgwNwq1Cs=";
+     cargoRoot = "desktop/tauri/src-tauri";
+     buildAndTestSubdir = finalAttrs.cargoRoot;
+ 
+@@ -153,7 +153,7 @@ buildGoModule (finalAttrs: {
+     ./disable-software-updates.patch
    ];
  
--  buildPhase = ''
--    runHook preBuild
--    pushd frontend
--    # sass-embedded's bundled Dart compiler won't run in the sandbox; use nixpkgs' dart-sass.
--    # https://github.com/sass/embedded-host-node/issues/334
--    substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
--      --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
--    npm run build
--    popd
--    runHook postBuild
--  '';
-+  __structuredAttrs = true;
-+  dontBuild = true;
-+  dontWrapPythonPrograms = true;
-+  pyproject = false;
+-  vendorHash = "sha256-22sIbmpbgYtOwrnxcrKfksgbyqaFRH5DZ/UNXr8723I=";
++  vendorHash = "sha256-sxjARIwy46mJhqgrafj+nGG231Vvq4/iuC+ECXyAU9U=";
  
-   installPhase = ''
-     runHook preInstall
- 
--    mkdir -p $out/share/bazarr/frontend
--    cp -r bazarr bazarr.py custom_libs libs migrations $out/share/bazarr/
--    cp -r frontend/build $out/share/bazarr/frontend/build
-+    mkdir -p $out/lib/bazarr/frontend
-+    cp -r bazarr bazarr.py custom_libs libs migrations $out/lib/bazarr/
-+    cp -r ${finalAttrs.passthru.frontend} $out/lib/bazarr/frontend/build
- 
--    printf '%s' "${finalAttrs.version}" > $out/share/bazarr/VERSION
-+    printf '%s' "${finalAttrs.version}" > $out/lib/bazarr/VERSION
- 
-     printf '%s' "${
-       lib.generators.toKeyValue { } {
-@@ -77,29 +51,62 @@ stdenv.mkDerivation (finalAttrs: {
-         packageversion = finalAttrs.version;
-         packageauthor = "nixpkgs";
-       }
--    }" > $out/share/bazarr/package_info
-+    }" > $out/lib/bazarr/package_info
- 
--    makeWrapper ${lib.getExe python} $out/bin/bazarr \
--      --add-flags $out/share/bazarr/bazarr.py \
-+    makeWrapper ${lib.getExe python313Packages.python} $out/bin/bazarr \
-+      --add-flags $out/lib/bazarr/bazarr.py \
-       --prefix PATH : ${
-         lib.makeBinPath [
-           ffmpeg
-           unar
-         ]
--      }
-+      } \
-+      --prefix PYTHONPATH : ${python313Packages.makePythonPath finalAttrs.passthru.dependencies} \
-+      --set PYTHONNOUSERSITE true
- 
-     runHook postInstall
-   '';
- 
-   passthru = {
-+    frontend = buildNpmPackage {
-+      inherit (finalAttrs) src version;
-+      pname = "${finalAttrs.pname}-frontend";
-+
-+      sourceRoot = "${finalAttrs.src.name}/frontend";
-+
-+      nodejs = nodejs_22;
-+
-+      npmDepsHash = "sha256-cb++eqVtKZer9B1rwJ9WR4mZImnASeFU2MojgXAPWf4=";
-+
-+      nativeBuildInputs = [ dart-sass ];
-+
-+      # sass-embedded's bundled Dart compiler won't run in the sandbox; use nixpkgs' dart-sass.
-+      # https://github.com/sass/embedded-host-node/issues/334
-+      preBuild = ''
-+        substituteInPlace node_modules/sass-embedded/dist/lib/src/compiler-path.js \
-+          --replace-fail 'compilerCommand = (() => {' 'compilerCommand = (() => { return ["dart-sass"];'
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+        mv build $out
-+        runHook postInstall
-+      '';
-+
-+      dontFixup = true;
-+    };
-+
-     tests.smoke-test = nixosTests.bazarr;
--    updateScript = nix-update-script { };
-+
-+    updateScript = nix-update-script {
-+      extraArgs = lib.cli.toCommandLineGNU { } { subpackage = "frontend"; };
-+    };
-   };
- 
-   meta = {
-     description = "Subtitle manager for Sonarr and Radarr";
-     homepage = "https://www.bazarr.media/";
--    changelog = "https://github.com/morpheus65535/bazarr/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/morpheus65535/bazarr/releases/tag/${finalAttrs.src.tag}";
-     sourceProvenance = with lib.sourceTypes; [ fromSource ];
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [
+   nativeBuildInputs = [
+     copyDesktopItems
