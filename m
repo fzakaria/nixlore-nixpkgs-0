@@ -1,12 +1,12 @@
 From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mindustry: 159.3 -> 160.4
-Date: Wed, 16 Sep 2026 15:58:53 +0000
-Message-ID: <562180.rc4028068774@nixpkgs.nixlore.dev>
-In-Reply-To: <562180.patch.9f8d0e895668@nixpkgs.nixlore.dev>
-References: <562180@nixpkgs.nixlore.dev> <562180.patch.9f8d0e895668@nixpkgs.nixlore.dev>
+Date: Wed, 16 Sep 2026 16:00:02 +0000
+Message-ID: <562180.rc4028079250@nixpkgs.nixlore.dev>
+In-Reply-To: <562180.rc4028068774@nixpkgs.nixlore.dev>
+References: <562180@nixpkgs.nixlore.dev> <562180.rc4028068774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562180#discussion_r4028068774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562180#discussion_r4028079250
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "addLinux(x64, x86)" "addLinux(x64, x86)
 > +      each({it.os == Linux}){ compilerPrefix = '${stdenv.cc}/bin/' }"
 
-Since it's the same replacement for every file, can we use a for loop?
+Well except backend-sdl. Why the difference there? I'm not too familiar with gradle.
