@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "joaosreis" <joaosreis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbvfiod: 0.2.0 -> 0.3.0
-Date: Wed, 16 Sep 2026 06:33:29 +0000
-Message-ID: <563757.merged.1789540409@nixpkgs.nixlore.dev>
-In-Reply-To: <563757@nixpkgs.nixlore.dev>
-References: <563757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] todoist-cli: 5.2.1 -> 5.3.6
+Date: Wed, 16 Sep 2026 06:34:01 +0000
+Message-ID: <563755.r5219256931@nixpkgs.nixlore.dev>
+In-Reply-To: <563755@nixpkgs.nixlore.dev>
+References: <563755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563757
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563755#pullrequestreview-5219256931
+X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ac8eab48c016ccd6923b191a245e436170b55cd8.
+Approved.
+
+Reviewed-by: joaosreis <joaosreis@users.noreply.github.com>
