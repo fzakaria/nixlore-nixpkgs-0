@@ -1,49 +1,49 @@
-From: "ezrizhu" <ezrizhu@users.noreply.github.com>
+From: "Ezri Zhu" <me@ezrizhu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] try: 0.2.0-unstable-2025-02-25 -> 0.2.1
-Date: Wed, 16 Sep 2026 00:51:58 +0000
-Message-ID: <563740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] try: 0.2.0-unstable-2025-02-25 -> 0.2.1
+Date: Wed, 16 Sep 2026 00:51:59 +0000
+Message-ID: <563740.patch.3c08b96c3d43@nixpkgs.nixlore.dev>
+In-Reply-To: <563740@nixpkgs.nixlore.dev>
+References: <563740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563740/commits/3c08b96c3d434a0f9e282dda27d70651e3286e57
 X-GitHub-Login: ezrizhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump try version to 0.2.1 as per upstream release https://github.com/binpash/try/releases/tag/v0.2.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563740
-base-commit: 4c1af6a978eb8b64efec8ec5e8b3252f0057cf63
+ pkgs/by-name/tr/try/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/tr/try/package.nix b/pkgs/by-name/tr/try/package.nix
+index 9a2eb560d82d..4d0bf4f43172 100644
+--- a/pkgs/by-name/tr/try/package.nix
++++ b/pkgs/by-name/tr/try/package.nix
+@@ -14,13 +14,13 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "try";
+-  version = "0.2.0-unstable-2025-02-25";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "binpash";
+     repo = "try";
+-    rev = "67052d8f20725f3cdc22ffaec33f7b7c14f1eb6b";
+-    hash = "sha256-8mfCmqN50pRAeNTJUlRVrRQulWon4b2OL4Ug/ygBhB0=";
++    tag = "v0.2.1";
++    hash = "sha256-BWCe2oHRUmyLnVdh1BOsVXlmopvSH/N1ux2/YglK21Q=";
+   };
+ 
+   # skip TRY_REQUIRE_PROG as it detects executable dependencies by running it
+@@ -57,9 +57,6 @@ stdenv.mkDerivation {
+   nativeInstallCheckInputs = [
+     versionCheckHook
+   ];
+-  preVersionCheck = ''
+-    export version=0.2.0
+-  '';
+   versionCheckProgramArg = "-v";
+ 
+   meta = {
