@@ -1,50 +1,65 @@
-From: "thbemme" <thbemme@users.noreply.github.com>
+From: "Thomas Bemme" <thomas.bemme@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librewolf-unwrapped: 155.0.1-1 -> 156.0-1
-Date: Wed, 16 Sep 2026 13:29:41 +0000
-Message-ID: <563896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librewolf-unwrapped: 155.0.1-1 -> 156.0-1
+Date: Wed, 16 Sep 2026 13:29:42 +0000
+Message-ID: <563896.patch.e98c2c03200c@nixpkgs.nixlore.dev>
+In-Reply-To: <563896@nixpkgs.nixlore.dev>
+References: <563896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563896/commits/e98c2c03200c790b00388b894b985e871ec6d458
 X-GitHub-Login: thbemme
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Update librewolf to 156.0-1
-[diff](https://librewolf.dev/librewolf/source/compare/155.0.1-1...156.0-1)
-[security updates](https://www.mozilla.org/en-US/security/advisories/mfsa2026-90/)
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/563896
-base-commit: b6bfbdf005461848579778f046ff8034a5ffaa42
+ pkgs/by-name/li/librewolf-unwrapped/librewolf.nix |  7 ++++---
+ pkgs/by-name/li/librewolf-unwrapped/src.json      | 10 +++++-----
+ 2 files changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+index a58fb3f9303a..86773237b7c7 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
++++ b/pkgs/by-name/li/librewolf-unwrapped/librewolf.nix
+@@ -45,6 +45,8 @@ rec {
+     cp ${source}/assets/search-config-icons.json services/settings/dumps/main/search-config-icons.json
+     cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c services/settings/dumps/main/search-config-icons
+     cp ${source}/assets/2c4b8834-030c-4097-a887-c7506689095c.meta.json services/settings/dumps/main/search-config-icons
++    cp ${source}/assets/marsigner.der toolkit/mozapps/update/updater/release_primary.der
++    cp ${source}/assets/marsigner2.der toolkit/mozapps/update/updater/release_secondary.der
+     sed -i '/MOZ_SERVICES_HEALTHREPORT/ s/True/False/' browser/moz.configure
+ 
+     cp ${source}/patches/pref-pane/category-librewolf.svg browser/themes/shared/preferences
+@@ -53,9 +55,8 @@ rec {
+     cp ${source}/patches/pref-pane/librewolf.js browser/components/preferences
+ 
+     # override firefox version
+-    for fn in browser/config/version.txt browser/config/version_display.txt; do
+-      echo "${packageVersion}" > "$fn"
+-    done
++    echo "${firefox.version}" > browser/config/version.txt
++    echo "${packageVersion}" > browser/config/version_display.txt
+ 
+     echo "patching appstrings.properties"
+     find . -path '*/appstrings.properties' -exec sed -i s/Firefox/LibreWolf/ {} \;
+diff --git a/pkgs/by-name/li/librewolf-unwrapped/src.json b/pkgs/by-name/li/librewolf-unwrapped/src.json
+index 5885fcd34d29..786552fc210a 100644
+--- a/pkgs/by-name/li/librewolf-unwrapped/src.json
++++ b/pkgs/by-name/li/librewolf-unwrapped/src.json
+@@ -1,11 +1,11 @@
+ {
+-  "packageVersion": "155.0.1-1",
++  "packageVersion": "156.0-1",
+   "source": {
+-    "rev": "155.0.1-1",
+-    "hash": "sha256-UjGUEDRohgDcNYUnX7EhNvDRPHUcYuC3GsNOpJ3yYFw="
++    "rev": "156.0-1",
++    "hash": "sha256-r5i+lFRxx5pcMcDotl9gIEuRytqyY0/opAYTcljUF4c="
+   },
+   "firefox": {
+-    "version": "155.0.1",
+-    "hash": "sha512-bRN6ejFcsdCqwaP+MUr4D+KQxJt8Lkf4aHsl1HIJJ7Kg3HGj2p119sq0eQZ9sRTKpnMtF+iIsKv86ZI4qK8POQ=="
++    "version": "156.0",
++    "hash": "sha512-BGMwSgiYZw0kgRT2b3wjUWauI5fDmJp8h4yW8MWJ+7uh8ch0MtqiJjO5+t2UOUrfHcN/DmfSKwZsde/l7q11zg=="
+   }
+ }
