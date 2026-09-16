@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana: wait for `network-online.target`
-Date: Tue, 15 Sep 2026 02:43:31 +0000
-Message-ID: <485643.merged.1789440211@nixpkgs.nixlore.dev>
-In-Reply-To: <485643@nixpkgs.nixlore.dev>
-References: <485643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.11.11 -> 0.11.12
+Date: Wed, 16 Sep 2026 13:09:29 +0000
+Message-ID: <485981.r5223092011@nixpkgs.nixlore.dev>
+In-Reply-To: <485981@nixpkgs.nixlore.dev>
+References: <485981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485643
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/485981#pullrequestreview-5223092011
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d902acf46aecb02ff20305362c3c21a4b6e67457.
+Approved.
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
