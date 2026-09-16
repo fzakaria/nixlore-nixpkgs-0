@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmicrohttpd: 1.0.6 -> 1.0.10
-Date: Tue, 15 Sep 2026 10:52:44 +0000
-Message-ID: <554471.c5678992212@nixpkgs.nixlore.dev>
-In-Reply-To: <554471@nixpkgs.nixlore.dev>
-References: <554471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lookapp: init at 0.6.13
+Date: Wed, 16 Sep 2026 10:40:01 +0000
+Message-ID: <554287.c5696141726@nixpkgs.nixlore.dev>
+In-Reply-To: <554287@nixpkgs.nixlore.dev>
+References: <554287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554471#issuecomment-5678992212
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554287#issuecomment-5696141726
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-26.05`, because it was unable to cherry-pick the commit(s).
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-26.05
-git worktree add -d .worktree/backport-554471-to-staging-26.05 origin/staging-26.05
-cd .worktree/backport-554471-to-staging-26.05
-git switch --create backport-554471-to-staging-26.05
-git cherry-pick -x 5f16fc985c621df34e30cee1c56aee1f06a2b550
-```
+https://discourse.nixos.org/t/prs-already-reviewed/2617/3330
