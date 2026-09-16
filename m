@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.convertdate: 2.4.1 -> 2.5.1
-Date: Wed, 16 Sep 2026 23:41:50 +0000
-Message-ID: <564054.patch.85449ed2adba@nixpkgs.nixlore.dev>
-In-Reply-To: <564054@nixpkgs.nixlore.dev>
-References: <564054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pycec: provide libcec Python bindings
+Date: Wed, 16 Sep 2026 23:42:44 +0000
+Message-ID: <564051.c5706191721@nixpkgs.nixlore.dev>
+In-Reply-To: <564051@nixpkgs.nixlore.dev>
+References: <564051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564054/commits/85449ed2adbae0e6b1316c9c1304e01a35333efc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564051#issuecomment-5706191721
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/convertdate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/convertdate/default.nix b/pkgs/development/python-modules/convertdate/default.nix
-index 009efacb0e7f..c222eaed29a8 100644
---- a/pkgs/development/python-modules/convertdate/default.nix
-+++ b/pkgs/development/python-modules/convertdate/default.nix
-@@ -10,14 +10,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "convertdate";
--  version = "2.4.1";
-+  version = "2.5.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "fitnr";
-     repo = "convertdate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-YgLKUSg95j9rRejkmep+Levy5Rvnl/kXEiXuS7hazbY=";
-+    hash = "sha256-zxcEIqCdEIG+tRGGFqeZDy2DNLbq/CNifK35bRyqEcU=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564051`
+Commit: [`3cf5fb55f7c85e52769937ea6876d6af1eb1c41a`](https://github.com/NixOS/nixpkgs/commit/3cf5fb55f7c85e52769937ea6876d6af1eb1c41a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/3cf5fb55f7c85e52769937ea6876d6af1eb1c41a..pull/564051/head))
+Merge: [`60305d336a44f794252bcd99a0a2d45a2fa023b1`](https://github.com/NixOS/nixpkgs/commit/60305d336a44f794252bcd99a0a2d45a2fa023b1)
+
+Triggered by @JamieMagee (1358764)
+Logs: https://github.com/JamieMagee/nixpkgs-review-gha/actions/runs/35162965517/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- python314Packages.libcec
+- python314Packages.pycec
+- python313Packages.libcec
+- python313Packages.pycec
+- tests.home-assistant-components.hdmi_cec
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- python313Packages.libcec
+- python313Packages.pycec
+- python314Packages.libcec
+- python314Packages.pycec
+- tests.home-assistant-components.hdmi_cec
