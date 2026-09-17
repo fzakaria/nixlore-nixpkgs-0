@@ -1,17 +1,18 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sithlord48" <sithlord48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misskey: 2026.5.4 -> 2026.6.0
-Date: Wed, 16 Sep 2026 12:31:30 +0000
-Message-ID: <534666.r5222654259@nixpkgs.nixlore.dev>
-In-Reply-To: <534666@nixpkgs.nixlore.dev>
-References: <534666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deskflow: Refactor to add Darwin support
+Date: Thu, 17 Sep 2026 19:07:28 +0000
+Message-ID: <535029.c5719778014@nixpkgs.nixlore.dev>
+In-Reply-To: <535029@nixpkgs.nixlore.dev>
+References: <535029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/534666#pullrequestreview-5222654259
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535029#issuecomment-5719778014
+X-GitHub-Login: sithlord48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`substituteInPlace src/lib/net/SecureUtils.cpp \
+  --replace-fail "file.filesystemFileName()" "std::filesystem::path(file.fileName().toStdString())` 
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+could be an issue w/ paths w/ non latin characters someone should check thats not an issue first.
