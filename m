@@ -1,45 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scrutiny-collector: 0.9.3 -> 0.9.4
-Date: Thu, 17 Sep 2026 05:54:03 +0000
-Message-ID: <564115.patch.c8e080111f97@nixpkgs.nixlore.dev>
-In-Reply-To: <564115@nixpkgs.nixlore.dev>
-References: <564115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] octorus: 0.3.5 -> 0.7.2
+Date: Thu, 17 Sep 2026 05:56:30 +0000
+Message-ID: <564116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564115/commits/c8e080111f973b840175db05d7f741d1f1d359cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564116
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scrutiny-collector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bump `octorus` from 0.3.5 to 0.7.2
 
-diff --git a/pkgs/by-name/sc/scrutiny-collector/package.nix b/pkgs/by-name/sc/scrutiny-collector/package.nix
-index 6ccd5f14074c..8fb0f3625ea1 100644
---- a/pkgs/by-name/sc/scrutiny-collector/package.nix
-+++ b/pkgs/by-name/sc/scrutiny-collector/package.nix
-@@ -9,19 +9,19 @@
- }:
- 
- buildGoModule (finalAttrs: {
--  version = "0.9.3";
-+  version = "0.9.4";
-   pname = "scrutiny-collector";
- 
-   src = fetchFromGitHub {
-     owner = "AnalogJ";
-     repo = "scrutiny";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-UEHyrXm2hjw0YJ2tf1BmKhbdvYHvzI/9oungmDR7NwQ=";
-+    hash = "sha256-hdCBkF7LZ8S0ZP3qR8A3QvyFpaoXo9Yx2Jt6K4updCQ=";
-   };
- 
-   subPackages = "collector/cmd/collector-metrics";
- 
--  vendorHash = "sha256-4wLTDHo1sHLiYKYsGrJSuLt4tVQKlqBE7xQhukXiMLs=";
-+  vendorHash = "sha256-UdQ9O/l32XgRZNR/vQeBJhhAGQ6vNvle/+DY1fi6XaY=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+See commit message for changes. Also, I hope you do not mind me adding myself as a maintainer as well (really useful tool)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564116
+base-commit: 1d4df94123104f54a6cdc2dcf5abde1ff30c9882
