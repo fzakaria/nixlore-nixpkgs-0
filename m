@@ -1,51 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-coreutils: 0.11.0 -> 0.12.0
-Date: Thu, 17 Sep 2026 06:51:13 +0000
-Message-ID: <564123.patch.8bb8c426db17@nixpkgs.nixlore.dev>
-In-Reply-To: <564123@nixpkgs.nixlore.dev>
-References: <564123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ggml: 0.23.0 -> 0.24.0
+Date: Thu, 17 Sep 2026 06:55:55 +0000
+Message-ID: <564077.c5710331629@nixpkgs.nixlore.dev>
+In-Reply-To: <564077@nixpkgs.nixlore.dev>
+References: <564077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564123/commits/8bb8c426db17fe66550f3be88c54901fe9a2320f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564077#issuecomment-5710331629
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/uutils/coreutils/compare/0.11.0...0.12.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/uutils/coreutils/releases/tag/0.12.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564077`
+Commit: `447ddca1163cc253686a3e4cc3a2facc89ddac1c`
+
 ---
- pkgs/by-name/uu/uutils-coreutils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/uu/uutils-coreutils/package.nix b/pkgs/by-name/uu/uutils-coreutils/package.nix
-index 13da77cf7c21..41a7573ef6a0 100644
---- a/pkgs/by-name/uu/uutils-coreutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-coreutils/package.nix
-@@ -19,14 +19,14 @@ assert selinuxSupport -> lib.meta.availableOn stdenv.hostPlatform libselinux;
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "uutils-coreutils";
--  version = "0.11.0";
-+  version = "0.12.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "coreutils";
-     tag = finalAttrs.version;
--    hash = "sha256-ghOUqC5U7L16k7mFxtgNeQssA/OU9MJ6fIK2G17QrhI=";
-+    hash = "sha256-/Zi7/vh8hwniMxa+keYjW7KBeq3Xg2rqDlqyN2GOZN4=";
-   };
- 
-   # error: linker `aarch64-linux-gnu-gcc` not found
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname src version;
--    hash = "sha256-b9J6BnwnM/4I5xUkkUPTPzTVfDQ+Cfc7KqTLuZpFvu0=";
-+    hash = "sha256-aLnQOXiQD9IL6ZiBi/ENF0aHud0kCyHZrnetkV+ZTFE=";
-   };
- 
-   buildInputs = lib.optionals selinuxSupport [
+  ✅ 3 packages built:
+
+- ggml
+- python314Packages.ggml-python
+- python313Packages.ggml-python
+
+---
+### `aarch64-linux`
+
+  ✅ 3 packages built:
+
+- ggml
+- python314Packages.ggml-python
+- python313Packages.ggml-python
+
+---
+### `aarch64-darwin`
+
+  ✅ 3 packages built:
+
+- ggml
+- python314Packages.ggml-python
+- python313Packages.ggml-python
