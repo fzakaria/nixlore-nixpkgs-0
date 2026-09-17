@@ -1,39 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pgschema: 1.12.5 -> 1.13.0
-Date: Thu, 17 Sep 2026 12:36:51 +0000
-Message-ID: <564201.patch.14588a36bad3@nixpkgs.nixlore.dev>
-In-Reply-To: <564201@nixpkgs.nixlore.dev>
-References: <564201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomnatong: 5.17 -> 5.18
+Date: Thu, 17 Sep 2026 12:45:16 +0000
+Message-ID: <564099.r5235790761@nixpkgs.nixlore.dev>
+In-Reply-To: <564099@nixpkgs.nixlore.dev>
+References: <564099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564201/commits/14588a36bad3071dcddeae7d78e809b1410e6be4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564099#pullrequestreview-5235790761
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pg/pgschema/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/pg/pgschema/package.nix b/pkgs/by-name/pg/pgschema/package.nix
-index 385ed6419dce..46de161a458d 100644
---- a/pkgs/by-name/pg/pgschema/package.nix
-+++ b/pkgs/by-name/pg/pgschema/package.nix
-@@ -10,14 +10,14 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "pgschema";
--  version = "1.12.5";
-+  version = "1.13.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "pgplex";
-     repo = "pgschema";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-mT/cdpWPUb6znNRQ3QSl/8U+ZmNcYvidCZTsbIMnn0Y=";
-+    hash = "sha256-w1MLl9NFAS+7a1CzS5IMQUw6BzL8sifNPdnStLySFVg=";
-   };
- 
-   # Adapted from $src/nix/pgschema.nix
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>
