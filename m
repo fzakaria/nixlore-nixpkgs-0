@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mojo-bin: init at 1.0.0
-Date: Thu, 17 Sep 2026 14:27:59 +0000
-Message-ID: <559250.r5237115264@nixpkgs.nixlore.dev>
-In-Reply-To: <559250@nixpkgs.nixlore.dev>
-References: <559250@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Vendored Chromium/Electron versions
+Date: Thu, 17 Sep 2026 14:28:06 +0000
+Message-ID: <559231.c5716061838@nixpkgs.nixlore.dev>
+In-Reply-To: <559231@nixpkgs.nixlore.dev>
+References: <559231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559250#pullrequestreview-5237115264
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559231#issuecomment-5716061838
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, please squash the commits
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Thanks!
