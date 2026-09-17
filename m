@@ -1,21 +1,27 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stage-2: add x-initrd.mount to nixStoreMountOpts
-Date: Thu, 17 Sep 2026 14:37:42 +0000
-Message-ID: <560805.c5716207578@nixpkgs.nixlore.dev>
-In-Reply-To: <560805@nixpkgs.nixlore.dev>
-References: <560805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comaps: 2026.08.07-3 -> 2026.08.31-14
+Date: Thu, 17 Sep 2026 14:56:53 +0000
+Message-ID: <560818.c5716486055@nixpkgs.nixlore.dev>
+In-Reply-To: <560818@nixpkgs.nixlore.dev>
+References: <560818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560805#issuecomment-5716207578
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560818#issuecomment-5716486055
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Removing this patch is going to break a supported systemd feature.
+## `nixpkgs-review` result
 
-Our shutdown test in nixosTests.systemd keeps working so I cannot verify this claim. Please check the test and confirm that it indeed tests the shutdown and if not we need to change the test to actually test this feature.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> . "I only care that the error message in our tests goes away, not if it's correct" is a completely ridiculous extent to take this to, @nikstur.
+Command: `nixpkgs-review pr 560818`
+Commit: `c028d391bd5f061f7c3eb7ceae0ad97d11e6452a`
 
-This is not what I said. I said I care about observable behavior and I cannot observe shutdown scripts not working.
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- comaps
