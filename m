@@ -1,35 +1,157 @@
 From: "ProfiiDev" <92174452+Profiidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add profidev
-Date: Thu, 17 Sep 2026 07:17:40 +0000
-Message-ID: <564128.patch.cc17fb335486@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dbx-desktop: init at 0.6.14
+Date: Thu, 17 Sep 2026 07:17:41 +0000
+Message-ID: <564128.patch.14ee1174b38c@nixpkgs.nixlore.dev>
 In-Reply-To: <564128@nixpkgs.nixlore.dev>
 References: <564128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564128/commits/cc17fb335486aa0477029aead175ab3ef28a737f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564128/commits/14ee1174b38c301066aba7e3821506c840fc7be9
 X-GitHub-Login: Profiidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/db/dbx-desktop/package.nix | 132 ++++++++++++++++++++++++
+ 1 file changed, 132 insertions(+)
+ create mode 100644 pkgs/by-name/db/dbx-desktop/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 6c00b8b06f14..c65646942b7b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -23370,6 +23370,12 @@
-     github = "ProducerMatt";
-     githubId = 58014742;
-   };
-+  profidev = {
-+    email = "mail@profidev.io";
-+    github = "Profiidev";
-+    githubId = 92174452;
-+    name = "Profidev";
+diff --git a/pkgs/by-name/db/dbx-desktop/package.nix b/pkgs/by-name/db/dbx-desktop/package.nix
+new file mode 100644
+index 000000000000..75e64c66a0a1
+--- /dev/null
++++ b/pkgs/by-name/db/dbx-desktop/package.nix
+@@ -0,0 +1,132 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  cargo-tauri,
++  nodejs,
++  pnpm_10,
++  pnpmConfigHook,
++  fetchPnpmDeps,
++  pkg-config,
++  perl,
++  python3,
++  cacert,
++  wrapGAppsHook4,
++  openssl,
++  webkitgtk_4_1,
++  glib,
++  glib-networking,
++  gsettings-desktop-schemas,
++  libayatana-appindicator,
++  nix-update-script,
++  runtimeShell,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "dbx-desktop";
++  version = "0.6.62";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "t8y2";
++    repo = "dbx";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+LZTnePyRdDb6tw3fPGvpJiWT+hmPbcvaa36YmXXNGw=";
 +  };
-   Profpatsch = {
-     email = "mail@profpatsch.de";
-     github = "Profpatsch";
++
++  cargoHash = "sha256-xlVIUHpmkx5rzufyPTYHZeE1fQgukOjNHY8LKgFArCQ=";
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    pnpm = pnpm_10;
++    fetcherVersion = 4;
++    hash = "sha256-lBkJNxk39G07brqQs2+W+jnoKd7Gi511VpxBq0A95kE=";
++  };
++
++  # updater artifacts need TAURI_SIGNING_PRIVATE_KEY
++  postPatch = ''
++    substituteInPlace src-tauri/tauri.conf.json \
++      --replace-fail '"createUpdaterArtifacts": true' '"createUpdaterArtifacts": false'
++
++    patchShebangs .
++
++    # tests write scripts from string literals and a non-executable fixture, out of patchShebangs reach
++    grep -rlE '#!/usr/bin/(env )?(python3|sh)' crates | xargs sed -i -E \
++      -e 's|#!/usr/bin/(env )?python3|#!${python3.interpreter}|' \
++      -e 's|#!/usr/bin/env sh|#!${runtimeShell}|'
++
++    substituteInPlace crates/dbx-platform/src/relaunch.rs \
++      --replace-fail '"/usr/bin/false"' '"false"' \
++      --replace-fail '"/bin/echo"' '"echo"'
++  '';
++
++  nativeBuildInputs = [
++    nodejs
++    pnpm_10
++    pnpmConfigHook
++    pkg-config
++    perl
++    cargo-tauri.hook
++    glib
++    wrapGAppsHook4
++  ];
++
++  nativeCheckInputs = [
++    cacert
++    openssl.bin
++    python3
++  ];
++
++  # release profile (lto, codegen-units = 1) OOMs on the test build; upstream CI tests with dev profile and uses nextest
++  checkType = "debug";
++  useNextest = true;
++  # debug test frames overflow libtest default 2 MiB thread stack (also set in upstream CI)
++  preCheck = ''
++    export RUST_MIN_STACK=8388608
++  '';
++
++  # Same features as upstream test CI. Some tests fail without these settings
++  checkNoDefaultFeatures = true;
++  checkFeatures = [
++    "dbx/duckdb-sidecar"
++    "dbx/dynamodb"
++    "dbx/mq-admin"
++    "dbx/sqlite-sqlcipher"
++    "dbx/system-fonts"
++    "dbx-core/duckdb-sidecar"
++    "dbx-core/dynamodb"
++    "dbx-core/mq-admin"
++    "dbx-core/sqlite-sqlcipher"
++    "dbx-core/system-fonts"
++    "dbx-web/duckdb-sidecar"
++    "dbx-web/dynamodb"
++    "dbx-web/mq-admin"
++    "dbx-web/sqlite-sqlcipher"
++    "dbx-web/system-fonts"
++  ];
++
++  buildInputs = [
++    webkitgtk_4_1
++    openssl
++    glib-networking
++    gsettings-desktop-schemas
++    libayatana-appindicator
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Lightweight database management tool supporting 90+ databases";
++    longDescription = ''
++      DBX is a lightweight (~15 MB) database management tool supporting 90+
++      databases. Built with Tauri 2, Vue 3, and Rust. No Java, no Chromium.
++    '';
++    license = lib.licenses.asl20;
++    homepage = "https://github.com/t8y2/dbx";
++    changelog = "https://github.com/t8y2/dbx/releases/tag/${finalAttrs.src.tag}";
++    maintainers = with lib.maintainers; [ profidev ];
++    platforms = lib.platforms.linux;
++    mainProgram = "dbx";
++  };
++})
