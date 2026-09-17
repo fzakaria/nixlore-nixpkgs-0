@@ -1,107 +1,109 @@
 From: =?utf-8?q?Ruben_B=C3=B8rseth?= <rubbr@sundhedsdata.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.ga4gh: init at 2.3.3
-Date: Thu, 17 Sep 2026 13:49:14 +0000
-Message-ID: <564215.patch.194b66c40093@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python3Packages.refgen-detector: init at 3.0.7
+Date: Thu, 17 Sep 2026 13:49:15 +0000
+Message-ID: <564215.patch.dce99dc62f94@nixpkgs.nixlore.dev>
 In-Reply-To: <564215@nixpkgs.nixlore.dev>
 References: <564215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564215/commits/194b66c40093d53f9f935c7368ff6cbcabf3d879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564215/commits/dce99dc62f94a81ee5033879824b65bc2c925398
 X-GitHub-Login: rub-br
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ga4gh/default.nix          | 68 +++++++++++++++++++
+ .../refgen-detector/default.nix               | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 70 insertions(+)
- create mode 100644 pkgs/development/python-modules/ga4gh/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/refgen-detector/default.nix
 
-diff --git a/pkgs/development/python-modules/ga4gh/default.nix b/pkgs/development/python-modules/ga4gh/default.nix
+diff --git a/pkgs/development/python-modules/refgen-detector/default.nix b/pkgs/development/python-modules/refgen-detector/default.nix
 new file mode 100644
-index 000000000000..17b26b8b98e7
+index 000000000000..37cee1c891b5
 --- /dev/null
-+++ b/pkgs/development/python-modules/ga4gh/default.nix
-@@ -0,0 +1,68 @@
++++ b/pkgs/development/python-modules/refgen-detector/default.nix
+@@ -0,0 +1,70 @@
 +{
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools-scm,
++  buildPythonPackage,
 +  setuptools,
-+  pydantic,
-+  bioutils,
-+  requests,
-+  canonicaljson,
-+  psycopg2-binary,
-+  dill,
 +  pysam,
-+  enableExtra ? true,
-+  click,
-+  biocommons-seqrepo,
-+  hgvs,
-+  pyyaml,
++  pandas,
++  rich,
++  dnspython,
++  msgpack,
++  psutil,
++  python,
 +  lib,
-+  libpq,
++  xz,
 +}:
++
 +buildPythonPackage (finalAttrs: {
-+  pname = "ga4gh.vrs";
-+  version = "2.3.3";
++  pname = "refgenDetector";
++  version = "3.0.7";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "ga4gh";
-+    repo = "vrs-python";
-+    tag = finalAttrs.version;
-+    hash = "sha256-6ULUSnrJmIo6ne4cCNAgZDKcGSsffUhKXZ0/5RjbSAA=";
++    owner = "EGA-archive";
++    repo = "refgenDetector";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-W4mywVm+iF5yaaWI6Liv1ilz5ZhBoI6PqWckcbe1NjI=";
 +  };
 +
-+  pyproject = true;
++  nativeBuildInputs = [ xz ];
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail '3.0.6' '${finalAttrs.version}'
++    rm -rf bin dist build *.egg-info
++  '';
 +
 +  build-system = [
 +    setuptools
-+    setuptools-scm
-+  ];
-+
-+  nativeBuildInputs = [
-+    libpq
 +  ];
 +
 +  dependencies = [
-+    pydantic
-+    bioutils
-+    requests
-+    canonicaljson
-+  ]
-+  ++ lib.optionals enableExtra [
-+    psycopg2-binary
-+    dill
 +    pysam
-+    click
-+    biocommons-seqrepo
-+    hgvs
-+    pyyaml
++    pandas
++    rich
++    dnspython
++    msgpack
++    psutil
 +  ];
 +
-+  pythonCheckImports = [ "ga4gh.vrs" ];
++  postInstall = ''
++    mkdir -p $out/${python.sitePackages}/refgenDetector/msgpacks
++    for f in src/refgenDetector/github_msgpacks/*.xz; do
++      echo "unpacking $f"
++      xz -dc "$f" > "$out/${python.sitePackages}/refgenDetector/msgpacks/$(basename "$f" .xz)"
++    done
++  '';
++
++  pythonImportsCheck = [ "refgenDetector" ];
++
++  dontVersionCheck = true;
++
++  doInstallCheck = true;
 +
 +  meta = {
-+    changelog = "https://github.com/ga4gh/vrs-python/releases/tag/${finalAttrs.src.tag}";
-+    description = "GA4GH Variation Representation Python Implementation";
-+    homepage = "https://github.com/ga4gh/vrs";
-+    license = lib.licenses.asl20;
++    homepage = "https://github.com/EGA-archive/refgenDetector";
++    license = lib.licenses.gpl3Only;
++    description = "Package that infers the reference genome assembly used to generate alignment and VCF files";
 +    maintainers = with lib.maintainers; [ rub-br ];
++    mainProgram = "refgenDetector";
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1be6eb2baf14..94b4a3f1a5b7 100644
+index 94b4a3f1a5b7..fcfcd90dffbc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6614,6 +6614,8 @@ self: super: with self; {
+@@ -17924,6 +17924,8 @@ self: super: with self; {
  
-   g2pkk = callPackage ../development/python-modules/g2pkk { };
+   refery = callPackage ../development/python-modules/refery { };
  
-+  ga4gh = callPackage ../development/python-modules/ga4gh { };
++  refgen-detector = callPackage ../development/python-modules/refgen-detector { };
 +
-   galario = toPythonModule (
-     pkgs.galario.override {
-       enablePython = true;
+   reflex = callPackage ../development/python-modules/reflex { };
+ 
+   reflex-chakra = callPackage ../development/python-modules/reflex-chakra { };
