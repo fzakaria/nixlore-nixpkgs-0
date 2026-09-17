@@ -1,17 +1,15 @@
-From: "Gskartwii" <Gskartwii@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo: update file path for 7.3
-Date: Thu, 17 Sep 2026 17:09:19 +0000
-Message-ID: <564283.r5239014408@nixpkgs.nixlore.dev>
-In-Reply-To: <564283@nixpkgs.nixlore.dev>
-References: <564283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo: 16.0.4 -> 16.0.5; forgejo-lts: 15.0.8 -> 15.0.9
+Date: Thu, 17 Sep 2026 17:09:55 +0000
+Message-ID: <564275.merged.1789664995@nixpkgs.nixlore.dev>
+In-Reply-To: <564275@nixpkgs.nixlore.dev>
+References: <564275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564283#pullrequestreview-5239014408
-X-GitHub-Login: Gskartwii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564275
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Gskartwii <Gskartwii@users.noreply.github.com>
+Merged into master as 73154279fc8b91516604c316ed427b4da084586b.
