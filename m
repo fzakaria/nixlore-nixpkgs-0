@@ -1,43 +1,17 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildstream: Add `changelog` field to `meta` attrset
-Date: Thu, 17 Sep 2026 18:24:51 +0000
-Message-ID: <564309.patch.c9e8b5f68469@nixpkgs.nixlore.dev>
-In-Reply-To: <564309@nixpkgs.nixlore.dev>
-References: <564309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] raycast: 2.3.1.0 -> 2.4.1.0, update `meta.homepage`, add `meta.changelog`, add nyakase as maintainer
+Date: Thu, 17 Sep 2026 18:28:11 +0000
+Message-ID: <564294.r5239827252@nixpkgs.nixlore.dev>
+In-Reply-To: <564294@nixpkgs.nixlore.dev>
+References: <564294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564309/commits/c9e8b5f68469f28adb1fba71b7a9af16934901e3
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564294#pullrequestreview-5239827252
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildstream/package.nix                         | 1 +
- pkgs/development/python-modules/buildstream-plugins/default.nix | 1 +
- 2 files changed, 2 insertions(+)
+Approved.
 
-diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-index 350f92829371..43f55b73362e 100644
---- a/pkgs/by-name/bu/buildstream/package.nix
-+++ b/pkgs/by-name/bu/buildstream/package.nix
-@@ -124,6 +124,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/apache/buildstream/blob/${finalAttrs.src.tag}/NEWS";
-     description = "Powerful software integration tool";
-     downloadPage = "https://buildstream.build/install.html";
-     homepage = "https://buildstream.build";
-diff --git a/pkgs/development/python-modules/buildstream-plugins/default.nix b/pkgs/development/python-modules/buildstream-plugins/default.nix
-index 526590569560..fe5e7297ce7c 100644
---- a/pkgs/development/python-modules/buildstream-plugins/default.nix
-+++ b/pkgs/development/python-modules/buildstream-plugins/default.nix
-@@ -35,6 +35,7 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
-+    changelog = "https://github.com/apache/buildstream-plugins/releases/tag/${version}";
-     description = "BuildStream plugins";
-     homepage = "https://github.com/apache/buildstream-plugins";
-     platforms = lib.platforms.linux;
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
