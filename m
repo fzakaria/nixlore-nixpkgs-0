@@ -1,15 +1,15 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: clean up arm overrides
-Date: Thu, 17 Sep 2026 10:36:43 +0000
-Message-ID: <563642.r5234404716@nixpkgs.nixlore.dev>
-In-Reply-To: <563642@nixpkgs.nixlore.dev>
-References: <563642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] haskellPackages.proto3-suite: fix build
+Date: Thu, 17 Sep 2026 10:57:19 +0000
+Message-ID: <563594.c5713209757@nixpkgs.nixlore.dev>
+In-Reply-To: <563594@nixpkgs.nixlore.dev>
+References: <563594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563642#pullrequestreview-5234404716
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563594#issuecomment-5713209757
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried testing these on aarch64-linux, but *everything* got substituted which confuses me?!
+cc @Gabriella439 would be helpful to have the corresponding upstream PRs merged!
