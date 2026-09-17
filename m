@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "uku3lig" <uku3lig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goperf: 0-unstable-2026-08-13 -> 0-unstable-2026-09-08
-Date: Thu, 17 Sep 2026 12:24:39 +0000
-Message-ID: <564196.patch.114849c42eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <564196@nixpkgs.nixlore.dev>
-References: <564196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [26.05] ninjabrain-bot: init at 1.5.2
+Date: Thu, 17 Sep 2026 12:27:07 +0000
+Message-ID: <564197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564196/commits/114849c42eb1d87931403a4da36766da5d2b45b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564197
+X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goperf/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Simple backport of https://github.com/NixOS/nixpkgs/pull/531299 and https://github.com/NixOS/nixpkgs/pull/558386.
 
-diff --git a/pkgs/by-name/go/goperf/package.nix b/pkgs/by-name/go/goperf/package.nix
-index be6561f001ea..055e2bad1b54 100644
---- a/pkgs/by-name/go/goperf/package.nix
-+++ b/pkgs/by-name/go/goperf/package.nix
-@@ -9,15 +9,15 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "goperf";
--  version = "0-unstable-2026-08-13";
-+  version = "0-unstable-2026-09-08";
- 
-   src = fetchgit {
-     url = "https://go.googlesource.com/perf";
--    rev = "fd4a688df89207abdabe0a0cf5b2cd9ccfd376d2";
--    hash = "sha256-YgMIIF9DAjyAPpZJtVoOKSatNhRPg/nPOYr0P06Fi5s=";
-+    rev = "22c9c6c9d4da6248aedbc79f02ecedcd59f8f5f2";
-+    hash = "sha256-RSiI5I92l9bMWxTbHNKhcti4OKj8kD9yFxeHaWQJiFU=";
-   };
- 
--  vendorHash = "sha256-AZx9tPzsPvjc5kpmiBa6eYKtrw0hczYi0sbcd/lkiiA=";
-+  vendorHash = "sha256-9y6O/R2fOPYAGjlIZ2lcO1TNiZPj6My3EoPRiiFZu3U=";
- 
-   passthru.updateScript = writeShellScript "update-goperf" ''
-     export UPDATE_NIX_ATTR_PATH=goperf
+Due to the difference between the Maven versions in 26.05 and unstable, the mvnHash differs.
+
+Tested and works as intended on x68_64-linux.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564197
+base-commit: d8aa97025e9f92ad1e43401d86ed7a81f155bfa8
