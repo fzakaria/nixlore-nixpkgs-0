@@ -1,15 +1,24 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 7.2.16 -> 7.2.18
-Date: Thu, 17 Sep 2026 15:14:06 +0000
-Message-ID: <564143.merged.1789658046@nixpkgs.nixlore.dev>
-In-Reply-To: <564143@nixpkgs.nixlore.dev>
-References: <564143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] virtualbox: 7.2.16 -> 7.2.18
+Date: Thu, 17 Sep 2026 15:15:00 +0000
+Message-ID: <564252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564143
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564252
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7aaf71697adf09df7ba3dc4132799d073a076fe8.
+Bot-based backport to `release-26.05`, triggered by a label in #564143.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564252
+base-commit: ecc58f32d1069a3e3f8a991e2233d365689f748d
