@@ -1,76 +1,31 @@
 From: =?utf-8?q?Thomas_M=C3=BChlbacher?= <tmuehlbacher@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/33] llvmPackages.clang-tools: ensure wrapper uses bash
-Date: Thu, 17 Sep 2026 10:09:23 +0000
-Message-ID: <564161.patch.6126129ffaa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/33] llvmPackages.clang-tools: use correct shell shebang
+Date: Thu, 17 Sep 2026 10:09:24 +0000
+Message-ID: <564161.patch.f3959b829e14@nixpkgs.nixlore.dev>
 In-Reply-To: <564161@nixpkgs.nixlore.dev>
 References: <564161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/6126129ffaa3bfca62be8f01a541f544e2745a02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/f3959b829e144073f7fc39ccf9ca619d6b58b696
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The wrapper script relies on features only available with bash, namely
-arithmetic evaluation as in `while (( $# )); do`. So let's ensure that
-the shebang is patched to use bash. (bash's POSIX `sh` evaluates this as
-intended.)
-
-A minimal reproducer with a project that generally ought to pass
-clang-tidy checking may look like so:
-
-```nix
-{
-  pkgs ? import <nixpkgs> { },
-}:
-pkgs.fwupd.overrideAttrs (
-  final: prev: {
-    nativeBuildInputs = prev.nativeBuildInputs ++ [ pkgs.clang-tools ];
-    preCheck = ''
-      ninja clang-tidy
-    '';
-  }
-)
-```
-
-Before, you may see many errors about missing headers and some lines
-that suspiciously look like bash errors.
-
-```
-fwupd> >>> /nix/store/gf6qdh329rc8lbby710r9rzhwqkkgv3h-clang-tools-21.1.8/bin/clang-tidy --use-color -quiet -p /build/source/build /build/source/plugins/uf2/fu-self-test.c
-fwupd> /nix/store/gf6qdh329rc8lbby710r9rzhwqkkgv3h-clang-tools-21.1.8/bin/clang-tidy: line 5: 129: not found
-fwupd> /nix/store/gf6qdh329rc8lbby710r9rzhwqkkgv3h-clang-tools-21.1.8/bin/clang-tidy: line 23: 129: not found
-fwupd> 276 warnings and 1 error generated.
-fwupd> Error while processing /build/source/plugins/uf2/fu-self-test.c.
-fwupd> /nix/store/dm7fg33sqnjxkwdpirnnbnx7wyi89m82-glib-2.88.3-dev/include/glib-2.0/glib/gtypes.h:41:10: error: 'time.h' file not found [clang-diagnostic-error]
-fwupd>    41 | #include <time.h>
-fwupd>       |          ^~~~~~~~
-```
-
-With this change, these clang-tidy errors no longer appear.
+This wrapper is factually a bash script and should therefore use the
+correct shebang instead of relying on the leniency of the bash POSIX
+mode.
 ---
- pkgs/development/compilers/llvm/common/clang-tools/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/compilers/llvm/common/clang-tools/wrapper | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/clang-tools/default.nix b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
-index 91daa95d07cf..74523db10b80 100644
---- a/pkgs/development/compilers/llvm/common/clang-tools/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang-tools/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   runCommand,
-   writeText,
-+  bashNonInteractive,
-   clang-unwrapped,
-   clang,
-   libcxxClang,
-@@ -20,6 +21,8 @@ stdenv.mkDerivation (finalAttrs: {
-   strictDeps = true;
-   __structuredAttrs = true;
+diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+index 6601d6875f8e..247d858b9488 100755
+--- a/pkgs/development/compilers/llvm/common/clang-tools/wrapper
++++ b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
+@@ -1,4 +1,4 @@
+-#!/bin/sh
++#!/usr/bin/env bash
  
-+  buildInputs = [ bashNonInteractive ];
-+
-   installPhase = ''
-     runHook preInstall
- 
+ buildcpath() {
+   local path after
