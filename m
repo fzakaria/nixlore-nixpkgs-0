@@ -1,50 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.frida-python: 17.17.0 -> 17.19.0
-Date: Thu, 17 Sep 2026 01:04:14 +0000
-Message-ID: <564068.patch.d90f750c7e81@nixpkgs.nixlore.dev>
-In-Reply-To: <564068@nixpkgs.nixlore.dev>
-References: <564068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slang-format: init at 0.1.0
+Date: Thu, 17 Sep 2026 01:33:13 +0000
+Message-ID: <564069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564068/commits/d90f750c7e81e25444e493e50010b274830058a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564069
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/frida-python/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Add slang-format package.
 
-diff --git a/pkgs/development/python-modules/frida-python/default.nix b/pkgs/development/python-modules/frida-python/default.nix
-index 14c3bfe0c596..bb479117b88b 100644
---- a/pkgs/development/python-modules/frida-python/default.nix
-+++ b/pkgs/development/python-modules/frida-python/default.nix
-@@ -5,7 +5,7 @@
-   buildPythonPackage,
- }:
- let
--  version = "17.17.0";
-+  version = "17.19.0";
-   format = "wheel";
-   inherit (stdenvNoCC.hostPlatform) system;
- 
-@@ -13,15 +13,15 @@ let
-   pypiMeta =
-     {
-       x86_64-linux = {
--        hash = "sha256-0+Qjkxjvi0xUV8Wc3NaEsq+iwPLKIFnfZ/MMlrvhx5w=";
-+        hash = "sha256-owM+l9+L3BgfhJaTPoTVcVjJ34ot3MakuAPKCl9dhLc=";
-         platform = "manylinux1_x86_64";
-       };
-       aarch64-linux = {
--        hash = "sha256-VRuhYdwjGhN8MA7Ya3n+gF+PtZvAtmWCixUWCXLBWtQ=";
-+        hash = "sha256-EoHA1lQQUdJyA/wFcNfBb/oZk3PM+sKMPcOfxFJcP28=";
-         platform = "manylinux2014_aarch64";
-       };
-       aarch64-darwin = {
--        hash = "sha256-PzgClRZVAPbQ3Z41kidWNqYBKioYE+YrOuFYqwep7tM=";
-+        hash = "sha256-nNmLnZx98FEBcVibRFtorpiElvY9ws54R0nfZcYHO34=";
-         platform = "macosx_11_0_arm64";
-       };
-     }
+https://github.com/hudson-trading/slang-format/tree/main
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564069
+base-commit: bf2173f2e389126438793c38da9cbbf55cf0f30e
