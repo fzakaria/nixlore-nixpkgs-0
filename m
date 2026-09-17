@@ -1,50 +1,31 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "meenzen" <meenzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.272 -> 2.1.274
-Date: Thu, 17 Sep 2026 07:35:20 +0000
-Message-ID: <564131.c5710746576@nixpkgs.nixlore.dev>
-In-Reply-To: <564131@nixpkgs.nixlore.dev>
-References: <564131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] zammad: 7.1.2 -> 7.1.3
+Date: Thu, 17 Sep 2026 07:35:37 +0000
+Message-ID: <564067.c5710749634@nixpkgs.nixlore.dev>
+In-Reply-To: <564067@nixpkgs.nixlore.dev>
+References: <564067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564131#issuecomment-5710746576
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564067#issuecomment-5710749634
+X-GitHub-Login: meenzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 564131`
-Commit: [`29f17f98b8bacf6227d9123fd8a3a8c0acf86bda`](https://github.com/NixOS/nixpkgs/commit/29f17f98b8bacf6227d9123fd8a3a8c0acf86bda) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/29f17f98b8bacf6227d9123fd8a3a8c0acf86bda..pull/564131/head))
-Merge: [`acc5566d8f2e70a5abc62e786511f61adc50f5f6`](https://github.com/NixOS/nixpkgs/commit/acc5566d8f2e70a5abc62e786511f61adc50f5f6)
-
-Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/35194734093/attempts/1
+Command: `nixpkgs-review pr 564067 --tests`
+Commit: `7edc5bbcdf3f1c3d648add94b5188cb335fcb36f`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  ✅ 1 test built:
 
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
+- zammad.tests.zammad
 
----
-### `aarch64-linux`
+  ✅ 1 package built:
 
-  :white_check_mark: 3 packages built:
-
-- vscode-extensions.anthropic.claude-code
-- claude-code
-- claude-agent-acp
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 3 packages built:
-
-- claude-agent-acp
-- claude-code
-- vscode-extensions.anthropic.claude-code
+- zammad
