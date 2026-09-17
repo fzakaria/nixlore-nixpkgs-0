@@ -1,63 +1,44 @@
-From: "garrickch" <garrickch@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_opencode_1.18.30_=E2=86=92_1.18.31?=
-Date: Thu, 17 Sep 2026 04:52:29 +0000
-Message-ID: <564106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] gogup: 1.7.1 -> 1.8.0
+Date: Thu, 17 Sep 2026 04:53:13 +0000
+Message-ID: <564096.c5708822446@nixpkgs.nixlore.dev>
+In-Reply-To: <564096@nixpkgs.nixlore.dev>
+References: <564096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564106
-X-GitHub-Login: garrickch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564096#issuecomment-5708822446
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (26.11)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
 
-### Package name
+Command: `nixpkgs-review pr 564096`
+Commit: [`b4c9141267a6638874dff3501e40da426a8d0e20`](https://github.com/NixOS/nixpkgs/commit/b4c9141267a6638874dff3501e40da426a8d0e20) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b4c9141267a6638874dff3501e40da426a8d0e20..pull/564096/head))
+Merge: [`277d7e86824fcbc8894d7dd014e04e6032ba95f5`](https://github.com/NixOS/nixpkgs/commit/277d7e86824fcbc8894d7dd014e04e6032ba95f5)
 
-opencode
-
-### Upstream version
-
-1.18.31
-
-### Nixpkgs version
-
-1.18.30
-
-### Changelog
-
-https://github.com/anomalyco/opencode/releases/tag/v1.18.31
-
-### Additional context
-
-Fixes [a regression](https://github.com/anomalyco/opencode/issues/48645#issuecomment-5664743414) in 1.18.30
-
-### Notify maintainers
-
-@delafthi
-@DuskyElf 
-@graham33 
+Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/35183351279/attempts/1
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- gogup
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/564106
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gogup
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gogup
