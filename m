@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 155.0.1-1 -> 156.0-1
-Date: Thu, 17 Sep 2026 06:15:29 +0000
-Message-ID: <563896.r5231905920@nixpkgs.nixlore.dev>
-In-Reply-To: <563896@nixpkgs.nixlore.dev>
-References: <563896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: add a note to the PR template to not remove even the empty template
+Date: Thu, 17 Sep 2026 06:17:33 +0000
+Message-ID: <563878.c5709845822@nixpkgs.nixlore.dev>
+In-Reply-To: <563878@nixpkgs.nixlore.dev>
+References: <563878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563896#pullrequestreview-5231905920
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563878#issuecomment-5709845822
+X-GitHub-Login: JasmineLowen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Additional motivation and context: The author of the PR removed the template in another PR not knowing that it makes reviewing harder for other people, c.f. https://github.com/NixOS/nixpkgs/pull/563544#issuecomment-5687369263
 
-Diff LGTM
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+The change is supposed to prevent similar situations where people misinterpret the existing template comment.
