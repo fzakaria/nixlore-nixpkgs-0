@@ -1,44 +1,34 @@
 From: "cybardev" <50134239+cybardev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pyrefly: 1.3.0-dev.1 -> 1.3.1
-Date: Thu, 17 Sep 2026 21:10:59 +0000
-Message-ID: <564343.patch.0ebf78ea0a56@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pyrefly: avoid autoupdates for development tags
+Date: Thu, 17 Sep 2026 21:11:00 +0000
+Message-ID: <564343.patch.adc63eaabce3@nixpkgs.nixlore.dev>
 In-Reply-To: <564343@nixpkgs.nixlore.dev>
 References: <564343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564343/commits/0ebf78ea0a56286b38767779688f45f7cd98caf5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564343/commits/adc63eaabce33d1151c3bd7e3cb4bc341ceb58f9
 X-GitHub-Login: cybardev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/py/pyrefly/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/py/pyrefly/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/py/pyrefly/package.nix b/pkgs/by-name/py/pyrefly/package.nix
-index 417171c0fe83..b7dfaf81f525 100644
+index b7dfaf81f525..8c2caafb000e 100644
 --- a/pkgs/by-name/py/pyrefly/package.nix
 +++ b/pkgs/by-name/py/pyrefly/package.nix
-@@ -10,18 +10,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "pyrefly";
--  version = "1.3.0-dev.1";
-+  version = "1.3.1";
+@@ -38,7 +38,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     export TMPDIR=$(mktemp -d)
+   '';
  
-   src = fetchFromGitHub {
-     owner = "facebook";
-     repo = "pyrefly";
-     tag = finalAttrs.version;
--    hash = "sha256-Yy++t4Dt9EqCIKWb9UUokJplc6bJe0zeZ0DjDTbPRKU=";
-+    hash = "sha256-xZ+HxB7UQUeVaPK15M6if+7aW4M+4ub397zL7DfduIw=";
-   };
+-  passthru.updateScript = nix-update-script { };
++  # avoid autoupdates for *-dev.* tags
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version-regex=^([\\d.]+)$" ];
++  };
  
-   buildAndTestSubdir = "pyrefly";
- 
--  cargoHash = "sha256-uccN2djXZPkWqbRGW/ssv7Usl85YPD4sgolOgXcqu/A=";
-+  cargoHash = "sha256-hPGV6IfgpQy+nd6jHR1bf6mFW6ppePk+Dvt1cC2dI+U=";
- 
-   buildInputs = [ rust-jemalloc-sys ];
- 
+   meta = {
+     description = "Fast type checker and IDE for Python";
