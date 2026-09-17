@@ -1,32 +1,54 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "YodaDaCoda" <YodaDaCoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beam29Packages.erlang: 29.0.6 -> 29.1
-Date: Thu, 17 Sep 2026 01:51:20 +0000
-Message-ID: <564075.patch.cfce7b719aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <564075@nixpkgs.nixlore.dev>
-References: <564075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] caprine: switch source to bankjaneo fork, 2.61.0 -> 2.61.24
+Date: Thu, 17 Sep 2026 01:55:21 +0000
+Message-ID: <564076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564075/commits/cfce7b719aa0a2ae0584ca30fa4fdd1955e705ef
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564076
+X-GitHub-Login: YodaDaCoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-29.1
----
- pkgs/development/interpreters/erlang/29.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream [sindresorhus/caprine](https://github.com/sindresorhus/caprine) has stalled: its last release was January 2026, and Facebook's Messenger UI/login changes since then have broken it for most users (293 open issues, mostly login and DOM-selector breakage). [bankjaneo/caprine](https://github.com/bankjaneo/caprine) is an actively maintained fork of the same codebase that carries the fixes needed to keep working against current Messenger, most recently released as `v2.61.24`.
 
-diff --git a/pkgs/development/interpreters/erlang/29.nix b/pkgs/development/interpreters/erlang/29.nix
-index ef7fc237d9a0..a40c8cc08ea8 100644
---- a/pkgs/development/interpreters/erlang/29.nix
-+++ b/pkgs/development/interpreters/erlang/29.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "29.0.6";
--  hash = "sha256-k5AsIz5c86XP2lA/MF9NwEJ5hD5Ln/uHqZvjhhsHBwI=";
-+  version = "29.1";
-+  hash = "sha256-G1YZCdaicgmuZYXIi6g5bRM4nkvJoLb7fGdBCD+NIvQ=";
- }
+Changelog: https://github.com/bankjaneo/caprine/releases/tag/v2.61.24
+Diff from the version this replaces: https://github.com/bankjaneo/caprine/compare/v2.60.3...v2.61.24
+
+cc @khaneliman as the current package maintainer, in case there are concerns about the switch to a fork.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564076
+base-commit: ea68747d23f7274434c8cf27dc7858f18e7ba617
