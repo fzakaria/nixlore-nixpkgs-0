@@ -1,19 +1,27 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avogadrolibs: fix license
-Date: Thu, 17 Sep 2026 17:22:31 +0000
-Message-ID: <564198.r5239145428@nixpkgs.nixlore.dev>
-In-Reply-To: <564198@nixpkgs.nixlore.dev>
-References: <564198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/tests/searx: fix and split into two tests
+Date: Thu, 17 Sep 2026 17:26:17 +0000
+Message-ID: <564242.rc4039680525@nixpkgs.nixlore.dev>
+In-Reply-To: <564242.patch.7490d59f9b93@nixpkgs.nixlore.dev>
+References: <564242@nixpkgs.nixlore.dev> <564242.patch.7490d59f9b93@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564198#pullrequestreview-5239145428
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564242#discussion_r4039680525
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
+> @@ -1,103 +1,119 @@
+> [...]
+> +          )
+> +    '';
+> +  };
+> +
+> +  # searx running in uWSGI with nginx as proxy
+> +  fancy = runTest {
+> +    name = "searx-fancy";
+> +    meta = with pkgs.lib.maintainers; {
 
-Thank you very much. Must have slipped through originally and I've never checked again :grimacing:
-
-Reviewed-by: sheepforce <sheepforce@users.noreply.github.com>
+Please get the maintainer from the package
