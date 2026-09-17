@@ -1,17 +1,15 @@
-From: "ZariTen" <ZariTen@users.noreply.github.com>
+From: "blitz" <blitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.15.3 -> 0.15.4
-Date: Thu, 17 Sep 2026 11:12:30 +0000
-Message-ID: <563916.r5234821681@nixpkgs.nixlore.dev>
-In-Reply-To: <563916@nixpkgs.nixlore.dev>
-References: <563916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] systemd: fix updatectl <-> systemd-updated communication
+Date: Thu, 17 Sep 2026 11:47:12 +0000
+Message-ID: <563894.c5713811596@nixpkgs.nixlore.dev>
+In-Reply-To: <563894@nixpkgs.nixlore.dev>
+References: <563894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563916#pullrequestreview-5234821681
-X-GitHub-Login: ZariTen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563894#issuecomment-5713811596
+X-GitHub-Login: blitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ZariTen <ZariTen@users.noreply.github.com>
+The `systemd` integration test fails on staging. FWIW, with the PR it fails the same way.
