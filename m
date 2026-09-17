@@ -1,39 +1,40 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/33] tzdata: fix unpatched shebang
-Date: Thu, 17 Sep 2026 10:09:02 +0000
-Message-ID: <564161.patch.f9395b658641@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/33] docbook-xsl-*: add missing install hooks
+Date: Thu, 17 Sep 2026 10:09:03 +0000
+Message-ID: <564161.patch.9fd11515ab97@nixpkgs.nixlore.dev>
 In-Reply-To: <564161@nixpkgs.nixlore.dev>
 References: <564161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/f9395b658641241133c5fc8344cf17c0b210755a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/9fd11515ab97a566fa74f5399948faa81db62073
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tz/tzdata/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/tz/tzdata/package.nix b/pkgs/by-name/tz/tzdata/package.nix
-index 3cab180bbc02..1959b54f39e0 100644
---- a/pkgs/by-name/tz/tzdata/package.nix
-+++ b/pkgs/by-name/tz/tzdata/package.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   fetchurl,
-   buildPackages,
-+  bashNonInteractive,
-   postgresql,
- }:
+diff --git a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
+index 3f00f85c4f0d..bb6f957c8b3b 100644
+--- a/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
++++ b/pkgs/data/sgml+xml/stylesheets/xslt/docbook-xsl/default.nix
+@@ -67,6 +67,8 @@ let
+         dontBuild = true;
  
-@@ -35,6 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
-   propagatedBuildOutputs = [ ];
- 
-+  buildInputs = [ bashNonInteractive ];
+         installPhase = ''
++          runHook preInstall
 +
-   strictDeps = true;
+           dst=$out/share/xml/${finalAttrs.pname}
+           mkdir -p $dst
+           rm -rf RELEASE* README* INSTALL TODO NEWS* BUGS install.sh tools Makefile tests extensions webhelp
+@@ -78,6 +80,8 @@ let
  
-   makeFlags = [
+           # More backwards compatibility
+           ln -s $dst $out/share/xml/docbook-xsl${legacySuffix}
++
++          runHook postInstall
+         '';
+ 
+         passthru.dbtoepub = writeScriptBin "dbtoepub" ''
