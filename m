@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skyscraper: fix build with enableXdg = true
-Date: Thu, 17 Sep 2026 18:02:31 +0000
-Message-ID: <555827.c5718989933@nixpkgs.nixlore.dev>
-In-Reply-To: <555827@nixpkgs.nixlore.dev>
-References: <555827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gerbera: 3.0.0 -> 3.2.1
+Date: Thu, 17 Sep 2026 19:27:40 +0000
+Message-ID: <555878.rc4040674768@nixpkgs.nixlore.dev>
+In-Reply-To: <555878.rc3845567858@nixpkgs.nixlore.dev>
+References: <555878@nixpkgs.nixlore.dev> <555878.rc3845567858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555827#issuecomment-5718989933
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555878#discussion_r4040674768
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/li/libzippp/package.nix b/pkgs/by-name/li/libzippp/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +  buildInputs = [ libzip zlib bzip2 xz zstd ];
+> +
+> +  meta = with lib; {
+> +    description = "A C++ wrapper for libzip";
+> +    homepage = "https://github.com";
+> +    license = licenses.mit;
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7588
+thanks for researching
