@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: 1.26.8 -> 1.26.9
-Date: Thu, 17 Sep 2026 02:23:04 +0000
-Message-ID: <564037.merged.1789611784@nixpkgs.nixlore.dev>
-In-Reply-To: <564037@nixpkgs.nixlore.dev>
-References: <564037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: 12.1.2 -> 12.1.4
+Date: Thu, 17 Sep 2026 02:23:36 +0000
+Message-ID: <563623.rc4032519661@nixpkgs.nixlore.dev>
+In-Reply-To: <563623@nixpkgs.nixlore.dev>
+References: <563623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564037
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563623#discussion_r4032519661
+X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ae588623b0b1fb4f4cf2e1b8f2bdec5cebde221.
+> diff --git a/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/ghidra-12.1.3.patch b/pkgs/tools/security/ghidra/extensions/ghidra-delinker-extension/ghidra-12.1.3.patch
+> @@ -0,0 +1,32 @@
+> [...]
+> ++        @Override
+> ++        public boolean canExportDomainObject(Class<? extends DomainObject> domainObjectClass) {
+> ++                return Program.class.isAssignableFrom(domainObjectClass);
+> ++        }
+> ++
+> +
+> + 	@Override
+> + 	public List<Option> getOptions(DomainObjectService domainObjectService) {
+
+Why is this patch needed? I read the commit message but am a little confused. Does this extension just not support the newest API? If so, I would recommend upstreaming this patch to the main project.
