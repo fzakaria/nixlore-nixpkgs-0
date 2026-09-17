@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash-language-server: 5.6.0 -> 5.8.0
-Date: Thu, 17 Sep 2026 11:28:08 +0000
-Message-ID: <564172.c5713594324@nixpkgs.nixlore.dev>
-In-Reply-To: <564172@nixpkgs.nixlore.dev>
-References: <564172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-eval-jobs: modernize
+Date: Thu, 17 Sep 2026 11:28:15 +0000
+Message-ID: <564179.r5235003007@nixpkgs.nixlore.dev>
+In-Reply-To: <564179@nixpkgs.nixlore.dev>
+References: <564179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564172#issuecomment-5713594324
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564179#pullrequestreview-5235003007
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, make sure to update the base branch in your local test to the latest master branch.
+Approved.
+
+Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
