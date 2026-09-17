@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.109.1 -> 1.6.0
-Date: Thu, 17 Sep 2026 21:53:31 +0000
-Message-ID: <564043.c5721739661@nixpkgs.nixlore.dev>
-In-Reply-To: <564043@nixpkgs.nixlore.dev>
-References: <564043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] static-server: add novalkun to maintainers
+Date: Thu, 17 Sep 2026 22:01:49 +0000
+Message-ID: <563587.merged.1789682509@nixpkgs.nixlore.dev>
+In-Reply-To: <563587@nixpkgs.nixlore.dev>
+References: <563587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564043#issuecomment-5721739661
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563587
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage re: the build failure on Darwin, it looks like you need to disable the sandbox there.
-
-Would `__darwinAllowLocalNetworking = true;` help?
+Merged into master as 7a41d748f2a37c7679dcee18ee6f315693cef453.
