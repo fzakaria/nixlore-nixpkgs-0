@@ -1,63 +1,44 @@
-From: "JaykeOps" <JaykeOps@users.noreply.github.com>
+From: "JaykeOps" <git-contact.bolster973@passmail.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-sbx: 0.39.0 -> 0.43.0
-Date: Thu, 17 Sep 2026 09:30:41 +0000
-Message-ID: <564150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-sbx: 0.39.0 -> 0.43.0
+Date: Thu, 17 Sep 2026 09:30:42 +0000
+Message-ID: <564150.patch.338a65e654e9@nixpkgs.nixlore.dev>
+In-Reply-To: <564150@nixpkgs.nixlore.dev>
+References: <564150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564150/commits/338a65e654e9a11d199c70ba750dbf651d1f2779
 X-GitHub-Login: JaykeOps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates `docker-sbx` from 0.39.0 to 0.43.0.
-
-Upstream changelog: https://github.com/docker/sbx-releases/releases/tag/v0.43.0
-
-Notable upstream changes include:
-
-* `shareSkills` in `sbxenv.yaml` has been replaced by `skills` with `off`, `readonly`, and `readwrite` modes.
-* MCP OAuth client secret names have changed to `mcp:<server>:client_secret`.
-* Environment file handling has been improved, including support for project/file directory variables.
-* Various CLI, sandbox lifecycle, credential handling, and networking improvements.
-
-## Things done
-
-* Built on platform:
-
-  * [x] x86_64-linux
-  * [ ] aarch64-linux
-  * [ ] aarch64-darwin
-* Tested, as applicable:
-
-  * [ ] [[NixOS tests](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)] in [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)].
-  * [ ] [[Package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)] at `passthru.tests`.
-  * [ ] Tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)] or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)] for functions and "core" functionality.
-* [ ] Ran `nixpkgs-review` on this PR. See [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)].
-* [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-* Nixpkgs Release Notes
-
-  * [ ] Package update: when the change is major or breaking.
-* NixOS Release Notes
-
-  * [ ] Module addition: when adding a new NixOS module.
-  * [ ] Module update: when the change is significant.
-* [x] Fits https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md, [[pkgs/README.md](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md)], [[maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)] and other READMEs.
-* [x] Follows the [[automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy)].
-
-Disclosure: This pull request description was drafted with assistance from ChatGPT and reviewed by me before submission.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564150
-base-commit: e8519f24d6a263e3231c9f7ba8b72f194b510a84
+ pkgs/by-name/do/docker-sbx/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/do/docker-sbx/package.nix b/pkgs/by-name/do/docker-sbx/package.nix
+index e08fe53b538a..1ec96b3bfc3f 100644
+--- a/pkgs/by-name/do/docker-sbx/package.nix
++++ b/pkgs/by-name/do/docker-sbx/package.nix
+@@ -15,9 +15,9 @@
+ }:
+ let
+   hashes = {
+-    "x86_64-linux" = "sha256-LsRbx5OMIML0Bv6MxyKUrVqVS9wEdgFIS4m/GhCDEdQ=";
+-    "aarch64-linux" = "sha256-OcRwpfXgmRscI1iVLiqzKnsDCb+lesYra7xktGbQLBc=";
+-    "aarch64-darwin" = "sha256-0S+gau7OKY2W2uBYEB8lZTd3CgDvRuZYR2Lg8nsGpaM=";
++    "x86_64-linux" = "sha256-PrFbhETpaaqo1jclC+8PK/kMsDCroKcBala45fzdJf4=";
++    "aarch64-linux" = "sha256-Ma46iMwIN0PllWn+3WofUns73WxWfVjlvGDGwK8ZpUA=";
++    "aarch64-darwin" = "sha256-6fybO66cVyilcm9JubNgkyhRnaV288mf2Ofl0TcAinw=";
+   };
+   platformName = {
+     "x86_64-linux" = "linux-amd64";
+@@ -27,7 +27,7 @@ let
+ in
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "docker-sbx";
+-  version = "0.39.0";
++  version = "0.43.0";
+   src =
+     let
+       throwPlat = throw "Unsupported platform ${stdenvNoCC.hostPlatform.system}";
