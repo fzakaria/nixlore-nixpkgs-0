@@ -1,52 +1,30 @@
-From: "FriedrichAltheide" <FriedrichAltheide@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virtualbox: 7.2.16 -> 7.2.18
-Date: Thu, 17 Sep 2026 09:04:17 +0000
-Message-ID: <564143.c5711798245@nixpkgs.nixlore.dev>
-In-Reply-To: <564143@nixpkgs.nixlore.dev>
-References: <564143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] src-cli: 7.6.0 -> 8.0.0
+Date: Thu, 17 Sep 2026 09:04:19 +0000
+Message-ID: <564085.c5711798639@nixpkgs.nixlore.dev>
+In-Reply-To: <564085@nixpkgs.nixlore.dev>
+References: <564085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564143#issuecomment-5711798245
-X-GitHub-Login: FriedrichAltheide
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564085#issuecomment-5711798639
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@keegancsmith wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: keegancsmith is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: keegancsmith is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 564143`
-Commit: `debbb23b3b2a35da3f210c104ab7f0254e4bf1c5`
-
----
-### `x86_64-linux`
-
-  ✅ 26 packages built:
-
-- linuxKernel.packages.linux_5_15.virtualboxGuestAdditions
-- linuxKernel.packages.linux_5_10.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_1.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_12.virtualboxGuestAdditions
-- linuxPackages.virtualboxGuestAdditions (linuxKernel.packages.linux_6_18.virtualboxGuestAdditions)
-- linuxKernel.packages.linux_6_6.virtualboxGuestAdditions
-- linuxKernel.packages.linux_6_6.virtualbox
-- linuxKernel.packages.linux_6_12.virtualbox
-- linuxKernel.packages.linux_5_15.virtualbox
-- linuxPackages_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_7_2.virtualboxGuestAdditions)
-- linuxPackages_xanmod.virtualbox (linuxKernel.packages.linux_xanmod.virtualbox)
-- linuxKernel.packages.linux_6_1.virtualbox
-- linuxPackages_xanmod_latest.virtualbox (linuxKernel.packages.linux_xanmod_latest.virtualbox, linuxPackages_xanmod_stable.virtualbox)
-- linuxPackages_xanmod.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod.virtualboxGuestAdditions)
-- linuxPackages_xanmod_stable.virtualboxGuestAdditions (linuxKernel.packages.linux_xanmod_latest.virtualboxGuestAdditions, linuxPackages_xanmod_latest.virtualboxGuestAdditions)
-- linuxPackages.virtualbox (linuxKernel.packages.linux_6_18.virtualbox)
-- linuxPackages_latest.virtualbox (linuxKernel.packages.linux_7_2.virtualbox)
-- linuxKernel.packages.linux_5_10.virtualbox
-- linuxPackages_zen.virtualbox (linuxKernel.packages.linux_zen.virtualbox)
-- linuxPackages_zen.virtualboxGuestAdditions (linuxKernel.packages.linux_zen.virtualboxGuestAdditions)
-- virtualbox
-- virtualboxExtpack
-- virtualboxHardened
-- virtualboxHeadless
-- virtualboxKvm
-- virtualboxWithExtpack
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
