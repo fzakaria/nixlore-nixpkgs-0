@@ -1,34 +1,49 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/33] libxslt: patch shebang of xslt-config
-Date: Thu, 17 Sep 2026 10:09:11 +0000
-Message-ID: <564161.patch.e5ebe97b7b7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/33] bash: patch bashbug in preFixup for interactive bash
+Date: Thu, 17 Sep 2026 10:09:12 +0000
+Message-ID: <564161.patch.98973482204c@nixpkgs.nixlore.dev>
 In-Reply-To: <564161@nixpkgs.nixlore.dev>
 References: <564161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/e5ebe97b7b7f859880417acabccac0bbd758d9e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/98973482204cfc94dbf1b4e7c3228830b2dd30ab
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libxslt/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/shells/bash/5.nix | 20 +++++++++-----------
+ 1 file changed, 9 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/li/libxslt/package.nix b/pkgs/by-name/li/libxslt/package.nix
-index e0303ba11235..f8a8fafced82 100644
---- a/pkgs/by-name/li/libxslt/package.nix
-+++ b/pkgs/by-name/li/libxslt/package.nix
-@@ -75,6 +75,11 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
+index 07726320556e..4e3077e0b991 100644
+--- a/pkgs/shells/bash/5.nix
++++ b/pkgs/shells/bash/5.nix
+@@ -154,17 +154,15 @@ lib.warnIf (withDocs != null)
+       rm -f $out/lib/bash/Makefile.inc
+     '';
  
-   enableParallelBuilding = true;
- 
-+  preFixup = ''
-+    # xslt-config will end up in $dev, so we must patch its shebangs for the build host
-+    patchShebangs --build $bin/bin/xslt-config
-+  '';
+-    postFixup =
+-      if interactive then
+-        ''
+-          substituteInPlace "$out/bin/bashbug" \
+-            --replace '#!/bin/sh' "#!$out/bin/bash"
+-        ''
+-      # most space is taken by locale data
+-      else
+-        ''
+-          rm -rf "$out/share" "$out/bin/bashbug"
+-        '';
++    preFixup = lib.optionalString interactive ''
++      substituteInPlace "$out/bin/bashbug" \
++        --replace-fail '#!/bin/sh' "#!$out/bin/bash"
++    '';
 +
-   postFixup = ''
-     moveToOutput bin/xslt-config "$dev"
-     moveToOutput lib/xsltConf.sh "$dev"
++    # most space is taken by locale data
++    postFixup = lib.optionalString (!interactive) ''
++      rm -rf "$out/share" "$out/bin/bashbug"
++    '';
+ 
+     passthru = {
+       shellPath = "/bin/bash";
