@@ -1,36 +1,54 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "Florian Franzen" <Florian.Franzen@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warzone2100: fix build with vulkan-headers 1.4.350+
-Date: Thu, 17 Sep 2026 11:01:08 +0000
-Message-ID: <564173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warzone2100: fix build with vulkan-headers 1.4.350+
+Date: Thu, 17 Sep 2026 11:01:09 +0000
+Message-ID: <564173.patch.03d6863dcc1b@nixpkgs.nixlore.dev>
+In-Reply-To: <564173@nixpkgs.nixlore.dev>
+References: <564173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564173/commits/03d6863dcc1bddf633dd2f4b9ad1454cf3a65d45
 X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`warzone2100` has been failing on Hydra since the vulkan-headers 1.4.341 -> 1.4.350 bump in b3147b179a9b ([latest failed build](https://hydra.nixos.org/build/345438121)):
-
-```
-lib/ivis_opengl/gfx_api_vk.cpp:4258:95: error: 'eVkColorspaceSrgbNonlinear'
-    is not a member of 'vk::ColorSpaceKHR'
-```
-
-## Backported patches:
-
-* [Warzone2100/warzone2100#4918](https://github.com/Warzone2100/warzone2100/pull/4918): replaces the deprecated alias removed which fixes the failing build.
-* [Warzone2100/warzone2100#5026](https://github.com/Warzone2100/warzone2100/pull/5026): avoids passing a null pointer and therefore fixes a runtime crash with the updated vulkan headers.
-
-Both patches are in upstream master only, which are not part of an official release yet, so they can be dropped on the next version bump.
-
-No backport needed as stable is still on `1.4.341.0`.
-
-## Things done
-
-* Built and run on x86_64-linux.
-* `nixosTests.warzone2100` passes. (**note:** uses the OpenGL backend, not Vulkan)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564173
-base-commit: b2dbb5dbf7b9cd214e8d3ef4d33c791ff0de51cb
+ pkgs/by-name/wa/warzone2100/package.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/by-name/wa/warzone2100/package.nix b/pkgs/by-name/wa/warzone2100/package.nix
+index 79c6fbeffa95..c208e2c85c95 100644
+--- a/pkgs/by-name/wa/warzone2100/package.nix
++++ b/pkgs/by-name/wa/warzone2100/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   cmake,
+   ninja,
+   p7zip,
+@@ -57,6 +58,23 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-le5NW4hoDqGxzyMLZ+qEAo4IokWLhGBayff7nrl8Tjc=";
+   };
+ 
++  # Build and runtime compatibility with vulkan-headers 1.4.350+, backported
++  # from upstream master. Can be dropped on the next version bump.
++  # https://github.com/Warzone2100/warzone2100/pull/4918
++  # https://github.com/Warzone2100/warzone2100/pull/5026
++  patches = [
++    (fetchpatch {
++      name = "vulkan-headers-1.4.350-drop-deprecated-colorspace-alias.patch";
++      url = "https://github.com/Warzone2100/warzone2100/commit/8701c62ae68ca70da43ec915cbf6776c492e6656.patch";
++      hash = "sha256-Rk6Hq5d78ZZfr2/Ar1LFrG40rjuVBdvVLs5InVBPn58=";
++    })
++    (fetchpatch {
++      name = "vulkan-headers-1.4.357-dispatch-loader-init.patch";
++      url = "https://github.com/Warzone2100/warzone2100/commit/8f1c344b8c5dca71f2bbdd28278fd8c82ffb3e28.patch";
++      hash = "sha256-CfK05EQKR5RcRvc7tmiF5VU/9lwzbVmiU58lXwYivQQ=";
++    })
++  ];
++
+   buildInputs = [
+     sdl3
+     libtheora
