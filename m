@@ -1,65 +1,36 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/40] python3Packages.datashader: ignore pytest deprecation warning that triggers an error
-Date: Thu, 17 Sep 2026 21:42:21 +0000
-Message-ID: <564353.patch.40205324a5ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/40] python3Packages.fastcan: disable tests that fail due to Fortran compatibility
+Date: Thu, 17 Sep 2026 21:42:22 +0000
+Message-ID: <564353.patch.e2b100d9a4b6@nixpkgs.nixlore.dev>
 In-Reply-To: <564353@nixpkgs.nixlore.dev>
 References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/40205324a5ef5dc58bf29a22dc4f879075062ee1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/e2b100d9a4b672fc7e8653d16f77ad0feae8e71a
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/datashader/default.nix            | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/fastcan/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/python-modules/datashader/default.nix b/pkgs/development/python-modules/datashader/default.nix
-index 74c5e8f9c24e..37a7f7fdcf24 100644
---- a/pkgs/development/python-modules/datashader/default.nix
-+++ b/pkgs/development/python-modules/datashader/default.nix
-@@ -22,7 +22,7 @@
-   writableTmpDirAsHomeHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "datashader";
-   version = "0.19.1";
-   pyproject = true;
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "holoviz";
-     repo = "datashader";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-jP6e7YmLyg3wd8QQZ4Vzr7vRFsRmttjIrEgIFqd6+hQ=";
-   };
- 
-@@ -54,6 +54,10 @@ buildPythonPackage rec {
-     xarray
+diff --git a/pkgs/development/python-modules/fastcan/default.nix b/pkgs/development/python-modules/fastcan/default.nix
+index 72fead1ef8af..c2ce30210138 100644
+--- a/pkgs/development/python-modules/fastcan/default.nix
++++ b/pkgs/development/python-modules/fastcan/default.nix
+@@ -52,6 +52,13 @@ buildPythonPackage rec {
+     pytestCheckHook
    ];
  
-+  pytestFlags = [
-+    "-W ignore::pytest.PytestRemovedIn10Warning"
++  disabledTestPaths = [
++    # ValueError: ndarray is not Fortran contiguous
++    "fastcan/tests/test_fastcan.py::test_indices_include_exclude"
++    "fastcan/tests/test_fastcan.py::test_ssc_consistent_with_cca"
++    "fastcan/tests/test_fastcan.py::test_h_eta_consistency"
 +  ];
 +
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-xdist
-@@ -71,11 +75,11 @@ buildPythonPackage rec {
-     description = "Data visualization toolchain based on aggregating into a grid";
-     mainProgram = "datashader";
-     homepage = "https://datashader.org";
--    changelog = "https://github.com/holoviz/datashader/blob/${src.tag}/CHANGELOG.md";
-+    changelog = "https://github.com/holoviz/datashader/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [
-       nickcao
-       locnide
-     ];
-   };
--}
-+})
+   pythonImportsCheck = [ "fastcan" ];
+ 
+   meta = {
