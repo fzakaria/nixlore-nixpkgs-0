@@ -1,35 +1,46 @@
-From: "Alex Epelde" <alex@epelde.net>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcubePlugins.carddav: 4.4.6 -> 5.1.3
-Date: Thu, 17 Sep 2026 04:41:59 +0000
-Message-ID: <564104.patch.279c3217f4ec@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roundcubePlugins.carddav: 4.4.6 -> 5.1.3
+Date: Thu, 17 Sep 2026 04:50:58 +0000
+Message-ID: <564104.c5708791364@nixpkgs.nixlore.dev>
 In-Reply-To: <564104@nixpkgs.nixlore.dev>
 References: <564104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564104/commits/279c3217f4ec7d6bcbb814c1cf8147088b07b796
-X-GitHub-Login: alejo7797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564104#issuecomment-5708791364
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/roundcube/plugins/carddav/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/roundcube/plugins/carddav/default.nix b/pkgs/servers/roundcube/plugins/carddav/default.nix
-index a38739840967..25013b5330d9 100644
---- a/pkgs/servers/roundcube/plugins/carddav/default.nix
-+++ b/pkgs/servers/roundcube/plugins/carddav/default.nix
-@@ -2,10 +2,10 @@
- 
- roundcubePlugin rec {
-   pname = "carddav";
--  version = "4.4.6";
-+  version = "5.1.3";
- 
-   src = fetchzip {
-     url = "https://github.com/mstilkerich/rcmcarddav/releases/download/v${version}/carddav-v${version}.tar.gz";
--    sha256 = "10s4idf5kmkap47fn3i4jkr3mbipibdjcqds8p6p906nr45ngs57";
-+    sha256 = "sha256-INWMFNVs+hDJb0tYjmM3x6JtXpR6WAwPn2ZuVuDzjXo=";
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564104`
+Commit: [`279c3217f4ec7d6bcbb814c1cf8147088b07b796`](https://github.com/NixOS/nixpkgs/commit/279c3217f4ec7d6bcbb814c1cf8147088b07b796) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/279c3217f4ec7d6bcbb814c1cf8147088b07b796..pull/564104/head))
+Merge: [`3b44043f767bc1461097e7ee851f21bc2f16c050`](https://github.com/NixOS/nixpkgs/commit/3b44043f767bc1461097e7ee851f21bc2f16c050)
+
+Triggered by @alejo7797 (17302493)
+Logs: https://github.com/alejo7797/nixpkgs-review-gha/actions/runs/35183271330/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- roundcubePlugins.carddav
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- roundcubePlugins.carddav
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- roundcubePlugins.carddav
