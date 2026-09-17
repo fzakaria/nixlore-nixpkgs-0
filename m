@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ciferkey" <ciferkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vorta: 0.11.5 -> 0.11.6
-Date: Thu, 17 Sep 2026 13:01:34 +0000
-Message-ID: <564029.merged.1789650094@nixpkgs.nixlore.dev>
-In-Reply-To: <564029@nixpkgs.nixlore.dev>
-References: <564029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trailer: init at 1.9.0
+Date: Thu, 17 Sep 2026 13:16:59 +0000
+Message-ID: <564003.rc4037239849@nixpkgs.nixlore.dev>
+In-Reply-To: <564003.rc4037005328@nixpkgs.nixlore.dev>
+References: <564003@nixpkgs.nixlore.dev> <564003.rc4037005328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564029
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564003#discussion_r4037239849
+X-GitHub-Login: ciferkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a3cc17a68cc66ebd6e907915f63f41ef910427c.
+> diff --git a/pkgs/by-name/tr/trailer/package.nix b/pkgs/by-name/tr/trailer/package.nix
+
+Going to do this with one change, looks like I need `''${GITHUB_TOKEN:+-u`
