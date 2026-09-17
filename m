@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libuldaq: 1.2.1 -> 1.2.2
-Date: Thu, 17 Sep 2026 20:06:02 +0000
-Message-ID: <564073.r5240887046@nixpkgs.nixlore.dev>
-In-Reply-To: <564073@nixpkgs.nixlore.dev>
-References: <564073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plac: 1.4.6 -> 1.4.7
+Date: Thu, 17 Sep 2026 20:06:03 +0000
+Message-ID: <564102.merged.1789675563@nixpkgs.nixlore.dev>
+In-Reply-To: <564102@nixpkgs.nixlore.dev>
+References: <564102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564073#pullrequestreview-5240887046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564102
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 5af1d280d9aa16e430e31a368ad7baeb46ad4595.
