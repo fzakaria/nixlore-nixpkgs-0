@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Rails security issue GHSA-xr9x-r78c-5hrm
-Date: Wed, 16 Sep 2026 21:31:28 +0000
-Message-ID: <547144.closed.1789594288@nixpkgs.nixlore.dev>
-In-Reply-To: <547144@nixpkgs.nixlore.dev>
-References: <547144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-mtpfs: drop
+Date: Thu, 17 Sep 2026 14:47:48 +0000
+Message-ID: <547273.merged.1789656468@nixpkgs.nixlore.dev>
+In-Reply-To: <547273@nixpkgs.nixlore.dev>
+References: <547273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/547144
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/547273
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 1bc428472930486b972b369e831c4a7cf375d1ed.
