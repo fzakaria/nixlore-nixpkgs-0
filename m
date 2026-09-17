@@ -1,58 +1,47 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "Nivayu" <nivalux@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xwayland-satellite: fix dropdown closing instantly
-Date: Thu, 17 Sep 2026 16:16:46 +0000
-Message-ID: <564273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xwayland-satellite: fix dropdown closing instantly
+Date: Thu, 17 Sep 2026 16:16:47 +0000
+Message-ID: <564273.patch.699acb09a6ce@nixpkgs.nixlore.dev>
+In-Reply-To: <564273@nixpkgs.nixlore.dev>
+References: <564273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564273/commits/699acb09a6ce2b55d5eee4af74dd9a0e1a8a3b99
 X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently using steam with xwayland-satellite can have broken dropdowns, which close instantly. It is already fixed upstream in https://github.com/Supreeeme/xwayland-satellite/pull/494 but not released yet.
-
-Not sure what the right procedure is for this. 
-Do we:
-1) Keep it as it is, until it get's released upstream.
-2) Add the patch from that one PR as done here.
-3) Switch to the current master commit from upstream.
-
-## Things done
-
-I added that PR as a patch here to fix that issue, until it get's released.
-I tried it out on my own system and after adding this patch steam dropdown worked on my system.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564273
-base-commit: e6d44bcd4a8ceb2e3315299d6faaa6f92511b409
+ pkgs/by-name/xw/xwayland-satellite/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/xw/xwayland-satellite/package.nix b/pkgs/by-name/xw/xwayland-satellite/package.nix
+index 55440713e509..07750c76d116 100644
+--- a/pkgs/by-name/xw/xwayland-satellite/package.nix
++++ b/pkgs/by-name/xw/xwayland-satellite/package.nix
+@@ -9,6 +9,7 @@
+   rustPlatform,
+   libxcb-cursor,
+   xwayland,
++  fetchpatch2,
+   withSystemd ? true,
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -22,6 +23,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-Mb7jpqnrcYCfNSItIkkHpuR3YxWFxPuIBfcwNKlRBkk=";
+   };
+ 
++  patches = [
++    # fix steam dropdowns closing instantly and unity add component not focusing
++    # https://github.com/Supreeeme/xwayland-satellite/pull/494
++    (fetchpatch2 {
++      name = "fix-dropdowns-closing-instantly";
++      url = "https://github.com/Supreeeme/xwayland-satellite/commit/add2795134593faafce60e404a0a75df68e9ee0c.diff?full_index=1";
++      hash = "sha256-6QOZsE4/OoYjzNlzkzMmx6d9rcuh66AHjTBUqHnAWxU=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace resources/xwayland-satellite.service \
+       --replace-fail '/usr/local/bin' "$out/bin"
