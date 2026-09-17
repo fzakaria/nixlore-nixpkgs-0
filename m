@@ -1,33 +1,31 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/40] python3Packages.llm-tools-quickjs: disable tests due to a broken comparison
-Date: Thu, 17 Sep 2026 21:42:37 +0000
-Message-ID: <564353.patch.121ce9fcc2a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/40] python3Packages.imagededup: fix version typo
+Date: Thu, 17 Sep 2026 21:42:38 +0000
+Message-ID: <564353.patch.cf255461fb3c@nixpkgs.nixlore.dev>
 In-Reply-To: <564353@nixpkgs.nixlore.dev>
 References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/121ce9fcc2a528965cbec85d84f95a044f405d6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/cf255461fb3c2af898d980d8ee2474b81064c46c
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/llm-tools-quickjs/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/development/python-modules/imagededup/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/llm-tools-quickjs/default.nix b/pkgs/development/python-modules/llm-tools-quickjs/default.nix
-index ad447a01ade1..7363f1ef55d3 100644
---- a/pkgs/development/python-modules/llm-tools-quickjs/default.nix
-+++ b/pkgs/development/python-modules/llm-tools-quickjs/default.nix
-@@ -38,6 +38,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/imagededup/default.nix b/pkgs/development/python-modules/imagededup/default.nix
+index 715c42c2170d..f9a760729abe 100644
+--- a/pkgs/development/python-modules/imagededup/default.nix
++++ b/pkgs/development/python-modules/imagededup/default.nix
+@@ -31,7 +31,7 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "imagededup";
+-  version = "03.3";
++  version = "0.3.3";
+   pyproject = true;
  
-   pythonImportsCheck = [ "llm_tools_quickjs" ];
- 
-+  # both tests expect a tool_call_id==None but get an actual value
-+  # https://github.com/simonw/llm-tools-sqlite/issues/4 covers this repo as well
-+  doCheck = false;
-+
-   passthru.tests = llm.mkPluginTest llm-tools-quickjs;
- 
-   meta = {
+   src = fetchFromGitHub {
