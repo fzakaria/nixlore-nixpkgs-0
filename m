@@ -1,15 +1,17 @@
-From: "rszyma" <rszyma@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/qemu-vm: restore symlink resolution in sharedDirectories
-Date: Thu, 17 Sep 2026 23:55:44 +0000
-Message-ID: <564379.c5722831546@nixpkgs.nixlore.dev>
-In-Reply-To: <564379@nixpkgs.nixlore.dev>
-References: <564379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: import upstream patch in the hope to fix unpacking flakyness
+Date: Thu, 17 Sep 2026 23:58:25 +0000
+Message-ID: <564332.c5722856948@nixpkgs.nixlore.dev>
+In-Reply-To: <564332@nixpkgs.nixlore.dev>
+References: <564332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564379#issuecomment-5722831546
-X-GitHub-Login: rszyma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564332#issuecomment-5722856948
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging people from prev PR: @nikstur, @jfly, @Ma27, @Erethon, @fricklerhandwerk, @Lassulus
+Build-time `fonts.conf` is for tests. It doesn't fix _all_ the problems with missing fonts in tests, but it improves the situation a lot.
+
+Runtime it is supposed to use the system or user `fonts.conf`
