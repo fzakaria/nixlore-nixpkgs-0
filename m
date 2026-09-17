@@ -1,53 +1,72 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xreader: 4.6.5 -> 4.6.7, xepub: init at 1.0.1
-Date: Thu, 17 Sep 2026 15:22:52 +0000
-Message-ID: <564257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xreader: 4.6.5 -> 4.6.7
+Date: Thu, 17 Sep 2026 15:22:53 +0000
+Message-ID: <564257.patch.8d44f5b7c11f@nixpkgs.nixlore.dev>
+In-Reply-To: <564257@nixpkgs.nixlore.dev>
+References: <564257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564257/commits/8d44f5b7c11f3740160c100e3c37ab2ab25e4228
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-epub support was removed from xreader.
-
-Note that xepub opens epub files [with various network filters](https://github.com/xapp-project/xepub/blob/master/SECURITY.md).
-
-https://blog.linuxmint.com/?p=5067
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/linuxmint/xreader/compare/4.6.5...4.6.7
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564257
-base-commit: 7aaf71697adf09df7ba3dc4132799d073a076fe8
+ pkgs/by-name/xr/xreader/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/xr/xreader/package.nix b/pkgs/by-name/xr/xreader/package.nix
+index e47ecd43217d..bb4aef24f9dd 100644
+--- a/pkgs/by-name/xr/xreader/package.nix
++++ b/pkgs/by-name/xr/xreader/package.nix
+@@ -19,8 +19,6 @@
+   poppler,
+   libspectre,
+   libgxps,
+-  webkitgtk_4_1,
+-  mathjax,
+   ninja,
+   djvulibre,
+   backends ? [
+@@ -31,19 +29,18 @@
+     "pixbuf"
+     "comics"
+     "xps"
+-    "epub"
+   ],
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "xreader";
+-  version = "4.6.5";
++  version = "4.6.7";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "xreader";
+     rev = finalAttrs.version;
+-    hash = "sha256-wycQmScxuSlo6Ln6piSBF7kmzvi6FnTm/ES/Ds+/h8I=";
++    hash = "sha256-mSaEVXwX6rErIEi9KxmMrGYunZFK8AbxNCTl8EJQGTM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -57,8 +54,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   mesonFlags = [
+-    # FIXME: `MathJax.js` is only available in MathJax 2.7.x.
+-    "-Dmathjax-directory=${mathjax}"
+     "-Dintrospection=true"
+   ]
+   ++ (map (x: "-D${x}=true") backends);
+@@ -74,8 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
+     poppler
+     libspectre
+     libgxps
+-    webkitgtk_4_1
+-    mathjax
+     djvulibre
+   ];
+ 
