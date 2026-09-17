@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkpwn: 0.6.1 -> 0.6.2
-Date: Thu, 17 Sep 2026 20:10:25 +0000
-Message-ID: <564035.r5240934294@nixpkgs.nixlore.dev>
-In-Reply-To: <564035@nixpkgs.nixlore.dev>
-References: <564035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-release: 1.1.5 -> 1.1.6
+Date: Thu, 17 Sep 2026 20:11:41 +0000
+Message-ID: <564047.r5240945197@nixpkgs.nixlore.dev>
+In-Reply-To: <564047@nixpkgs.nixlore.dev>
+References: <564047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564035#pullrequestreview-5240934294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564047#pullrequestreview-5240945197
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
