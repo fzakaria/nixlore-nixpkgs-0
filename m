@@ -1,39 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: LightGBM through 4.7.0 Out-of-Bounds Write via Crafted Model
-Date: Thu, 17 Sep 2026 14:30:23 +0000
-Message-ID: <564237@nixpkgs.nixlore.dev>
+Subject: Open5GS PFCP types.c ogs_pfcp_parse_volume_measurement null pointer dereference
+Date: Thu, 17 Sep 2026 14:30:26 +0000
+Message-ID: <564238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564238
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2627)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2628)
 
-## [CVE-2026-92786](https://nvd.nist.gov/vuln/detail/CVE-2026-92786)
+## [CVE-2026-92417](https://nvd.nist.gov/vuln/detail/CVE-2026-92417)
 
-**8.5 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**7.1 HIGH** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): None (N)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): None (N)
+- Vulnerable System Impact Integrity (VI): None (N)
 - Vulnerable System Impact Availability (VA): High (H)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Exploit Maturity (E): Not Defined (X)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): None (N)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): None (N)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
 - Modified Vulnerable System Impact Availability (MVA): High (H)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
@@ -47,31 +48,26 @@ Content-Transfer-Encoding: 8bit
 - Confidentiality Req. (CR): Not Defined (X)
 - Integrity Req. (IR): Not Defined (X)
 - Availability Req. (AR): Not Defined (X)
-- Exploit Maturity (E): Not Defined (X)
 
-**LightGBM through 4.7.0 Out-of-Bounds Write via Crafted Model**
-LightGBM through 4.7.0 fails to validate child and split array values when parsing text models, allowing attackers to write out-of-bounds memory during SHAP prediction. Attackers can craft malicious model files with invalid node references that trigger out-of-bounds writes at attacker-chosen offsets in the leaf_depth_ buffer during feature contribution computation.
+**Open5GS PFCP types.c ogs_pfcp_parse_volume_measurement null pointer dereference**
+A vulnerability was found in Open5GS up to 2.8.0. This affects the function ogs_pfcp_parse_volume_measurement in the library lib/pfcp/types.c of the component PFCP Handler. The manipulation results in null pointer dereference. The attack may be launched remotely. The patch is identified as 8f07b507b78ff94776f2cd49276eb116ed93d7f2. A patch should be applied to remediate this issue.
 
 ### References
 
-- [GitHub Issue #7357](https://github.com/lightgbm-org/LightGBM/issues/7357) (`issue-tracking`)
-- https://github.com/lightgbm-org/LightGBM (`product`)
-- [RecomputeLeafDepths writes at the bit-inverted child value with no bounds check](https://github.com/lightgbm-org/LightGBM/blob/v4.6.0/include/LightGBM/tree.h#L691-L698) (`technical-description`)
-- [child and split arrays are parsed with only a length check](https://github.com/lightgbm-org/LightGBM/blob/v4.6.0/src/io/tree.cpp#L750-L766) (`technical-description`)
-- [VulnCheck Advisory: LightGBM through 4.7.0 Out-of-Bounds Write via Crafted Model](https://www.vulncheck.com/advisories/lightgbm-through-4.7.0-out-of-bounds-write-via-crafted-model) (`third-party-advisory`)
+- [VDB-405595 | Open5GS PFCP types.c ogs_pfcp_parse_volume_measurement null pointer dereference](https://vuldb.com/vuln/405595) (`technical-description`, `vdb-entry`)
+- [VDB-405595 | CTI Indicators (IOB, IOC, IOA)](https://vuldb.com/vuln/405595/cti) (`permissions-required`, `signature`)
+- [CVE-2026-92417 | CVE Analysis and Report](https://vuldb.com/cve/CVE-2026-92417) (`third-party-advisory`)
+- [Submit #940465 | Open5GS <= 2.8.0 (latest) Denial of service](https://vuldb.com/submit/940465) (`third-party-advisory`)
+- https://github.com/open5gs/open5gs/issues/4745 (`issue-tracking`)
+- https://github.com/open5gs/open5gs/commit/8f07b507b78ff94776f2cd49276eb116ed93d7f2 (`patch`)
+- https://github.com/open5gs/open5gs/ (`product`)
 
 ### Affected packages
 
-- `lightgbm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+lightgbm+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.0@nixos-26.05
-  - 4.6.0@nixos-unstable
-- `python313Packages.lightgbm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.lightgbm+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.0@nixos-26.05
-  - 4.6.0@nixos-unstable
-- `python314Packages.lightgbm` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.lightgbm+in%3Atitle+-%3E+in%3Atitle))
-  - 4.6.0@nixos-26.05
-  - 4.6.0@nixos-unstable
-Affected package maintainers: cc @nviets, @teh, @flokli
+- `open5gs` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+open5gs+in%3Atitle+-%3E+in%3Atitle))
+  - 2.7.7@nixos-26.05
+  - 2.7.7@nixos-unstable
+Affected package maintainers: cc @xddxdd, @Bot-wxt1221
 
 # Next steps
 
@@ -79,4 +75,4 @@ Affected package maintainers: cc @nviets, @teh, @flokli
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/564237
+GitHub: https://github.com/NixOS/nixpkgs/issues/564238
