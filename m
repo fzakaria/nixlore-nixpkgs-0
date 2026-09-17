@@ -1,17 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: 2.36.0 -> 2.36.1
-Date: Thu, 17 Sep 2026 21:13:23 +0000
-Message-ID: <564057.c5721302495@nixpkgs.nixlore.dev>
-In-Reply-To: <564057@nixpkgs.nixlore.dev>
-References: <564057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pgschema: 1.12.5 -> 1.13.0
+Date: Thu, 17 Sep 2026 21:15:18 +0000
+Message-ID: <564201.c5721323358@nixpkgs.nixlore.dev>
+In-Reply-To: <564201@nixpkgs.nixlore.dev>
+References: <564201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564057#issuecomment-5721302495
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564201#issuecomment-5721323358
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, sorry I meant to type "I was able to build audiobookshelf.tests on both x86_64-linux and aarch64-linux"
+## `nixpkgs-review` result
 
-I'd prefer to split those other off if possible, given they impact more things. fwiw I was able to build jellyfin on the whole PR, so I wonder if your aarch64-linux env is having problems.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564201`
+Commit: `14588a36bad3071dcddeae7d78e809b1410e6be4`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- pgschema
