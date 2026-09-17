@@ -1,27 +1,19 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "junglerobba" <junglerobba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zabbix-agent2-plugin-postgresql: 7.4.13 -> 7.4.14, use finalAttrs
-Date: Thu, 17 Sep 2026 20:34:48 +0000
-Message-ID: <564328.c5720863282@nixpkgs.nixlore.dev>
-In-Reply-To: <564328@nixpkgs.nixlore.dev>
-References: <564328@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cargo-llvm-cov: 0.8.5 -> 0.8.7
+Date: Thu, 17 Sep 2026 20:35:30 +0000
+Message-ID: <564333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564328#issuecomment-5720863282
-X-GitHub-Login: thelolcoder2007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564333
+X-GitHub-Login: junglerobba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+(cherry picked from commit 56ef6c77f4fae27ac66d55e64aa489d12ef13469)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 564328`
-Commit: `2fc8b637d7273c88bc0cd3335bd51080e9213ddb`
+Backport of https://github.com/NixOS/nixpkgs/pull/542567 for support for the v2 build-dir layout
 
 ---
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- zabbix-agent2-plugin-postgresql
+GitHub: https://github.com/NixOS/nixpkgs/pull/564333
+base-commit: b5699b69895d6be27bfa8b0916905b6b38cc39be
