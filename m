@@ -1,36 +1,33 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/40] python3Packages.kotsu: disable broken tests
-Date: Thu, 17 Sep 2026 21:42:32 +0000
-Message-ID: <564353.patch.0a04627554c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/40] python3Packages.linearmodels: disable tests with duplicate parameterization IDs
+Date: Thu, 17 Sep 2026 21:42:33 +0000
+Message-ID: <564353.patch.38246f04ae0e@nixpkgs.nixlore.dev>
 In-Reply-To: <564353@nixpkgs.nixlore.dev>
 References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/0a04627554c31451cedc5c31ee0281a47e45ae50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/38246f04ae0e1f2ea67d08ffcb806cf61da07545
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kotsu/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/python-modules/linearmodels/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/kotsu/default.nix b/pkgs/development/python-modules/kotsu/default.nix
-index 794d4f6e2998..754a703ae6d0 100644
---- a/pkgs/development/python-modules/kotsu/default.nix
-+++ b/pkgs/development/python-modules/kotsu/default.nix
-@@ -33,6 +33,13 @@ buildPythonPackage rec {
-     pytest-mock
-     scikit-learn
+diff --git a/pkgs/development/python-modules/linearmodels/default.nix b/pkgs/development/python-modules/linearmodels/default.nix
+index 5e5bceb6daf8..603818e79e8e 100644
+--- a/pkgs/development/python-modules/linearmodels/default.nix
++++ b/pkgs/development/python-modules/linearmodels/default.nix
+@@ -74,6 +74,10 @@ buildPythonPackage (finalAttrs: {
+   disabledTestPaths = [
+     # Skip long-running tests
+     "linearmodels/tests/panel/test_panel_ols.py"
++
++    # Duplicate parametrization IDs detected, but strict_parametrization_ids is set
++    "linearmodels/tests/system"
++    "linearmodels/tests/panel"
    ];
-+
-+  disabledTests = [
-+    # AssertionError: Attributes of DataFrame.iloc[:, 0] (column name="validation_id") are different
-+    "test_form_results"
-+    "test_force_rerun"
-+  ];
-+
-   pythonImportsCheck = [ "kotsu" ];
  
    meta = {
