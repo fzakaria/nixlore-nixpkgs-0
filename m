@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.11.0 -> 0.12.0
-Date: Thu, 17 Sep 2026 20:05:47 +0000
-Message-ID: <564123.c5720512878@nixpkgs.nixlore.dev>
-In-Reply-To: <564123@nixpkgs.nixlore.dev>
-References: <564123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libuldaq: 1.2.1 -> 1.2.2
+Date: Thu, 17 Sep 2026 20:06:02 +0000
+Message-ID: <564073.r5240887046@nixpkgs.nixlore.dev>
+In-Reply-To: <564073@nixpkgs.nixlore.dev>
+References: <564073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564123#issuecomment-5720512878
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564073#pullrequestreview-5240887046
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564324
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
