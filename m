@@ -1,15 +1,15 @@
-From: "rachitvrma" <rachitvrma@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/noctalia-greeter: add setting
-Date: Thu, 17 Sep 2026 01:35:39 +0000
-Message-ID: <563995.closed.1789608939@nixpkgs.nixlore.dev>
-In-Reply-To: <563995@nixpkgs.nixlore.dev>
-References: <563995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] keycloak: 26.7.3 -> 26.7.4
+Date: Thu, 17 Sep 2026 01:38:54 +0000
+Message-ID: <564044.merged.1789609134@nixpkgs.nixlore.dev>
+In-Reply-To: <564044@nixpkgs.nixlore.dev>
+References: <564044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563995
-X-GitHub-Login: rachitvrma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564044
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into release-26.05 as 385da87a3a8fe041e18f18c72e0f6529a454a749.
