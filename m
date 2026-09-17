@@ -1,188 +1,176 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/40] python3Packages.openai: 2.53.0 -> 3.14.1
-Date: Thu, 17 Sep 2026 21:42:10 +0000
-Message-ID: <564353.patch.ea469a4a56be@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/40] python3Packages.llm: 0.31.1 -> 0.35
+Date: Thu, 17 Sep 2026 21:42:11 +0000
+Message-ID: <564353.patch.97fbbb128d6e@nixpkgs.nixlore.dev>
 In-Reply-To: <564353@nixpkgs.nixlore.dev>
 References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/ea469a4a56be6f97671e490d26519d58abc930c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/97fbbb128d6e4633878eb1c01741a206e9ce48f2
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/openai/default.nix         | 79 ++++++++-----------
- 1 file changed, 33 insertions(+), 46 deletions(-)
+ .../python-modules/llm/default.nix            | 21 ++----
+ ...ommit-inside-content_hash-embeddings.patch | 66 -------------------
+ 2 files changed, 6 insertions(+), 81 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/llm/do-not-commit-inside-content_hash-embeddings.patch
 
-diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
-index 60af6eade212..9c17cc39c7ac 100644
---- a/pkgs/development/python-modules/openai/default.nix
-+++ b/pkgs/development/python-modules/openai/default.nix
-@@ -5,48 +5,32 @@
- 
-   # build-system
-   hatchling,
--  hatch-fancy-pypi-readme,
-+
-+  # native build inputs
-+  bash,
- 
-   # dependencies
-   anyio,
--  distro,
--  httpx,
-+  httpx2,
-   jiter,
-   pydantic,
-   sniffio,
--  tqdm,
-   typing-extensions,
- 
--  # optional-dependencies (aiohttp)
-+  # optional-dependencies
-   aiohttp,
--  httpx-aiohttp,
--
--  # optional-dependencies (bedock)
-   botocore,
--
--  # optional-dependencies (datalib)
-   numpy,
-   pandas,
--  pandas-stubs,
--
--  # optional-dependencies (httpx2)
--  httpx2,
--
--  # optional-dependencies (realtime)
--  websockets,
--
--  # optional-dependencies (voice-helpers)
-   sounddevice,
-+  urllib3,
-+  websockets,
- 
-   # check deps
+diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
+index eeb9194dbafb..b42444064c50 100644
+--- a/pkgs/development/python-modules/llm/default.nix
++++ b/pkgs/development/python-modules/llm/default.nix
+@@ -4,13 +4,13 @@
+   callPackage,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch2,
    pytestCheckHook,
--  dirty-equals,
-   inline-snapshot,
--  jsonschema,
+-  replaceVars,
+   setuptools,
+   click-default-group,
+   condense-json,
++  httpx2,
+   numpy,
++  httpx2-pytest,
+   openai,
+   pip,
+   pluggy,
+@@ -22,9 +22,7 @@
+   sqlite-migrate,
+   cogapp,
    pytest-asyncio,
--  pytest-mock,
-   pytest-xdist,
--  respx,
+-  pytest-httpx,
+   pytest-recording,
+-  sqlite,
+   sqlite-utils,
+   syrupy,
+   llm-echo,
+@@ -166,7 +164,7 @@ let
+   );
+   llm = buildPythonPackage (finalAttrs: {
+     pname = "llm";
+-    version = "0.31.1";
++    version = "0.35";
+     pyproject = true;
+     __structuredAttrs = true;
  
-   # optional-dependencies toggle
-   withAiohttp ? false,
-@@ -57,31 +41,36 @@
+@@ -176,17 +174,11 @@ let
+       owner = "simonw";
+       repo = "llm";
+       tag = finalAttrs.version;
+-      hash = "sha256-XxQ6IQyuO1rxQtiyb4VGrM7uGoffuNN5BhyI4YDxnZg=";
++      hash = "sha256-vaoNxU1KIuT7EV9uiCAA7JamtwExONPlnmjioDE3wH8=";
+     };
  
- buildPythonPackage (finalAttrs: {
-   pname = "openai";
--  version = "2.53.0";
-+  version = "3.14.1";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "openai";
-     repo = "openai-python";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XwiSIKjYD07zhx8uIO8wsPWdAASBCJ5KqFUgdk+uaUU=";
-+    hash = "sha256-7oFIiENP5d/TAVbkjtsjcsuin+qJ/tmjSdzXgu/qsCE=";
-   };
- 
--  postPatch = ''substituteInPlace pyproject.toml --replace-fail "hatchling==1.26.3" "hatchling"'';
-+  postPatch = ''
-+    substituteInPlace pyproject.toml --replace-fail "hatchling==1.27.0" "hatchling"
-+    substituteInPlace tests/test_uv_workflows.py --replace-fail "/bin/bash" "${lib.getExe bash}"
-+  '';
- 
-   build-system = [
-     hatchling
--    hatch-fancy-pypi-readme
-+  ];
-+
-+  nativeBuildInputs = [
-+    bash
-   ];
- 
-   dependencies = [
-     anyio
--    distro
--    httpx
-+    httpx2
-     jiter
-     pydantic
-     sniffio
--    tqdm
-     typing-extensions
-   ]
-   ++ lib.optionals withAiohttp finalAttrs.passthru.optional-dependencies.aiohttp
-@@ -92,20 +81,14 @@ buildPythonPackage (finalAttrs: {
-   optional-dependencies = {
-     aiohttp = [
-       aiohttp
--      httpx-aiohttp
+     patches = [
+       ./001-disable-install-uninstall-commands.patch
+-      # Remove when https://github.com/simonw/llm/pull/1525 gets merged.
+-      ./do-not-commit-inside-content_hash-embeddings.patch
+-      (fetchpatch2 {
+-        url = "https://github.com/simonw/llm/commit/67adad2c10be5c1898e3e1a664adb573f5d032cf.patch";
+-        hash = "sha256-7+sBQvef94ZTUrqNKVzHzjFADNj1KNzA2tbGs5btwNA=";
+-      })
      ];
-     bedrock = [
-       botocore
-+      urllib3
+ 
+     postPatch = ''
+@@ -197,7 +189,7 @@ let
+     dependencies = [
+       click-default-group
+       condense-json
+-      numpy
++      httpx2
+       openai
+       pip
+       pluggy
+@@ -206,7 +198,6 @@ let
+       python-ulid
+       pyyaml
+       setuptools # for pkg_resources
+-      sqlite-migrate
+       sqlite-utils
      ];
-     datalib = [
+ 
+@@ -214,7 +205,7 @@ let
+       cogapp
        numpy
-       pandas
--      pandas-stubs
--    ];
--    httpx2 = [
--      anyio
--      httpx
--      httpx2
-     ];
-     realtime = [
-       websockets
-@@ -120,23 +103,24 @@ buildPythonPackage (finalAttrs: {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
--    dirty-equals
-     inline-snapshot
--    jsonschema
-     pytest-asyncio
--    pytest-mock
-     pytest-xdist
--    respx
-   ]
-   # including pandas-stubs would cause infinite recursion
-   ++ lib.concatAttrValues (lib.removeAttrs finalAttrs.passthru.optional-dependencies [ "datalib" ]);
- 
-   disabledTestPaths = [
--    # Test makes network requests
-+    # tests makes network requests
-     "tests/api_resources"
--    # E   TypeError: Unexpected type for 'content', <class 'inline_snapshot._external.external'>
--    # This seems to be due to `inline-snapshot` being disabled when `pytest-xdist` is used.
--    "tests/lib/chat/test_completions_streaming.py"
-+    "tests/lib/test_fine_tuning_positional_arguments.py"
-+    "tests/test_tls_hostname.py"
-+
-+    # Tests the pypi build system (not relevant in Nix build environment)
-+    "tests/test_uv_workflows.py"
-+
-+    # flaky
-+    "tests/lib/test_azure_redirects.py::test_sync_redirect_origin"
-   ];
- 
-   meta = {
-@@ -144,6 +128,9 @@ buildPythonPackage (finalAttrs: {
-     homepage = "https://github.com/openai/openai-python";
-     changelog = "https://github.com/openai/openai-python/blob/${finalAttrs.src.tag}/CHANGELOG.md";
-     license = lib.licenses.asl20;
--    maintainers = [ lib.maintainers.malo ];
-+    maintainers = with lib.maintainers; [
-+      malo
-+      sarahec
-+    ];
-   };
- })
+       pytest-asyncio
+-      pytest-httpx
++      httpx2-pytest
+       pytest-recording
+       syrupy
+       pytestCheckHook
+diff --git a/pkgs/development/python-modules/llm/do-not-commit-inside-content_hash-embeddings.patch b/pkgs/development/python-modules/llm/do-not-commit-inside-content_hash-embeddings.patch
+deleted file mode 100644
+index 003786de207a..000000000000
+--- a/pkgs/development/python-modules/llm/do-not-commit-inside-content_hash-embeddings.patch
++++ /dev/null
+@@ -1,66 +0,0 @@
+-From db03b44068e71f5266b720eb68ecae50e3e14303 Mon Sep 17 00:00:00 2001
+-From: Ewerton Silva <ewertoncom297@gmail.com>
+-Date: Sat, 11 Jul 2026 23:50:58 -0300
+-Subject: [PATCH] fix: do not commit inside the content_hash embeddings
+- migration
+-
+----
+- llm/embeddings_migrations.py | 21 ++++++++++-----------
+- tests/test_migrate.py        | 12 ++++++++++++
+- 2 files changed, 22 insertions(+), 11 deletions(-)
+-
+-diff --git a/llm/embeddings_migrations.py b/llm/embeddings_migrations.py
+-index 96444bd65..595a692d9 100644
+---- a/llm/embeddings_migrations.py
+-+++ b/llm/embeddings_migrations.py
+-@@ -62,17 +62,16 @@ def random_md5():
+-     db.conn.create_function("temp_md5", 1, md5)
+-     db.conn.create_function("temp_random_md5", 0, random_md5)
+- 
+--    with db.conn:
+--        db.execute("""
+--            update embeddings
+--            set content_hash = temp_md5(content)
+--            where content is not null
+--        """)
+--        db.execute("""
+--            update embeddings
+--            set content_hash = temp_random_md5()
+--            where content is null
+--        """)
+-+    db.execute("""
+-+        update embeddings
+-+        set content_hash = temp_md5(content)
+-+        where content is not null
+-+    """)
+-+    db.execute("""
+-+        update embeddings
+-+        set content_hash = temp_random_md5()
+-+        where content is null
+-+    """)
+- 
+-     db["embeddings"].create_index(["content_hash"])
+- 
+-diff --git a/tests/test_migrate.py b/tests/test_migrate.py
+-index 705021100..e74b1554b 100644
+---- a/tests/test_migrate.py
+-+++ b/tests/test_migrate.py
+-@@ -117,6 +117,18 @@ def test_migrations_for_embeddings():
+-     assert db["embeddings"].foreign_keys[0].other_table == "collections"
+- 
+- 
+-+@pytest.mark.skipif(
+-+    not hasattr(sqlite_utils.Database, "atomic"),
+-+    reason="sqlite-utils 4 and higher run each migration inside a transaction",
+-+)
+-+def test_embeddings_migrations_do_not_commit():
+-+    # https://github.com/simonw/llm/issues/1523
+-+    db = sqlite_utils.Database(memory=True)
+-+    for migration in embeddings_migrations.pending(db):
+-+        with db.atomic():
+-+            migration.fn(db)
+-+
+-+
+- def test_backfill_content_hash():
+-     db = sqlite_utils.Database(memory=True)
+-     # Run migrations up to but not including m004_store_content_hash
