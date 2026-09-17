@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tiny-code-action-nvim: init at 2026-04-25
-Date: Thu, 17 Sep 2026 13:03:18 +0000
-Message-ID: <564205.r5235979861@nixpkgs.nixlore.dev>
-In-Reply-To: <564205@nixpkgs.nixlore.dev>
-References: <564205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nomnatong: 5.17 -> 5.18
+Date: Thu, 17 Sep 2026 13:03:38 +0000
+Message-ID: <564099.merged.1789650218@nixpkgs.nixlore.dev>
+In-Reply-To: <564099@nixpkgs.nixlore.dev>
+References: <564099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564205#pullrequestreview-5235979861
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into master as 18f2faeb9725c275c8d38f4d121102cb5063744d.
