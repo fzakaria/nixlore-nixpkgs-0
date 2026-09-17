@@ -1,28 +1,26 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "secretmango" <secretmango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.asynch: init at 0.4.0
-Date: Thu, 17 Sep 2026 10:10:31 +0000
-Message-ID: <558749.c5712615354@nixpkgs.nixlore.dev>
-In-Reply-To: <558749@nixpkgs.nixlore.dev>
-References: <558749@nixpkgs.nixlore.dev>
+Subject: Re: linux: BTRFS, failures writing large files, "read only filesytem" or "no space left on device
+Date: Thu, 17 Sep 2026 13:33:09 +0000
+Message-ID: <558898.c5715211007@nixpkgs.nixlore.dev>
+In-Reply-To: <558898@nixpkgs.nixlore.dev>
+References: <558898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558749#issuecomment-5712615354
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/558898#issuecomment-5715211007
+X-GitHub-Login: secretmango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I was just able to reproduce the same issue on another laptop, other SSD, stock kernel and without LUKS
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> might be possible that 450 vs 500GB there was storage missing!
 
-Command: `nixpkgs-review pr 558749`
-Commit: `64f1825814e7370239b9e470774ec526ed5c352d`
+ This must be some kind of BTRFS issue
 
----
-### `x86_64-linux`
+on kernel `6.18.52 #1-NixOS SMP PREEMPT_DYNAMIC` again
 
-  :white_check_mark: 2 packages built:
-
-- python313Packages.asynch
-- python314Packages.asynch
+1. created a BTRFS partition on a 500GB SSD I just got, different brand (WD_BLACK SN850 500GB), 514 power cycles, 8TB read write
+2. I moved all the video files from the unencrypted 500GB exFAT partition I used earlier, and there was about 50-100GB space left!
+3. BTRFS should use transparent compression to fit MORE files
+4. I got "0b of storage left on device" again
