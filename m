@@ -1,83 +1,51 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "atimofeev" <atimofeev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uutils-coreutils: 0.11.0 -> 0.12.0
-Date: Thu, 17 Sep 2026 09:58:16 +0000
-Message-ID: <564123.c5712458656@nixpkgs.nixlore.dev>
-In-Reply-To: <564123@nixpkgs.nixlore.dev>
-References: <564123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gpauth: fix runtime TLS support
+Date: Thu, 17 Sep 2026 10:01:01 +0000
+Message-ID: <564159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564123#issuecomment-5712458656
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564159
+X-GitHub-Login: atimofeev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The embedded WebKit browser in `gpauth` failed to load HTTPS SAML pages because the package omitted `glib-networking`. Add `glib-networking` and `wrapGAppsHook3` so GIO discovers the TLS backend through `GIO_EXTRA_MODULES`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+AI assistance disclosure: This PR was prepared with `pi`; the commit includes the required `Assisted-by` trailer.
 
-Command: `nixpkgs-review pr 564123`
-Commit: `8bb8c426db17fe66550f3be88c54901fe9a2320f`
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- rcodesign
-- uutils-coreutils-noprefix
-- uutils-coreutils
-
----
-### `aarch64-linux`
-
-  ✅ 3 packages built:
-
-- rcodesign
-- uutils-coreutils-noprefix
-- uutils-coreutils
-
----
-### `aarch64-darwin`
-
-  ✅ 39 packages built:
-
-- beam27Packages.livebook
-- mystmd
-- omp
-- opencode
-- opencode-desktop
-- powertop-macos
-- rcodesign
-- gitlab-duo
-- swagger-typescript-api
-- uutils-coreutils
-- uutils-coreutils-noprefix
-- context-mode
-- hunk
-- codegraph
-- stats
-- bun
-- amp-cli
-- filen-cli
-- gitlab-ci-local
-- wezterm
-- beamMinimal27Packages.livebook
-- iloader
-- alt-tab-macos
-- atuin-desktop
-- gowebly
-- livebook (beamMinimal28Packages.livebook)
-- beam29Packages.livebook
-- beamMinimal29Packages.livebook
-- beam28Packages.livebook
-- ghui
-- vimPlugins.kulala-nvim
-- gleam
-- handy
-- itsycal
-- kulala-core
-- models-dev
-- duplicati
-- kulala-fmt
-- jxscout
+GitHub: https://github.com/NixOS/nixpkgs/pull/564159
+base-commit: c0902c23ee443fac774a5161ee65d19393ace14b
