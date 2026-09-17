@@ -1,15 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] urn-timer: limit to linux platform
-Date: Thu, 17 Sep 2026 12:29:18 +0000
-Message-ID: <563992.merged.1789648158@nixpkgs.nixlore.dev>
-In-Reply-To: <563992@nixpkgs.nixlore.dev>
-References: <563992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timekpr: 0.5.8 -> 0.5.10
+Date: Thu, 17 Sep 2026 12:31:02 +0000
+Message-ID: <563925.c5714386486@nixpkgs.nixlore.dev>
+In-Reply-To: <563925@nixpkgs.nixlore.dev>
+References: <563925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563992
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563925#issuecomment-5714386486
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5677d1b54b348edcb36ea0d96daf82f8fc77f9d.
+> Looks good, but maybe consider adding a short comment to the new substitution - at first glance it looks like something that `patchShebangs` should take care of, although in this case of course it wouldn't.
+
+@SFrijters, I have made this change. Please do a review again.
