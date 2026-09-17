@@ -1,65 +1,61 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/40] python3Packages.recordlinkage: relax pandas dependency, modernize
-Date: Thu, 17 Sep 2026 21:42:25 +0000
-Message-ID: <564353.patch.987a944a9fce@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/40] python3Packages.mindsdb-evaluator: relax pandas requirement
+Date: Thu, 17 Sep 2026 21:42:26 +0000
+Message-ID: <564353.patch.ac414bc6e47a@nixpkgs.nixlore.dev>
 In-Reply-To: <564353@nixpkgs.nixlore.dev>
 References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/987a944a9fce8db78f8e6b29bd6acfe519c0fde7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/ac414bc6e47ae3a510a143b748cb9c62ab62a068
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/recordlinkage/default.nix    | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../python-modules/mindsdb-evaluator/default.nix       | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/recordlinkage/default.nix b/pkgs/development/python-modules/recordlinkage/default.nix
-index 2264fcec82f3..33986bb4e4d5 100644
---- a/pkgs/development/python-modules/recordlinkage/default.nix
-+++ b/pkgs/development/python-modules/recordlinkage/default.nix
-@@ -18,23 +18,28 @@
-   wheel,
+diff --git a/pkgs/development/python-modules/mindsdb-evaluator/default.nix b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
+index b31f3bd509be..a62b762aea9e 100644
+--- a/pkgs/development/python-modules/mindsdb-evaluator/default.nix
++++ b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
+@@ -11,15 +11,16 @@
+   pytestCheckHook,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "recordlinkage";
-   version = "0.16";
+   pname = "mindsdb-evaluator";
+   version = "0.0.21";
    pyproject = true;
 +  __structuredAttrs = true;
  
-   src = fetchPypi {
--    inherit pname version;
-+    inherit (finalAttrs) pname version;
-     hash = "sha256-7NoMEN/xOLFwaBXeMysShfZwrn6MzpJZYhNQHVieaqQ=";
+   src = fetchFromGitHub {
+     owner = "mindsdb";
+     repo = "mindsdb_evaluator";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-eUdGtHLbI6T7HsUqkVkTp040pbq7qVzgaldQxPAzjTc=";
    };
  
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-     wheel
+@@ -28,6 +29,7 @@ buildPythonPackage rec {
+   pythonRelaxDeps = [
+     "dataprep-ml"
+     "numpy"
++    "pandas"
+     "scikit-learn"
    ];
  
--  propagatedBuildInputs = [
-+  pythonRelaxDeps = [
-+    "pandas"
-+  ];
-+
-+  dependencies = [
-     pyarrow
-     jellyfish
-     numpy
-@@ -56,8 +61,8 @@ buildPythonPackage rec {
+@@ -46,10 +48,10 @@ buildPythonPackage rec {
+   ];
+ 
    meta = {
-     description = "Library to link records in or between data sources";
-     homepage = "https://recordlinkage.readthedocs.io/";
--    changelog = "https://github.com/J535D165/recordlinkage/releases/tag/v${version}";
-+    changelog = "https://github.com/J535D165/recordlinkage/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.bsd3;
+-    changelog = "https://github.com/mindsdb/mindsdb_evaluator/releases/tag/${src.tag}";
++    changelog = "https://github.com/mindsdb/mindsdb_evaluator/releases/tag/${finalAttrs.src.tag}";
+     description = "Model evaluation for Machine Learning pipelines";
+     homepage = "https://github.com/mindsdb/mindsdb_evaluator";
+     license = lib.licenses.gpl3Only;
      maintainers = [ ];
    };
 -}
