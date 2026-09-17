@@ -1,98 +1,39 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam29Packages.erlang: 29.0.6 -> 29.1
+Subject: [PATCH 1/1] cyclonedx-python: 7.3.1 -> 7.4.0
 Date: Thu, 17 Sep 2026 02:16:26 +0000
-Message-ID: <564075.c5707430044@nixpkgs.nixlore.dev>
-In-Reply-To: <564075@nixpkgs.nixlore.dev>
-References: <564075@nixpkgs.nixlore.dev>
+Message-ID: <564079.patch.eebb88600ff5@nixpkgs.nixlore.dev>
+In-Reply-To: <564079@nixpkgs.nixlore.dev>
+References: <564079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564075#issuecomment-5707430044
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564079/commits/eebb88600ff5ba2d0ddc080e2f04f74b52fcc617
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 564075`
-Commit: `cfce7b719aa0a2ae0584ca30fa4fdd1955e705ef`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/cy/cyclonedx-python/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  ✅ 33 packages built:
-
-- beam29Packages.elvis-erlang
-- beam29Packages.erlang
-- beam29Packages.erlfmt
-- beam29Packages.elixir_1_20
-- beam29Packages.elixir (beam29Packages.elixir_1_18)
-- beam29Packages.elixir-ls
-- beam29Packages.hex
-- beam29Packages.ex_doc
-- beam29Packages.rebar
-- beam29Packages.rebar3
-- beam29Packages.rebar3-nix
-- beam29Packages.rebar3-proper
-- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
-- beamMinimal29Packages.elixir-ls
-- beamMinimal29Packages.elixir_1_20
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.erlang
-- beam29Packages.lfe
-- beam29Packages.pc
-- beam29Packages.livebook
-- beamMinimal29Packages.erlfmt
-- beamMinimal29Packages.lfe
-- beam29Packages.expert
-- beamMinimal29Packages.pc
-- beamMinimal29Packages.rebar
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- paseo-relay
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.livebook
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
-
----
-### `aarch64-darwin`
-
-  ✅ 33 packages built:
-
-- beam29Packages.elixir (beam29Packages.elixir_1_18)
-- beam29Packages.elixir_1_20
-- beam29Packages.erlang
-- beam29Packages.elixir-ls
-- beam29Packages.hex
-- beam29Packages.erlfmt
-- beam29Packages.lfe
-- beam29Packages.pc
-- beam29Packages.rebar
-- beam29Packages.rebar3
-- beam29Packages.rebar3-nix
-- beam29Packages.rebar3-proper
-- beamMinimal29Packages.elixir (beamMinimal29Packages.elixir_1_18)
-- beamMinimal29Packages.elixir-ls
-- beamMinimal29Packages.elixir_1_20
-- beam29Packages.livebook
-- beamMinimal29Packages.erlang
-- beamMinimal29Packages.erlfmt
-- beam29Packages.elvis-erlang
-- beam29Packages.ex_doc
-- beamMinimal29Packages.elvis-erlang
-- beamMinimal29Packages.lfe
-- beam29Packages.expert
-- beamMinimal29Packages.hex
-- beamMinimal29Packages.rebar
-- beamMinimal29Packages.pc
-- beamMinimal29Packages.rebar3
-- beamMinimal29Packages.rebar3-nix
-- beamMinimal29Packages.rebar3-proper
-- beamMinimal29Packages.livebook
-- paseo-relay
-- beamMinimal29Packages.ex_doc
-- beamMinimal29Packages.expert
+diff --git a/pkgs/by-name/cy/cyclonedx-python/package.nix b/pkgs/by-name/cy/cyclonedx-python/package.nix
+index 965f93d71d2a..ae4c10d1c5a3 100644
+--- a/pkgs/by-name/cy/cyclonedx-python/package.nix
++++ b/pkgs/by-name/cy/cyclonedx-python/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3Packages.buildPythonApplication (finalAttrs: {
+   pname = "cyclonedx-python";
+-  version = "7.3.1";
++  version = "7.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "CycloneDX";
+     repo = "cyclonedx-python";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-BBnWnxhi7vDfzdFdimncy8u3djW2K3TooYxNBnAkEf8=";
++    hash = "sha256-tyYMofGXtnk0tAaryhdcSaZxi8LDVJmuUMGeO6v0zdg=";
+   };
+ 
+   build-system = with python3Packages; [ poetry-core ];
