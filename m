@@ -1,35 +1,51 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.clang-tools: set SDKROOT on darwin
-Date: Thu, 17 Sep 2026 01:01:03 +0000
-Message-ID: <564065.patch.2783415344c5@nixpkgs.nixlore.dev>
-In-Reply-To: <564065@nixpkgs.nixlore.dev>
-References: <564065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pypdf: 6.18.1 -> 6.19.0
+Date: Thu, 17 Sep 2026 01:01:55 +0000
+Message-ID: <564066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564065/commits/2783415344c5b57f17c1bb7d80a4e2e031143492
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564066
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise, tools fail to locate stdlib headers.
+Diff: https://github.com/py-pdf/pypdf/compare/6.18.1...6.19.0
 
-Fixes #354768
+Changelog: https://github.com/py-pdf/pypdf/blob/6.19.0/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/compilers/llvm/common/clang-tools/wrapper | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/development/compilers/llvm/common/clang-tools/wrapper b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-index 6601d6875f8e..0a496f779153 100755
---- a/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-+++ b/pkgs/development/compilers/llvm/common/clang-tools/wrapper
-@@ -47,6 +47,9 @@ for arg in "$@" $CLANGD_FLAGS; do
- done
- 
- if [ "$extendcpath" = true ]; then
-+  source @clang@/nix-support/utils.bash
-+  source @clang@/nix-support/darwin-sdk-setup.bash
-+
-   export C_INCLUDE_PATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-                                                           $(<@clang@/nix-support/libc-cflags))
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/564066
+base-commit: 6ae88740575d77caf48a612284df89a91374af6d
