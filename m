@@ -1,30 +1,33 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/40] python3Packages.dataprep-ml: allow pandas 3
-Date: Thu, 17 Sep 2026 21:42:16 +0000
-Message-ID: <564353.patch.2510983f4377@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/40] python3Packages.llama-index-llms-openai: allow openai 3
+Date: Thu, 17 Sep 2026 21:42:17 +0000
+Message-ID: <564353.patch.874c8429fdc0@nixpkgs.nixlore.dev>
 In-Reply-To: <564353@nixpkgs.nixlore.dev>
 References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/2510983f43776869c2c15b5cd39c94d4302cf367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/874c8429fdc06db7b1465cc89521732f22cc2644
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dataprep-ml/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../python-modules/llama-index-llms-openai/default.nix        | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/python-modules/dataprep-ml/default.nix b/pkgs/development/python-modules/dataprep-ml/default.nix
-index 1fef0c21b590..e00f4d86271f 100644
---- a/pkgs/development/python-modules/dataprep-ml/default.nix
-+++ b/pkgs/development/python-modules/dataprep-ml/default.nix
-@@ -37,6 +37,7 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
+index c1d6bfd544fe..ecbadc7dc7ce 100644
+--- a/pkgs/development/python-modules/llama-index-llms-openai/default.nix
++++ b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
+@@ -20,6 +20,10 @@ buildPythonPackage (finalAttrs: {
  
-   pythonRelaxDeps = [
-+    "pandas"
-     "pydantic"
-     "numpy"
-   ];
+   build-system = [ hatchling ];
+ 
++  pythonRelaxDeps = [
++    "openai"
++  ];
++
+   dependencies = [
+     llama-index-core
+     openai
