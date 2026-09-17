@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syft: 1.51.1 -> 1.52.0
-Date: Thu, 17 Sep 2026 21:37:19 +0000
-Message-ID: <564280.merged.1789681039@nixpkgs.nixlore.dev>
-In-Reply-To: <564280@nixpkgs.nixlore.dev>
-References: <564280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-codspeed: 5.0.1 -> 5.0.2
+Date: Thu, 17 Sep 2026 21:37:29 +0000
+Message-ID: <564254.r5241729824@nixpkgs.nixlore.dev>
+In-Reply-To: <564254@nixpkgs.nixlore.dev>
+References: <564254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564254#pullrequestreview-5241729824
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 855da5ff337e04675fb557748c1eeb3740542286.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
