@@ -1,31 +1,34 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] bison: use hash instead of sha256
-Date: Thu, 17 Sep 2026 10:09:06 +0000
-Message-ID: <564161.patch.25faf8c6325e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] python3: fix shebang search path
+Date: Thu, 17 Sep 2026 10:09:07 +0000
+Message-ID: <564161.patch.d6b9e9f9ae37@nixpkgs.nixlore.dev>
 In-Reply-To: <564161@nixpkgs.nixlore.dev>
 References: <564161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/25faf8c6325e4708f7355da130971cb57388c499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/d6b9e9f9ae373e2494264c642939573b48bf0a09
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bi/bison/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/interpreters/python/cpython/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bison/package.nix b/pkgs/by-name/bi/bison/package.nix
-index 93f24d6968d5..ae0b16b0cad2 100644
---- a/pkgs/by-name/bi/bison/package.nix
-+++ b/pkgs/by-name/bi/bison/package.nix
-@@ -18,7 +18,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 35a356e30a30..b16bf62402db 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -751,9 +751,9 @@ stdenv.mkDerivation (finalAttrs: {
+       linkDLLsInfolder $out/lib/python*/lib-dynload/
+     '';
  
-   src = fetchurl {
-     url = "mirror://gnu/bison/bison-${finalAttrs.version}.tar.gz";
--    sha256 = "sha256-BsnhO99+sk1M62tZIFpPZ8LH5yExGWREMP6C+9FKCrs=";
-+    hash = "sha256-BsnhO99+sk1M62tZIFpPZ8LH5yExGWREMP6C+9FKCrs=";
-   };
+-  preFixup = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
++  preFixup = ''
+     # Ensure patch-shebangs uses shebangs of host interpreter.
+-    export PATH=${lib.makeBinPath [ "$out" ]}:$PATH
++    export HOST_PATH="${lib.makeBinPath [ "$out" ]}''${HOST_PATH+:}$HOST_PATH"
+   '';
  
-   # gnulib relies on --host= to detect iconv() features on musl().
+   # Add CPython specific setup-hook that configures distutils.sysconfig to
