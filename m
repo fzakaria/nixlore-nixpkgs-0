@@ -1,40 +1,53 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openssl_3: remove as end of life
-Date: Thu, 17 Sep 2026 16:34:12 +0000
-Message-ID: <564269.c5717883534@nixpkgs.nixlore.dev>
-In-Reply-To: <564269@nixpkgs.nixlore.dev>
-References: <564269@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texinfo: update file path for 7.3
+Date: Thu, 17 Sep 2026 16:34:26 +0000
+Message-ID: <564283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564269#issuecomment-5717883534
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564283
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The whole tp directory was renamed to tta in
+https://cgit.git.savannah.gnu.org/cgit/texinfo.git/commit/?h=release/7.3&id=c692ff501fe7c346f548a9e61ecd13bb0ab5a3b7
+so we didn't actually patch anything (the log warns about it).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Since this didn't cause any known errors: do we even need to patch this?
 
-Command: `nixpkgs-review pr 564269`
-Commit: `6e0947bfd841837c4d45d19365c0b9f2a162e462`
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  ⏩ 1 package present in ofBorg's evaluation, but not found in the checkout:
-
-- openssl_3
-
-  ✅ 10 packages built:
-
-- fortanix-sgx-tools
-- openssl_legacy
-- binwalk
-- plasticscm-client-core
-- ghidra-extensions.ghidraninja-ghidra-scripts
-- sgxs-tools
-- plasticscm-client-gui
-- plasticscm-client-complete
-- intune-portal
-- github-copilot-app
+GitHub: https://github.com/NixOS/nixpkgs/pull/564283
+base-commit: dae954bbdfb2117475e9d3c7b324affbb15ed268
