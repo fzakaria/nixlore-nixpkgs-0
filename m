@@ -1,15 +1,15 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alsa-tools: enable strictDeps, enable structuredAttrs
-Date: Wed, 16 Sep 2026 23:49:45 +0000
-Message-ID: <563012.merged.1789602585@nixpkgs.nixlore.dev>
-In-Reply-To: <563012@nixpkgs.nixlore.dev>
-References: <563012@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Thu, 17 Sep 2026 00:24:31 +0000
+Message-ID: <562905.c5706524888@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563012
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-5706524888
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0be9e1ae9f3af05f6c0a4c0cd86a664b4c3238a9.
+Periodic merge from `staging-next` into [`staging`](https://github.com/NixOS/nixpkgs/tree/staging) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/35166358361).
