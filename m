@@ -1,43 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "tophcodes" <tophcodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.awkward: 2.13.0 -> 2.14.0
-Date: Thu, 17 Sep 2026 21:34:13 +0000
-Message-ID: <564350.patch.eca9fcc6466e@nixpkgs.nixlore.dev>
-In-Reply-To: <564350@nixpkgs.nixlore.dev>
-References: <564350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerdlog: 1.10.0 -> 1.11.0
+Date: Thu, 17 Sep 2026 21:34:25 +0000
+Message-ID: <564351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564350/commits/eca9fcc6466ebb9b5bce95161b81151052e5e514
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564351
+X-GitHub-Login: tophcodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/awkward/compare/v2.13.0...v2.14.0
+Updates nerdlog to 1.11.0. Changelog: https://github.com/dimonomid/nerdlog/releases/tag/v1.11.0
 
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.14.0
+Upstream moved to Go 1.24 and clipboard 0.9, so `vendorHash` changes as well.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Disclosure: the diff and this summary were prepared with Claude Code (claude-opus-5) and reviewed before submission.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/python-modules/awkward/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index d6c144263831..0bead4f2d926 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -24,7 +24,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "awkward";
--  version = "2.13.0";
-+  version = "2.14.0";
-   pyproject = true;
-   __structuredAttrs = true;
- 
-@@ -32,7 +32,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "scikit-hep";
-     repo = "awkward";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-z6/OoWLB5VqNe7iciiemXFp+RnvCLHn4cOA6zS3t6BE=";
-+    hash = "sha256-JZpOLkf5a/Kcp9+5QjVBexzKZCWtulixGB1VcttQKrc=";
-   };
- 
-   build-system = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/564351
+base-commit: 1509accecad03730ad97bdf0f6d0df610f109c77
