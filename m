@@ -1,23 +1,46 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luarocks-packages-updater: normalize preserved licenses
-Date: Thu, 17 Sep 2026 16:51:04 +0000
-Message-ID: <564271.rc4039394770@nixpkgs.nixlore.dev>
-In-Reply-To: <564271.rc4039191476@nixpkgs.nixlore.dev>
-References: <564271@nixpkgs.nixlore.dev> <564271.rc4039191476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] makko: init at 3.0.0
+Date: Thu, 17 Sep 2026 16:52:45 +0000
+Message-ID: <564264.c5718113034@nixpkgs.nixlore.dev>
+In-Reply-To: <564264@nixpkgs.nixlore.dev>
+References: <564264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564271#discussion_r4039394770
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564264#issuecomment-5718113034
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luarocks-packages-updater/updater.py b/pkgs/by-name/lu/luarocks-packages-updater/updater.py
-> @@ -260,6 +260,8 @@ def generate_nix(self, results: list[tuple[LuaPlugin, str]], outfilename: str):
->              )
->              f.write(header2)
->              for plugin, nix_expr in results:
-> +                # Preserved packages also need canonical license metadata.
-> +                nix_expr = normalize_license_metadata(nix_expr)
+## :x: `nixpkgs-review` result
 
-Mostly just a defensive measure in case something happens again. I can pull out if we don't see any value. I originally just fixed the license and then pulled it out of the lua update into its own thing because I thought updater might want to account for it.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564264`
+Commit: [`1dbef3e2f4d78cfc545e054b40ff891306c71f4e`](https://github.com/NixOS/nixpkgs/commit/1dbef3e2f4d78cfc545e054b40ff891306c71f4e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1dbef3e2f4d78cfc545e054b40ff891306c71f4e..pull/564264/head))
+Merge: [`ce7e3f07203f095f543f17f9ab928a395acca01d`](https://github.com/NixOS/nixpkgs/commit/ce7e3f07203f095f543f17f9ab928a395acca01d)
+
+Triggered by @Kruemmelspalter (54735589)
+Logs: https://github.com/Kruemmelspalter/nixpkgs-review-gha/actions/runs/35248567442/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- makko
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- makko
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- makko
