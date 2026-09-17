@@ -1,40 +1,17 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.llm-anthropic: 0.25.1 -> 0.28
-Date: Thu, 17 Sep 2026 21:45:46 +0000
-Message-ID: <564354.patch.d19e90d7dada@nixpkgs.nixlore.dev>
-In-Reply-To: <564354@nixpkgs.nixlore.dev>
-References: <564354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/40] python3Packages.openai: 2.53.0 -> 3.14.1
+Date: Thu, 17 Sep 2026 21:48:04 +0000
+Message-ID: <564353.r5241802783@nixpkgs.nixlore.dev>
+In-Reply-To: <564353@nixpkgs.nixlore.dev>
+References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564354/commits/d19e90d7dada82eb766d46693aec8ed48b68b39b
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353#pullrequestreview-5241802783
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/llm-anthropic/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/llm-anthropic/default.nix b/pkgs/development/python-modules/llm-anthropic/default.nix
-index 880b335f37c4..691b0f78acdd 100644
---- a/pkgs/development/python-modules/llm-anthropic/default.nix
-+++ b/pkgs/development/python-modules/llm-anthropic/default.nix
-@@ -15,14 +15,15 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "llm-anthropic";
--  version = "0.25.1";
-+  version = "0.28";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "simonw";
-     repo = "llm-anthropic";
-     tag = finalAttrs.version;
--    hash = "sha256-b9XnPxKDGsiy20Me70sYrkMVO36OF3EwWOHLyEd5z4E=";
-+    hash = "sha256-VfolA3CLil50Cad7DzLlr2LbpI8W4YJ502YoWeqbsW4=";
-   };
- 
-   build-system = [
+The PR's base branch is set to `master`, but this PR causes 1038 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
