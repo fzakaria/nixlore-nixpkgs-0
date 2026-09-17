@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mammoth: 1.12.1 -> 1.12.2
-Date: Thu, 17 Sep 2026 20:06:25 +0000
-Message-ID: <564105.merged.1789675585@nixpkgs.nixlore.dev>
-In-Reply-To: <564105@nixpkgs.nixlore.dev>
-References: <564105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyclonedx-python: 7.3.1 -> 7.4.0
+Date: Thu, 17 Sep 2026 20:06:34 +0000
+Message-ID: <564079.r5240892348@nixpkgs.nixlore.dev>
+In-Reply-To: <564079@nixpkgs.nixlore.dev>
+References: <564079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564079#pullrequestreview-5240892348
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 649348a30d5b4fff38aa23c557877d9213df694a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
