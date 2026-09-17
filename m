@@ -1,15 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dust: 1.2.5 -> 1.2.6
-Date: Thu, 17 Sep 2026 09:42:09 +0000
-Message-ID: <564078.merged.1789638129@nixpkgs.nixlore.dev>
-In-Reply-To: <564078@nixpkgs.nixlore.dev>
-References: <564078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: handle multiple patterns in stripExclude
+Date: Thu, 17 Sep 2026 09:47:02 +0000
+Message-ID: <564155.r5233858151@nixpkgs.nixlore.dev>
+In-Reply-To: <564155@nixpkgs.nixlore.dev>
+References: <564155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564078
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564155#pullrequestreview-5233858151
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16b5ff73a6240bf92fdeb9f637a840624f8e260f.
+The PR's base branch is set to `master`, but this PR causes 79748 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
