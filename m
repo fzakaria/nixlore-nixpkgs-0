@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.109.1 -> 1.6.0
-Date: Thu, 17 Sep 2026 20:42:02 +0000
-Message-ID: <564043.rc4041269543@nixpkgs.nixlore.dev>
-In-Reply-To: <564043.patch.570c8a450647@nixpkgs.nixlore.dev>
-References: <564043@nixpkgs.nixlore.dev> <564043.patch.570c8a450647@nixpkgs.nixlore.dev>
+Date: Thu, 17 Sep 2026 20:44:50 +0000
+Message-ID: <564043.rc4041290657@nixpkgs.nixlore.dev>
+In-Reply-To: <564043.rc4041269543@nixpkgs.nixlore.dev>
+References: <564043@nixpkgs.nixlore.dev> <564043.rc4041269543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564043#discussion_r4041269543
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564043#discussion_r4041290657
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "0.28";
 >    pyproject = true;
 
-```suggestion
-  pyproject = true;
-  __structuredAttrs = true;
-```
+Oop. Thank you. Fixed.
