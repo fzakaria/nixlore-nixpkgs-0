@@ -1,20 +1,20 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: CoreDNS DoH/DoQ/gRPC bypass UPDATE rejection enforced on UDP/TCP
-Date: Thu, 17 Sep 2026 14:30:00 +0000
-Message-ID: <564230@nixpkgs.nixlore.dev>
+Subject: Suricata defrag: fragmented encapsulated traffic with fragments can lead to deadlock
+Date: Thu, 17 Sep 2026 14:30:01 +0000
+Message-ID: <564231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564231
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2620)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2621)
 
-## [CVE-2026-86003](https://nvd.nist.gov/vuln/detail/CVE-2026-86003)
+## [CVE-2026-46352](https://nvd.nist.gov/vuln/detail/CVE-2026-46352)
 
-**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N
+**7.5 HIGH** | CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
@@ -22,32 +22,31 @@ Content-Transfer-Encoding: 8bit
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): None (N)
-- Integrity (I): High (H)
-- Availability (A): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Confidentiality (MC): None (N)
 - Modified Scope (MS): Unchanged (U)
-- Modified Integrity (MI): High (H)
-- Modified Availability (MA): None (N)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
 
-**CoreDNS DoH/DoQ/gRPC bypass UPDATE rejection enforced on UDP/TCP**
-CoreDNS is a DNS server written in Go. Prior to 1.14.7, the DNS-over-HTTPS, DNS-over-HTTP/3, DNS-over-QUIC, and DNS-over-gRPC listeners in plugin/pkg/doh/doh.go, core/dnsserver/server_quic.go, and core/dnsserver/server_grpc.go call dns.Msg.Unpack without the dns.DefaultMsgAcceptFunc request policy used by UDP, TCP, and DNS-over-TLS. An unauthenticated client can send an RFC 2136 UPDATE that the proxy or forward plugin passes unchanged to an update-capable upstream. If that upstream trusts CoreDNS's source address or connection and does not require an attacker-unknown end-to-end TSIG, the request appears to originate from CoreDNS and can add, replace, or delete DNS records, redirect traffic, take over names, alter mail routing, or disrupt the writable zone. This issue is fixed in version 1.14.7.
+**Suricata defrag: fragmented encapsulated traffic with fragments can lead to deadlock**
+Suricata is a network Intrusion Detection System, Intrusion Prevention System and Network Security Monitoring engine. Starting in version 8.0.0 and prior to version 8.0.5, Suricata's IP defragmentation code could deadlock when processing fragmented traffic containing an encapsulated tunnel protocol whose payload is itself fragmented. Version 8.0.5 contains a fix. No known workarounds are available.
 
 ### References
 
-- [https://github.com/coredns/coredns/security/advisories/GHSA-9gm5-9rfh-m6vx](https://github.com/coredns/coredns/security/advisories/GHSA-9gm5-9rfh-m6vx) (`x_refsource_CONFIRM`)
-- [https://github.com/coredns/coredns/commit/530b0a5ff2ad68cc0421f10dd93568945cc671c9](https://github.com/coredns/coredns/commit/530b0a5ff2ad68cc0421f10dd93568945cc671c9) (`x_refsource_MISC`)
-- [https://github.com/coredns/coredns/releases/tag/v1.14.7](https://github.com/coredns/coredns/releases/tag/v1.14.7) (`x_refsource_MISC`)
+- [https://github.com/OISF/suricata/security/advisories/GHSA-rc34-46x6-mxxm](https://github.com/OISF/suricata/security/advisories/GHSA-rc34-46x6-mxxm) (`x_refsource_CONFIRM`)
+- [https://forum.suricata.io/t/suricata-8-0-5-and-7-0-16-released/6315](https://forum.suricata.io/t/suricata-8-0-5-and-7-0-16-released/6315) (`x_refsource_MISC`)
+- [https://redmine.openinfosecfoundation.org/issues/8550](https://redmine.openinfosecfoundation.org/issues/8550) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `coredns` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+coredns+in%3Atitle+-%3E+in%3Atitle))
-  - 1.14.3@nixos-26.05
-  - 1.14.3@nixos-unstable
-Affected package maintainers: cc @rtreffer, @johanot, @djds, @rushmorem, @DeltaEvo
+- `suricata` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+suricata+in%3Atitle+-%3E+in%3Atitle))
+  - 8.0.3@nixos-26.05
+  - 8.0.3@nixos-unstable
 
 # Next steps
 
@@ -55,4 +54,4 @@ Affected package maintainers: cc @rtreffer, @johanot, @djds, @rushmorem, @DeltaE
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/564230
+GitHub: https://github.com/NixOS/nixpkgs/issues/564231
