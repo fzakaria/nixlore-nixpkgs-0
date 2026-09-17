@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emerge: 2.8.2 -> 2.8.9
-Date: Thu, 17 Sep 2026 04:00:50 +0000
-Message-ID: <558853.merged.1789617650@nixpkgs.nixlore.dev>
-In-Reply-To: <558853@nixpkgs.nixlore.dev>
-References: <558853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.asynch: init at 0.4.0
+Date: Thu, 17 Sep 2026 09:08:55 +0000
+Message-ID: <558749.c5711858860@nixpkgs.nixlore.dev>
+In-Reply-To: <558749@nixpkgs.nixlore.dev>
+References: <558749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558853
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558749#issuecomment-5711858860
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fb7a0b746fc4225c17cb3467dd0b83db2ffde95.
+@ofborg eval
