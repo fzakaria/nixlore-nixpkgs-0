@@ -1,20 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-graph: init at 0.0.6
-Date: Thu, 17 Sep 2026 21:50:48 +0000
-Message-ID: <563704.rc4041737678@nixpkgs.nixlore.dev>
-In-Reply-To: <563704.patch.48b828d0ec08@nixpkgs.nixlore.dev>
-References: <563704@nixpkgs.nixlore.dev> <563704.patch.48b828d0ec08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.109.1 -> 1.6.0
+Date: Thu, 17 Sep 2026 21:51:38 +0000
+Message-ID: <564043.c5721721880@nixpkgs.nixlore.dev>
+In-Reply-To: <564043@nixpkgs.nixlore.dev>
+References: <564043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563704#discussion_r4041737678
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564043#issuecomment-5721721880
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/nix-graph/package.nix b/pkgs/by-name/ni/nix-graph/package.nix
-
-`-s` implies `-w`
-```suggestion
-    "-s"
-```
+@GaetanLepage re: the build failure on Darwin, it looks like you need to disable the sandbox there.
