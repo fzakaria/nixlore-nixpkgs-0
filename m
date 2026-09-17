@@ -1,17 +1,19 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: fix aarch64 build by ignoring musl in patchelf
-Date: Thu, 17 Sep 2026 06:02:32 +0000
-Message-ID: <564042.r5231810294@nixpkgs.nixlore.dev>
-In-Reply-To: <564042@nixpkgs.nixlore.dev>
-References: <564042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 155.0.1-1 -> 156.0-1
+Date: Thu, 17 Sep 2026 06:15:29 +0000
+Message-ID: <563896.r5231905920@nixpkgs.nixlore.dev>
+In-Reply-To: <563896@nixpkgs.nixlore.dev>
+References: <563896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564042#pullrequestreview-5231810294
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563896#pullrequestreview-5231905920
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: liff <liff@users.noreply.github.com>
+Diff LGTM
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
