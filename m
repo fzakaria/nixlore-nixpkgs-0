@@ -1,15 +1,15 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 4.3.73 -> 4.3.160
-Date: Thu, 17 Sep 2026 15:39:56 +0000
-Message-ID: <561494.c5717131857@nixpkgs.nixlore.dev>
-In-Reply-To: <561494@nixpkgs.nixlore.dev>
-References: <561494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] indradb-{server,client}: fix version
+Date: Thu, 17 Sep 2026 22:05:18 +0000
+Message-ID: <561116.merged.1789682718@nixpkgs.nixlore.dev>
+In-Reply-To: <561116@nixpkgs.nixlore.dev>
+References: <561116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561494#issuecomment-5717131857
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561116
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can somebody please take a look? Auto updates to beeper are effectively blocked until we resolve
+Merged into master as 0838fc1dcca9fd891b0131dd79b7671388c684de.
