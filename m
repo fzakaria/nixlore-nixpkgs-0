@@ -1,53 +1,35 @@
-From: "alejo7797" <alejo7797@users.noreply.github.com>
+From: "Alex Epelde" <alex@epelde.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roundcubePlugins.carddav: 4.4.6 -> 5.1.3
-Date: Thu, 17 Sep 2026 04:41:58 +0000
-Message-ID: <564104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roundcubePlugins.carddav: 4.4.6 -> 5.1.3
+Date: Thu, 17 Sep 2026 04:41:59 +0000
+Message-ID: <564104.patch.279c3217f4ec@nixpkgs.nixlore.dev>
+In-Reply-To: <564104@nixpkgs.nixlore.dev>
+References: <564104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564104/commits/279c3217f4ec7d6bcbb814c1cf8147088b07b796
 X-GitHub-Login: alejo7797
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mstilkerich/rcmcarddav/releases/tag/v5.0.0
-https://github.com/mstilkerich/rcmcarddav/releases/tag/v5.1.0
-https://github.com/mstilkerich/rcmcarddav/releases/tag/v5.1.3
-
-The currently packaged version does not work at all for me.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564104
-base-commit: b185ed2be269a4643ae616e7823adc7e1142253f
+ pkgs/servers/roundcube/plugins/carddav/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/plugins/carddav/default.nix b/pkgs/servers/roundcube/plugins/carddav/default.nix
+index a38739840967..25013b5330d9 100644
+--- a/pkgs/servers/roundcube/plugins/carddav/default.nix
++++ b/pkgs/servers/roundcube/plugins/carddav/default.nix
+@@ -2,10 +2,10 @@
+ 
+ roundcubePlugin rec {
+   pname = "carddav";
+-  version = "4.4.6";
++  version = "5.1.3";
+ 
+   src = fetchzip {
+     url = "https://github.com/mstilkerich/rcmcarddav/releases/download/v${version}/carddav-v${version}.tar.gz";
+-    sha256 = "10s4idf5kmkap47fn3i4jkr3mbipibdjcqds8p6p906nr45ngs57";
++    sha256 = "sha256-INWMFNVs+hDJb0tYjmM3x6JtXpR6WAwPn2ZuVuDzjXo=";
+   };
+ }
