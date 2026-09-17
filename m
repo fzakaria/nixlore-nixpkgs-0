@@ -1,57 +1,63 @@
 From: "Peter Bynum" <pkpbynum@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] tests.fetchCargoVendor.gitDependencyCargoConfig: init
-Date: Thu, 17 Sep 2026 17:54:27 +0000
-Message-ID: <564301.patch.ca70089b9751@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] rustPlatform: Fix cargo metadata calls in dependencies with a cargo config
+Date: Thu, 17 Sep 2026 17:54:28 +0000
+Message-ID: <564301.patch.33286fd648a8@nixpkgs.nixlore.dev>
 In-Reply-To: <564301@nixpkgs.nixlore.dev>
 References: <564301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564301/commits/ca70089b9751e173d073162d80184ca25a0ac5eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564301/commits/33286fd648a84317d0eed0fb5486479135af319b
 X-GitHub-Login: pkpbynum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: GPT 5.6 Sol
 ---
- pkgs/build-support/rust/test/fetch-cargo-vendor/default.nix | 4 ++++
- .../git-dependency-cargo-config/default.nix                 | 6 ++++++
- pkgs/test/default.nix                                       | 1 +
- 3 files changed, 11 insertions(+)
- create mode 100644 pkgs/build-support/rust/test/fetch-cargo-vendor/default.nix
- create mode 100644 pkgs/build-support/rust/test/fetch-cargo-vendor/git-dependency-cargo-config/default.nix
+ pkgs/build-support/rust/fetch-cargo-vendor-util.py | 2 +-
+ pkgs/build-support/rust/import-cargo-lock.nix      | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/build-support/rust/test/fetch-cargo-vendor/default.nix b/pkgs/build-support/rust/test/fetch-cargo-vendor/default.nix
-new file mode 100644
-index 000000000000..71a8e6e4056f
---- /dev/null
-+++ b/pkgs/build-support/rust/test/fetch-cargo-vendor/default.nix
-@@ -0,0 +1,4 @@
-+{ callPackage }:
-+{
-+  gitDependencyCargoConfig = callPackage ./git-dependency-cargo-config { };
-+}
-diff --git a/pkgs/build-support/rust/test/fetch-cargo-vendor/git-dependency-cargo-config/default.nix b/pkgs/build-support/rust/test/fetch-cargo-vendor/git-dependency-cargo-config/default.nix
-new file mode 100644
-index 000000000000..9e3bd0396924
---- /dev/null
-+++ b/pkgs/build-support/rust/test/fetch-cargo-vendor/git-dependency-cargo-config/default.nix
-@@ -0,0 +1,6 @@
-+{ rustPlatform }:
-+rustPlatform.fetchCargoVendor {
-+  name = "git-dependency-cargo-config";
-+  src = ../../import-cargo-lock/git-dependency-cargo-config;
-+  hash = "sha256-rUQQ4Xrk+rW5Vgm7GK8xrK9zcwazsmBO6Q6qTCUniWc=";
-+}
-diff --git a/pkgs/test/default.nix b/pkgs/test/default.nix
-index d872ec067a7c..b9fd3f829db9 100644
---- a/pkgs/test/default.nix
-+++ b/pkgs/test/default.nix
-@@ -183,6 +183,7 @@ in
+diff --git a/pkgs/build-support/rust/fetch-cargo-vendor-util.py b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+index 825f07b175ee..ad6a4f35b29d 100644
+--- a/pkgs/build-support/rust/fetch-cargo-vendor-util.py
++++ b/pkgs/build-support/rust/fetch-cargo-vendor-util.py
+@@ -172,7 +172,7 @@ def create_vendor_staging(lockfile_path: Path, out_dir: Path) -> None:
  
-   buildRustCrate = recurseIntoAttrs (callPackage ../build-support/rust/build-rust-crate/test { });
-   importCargoLock = recurseIntoAttrs (callPackage ../build-support/rust/test/import-cargo-lock { });
-+  fetchCargoVendor = recurseIntoAttrs (callPackage ../build-support/rust/test/fetch-cargo-vendor { });
+ def get_manifest_metadata(manifest_path: Path) -> dict[str, Any]:
+     cmd = ["cargo", "metadata", "--format-version", "1", "--no-deps", "--manifest-path", str(manifest_path)]
+-    output = subprocess.check_output(cmd)
++    output = subprocess.check_output(cmd, cwd=manifest_path.parent)
+     return json.loads(output)
  
-   vim = callPackage ./vim { };
  
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index 28588cd54ed0..0c140d3235a7 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -233,7 +233,7 @@ let
+         # but only in nested directories.
+         # Only check the top-level Cargo.toml, if it actually exists
+         if [[ -f $tree/Cargo.toml ]]; then
+-          crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $tree/Cargo.toml | \
++          crateCargoTOML=$(cd "$tree" && ${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $tree/Cargo.toml | \
+           ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path')
+         fi
+ 
+@@ -241,7 +241,7 @@ let
+         if [[ -z $crateCargoTOML ]]; then
+           for manifest in $(find $tree -name "Cargo.toml"); do
+             echo Looking at $manifest
+-            crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path "$manifest" | ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path' || :)
++            crateCargoTOML=$(cd "$(dirname "$manifest")" && ${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path "$manifest" | ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path' || :)
+             if [[ ! -z $crateCargoTOML ]]; then
+               break
+             fi
+@@ -261,7 +261,7 @@ let
+ 
+         if grep -q workspace "$out/Cargo.toml"; then
+           chmod u+w "$out/Cargo.toml"
+-          ${replaceWorkspaceValues} "$out/Cargo.toml" "$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $crateCargoTOML | ${jq}/bin/jq -r .workspace_root)/Cargo.toml"
++          ${replaceWorkspaceValues} "$out/Cargo.toml" "$(cd "$tree" && ${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $crateCargoTOML | ${jq}/bin/jq -r .workspace_root)/Cargo.toml"
+         fi
+ 
+         # Cargo is happy with empty metadata.
