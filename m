@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.m2crypto: 0.49.0 -> 0.50.0
-Date: Thu, 17 Sep 2026 15:23:13 +0000
-Message-ID: <564259.patch.85ed06e6a74d@nixpkgs.nixlore.dev>
-In-Reply-To: <564259@nixpkgs.nixlore.dev>
-References: <564259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] descent3-unwrapped: 1.5.0-beta-unstable-2026-01-21 -> 1.5.0-beta-unstable-2026-09-16
+Date: Thu, 17 Sep 2026 15:23:38 +0000
+Message-ID: <564178.c5716898137@nixpkgs.nixlore.dev>
+In-Reply-To: <564178@nixpkgs.nixlore.dev>
+References: <564178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564259/commits/85ed06e6a74daf860940c7e3bd35fe4cff619b53
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564178#issuecomment-5716898137
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/m2crypto/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@Jayman2000 wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/m2crypto/default.nix b/pkgs/development/python-modules/m2crypto/default.nix
-index b27742af9ebd..872db56142d5 100644
---- a/pkgs/development/python-modules/m2crypto/default.nix
-+++ b/pkgs/development/python-modules/m2crypto/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "m2crypto";
--  version = "0.49.0";
-+  version = "0.50.0";
-   pyproject = true;
- 
-   src = fetchFromGitLab {
-     owner = "m2crypto";
-     repo = "m2crypto";
-     tag = finalAttrs.version;
--    hash = "sha256-1YM8X7h3AD+LVYya7Pt1YHcG+4PnEpcSaHBFg6jkDC0=";
-+    hash = "sha256-FH5orOTHAoVQCPD1Gc31GWkVCSq6s/uMmKVx0UYy88E=";
-   };
- 
-   # https://lists.sr.ht/~mcepl/m2crypto/%3CCAPhw1+Hg6+OJZoqt1O6aezxnTUFmfFTMzDwkD2bJ74jnmygqrg@mail.gmail.com%3E
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: Jayman2000 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: Jayman2000 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
