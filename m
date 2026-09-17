@@ -1,42 +1,33 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] diffle: init at 0.5.5
-Date: Thu, 17 Sep 2026 14:19:20 +0000
-Message-ID: <563908.c5715914389@nixpkgs.nixlore.dev>
-In-Reply-To: <563908@nixpkgs.nixlore.dev>
-References: <563908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/qemu-vm: add option to set shared directory cache policy
+Date: Thu, 17 Sep 2026 14:36:25 +0000
+Message-ID: <563922.rc4038090129@nixpkgs.nixlore.dev>
+In-Reply-To: <563922.rc4029696569@nixpkgs.nixlore.dev>
+References: <563922@nixpkgs.nixlore.dev> <563922.rc4029696569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563908#issuecomment-5715914389
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563922#discussion_r4038090129
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+> diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
+> @@ -1157,10 +1176,20 @@ in
+> [...]
+> +        lib.foldlAttrs (
+> +          acc: tag: share:
+> +          acc
+> +          ++ lib.optional (share.cache != null) ''
+> +            `virtualisation.sharedDirectories.${tag}.cache` is set but has no effect: virtiofs is only used on Linux hosts.
+> +          ''
+> +        ) [ ] cfg.sharedDirectories
+> +      )
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+I agree with @fricklerhandwerk. We're not trying to paper over quirks in virtiofsd, we're trying to help users understand that sometimes we use virtiofsd and sometimes we use 9p, and they don't have the same features/knobs.
 
-Command: `nixpkgs-review pr 563908`
-Commit: [`992d8233d07d020c040820ec669c215d16ef1482`](https://github.com/NixOS/nixpkgs/commit/992d8233d07d020c040820ec669c215d16ef1482) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/992d8233d07d020c040820ec669c215d16ef1482..pull/563908/head))
-Merge: [`e4df6ccaf5b1e9fadd32c83909a654793bd9acff`](https://github.com/NixOS/nixpkgs/commit/e4df6ccaf5b1e9fadd32c83909a654793bd9acff)
+This might be clearer if we added an explicit option for choosing between virtiofsd/9p and protocol specific knobs (such as virtiofsd's `cache` setting) were moved down into a protocol specific sections.
 
-Triggered by @ytausch (25906270)
-Logs: https://github.com/ytausch/nixpkgs-review-gha/actions/runs/35231924803/attempts/1
+That said, I don't know that reworking the module options is actually a good use of time. I'd prefer that we try to eliminate the 9p codepath entirely (why can't we use virtiofs on darwin? edit: sounds like it might be possible with some elbow grease: https://github.com/NixOS/nixpkgs/pull/562444#issuecomment-5645161985).
 
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- diffle
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- diffle
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- diffle
+None of this is meant to be blocking comments: I'd prefer we land something similar to the diff @fricklerhandwerk already has, with or without the assertion being discussed.
