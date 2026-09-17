@@ -1,39 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioautomower: 2.8.1 -> 3.0.0
-Date: Thu, 17 Sep 2026 20:30:24 +0000
-Message-ID: <564331.patch.b21aa842353d@nixpkgs.nixlore.dev>
-In-Reply-To: <564331@nixpkgs.nixlore.dev>
-References: <564331@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libreoffice: import upstream patch in the hope to fix unpacking flakyness
+Date: Thu, 17 Sep 2026 20:32:02 +0000
+Message-ID: <564332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564331/commits/b21aa842353de6b5bc58e015219c409b2b6822fa
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564332
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Seems to build and run just like before.
 
-diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
-index 897d4cd41219..0a7531e6e7e6 100644
---- a/pkgs/development/python-modules/aioautomower/default.nix
-+++ b/pkgs/development/python-modules/aioautomower/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "aioautomower";
--  version = "2.8.1";
-+  version = "3.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Thomas55555";
-     repo = "aioautomower";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3pl56NhKrE2gwwSwlnHb+YWpB8OPkD9kctJbOdsFzlU=";
-+    hash = "sha256-V3U8WC12t0+BD3HgSes88NtenUNXGMTdj1JMzMdwRZQ=";
-   };
- 
-   build-system = [ hatchling ];
+Playing stupid games with `--cores 256` on a 8×2 Ryzen does not seem to win me a stupid prize _immediately_ (the flakiness usually happened right after the `configure` finishing)
+
+## Things done
+
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564332
+base-commit: f5fd247e919d3e5bc5aa6a9bdf07a0c0ce873d5e
