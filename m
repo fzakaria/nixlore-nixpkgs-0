@@ -1,12 +1,12 @@
 From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.sigima: 1.1.6 -> 1.2.0
-Date: Thu, 17 Sep 2026 04:03:59 +0000
-Message-ID: <555290.c5708290079@nixpkgs.nixlore.dev>
+Date: Thu, 17 Sep 2026 04:27:06 +0000
+Message-ID: <555290.c5708523244@nixpkgs.nixlore.dev>
 In-Reply-To: <555290@nixpkgs.nixlore.dev>
 References: <555290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555290#issuecomment-5708290079
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555290#issuecomment-5708523244
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,10 +17,10 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
 Command: `nixpkgs-review pr 555290`
-Commit: [`524022bb6e5d2951ce06da21d768089c051010da`](https://github.com/NixOS/nixpkgs/commit/524022bb6e5d2951ce06da21d768089c051010da) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/524022bb6e5d2951ce06da21d768089c051010da..pull/555290/head))
-Merge: [`1553dcb88eb546d075f62e098a98936ef44dea99`](https://github.com/NixOS/nixpkgs/commit/1553dcb88eb546d075f62e098a98936ef44dea99)
+Commit: [`62f2ee91d2f34251f57c09dc609ce60d75aff221`](https://github.com/NixOS/nixpkgs/commit/62f2ee91d2f34251f57c09dc609ce60d75aff221) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/62f2ee91d2f34251f57c09dc609ce60d75aff221..pull/555290/head))
+Merge: [`200cfc309ed246359b7c1e7979021acfc80b4cc8`](https://github.com/NixOS/nixpkgs/commit/200cfc309ed246359b7c1e7979021acfc80b4cc8)
 
-Logs: https://github.com/imincik/nixpkgs-review-gha/actions/runs/35180108794/attempts/1
+Logs: https://github.com/imincik/nixpkgs-review-gha/actions/runs/35181486152/attempts/1
 
 Download packages from cache:
 
@@ -67,22 +67,22 @@ nix-store -r \
 
   :white_check_mark: 5 packages built:
 
-- datalab
-- python314Packages.datalab-platform
-- python314Packages.sigima
 - python313Packages.sigima
 - python313Packages.datalab-platform
+- python314Packages.sigima
+- datalab
+- python314Packages.datalab-platform
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 5 packages built:
 
+- datalab
+- python314Packages.datalab-platform
+- python314Packages.sigima
 - python313Packages.sigima
 - python313Packages.datalab-platform
-- datalab
-- python314Packages.sigima
-- python314Packages.datalab-platform
 
 ---
 ### `x86_64-darwin`
