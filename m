@@ -1,36 +1,32 @@
 From: "Thomas" <thomas.erents@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Zabbix: Make default zabbix version 7.4
-Date: Thu, 17 Sep 2026 21:18:45 +0000
-Message-ID: <564345.patch.183714491083@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zabbix 6.0 -> 7.4: Add release notes entry
+Date: Thu, 17 Sep 2026 21:18:46 +0000
+Message-ID: <564345.patch.0cb0c84a783a@nixpkgs.nixlore.dev>
 In-Reply-To: <564345@nixpkgs.nixlore.dev>
 References: <564345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564345/commits/18371449108388f6d79a9cf0ae8560845909ca85
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564345/commits/0cb0c84a783ab6dbeedf692d7404278884b099c7
 X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Zabbix 6.0 being in limited support (source:
-https://www.zabbix.com/life_cycle_and_release_policy)
-and currently being incompatible with the PHP that ships with nixpkgs,
-we should look into replacing it with a newer version that works OOTB,
-as well as receives full support from upstream.
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/release-notes/rl-2611.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7822c324636a..6efc838a8243 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7550,7 +7550,7 @@ with pkgs;
-   zabbix70 = recurseIntoAttrs (zabbixFor "v70");
-   zabbix60 = recurseIntoAttrs (zabbixFor "v60");
+diff --git a/doc/release-notes/rl-2611.section.md b/doc/release-notes/rl-2611.section.md
+index 863f2ceaba9b..dc39e2469649 100644
+--- a/doc/release-notes/rl-2611.section.md
++++ b/doc/release-notes/rl-2611.section.md
+@@ -33,6 +33,9 @@
+   The release also removes legacy JSONP endpoints and changes several security-sensitive operations from GET to POST with CSRF tokens.
+   Review the upstream [4.6.7 release notes](https://github.com/YesWiki/yeswiki/releases/tag/v4.6.7) before upgrading custom themes or integrations.
  
--  zabbix = zabbix60;
-+  zabbix = zabbix74;
- 
-   ### OS-SPECIFIC
- 
++- `zabbix.<package>` now defaults to version 7.4. If you want to keep using Zabbix 6.0, use `pkgs.zabbix60.<package>`.
++  Note that Zabbix 6.0 is in limited support, and will be deprecated on February 28, 2027. Consider upgrading.
++
+ - `perlPackages.NetOAuth` has been updated from 0.28 to 0.33.
+   Callers that verify messages must now set `allowed_signature_methods` per message or configure `@Net::OAuth::ALLOWED_SIGNATURE_METHODS`; `verify` otherwise throws an exception.
+   See the [upstream changelog](https://metacpan.org/dist/Net-OAuth/changes) for details.
