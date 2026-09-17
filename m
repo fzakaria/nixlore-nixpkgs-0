@@ -1,30 +1,47 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glaze: 8.3.0 -> 8.4.0
-Date: Thu, 17 Sep 2026 20:24:50 +0000
-Message-ID: <564209.c5720745695@nixpkgs.nixlore.dev>
-In-Reply-To: <564209@nixpkgs.nixlore.dev>
-References: <564209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.haskell-language-server: patch ormolu bound to build with 9.14
+Date: Thu, 17 Sep 2026 20:27:17 +0000
+Message-ID: <564220.c5720774705@nixpkgs.nixlore.dev>
+In-Reply-To: <564220@nixpkgs.nixlore.dev>
+References: <564220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564209#issuecomment-5720745695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564220#issuecomment-5720774705
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MiniHarinn wants to merge this PR.
+> Did you verify that the hash doesn't change? 
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: MiniHarinn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: MiniHarinn is a maintainer of all touched packages on the master branch.
+Yop, and I didn't expect it too, that wasn't the case on other switch-commit-source cases I've encountered 
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+```
+specified: sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+      got: sha256-Eo6UBCgJMNVayVqJkA1J9/4eNQr16xiVPFVy3iFZhbU=
+```
+
+> I assume the time stamp or something is different…
+
+Hmm now that you mention it, the time stamp isn't, but the first line is as it contains the rev
+https://github.com/haskell/haskell-language-server/commit/cc51a0458cbfcf1e7d5524bde26e84a1f09b5fc1.patch
+https://github.com/haskell/haskell-language-server/commit/107d0df544d606db0dab584bfd59319823c8e909.patch
+
+It looks like `filterdiff` removes the header when normalizing the patch 
+https://github.com/NixOS/nixpkgs/blob/7d3888776ce62ce55390197b7157aca00bea09f7/pkgs/build-support/fetchpatch/default.nix#L71
+
+```
+$ filterdiff my.patch
+diff --git a/haskell-language-server.cabal b/haskell-language-server.cabal
+index 377dcf12f1..d273fb3630 100644
+--- a/haskell-language-server.cabal
++++ b/haskell-language-server.cabal
+@@ -1505,7 +1505,7 @@ library hls-ormolu-plugin
+     , lsp
+     , mtl
+     , process-extras  >= 0.7.1
+-    , ormolu          ^>=0.5.3 || ^>= 0.6 || ^>= 0.7 || ^>=0.8
++    , ormolu          ^>=0.5.3 || ^>= 0.6 || ^>= 0.7 || ^>=0.8 || ^>=0.9
+     , text
+     , transformers
+```
