@@ -1,30 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "robotron2084" <robotron2084@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unifi: 10.6.101 -> 10.6.106
-Date: Thu, 17 Sep 2026 18:49:12 +0000
-Message-ID: <564160.c5719557314@nixpkgs.nixlore.dev>
-In-Reply-To: <564160@nixpkgs.nixlore.dev>
-References: <564160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: fix Bun 1.4 runtime server error
+Date: Thu, 17 Sep 2026 18:51:07 +0000
+Message-ID: <564101.c5719581569@nixpkgs.nixlore.dev>
+In-Reply-To: <564101@nixpkgs.nixlore.dev>
+References: <564101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564160#issuecomment-5719557314
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564101#issuecomment-5719581569
+X-GitHub-Login: robotron2084
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Patryk27 wants to merge this PR.
+> Thanks, for investigating this and submitting a patch.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Patryk27 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Patryk27 is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+No problem! This is my first nixpkgs PR, so lmk if you have any questions.
