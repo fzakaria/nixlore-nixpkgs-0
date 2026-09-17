@@ -1,15 +1,17 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Wed, 16 Sep 2026 20:22:29 +0000
-Message-ID: <557896.merged.1789590149@nixpkgs.nixlore.dev>
-In-Reply-To: <557896@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ricochet-refresh: 3.0.39 -> 3.0.45; fix tor not found at runtime
+Date: Thu, 17 Sep 2026 03:47:20 +0000
+Message-ID: <557579.r5230755098@nixpkgs.nixlore.dev>
+In-Reply-To: <557579@nixpkgs.nixlore.dev>
+References: <557579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557579#pullrequestreview-5230755098
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f467180b4c6ecc14284ce4539a291939b9821ce6.
+Approved.
+
+Reviewed-by: imincik <imincik@users.noreply.github.com>
