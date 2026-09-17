@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "lennartmueh" <lennartmueh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libreoffice-stable: 26.2.5.2 -> 26.8.0.3
-Date: Thu, 17 Sep 2026 10:18:42 +0000
-Message-ID: <562239.c5712729325@nixpkgs.nixlore.dev>
-In-Reply-To: <562239@nixpkgs.nixlore.dev>
-References: <562239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc/nixos: treewide migrate inline includes to nav.json
+Date: Thu, 17 Sep 2026 14:59:13 +0000
+Message-ID: <562207.r5237535709@nixpkgs.nixlore.dev>
+In-Reply-To: <562207@nixpkgs.nixlore.dev>
+References: <562207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562239#issuecomment-5712729325
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562207#pullrequestreview-5237535709
+X-GitHub-Login: lennartmueh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems flaky yeah, got it once then not again for 4 more attempts.
+Approved.
 
-Upstream commit [`747a5383ea0a7bbd413ba38754094493d9dbad57`](https://git.libreoffice.org/core/+/747a5383ea0a7bbd413ba38754094493d9dbad57^!) sounds like it might fix this?
+Reviewed-by: lennartmueh <lennartmueh@users.noreply.github.com>
