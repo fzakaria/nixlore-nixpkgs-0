@@ -1,68 +1,95 @@
 From: =?utf-8?q?Ruben_B=C3=B8rseth?= <rubbr@sundhedsdata.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.bioutils: init at 0.6.2
-Date: Thu, 17 Sep 2026 13:49:11 +0000
-Message-ID: <564215.patch.53ad8668f969@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.biocommons-seqrepo: init at 0.6.11
+Date: Thu, 17 Sep 2026 13:49:12 +0000
+Message-ID: <564215.patch.382bad066b1c@nixpkgs.nixlore.dev>
 In-Reply-To: <564215@nixpkgs.nixlore.dev>
 References: <564215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564215/commits/53ad8668f9699c9d43d5d79285074c1119fd743f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564215/commits/382bad066b1c7c78c0617ae988029045888962c0
 X-GitHub-Login: rub-br
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bioutils/default.nix       | 62 +++++++++++++++++++
+ .../biocommons-seqrepo/default.nix            | 81 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/bioutils/default.nix
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/biocommons-seqrepo/default.nix
 
-diff --git a/pkgs/development/python-modules/bioutils/default.nix b/pkgs/development/python-modules/bioutils/default.nix
+diff --git a/pkgs/development/python-modules/biocommons-seqrepo/default.nix b/pkgs/development/python-modules/biocommons-seqrepo/default.nix
 new file mode 100644
-index 000000000000..0125acc7de72
+index 000000000000..9a33cde44fb8
 --- /dev/null
-+++ b/pkgs/development/python-modules/bioutils/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/biocommons-seqrepo/default.nix
+@@ -0,0 +1,81 @@
 +{
-+  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools-scm,
-+  lib,
++  bioutils,
++  buildPythonPackage,
 +  setuptools,
-+  attrs,
++  cython,
++  pysam,
++  tqdm,
 +  requests,
++  coloredlogs,
++  six,
++  typing-extensions,
++  yoyo-migrations,
 +  pytestCheckHook,
-+  vcrpy,
 +  pytest-cov-stub,
++  vcrpy,
++  htslib,
++  lib,
++  ipython,
 +}:
 +buildPythonPackage (finalAttrs: {
-+  pname = "bioutils";
-+  version = "0.6.2";
++  pname = "biocommons.seqrepo";
++  version = "0.6.11";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "biocommons";
-+    repo = "bioutils";
++    repo = "biocommons.seqrepo";
 +    tag = finalAttrs.version;
-+    hash = "sha256-yrj68Z6F+owzcKvZjdQE+FQLjHHJSSbAkz/XRNbjzos=";
++    hash = "sha256-JQHKBojoXbVl74JP6xfe7p/CDhf1KzWo066R7Hy6K6Q=";
 +  };
 +
-+  # https://github.com/biocommons/bioutils/issues/111
 +  postPatch = ''
 +    substituteInPlace pyproject.toml \
-+      --replace-fail '"setuptools_scm[toml] ~= 8.1"' '"setuptools_scm[toml]"'
++      --replace-fail '"setuptools ~= 69.0"' '"setuptools >= 69.0"' \
++      --replace-fail '"setuptools_scm[toml] ~= 8.0"' '"setuptools_scm[toml]"'
 +  '';
 +
 +  build-system = [
 +    setuptools
 +    setuptools-scm
++    cython
 +  ];
 +
 +  dependencies = [
-+    attrs
++    bioutils
++    pysam
++    tqdm
 +    requests
++    coloredlogs
++    six
++    typing-extensions
++    yoyo-migrations
++    ipython
 +  ];
++
++  pythonRelaxDeps = [
++    "ipython"
++  ];
++
++  nativeBuildInputs = [
++    htslib
++  ];
++
++  pythonCheckImports = [ "biocommons.seqrepo" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -70,32 +97,24 @@ index 000000000000..0125acc7de72
 +    vcrpy
 +  ];
 +
-+  disabledTestMarks = [ "network" ];
-+
-+  disabledTestPaths = [
-+    "tests/test_docs.py"
-+  ];
-+
-+  pythonImportsCheck = [ "bioutils" ];
-+
 +  meta = {
-+    changelog = "https://github.com/biocommons/bioutils/releases/tag/${finalAttrs.src.tag}";
-+    description = "Common utilities and lookup tables for bioinformatics";
++    changelog = "https://github.com/biocommons/biocommons.seqrepo/releases/tag/${finalAttrs.src.tag}";
++    description = "Python package for storing and reading a local collection of biological sequences";
 +    homepage = "https://biocommons.org/en/latest/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ rub-br ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ddd722841b5b..c9b34dae00b3 100644
+index c9b34dae00b3..aa9bd083d549 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2445,6 +2445,8 @@ self: super: with self; {
+@@ -2433,6 +2433,8 @@ self: super: with self; {
  
-   biothings-client = callPackage ../development/python-modules/biothings-client { };
+   biocframe = callPackage ../development/python-modules/biocframe { };
  
-+  bioutils = callPackage ../development/python-modules/bioutils { };
++  biocommons-seqrepo = callPackage ../development/python-modules/biocommons-seqrepo { };
 +
-   bip-utils = callPackage ../development/python-modules/bip-utils { };
+   biocutils = callPackage ../development/python-modules/biocutils { };
  
-   bip32 = callPackage ../development/python-modules/bip32 { };
+   biom-format = callPackage ../development/python-modules/biom-format { };
