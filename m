@@ -1,52 +1,32 @@
 From: "kataokatsuki" <kataokatsuki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bash: 5.3p15 -> 5.3p20
-Date: Thu, 17 Sep 2026 11:48:27 +0000
-Message-ID: <564188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bash: 5.3p15 -> 5.3p20
+Date: Thu, 17 Sep 2026 11:48:28 +0000
+Message-ID: <564188.patch.802aba37108a@nixpkgs.nixlore.dev>
+In-Reply-To: <564188@nixpkgs.nixlore.dev>
+References: <564188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564188/commits/802aba37108aa8ae8ed025347d16d9bdfc01f6ea
 X-GitHub-Login: kataokatsuki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream published patches 016 through 020 for bash 5.3:
-https://ftp.gnu.org/gnu/bash/bash-5.3-patches/
-
-Patch 016 fixes the here-document hang on Darwin, so this supersedes #561560.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564188
-base-commit: c496893b233cf9c134c0f9f384fbf311909d90cb
+ pkgs/shells/bash/bash-5.3-patches.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/shells/bash/bash-5.3-patches.nix b/pkgs/shells/bash/bash-5.3-patches.nix
+index 4c16a6791d68..d25b2f0485ae 100644
+--- a/pkgs/shells/bash/bash-5.3-patches.nix
++++ b/pkgs/shells/bash/bash-5.3-patches.nix
+@@ -16,4 +16,9 @@ patch: [
+   (patch "013" "007jg69286wam4lqd6ab5gs6zl4k3r29fill251by93yjvd9qbq4")
+   (patch "014" "0v398i0s7i5qrz85nfhdkxwcd6baagcclgbqb3ihg1fk06s60hxx")
+   (patch "015" "0vpl2h85i3gifnymc5f050mgxckyka9pwsgdgrvgc9zwwbp9rdsm")
++  (patch "016" "0rzp3vrlp4nvgk8ibvyiwazjgmg46531qgzzs0scn93xdck9p8ly")
++  (patch "017" "1hyin1sl67bql9hp0w7d2yv54lbfiy5hyhaj42kqqmf18mxr4fs4")
++  (patch "018" "15y61brhry86j8lcfaic2m39bjnixqp8v6jy17bxfh83qmv5swdf")
++  (patch "019" "0gafpi6g1dv7abhpzhbd9kp8cbhfjf54661rhfixwmq09lg5hp52")
++  (patch "020" "15i8adfybnjhj7181db2nafnl6v693ivnrwvdlla4ahjm79pw8fz")
+ ]
