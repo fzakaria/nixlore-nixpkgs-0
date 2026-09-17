@@ -1,164 +1,65 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/40] python3Packages.tsfresh: 0.21.1 -> 0.21.2
-Date: Thu, 17 Sep 2026 21:42:24 +0000
-Message-ID: <564353.patch.5e244f0bdae0@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/40] python3Packages.recordlinkage: relax pandas dependency, modernize
+Date: Thu, 17 Sep 2026 21:42:25 +0000
+Message-ID: <564353.patch.987a944a9fce@nixpkgs.nixlore.dev>
 In-Reply-To: <564353@nixpkgs.nixlore.dev>
 References: <564353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/5e244f0bdae05482a016992beb9f6dd3a40a59cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564353/commits/987a944a9fce8db78f8e6b29bd6acfe519c0fde7
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tsfresh/default.nix        | 90 +++++++++++--------
- 1 file changed, 54 insertions(+), 36 deletions(-)
+ .../python-modules/recordlinkage/default.nix    | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tsfresh/default.nix b/pkgs/development/python-modules/tsfresh/default.nix
-index fd4763090c48..52fbd4235f6f 100644
---- a/pkgs/development/python-modules/tsfresh/default.nix
-+++ b/pkgs/development/python-modules/tsfresh/default.nix
-@@ -3,41 +3,47 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   stdenv,
--  requests,
-+
-+  # build-system
-+  setuptools,
-+
-+  # dependencies
-+  cloudpickle,
-+  dask,
-+  distributed,
-   numpy,
-   pandas,
--  scipy,
--  statsmodels,
-   patsy,
-+  pywavelets,
-+  requests,
-   scikit-learn,
--  tqdm,
--  dask,
--  distributed,
-+  scipy,
-+  statsmodels,
-   stumpy,
--  cloudpickle,
--  pytestCheckHook,
--  pytest-cov-stub,
--  pytest-xdist,
--  mock,
--  matplotlib,
--  seaborn,
-+  tqdm,
-+
-+  # testing
-   ipython,
-+  matplotlib,
-+  mock,
-   notebook,
-   pandas-datareader,
--  setuptools,
--  pywavelets,
-+  pytest-cov-stub,
-+  pytest-xdist,
-+  pytestCheckHook,
-+  seaborn,
+diff --git a/pkgs/development/python-modules/recordlinkage/default.nix b/pkgs/development/python-modules/recordlinkage/default.nix
+index 2264fcec82f3..33986bb4e4d5 100644
+--- a/pkgs/development/python-modules/recordlinkage/default.nix
++++ b/pkgs/development/python-modules/recordlinkage/default.nix
+@@ -18,23 +18,28 @@
+   wheel,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "tsfresh";
--  version = "0.21.1";
-+  version = "0.21.2";
+   pname = "recordlinkage";
+   version = "0.16";
    pyproject = true;
++  __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "blue-yonder";
-     repo = "tsfresh";
--    tag = "v${version}";
--    hash = "sha256-KwUI33t5KFcTUWdSDg81OPbNn5SYv4Gw/0dPjCB502w=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-rOEzcAQ2kiskHsFezPee+GNI0IuuZomqtMB6ev0uop8=";
+   src = fetchPypi {
+-    inherit pname version;
++    inherit (finalAttrs) pname version;
+     hash = "sha256-7NoMEN/xOLFwaBXeMysShfZwrn6MzpJZYhNQHVieaqQ=";
    };
  
-   patches = [
-@@ -45,21 +51,33 @@ buildPythonPackage rec {
-     ./remove-pyscaffold.patch
-   ];
- 
--  dependencies = [
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "requires = [\"setuptools<70\", \"wheel\", \"pyscaffold>=3.3a0,<4\"]" \
-+      "requires = [\"setuptools\", \"wheel\"]" \
-+  '';
-+
+-  nativeBuildInputs = [
 +  build-system = [
      setuptools
--    requests
-+  ];
-+
-+  # Upstream doesn't supply a version field anywhere, so patching it is out of the question.
-+  dontCheckPythonMetadata = true;
-+
-+  dependencies = [
-+    cloudpickle
-+    dask
-+    distributed
-     numpy
-     pandas
--    scipy
--    statsmodels
-     patsy
-+    pywavelets
-+    requests
-     scikit-learn
--    tqdm
--    dask
--    distributed
-+    scipy
-+    statsmodels
-     stumpy
--    cloudpickle
--    pywavelets
-+    tqdm
-   ]
-   ++ dask.optional-dependencies.dataframe;
- 
-@@ -67,15 +85,15 @@ buildPythonPackage rec {
-   doCheck = !pandas-datareader.disabled;
- 
-   nativeCheckInputs = [
--    pytestCheckHook
--    pytest-cov-stub
--    pytest-xdist
--    mock
--    matplotlib
--    seaborn
-     ipython
-+    matplotlib
-+    mock
-     notebook
-     pandas-datareader
-+    pytest-cov-stub
-+    pytest-xdist
-+    pytestCheckHook
-+    seaborn
+     setuptools-scm
+     wheel
    ];
  
-   disabledTests = [
-@@ -103,8 +121,8 @@ buildPythonPackage rec {
-     description = "Automatic extraction of relevant features from time series";
-     mainProgram = "run_tsfresh";
-     homepage = "https://github.com/blue-yonder/tsfresh";
--    changelog = "https://github.com/blue-yonder/tsfresh/blob/${src.tag}/CHANGES.rst";
-+    changelog = "https://github.com/blue-yonder/tsfresh/blob/${finalAttrs.src.tag}/CHANGES.rst";
-     license = lib.licenses.mit;
+-  propagatedBuildInputs = [
++  pythonRelaxDeps = [
++    "pandas"
++  ];
++
++  dependencies = [
+     pyarrow
+     jellyfish
+     numpy
+@@ -56,8 +61,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Library to link records in or between data sources";
+     homepage = "https://recordlinkage.readthedocs.io/";
+-    changelog = "https://github.com/J535D165/recordlinkage/releases/tag/v${version}";
++    changelog = "https://github.com/J535D165/recordlinkage/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd3;
      maintainers = [ ];
    };
 -}
