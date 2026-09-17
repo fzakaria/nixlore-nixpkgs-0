@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.plac: 1.4.6 -> 1.4.7
-Date: Thu, 17 Sep 2026 04:22:59 +0000
-Message-ID: <564102.patch.15252b79873d@nixpkgs.nixlore.dev>
-In-Reply-To: <564102@nixpkgs.nixlore.dev>
-References: <564102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skills: 1.5.23 -> 1.6.0
+Date: Thu, 17 Sep 2026 04:28:03 +0000
+Message-ID: <564080.c5708532049@nixpkgs.nixlore.dev>
+In-Reply-To: <564080@nixpkgs.nixlore.dev>
+References: <564080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564102/commits/15252b79873d2e29d311136dae67123713ee2cb2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564080#issuecomment-5708532049
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plac/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@aaronjheng wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/plac/default.nix b/pkgs/development/python-modules/plac/default.nix
-index 15320b5c4bb2..aedf4bced87a 100644
---- a/pkgs/development/python-modules/plac/default.nix
-+++ b/pkgs/development/python-modules/plac/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "plac";
--  version = "1.4.6";
-+  version = "1.4.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ialbert";
-     repo = "plac";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-5bYQaZwojGSsfVvF4gkYczpUF77IdptFq1wG2vA4km4=";
-+    hash = "sha256-KlUxM/3ZywwiNbDB6fDfGbOopQCibvTAWKm3Mgkfuao=";
-   };
- 
-   build-system = [ setuptools ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
