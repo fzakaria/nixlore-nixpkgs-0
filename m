@@ -1,32 +1,34 @@
-From: "valeninki" <valeninki@users.noreply.github.com>
+From: "valeninki" <84045751+valeninki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] netui: init at 0.1.0
-Date: Thu, 17 Sep 2026 15:06:39 +0000
-Message-ID: <564249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add valeninki
+Date: Thu, 17 Sep 2026 15:06:40 +0000
+Message-ID: <564249.patch.c64cc8d784c9@nixpkgs.nixlore.dev>
+In-Reply-To: <564249@nixpkgs.nixlore.dev>
+References: <564249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564249/commits/c64cc8d784c9af726b126a167f92f1662a55dce6
 X-GitHub-Login: valeninki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds netui 0.1.0, a TUI network manager for IWD,
-systemd-networkd, and systemd-resolved.
-
-Upstream release: https://github.com/valeninki/netui/releases/tag/v0.1.0  
-Homepage: https://github.com/valeninki/netui
-
-## Things done
-
-- [x] Built on Linux with `nix-build -A netui`
-- [x] Ran 13 upstream tests
-- [x] Verified terminal execution through a pseudo-terminal launch and quit check
-- [x] Formatted with `nixfmt-rfc-style`
-- [x] Ran `maintainers/scripts/check-by-name.sh master .`
-- [x] Completed `nixpkgs-review wip`
-- [x] Added and verified the `valeninki` maintainer entry
-- [x] Restricted the package to `lib.platforms.linux`
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564249
-base-commit: 3ac40df98525778ba4efddd5534a73c164adfa8b
+ maintainers/maintainer-list.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 15dfe49f21eb..693e7dcef826 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -30318,6 +30318,11 @@
+     githubId = 10956211;
+     name = "Valerio Besozzi";
+   };
++  valeninki = {
++    github = "valeninki";
++    githubId = 84045751;
++    name = "valeninki";
++  };
+   valeriangalliat = {
+     email = "val@codejam.info";
+     github = "valeriangalliat";
