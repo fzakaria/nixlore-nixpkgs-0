@@ -1,15 +1,15 @@
 From: "turboMaCk" <turboMaCk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elmPackages.elm-verify-examples: fix build with 0.19.2
-Date: Thu, 17 Sep 2026 06:45:58 +0000
-Message-ID: <563599.c5710206051@nixpkgs.nixlore.dev>
-In-Reply-To: <563599@nixpkgs.nixlore.dev>
-References: <563599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elmPackages.elm-analyse: drop package
+Date: Thu, 17 Sep 2026 06:55:30 +0000
+Message-ID: <563810.merged.1789628130@nixpkgs.nixlore.dev>
+In-Reply-To: <563810@nixpkgs.nixlore.dev>
+References: <563810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563599#issuecomment-5710206051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563810
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it seems that my PR upstream waken up the maintainer. I will do some more work upstream and then update this branch.
+Merged into master as 5518f0fd64d6014e1521d351536a5cadedff9eb9.
