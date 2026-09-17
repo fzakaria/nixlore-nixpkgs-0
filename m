@@ -1,113 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xepub: init at 1.0.1
+Subject: [PATCH 1/1] nixos/displaylink: fix with strict shellcheck
 Date: Thu, 17 Sep 2026 15:22:54 +0000
-Message-ID: <564257.patch.d6880e99085d@nixpkgs.nixlore.dev>
-In-Reply-To: <564257@nixpkgs.nixlore.dev>
-References: <564257@nixpkgs.nixlore.dev>
+Message-ID: <564258.patch.b1371e26ae31@nixpkgs.nixlore.dev>
+In-Reply-To: <564258@nixpkgs.nixlore.dev>
+References: <564258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564257/commits/d6880e99085ddbd77bb5a16913b6b0ebd5ff924e
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564258/commits/b1371e26ae318e97973b7560d0da85a2d8a0656d
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../x11/desktop-managers/cinnamon.nix         |  1 +
- pkgs/by-name/xe/xepub/package.nix             | 75 +++++++++++++++++++
- 2 files changed, 76 insertions(+)
- create mode 100644 pkgs/by-name/xe/xepub/package.nix
+using the displaylink module currently fails with
+`systemd.enableStrictShellChecks = true;`. there are two warnings:
 
-diff --git a/nixos/modules/services/x11/desktop-managers/cinnamon.nix b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-index 1fb9a39782e7..b356c55ec122 100644
---- a/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-+++ b/nixos/modules/services/x11/desktop-managers/cinnamon.nix
-@@ -277,6 +277,7 @@ in
-           warpinator
+- `read` without `-r` can technically mangle backslashes, as it acts as
+  an escape character by default. as far as we can tell, this shouldn't
+  cause problems, but it seems like a harmless and technically-correct
+  fix.
+- `SUSPEND_RESULT` is unused. as far as i can tell, this indeed seems to
+  be the case, so this makes sense to remove.
+---
+ nixos/modules/hardware/video/displaylink.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/hardware/video/displaylink.nix b/nixos/modules/hardware/video/displaylink.nix
+index bee931da1806..6d7f12e1fd27 100644
+--- a/nixos/modules/hardware/video/displaylink.nix
++++ b/nixos/modules/hardware/video/displaylink.nix
+@@ -46,7 +46,7 @@ in
  
-           # cinnamon xapp
-+          xepub
-           xviewer
-           xreader
-           xed-editor
-diff --git a/pkgs/by-name/xe/xepub/package.nix b/pkgs/by-name/xe/xepub/package.nix
-new file mode 100644
-index 000000000000..050933651aa2
---- /dev/null
-+++ b/pkgs/by-name/xe/xepub/package.nix
-@@ -0,0 +1,75 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  gobject-introspection,
-+  meson,
-+  ninja,
-+  python3Packages,
-+  wrapGAppsHook3,
-+  glib,
-+  gtk3,
-+  python3,
-+  webkitgtk_4_1,
-+  xapp,
-+  xapp-symbolic-icons,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "xepub";
-+  version = "1.0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "xapp-project";
-+    repo = "xepub";
-+    tag = finalAttrs.version;
-+    hash = "sha256-kEhGBY6WyE+mpZn10Ll3GO+sCPwdGXbHqaziA9y7wZY=";
-+  };
-+
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-+  nativeBuildInputs = [
-+    gobject-introspection
-+    meson
-+    ninja
-+    python3Packages.wrapPython
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk3
-+    python3
-+    webkitgtk_4_1
-+    xapp
-+  ];
-+
-+  pythonPath = with python3Packages; [
-+    pygobject3
-+    python-xapp
-+    setproctitle
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace meson.build --replace-fail "/usr/bin/python3" "python3"
-+  '';
-+
-+  preFixup = ''
-+    buildPythonPath "$out ''${pythonPath[*]}"
-+
-+    gappsWrapperArgs+=(
-+      --prefix PYTHONPATH : "$program_PYTHONPATH"
-+      --prefix XDG_DATA_DIRS : "${lib.makeSearchPath "share" [ xapp-symbolic-icons ]}"
-+    )
-+  '';
-+
-+  meta = {
-+    description = "EPUB reader for Linux desktops";
-+    mainProgram = "xepub";
-+    homepage = "https://github.com/xapp-project/xepub";
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-+    teams = [ lib.teams.cinnamon ];
-+  };
-+})
+     powerManagement.powerDownCommands = ''
+       #flush any bytes in pipe
+-      while read -n 1 -t 1 SUSPEND_RESULT < /tmp/PmMessagesPort_out; do : ; done;
++      while read -r -n 1 -t 1 < /tmp/PmMessagesPort_out; do : ; done;
+ 
+       #suspend DisplayLinkManager
+       echo "S" > /tmp/PmMessagesPort_in
+@@ -54,7 +54,7 @@ in
+       #wait until suspend of DisplayLinkManager finish
+       if [ -f /tmp/PmMessagesPort_out ]; then
+         #wait until suspend of DisplayLinkManager finish
+-        read -n 1 -t 10 SUSPEND_RESULT < /tmp/PmMessagesPort_out
++        read -r -n 1 -t 10 < /tmp/PmMessagesPort_out
+       fi
+     '';
+ 
