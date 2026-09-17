@@ -1,40 +1,40 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Nuclei from 3.7.0 before 3.11.1 Template Signature Bypass via Modification-Time-Only Cache
-Date: Thu, 17 Sep 2026 14:30:11 +0000
-Message-ID: <564235@nixpkgs.nixlore.dev>
+Subject: LibreTranslate through 1.9.6 Missing Access Check on the download_file Route
+Date: Thu, 17 Sep 2026 14:30:20 +0000
+Message-ID: <564236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564236
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2625)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2626)
 
-## [CVE-2026-92718](https://nvd.nist.gov/vuln/detail/CVE-2026-92718)
+## [CVE-2026-92803](https://nvd.nist.gov/vuln/detail/CVE-2026-92803)
 
-**7.0 HIGH** | CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+**6.9 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
 - CVSS version (CVSS): 4.0
-- Attack Vector (AV): Local (L)
+- Attack Vector (AV): Network (N)
 - Attack Complexity (AC): Low (L)
 - Attack Requirement (AT): None (N)
-- Privileges Required (PR): Low (L)
-- User Interaction (UI): Passive (P)
-- Vulnerable System Impact Confidentiality (VC): High (H)
-- Vulnerable System Impact Integrity (VI): High (H)
-- Vulnerable System Impact Availability (VA): High (H)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
 - Subsequent System Impact Confidentiality (SC): None (N)
 - Subsequent System Impact Integrity (SI): None (N)
 - Subsequent System Impact Availability (SA): None (N)
-- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Vector (MAV): Network (N)
 - Modified Attack Complexity (MAC): Low (L)
 - Modified Attack Requirement (MAT): None (N)
-- Modified Privileges Required (MPR): Low (L)
-- Modified User Interaction (MUI): Passive (P)
-- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
-- Modified Vulnerable System Impact Integrity (MVI): High (H)
-- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
 - Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
 - Modified Subsequent System Impact Integrity (MSI): Negligible (N)
 - Modified Subsequent System Impact Availability (MSA): Negligible (N)
@@ -49,28 +49,36 @@ Content-Transfer-Encoding: 8bit
 - Availability Req. (AR): Not Defined (X)
 - Exploit Maturity (E): Not Defined (X)
 
-**Nuclei from 3.7.0 before 3.11.1 Template Signature Bypass via Modification-Time-Only Cache**
-Nuclei versions before 3.11.1 cache template signature verification based only on file modification time without content checksums. Attackers can replace verified templates with unsigned malicious content and restore the original modification time to bypass signature checks and execute arbitrary operating system commands.
+**LibreTranslate through 1.9.6 Missing Access Check on the download_file Route**
+LibreTranslate through 1.9.6 omits the access_check decorator from the download_file route, allowing unauthenticated access to translated files. Attackers can bypass API key requirements and abuse ban lists to download files without authentication on protected instances.
 
 ### References
 
-- [GitHub Issue #7663](https://github.com/projectdiscovery/nuclei/issues/7663) (`issue-tracking`)
-- https://github.com/projectdiscovery/nuclei (`product`)
-- https://github.com/projectdiscovery/nuclei/blob/v3.11.0/pkg/templates/compile.go#L610-L624 (`technical-description`)
-- https://github.com/projectdiscovery/nuclei/blob/v3.11.0/pkg/catalog/index/metadata.go#L78-L84 (`technical-description`)
-- https://github.com/projectdiscovery/nuclei/commit/9de96e4dda5a03da963b9ae6582f03ea55791a76 (`patch`)
-- [VulnCheck Advisory: Nuclei from 3.7.0 before 3.11.1 Template Signature Bypass via Modification-Time-Only Cache](https://www.vulncheck.com/advisories/nuclei-from-3.7.0-before-3.11.1-template-signature-bypass-via-modification-time-only-cache) (`third-party-advisory`)
+- [GitHub Issue #1012](https://github.com/LibreTranslate/LibreTranslate/issues/1012) (`issue-tracking`)
+- https://github.com/LibreTranslate/LibreTranslate (`product`)
+- [the download route is declared without the access_check decorator](https://github.com/LibreTranslate/LibreTranslate/blob/v1.9.6/libretranslate/app.py#L1029-L1030) (`technical-description`)
+- [VulnCheck Advisory: LibreTranslate through 1.9.6 Missing Access Check on the download_file Route](https://www.vulncheck.com/advisories/libretranslate-through-1.9.6-missing-access-check-on-the-download-file-route) (`third-party-advisory`)
 
 ### Affected packages
 
-- `nuclei` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+nuclei+in%3Atitle+-%3E+in%3Atitle))
-  - 3.8.0@nixos-26.05
-  - 3.9.0@nixos-unstable
-Affected package maintainers: cc @fabaff, @Misaka13514
+- `libretranslate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+libretranslate+in%3Atitle+-%3E+in%3Atitle))
+  - 1.9.5@nixos-26.05
+  - 1.9.6@nixos-unstable
+- `pkgsRocm.libretranslate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.libretranslate+in%3Atitle+-%3E+in%3Atitle))
+  - 1.9.5@nixos-26.05
+  - 1.9.6@nixos-unstable
+- `python313Packages.libretranslate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python313Packages.libretranslate+in%3Atitle+-%3E+in%3Atitle))
+  - 1.9.5@nixos-26.05
+  - 1.9.6@nixos-unstable
+- `python314Packages.libretranslate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+python314Packages.libretranslate+in%3Atitle+-%3E+in%3Atitle))
+- `pkgsRocm.python3Packages.libretranslate` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+pkgsRocm.python3Packages.libretranslate+in%3Atitle+-%3E+in%3Atitle))
+  - 1.9.5@nixos-26.05
+  - 1.9.6@nixos-unstable
+Affected package maintainers: cc @misuzu
 
 ### Additional comment
 ```
-Needs a backport or something for stable
+Needs a backport to stable
 ```
 # Next steps
 
@@ -78,4 +86,4 @@ Needs a backport or something for stable
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/564235
+GitHub: https://github.com/NixOS/nixpkgs/issues/564236
