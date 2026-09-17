@@ -1,100 +1,38 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] vimPlugins: update on 2026-09-17
+Subject: [PATCH 2/6] vimPlugins.codecompanion-nvim: 19.24.1 -> 19.25.0
 Date: Thu, 17 Sep 2026 09:53:35 +0000
-Message-ID: <564157.c5712401240@nixpkgs.nixlore.dev>
+Message-ID: <564157.patch.558228591255@nixpkgs.nixlore.dev>
 In-Reply-To: <564157@nixpkgs.nixlore.dev>
 References: <564157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564157#issuecomment-5712401240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564157/commits/558228591255f434eea71fa31eef8bfa6985f791
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-Commit: `1b666dfa55b69cca8a1f27c568405021c2e88a11`
-
 ---
-### `x86_64-linux`
+ pkgs/applications/editors/vim/plugins/generated.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-  ✅ 21 packages built:
-
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.executor-nvim
-- vimPlugins.gitignore-nvim
-- vimPlugins.iron-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.nginx-vim
-- vimPlugins.async-nvim
-- vimPlugins.opencode-nvim
-- vimPlugins.project-nvim
-- vimPlugins.quarto-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.render-markdown-nvim
-- vimPlugins.notmuch-nvim
-- vimPlugins.zotcite
-- vimPlugins.vectorcode-nvim
-
----
-### `aarch64-linux`
-
-  ✅ 20 packages built:
-
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.async-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.executor-nvim
-- vimPlugins.gitignore-nvim
-- vimPlugins.iron-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.nginx-vim
-- vimPlugins.notmuch-nvim
-- vimPlugins.opencode-nvim
-- vimPlugins.project-nvim
-- vimPlugins.quarto-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.render-markdown-nvim
-- vimPlugins.zotcite
-
----
-### `aarch64-darwin`
-
-  ✅ 21 packages built:
-
-- vimPlugins.SchemaStore-nvim
-- vimPlugins.coc-nvim
-- vimPlugins.codecompanion-history-nvim
-- vimPlugins.codecompanion-nvim
-- vimPlugins.coq_nvim
-- vimPlugins.demicolon-nvim
-- vimPlugins.easy-dotnet-nvim
-- vimPlugins.executor-nvim
-- vimPlugins.gitignore-nvim
-- vimPlugins.iron-nvim
-- vimPlugins.neoconf-nvim
-- vimPlugins.nginx-vim
-- vimPlugins.notmuch-nvim
-- vimPlugins.opencode-nvim
-- vimPlugins.project-nvim
-- vimPlugins.quarto-nvim
-- vimPlugins.refactoring-nvim
-- vimPlugins.render-markdown-nvim
-- vimPlugins.async-nvim
-- vimPlugins.zotcite
-- vimPlugins.vectorcode-nvim
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index c91538c0198b..279565eb9164 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -3611,12 +3611,12 @@ final: prev: {
+ 
+   codecompanion-nvim = buildVimPlugin {
+     pname = "codecompanion.nvim";
+-    version = "19.24.1";
++    version = "19.25.0";
+     src = fetchFromGitHub {
+       owner = "olimorris";
+       repo = "codecompanion.nvim";
+-      tag = "v19.24.1";
+-      hash = "sha256-oihHiKhU093AT5aqvTxJ4wXmH+pMKFJ5zgzUo5SJ/Yw=";
++      tag = "v19.25.0";
++      hash = "sha256-PTvllgZji45JdW1NW9YmRDJqiEvdmbpeB2QGvu10jbM=";
+     };
+     meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
+     meta.license = getLicenseFromSpdxId "Apache-2.0";
