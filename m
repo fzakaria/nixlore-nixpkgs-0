@@ -1,27 +1,30 @@
-From: "linyiru" <linyiru@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sasso: init at 0.15.0
-Date: Thu, 17 Sep 2026 23:14:21 +0000
-Message-ID: <564362.c5722465981@nixpkgs.nixlore.dev>
-In-Reply-To: <564362@nixpkgs.nixlore.dev>
-References: <564362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perfetto: add `tools` output
+Date: Thu, 17 Sep 2026 23:18:15 +0000
+Message-ID: <564369.c5722496998@nixpkgs.nixlore.dev>
+In-Reply-To: <564369@nixpkgs.nixlore.dev>
+References: <564369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564362#issuecomment-5722465981
-X-GitHub-Login: linyiru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564369#issuecomment-5722496998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `passthru.tests.compiles-a-stylesheet` and re-ran the review.
+@aduh95 wants to merge this PR.
 
-The build already runs upstream's whole suite (`cargoTestFlags`) plus `versionCheckHook`, so this covers the layer those cannot: the **installed** binary, driven with the flag set a real dart-sass build script passes, with its output diffed against expected bytes.
-```
-.button{color:#2a7ae2;padding:8px}.button:hover{color:rgb(10.1976989143%,38.3292821261%,74.9003403014%)}.button .icon+.label{margin-inline-start:4px}
-```
-The fixture is small but not trivial: `@use "sass:color"`, a variable, arithmetic, `&:hover`, and a sibling combinator inside a nested rule. The part worth pinning is the colour — that CSS Color 4 fractional-channel serialization is what separates a compiler tracking current dart-sass from one pinned to an older release, and nothing about an exit code would notice it drifting.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aduh95 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aduh95 is a maintainer of all touched packages on the master branch.
 
-`nixpkgs-review pr 564362` → `1 package built: sasso`. I checked the test can fail: changing the expected `padding:8px` to `9px` fails the derivation with a readable diff rather than passing quietly.
-
-No `nixos/tests` entry — sasso is a CLI with no NixOS module, so that box stays unticked rather than ticked with something contrived.
-
-Disclosure per the automation/AI policy, separately from the commits: written with Claude Code (Claude Opus 5, `claude-opus-5`) and reviewed by me; the expected bytes above came from running the built binary, not from being written by hand.
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
