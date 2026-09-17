@@ -1,15 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "neoscaler" <neoscaler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {doc/lib-functions,pkgs/nixos-render-docs}: prepare data export of lib functions documentation
-Date: Thu, 17 Sep 2026 12:13:14 +0000
-Message-ID: <542661.merged.1789647194@nixpkgs.nixlore.dev>
-In-Reply-To: <542661@nixpkgs.nixlore.dev>
-References: <542661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] voxtype: add OSD frontends, fix PATH wrapping, enable upstream features
+Date: Thu, 17 Sep 2026 14:42:29 +0000
+Message-ID: <542882.c5716275886@nixpkgs.nixlore.dev>
+In-Reply-To: <542882@nixpkgs.nixlore.dev>
+References: <542882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542661
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542882#issuecomment-5716275886
+X-GitHub-Login: neoscaler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 891305c4697f696927ca52e9775de08a9946dc6b.
+Any chances this is coming soon for 1.0.1? Would love to have cohere in the package.
