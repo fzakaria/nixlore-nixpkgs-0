@@ -1,26 +1,26 @@
 From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] xevd: fix build on aarch64
-Date: Thu, 17 Sep 2026 21:25:01 +0000
-Message-ID: <564347.patch.807248391f3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] xeve: fix build on aarch64
+Date: Thu, 17 Sep 2026 21:25:02 +0000
+Message-ID: <564347.patch.5ab05c046484@nixpkgs.nixlore.dev>
 In-Reply-To: <564347@nixpkgs.nixlore.dev>
 References: <564347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564347/commits/807248391f3dbf38b247dec9408d7ae2868c7cb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564347/commits/5ab05c0464844cb9e5e57c1f1d6e2642de9dfbcb
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xe/xevd/package.nix | 8 +++-----
+ pkgs/by-name/xe/xeve/package.nix | 8 +++-----
  1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/xe/xevd/package.nix b/pkgs/by-name/xe/xevd/package.nix
-index feb0b45430ce..dfb5934bf191 100644
---- a/pkgs/by-name/xe/xevd/package.nix
-+++ b/pkgs/by-name/xe/xevd/package.nix
-@@ -26,11 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/xe/xeve/package.nix b/pkgs/by-name/xe/xeve/package.nix
+index 71153bc92fb0..6c178eefbd3d 100644
+--- a/pkgs/by-name/xe/xeve/package.nix
++++ b/pkgs/by-name/xe/xeve/package.nix
+@@ -25,11 +25,10 @@ stdenv.mkDerivation (finalAttrs: {
  
    cmakeFlags =
      let
@@ -34,9 +34,9 @@ index feb0b45430ce..dfb5934bf191 100644
 +    optional isDarwin (cmakeFeature "CMAKE_SYSTEM_NAME" "Darwin");
  
    postInstall = ''
-     ln $dev/include/xevd/* $dev/include/
-@@ -53,6 +52,5 @@ stdenv.mkDerivation (finalAttrs: {
-     pkgConfigModules = [ "xevd" ];
+     ln $dev/include/xeve/* $dev/include/
+@@ -50,6 +49,5 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "xeve_app";
      maintainers = with lib.maintainers; [ jopejoe1 ];
      platforms = lib.platforms.all;
 -    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
