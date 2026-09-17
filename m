@@ -1,101 +1,76 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.djangorestframework-gis: init at 1.3.0
-Date: Thu, 17 Sep 2026 23:51:56 +0000
-Message-ID: <564380.patch.9ac1a6ba695b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netboxPlugins.netbox-pathways: init at 0.2.2
+Date: Thu, 17 Sep 2026 23:51:57 +0000
+Message-ID: <564380.patch.24c3746bbced@nixpkgs.nixlore.dev>
 In-Reply-To: <564380@nixpkgs.nixlore.dev>
 References: <564380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564380/commits/9ac1a6ba695b87897902e0cebfe41f7dac1a7c6b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564380/commits/24c3746bbced5d6fe1f74c1d462eadac386c5645
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../djangorestframework-gis/default.nix       | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/djangorestframework-gis/default.nix
+ .../plugins/netbox-pathways/package.nix       | 51 +++++++++++++++++++
+ 1 file changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-pathways/package.nix
 
-diff --git a/pkgs/development/python-modules/djangorestframework-gis/default.nix b/pkgs/development/python-modules/djangorestframework-gis/default.nix
+diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-pathways/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-pathways/package.nix
 new file mode 100644
-index 000000000000..9497e01c7e83
+index 000000000000..6a0fbef35260
 --- /dev/null
-+++ b/pkgs/development/python-modules/djangorestframework-gis/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/by-name/ne/netbox/plugins/netbox-pathways/package.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  djangorestframework,
-+  django-filter,
-+  pytestCheckHook,
-+  pytest-django,
-+  psycopg2,
-+  gdal,
-+  contexttimer,
++  djangorestframework-gis,
++  networkx,
++  netbox,
++  python,
 +}:
-+
 +buildPythonPackage (finalAttrs: {
-+  pname = "django-rest-framework-gis";
-+  version = "1.3.0";
++  pname = "netbox-pathways";
++  version = "0.2.2";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "openwisp";
-+    repo = "django-rest-framework-gis";
-+    tag = finalAttrs.version;
-+    hash = "sha256-6mSSWlECaoiRUWd7h0t9lJCwrPYSw8gn6ln1ZRULuqw=";
++    owner = "jsenecal";
++    repo = "netbox-pathways";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-+XcoElTbAeCaHJfySwO1P84p+mtssZsW2bg5lwMfVD4=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    djangorestframework
-+    django-filter
-+    gdal
++    djangorestframework-gis
++    networkx
 +  ];
 +
-+  preCheck = ''
-+    substituteInPlace tests/settings.py --replace-fail \
-+      'django_restframework_gis_tests' 'tests.django_restframework_gis_tests'
++  nativeCheckInputs = [ netbox ];
++
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
 +  '';
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-django
-+    psycopg2
-+    contexttimer
-+  ];
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
 +
-+  env.GDAL_LIBRARY_PATH = "${gdal}/lib/libgdal.so"; # TODO not working
-+  env.DJANGO_SETTINGS_MODULE = "tests.settings";
++  pythonImportsCheck = [ "netbox_pathways" ];
 +
-+  # pname is different from python package name
-+  dontCheckPythonMetadata = true;
-+  pythonImportsCheck = [ "rest_framework_gis" ];
++  passthru.pluginName = "netbox_pathways";
 +
 +  meta = {
-+    description = "Geographic add-ons for Django REST Framework";
-+    homepage = "https://github.com/openwisp/django-rest-framework-gis";
-+    changelog = "https://github.com/openwisp/django-rest-framework-gis/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
++    description = "NetBox plugin for Fiber Management System: fiber cable management, splice planning, and circuit provisioning";
++    homepage = "https://jsenecal.github.io/netbox-pathways/";
++    changelog = "https://jsenecal.github.io/netbox-pathways/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ felbinger ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 38c9e74c71e9..018cac243a88 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4980,6 +4980,8 @@ self: super: with self; {
-     callPackage ../development/python-modules/djangorestframework-dataclasses
-       { };
- 
-+  djangorestframework-gis = callPackage ../development/python-modules/djangorestframework-gis { };
-+
-   djangorestframework-guardian =
-     callPackage ../development/python-modules/djangorestframework-guardian
-       { };
