@@ -1,66 +1,96 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/33] patch-shebangs.sh: make more variables local, do not declare 'f' twice
-Date: Thu, 17 Sep 2026 10:08:59 +0000
-Message-ID: <564161.patch.f98e0b487ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/33] patch-shebangs.sh: warn on unpatched shebangs, error on empty search path
+Date: Thu, 17 Sep 2026 10:09:00 +0000
+Message-ID: <564161.patch.db102cfe1830@nixpkgs.nixlore.dev>
 In-Reply-To: <564161@nixpkgs.nixlore.dev>
 References: <564161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/f98e0b487ffa6a399221925c2bd861d93469ecda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/db102cfe183062dd689023ae7336d86abff750b6
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+A common side effect of enabling strictDeps is unintentionally unpatched shebangs in the output,
+which require interpreters to be placed on the HOST_PATH instead of the PATH. This is normally
+done by placing the package(s) in buildInputs. A common pattern is not having any buildInputs at all
+when (ba)sh shebangs are present. This pattern is common enough that it merits an explicit suggestion.
+
+In the case of nixpkgs, PATH should normally not be empty because $initialPath is populated,
+so we can also introduce an error in that case.
+
+Unpatched shebangs merit at least a warning in the default case; if more fine-grained control is
+required, dontPatchShebangs and manual invocation is available.
 ---
- pkgs/build-support/setup-hooks/patch-shebangs.sh | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ .../setup-hooks/patch-shebangs.sh             | 29 ++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/setup-hooks/patch-shebangs.sh b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-index 5bd1f5078ad0..07535e272d16 100644
+index 07535e272d16..b7d343f144d8 100644
 --- a/pkgs/build-support/setup-hooks/patch-shebangs.sh
 +++ b/pkgs/build-support/setup-hooks/patch-shebangs.sh
-@@ -55,13 +55,6 @@ patchShebangs() {
-     done
+@@ -24,6 +24,7 @@ fixupOutputHooks+=(patchShebangsAuto)
  
-     echo "patching script interpreter paths in $@"
--    local f
--    local oldPath
--    local newPath
--    local arg0
--    local args
--    local oldInterpreterLine
--    local newInterpreterLine
+ patchShebangs() {
+     local pathName
++    local strict=false
+     local update=false
  
-     if [[ $# -eq 0 ]]; then
-         echo "No arguments supplied to patchShebangs" >&2
-@@ -69,6 +62,12 @@ patchShebangs() {
-     fi
+     while [[ $# -gt 0 ]]; do
+@@ -36,6 +37,10 @@ patchShebangs() {
+             pathName=PATH
+             shift
+             ;;
++        --strict)
++            strict=true
++            shift
++            ;;
+         --update)
+             update=true
+             shift
+@@ -85,6 +90,17 @@ patchShebangs() {
+             fi
+         fi
  
-     local f
-+    local oldPath
-+    local newPath
-+    local arg0
-+    local args
-+    local oldInterpreterLine
-+    local newInterpreterLine
-     while IFS= read -r -d $'\0' f; do
-         isScript "$f" || continue
++        nixTalkativeLog "Using $pathName to find candidates for new interpreter line: ${!pathName}"
++
++        if [ -z "${!pathName}" ]; then
++            echo "error: $pathName is empty: cannot find candidates for new interpreter line $oldInterpreterLine"
++            if [ -n $strictDeps ] && [ "$pathName" = HOST_PATH ]; then
++                # This is a common side effect of enabling strictDeps, explicitly mention this
++                echo "note: strictDeps are enabled: candidate packages should be added to buildInputs to appear in $pathName"
++            fi
++            return 1
++        fi
++
+         if [[ "$oldPath" == *"/bin/env" ]]; then
+             if [[ $arg0 == "-S" ]]; then
+                 arg0=${args%% *}
+@@ -150,6 +166,17 @@ patchShebangs() {
+                 fi
  
-@@ -122,13 +121,16 @@ patchShebangs() {
-             if [[ -n "$newPath" && "$newPath" != "$oldPath" ]]; then
-                 echo "$f: interpreter directive changed from \"$oldInterpreterLine\" to \"$newInterpreterLine\""
-                 # escape the escape chars so that sed doesn't interpret them
-+                local escapedInterpreterLine
-                 escapedInterpreterLine=${newInterpreterLine//\\/\\\\}
- 
-                 # Preserve times, see: https://github.com/NixOS/nixpkgs/pull/33281
-+                local timestamp
-                 timestamp=$(stat --printf "%y" "$f")
- 
-                 # Manually create temporary file instead of using sed -i
-                 # (sed -i on $out/x creates tmpfile /nix/store/x which fails on macos + sandbox)
-+                local tmpFile
-                 tmpFile=$(mktemp -t patchShebangs.XXXXXXXXXX)
-                 sed -e "1 s|.*|#\!$escapedInterpreterLine|" "$f" > "$tmpFile"
- 
+                 touch --date "$timestamp" "$f"
++            elif [ -z "$newPath" ]; then
++                if [ "$pathName" = HOST_PATH ] || [ "$strict" = true ]; then
++                    # If we are looking at HOST_PATH, this is a script in the output
++                    # and impurities should be avoided.
++                    # Alternatively, if we force strictness this is an error in any case.
++                    # This is used for example when automatically patching dev output.
++                    echo "error: $f: unable to find replacement for \"$oldInterpreterLine\""
++                    return 1
++                else
++                    echo "warning: $f: unable to find replacement for \"$oldInterpreterLine\""
++                fi
+             fi
+         fi
+     done < <(find "$@" -type f -perm -0100 -print0)
+@@ -162,7 +189,7 @@ patchShebangsAuto () {
+         # example case of this is sdl2-config. Otherwise, we can just
+         # use the runtime path (--host).
+         if [[ "$output" != out && "$output" = "$outputDev" ]]; then
+-            patchShebangs --build "$prefix"
++            patchShebangs --build --strict "$prefix"
+         else
+             patchShebangs --host "$prefix"
+         fi
