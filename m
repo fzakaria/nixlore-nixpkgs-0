@@ -1,12 +1,12 @@
 From: "Bart Oostveen" <bart@bartoostveen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wordpress_7_1: 7.1 -> 7.1.1
-Date: Thu, 17 Sep 2026 20:57:53 +0000
-Message-ID: <564339.patch.05d1f4a2eb60@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wordpress_7_0: 7.0.4 -> 7.0.5
+Date: Thu, 17 Sep 2026 20:57:54 +0000
+Message-ID: <564339.patch.8805cec65885@nixpkgs.nixlore.dev>
 In-Reply-To: <564339@nixpkgs.nixlore.dev>
 References: <564339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564339/commits/05d1f4a2eb603e5bee5f256b2da1c717b071baab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564339/commits/8805cec65885f5fa5c0c916aea6654359365fc5a
 X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,16 +19,17 @@ Release notes: https://wordpress.org/documentation/wordpress-version/version-7-1
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index 397a823e5f57..c070698e5bcd 100644
+index c070698e5bcd..047523a6f9e2 100644
 --- a/pkgs/servers/web-apps/wordpress/default.nix
 +++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -10,7 +10,7 @@ builtins.mapAttrs (_: callPackage ./generic.nix) rec {
-     hash = "sha256-Jrmav8ZUJ/urUrJDFVOblE3O8UZ4maUla2wd4sSufkY=";
+@@ -6,8 +6,8 @@ builtins.mapAttrs (_: callPackage ./generic.nix) rec {
+     hash = "sha256-Ef1l7Mv03V3l7LNyS1X5LFbWweqWdJf+k3S83XpvvaY=";
+   };
+   wordpress_7_0 = {
+-    version = "7.0.4";
+-    hash = "sha256-Jrmav8ZUJ/urUrJDFVOblE3O8UZ4maUla2wd4sSufkY=";
++    version = "7.0.5";
++    hash = "sha256-DnEkM7Bi78lg0gVlu5seFEKdCq2eUUYUvHLA3Yg717k=";
    };
    wordpress_7_1 = {
--    version = "7.1";
--    hash = "sha256-BaX4kTj2MrcynxIC8qBVPF9/5Nr45LnKfrrpuUZrnoY=";
-+    version = "7.1.1";
-+    hash = "sha256-OZb+4TRI7xLgfp8Md9svZV/6G3zeccgKSWXTvx+5VrM=";
-   };
- }
+     version = "7.1.1";
