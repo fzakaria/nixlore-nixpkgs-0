@@ -1,18 +1,30 @@
-From: "BlastboomStrice" <BlastboomStrice@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/moonshine: Improve uinput handling
-Date: Thu, 17 Sep 2026 22:08:42 +0000
-Message-ID: <564148.c5721889643@nixpkgs.nixlore.dev>
-In-Reply-To: <564148@nixpkgs.nixlore.dev>
-References: <564148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] agent-browser: 0.37.1 -> 0.38.1
+Date: Thu, 17 Sep 2026 22:20:27 +0000
+Message-ID: <564284.c5722000951@nixpkgs.nixlore.dev>
+In-Reply-To: <564284@nixpkgs.nixlore.dev>
+References: <564284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564148#issuecomment-5721889643
-X-GitHub-Login: BlastboomStrice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564284#issuecomment-5722000951
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, looking more at the module, since `hardware.uinput.enable = true;` does set *some* udev rules, is this line necessary if we use `hardware.uinput.enable = true;`?
-https://github.com/NixOS/nixpkgs/blob/0838fc1dcca9fd891b0131dd79b7671388c684de/nixos/modules/services/networking/moonshine.nix#L153
+@codgician wants to merge this PR.
 
-This is kinda uncharted territory for me, so this comment might not be valid.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: codgician is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: codgician is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
