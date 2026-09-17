@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [26.05] python3Packages.wandb: 0.27.0 -> 0.29.0
-Date: Thu, 17 Sep 2026 09:59:40 +0000
-Message-ID: <564033.merged.1789639180@nixpkgs.nixlore.dev>
-In-Reply-To: <564033@nixpkgs.nixlore.dev>
-References: <564033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timekpr: 0.5.8 -> 0.5.10
+Date: Thu, 17 Sep 2026 10:29:55 +0000
+Message-ID: <563925.c5712873458@nixpkgs.nixlore.dev>
+In-Reply-To: <563925@nixpkgs.nixlore.dev>
+References: <563925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564033
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563925#issuecomment-5712873458
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as d8aa97025e9f92ad1e43401d86ed7a81f155bfa8.
+Looks good, but maybe consider adding a short comment to the new substitution - at first glance it looks like something that `patchShebangs` should take care of, although in this case of course it wouldn't.
