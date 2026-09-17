@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "delafthi" <delafthi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] src-cli: 7.6.0 -> 8.0.0
-Date: Thu, 17 Sep 2026 09:10:16 +0000
-Message-ID: <564085.merged.1789636216@nixpkgs.nixlore.dev>
-In-Reply-To: <564085@nixpkgs.nixlore.dev>
-References: <564085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencode: fix Bun 1.4 runtime server error
+Date: Thu, 17 Sep 2026 09:10:25 +0000
+Message-ID: <564101.r5233504886@nixpkgs.nixlore.dev>
+In-Reply-To: <564101@nixpkgs.nixlore.dev>
+References: <564101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564085
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564101#pullrequestreview-5233504886
+X-GitHub-Login: delafthi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cc97477a28d10dfd0706f9acd4d0c6587f4a329.
+Approved.
+
+Reviewed-by: delafthi <delafthi@users.noreply.github.com>
