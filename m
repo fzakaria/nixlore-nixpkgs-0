@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] deploy-rs: 0-unstable-2026-02-02 -> 0-unstable-2026-09-14
-Date: Thu, 17 Sep 2026 17:56:52 +0000
-Message-ID: <564302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] deploy-rs: add passthru.updateScript
+Date: Thu, 17 Sep 2026 17:56:53 +0000
+Message-ID: <564302.patch.eb12da3ffbe5@nixpkgs.nixlore.dev>
+In-Reply-To: <564302@nixpkgs.nixlore.dev>
+References: <564302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564302/commits/eb12da3ffbe537d5445180ca79bf1d42f8440792
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #563931.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 059184dc91d016fc5957d8e582128644209353e5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564302
-base-commit: 4c0f3912e0f71d49720a04f02a8bcf740eefaf39
+ pkgs/by-name/de/deploy-rs/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
+index 8350d36f8650..2d72b105f287 100644
+--- a/pkgs/by-name/de/deploy-rs/package.nix
++++ b/pkgs/by-name/de/deploy-rs/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   rustPlatform,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage {
+@@ -17,6 +18,8 @@ rustPlatform.buildRustPackage {
+ 
+   cargoHash = "sha256-9O93YTEz+e2oxenE0gwxsbz55clbKo9+37yVOqz7ErE=";
+ 
++  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
++
+   meta = {
+     description = "Multi-profile Nix-flake deploy tool";
+     homepage = "https://github.com/serokell/deploy-rs";
