@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python3Packages.lang{chain,graph,smith}: update
-Date: Thu, 17 Sep 2026 06:28:06 +0000
-Message-ID: <563722.merged.1789626486@nixpkgs.nixlore.dev>
-In-Reply-To: <563722@nixpkgs.nixlore.dev>
-References: <563722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dirlock: init at 0-unstable-2026-09-16
+Date: Thu, 17 Sep 2026 06:28:32 +0000
+Message-ID: <564027.r5232015040@nixpkgs.nixlore.dev>
+In-Reply-To: <564027@nixpkgs.nixlore.dev>
+References: <564027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564027#pullrequestreview-5232015040
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6667c75f2a5f7ee0a8087f59fff95545e63f637a.
+Approved.
+
+Reviewed-by: gaelj <gaelj@users.noreply.github.com>
