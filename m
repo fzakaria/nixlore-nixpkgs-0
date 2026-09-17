@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] [26.05] thunderbird-latest-unwrapped: 155.0 -> 156.0
-Date: Thu, 17 Sep 2026 06:21:38 +0000
-Message-ID: <564120.closed.1789626098@nixpkgs.nixlore.dev>
+Date: Thu, 17 Sep 2026 06:21:39 +0000
+Message-ID: <564120.reopened.1789626099@nixpkgs.nixlore.dev>
 In-Reply-To: <564120@nixpkgs.nixlore.dev>
 References: <564120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
