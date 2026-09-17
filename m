@@ -1,38 +1,42 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deploy-rs: 0-unstable-2026-02-02 -> 0-unstable-2026-09-14
-Date: Thu, 17 Sep 2026 14:17:28 +0000
-Message-ID: <563931.rc4037874828@nixpkgs.nixlore.dev>
-In-Reply-To: <563931.patch.711113a82673@nixpkgs.nixlore.dev>
-References: <563931@nixpkgs.nixlore.dev> <563931.patch.711113a82673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] diffle: init at 0.5.5
+Date: Thu, 17 Sep 2026 14:19:20 +0000
+Message-ID: <563908.c5715914389@nixpkgs.nixlore.dev>
+In-Reply-To: <563908@nixpkgs.nixlore.dev>
+References: <563908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563931#discussion_r4037874828
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563908#issuecomment-5715914389
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deploy-rs/package.nix b/pkgs/by-name/de/deploy-rs/package.nix
-> @@ -2,20 +2,23 @@
-> [...]
-> +    rev = "e760371d631165e7d8de5b0dcf148e21ec4c16f0";
-> +    hash = "sha256-UXFQ7tFiwn8sPz0EV4CBB2PCf/ZiGIHWn/6MXk81Lxs=";
->    };
->  
-> -  cargoHash = "sha256-9O93YTEz+e2oxenE0gwxsbz55clbKo9+37yVOqz7ErE=";
-> +  cargoHash = "sha256-ONGMdmkKGPJ+6KF2hkZQBefkug/C5ZEqPidKR6OkCbU=";
-> +
-> +  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+## :white_check_mark: `nixpkgs-review` result
 
-Rn tests on aarch64-darwin are failing. This sandbox allowance should do the trick
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-```suggestion
-  cargoHash = "sha256-ONGMdmkKGPJ+6KF2hkZQBefkug/C5ZEqPidKR6OkCbU=";
+Command: `nixpkgs-review pr 563908`
+Commit: [`992d8233d07d020c040820ec669c215d16ef1482`](https://github.com/NixOS/nixpkgs/commit/992d8233d07d020c040820ec669c215d16ef1482) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/992d8233d07d020c040820ec669c215d16ef1482..pull/563908/head))
+Merge: [`e4df6ccaf5b1e9fadd32c83909a654793bd9acff`](https://github.com/NixOS/nixpkgs/commit/e4df6ccaf5b1e9fadd32c83909a654793bd9acff)
 
-  # Tests use the FSEvents API on macOS, which the darwin sandbox blocks by default
-  sandboxProfile = ''
-    (allow mach-lookup (global-name "com.apple.FSEvents"))
-  '';
+Triggered by @ytausch (25906270)
+Logs: https://github.com/ytausch/nixpkgs-review-gha/actions/runs/35231924803/attempts/1
 
-  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-```
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- diffle
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- diffle
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- diffle
