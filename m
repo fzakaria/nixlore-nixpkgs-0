@@ -1,19 +1,19 @@
 From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] llvmPackages.clang-tools: use bash for wrapper
-Date: Thu, 17 Sep 2026 19:41:20 +0000
-Message-ID: <563394.c5720181623@nixpkgs.nixlore.dev>
+Date: Thu, 17 Sep 2026 19:51:22 +0000
+Message-ID: <563394.c5720303786@nixpkgs.nixlore.dev>
 In-Reply-To: <563394@nixpkgs.nixlore.dev>
 References: <563394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563394#issuecomment-5720181623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563394#issuecomment-5720303786
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this PR the script does not get patched, which makes the script use its unpatched `/bin/sh` shebang, which causes errors because the script uses bashisms. It also violates purity by pointing to a path outside the nix store. This is a regression (mea culpa) caused by enabling `strictDeps`, after which `patchShebangs` (indeed automagically invoked via `patchShebangsAuto`) looks at `HOST_PATH` for rather than `PATH` for possible substitutions (where bash is implicitly added to the `PATH` always by stdenv). stdenv populates `HOST_PATH` from `buildInputs`, so if we add `bashNonInteractive` there, the shebang will again be patched.
+> before `strictDeps`, `bash` was always in `HOST_PATH` 
 
-To be precise, it gets patched to `/nix/store/.../sh`, which sounds like we still have a problem with the bashisms, but in the `bash` package in nixpkgs, `sh` is actually a symlink to `bash`, so at this point things work correctly and we no longer violate purity.
+This is nitpicking on an implementation detail, but just in case anyone uses this as a reference: without `strictDeps`, if no explicit choice is made via the `--build` or `--host` argument to `patchShebangs`, [`PATH` will always be used and `HOST_PATH` plays no role](https://github.com/NixOS/nixpkgs/blob/e2dba027dddb3080d3ff3c97270198bca5dcc17e/pkgs/build-support/setup-hooks/patch-shebangs.sh#L81-L87). And [`bash` is on the path by default via `initialPath`](https://github.com/NixOS/nixpkgs/commits/master/pkgs/stdenv/generic/common-path.nix).
 
-However, it's still morally wrong to suggest that the script is a `sh` rather than a `bash` script, so changing the shebang to bash explicitly is a separate improvement (which does not fix a regression).
+The result is the same though, the `patchShebangs` function finds no appropriate substitution for the shebang.
