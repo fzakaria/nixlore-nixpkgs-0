@@ -1,19 +1,15 @@
-From: "evanwporter" <evanwporter@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slang-server: 0.2.10 -> 0.3.0
-Date: Thu, 17 Sep 2026 05:43:44 +0000
-Message-ID: <561788.c5709473614@nixpkgs.nixlore.dev>
-In-Reply-To: <561788@nixpkgs.nixlore.dev>
-References: <561788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud-talk-desktop: 2.2.3 -> 2.2.4, fix screenshare issue
+Date: Thu, 17 Sep 2026 06:28:22 +0000
+Message-ID: <561950.merged.1789626502@nixpkgs.nixlore.dev>
+In-Reply-To: <561950@nixpkgs.nixlore.dev>
+References: <561950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561788#issuecomment-5709473614
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561950
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds thanks for merging! Do you mind if I ask how you found this pr?
-
-And was it related to this ryantm run?
-
-https://r.ryantm.com/log/slang-server/2026-09-17.log
+Merged into master as c347de8744c0ed1c38fd2ea75b123facebb11c19.
