@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "qweered" <qweered@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exa-agent-skills: 2026.09.11-e7de871 -> 2026.09.16-73cc4b0
-Date: Thu, 17 Sep 2026 12:12:02 +0000
-Message-ID: <564132.merged.1789647122@nixpkgs.nixlore.dev>
-In-Reply-To: <564132@nixpkgs.nixlore.dev>
-References: <564132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 1.6.8 -> 1.6.9
+Date: Thu, 17 Sep 2026 12:12:31 +0000
+Message-ID: <564190.r5235433729@nixpkgs.nixlore.dev>
+In-Reply-To: <564190@nixpkgs.nixlore.dev>
+References: <564190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564132
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564190#pullrequestreview-5235433729
+X-GitHub-Login: qweered
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b07148aa4e1e676658f58588c2197ff9faa38661.
+Approved.
+
+Reviewed-by: qweered <qweered@users.noreply.github.com>
