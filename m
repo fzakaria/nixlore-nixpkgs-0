@@ -1,90 +1,82 @@
 From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yffi: use cargo-c to generate pc file
-Date: Thu, 17 Sep 2026 10:14:25 +0000
-Message-ID: <564162.patch.b907bbec4313@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] jami: 20260811.0 -> 20260917.0
+Date: Thu, 17 Sep 2026 10:14:26 +0000
+Message-ID: <564162.patch.f48d4e7d8557@nixpkgs.nixlore.dev>
 In-Reply-To: <564162@nixpkgs.nixlore.dev>
 References: <564162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564162/commits/b907bbec4313984f4d9ffaf68fb6a9ab62021558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564162/commits/f48d4e7d8557f3002d6e1340a30d8a1424adccec
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yf/yffi/package.nix | 44 ++++++++++++++++++++++++++------
- 1 file changed, 36 insertions(+), 8 deletions(-)
+ pkgs/by-name/ja/jami/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/yf/yffi/package.nix b/pkgs/by-name/yf/yffi/package.nix
-index b037a0ebd53b..abc1d4ca3c03 100644
---- a/pkgs/by-name/yf/yffi/package.nix
-+++ b/pkgs/by-name/yf/yffi/package.nix
-@@ -1,7 +1,8 @@
- {
-   fetchFromGitHub,
-   lib,
--  rust-cbindgen,
-+  buildPackages,
-+  cargo-c,
-   rustPlatform,
-   stdenv,
- }:
-@@ -21,12 +22,43 @@ rustPlatform.buildRustPackage (finalAttrs: {
+diff --git a/pkgs/by-name/ja/jami/package.nix b/pkgs/by-name/ja/jami/package.nix
+index fb89a3267759..e12b5809061e 100644
+--- a/pkgs/by-name/ja/jami/package.nix
++++ b/pkgs/by-name/ja/jami/package.nix
+@@ -33,6 +33,7 @@
+   udev,
+   webrtc-audio-processing_0_3,
+   yaml-cpp,
++  yffi,
+   zlib,
  
-   buildAndTestSubdir = "yffi";
+   # for dhtnet
+@@ -63,14 +64,14 @@
  
-+  postPatch = ''
-+    cat << 'EOF' >> yffi/Cargo.toml
-+    [features]
-+    capi = []
-+
-+    [package.metadata.capi.header]
-+    name = "libyrs"
-+    subdirectory = false
-+    EOF
-+  '';
-+
-   nativeBuildInputs = [
--    rust-cbindgen
-+    cargo-c
+ stdenv.mkDerivation rec {
+   pname = "jami";
+-  version = "20260811.0";
++  version = "20260917.0";
+ 
+   src = fetchFromGitLab {
+     domain = "git.jami.net";
+     owner = "savoirfairelinux";
+     repo = "jami-client-qt";
+     rev = "stable/${version}";
+-    hash = "sha256-6MywBm2kT1VJmgHEGKifcrHxG08s53fqfPYSfsFxgFk=";
++    hash = "sha256-UkI289nCYfqkSmKwoaFBTvx29gw/nkh3Zt0hOd629Dk=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -204,6 +205,7 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = ''
+     echo 'const char VERSION_STRING[] = "${version}";' > src/app/version.h
++    rm -rf daemon/contrib
+   '';
+ 
+   dontWrapGApps = true;
+@@ -254,6 +256,7 @@ stdenv.mkDerivation rec {
+     udev
+     webrtc-audio-processing_0_3
+     yaml-cpp
++    yffi
+     zlib
+     zxing-cpp
+   ]
+@@ -274,16 +277,13 @@ stdenv.mkDerivation rec {
+   );
+ 
+   cmakeFlags = [
++    "-DYRS_INCLUDE_DIR=${yffi}/include"
++    "-DYRS_LIBRARY=${yffi}/lib"
+     (lib.cmakeBool "DWITH_WEBENGINE" withWebengine)
    ];
  
--  postBuild = ''
--    cbindgen --config yffi/cbindgen.toml --crate yffi --output libyrs.h --lang C
-+  buildPhase = ''
-+    runHook preBuild
-+    ${buildPackages.rust.envVars.setEnv} cargo cbuild -p yffi -j $NIX_BUILD_CORES \
-+      --frozen --release --prefix=${placeholder "out"} \
-+      --target ${stdenv.hostPlatform.rust.rustcTarget}
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    ${buildPackages.rust.envVars.setEnv} cargo cinstall -p yffi -j $NIX_BUILD_CORES \
-+      --frozen --release --prefix=${placeholder "out"} \
-+      --target ${stdenv.hostPlatform.rust.rustcTarget}
-+    runHook postInstall
-+  '';
-+
-+  checkPhase = ''
-+    runHook preCheck
-+    ${buildPackages.rust.envVars.setEnv} cargo ctest -p yffi -j $NIX_BUILD_CORES \
-+      --frozen --release --prefix=${placeholder "out"} \
-+      --target ${stdenv.hostPlatform.rust.rustcTarget}
-+    runHook postCheck
-   '';
+   env.NIX_LDFLAGS = "-lz";
  
-   postCheck = ''
-@@ -34,10 +66,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ./yrs-ffi-tests
-   '';
- 
--  postInstall = ''
--    install -Dm644 libyrs.h $out/include/libyrs.h
--  '';
+-  qtWrapperArgs = [
+-    # With wayland the titlebar is not themed and the wmclass is wrong.
+-    "--set-default QT_QPA_PLATFORM xcb"
+-  ];
 -
-   meta = {
-     description = "C foreign function interface for Yrs";
-     homepage = "https://github.com/y-crdt/y-crdt/tree/main/yffi";
+   preFixup = ''
+     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
