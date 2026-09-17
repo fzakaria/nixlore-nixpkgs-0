@@ -1,17 +1,17 @@
-From: "remexre" <remexre@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linenoise: only export static or shared, fix name on macOS
-Date: Thu, 17 Sep 2026 14:03:55 +0000
-Message-ID: <564177.r5236741254@nixpkgs.nixlore.dev>
-In-Reply-To: <564177@nixpkgs.nixlore.dev>
-References: <564177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olympus-unwrapped: 26.09.06.01 -> 26.09.15.05
+Date: Thu, 17 Sep 2026 14:06:25 +0000
+Message-ID: <564193.r5236779944@nixpkgs.nixlore.dev>
+In-Reply-To: <564193@nixpkgs.nixlore.dev>
+References: <564193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564177#pullrequestreview-5236741254
-X-GitHub-Login: remexre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564193#pullrequestreview-5236779944
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: remexre <remexre@users.noreply.github.com>
+Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
