@@ -1,50 +1,36 @@
-From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
+From: "Thomas" <thomas.erents@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Zabbix: default zabbix version 6.0 -> 7.4
-Date: Thu, 17 Sep 2026 21:18:44 +0000
-Message-ID: <564345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Zabbix: Make default zabbix version 7.4
+Date: Thu, 17 Sep 2026 21:18:45 +0000
+Message-ID: <564345.patch.183714491083@nixpkgs.nixlore.dev>
+In-Reply-To: <564345@nixpkgs.nixlore.dev>
+References: <564345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564345/commits/18371449108388f6d79a9cf0ae8560845909ca85
 X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With Zabbix 6.0 being in limited support (source: https://www.zabbix.com/life_cycle_and_release_policy), and currently being incompatible with the PHP that ships with nixpkgs, we should replace it with a newer version that works OOTB, as well as receives full support from upstream.
-When the release of NixOS 26.11 gets closer, it should be considered to remove the Zabbix 6.0 suite entirely, because it will no longer receive upstream support from February 28, 2027 onwards.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+With Zabbix 6.0 being in limited support (source:
+https://www.zabbix.com/life_cycle_and_release_policy)
+and currently being incompatible with the PHP that ships with nixpkgs,
+we should look into replacing it with a newer version that works OOTB,
+as well as receives full support from upstream.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564345
-base-commit: 21a120738340ef170c6bc2d07c1339a47c311642
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7822c324636a..6efc838a8243 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7550,7 +7550,7 @@ with pkgs;
+   zabbix70 = recurseIntoAttrs (zabbixFor "v70");
+   zabbix60 = recurseIntoAttrs (zabbixFor "v60");
+ 
+-  zabbix = zabbix60;
++  zabbix = zabbix74;
+ 
+   ### OS-SPECIFIC
+ 
