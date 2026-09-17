@@ -1,30 +1,39 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/33] llvmPackages.llvm: fix shebangs for opt-viewer scripts
-Date: Thu, 17 Sep 2026 10:09:21 +0000
-Message-ID: <564161.patch.65d8b8bd9ff9@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/33] llvmPackages.clang: fix unpatched shebangs
+Date: Thu, 17 Sep 2026 10:09:22 +0000
+Message-ID: <564161.patch.5e9e741de62c@nixpkgs.nixlore.dev>
 In-Reply-To: <564161@nixpkgs.nixlore.dev>
 References: <564161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/65d8b8bd9ff9e18899813ea0642c23cb27791431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/5e9e741de62c29ab15d804c3d594b6dcf552f629
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/common/llvm/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/compilers/llvm/common/clang/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index 98e7132b32af..4a5155016e93 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -283,6 +283,7 @@ stdenv.mkDerivation (
+diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+index dce11c11eb5a..374082a3ccda 100644
+--- a/pkgs/development/compilers/llvm/common/clang/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang/default.nix
+@@ -12,6 +12,7 @@
+   release_version,
+   version,
+   python3,
++  perl,
+   buildLlvmPackages,
+   fixDarwinDylibNames,
+   enableManpages ? false,
+@@ -97,6 +98,8 @@ stdenv.mkDerivation (
      buildInputs = [
        libxml2
-       libffi
-+      python3 # for opt-viewer scripts
-     ]
-     ++ optional enablePFM libpfm; # exegesis
+       libllvm
++      python3
++      perl
+     ];
  
+     strictDeps = true;
