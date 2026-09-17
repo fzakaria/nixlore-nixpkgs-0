@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oauth2c: 1.20.0 -> 1.21.0
-Date: Thu, 17 Sep 2026 21:31:12 +0000
-Message-ID: <564310.merged.1789680672@nixpkgs.nixlore.dev>
-In-Reply-To: <564310@nixpkgs.nixlore.dev>
-References: <564310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.azure-mgmt-recoveryservicesbackup: 11.0.0 -> 11.1.0
+Date: Thu, 17 Sep 2026 21:31:40 +0000
+Message-ID: <564313.merged.1789680700@nixpkgs.nixlore.dev>
+In-Reply-To: <564313@nixpkgs.nixlore.dev>
+References: <564313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564313
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f61fd86bda32ec6d583e9188b08ae6c4229bbea3.
+Merged into master as cf887c5a70d79fe959957e7843c0445ee7fb5f54.
