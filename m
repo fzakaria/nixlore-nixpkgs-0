@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "ZariTen" <ZariTen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.proto3-suite: fix build
-Date: Thu, 17 Sep 2026 11:06:39 +0000
-Message-ID: <563594.merged.1789643199@nixpkgs.nixlore.dev>
-In-Reply-To: <563594@nixpkgs.nixlore.dev>
-References: <563594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rufin: 0.15.3 -> 0.15.4
+Date: Thu, 17 Sep 2026 11:12:30 +0000
+Message-ID: <563916.r5234821681@nixpkgs.nixlore.dev>
+In-Reply-To: <563916@nixpkgs.nixlore.dev>
+References: <563916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563594
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563916#pullrequestreview-5234821681
+X-GitHub-Login: ZariTen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as b8bfd98b3a6dc9cba578fe238fc5a78f1002d5ca.
+Approved.
+
+Reviewed-by: ZariTen <ZariTen@users.noreply.github.com>
