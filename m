@@ -1,17 +1,326 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: add a note to the PR template to not remove even the empty template
-Date: Thu, 17 Sep 2026 06:17:33 +0000
-Message-ID: <563878.c5709845822@nixpkgs.nixlore.dev>
-In-Reply-To: <563878@nixpkgs.nixlore.dev>
-References: <563878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] python3Packages.lang{chain,graph,smith}: update
+Date: Thu, 17 Sep 2026 06:21:05 +0000
+Message-ID: <563722.c5709885544@nixpkgs.nixlore.dev>
+In-Reply-To: <563722@nixpkgs.nixlore.dev>
+References: <563722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563878#issuecomment-5709845822
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563722#issuecomment-5709885544
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additional motivation and context: The author of the PR removed the template in another PR not knowing that it makes reviewing harder for other people, c.f. https://github.com/NixOS/nixpkgs/pull/563544#issuecomment-5687369263
+## `nixpkgs-review` result
 
-The change is supposed to prevent similar situations where people misinterpret the existing template comment.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563722`
+Commit: `4207fd0fcf46c2e0db2702c89cbdb983d68e4c37`
+
+---
+### `x86_64-linux`
+
+  ✅ 95 packages built:
+
+- langgraph-cli
+- python313Packages.databricks-sdk
+- python313Packages.langchain-deepseek
+- mlflow-server
+- python313Packages.langchain
+- python313Packages.langchain-groq
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-core
+- python313Packages.langchain-aws
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-protocol
+- python313Packages.langchain-sail
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langsmith
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.mlflow-tracing
+- python313Packages.mlflow-skinny
+- python313Packages.langchain-classic
+- python313Packages.nemo-relay
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-community
+- python313Packages.langchain-google-genai
+- python313Packages.sphinx-llm
+- python313Packages.mlflow
+- python313Packages.sagemaker-mlflow
+- python313Packages.langchain-chroma
+- python313Packages.mmengine
+- python314Packages.langchain-aws
+- python313Packages.langchain-fireworks
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.langchain-classic
+- python314Packages.langchain-community
+- python314Packages.langchain-core
+- python314Packages.langchain-deepseek
+- python313Packages.shiny
+- python313Packages.great-tables
+- python314Packages.langchain
+- python314Packages.databricks-sdk
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-ollama
+- python314Packages.langchain-openai
+- python313Packages.daft
+- python314Packages.langchain-protocol
+- python314Packages.langchain-groq
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-tests
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-anthropic
+- python314Packages.langgraph-checkpoint
+- python313Packages.langchain-huggingface
+- python314Packages.langchain-perplexity
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langsmith
+- python314Packages.mlflow-skinny
+- open-webui
+- python314Packages.mlflow-tracing
+- python314Packages.daft
+- python314Packages.nemo-relay
+- python314Packages.sagemaker-mlflow
+- python314Packages.langchain-xai
+- python313Packages.mmcv
+- python314Packages.langgraph
+- python314Packages.sphinx-llm
+- python314Packages.mmcv
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langchain-sail
+- python314Packages.mlflow
+- python314Packages.langchain-fireworks
+- python314Packages.langchain-chroma
+- python314Packages.mmengine
+- python314Packages.shiny
+- python314Packages.langchain-huggingface
+- python314Packages.great-tables
+
+---
+### `aarch64-linux`
+
+  ✅ 95 packages built:
+
+- langgraph-cli
+- python313Packages.langchain-classic
+- mlflow-server
+- python313Packages.langchain
+- python313Packages.langchain-anthropic
+- python313Packages.databricks-sdk
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-aws
+- python313Packages.langchain-chroma
+- python313Packages.great-tables
+- python313Packages.daft
+- open-webui
+- python313Packages.langchain-community
+- python313Packages.langchain-core
+- python313Packages.langchain-deepseek
+- python313Packages.langchain-groq
+- python313Packages.langchain-openai
+- python313Packages.langchain-protocol
+- python313Packages.langchain-perplexity
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langsmith
+- python313Packages.mlflow-skinny
+- python313Packages.mlflow-tracing
+- python313Packages.langchain-sail
+- python313Packages.nemo-relay
+- python313Packages.langchain-mistralai
+- python313Packages.sphinx-llm
+- python313Packages.mlflow
+- python313Packages.langchain-google-genai
+- python313Packages.mmengine
+- python313Packages.shiny
+- python313Packages.sagemaker-mlflow
+- python313Packages.langchain-mongodb
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.databricks-sdk
+- python314Packages.langchain-community
+- python314Packages.langchain-core
+- python314Packages.langchain-deepseek
+- python314Packages.daft
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-groq
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-ollama
+- python314Packages.langchain-openai
+- python314Packages.langchain-perplexity
+- python314Packages.langchain-protocol
+- python314Packages.langchain-sail
+- python314Packages.langchain-tests
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langchain
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-store-mongodb
+- python314Packages.langsmith
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-aws
+- python314Packages.nemo-relay
+- python313Packages.langchain-fireworks
+- python314Packages.sphinx-llm
+- python314Packages.mlflow
+- python314Packages.langchain-chroma
+- python314Packages.langchain-classic
+- python314Packages.sagemaker-mlflow
+- python313Packages.langchain-huggingface
+- python313Packages.mmcv
+- python314Packages.mmcv
+- python314Packages.mmengine
+- python314Packages.shiny
+- python314Packages.great-tables
+- python314Packages.langchain-fireworks
+- python313Packages.langchain-ollama
+
+---
+### `aarch64-darwin`
+
+  ❌ 6 packages failed to build:
+
+- python313Packages.daft
+- python313Packages.shiny
+- python313Packages.great-tables
+- python314Packages.daft
+- python314Packages.shiny
+- python314Packages.great-tables
+
+  ✅ 89 packages built:
+
+- langgraph-cli
+- mlflow-server
+- open-webui
+- python313Packages.langchain-community
+- python313Packages.langchain-google-genai
+- python313Packages.langchain-groq
+- python313Packages.databricks-sdk
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mistralai
+- python313Packages.langchain-ollama
+- python313Packages.langchain-openai
+- python313Packages.langchain-protocol
+- python313Packages.langchain-sail
+- python313Packages.langchain-tests
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-xai
+- python313Packages.langgraph
+- python313Packages.langgraph-checkpoint
+- python313Packages.langchain-perplexity
+- python313Packages.langchain
+- python313Packages.langgraph-checkpoint-mongodb
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-runtime-inmem
+- python313Packages.langgraph-sdk
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langsmith
+- python313Packages.langgraph-store-mongodb
+- python313Packages.langgraph-cli
+- python313Packages.mlflow-tracing
+- python313Packages.mlflow-skinny
+- python313Packages.langchain-anthropic
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.nemo-relay
+- python313Packages.langchain-aws
+- python313Packages.sphinx-llm
+- python313Packages.mmengine
+- python314Packages.databricks-sdk
+- python313Packages.langchain-chroma
+- python313Packages.sagemaker-mlflow
+- python313Packages.mlflow
+- python313Packages.mmcv
+- python313Packages.langchain-classic
+- python314Packages.langchain
+- python314Packages.langchain-deepseek
+- python314Packages.langchain-anthropic
+- python314Packages.langchain-google-genai
+- python314Packages.langchain-groq
+- python314Packages.langchain-aws
+- python314Packages.langchain-chroma
+- python314Packages.langchain-mistralai
+- python314Packages.langchain-ollama
+- python314Packages.langchain-openai
+- python314Packages.langchain-mongodb
+- python314Packages.langchain-protocol
+- python314Packages.langchain-sail
+- python314Packages.langchain-tests
+- python314Packages.langchain-text-splitters
+- python314Packages.langchain-xai
+- python314Packages.langgraph
+- python314Packages.langgraph-checkpoint
+- python314Packages.langgraph-checkpoint-mongodb
+- python314Packages.langchain-perplexity
+- python314Packages.langgraph-checkpoint-sqlite
+- python314Packages.langgraph-cli
+- python314Packages.langgraph-prebuilt
+- python314Packages.langgraph-runtime-inmem
+- python314Packages.langgraph-sdk
+- python314Packages.langgraph-checkpoint-postgres
+- python314Packages.langsmith
+- python314Packages.langgraph-store-mongodb
+- python314Packages.mlflow-skinny
+- python314Packages.mlflow-tracing
+- python313Packages.langchain-core
+- python314Packages.langchain-azure-dynamic-sessions
+- python314Packages.nemo-relay
+- python314Packages.langchain-core
+- python314Packages.langchain-classic
+- python314Packages.sphinx-llm
+- python314Packages.mlflow
+- python314Packages.sagemaker-mlflow
+- python314Packages.langchain-huggingface
+- python314Packages.langchain-community
+- python314Packages.langchain-fireworks
+- python314Packages.mmcv
+- python313Packages.langchain-deepseek
+- python314Packages.mmengine
+- python313Packages.langchain-fireworks
