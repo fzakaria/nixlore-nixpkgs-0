@@ -1,17 +1,15 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openmolcas: fix Global Arrays CMake flag for MPI builds
-Date: Thu, 17 Sep 2026 17:29:48 +0000
-Message-ID: <563354.r5239220946@nixpkgs.nixlore.dev>
-In-Reply-To: <563354@nixpkgs.nixlore.dev>
-References: <563354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build 2024)
+Date: Thu, 17 Sep 2026 17:46:38 +0000
+Message-ID: <563346.c5718800260@nixpkgs.nixlore.dev>
+In-Reply-To: <563346@nixpkgs.nixlore.dev>
+References: <563346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563354#pullrequestreview-5239220946
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563346#issuecomment-5718800260
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a time to be alive; wouldn't have bet to see CASPT2 in Molcas working MPI but here we are 🥳 
-
-Looks good to me too, just needs rebase/squashing
+if it is outdated it is likely also unused, i'll accept the breakage and hope someone pops by with a PR otherwise
