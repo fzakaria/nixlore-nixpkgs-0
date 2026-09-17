@@ -1,82 +1,49 @@
-From: "linsui" <36977733+linsui@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] jami: 20260811.0 -> 20260917.0
-Date: Thu, 17 Sep 2026 10:14:26 +0000
-Message-ID: <564162.patch.f48d4e7d8557@nixpkgs.nixlore.dev>
-In-Reply-To: <564162@nixpkgs.nixlore.dev>
-References: <564162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-eval-jobs: 2.35.3 -> 2.35.4
+Date: Thu, 17 Sep 2026 10:16:21 +0000
+Message-ID: <564163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564162/commits/f48d4e7d8557f3002d6e1340a30d8a1424adccec
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564163
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jami/package.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/NixOS/nix-eval-jobs/compare/v2.35.3...v2.35.4
 
-diff --git a/pkgs/by-name/ja/jami/package.nix b/pkgs/by-name/ja/jami/package.nix
-index fb89a3267759..e12b5809061e 100644
---- a/pkgs/by-name/ja/jami/package.nix
-+++ b/pkgs/by-name/ja/jami/package.nix
-@@ -33,6 +33,7 @@
-   udev,
-   webrtc-audio-processing_0_3,
-   yaml-cpp,
-+  yffi,
-   zlib,
- 
-   # for dhtnet
-@@ -63,14 +64,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jami";
--  version = "20260811.0";
-+  version = "20260917.0";
- 
-   src = fetchFromGitLab {
-     domain = "git.jami.net";
-     owner = "savoirfairelinux";
-     repo = "jami-client-qt";
-     rev = "stable/${version}";
--    hash = "sha256-6MywBm2kT1VJmgHEGKifcrHxG08s53fqfPYSfsFxgFk=";
-+    hash = "sha256-UkI289nCYfqkSmKwoaFBTvx29gw/nkh3Zt0hOd629Dk=";
-     fetchSubmodules = true;
-   };
- 
-@@ -204,6 +205,7 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     echo 'const char VERSION_STRING[] = "${version}";' > src/app/version.h
-+    rm -rf daemon/contrib
-   '';
- 
-   dontWrapGApps = true;
-@@ -254,6 +256,7 @@ stdenv.mkDerivation rec {
-     udev
-     webrtc-audio-processing_0_3
-     yaml-cpp
-+    yffi
-     zlib
-     zxing-cpp
-   ]
-@@ -274,16 +277,13 @@ stdenv.mkDerivation rec {
-   );
- 
-   cmakeFlags = [
-+    "-DYRS_INCLUDE_DIR=${yffi}/include"
-+    "-DYRS_LIBRARY=${yffi}/lib"
-     (lib.cmakeBool "DWITH_WEBENGINE" withWebengine)
-   ];
- 
-   env.NIX_LDFLAGS = "-lz";
- 
--  qtWrapperArgs = [
--    # With wayland the titlebar is not themed and the wmclass is wrong.
--    "--set-default QT_QPA_PLATFORM xcb"
--  ];
--
-   preFixup = ''
-     qtWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564163
+base-commit: 24237d408cac383c19cb2ab03e7f49667718604b
