@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netboxPlugins.netbox-custom-objects: 0.6.1 -> 0.7.0
-Date: Thu, 17 Sep 2026 05:38:56 +0000
-Message-ID: <564112.patch.88795b1cb48b@nixpkgs.nixlore.dev>
-In-Reply-To: <564112@nixpkgs.nixlore.dev>
-References: <564112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gogup: 1.8.0 -> 1.8.1
+Date: Thu, 17 Sep 2026 05:45:21 +0000
+Message-ID: <564113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564112/commits/88795b1cb48bd94d4ef1bdccff25bdf7f7cd6c95
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564113
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ne/netbox/plugins/netbox-custom-objects/package.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #556942.
 
-diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-custom-objects/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-custom-objects/package.nix
-index 18ca75acb9cb..02a4c217bdcd 100644
---- a/pkgs/by-name/ne/netbox/plugins/netbox-custom-objects/package.nix
-+++ b/pkgs/by-name/ne/netbox/plugins/netbox-custom-objects/package.nix
-@@ -10,14 +10,14 @@ buildPythonPackage (finalAttrs: {
-   __structuredAttrs = true;
- 
-   pname = "netbox-custom-objects";
--  version = "0.6.1";
-+  version = "0.7.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "netboxlabs";
-     repo = "netbox-custom-objects";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-3ftZQWymD23+k29t6s6IE12JMvfGBcqaGZaFyaEWwrE=";
-+    hash = "sha256-9x2pn55JNHvbFqi/xW9op2fcvyrjbqAvPeIo8AmbM88=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564113
+base-commit: 0cf260908aba79f37f1cbc87821a7eb7ae78901b
