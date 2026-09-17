@@ -1,33 +1,38 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/33] sqlite: remove unpatched and unused scripts
-Date: Thu, 17 Sep 2026 10:09:17 +0000
-Message-ID: <564161.patch.ece155fbad2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/33] gtk-doc: patch interpreter line for gtkdocize
+Date: Thu, 17 Sep 2026 10:09:18 +0000
+Message-ID: <564161.patch.98ff70279673@nixpkgs.nixlore.dev>
 In-Reply-To: <564161@nixpkgs.nixlore.dev>
 References: <564161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/ece155fbad2d00353fba688ce9a1391b56e0edce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564161/commits/98ff702796733526d5e86c646618993f2eaf6b9a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/sqlite/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/by-name/gt/gtk-doc/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 7f4becd3b158..99b5d85556bb 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -187,6 +187,10 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $doc/share/doc
-     unzip $docsrc
-     mv sqlite-doc-${archiveVersion finalAttrs.version} $doc/share/doc/sqlite
-+    # These scripts use a custom tclsh.docsrc shell that is not available, so we can't patch them.
-+    # The search button is hidden via css in this zip file anyway, so we can remove them completely.
-+    rm $doc/share/doc/sqlite/search
-+    rm -r $doc/share/doc/sqlite/search.d
-   '';
+diff --git a/pkgs/by-name/gt/gtk-doc/package.nix b/pkgs/by-name/gt/gtk-doc/package.nix
+index 475149609a7b..67f54759ee1a 100644
+--- a/pkgs/by-name/gt/gtk-doc/package.nix
++++ b/pkgs/by-name/gt/gtk-doc/package.nix
+@@ -5,6 +5,7 @@
+   ninja,
+   pkg-config,
+   python3,
++  bashNonInteractive,
+   docbook_xml_dtd_43,
+   docbook-xsl-nons,
+   libxslt,
+@@ -51,6 +52,7 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
+   ];
  
-   # SQLite’s tests are unreliable on Darwin. Sometimes they run successfully, but often they do not.
+   buildInputs = [
++    bashNonInteractive
+     docbook_xml_dtd_43
+     docbook-xsl-nons
+     libxslt
