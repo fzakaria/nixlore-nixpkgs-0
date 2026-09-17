@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flatpak-builder-tools: 0-unstable-2026-08-30 -> 0-unstable-2026-09-12
-Date: Thu, 17 Sep 2026 20:45:46 +0000
-Message-ID: <564335.patch.50f0270e7f5c@nixpkgs.nixlore.dev>
-In-Reply-To: <564335@nixpkgs.nixlore.dev>
-References: <564335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] incus-compose: 1.3.3 -> 1.3.4
+Date: Thu, 17 Sep 2026 20:45:49 +0000
+Message-ID: <564326.c5720992607@nixpkgs.nixlore.dev>
+In-Reply-To: <564326@nixpkgs.nixlore.dev>
+References: <564326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564335/commits/50f0270e7f5ce6878117c08f1caf4d8856b36a64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564326#issuecomment-5720992607
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flatpak-builder-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@herbetom wants to merge this PR.
 
-diff --git a/pkgs/by-name/fl/flatpak-builder-tools/package.nix b/pkgs/by-name/fl/flatpak-builder-tools/package.nix
-index 1e4df3e3e404..37cf2e994269 100644
---- a/pkgs/by-name/fl/flatpak-builder-tools/package.nix
-+++ b/pkgs/by-name/fl/flatpak-builder-tools/package.nix
-@@ -7,12 +7,12 @@
-   enableDeno ? false,
- }:
- let
--  version = "0-unstable-2026-08-30";
-+  version = "0-unstable-2026-09-12";
-   src = fetchFromGitHub {
-     owner = "flatpak";
-     repo = "flatpak-builder-tools";
--    rev = "1fc32195e3e60fe5c97f0af646dec7a99df5962b";
--    hash = "sha256-Yc/fWlwhN38mbejTlM7XG1uY/WpREwETXwWWEMbv7tc=";
-+    rev = "de2225a6dee4818c1339b3cdbf29f90c471fcb7e";
-+    hash = "sha256-ih1Bq7MWHP6Vw1+mFoFE5rQpeDLKhldcfHTwQiyEM9I=";
-   };
- in
- buildEnv {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: herbetom is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: herbetom is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
