@@ -1,15 +1,15 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.dspy: init at 3.2.1
-Date: Wed, 16 Sep 2026 09:16:49 +0000
-Message-ID: <542504.merged.1789550209@nixpkgs.nixlore.dev>
-In-Reply-To: <542504@nixpkgs.nixlore.dev>
-References: <542504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: 159.3 -> 159.6
+Date: Thu, 17 Sep 2026 18:05:45 +0000
+Message-ID: <542111.closed.1789668345@nixpkgs.nixlore.dev>
+In-Reply-To: <542111@nixpkgs.nixlore.dev>
+References: <542111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542504
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/542111
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cc5499bf1377a3526fcb2fea7ec7f40d242f243.
+Closed without merging.
