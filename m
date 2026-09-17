@@ -1,19 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] PULL_REQUEST_TEMPLATE: add a note to the PR template to not remove even the empty template
-Date: Thu, 17 Sep 2026 21:53:21 +0000
-Message-ID: <563878.r5241836924@nixpkgs.nixlore.dev>
-In-Reply-To: <563878@nixpkgs.nixlore.dev>
-References: <563878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.anthropic: 0.109.1 -> 1.6.0
+Date: Thu, 17 Sep 2026 21:53:31 +0000
+Message-ID: <564043.c5721739661@nixpkgs.nixlore.dev>
+In-Reply-To: <564043@nixpkgs.nixlore.dev>
+References: <564043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563878#pullrequestreview-5241836924
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564043#issuecomment-5721739661
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> @GaetanLepage re: the build failure on Darwin, it looks like you need to disable the sandbox there.
 
-Seems ok to me, waiting for further validation
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Would `__darwinAllowLocalNetworking = true;` help?
