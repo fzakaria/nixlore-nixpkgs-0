@@ -1,27 +1,19 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] pgschema: 1.12.4 -> 1.12.5
-Date: Thu, 17 Sep 2026 21:11:17 +0000
-Message-ID: <563961.c5721279583@nixpkgs.nixlore.dev>
+Date: Thu, 17 Sep 2026 21:11:18 +0000
+Message-ID: <563961.r5241512358@nixpkgs.nixlore.dev>
 In-Reply-To: <563961@nixpkgs.nixlore.dev>
 References: <563961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563961#issuecomment-5721279583
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563961#pullrequestreview-5241512358
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 563961`
-Commit: `d2a95b6aa7d3d7fdbf2c7b5a8cbf6d218e047a8a`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- pgschema
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
