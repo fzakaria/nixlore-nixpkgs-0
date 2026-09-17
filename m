@@ -1,47 +1,78 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "eaves-dropper" <eaves-dropper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] descent3-unwrapped: 1.5.0-beta-unstable-2026-01-21 -> 1.5.0-beta-unstable-2026-09-16
-Date: Thu, 17 Sep 2026 15:17:51 +0000
-Message-ID: <564178.r5237813041@nixpkgs.nixlore.dev>
-In-Reply-To: <564178@nixpkgs.nixlore.dev>
-References: <564178@nixpkgs.nixlore.dev>
+Subject: Audacity 3.7.8 exits silently with code 255 on startup
+Date: Thu, 17 Sep 2026 15:18:12 +0000
+Message-ID: <564253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564178#pullrequestreview-5237813041
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564253
+X-GitHub-Login: eaves-dropper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-@NixOS/nixpkgs-merge-bot merge
+- Unstable (26.11)
 
-I tested this pull request on NixOS. Everything seemed to work fine.
+### Describe the bug
 
-## Reviewed points
+Everything is described here
+https://github.com/audacity/audacity/issues/11818
 
-- I was able to start a single player game on the Pilot Training mission.
-- I was able to beat Descent 3: Retribution level 5 in single player.
-- I was able to start a multiplayer player game on the Fury mission.
-- The `descent3` package works fine.
+### Steps to reproduce
 
-## `nixpkgs-review` result
+1. nix profile add nixpkgs#audacity
+2. run `audacity`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Expected behaviour
 
-Command: `nixpkgs-review pr 564178 --tests`
-Commit: `630ddb5c68f1c7f54d9068f06db37ce2c453ebae`
+The app must open
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.48, NixOS, 26.11 (Zokor), 26.11.20260829.d2f6794`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/h2n9jiwqq2dm2ikwyvmjkgzbraqhrblj-source`
+
+### Notify maintainers
+
+
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 test built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- descent3-unwrapped.tests.licenseInfoIsUpToDate
 
-  ✅ 2 packages built:
+### I assert that this issue is relevant for Nixpkgs
 
-- descent3-unwrapped
-- descent3
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
 
-Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/564253
