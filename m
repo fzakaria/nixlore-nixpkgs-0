@@ -1,86 +1,58 @@
-From: "Gerhard Schwanzer" <geri@sdf.org>
+From: "Nivalux" <Nivalux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma: 2.12.3 -> 2.14.4
-Date: Thu, 17 Sep 2026 16:15:42 +0000
-Message-ID: <564272.patch.f94d74f07247@nixpkgs.nixlore.dev>
-In-Reply-To: <564272@nixpkgs.nixlore.dev>
-References: <564272@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xwayland-satellite: fix dropdown closing instantly
+Date: Thu, 17 Sep 2026 16:16:46 +0000
+Message-ID: <564273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564272/commits/f94d74f072470b6f01e63a53169b6f30f3af7340
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564273
+X-GitHub-Login: Nivalux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2026-52724.
+Currently using steam with xwayland-satellite can have broken dropdowns, which close instantly. It is already fixed upstream in https://github.com/Supreeeme/xwayland-satellite/pull/494 but not released yet.
 
-https://redirect.github.com/kumahq/kuma/releases/tag/v2.14.4
+Not sure what the right procedure is for this. 
+Do we:
+1) Keep it as it is, until it get's released upstream.
+2) Add the patch from that one PR as done here.
+3) Switch to the current master commit from upstream.
 
-Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
+## Things done
+
+I added that PR as a patch here to fix that issue, until it get's released.
+I tried it out on my own system and after adding this patch steam dropdown worked on my system.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/ku/kuma/package.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
-
-diff --git a/pkgs/by-name/ku/kuma/package.nix b/pkgs/by-name/ku/kuma/package.nix
-index 38458ff7813a..b5296d479b5c 100644
---- a/pkgs/by-name/ku/kuma/package.nix
-+++ b/pkgs/by-name/ku/kuma/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  buildGoModule,
-+  buildGo127Module,
-   coredns,
-   installShellFiles,
-   isFull ? true,
-@@ -15,19 +15,19 @@
-   ],
- }:
- 
--buildGoModule rec {
-+buildGo127Module rec {
-   inherit pname;
--  version = "2.12.3";
-+  version = "2.14.4";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
--    tag = version;
--    hash = "sha256-C/q3fCcMMnqjXeoO/t/YOKHLq8HDNfF+x75nCcjwwvE=";
-+    tag = "v${version}";
-+    hash = "sha256-bbksijrOdruF/ZHaxS16aEnm0dKo2XoReIkOfFGngeM=";
-   };
- 
--  vendorHash = "sha256-KgZYKopW+FOdwBIGxa2RLiEbefZ/1vAhcsWtcYhgdFs=";
-+  vendorHash = "sha256-kzUD5WK95NBOtW0jSQ+gXLjVzUyr2u7kOneqAHCGZJc=";
- 
-   # no test files
-   doCheck = false;
-@@ -55,13 +55,13 @@ buildGoModule rec {
- 
-   ldflags =
-     let
--      prefix = "github.com/kumahq/kuma/pkg/version";
-+      prefix = "github.com/kumahq/kuma/v2/pkg/version";
-     in
-     [
-       "-s"
-       "-w"
-       "-X ${prefix}.version=${version}"
--      "-X ${prefix}.gitTag=${version}"
-+      "-X ${prefix}.gitTag=v${version}"
-       "-X ${prefix}.gitCommit=${version}"
-       "-X ${prefix}.buildDate=${version}"
-     ];
-@@ -69,7 +69,7 @@ buildGoModule rec {
-   meta = {
-     description = "Service mesh controller";
-     homepage = "https://kuma.io/";
--    changelog = "https://github.com/kumahq/kuma/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/kumahq/kuma/releases/tag/v${version}";
-     license = lib.licenses.asl20;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/564273
+base-commit: e6d44bcd4a8ceb2e3315299d6faaa6f92511b409
