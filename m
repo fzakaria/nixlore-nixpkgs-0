@@ -1,46 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] n8n: 2.37.10 -> 2.39.6
-Date: Thu, 17 Sep 2026 05:27:05 +0000
-Message-ID: <564111.patch.f481850906b5@nixpkgs.nixlore.dev>
-In-Reply-To: <564111@nixpkgs.nixlore.dev>
-References: <564111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome-device-builder: 1.12.1 -> 1.14.9; esphome-device-builder-frontend: 0.1.311 -> 0.1.329
+Date: Thu, 17 Sep 2026 05:27:32 +0000
+Message-ID: <564098.c5709266579@nixpkgs.nixlore.dev>
+In-Reply-To: <564098@nixpkgs.nixlore.dev>
+References: <564098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564111/commits/f481850906b5cbc327f3842ae44c2d9498d337b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564098#issuecomment-5709266579
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/n8/n8n/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/n8/n8n/package.nix b/pkgs/by-name/n8/n8n/package.nix
-index 999fc64cc9b3..90aefea770fa 100644
---- a/pkgs/by-name/n8/n8n/package.nix
-+++ b/pkgs/by-name/n8/n8n/package.nix
-@@ -27,20 +27,20 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "n8n";
--  version = "2.37.10";
-+  version = "2.39.6";
- 
-   src = fetchFromGitHub {
-     owner = "n8n-io";
-     repo = "n8n";
-     tag = "n8n@${finalAttrs.version}";
--    hash = "sha256-cEWwXiyBLiZ8MgH5OKe0+hgd9ooYZTDQIuS4Dq0nKos=";
-+    hash = "sha256-fmo0xL6IF6J+D5ZamkoBXyZ4Q8s3l5MeBWaXc39OsTU=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     pnpm = pnpm_11;
-     fetcherVersion = 4;
--    hash = "sha256-T1axKjZT1I8NjXFV8hAKSYa+zCl/Fpyzz2DGM+cmkLQ=";
-+    hash = "sha256-yL95w+Jd5I5R6r/qNihvAJ4MX2LMyS9ICZzJnLxHR4s=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564098`
+Commit: [`8aaa40d7157df956b5f74ad72f3a71f5fff26e37`](https://github.com/NixOS/nixpkgs/commit/8aaa40d7157df956b5f74ad72f3a71f5fff26e37) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8aaa40d7157df956b5f74ad72f3a71f5fff26e37..pull/564098/head))
+Merge: [`50dea4689d5aaaa1a248a33aceeeee6cf85da0c6`](https://github.com/NixOS/nixpkgs/commit/50dea4689d5aaaa1a248a33aceeeee6cf85da0c6)
+
+Triggered by @debtquity (225436867)
+Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/35184773900/attempts/1
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 1 package built:
+
+- esphome-device-builder
