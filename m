@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "kmannislands" <kmannislands@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pfetch: 1.10.0 -> 1.11.0
-Date: Wed, 16 Sep 2026 12:35:49 +0000
-Message-ID: <529844.r5222695429@nixpkgs.nixlore.dev>
-In-Reply-To: <529844@nixpkgs.nixlore.dev>
-References: <529844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthbuild: init at 0.8.17
+Date: Thu, 17 Sep 2026 23:51:57 +0000
+Message-ID: <529806.c5722800952@nixpkgs.nixlore.dev>
+In-Reply-To: <529806@nixpkgs.nixlore.dev>
+References: <529806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529844#pullrequestreview-5222695429
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529806#issuecomment-5722800952
+X-GitHub-Login: kmannislands
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Hello, I believe this PR can be closed. Earthbuild made it in via https://github.com/NixOS/nixpkgs/pull/463269 and [earthbuild is already available in nix-unstable](https://search.nixos.org/packages?channel=unstable&query=earthly#show=earthbuild). I can confirm it works well
