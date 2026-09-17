@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nivais" <nivais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mark as broken on darwin (last successful Hydra build 2024)
-Date: Thu, 17 Sep 2026 17:53:44 +0000
-Message-ID: <563346.merged.1789667624@nixpkgs.nixlore.dev>
-In-Reply-To: <563346@nixpkgs.nixlore.dev>
-References: <563346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openmolcas: fix Global Arrays CMake flag for MPI builds
+Date: Thu, 17 Sep 2026 18:58:22 +0000
+Message-ID: <563354.c5719669545@nixpkgs.nixlore.dev>
+In-Reply-To: <563354@nixpkgs.nixlore.dev>
+References: <563354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563346
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563354#issuecomment-5719669545
+X-GitHub-Login: nivais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ad3449345cf69058ef5f3756663236d55ef3b12.
+Squashed into package specific commits: Global Arrays and OpenMolcas.
