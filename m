@@ -1,51 +1,50 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.nccl: 2.31.2-1 -> 2.32.3-1
-Date: Thu, 17 Sep 2026 21:16:05 +0000
-Message-ID: <564344.patch.95a22ffe2384@nixpkgs.nixlore.dev>
-In-Reply-To: <564344@nixpkgs.nixlore.dev>
-References: <564344@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Zabbix: default zabbix version 6.0 -> 7.4
+Date: Thu, 17 Sep 2026 21:18:44 +0000
+Message-ID: <564345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564344/commits/95a22ffe2384ae94c7d75e0c02fcc279ca8bf379
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564345
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/NVIDIA/nccl/compare/v2.31.2-1...v2.32.3-1
+With Zabbix 6.0 being in limited support (source: https://www.zabbix.com/life_cycle_and_release_policy), and currently being incompatible with the PHP that ships with nixpkgs, we should replace it with a newer version that works OOTB, as well as receives full support from upstream.
+When the release of NixOS 26.11 gets closer, it should be considered to remove the Zabbix 6.0 suite entirely, because it will no longer receive upstream support from February 28, 2027 onwards.
 
-Changelog: https://github.com/NVIDIA/nccl/releases/tag/v2.32.3-1
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [x] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/cuda-modules/packages/nccl.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/cuda-modules/packages/nccl.nix b/pkgs/development/cuda-modules/packages/nccl.nix
-index 400af07a4b4d..dec6e3bcd42f 100644
---- a/pkgs/development/cuda-modules/packages/nccl.nix
-+++ b/pkgs/development/cuda-modules/packages/nccl.nix
-@@ -56,7 +56,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-   #   newer versions of NCCL than what we provide here.
-   version =
-     if cudaAtLeast "12.0" then
--      "2.31.2-1"
-+      "2.32.3-1"
-     else if cudaAtLeast "11.7" then
-       "2.28.7-1"
-     else if cudaAtLeast "11.6" then
-@@ -69,7 +69,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-     repo = "nccl";
-     tag = "v${finalAttrs.version}";
-     hash = getAttr finalAttrs.version {
--      "2.31.2-1" = "sha256-G3Nx9pCgSNBYX0CV86ruiNC9aZ9YuZH5hF/WnoOF2mQ=";
-+      "2.32.3-1" = "sha256-ytAJn8F0QEHhUadiOmVKTUiL7lsUnasoP4MOv/t60xk=";
-       "2.28.7-1" = "sha256-NM19OiBBGmv3cGoVoRLKSh9Y59hiDoei9NIrRnTqWeA=";
-       "2.26.6-1" = "sha256-vkWMGXCy+dIpYCecdafmOAGlnfRxIQ5Y2ZQuMjinraI=";
-       "2.25.1-1" = "sha256-3snh0xdL9I5BYqdbqdl+noizJoI38mZRVOJChgEE1I8=";
-@@ -182,6 +182,7 @@ backendStdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Multi-GPU and multi-node collective communication primitives for NVIDIA GPUs";
-     homepage = "https://developer.nvidia.com/nccl";
-+    changelog = "https://github.com/NVIDIA/nccl/releases/tag/${finalAttrs.src.tag}";
-     license = licenses.bsd3;
-     platforms = [
-       "aarch64-linux"
+GitHub: https://github.com/NixOS/nixpkgs/pull/564345
+base-commit: 21a120738340ef170c6bc2d07c1339a47c311642
