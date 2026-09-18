@@ -1,15 +1,27 @@
-From: "TheColorman" <TheColorman@users.noreply.github.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opencode: 1.18.30 -> 1.18.31
-Date: Fri, 18 Sep 2026 09:30:52 +0000
-Message-ID: <564320.c5728079666@nixpkgs.nixlore.dev>
-In-Reply-To: <564320@nixpkgs.nixlore.dev>
-References: <564320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] genact: add novalkun to maintainers
+Date: Fri, 18 Sep 2026 09:31:25 +0000
+Message-ID: <564496.r5246328415@nixpkgs.nixlore.dev>
+In-Reply-To: <564496@nixpkgs.nixlore.dev>
+References: <564496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564320#issuecomment-5728079666
-X-GitHub-Login: TheColorman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564496#pullrequestreview-5246328415
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not resolve https://github.com/anomalyco/opencode/issues/48372 or #563241 for me. I still get the error after upgrading
+Approved.
+
+Backport of #563585 to `release-26.05`.
+
+Verified:
+- Single-line metadata change: `maintainers = [ ]` → `[ lib.maintainers.novalkun ]`; file under `pkgs/by-name/*`.
+- Clean cherry-pick with a proper `cherry picked from` marker; result identical to `master`.
+- `novalkun` is present in `release-26.05`'s `maintainer-list.nix` (added via #564417), so this evaluates without the `undefined variable 'novalkun'` failure seen on the earlier wgnord bot backport.
+- Metadata-only and low risk; `mergeStateStatus` is CLEAN.
+
+Heads-up for the merger: the merge-bot can't merge this one, since `genact` has no maintainers registered on `release-26.05` until this backport lands, so a committer needs to merge it.
+
+Reviewed-by: novalkun <novalkun@users.noreply.github.com>
