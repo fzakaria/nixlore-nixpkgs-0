@@ -1,38 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] python3Packages.boto3-stubs: 1.43.95 -> 1.43.97
-Date: Fri, 18 Sep 2026 06:52:49 +0000
-Message-ID: <564460.patch.adb3abeedc10@nixpkgs.nixlore.dev>
-In-Reply-To: <564460@nixpkgs.nixlore.dev>
-References: <564460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.libretranslate: 1.9.5 -> 1.9.6
+Date: Fri, 18 Sep 2026 06:54:30 +0000
+Message-ID: <564461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564460/commits/adb3abeedc10e1648d26775d5e7cfd25a2c3f19e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564461
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #524683.
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index d94de52be133..d3432dca6aab 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -358,13 +358,13 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "boto3-stubs";
--  version = "1.43.95";
-+  version = "1.43.97";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit (finalAttrs) version;
--    hash = "sha256-bul4MnCeth4Ch3pOV169HHcPrT51Fll55p/eBiEuO+E=";
-+    hash = "sha256-+6C+nq/36j7sZf7olaeMvjOnr+ZbedRyImsAvMRIt7w=";
-   };
- 
-   build-system = [ setuptools ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564461
+base-commit: d70770bf2bb127575259c045b731ad221465cb2b
