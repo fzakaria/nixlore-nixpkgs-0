@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zackmsa777-a11y" <zackmsa777-a11y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripdrag: 0.4.12 -> 0.4.13
-Date: Fri, 18 Sep 2026 12:52:26 +0000
-Message-ID: <564580.patch.bde791912cc8@nixpkgs.nixlore.dev>
-In-Reply-To: <564580@nixpkgs.nixlore.dev>
-References: <564580@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustftechh: init at 0.1.0
+Date: Fri, 18 Sep 2026 12:55:48 +0000
+Message-ID: <564581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564580/commits/bde791912cc8c2a4a974c9ef3c0e8aa3ad35162d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564581
+X-GitHub-Login: zackmsa777-a11y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/ripdrag/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description
 
-diff --git a/pkgs/by-name/ri/ripdrag/package.nix b/pkgs/by-name/ri/ripdrag/package.nix
-index 486887ccc03d..84f1330183cb 100644
---- a/pkgs/by-name/ri/ripdrag/package.nix
-+++ b/pkgs/by-name/ri/ripdrag/package.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ripdrag";
--  version = "0.4.12";
-+  version = "0.4.13";
- 
-   src = fetchFromGitHub {
-     owner = "nik012003";
-     repo = "ripdrag";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-syirR3t3AxThwIPMviGaSeXpDz2ApDGZOozPJ5bGEt4=";
-+    hash = "sha256-zpfT/nMy+sndDg3RWjbJ3ZxyBWoCst+cA+GKUBCTd1g=";
-   };
- 
--  cargoHash = "sha256-/OczChiDDK6Y2CxpjfgWkTwweKe4FVpOMlsB+qMp/r8=";
-+  cargoHash = "sha256-JitYn3SDCG/1UG2FZyGbhvXqTUJ/g977IBK84pgDcNw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Add **rustftechh**, a system information fetch tool written in Rust.
+
+- **crates.io**: [`rustftechh`](https://crates.io/crates/rustftechh) v0.1.0
+- **Binary / mainProgram**: `rustfetch`
+- **Homepage**: https://github.com/zackmsa777-a11y/rustfetch
+- Built with `fetchCrate` from crates.io
+
+### Naming note
+
+The attribute / directory is `rustftechh` (crates.io crate name) because **`rustfetch` is already taken** in nixpkgs by a different project ([`lemuray/rustfetch`](https://github.com/lemuray/rustfetch)). The installed binary remains `rustfetch` via `meta.mainProgram`.
+
+## Checklist
+
+- [x] package builds successfully (`nix-build` / `callPackage` against nixpkgs; hashes verified)
+- [x] `meta.mainProgram` set
+- [x] `meta.license` (MIT + Apache-2.0)
+- [x] `meta.platforms = lib.platforms.unix`
+- [x] maintainer entry added (`zackmsa777-a11y`)
+- [x] tested binary runs (`rustfetch --help`)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564581
+base-commit: b95fc8a18fe27d39389c28dee407fbac8952ec98
