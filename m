@@ -1,55 +1,66 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages.libc: fix build
-Date: Fri, 18 Sep 2026 22:28:36 +0000
-Message-ID: <564733@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages.libc: fix build
+Date: Fri, 18 Sep 2026 22:28:37 +0000
+Message-ID: <564733.patch.2ac6bb3f1b74@nixpkgs.nixlore.dev>
+In-Reply-To: <564733@nixpkgs.nixlore.dev>
+References: <564733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564733/commits/2ac6bb3f1b745d874d0b6dbefb999eb8e932ac9a
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This has been broken since July but I needed it to build [to check for broken shebangs](https://github.com/NixOS/nixpkgs/pull/564731) :)
-
 This needs the same patch as compiler-rt because it contains compiler-rt source.
-
-But I'm not sure if this is the right place to add this patch, and I'm not sure what's going on with the directory changes in `prePatch`. Help is appreciated.
-
-Edit: I'll retarget to master when the review is otherwise complete.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564733
-base-commit: 970588e7e0b6b35837046429a75ec2c509863150
+ .../compilers/llvm/common/libc/default.nix         | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
+index 462ad355317e..8ca32ce10079 100644
+--- a/pkgs/development/compilers/llvm/common/libc/default.nix
++++ b/pkgs/development/compilers/llvm/common/libc/default.nix
+@@ -6,6 +6,7 @@
+   monorepoSrc ? null,
+   version,
+   release_version,
++  fetchpatch,
+   runCommand,
+   python3,
+   python3Packages,
+@@ -41,12 +42,20 @@ let
+   needHdrGen = isFullBuild || lib.versionAtLeast release_version "22";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+-  inherit pname version patches;
++  inherit pname version;
+ 
+   src = src';
+ 
+   sourceRoot = "${finalAttrs.src.name}/runtimes";
+ 
++  # Linux removed `linux/scc.h`, which breaks building compiler-rt. Upstream LLVM has fixed it in LLVM 22 and 23.
++  patches =
++    patches
++    ++ lib.optional (lib.strings.versionOlder version "22.1.5") (fetchpatch {
++      url = "https://github.com/llvm/llvm-project/commit/3dc4fd6dd41100f051a63642f449b16324389c96.patch?full_index=1";
++      hash = "sha256-BJwFPeYCBO+PnUMMC/3GSYPgn0vczkkbdw5qcnURPbI=";
++    });
++
+   nativeBuildInputs = [
+     cmake
+     python3
+@@ -69,10 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
+   prePatch = ''
+     cd ../${finalAttrs.pname}
+     chmod -R u+w ../
++    cd ..
+   '';
+ 
+   postPatch = ''
+-    cd ../runtimes
++    cd runtimes
+   '';
+ 
+   postInstall =
