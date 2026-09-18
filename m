@@ -1,47 +1,61 @@
-From: "brandonchinn178" <brandonchinn178@users.noreply.github.com>
+From: "Brandon Chinn" <brandonchinn178@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hooky: 1.0.4 -> 1.0.6
-Date: Fri, 18 Sep 2026 07:41:04 +0000
-Message-ID: <564470@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hooky: 1.0.4 -> 1.0.5
+Date: Fri, 18 Sep 2026 07:41:05 +0000
+Message-ID: <564470.patch.13e525b63ae4@nixpkgs.nixlore.dev>
+In-Reply-To: <564470@nixpkgs.nixlore.dev>
+References: <564470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564470/commits/13e525b63ae48206ba949b672b5b1969d07e4844
 X-GitHub-Login: brandonchinn178
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564470
-base-commit: f487d2561bb5ec79f91faf791846cb29186f2c9b
+ pkgs/by-name/ho/hooky/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ho/hooky/package.nix b/pkgs/by-name/ho/hooky/package.nix
+index 8d479b9efea9..8af897526a4b 100644
+--- a/pkgs/by-name/ho/hooky/package.nix
++++ b/pkgs/by-name/ho/hooky/package.nix
+@@ -11,13 +11,13 @@ in
+ 
+ haskellPackages.mkDerivation {
+   pname = "hooky";
+-  version = "1.0.4";
++  version = "1.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "brandonchinn178";
+     repo = "hooky";
+-    rev = "281ec8b52f92bdbdad567d673cd5bb581dc6991b";
+-    hash = "sha256-Salq9DuFc+V88tRhLN62GGKIhCCSznUsnr3TD5ivN/I=";
++    rev = "ff70af91b46fb3ecadd9f8444907ae67b3b69306";
++    hash = "sha256-Nuc4j17Ra1/6Tg01gaep8Z6TDOTowG3YLb0ZRZOuIaE=";
+   };
+ 
+   isLibrary = true;
+@@ -28,9 +28,13 @@ haskellPackages.mkDerivation {
+     bytestring
+     concurrent-output
+     containers
++    deepseq
+     directory
++    file-io
+     filepath
++    Glob
+     kdl-hs
++    os-string
+     process
+     scientific
+     text
+@@ -41,6 +45,7 @@ haskellPackages.mkDerivation {
+     base
+     containers
+     directory
++    file-io
+     filepath
+     optparse-applicative
+     process
