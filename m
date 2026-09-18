@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nezha: 2.3.8 -> 2.3.12
-Date: Fri, 18 Sep 2026 03:05:29 +0000
-Message-ID: <564394.merged.1789700729@nixpkgs.nixlore.dev>
-In-Reply-To: <564394@nixpkgs.nixlore.dev>
-References: <564394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artisan: 4.0.2 -> 4.2.0
+Date: Fri, 18 Sep 2026 03:11:17 +0000
+Message-ID: <564327.r5243879829@nixpkgs.nixlore.dev>
+In-Reply-To: <564327@nixpkgs.nixlore.dev>
+References: <564327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564394
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564327#pullrequestreview-5243879829
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 3effb3e17b61352ee8a0d09c0eb626e16e38a331.
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
