@@ -1,44 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-redis-exporter: 1.91.0 -> 1.91.1
-Date: Fri, 18 Sep 2026 00:52:59 +0000
-Message-ID: <564390.patch.d1efdc7bc894@nixpkgs.nixlore.dev>
-In-Reply-To: <564390@nixpkgs.nixlore.dev>
-References: <564390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sasso: init at 0.15.0
+Date: Fri, 18 Sep 2026 00:55:14 +0000
+Message-ID: <564362.c5723359599@nixpkgs.nixlore.dev>
+In-Reply-To: <564362@nixpkgs.nixlore.dev>
+References: <564362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564390/commits/d1efdc7bc894d513c32145142352dd41f61a131a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564362#issuecomment-5723359599
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-redis-exporter/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Welcome to Nixpkgs. Unfortunately, this package doesn't yet meet the requirements for inclusion outlined in [pkgs/README.md](https://github.com/NixOS/Nixpkgs/tree/master/pkgs/README.md) --- specifically, they say that the project should be mature, likely to be long-lasting, and have a realistic chance at being used by other people. At this point that can't be confidently said. For this reason I will close this PR for the time being.
 
-diff --git a/pkgs/by-name/pr/prometheus-redis-exporter/package.nix b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
-index c837af8b33d6..c3b457d3061a 100644
---- a/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-redis-exporter/package.nix
-@@ -12,7 +12,7 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "redis_exporter";
--  version = "1.91.0";
-+  version = "1.91.1";
- 
-   __structuredAttrs = true;
- 
-@@ -20,10 +20,10 @@ buildGoModule (finalAttrs: {
-     owner = "oliver006";
-     repo = "redis_exporter";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-BECFx4sHL9zEEk5wKSZ9U1IEK6l2C9M8zdNrVJwc8LY=";
-+    hash = "sha256-0rX46q2tTobrE+TnecT4j0WenkwMOyrhmxkINL+4hxA=";
-   };
- 
--  vendorHash = "sha256-+g1HSv+AxXsNzVr6QHpm2EJnRR80rPCtBnPgwq6aq5I=";
-+  vendorHash = "sha256-N6GqUzrThX4uQ0S5RSNMya1WROGR7/kTFQJT0YNsf2Q=";
- 
-   ldflags = [
-     "-X main.BuildVersion=${finalAttrs.version}"
+Do you think that this could be better suited for the [Nix User Repository](https://github.com/nix-community/NUR) for the time being? The beauty of Nix is that it's incredibly easy to make and use your own packages; not everything needs to be in Nixpkgs :)
+
+You are of course welcome to reopen this or make a new PR once the package grows more. Hope to see you here again!
