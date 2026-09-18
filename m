@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.firebase-admin: 7.5.0 -> 7.6.0
-Date: Fri, 18 Sep 2026 20:03:01 +0000
-Message-ID: <564509.r5252106614@nixpkgs.nixlore.dev>
-In-Reply-To: <564509@nixpkgs.nixlore.dev>
-References: <564509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmplay-libvgm: 0.52.0-unstable-2026-08-24 -> 0.52.0-unstable-2026-09-08
+Date: Fri, 18 Sep 2026 20:03:35 +0000
+Message-ID: <564466.merged.1789761815@nixpkgs.nixlore.dev>
+In-Reply-To: <564466@nixpkgs.nixlore.dev>
+References: <564466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564509#pullrequestreview-5252106614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564466
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as e229f8d3d02e72de66ea3e0f7c0a431d2a1525d5.
