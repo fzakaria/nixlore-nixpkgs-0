@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krep: 3.0.2 -> 3.1.0
-Date: Fri, 18 Sep 2026 06:08:51 +0000
-Message-ID: <563917.merged.1789711731@nixpkgs.nixlore.dev>
-In-Reply-To: <563917@nixpkgs.nixlore.dev>
-References: <563917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sgt-puzzles: 20260911.428913c -> 20260912.ea09098
+Date: Fri, 18 Sep 2026 06:26:05 +0000
+Message-ID: <563877.merged.1789712765@nixpkgs.nixlore.dev>
+In-Reply-To: <563877@nixpkgs.nixlore.dev>
+References: <563877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563917
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563877
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9df0b1453c38ab423fc8847be96499959345cc81.
+Merged into master as fe2d88fafee7aae427dc573284f447a3f14b95cd.
