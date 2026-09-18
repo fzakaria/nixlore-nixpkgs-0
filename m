@@ -1,15 +1,15 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gerbera: 3.0.0 -> 3.2.1
-Date: Fri, 18 Sep 2026 13:36:57 +0000
-Message-ID: <555878.c5730788715@nixpkgs.nixlore.dev>
-In-Reply-To: <555878@nixpkgs.nixlore.dev>
-References: <555878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langgraph-sdk: 0.4.2 -> 0.4.4
+Date: Fri, 18 Sep 2026 17:58:06 +0000
+Message-ID: <556049.closed.1789754286@nixpkgs.nixlore.dev>
+In-Reply-To: <556049@nixpkgs.nixlore.dev>
+References: <556049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555878#issuecomment-5730788715
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556049
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@quantenzitrone I don't have time to address more feedback the next couple of days, but since you already seem to have something in mind, feel free to take over from here and re-use what you think is good.
+Closed without merging.
