@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [26.05] wgnord: 0.2.1 -> 0.2.2
-Date: Fri, 18 Sep 2026 06:19:57 +0000
-Message-ID: <564417.merged.1789712397@nixpkgs.nixlore.dev>
-In-Reply-To: <564417@nixpkgs.nixlore.dev>
-References: <564417@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: unifi
+Date: Fri, 18 Sep 2026 06:23:45 +0000
+Message-ID: <564447.c5726067039@nixpkgs.nixlore.dev>
+In-Reply-To: <564447@nixpkgs.nixlore.dev>
+References: <564447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564417
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564447#issuecomment-5726067039
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 83b4c5044998040b24b0680ddd282bdfa33d8a21.
+Mongodb is non-free, so won't be built by Hydra. It needs quite a bit of RAM and time. Looks like it is OOM'ing, maybe try building it on another machine.
