@@ -1,15 +1,30 @@
-From: "notklea" <notklea@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.7 -> 0.14.8
-Date: Fri, 18 Sep 2026 12:26:18 +0000
-Message-ID: <564374.c5729960823@nixpkgs.nixlore.dev>
-In-Reply-To: <564374@nixpkgs.nixlore.dev>
-References: <564374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vpxtool: 0.33.8 -> 0.34.1
+Date: Fri, 18 Sep 2026 12:31:20 +0000
+Message-ID: <564376.c5730018572@nixpkgs.nixlore.dev>
+In-Reply-To: <564376@nixpkgs.nixlore.dev>
+References: <564376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564374#issuecomment-5729960823
-X-GitHub-Login: notklea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564376#issuecomment-5730018572
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not backporting due to database version upgrade (can't be rolled back without logging out and in and losing data, AFAIK)
+@nmoya wants to merge this PR.
+
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :x: nmoya is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: nmoya is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
