@@ -1,15 +1,29 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sgt-puzzles: 20260911.428913c -> 20260912.ea09098
-Date: Fri, 18 Sep 2026 06:26:05 +0000
-Message-ID: <563877.merged.1789712765@nixpkgs.nixlore.dev>
-In-Reply-To: <563877@nixpkgs.nixlore.dev>
-References: <563877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
+Date: Fri, 18 Sep 2026 07:03:22 +0000
+Message-ID: <563730.rc4044545645@nixpkgs.nixlore.dev>
+In-Reply-To: <563730.patch.feaaaaedcf3f@nixpkgs.nixlore.dev>
+References: <563730@nixpkgs.nixlore.dev> <563730.patch.feaaaaedcf3f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563877
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#discussion_r4044545645
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fe2d88fafee7aae427dc573284f447a3f14b95cd.
+> diff --git a/pkgs/by-name/rh/rhine/package.nix b/pkgs/by-name/rh/rhine/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  inherit (lib.trivial)
+> +    boolToString
+> +    ;
+> +  zig = zig_0_16;
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "rhine";
+> +  version = "0.3.0";
+
+Rhine tagged `0.4.0` a few days ago:
+
+https://codeberg.org/Sivecano/rhine/releases/tag/0.4.0
