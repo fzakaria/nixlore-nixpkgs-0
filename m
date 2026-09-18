@@ -1,30 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ku: 0.11.0 -> 0.12.0
-Date: Fri, 18 Sep 2026 11:02:46 +0000
-Message-ID: <564551.c5729067892@nixpkgs.nixlore.dev>
-In-Reply-To: <564551@nixpkgs.nixlore.dev>
-References: <564551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] candle: fix build on darwin
+Date: Fri, 18 Sep 2026 11:04:52 +0000
+Message-ID: <564550.c5729088541@nixpkgs.nixlore.dev>
+In-Reply-To: <564550@nixpkgs.nixlore.dev>
+References: <564550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564551#issuecomment-5729067892
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564550#issuecomment-5729088541
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kevinpita wants to merge this PR.
+## :white_check_mark: `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kevinpita is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kevinpita is a maintainer of all touched packages on the master branch.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Command: `nixpkgs-review pr 564550`
+Commit: [`edc13a245095ce8b0ecc76e8a6c1df1a9902069c`](https://github.com/NixOS/nixpkgs/commit/edc13a245095ce8b0ecc76e8a6c1df1a9902069c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/edc13a245095ce8b0ecc76e8a6c1df1a9902069c..pull/564550/head))
+Merge: [`cd249313883c0e9700e60b7822772c95177dff24`](https://github.com/NixOS/nixpkgs/commit/cd249313883c0e9700e60b7822772c95177dff24)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35337508286/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- candle
