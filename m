@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-workspace: 26.04.0.105 -> 26.08.0.153
-Date: Fri, 18 Sep 2026 17:59:28 +0000
-Message-ID: <564608.merged.1789754368@nixpkgs.nixlore.dev>
-In-Reply-To: <564608@nixpkgs.nixlore.dev>
-References: <564608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-facts: init at 0.1.1
+Date: Fri, 18 Sep 2026 18:00:38 +0000
+Message-ID: <564665.c5734099994@nixpkgs.nixlore.dev>
+In-Reply-To: <564665@nixpkgs.nixlore.dev>
+References: <564665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564608
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564665#issuecomment-5734099994
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e032a04454b525daa6c6651264aaa5d3e98cf54.
+https://github.com/user-attachments/assets/657cfe40-9f52-4817-9f8b-62b58d5beb7a
