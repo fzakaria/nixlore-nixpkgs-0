@@ -1,47 +1,29 @@
-From: "Morgan Jones" <me@numin.it>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] policycoreutils: fix CVE-2026-19079
-Date: Fri, 18 Sep 2026 03:50:18 +0000
-Message-ID: <564430.patch.97caf07e9999@nixpkgs.nixlore.dev>
-In-Reply-To: <564430@nixpkgs.nixlore.dev>
-References: <564430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] policycoreutils: fix CVE-2026-19079
+Date: Fri, 18 Sep 2026 03:57:42 +0000
+Message-ID: <564430.rc4043677175@nixpkgs.nixlore.dev>
+In-Reply-To: <564430.patch.97caf07e9999@nixpkgs.nixlore.dev>
+References: <564430@nixpkgs.nixlore.dev> <564430.patch.97caf07e9999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564430/commits/97caf07e99994d421e96ef9a5f2335b243fa3bcf
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564430#discussion_r4043677175
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/policycoreutils/package.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> diff --git a/pkgs/by-name/po/policycoreutils/package.nix b/pkgs/by-name/po/policycoreutils/package.nix
+> @@ -20,6 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-BU5B7AOXMaXua3l6jguNbjRu4dCpusLyUttIwj+aixs=";
+>    };
+>  
+> +  patches = [
+> +    # https://nvd.nist.gov/vuln/detail/CVE-2026-19079
+> +    (fetchpatch {
+> +      name = "policycoreutils-drop-tmp-cleanup";
 
-diff --git a/pkgs/by-name/po/policycoreutils/package.nix b/pkgs/by-name/po/policycoreutils/package.nix
-index 89a2e30e324c..092b0183bac7 100644
---- a/pkgs/by-name/po/policycoreutils/package.nix
-+++ b/pkgs/by-name/po/policycoreutils/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   gettext,
-   libsepol,
-   libselinux,
-@@ -20,6 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-BU5B7AOXMaXua3l6jguNbjRu4dCpusLyUttIwj+aixs=";
-   };
- 
-+  patches = [
-+    # https://nvd.nist.gov/vuln/detail/CVE-2026-19079
-+    (fetchpatch {
-+      name = "CVE-2026-19079.patch";
-+      url = "https://github.com/SELinuxProject/selinux/commit/a556538c2d5d2583273e025b45c02651fef47679.patch";
-+      stripLen = 1;
-+      hash = "sha256-na/4xfW1R5VwvwHTUHXSs23pOD8Z/ClbBET+oxJe+uA=";
-+    })
-+  ];
-+
-   postPatch = ''
-     # Fix install references
-     substituteInPlace po/Makefile \
+```suggestion
+      name = "CVE-2026-19079.patch";
+```
+
+Usually `name` is the CVE ID + `.patch`.
