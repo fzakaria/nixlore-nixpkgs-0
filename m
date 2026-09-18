@@ -1,134 +1,61 @@
-From: "Rodrigo Navarro" <rnavarro@rnavarro.com.br>
+From: "moi15moi" <moi15moi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bend2: init at 2.0.5
-Date: Fri, 18 Sep 2026 00:55:51 +0000
-Message-ID: <564391.patch.78e038eaaa05@nixpkgs.nixlore.dev>
-In-Reply-To: <564391@nixpkgs.nixlore.dev>
-References: <564391@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_libpkgconf_2.5.1=E2=86=92_3.0.7?=
+Date: Fri, 18 Sep 2026 00:56:50 +0000
+Message-ID: <564392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564391/commits/78e038eaaa056561e978189a6f74201e1f775c3f
-X-GitHub-Login: reu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564392
+X-GitHub-Login: moi15moi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Claude Code (Claude Fable 5.1)
----
- pkgs/by-name/be/bend2/package.nix | 108 ++++++++++++++++++++++++++++++
- 1 file changed, 108 insertions(+)
- create mode 100644 pkgs/by-name/be/bend2/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/be/bend2/package.nix b/pkgs/by-name/be/bend2/package.nix
-new file mode 100644
-index 000000000000..e9c69c50459a
---- /dev/null
-+++ b/pkgs/by-name/be/bend2/package.nix
-@@ -0,0 +1,108 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  bun,
-+  llvmPackages,
-+  makeWrapper,
-+  symlinkJoin,
-+  versionCheckHook,
-+  config,
-+  cudaSupport ? config.cudaSupport,
-+  cudaPackages,
-+  addDriverRunpath,
-+  apple-sdk_15,
-+  writeShellScript,
-+  curl,
-+  jq,
-+  nix-update,
-+}:
-+
-+let
-+  # bend -o wants one CUDA root with include/ and lib/, as /usr/local/cuda
-+  cuda = symlinkJoin {
-+    name = "bend2-cuda";
-+    paths = with cudaPackages; [
-+      cuda_cudart
-+      cuda_nvrtc.include
-+      cuda_nvrtc.lib
-+    ];
-+  };
-+in
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "bend2";
-+  version = "2.0.5";
-+
-+  src = fetchurl {
-+    url = "https://bend-lang.com/dl/${finalAttrs.version}.tar.gz";
-+    hash = "sha256-TbcOd84bECfx0OFd7gJZIfp5SptBWt1DUOx8ZKzyd1s=";
-+  };
-+
-+  sourceRoot = ".";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dontBuild = true;
-+
-+  makeWrapperArgs = [
-+    "--add-flags"
-+    "${placeholder "out"}/share/bend2/bend2/main.ts"
-+    "--prefix"
-+    "PATH"
-+    ":"
-+    (lib.makeBinPath [ llvmPackages.clang ])
-+  ]
-+  ++ lib.optionals cudaSupport [
-+    "--set-default"
-+    "CUDA_HOME"
-+    "${cuda}"
-+    "--prefix"
-+    "LIBRARY_PATH"
-+    ":"
-+    "${addDriverRunpath.driverLink}/lib"
-+  ]
-+  # the Metal lane of `bend -o` uses MTLCompileOptions.mathMode, a macOS 15
-+  # API: the clang wrapper takes its SDK from DEVELOPER_DIR and makes an
-+  # unguarded use past the deployment target an error, so both move to 15
-+  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
-+    "--set"
-+    "DEVELOPER_DIR"
-+    "${apple-sdk_15}"
-+    "--set"
-+    "MACOSX_DEPLOYMENT_TARGET"
-+    "15.0"
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/bend2 $out/bin
-+    cp -r bend2 guide $out/share/bend2/
-+    makeWrapper ${lib.getExe bun} $out/bin/bend "''${makeWrapperArgs[@]}"
-+
-+    runHook postInstall
-+  '';
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  doInstallCheck = true;
-+
-+  # upstream tags no releases; its manifest names the latest one
-+  passthru.updateScript = writeShellScript "update-bend2" ''
-+    set -euo pipefail
-+    version=$(${lib.getExe curl} -fsSL https://bend-lang.com/dl/latest.json | ${lib.getExe jq} -r .ver)
-+    ${lib.getExe nix-update} bend2 --version "$version"
-+  '';
-+
-+  meta = {
-+    description = "Dependently typed, affine language that verifies proofs and runs on CPU threads and GPUs";
-+    homepage = "https://bend-lang.com";
-+    license = lib.licenses.asl20;
-+    mainProgram = "bend";
-+    maintainers = with lib.maintainers; [ reu ];
-+    platforms = lib.platforms.linux ++ lib.platforms.darwin;
-+  };
-+})
+- Unstable (26.11)
+
+### Package name
+
+libpkgconf
+
+### Upstream version
+
+3.0.7
+
+### Nixpkgs version
+
+2.5.1
+
+### Changelog
+
+The version 3.0.0 added many new feature, so it would be nice to be able to try them.
+See the changelog: https://github.com/pkgconf/pkgconf/blob/0c9e506b64124d8727b68d8af0ed73739e66e2ba/NEWS#L1-L350
+See also the diff: https://github.com/pkgconf/pkgconf/compare/pkgconf-2.5.1...pkgconf-3.0.7
+
+### Additional context
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/564392
