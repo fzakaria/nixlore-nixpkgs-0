@@ -1,51 +1,32 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kalign: fix license
-Date: Fri, 18 Sep 2026 13:47:49 +0000
-Message-ID: <564596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kalign: fix license
+Date: Fri, 18 Sep 2026 13:47:50 +0000
+Message-ID: <564596.patch.dc7b8f67de62@nixpkgs.nixlore.dev>
+In-Reply-To: <564596@nixpkgs.nixlore.dev>
+References: <564596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564596/commits/dc7b8f67de62811a0a616f5ef82a4a74247f4f09
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an incorrect license. [License-changing commit](https://github.com/TimoLassmann/kalign/commit/150ee01a8ac69f66ed8c4a980d17f9092e4195b3)
-
-P.S. If anyone wants to help fix licenses - https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564596
-base-commit: a400b27d9f51bf3b05bfa4587336a5091a39d9d8
+ pkgs/by-name/ka/kalign/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ka/kalign/package.nix b/pkgs/by-name/ka/kalign/package.nix
+index fc1d0818490d..cc026a3d6c64 100644
+--- a/pkgs/by-name/ka/kalign/package.nix
++++ b/pkgs/by-name/ka/kalign/package.nix
+@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "kalign";
+     homepage = "https://github.com/TimoLassmann/kalign";
+     changelog = "https://github.com/TimoLassmann/kalign/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.gpl3Plus;
++    license = lib.licenses.asl20;
+     maintainers = with lib.maintainers; [ natsukium ];
+     platforms = lib.platforms.unix;
+   };
