@@ -1,53 +1,50 @@
-From: "haansn08" <haansn08@users.noreply.github.com>
+From: "Stefan Haan" <stefan@kikeriki.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] R: make java optional
-Date: Fri, 18 Sep 2026 10:35:35 +0000
-Message-ID: <564544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] R: make java optional
+Date: Fri, 18 Sep 2026 10:35:36 +0000
+Message-ID: <564544.patch.2c64a5ac03b2@nixpkgs.nixlore.dev>
+In-Reply-To: <564544@nixpkgs.nixlore.dev>
+References: <564544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564544/commits/2c64a5ac03b2becb12325861181d4393a047788b
 X-GitHub-Login: haansn08
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a flag `enableJava` to the R package. The default is set to `true` which preserves the current behavior.
-Using `enableJava = false` reduces the closure size 36%.
-I have also added myself to the maintainer list.
-
-See also: https://cran.r-project.org/doc/manuals/r-release/R-admin.html#Java-support
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564544
-base-commit: 93935cfe67538d6b0c0712f571a611686ad1a5f3
+ pkgs/by-name/r/R/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/r/R/package.nix b/pkgs/by-name/r/R/package.nix
+index bf4ae229af48..7310f114d555 100644
+--- a/pkgs/by-name/r/R/package.nix
++++ b/pkgs/by-name/r/R/package.nix
+@@ -35,6 +35,7 @@
+   withRecommendedPackages ? false,
+   enableStrictBarrier ? false,
+   enableMemoryProfiling ? false,
++  enableJava ? true,
+   # R as of writing does not support outputting both .so and .a files; it outputs:
+   #     --enable-R-static-lib conflicts with --enable-R-shlib and will be ignored
+   static ? false,
+@@ -105,8 +106,8 @@ stdenv.mkDerivation (finalAttrs: {
+     curl
+     tcl
+     tk
+-    jdk
+-  ];
++  ]
++  ++ lib.lists.optional enableJava jdk;
+   strictDeps = true;
+ 
+   patches = [
+@@ -149,7 +150,7 @@ stdenv.mkDerivation (finalAttrs: {
+       CC=$(type -p cc)
+       CXX=$(type -p c++)
+       FC="${gfortran}/bin/gfortran" F77="${gfortran}/bin/gfortran"
+-      JAVA_HOME="${jdk}"
++      ${if enableJava then "JAVA_HOME='${jdk}'" else "--disable-java"}
+       RANLIB=$(type -p ranlib)
+       CURL_CONFIG="${lib.getExe' (lib.getDev curl) "curl-config"}"
+       r_cv_have_curl728=yes
