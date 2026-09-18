@@ -1,17 +1,16 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins.dprint-plugin-biome: 0.12.11 -> 0.12.12
-Date: Wed, 16 Sep 2026 14:03:14 +0000
-Message-ID: <528035.r5223736327@nixpkgs.nixlore.dev>
-In-Reply-To: <528035@nixpkgs.nixlore.dev>
-References: <528035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add jade
+Date: Fri, 18 Sep 2026 04:14:15 +0000
+Message-ID: <527659.c5725052924@nixpkgs.nixlore.dev>
+In-Reply-To: <527659@nixpkgs.nixlore.dev>
+References: <527659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528035#pullrequestreview-5223736327
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/527659#issuecomment-5725052924
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+@jadewilk: the `lib45d` package fails to build now, FYI; on nixpkgs master and soon also on 26.05:
+https://hydra.nixos.org/build/345597674/step/2/log/tail
