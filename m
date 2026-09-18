@@ -1,29 +1,29 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] treewide: disable python bulk updater for monorepo cython/cython
-Date: Fri, 18 Sep 2026 19:11:55 +0000
-Message-ID: <564691.patch.e408c1f52855@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] treewide: disable python bulk updater for monorepo huggingface/datasets
+Date: Fri, 18 Sep 2026 19:11:56 +0000
+Message-ID: <564691.patch.332e8de2d430@nixpkgs.nixlore.dev>
 In-Reply-To: <564691@nixpkgs.nixlore.dev>
 References: <564691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564691/commits/e408c1f5285519cfc7c20838f2c565d145c83bf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564691/commits/332e8de2d4308199c7c0923d0a8b97c7afa5e7f4
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cython/0.nix       | 5 +++++
- pkgs/development/python-modules/cython/default.nix | 8 ++++++--
- 2 files changed, 11 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/datasets/3.nix       | 5 +++++
+ pkgs/development/python-modules/datasets/default.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/cython/0.nix b/pkgs/development/python-modules/cython/0.nix
-index 547043168b75..723efdc11a66 100644
---- a/pkgs/development/python-modules/cython/0.nix
-+++ b/pkgs/development/python-modules/cython/0.nix
-@@ -97,6 +97,11 @@ buildPythonPackage (finalAttrs: {
-   # https://github.com/cython/cython/issues/5089
-   setupHook = ./setup-hook.sh;
+diff --git a/pkgs/development/python-modules/datasets/3.nix b/pkgs/development/python-modules/datasets/3.nix
+index c8afbe89da5f..bf203bd8c34c 100644
+--- a/pkgs/development/python-modules/datasets/3.nix
++++ b/pkgs/development/python-modules/datasets/3.nix
+@@ -71,6 +71,11 @@ buildPythonPackage (finalAttrs: {
+ 
+   pythonImportsCheck = [ "datasets" ];
  
 +  passthru = {
 +    # bulk updater uses wrong tag
@@ -31,24 +31,21 @@ index 547043168b75..723efdc11a66 100644
 +  };
 +
    meta = {
-     changelog = "https://github.com/cython/cython/blob/${finalAttrs.version}/CHANGES.rst";
-     description = "Optimising static compiler for both the Python programming language and the extended Cython programming language";
-diff --git a/pkgs/development/python-modules/cython/default.nix b/pkgs/development/python-modules/cython/default.nix
-index 48e5fe12daed..9e1bfacdf496 100644
---- a/pkgs/development/python-modules/cython/default.nix
-+++ b/pkgs/development/python-modules/cython/default.nix
-@@ -79,8 +79,12 @@ buildPythonPackage (finalAttrs: {
-       runHook postCheck
-     '';
+     description = "Open-access datasets and evaluation metrics for natural language processing";
+     mainProgram = "datasets-cli";
+diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
+index c6e3c172f8a5..3fc65b8e5010 100644
+--- a/pkgs/development/python-modules/datasets/default.nix
++++ b/pkgs/development/python-modules/datasets/default.nix
+@@ -71,6 +71,11 @@ buildPythonPackage (finalAttrs: {
  
--  passthru.tests = {
--    inherit pygame-ce sage;
+   pythonImportsCheck = [ "datasets" ];
+ 
 +  passthru = {
 +    # bulk updater uses wrong tag
 +    skipBulkUpdate = true;
-+    tests = {
-+      inherit pygame-ce sage;
-+    };
-   };
- 
-   # Force code regeneration in source distributions
++  };
++
+   meta = {
+     description = "Open-access datasets and evaluation metrics for natural language processing";
+     mainProgram = "datasets-cli";
