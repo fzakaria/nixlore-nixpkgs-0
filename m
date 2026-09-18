@@ -1,30 +1,48 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tgrep: disable failing test
-Date: Fri, 18 Sep 2026 19:51:49 +0000
-Message-ID: <564699.patch.34cab9f8ed39@nixpkgs.nixlore.dev>
-In-Reply-To: <564699@nixpkgs.nixlore.dev>
-References: <564699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leaf-markdown-viewer: init at 1.28.3
+Date: Fri, 18 Sep 2026 19:52:46 +0000
+Message-ID: <564648.c5735404270@nixpkgs.nixlore.dev>
+In-Reply-To: <564648@nixpkgs.nixlore.dev>
+References: <564648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564699/commits/34cab9f8ed39f22d0ec7b37e0351b5413c0f8722
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564648#issuecomment-5735404270
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tg/tgrep/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
-index 8ca489ba75c3..82bbdbc0a605 100644
---- a/pkgs/by-name/tg/tgrep/package.nix
-+++ b/pkgs/by-name/tg/tgrep/package.nix
-@@ -43,6 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--skip=watcher_applies_the_same_file_eligibility_rules_as_the_walker"
-     "--skip=watcher_indexes_files_in_directories_created_after_startup"
-     "--skip=watcher_reconciles_forced_add_and_rm_cached_inside_an_ignored_tree"
-+    "--skip=native_watcher_tracks_hidden_updates_ignore_transitions_and_restart"
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564648`
+Commit: [`9c726a1d6afe1625471969e7eda398038a8eb6a8`](https://github.com/NixOS/nixpkgs/commit/9c726a1d6afe1625471969e7eda398038a8eb6a8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9c726a1d6afe1625471969e7eda398038a8eb6a8..pull/564648/head))
+Merge: [`78285d220a22fc4de9f28886fdc61f34c6af1fea`](https://github.com/NixOS/nixpkgs/commit/78285d220a22fc4de9f28886fdc61f34c6af1fea)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35387464412/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leaf-markdown-viewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- leaf-markdown-viewer
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- leaf-markdown-viewer
