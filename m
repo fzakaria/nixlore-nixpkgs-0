@@ -1,57 +1,51 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/30] treewide: disable python bulk updater for monorepo pypa/setuptools
-Date: Fri, 18 Sep 2026 19:12:16 +0000
-Message-ID: <564691.patch.1c587124b383@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/30] treewide: disable python bulk updater for monorepo syrupy-project/syrupy
+Date: Fri, 18 Sep 2026 19:12:17 +0000
+Message-ID: <564691.patch.4cb976ffcf61@nixpkgs.nixlore.dev>
 In-Reply-To: <564691@nixpkgs.nixlore.dev>
 References: <564691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564691/commits/1c587124b383faba281f9f3421fe00e355bfd719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564691/commits/4cb976ffcf6163ac86d1d6dffc0d651700e1648d
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/setuptools/80.nix      | 8 ++++++--
- pkgs/development/python-modules/setuptools/default.nix | 8 ++++++--
- 2 files changed, 12 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/syrupy/6.nix       | 5 +++++
+ pkgs/development/python-modules/syrupy/default.nix | 5 +++++
+ 2 files changed, 10 insertions(+)
 
-diff --git a/pkgs/development/python-modules/setuptools/80.nix b/pkgs/development/python-modules/setuptools/80.nix
-index db2a7edf0756..a69d1704d1d1 100644
---- a/pkgs/development/python-modules/setuptools/80.nix
-+++ b/pkgs/development/python-modules/setuptools/80.nix
-@@ -39,8 +39,12 @@ buildPythonPackage (finalAttrs: {
-   # Requires pytest, causing infinite recursion.
-   doCheck = false;
+diff --git a/pkgs/development/python-modules/syrupy/6.nix b/pkgs/development/python-modules/syrupy/6.nix
+index 90366db56a9c..d9ff97878d31 100644
+--- a/pkgs/development/python-modules/syrupy/6.nix
++++ b/pkgs/development/python-modules/syrupy/6.nix
+@@ -43,6 +43,11 @@ buildPythonPackage (finalAttrs: {
  
--  passthru.tests = {
--    inherit distutils_80;
+   pythonImportsCheck = [ "syrupy" ];
+ 
 +  passthru = {
 +    # bulk updater uses wrong tag
 +    skipBulkUpdate = true;
-+    tests = {
-+      inherit distutils_80;
-+    };
-   };
- 
++  };
++
    meta = {
-diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
-index 208a7b8f8253..dd8625117916 100644
---- a/pkgs/development/python-modules/setuptools/default.nix
-+++ b/pkgs/development/python-modules/setuptools/default.nix
-@@ -39,8 +39,12 @@ buildPythonPackage (finalAttrs: {
-   # Requires pytest, causing infinite recursion.
-   doCheck = false;
+     changelog = "https://github.com/syrupy-project/syrupy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Pytest Snapshot Test Utility";
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index 08a2e69b4708..2973cfc3e9aa 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -43,6 +43,11 @@ buildPythonPackage (finalAttrs: {
  
--  passthru.tests = {
--    inherit distutils;
+   pythonImportsCheck = [ "syrupy" ];
+ 
 +  passthru = {
 +    # bulk updater uses wrong tag
 +    skipBulkUpdate = true;
-+    tests = {
-+      inherit distutils;
-+    };
-   };
- 
++  };
++
    meta = {
+     changelog = "https://github.com/syrupy-project/syrupy/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     description = "Pytest Snapshot Test Utility";
