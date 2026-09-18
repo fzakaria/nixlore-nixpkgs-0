@@ -1,17 +1,24 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 36.1 -> 36.2
-Date: Fri, 18 Sep 2026 09:50:47 +0000
-Message-ID: <564481.r5246505478@nixpkgs.nixlore.dev>
-In-Reply-To: <564481@nixpkgs.nixlore.dev>
-References: <564481@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] cargo-release: 1.1.5 -> 1.1.6
+Date: Fri, 18 Sep 2026 09:51:30 +0000
+Message-ID: <564532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564481#pullrequestreview-5246505478
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564532
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #564047.
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564532
+base-commit: d70770bf2bb127575259c045b731ad221465cb2b
