@@ -1,71 +1,53 @@
-From: "Darren Rambaud" <225436867+debtquity@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] barman: add debtquity as maintainer
-Date: Fri, 18 Sep 2026 03:43:13 +0000
-Message-ID: <564426.patch.e9f940440aae@nixpkgs.nixlore.dev>
-In-Reply-To: <564426@nixpkgs.nixlore.dev>
-References: <564426@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] nixosTests.prometheus-exporters.ipmi: test IPMI datapath
+Date: Fri, 18 Sep 2026 03:44:05 +0000
+Message-ID: <564427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564426/commits/e9f940440aaeb6c210210b9b658bda2b608171d0
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564427
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* adopt package as maintainer
-* clean up `meta`
----
- pkgs/by-name/ba/barman/package.nix | 38 +++++++++++++++++++++++++++---
- 1 file changed, 35 insertions(+), 3 deletions(-)
+Before the series, the test was only checking that the exporter started and
+exposed its /metrics endpoint. It would pass even if every collector failed.
 
-diff --git a/pkgs/by-name/ba/barman/package.nix b/pkgs/by-name/ba/barman/package.nix
-index 37f007680c1a..9f177a51f304 100644
---- a/pkgs/by-name/ba/barman/package.nix
-+++ b/pkgs/by-name/ba/barman/package.nix
-@@ -76,11 +76,43 @@ python3Packages.buildPythonApplication (finalAttrs: {
- 
-   meta = {
-     description = "Backup and Recovery Manager for PostgreSQL";
--    homepage = "https://www.pgbarman.org/";
-+    longDescription = ''
-+      **Barman** (Backup and Recovery Manager) is an open-source administration
-+      tool for disaster recovery of PostgreSQL servers written in Python.
-+
-+      The main features and goals of Barman are:
-+
-+      * Full hot physical backup of a PostgreSQL server
-+      * Point-In-Time-Recovery (PITR)
-+      * Management of multiple PostgreSQL servers
-+      * Remote backup via rsync/SSH or `pg_basebackup` (including a 9.2+ standby)
-+      * Support for both local and remote (via SSH) recovery
-+      * Support for both WAL archiving and streaming
-+      * Support for synchronous WAL streaming (“zero data loss”, RPO=0)
-+      * Incremental backup and recovery
-+      * Incremental backup and recovery
-+      * Parallel backup and recovery
-+      * Hub of WAL files for enhanced integration with standby servers
-+      * Management of retention policies for backups and WAL files
-+      * Server status and information
-+      * Compression of WAL files (bzip2, gzip or custom)
-+      * Management of base backups and WAL files through a catalogue
-+      * A simple INI configuration file
-+      * Totally written in Python
-+      * Relocation of PGDATA and tablespaces at recovery time
-+      * General and disk usage information of backups
-+      * Server diagnostics for backup
-+      * Integration with standard archiving tools (e.g. tar)
-+      * Pre/Post backup hook scripts
-+      * Local storage of metadata
-+    '';
-+    homepage = "https://pgbarman.org";
-     changelog = "https://github.com/EnterpriseDB/barman/blob/${finalAttrs.src.tag}/RELNOTES.md";
--    mainProgram = "barman";
-     license = lib.licenses.gpl3Plus;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [
-+      debtquity
-+    ];
-+    mainProgram = "barman";
-     platforms = lib.platforms.unix;
-   };
- })
+The series makes use of openipmi sim to test IPMI protocol end to end. (This
+required some adjustment to openipmi sim packaging.)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564427
+base-commit: 0449048ae2e060638090da506173ba0b53ffb6aa
