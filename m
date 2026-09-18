@@ -1,42 +1,61 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "CallMeEchoCodes" <CallMeEchoCodes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenvx: 2.23.0 -> 2.28.0
-Date: Fri, 18 Sep 2026 07:06:33 +0000
-Message-ID: <564292.c5726466926@nixpkgs.nixlore.dev>
-In-Reply-To: <564292@nixpkgs.nixlore.dev>
-References: <564292@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_slint-lsp_1.17.1_=E2=86=92_1.18.0?=
+Date: Fri, 18 Sep 2026 07:06:47 +0000
+Message-ID: <564463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564292#issuecomment-5726466926
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564463
+X-GitHub-Login: CallMeEchoCodes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 564292`
-Commit: [`4485265ad536bea3bb3c92ca070d0ec368864447`](https://github.com/NixOS/nixpkgs/commit/4485265ad536bea3bb3c92ca070d0ec368864447) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4485265ad536bea3bb3c92ca070d0ec368864447..pull/564292/head))
-Merge: [`c92dedd78f303de0b902b942aa7ec0d9ec001c7e`](https://github.com/NixOS/nixpkgs/commit/c92dedd78f303de0b902b942aa7ec0d9ec001c7e)
+### Package name
 
-Triggered by @kaynetik (48174247)
-Logs: https://github.com/kaynetik/nixpkgs-review-gha/actions/runs/35317507371/attempts/1
+slint-lsp
+
+### Upstream version
+
+1.18.0
+
+### Nixpkgs version
+
+0.17.1
+
+### Changelog
+
+https://github.com/slint-ui/slint/blob/master/CHANGELOG.md#1180---2026-09-16
+
+### Additional context
+
+`slint-viewer` also needs updating.
+
+### Notify maintainers
+
+@xgroleau
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- dotenvx
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- dotenvx
-
----
-### `aarch64-darwin` (sandbox = true)
-:white_check_mark: 1 package built:
-
-- dotenvx
+GitHub: https://github.com/NixOS/nixpkgs/issues/564463
