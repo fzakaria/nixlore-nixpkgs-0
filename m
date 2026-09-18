@@ -1,21 +1,34 @@
-From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
+From: "rhousand" <rhousand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Module-backed config file generation exposed beyond NixOS
-Date: Fri, 18 Sep 2026 17:04:16 +0000
-Message-ID: <564656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leaf-markdown-viewer: init at 1.28.3
+Date: Fri, 18 Sep 2026 17:04:45 +0000
+Message-ID: <564648.c5733408073@nixpkgs.nixlore.dev>
+In-Reply-To: <564648@nixpkgs.nixlore.dev>
+References: <564648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564656
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564648#issuecomment-5733408073
+X-GitHub-Login: rhousand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One bit of info currently stuck in NixOS space has been generation of config files.
-A NixOS service might for one define an option space like [`services.postgresql.settings`](https://search.nixos.org/options?channel=unstable&query=services.postgresql.settings&type=options#show=option%253Aservices.postgresql.settings), then eventually [manifest a file](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/services/web-servers/nginx/default.nix#L1644-L1646) in NixOS's `environment.etc` based on said info.
+## `nixpkgs-review` result
 
-this functionality might be of interest to systems beyond NixOS, and as such, it might be of interest to factor this out from NixOS space to somewhere in nixpkgs space, not unlike how modular services end up exposed thru `pkgs.<pkgs>.passthru`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-edit: WIP at https://github.com/NixOS/nixpkgs/compare/master...KiaraGrouwstra:nixpkgs:module-conf-gen
+Command: `nixpkgs-review pr 564648`
+Commit: `9c726a1d6afe1625471969e7eda398038a8eb6a8`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/564656
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- leaf-markdown-viewer
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- leaf-markdown-viewer
