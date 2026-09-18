@@ -1,84 +1,132 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: perlPackages.Imager: security issues < 1.0035 (needs a backport)
-Date: Fri, 18 Sep 2026 09:32:19 +0000
-Message-ID: <564502@nixpkgs.nixlore.dev>
+Subject: openslide: security issues < 4.0.1
+Date: Fri, 18 Sep 2026 09:33:55 +0000
+Message-ID: <564503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564503
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2634)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org//issues/NIXPKGS-2026-2635)
 
-## [CVE-2026-73639](https://nvd.nist.gov/vuln/detail/CVE-2026-73639)
+## [CVE-2026-54604](https://nvd.nist.gov/vuln/detail/CVE-2026-54604)
 
-**Imager::File::PNG versions from 1.003 before 1.004 for Perl write past the end of the row buffer reading a PNG with a tRNS transparency chunk in read_direct8**
-Imager::File::PNG versions from 1.003 before 1.004 for Perl write past the end of the row buffer reading a PNG with a tRNS transparency chunk in read_direct8.
+**5.3 MEDIUM** | CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): Low (L)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): Low (L)
+- Vulnerable System Impact Integrity (VI): None (N)
+- Vulnerable System Impact Availability (VA): None (N)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): Low (L)
+- Modified Vulnerable System Impact Integrity (MVI): None (N)
+- Modified Vulnerable System Impact Availability (MVA): None (N)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-With a tRNS chunk, read_direct8() adds an alpha channel to the image it creates but still sizes the row buffer from the original channel count. libpng expands the transparency into that extra channel, so png_read_row() fills one channel more than the buffer holds, at one byte per sample, and writes width bytes past the end of the allocation. Palette images go to read_paletted() and 16-bit images to read_direct16(), which sizes its buffer from png_get_rowbytes() and allocates enough for the expanded row.
-
-The same reader ships bundled in the Imager distribution.
-
-Reading an attacker-supplied PNG through Imager->read() corrupts the heap, which can crash the process.
+**OpenSlide: openslide_read_region() returns uninitialized memory with libtiff 4.7.1**
+OpenSlide is a C library for reading whole slide image files. Prior to 4.0.1, a behavior change in libtiff 4.7.1 causes the indirect TIFF tile path in src/openslide-decode-tiff.c and _openslide_tiff_read_tile() to request a full-height destination for a partial bottom tile row, allowing uninitialized heap memory to enter pixel data returned by openslide_read_region(). A crafted but valid slide can trigger the issue in TIFF-based formats other than Hamamatsu NDPI when a network service renders attacker-provided slides. Successful extraction depends on pixel transparency handling and recompression, OpenSlide with libtiff 4.7.0 or earlier is not affected, and official binary builds 4.0.0.10 and 4.0.0.11 are affected. This issue is fixed in OpenSlide 4.0.1 and official binary build 4.0.0.12.
 
 ### References
 
-- https://github.com/tonycoz/imager/security/advisories/GHSA-jhx5-34j8-9g88 (`vendor-advisory`)
-- https://github.com/tonycoz/imager/commit/d973bd7e8843f084e8071caa24b89545c88b1e4b.patch (`patch`)
-- https://github.com/tonycoz/imager/pull/567 (`issue-tracking`)
-- https://metacpan.org/release/TONYC/Imager-File-PNG-1.004/changes (`release-notes`)
-- https://metacpan.org/release/TONYC/Imager-1.035/changes (`release-notes`)
-- http://www.openwall.com/lists/oss-security/2026/09/17/6
+- [https://github.com/openslide/openslide/security/advisories/GHSA-f734-jv98-5677](https://github.com/openslide/openslide/security/advisories/GHSA-f734-jv98-5677) (`x_refsource_CONFIRM`)
+- [https://github.com/openslide/openslide-bin/issues/433](https://github.com/openslide/openslide-bin/issues/433) (`x_refsource_MISC`)
+- [https://github.com/openslide/openslide-bin/pull/436](https://github.com/openslide/openslide-bin/pull/436) (`x_refsource_MISC`)
+- [https://github.com/openslide/openslide/pull/706](https://github.com/openslide/openslide/pull/706) (`x_refsource_MISC`)
+- [https://github.com/openslide/openslide/commit/a4f0fb0ec462edcea97ff22288f606ac6cd370f5](https://github.com/openslide/openslide/commit/a4f0fb0ec462edcea97ff22288f606ac6cd370f5) (`x_refsource_MISC`)
+- [https://github.com/openslide/openslide/releases/tag/v4.0.1](https://github.com/openslide/openslide/releases/tag/v4.0.1) (`x_refsource_MISC`)
+- [https://gitlab.com/libtiff/libtiff/-/work_items/791](https://gitlab.com/libtiff/libtiff/-/work_items/791) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `perlPackages.Imager` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.Imager+in%3Atitle+-%3E+in%3Atitle))
-  - 1.031@nixos-26.05
-  - 1.031@nixos-unstable
-- `perl5Packages.Imager` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.Imager+in%3Atitle+-%3E+in%3Atitle))
-  - 1.031@nixos-26.05
-  - 1.031@nixos-unstable
+- `openslide` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openslide+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.0@nixos-26.05
+  - 4.0.0@nixos-unstable
+Affected package maintainers: cc @lromor
 
-## [CVE-2026-73638](https://nvd.nist.gov/vuln/detail/CVE-2026-73638)
+## [CVE-2026-48977](https://nvd.nist.gov/vuln/detail/CVE-2026-48977)
 
-**Imager versions from 0.45_02 before 1.035 for Perl read outside the EXIF block via unchecked start offsets in tiff_load_ifd**
-Imager versions from 0.45_02 before 1.035 for Perl read outside the EXIF block via unchecked start offsets in tiff_load_ifd.
+**7.7 HIGH** | CVSS:4.0/AV:N/AC:H/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+- CVSS version (CVSS): 4.0
+- Attack Vector (AV): Network (N)
+- Attack Complexity (AC): High (H)
+- Attack Requirement (AT): None (N)
+- Privileges Required (PR): Low (L)
+- User Interaction (UI): None (N)
+- Vulnerable System Impact Confidentiality (VC): High (H)
+- Vulnerable System Impact Integrity (VI): High (H)
+- Vulnerable System Impact Availability (VA): High (H)
+- Subsequent System Impact Confidentiality (SC): None (N)
+- Subsequent System Impact Integrity (SI): None (N)
+- Subsequent System Impact Availability (SA): None (N)
+- Modified Attack Vector (MAV): Network (N)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Attack Requirement (MAT): None (N)
+- Modified Privileges Required (MPR): Low (L)
+- Modified User Interaction (MUI): None (N)
+- Modified Vulnerable System Impact Confidentiality (MVC): High (H)
+- Modified Vulnerable System Impact Integrity (MVI): High (H)
+- Modified Vulnerable System Impact Availability (MVA): High (H)
+- Modified Subsequent System Impact Confidentiality (MSC): Negligible (N)
+- Modified Subsequent System Impact Integrity (MSI): Negligible (N)
+- Modified Subsequent System Impact Availability (MSA): Negligible (N)
+- Safety (S): Not Defined (X)
+- Automatable (AU): Not Defined (X)
+- Recovery (R): Not Defined (X)
+- Value Density (V): Not Defined (X)
+- Vulnerability Response Effort (RE): Not Defined (X)
+- Provider Urgency (U): Not Defined (X)
+- Confidentiality Req. (CR): Not Defined (X)
+- Integrity Req. (IR): Not Defined (X)
+- Availability Req. (AR): Not Defined (X)
+- Exploit Maturity (E): Not Defined (X)
 
-tiff_load_ifd() validates an IFD entry's data by checking that `entry->offset + entry->size` stays within the EXIF block, and never checks the start offset itself. Where that sum is not the real end of the data, the check passes with the entry starting outside the block.
-
-Through 1.032 `entry->offset` is a plain int, so on the usual two's-complement implementations an offset with the high bit set converts to negative and the sum can land back inside the block. From 1.033 the field is a size_t and the addition wraps only where size_t is 32 bits. The IFD's own start offset is checked the same way and wraps where unsigned long is 32 bits, which includes 64-bit Windows.
-
-Any caller of Imager->read() on an attacker-supplied image may receive EXIF tags holding bytes from outside the block, or crash the process.
+**OpenSlide: Arbitrary memory write with crafted Ventana BIF file**
+OpenSlide is a C library for reading whole slide image files. From 3.4.1 until 4.0.1, OpenSlide's parse_level0_xml() processing in src/openslide-vendor-ventana.c accepts nonpositive row or column tile counts from a crafted Ventana BIF file. The invalid counts produce attacker-controlled relative memory offsets and allow arbitrary values to be written at those offsets, affecting all supported platforms and configurations and resulting in a crash or potential arbitrary code execution. This issue is fixed in version 4.0.1.
 
 ### References
 
-- https://github.com/tonycoz/imager/security/advisories/GHSA-j47j-8w8p-3mmc (`vendor-advisory`)
-- https://github.com/tonycoz/imager/commit/48ba8ac0749f89466b6e6681fb88cbdb51086ebd.patch (`patch`)
-- https://github.com/tonycoz/imager/commit/6f1fd003a8e48c7e6e58b7019a04cc71bbfec2c3.patch (`patch`)
-- https://github.com/tonycoz/imager/issues/568 (`issue-tracking`)
-- https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1144226 (`issue-tracking`)
-- https://metacpan.org/release/TONYC/Imager-1.035/changes (`release-notes`)
-- http://www.openwall.com/lists/oss-security/2026/09/17/5
+- [https://github.com/openslide/openslide/security/advisories/GHSA-mxg2-48g7-fmwc](https://github.com/openslide/openslide/security/advisories/GHSA-mxg2-48g7-fmwc) (`x_refsource_CONFIRM`)
+- [https://github.com/openslide/openslide/pull/751](https://github.com/openslide/openslide/pull/751) (`x_refsource_MISC`)
+- [https://github.com/openslide/openslide/commit/2be88bd782d9fff46de8e56a99baca523e7917b3](https://github.com/openslide/openslide/commit/2be88bd782d9fff46de8e56a99baca523e7917b3) (`x_refsource_MISC`)
+- [https://github.com/openslide/openslide/releases/tag/v4.0.1](https://github.com/openslide/openslide/releases/tag/v4.0.1) (`x_refsource_MISC`)
 
 ### Affected packages
 
-- `perlPackages.Imager` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perlPackages.Imager+in%3Atitle+-%3E+in%3Atitle))
-  - 1.031@nixos-26.05
-  - 1.031@nixos-unstable
-- `perl5Packages.Imager` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+perl5Packages.Imager+in%3Atitle+-%3E+in%3Atitle))
-  - 1.031@nixos-26.05
-  - 1.031@nixos-unstable
+- `openslide` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+openslide+in%3Atitle+-%3E+in%3Atitle))
+  - 4.0.0@nixos-26.05
+  - 4.0.0@nixos-unstable
+Affected package maintainers: cc @lromor
 
-### Additional comment
-```
-Needs a backport to stable
-```
 # Next steps
 
 - Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/564502
+GitHub: https://github.com/NixOS/nixpkgs/issues/564503
