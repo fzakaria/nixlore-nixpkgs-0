@@ -1,51 +1,30 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/52] treewide: remove explicit strictDeps from buildPython* packages
-Date: Fri, 18 Sep 2026 16:32:06 +0000
-Message-ID: <564645@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/52] apache-airflow: remove explicit strictDeps
+Date: Fri, 18 Sep 2026 16:32:07 +0000
+Message-ID: <564645.patch.5fd216f13af1@nixpkgs.nixlore.dev>
+In-Reply-To: <564645@nixpkgs.nixlore.dev>
+References: <564645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564645/commits/5fd216f13af1bf62ae4ef7d93c3d0ffc607a0169
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Followup to https://github.com/NixOS/nixpkgs/pull/564599 , but now the rest of the tree (mostly: https://github.com/NixOS/nixpkgs/pull/564567).
-
-Again zero rebuilds.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564645
-base-commit: 2446ec72331f3a92de0b69ca37ea5fc1c196f087
+ pkgs/by-name/ap/apache-airflow/python-package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
+index 514d76940a84..cf08710d9401 100644
+--- a/pkgs/by-name/ap/apache-airflow/python-package.nix
++++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
+@@ -363,7 +363,6 @@ buildPythonPackage (
+     pname = "apache-airflow";
+     version = "3.3.1";
+ 
+-    strictDeps = true;
+     __structuredAttrs = true;
+ 
+     src = fetchFromGitHub {
