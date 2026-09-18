@@ -1,47 +1,38 @@
 From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] iterm2: 3.6.10 -> 3.7.2
-Date: Fri, 18 Sep 2026 21:05:58 +0000
-Message-ID: <564714@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] iterm2: update to 3.7.2
+Date: Fri, 18 Sep 2026 21:05:59 +0000
+Message-ID: <564714.patch.06fbb903cf50@nixpkgs.nixlore.dev>
+In-Reply-To: <564714@nixpkgs.nixlore.dev>
+References: <564714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564714/commits/06fbb903cf50cee45baa5c05eac2a3b0d51fbd4d
 X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automated bump via GitHub Actions running on a macos-latest (aarch64-darwin) runner: a workaround for nix-community/nixpkgs-update#513: the shared nixpkgs-update bot runs on Linux workers and can't evaluate/build darwin-only packages like `iterm2`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy] — exempt as maintainer-approved automation running an existing update script, no LLM involved in this run's output.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564714
-base-commit: 3b167271edc490ac3a1836bccaaad82d3aa2a98c
+ pkgs/by-name/it/iterm2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/it/iterm2/package.nix b/pkgs/by-name/it/iterm2/package.nix
+index 346b13595625..1f829e0ea3ff 100644
+--- a/pkgs/by-name/it/iterm2/package.nix
++++ b/pkgs/by-name/it/iterm2/package.nix
+@@ -15,13 +15,13 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "iterm2";
+-  version = "3.6.10";
++  version = "3.7.2";
+ 
+   src = fetchzip {
+     url = "https://iterm2.com/downloads/stable/iTerm2-${
+       lib.replaceStrings [ "." ] [ "_" ] version
+     }.zip";
+-    hash = "sha256-igdExoh3d8EZBuKkqyNqF087jUISax07rSWG3eenUbw=";
++    hash = "sha256-9bYcx6YPmXE4ahHkeggwmSZy9RWr+UdgaO4ufurTGCA=";
+   };
+ 
+   dontFixup = true;
