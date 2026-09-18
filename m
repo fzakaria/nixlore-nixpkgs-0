@@ -1,42 +1,23 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/19] nixos/manticore: use lib.concatMapAttrsStringSep
-Date: Fri, 18 Sep 2026 18:58:58 +0000
-Message-ID: <564688.patch.6fd76491e326@nixpkgs.nixlore.dev>
-In-Reply-To: <564688@nixpkgs.nixlore.dev>
-References: <564688@nixpkgs.nixlore.dev>
+Subject: Re: Module-backed config file generation exposed beyond NixOS
+Date: Fri, 18 Sep 2026 18:59:00 +0000
+Message-ID: <564656.c5734794102@nixpkgs.nixlore.dev>
+In-Reply-To: <564656@nixpkgs.nixlore.dev>
+References: <564656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564688/commits/6fd76491e32697670f878e6158cc800e39c6d5d5
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564656#issuecomment-5734794102
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/search/manticore.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+> Sounds like [`home.file`](https://nix-community.github.io/home-manager/usage/dotfiles.html#advanced-file-behavior) from home-manager, no?
 
-diff --git a/nixos/modules/services/search/manticore.nix b/nixos/modules/services/search/manticore.nix
-index 58814cc91b45..fbe12bab3e44 100644
---- a/nixos/modules/services/search/manticore.nix
-+++ b/nixos/modules/services/search/manticore.nix
-@@ -16,10 +16,6 @@ let
-     }:
-     attrsOfAttrs:
-     let
--      # map function to string for each key val
--      mapAttrsToStringsSep =
--        sep: mapFn: attrs:
--        lib.concatStringsSep sep (lib.mapAttrsToList mapFn attrs);
-       mkSection =
-         sectName: sectValues:
-         ''
-@@ -29,7 +25,7 @@ let
-         + "}";
-     in
-     # map input to ini sections
--    mapAttrsToStringsSep "\n" mkSection attrsOfAttrs;
-+    lib.concatMapAttrsStringSep "\n" mkSection attrsOfAttrs;
- 
-   configFile = pkgs.writeText "manticore.conf" (
-     toSphinx {
+whoops, thanks for attending me to the thread title not having properly aligned with my intent. `home.file`, aside from being specific to Home Manager, is a somewhat generic utility, straight-up taking a path.
+
+the intent here is specifically to generate config files specific to a specific package, i.e. parametrized by something like the service's `.settings`.
+
+> how I fix this in wrappers, is through a config file option: https://github.com/Lassulus/wrappers/blob/main/modules/zsh/module.nix#L289 sadly this depends on pkgs right now.
+
+i mean, if `pkgs.nginx` were to expose functionality mapping from some `settings` to such a generated config file, i feel like this might then be acceptable? how would you see the considerations at `wrappers` to compare there, if you already had the dep anyway? as in, is this an IFD thing?
