@@ -1,29 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "sithlord48" <sithlord48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] deskflow: Refactor to add Darwin support
-Date: Fri, 18 Sep 2026 01:26:30 +0000
-Message-ID: <535029.rc4042929729@nixpkgs.nixlore.dev>
-In-Reply-To: <535029.patch.08699b49e7ff@nixpkgs.nixlore.dev>
-References: <535029@nixpkgs.nixlore.dev> <535029.patch.08699b49e7ff@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2026 12:20:02 +0000
+Message-ID: <535029.c5729887464@nixpkgs.nixlore.dev>
+In-Reply-To: <535029@nixpkgs.nixlore.dev>
+References: <535029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535029#discussion_r4042929729
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535029#issuecomment-5729887464
+X-GitHub-Login: sithlord48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/de/deskflow/package.nix b/pkgs/by-name/de/deskflow/package.nix
-> @@ -56,42 +59,59 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    wayland-protocols
-> +  ]);
-> +
-> +  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    export PATH="${qt6.qtbase}/bin:$PATH"
-> +  '';
-> +
-> +  postPatch = ''
+> I don't think we necessarily need that fix. I'm inclined to remove it, and address it upstream. Thoughts?
 
-issue (blocking): This drops the existing `xkeyboard_config` path substitution, regressing Linux keyboard-language detection on NixOS. Upstream then looks for `evdev.xml` under `/usr/local/share` or `/usr/share`; when neither exists, the parser returns empty language/layout results. Please retain the `xkeyboard_config` argument and the substitution in `AppUtilUnix.cpp`.
+There is nothing to address upstream. 
 
-Checked against [the packaged path lookup](https://github.com/deskflow/deskflow/blob/v1.26.0/src/lib/deskflow/unix/AppUtilUnix.cpp#L48-L51) and [the parser's missing-file handling](https://github.com/deskflow/deskflow/blob/v1.26.0/src/lib/deskflow/unix/X11LayoutsParser.cpp#L60-L64). Source-verified; I have not runtime-tested the restoration on Linux.
+`Qt filesystem API — nixpkgs Qt6 disables the cxx17_filesystem feature, so QFile::filesystemFileName() is unavailable:`
+
+We will continue to use the code we have upstream
