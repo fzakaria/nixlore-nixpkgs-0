@@ -1,44 +1,29 @@
-From: "debtquity" <debtquity@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] barman: 3.19.1 -> 3.20.1; barman: fix build failure on darwin
-Date: Fri, 18 Sep 2026 04:17:16 +0000
-Message-ID: <564426.c5725075075@nixpkgs.nixlore.dev>
-In-Reply-To: <564426@nixpkgs.nixlore.dev>
-References: <564426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mattermost: 11.7.8 -> 11.7.11; mattermostLatest: 11.8.3 -> 11.10.2
+Date: Fri, 18 Sep 2026 04:24:05 +0000
+Message-ID: <564422.c5725124887@nixpkgs.nixlore.dev>
+In-Reply-To: <564422@nixpkgs.nixlore.dev>
+References: <564422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564426#issuecomment-5725075075
-X-GitHub-Login: debtquity
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564422#issuecomment-5725124887
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result for [#564426](https://github.com/NixOS/nixpkgs/pull/564426)
+## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 564426`
-Commit: [`08a8f0ac2243439a8b29c7389da4df27c7a1cabc`](https://github.com/NixOS/nixpkgs/commit/08a8f0ac2243439a8b29c7389da4df27c7a1cabc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/08a8f0ac2243439a8b29c7389da4df27c7a1cabc..pull/564426/head))
-Merge: [`51c3409895488ec48da147db0aa288833fd47a9a`](https://github.com/NixOS/nixpkgs/commit/51c3409895488ec48da147db0aa288833fd47a9a)
-
-Logs: https://github.com/debtquity/nixpkgs-review-gha/actions/runs/35306035016/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- barman
+Command: `nixpkgs-review pr 564422`
+Commit: `1d3811f7650d5e0708d0a34241ef572c4eaca75a`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 3 packages built:
 
-- barman
-
----
-### `aarch64-darwin` (sandbox = true)
-
-  :white_check_mark: 1 package built:
-
-- barman
+- mattermost
+- mattermostLatest
+- mmctl
