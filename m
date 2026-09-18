@@ -1,45 +1,59 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.miheater: init at 2.1.2
-Date: Fri, 18 Sep 2026 20:19:06 +0000
-Message-ID: <564701.c5735692109@nixpkgs.nixlore.dev>
-In-Reply-To: <564701@nixpkgs.nixlore.dev>
-References: <564701@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [WIP] bats.libraries: run tests, update bats-detik
+Date: Fri, 18 Sep 2026 20:20:38 +0000
+Message-ID: <564706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564701#issuecomment-5735692109
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564706
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@brokenpip3 I got a little nerd-sniped a couple weeks ago when #559030 reminded me that the libraries aren't ~visible for r-ryantm to auto-update.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Since auto-updating without working tests is probably folly, I started with trying to get that working. I don't really love this as-is, but it works (at least on macOS) and I've been struggling to find time/energy to make decisions to close it out (and don't expect that to improve for a while).
 
-Command: `nixpkgs-review pr 564701`
-Commit: [`abd09dd6454c492e53c41a767ab5df5adfbc42fe`](https://github.com/NixOS/nixpkgs/commit/abd09dd6454c492e53c41a767ab5df5adfbc42fe) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/abd09dd6454c492e53c41a767ab5df5adfbc42fe..pull/564701/head))
-Merge: [`d19f4afb3bedcb24320b830f09349eea67923cf8`](https://github.com/NixOS/nixpkgs/commit/d19f4afb3bedcb24320b830f09349eea67923cf8)
+Before I forget about it or it starts to rot, I wanted to see if you have any interest/bandwidth at the moment. I'll go through and make some line comments after posting.
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35390447968/attempts/1
+Broad strokes:
+
+- set up per-library tests and figure out necessary skips/patches to get them running
+- automate the list of libraries in the bats description
+- bump bats-detik to fix test breaks (was trying to avoid doing this since I'd rather have an out of date library for r-ryantm to update if we get it to that point)
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.miheater
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- home-assistant-custom-components.miheater
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/564706
+base-commit: 542c7496465b1cee8d68217b07ed559cbb836063
