@@ -1,16 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uptime-kuma: 2.5.4 -> 2.5.5
-Date: Fri, 18 Sep 2026 12:58:00 +0000
-Message-ID: <564325.c5730315862@nixpkgs.nixlore.dev>
-In-Reply-To: <564325@nixpkgs.nixlore.dev>
-References: <564325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: fix
+Date: Fri, 18 Sep 2026 13:01:08 +0000
+Message-ID: <564322.c5730354594@nixpkgs.nixlore.dev>
+In-Reply-To: <564322@nixpkgs.nixlore.dev>
+References: <564322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564325#issuecomment-5730315862
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564322#issuecomment-5730354594
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564583
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564322`
+Commit: `f1ecb0388c12036d7749f90124ea04fe69fcd092`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rssguard
