@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] apptainer-overriden-nixos: 1.5.0 -> 1.5.1
-Date: Fri, 18 Sep 2026 08:02:51 +0000
-Message-ID: <564477@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apptainer-overriden-nixos: 1.5.0 -> 1.5.1
+Date: Fri, 18 Sep 2026 08:02:52 +0000
+Message-ID: <564477.patch.82b937ea680c@nixpkgs.nixlore.dev>
+In-Reply-To: <564477@nixpkgs.nixlore.dev>
+References: <564477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564477/commits/82b937ea680c66367e13d6bcfe0f1c74a81e1ff2
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #517566.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit db5da36a7b82d79557f41efb4680c122db134dee)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564477
-base-commit: d70770bf2bb127575259c045b731ad221465cb2b
+ pkgs/applications/virtualization/singularity/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/singularity/packages.nix b/pkgs/applications/virtualization/singularity/packages.nix
+index cb2d1b5e8c25..1c9983f10098 100644
+--- a/pkgs/applications/virtualization/singularity/packages.nix
++++ b/pkgs/applications/virtualization/singularity/packages.nix
+@@ -9,14 +9,14 @@ let
+     callPackage
+       (import ./generic.nix rec {
+         pname = "apptainer";
+-        version = "1.5.0";
++        version = "1.5.1";
+         projectName = "apptainer";
+ 
+         src = fetchFromGitHub {
+           owner = "apptainer";
+           repo = "apptainer";
+           tag = "v${version}";
+-          hash = "sha256-zx3NPuwz3ZNJeYw4CG1/q8uwbGpA7G1/hvw6VmoCNkg=";
++          hash = "sha256-Urohgxo9Wbh8GieJOfstRHr4CEmepPbMJKndEFsT50Y=";
+         };
+ 
+         # Override vendorHash with overrideAttrs.
