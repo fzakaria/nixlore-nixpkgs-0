@@ -1,15 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-cli: 0.14.7 -> 0.14.8
+Subject: Re: [PATCH 0/1] spruce: 1.35.18 -> 1.35.19
 Date: Fri, 18 Sep 2026 12:39:40 +0000
-Message-ID: <564374.merged.1789735180@nixpkgs.nixlore.dev>
-In-Reply-To: <564374@nixpkgs.nixlore.dev>
-References: <564374@nixpkgs.nixlore.dev>
+Message-ID: <564437.merged.1789735180@nixpkgs.nixlore.dev>
+In-Reply-To: <564437@nixpkgs.nixlore.dev>
+References: <564437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564437
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c4dd13ca2356780237742a6b348380aeb5c7bcc3.
+Merged into master as b95fc8a18fe27d39389c28dee407fbac8952ec98.
