@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "mdesmedt" <mdesmedt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wgnord: 0.2.1 -> 0.2.2
-Date: Fri, 18 Sep 2026 02:34:39 +0000
-Message-ID: <562767.c5724293558@nixpkgs.nixlore.dev>
-In-Reply-To: <562767@nixpkgs.nixlore.dev>
-References: <562767@nixpkgs.nixlore.dev>
+Subject: Re: linux-firmware: regression in amdgpu causes screen to freeze during boot
+Date: Fri, 18 Sep 2026 03:35:32 +0000
+Message-ID: <562919.c5724775168@nixpkgs.nixlore.dev>
+In-Reply-To: <562919@nixpkgs.nixlore.dev>
+References: <562919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562767#issuecomment-5724293558
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562919#issuecomment-5724775168
+X-GitHub-Login: mdesmedt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564414
+I was hoping for https://github.com/NixOS/nixpkgs/pull/563977 to fix it, but I still hit this issue with my 680M iGPU
