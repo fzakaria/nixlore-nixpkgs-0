@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cvc5: 1.3.4 -> 1.4.0
-Date: Fri, 18 Sep 2026 06:03:31 +0000
-Message-ID: <564397.merged.1789711411@nixpkgs.nixlore.dev>
-In-Reply-To: <564397@nixpkgs.nixlore.dev>
-References: <564397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hetznercloud_hcloud: 1.68.0 -> 1.69.0
+Date: Fri, 18 Sep 2026 06:08:51 +0000
+Message-ID: <564429.merged.1789711731@nixpkgs.nixlore.dev>
+In-Reply-To: <564429@nixpkgs.nixlore.dev>
+References: <564429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564397
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564429
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f52385be6a7acd2fb145164b0a1b4704d1c50e6.
+Merged into master as 7c4ab93888f613afb275dc803f9a4216e5660511.
