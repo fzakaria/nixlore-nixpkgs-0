@@ -1,42 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dovi-tool: 2.3.3 -> 2.3.4
-Date: Fri, 18 Sep 2026 21:54:33 +0000
-Message-ID: <564722.patch.cabb44635a31@nixpkgs.nixlore.dev>
-In-Reply-To: <564722@nixpkgs.nixlore.dev>
-References: <564722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plink2: 2.0.0-a.7.6 -> 2.0.0-a.7.7
+Date: Fri, 18 Sep 2026 21:56:41 +0000
+Message-ID: <564720.c5736673369@nixpkgs.nixlore.dev>
+In-Reply-To: <564720@nixpkgs.nixlore.dev>
+References: <564720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564722/commits/cabb44635a315f173842033c90168e3251db1fe1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564720#issuecomment-5736673369
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/dovi-tool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/do/dovi-tool/package.nix b/pkgs/by-name/do/dovi-tool/package.nix
-index 5c611438cf69..3cdddf975e42 100644
---- a/pkgs/by-name/do/dovi-tool/package.nix
-+++ b/pkgs/by-name/do/dovi-tool/package.nix
-@@ -17,16 +17,16 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "dovi-tool";
--  version = "2.3.3";
-+  version = "2.3.4";
- 
-   src = fetchFromGitHub {
-     owner = "quietvoid";
-     repo = "dovi_tool";
-     tag = finalAttrs.version;
--    hash = "sha256-oXHXt1u1zxWti22tT4nJQhVdCtIshKrlve8896QQg84=";
-+    hash = "sha256-CDAyfW3Yed9Vxn7f0XE1kLOPQrvH1IIvz7MSE8YSZ5Y=";
-   };
- 
--  cargoHash = "sha256-rJw9fEZ696N8xsFXCL5GWIuLYPXKp2K0WqFxbM1iGiw=";
-+  cargoHash = "sha256-x9WS7XLljDkePC4TXegT8invNxB+SVtBw/xC0Iw51VE=";
- 
-   nativeBuildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [
-     pkg-config
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564720`
+Commit: `b897710f4748d86da6d118aa93d9b256c99f5501`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- plink2
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- plink2
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- plink2
