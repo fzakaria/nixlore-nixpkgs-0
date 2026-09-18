@@ -1,46 +1,24 @@
-From: "Lyn" <me@fugi.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sable-unwrapped: 1.20.0 -> 1.22.6
-Date: Fri, 18 Sep 2026 12:56:08 +0000
-Message-ID: <564582.patch.84f0ae6fe18f@nixpkgs.nixlore.dev>
-In-Reply-To: <564582@nixpkgs.nixlore.dev>
-References: <564582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.4 -> 2.5.5
+Date: Fri, 18 Sep 2026 12:57:59 +0000
+Message-ID: <564583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564582/commits/84f0ae6fe18fb424decf3070a30e4d846de5a702
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564583
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/sable-unwrapped/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #564325.
 
-diff --git a/pkgs/by-name/sa/sable-unwrapped/package.nix b/pkgs/by-name/sa/sable-unwrapped/package.nix
-index 7a604c0ae930..e66e79524833 100644
---- a/pkgs/by-name/sa/sable-unwrapped/package.nix
-+++ b/pkgs/by-name/sa/sable-unwrapped/package.nix
-@@ -20,20 +20,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   strictDeps = true;
- 
-   pname = "sable-unwrapped";
--  version = "1.20.0";
-+  version = "1.22.6";
- 
-   src = fetchFromGitHub {
-     owner = "SableClient";
-     repo = "Sable";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-ams6Uwblo5mUzah9hlCPCUMXtrLtiUtRWwwKH4uabmk=";
-+    hash = "sha256-AZ2gKcCLJvllC/lOL+l/zt3/RxztWd8mu25Eo0vyMBY=";
-   };
- 
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 3;
--    hash = "sha256-iBvtMeYUHWhsz1DnKjTzydAt3cGPaisUhaagoaZRg1M=";
-+    hash = "sha256-sI0tE73l+yKS8186tUHrNAJmGD26XEe7828ohvvc+1o=";
-   };
- 
-   nativeBuildInputs = [
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564583
+base-commit: 1e5f325ba81e78cc62d9573a7d5908ab42522d5d
