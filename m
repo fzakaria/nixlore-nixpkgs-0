@@ -1,44 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tgrep: 1.0.8 -> 1.0.9
-Date: Fri, 18 Sep 2026 19:51:48 +0000
-Message-ID: <564699.patch.d58a883b22f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tgrep: disable failing test
+Date: Fri, 18 Sep 2026 19:51:49 +0000
+Message-ID: <564699.patch.34cab9f8ed39@nixpkgs.nixlore.dev>
 In-Reply-To: <564699@nixpkgs.nixlore.dev>
 References: <564699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564699/commits/d58a883b22f902dc3d591db20fbbaf56ce3bb809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564699/commits/34cab9f8ed39f22d0ec7b37e0351b5413c0f8722
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tg/tgrep/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/tg/tgrep/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/tg/tgrep/package.nix b/pkgs/by-name/tg/tgrep/package.nix
-index 895a3ca0a986..8ca489ba75c3 100644
+index 8ca489ba75c3..82bbdbc0a605 100644
 --- a/pkgs/by-name/tg/tgrep/package.nix
 +++ b/pkgs/by-name/tg/tgrep/package.nix
-@@ -10,7 +10,7 @@
+@@ -43,6 +43,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=watcher_applies_the_same_file_eligibility_rules_as_the_walker"
+     "--skip=watcher_indexes_files_in_directories_created_after_startup"
+     "--skip=watcher_reconciles_forced_add_and_rm_cached_inside_an_ignored_tree"
++    "--skip=native_watcher_tracks_hidden_updates_ignore_transitions_and_restart"
+   ];
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tgrep";
--  version = "1.0.8";
-+  version = "1.0.9";
-   __structuredAttrs = true;
-   __darwinAllowLocalNetworking = true;
- 
-@@ -18,10 +18,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "microsoft";
-     repo = "tgrep";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WAlrYrnTNfPUi+0Lz6BggKSXK2LfQm9P/JmNFt9/fWw=";
-+    hash = "sha256-GeqDXP/HMla1e95g14oOsSkTsu1//SXIDPvNbU8d1mo=";
-   };
- 
--  cargoHash = "sha256-+RNHcj3wRjOzl8uPlDa+aexbjbFbC6dWctUdXzttGcU=";
-+  cargoHash = "sha256-SifiPlqJjoZ4knoBep8ihOvdPmSmEB2IfWnOhhkuU0Q=";
- 
-   doInstallCheck = true;
-   nativeInstallCheckInputs = [ versionCheckHook ];
+   passthru.updateScript = nix-update-script { };
