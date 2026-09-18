@@ -1,108 +1,80 @@
 From: "Nico Felbinger" <nico@felbinger.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.pyregrws: init at 1.0.0
-Date: Fri, 18 Sep 2026 17:44:53 +0000
-Message-ID: <564663.patch.8fb418b5810b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] netboxPlugins.netbox-rir-manager: init at 0.4.0
+Date: Fri, 18 Sep 2026 17:44:54 +0000
+Message-ID: <564663.patch.b7c426bd15be@nixpkgs.nixlore.dev>
 In-Reply-To: <564663@nixpkgs.nixlore.dev>
 References: <564663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564663/commits/8fb418b5810b053834735f418a0a5dff2067fce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564663/commits/b7c426bd15be3e1aed115ad0ee05c49a8395f9a2
 X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyregrws/default.nix       | 69 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 71 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyregrws/default.nix
+ .../plugins/netbox-rir-manager/package.nix    | 55 +++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-rir-manager/package.nix
 
-diff --git a/pkgs/development/python-modules/pyregrws/default.nix b/pkgs/development/python-modules/pyregrws/default.nix
+diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-rir-manager/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-rir-manager/package.nix
 new file mode 100644
-index 000000000000..cf94ef792f08
+index 000000000000..cc6905fb7457
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyregrws/default.nix
-@@ -0,0 +1,69 @@
++++ b/pkgs/by-name/ne/netbox/plugins/netbox-rir-manager/package.nix
+@@ -0,0 +1,55 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  uv-build,
-+
-+  # dependencies
-+  requests,
-+  pydantic,
-+  pydantic-xml,
-+  pydantic-settings,
-+  certifi,
-+
-+  # check inputs
-+  pytestCheckHook,
-+  pytest-xdist,
-+  xmldiff,
-+  lxml,
-+  pytest-cov-stub,
-+  responses,
++  setuptools,
++  pyregrws,
++  tenacity,
++  geopy,
++  pycountry,
++  netbox,
++  python,
 +}:
-+
 +buildPythonPackage (finalAttrs: {
-+  pname = "pyregrws";
-+  version = "1.0.0";
++  pname = "netbox-rir-manager";
++  version = "0.4.0";
 +  pyproject = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "jsenecal";
-+    repo = "pyregrws";
++    repo = "netbox-rir-manager";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-GAiFT8/aGAjClB2qzWoOiZKGRRkkjNAkQivAjw4QwBk=";
++    hash = "sha256-f92BI1ziFSpUbtfs3kw7iOhCcLE5iU9Dsv7L/+1nHrc=";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'uv_build>=0.9.0,<0.10.0' 'uv_build>=0.9.0'
-+  '';
-+
-+  build-system = [ uv-build ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    requests
-+    pydantic
-+    pydantic-xml
-+    pydantic-settings
-+    certifi
++    pyregrws
++    tenacity
++    geopy
++    pycountry
 +  ];
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-xdist
-+    xmldiff
-+    lxml
-+    pytest-cov-stub
-+    responses
-+  ];
++  nativeCheckInputs = [ netbox ];
 +
-+  pythonImportsCheck = [ "regrws" ];
++  preFixup = ''
++    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
++  '';
++
++  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
++
++  pythonImportsCheck = [ "netbox_rir_manager" ];
++
++  passthru.pluginName = "netbox_rir_manager";
 +
 +  meta = {
-+    description = "Python library to retrieve and modify records within ARIN's database through their Reg-RWS service";
-+    homepage = "https://github.com/jsenecal/pyregrws";
-+    changelog = "https://github.com/jsenecal/pyregrws/releases/tag/${finalAttrs.src.tag}";
++    description = "NetBox plugin for managing RIR (ARIN, RIPE, etc.) resources";
++    homepage = "https://github.com/jsenecal/netbox-rir-manager";
++    changelog = "https://github.com/jsenecal/netbox-rir-manager/releases/tag/${finalAttrs.src.tag}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ felbinger ];
++    platforms = lib.platforms.linux;
 +  };
 +})
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 38c9e74c71e9..519e2481a7fe 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16002,6 +16002,8 @@ self: super: with self; {
- 
-   pyregion = callPackage ../development/python-modules/pyregion { };
- 
-+  pyregrws = callPackage ../development/python-modules/pyregrws { };
-+
-   pyrender = callPackage ../development/python-modules/pyrender {
-     inherit (pkgs) mesa;
-   };
