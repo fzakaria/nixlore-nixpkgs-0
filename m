@@ -1,72 +1,21 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netboxPlugins.netbox-notices: init at 1.3.0
+Subject: Module-backed config file generation exposed beyond NixOS
 Date: Fri, 18 Sep 2026 17:04:16 +0000
-Message-ID: <564655.patch.e972c5f42e84@nixpkgs.nixlore.dev>
-In-Reply-To: <564655@nixpkgs.nixlore.dev>
-References: <564655@nixpkgs.nixlore.dev>
+Message-ID: <564656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564655/commits/e972c5f42e843e5727655e741e1b1cd9f71ddf04
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564656
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../netbox/plugins/netbox-notices/package.nix | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-notices/package.nix
+One bit of info currently stuck in NixOS space has been generation of config files.
+A NixOS service might for one define an option space like [`services.postgresql.settings`](https://search.nixos.org/options?channel=unstable&query=services.postgresql.settings&type=options#show=option%253Aservices.postgresql.settings), then eventually [manifest a file](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/services/web-servers/nginx/default.nix#L1644-L1646) in NixOS's `environment.etc` based on said info.
 
-diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-notices/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-notices/package.nix
-new file mode 100644
-index 000000000000..076d06c227cb
---- /dev/null
-+++ b/pkgs/by-name/ne/netbox/plugins/netbox-notices/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  icalendar,
-+  netbox,
-+  python,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "netbox-notices";
-+  version = "1.3.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jsenecal";
-+    repo = "netbox-notices";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-He7F4DAkrrhjNorhJ8Aok8out0txvmtSbiZ4BzRVPWg=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ icalendar ];
-+
-+  nativeCheckInputs = [ netbox ];
-+
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
-+
-+  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+
-+  pythonImportsCheck = [ "notices" ];
-+
-+  passthru.pluginName = "notices";
-+
-+  meta = {
-+    description = "NetBox plugin to track maintenance and outage events against NetBox models";
-+    homepage = "https://github.com/jsenecal/netbox-notices";
-+    changelog = "https://github.com/jsenecal/netbox-notices/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+this functionality might be of interest to systems beyond NixOS, and as such, it might be of interest to factor this out from NixOS space to somewhere in nixpkgs space, not unlike how modular services end up exposed thru `pkgs.<pkgs>.passthru`.
+
+edit: WIP at https://github.com/NixOS/nixpkgs/compare/master...KiaraGrouwstra:nixpkgs:module-conf-gen
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/564656
