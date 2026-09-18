@@ -1,66 +1,24 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages.libc: fix build
-Date: Fri, 18 Sep 2026 22:28:37 +0000
-Message-ID: <564733.patch.2ac6bb3f1b74@nixpkgs.nixlore.dev>
-In-Reply-To: <564733@nixpkgs.nixlore.dev>
-References: <564733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] buildstream: Add `changelog` field to `meta` attrset
+Date: Fri, 18 Sep 2026 22:28:39 +0000
+Message-ID: <564734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564733/commits/2ac6bb3f1b745d874d0b6dbefb999eb8e932ac9a
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564734
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs the same patch as compiler-rt because it contains compiler-rt source.
----
- .../compilers/llvm/common/libc/default.nix         | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #564309.
 
-diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
-index 462ad355317e..8ca32ce10079 100644
---- a/pkgs/development/compilers/llvm/common/libc/default.nix
-+++ b/pkgs/development/compilers/llvm/common/libc/default.nix
-@@ -6,6 +6,7 @@
-   monorepoSrc ? null,
-   version,
-   release_version,
-+  fetchpatch,
-   runCommand,
-   python3,
-   python3Packages,
-@@ -41,12 +42,20 @@ let
-   needHdrGen = isFullBuild || lib.versionAtLeast release_version "22";
- in
- stdenv.mkDerivation (finalAttrs: {
--  inherit pname version patches;
-+  inherit pname version;
- 
-   src = src';
- 
-   sourceRoot = "${finalAttrs.src.name}/runtimes";
- 
-+  # Linux removed `linux/scc.h`, which breaks building compiler-rt. Upstream LLVM has fixed it in LLVM 22 and 23.
-+  patches =
-+    patches
-+    ++ lib.optional (lib.strings.versionOlder version "22.1.5") (fetchpatch {
-+      url = "https://github.com/llvm/llvm-project/commit/3dc4fd6dd41100f051a63642f449b16324389c96.patch?full_index=1";
-+      hash = "sha256-BJwFPeYCBO+PnUMMC/3GSYPgn0vczkkbdw5qcnURPbI=";
-+    });
-+
-   nativeBuildInputs = [
-     cmake
-     python3
-@@ -69,10 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
-   prePatch = ''
-     cd ../${finalAttrs.pname}
-     chmod -R u+w ../
-+    cd ..
-   '';
- 
-   postPatch = ''
--    cd ../runtimes
-+    cd runtimes
-   '';
- 
-   postInstall =
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564734
+base-commit: 4d7cb2b7d7d05c81c356ea58287c9da0807e6f41
