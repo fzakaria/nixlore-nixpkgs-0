@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: 4.0.2 -> 4.0.4
+Subject: Re: [PATCH 0/1] wgcf: 2.2.32 -> 2.3.0
 Date: Fri, 18 Sep 2026 20:58:50 +0000
-Message-ID: <564676.merged.1789765130@nixpkgs.nixlore.dev>
-In-Reply-To: <564676@nixpkgs.nixlore.dev>
-References: <564676@nixpkgs.nixlore.dev>
+Message-ID: <564678.merged.1789765130@nixpkgs.nixlore.dev>
+In-Reply-To: <564678@nixpkgs.nixlore.dev>
+References: <564678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564678
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfd8318770a4cb99d1954579c80cc107f9853578.
+Merged into master as bf604c5612ec87401eea9118d970d2ca185a8475.
