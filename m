@@ -1,32 +1,30 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kalign: fix license
-Date: Fri, 18 Sep 2026 13:47:50 +0000
-Message-ID: <564596.patch.dc7b8f67de62@nixpkgs.nixlore.dev>
-In-Reply-To: <564596@nixpkgs.nixlore.dev>
-References: <564596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] uptime-kuma: 2.5.4 -> 2.5.5
+Date: Fri, 18 Sep 2026 13:52:01 +0000
+Message-ID: <564583.c5730973998@nixpkgs.nixlore.dev>
+In-Reply-To: <564583@nixpkgs.nixlore.dev>
+References: <564583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564596/commits/dc7b8f67de62811a0a616f5ef82a4a74247f4f09
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564583#issuecomment-5730973998
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/ka/kalign/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@felixsinger wants to merge this PR.
 
-diff --git a/pkgs/by-name/ka/kalign/package.nix b/pkgs/by-name/ka/kalign/package.nix
-index fc1d0818490d..cc026a3d6c64 100644
---- a/pkgs/by-name/ka/kalign/package.nix
-+++ b/pkgs/by-name/ka/kalign/package.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "kalign";
-     homepage = "https://github.com/TimoLassmann/kalign";
-     changelog = "https://github.com/TimoLassmann/kalign/releases/tag/v${finalAttrs.version}";
--    license = lib.licenses.gpl3Plus;
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ natsukium ];
-     platforms = lib.platforms.unix;
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: felixsinger is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: felixsinger is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
