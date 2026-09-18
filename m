@@ -1,35 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sublime4-dev: 4207 -> 4212
-Date: Fri, 18 Sep 2026 22:18:35 +0000
-Message-ID: <564729.patch.fc12a6262b16@nixpkgs.nixlore.dev>
-In-Reply-To: <564729@nixpkgs.nixlore.dev>
-References: <564729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbound: 1.26.0 -> 1.26.1
+Date: Fri, 18 Sep 2026 22:19:16 +0000
+Message-ID: <564725.r5253122431@nixpkgs.nixlore.dev>
+In-Reply-To: <564725@nixpkgs.nixlore.dev>
+References: <564725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564729/commits/fc12a6262b16e202eb6d92c8013c05909aa44694
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564725#pullrequestreview-5253122431
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/sublime/4/packages.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/editors/sublime/4/packages.nix b/pkgs/applications/editors/sublime/4/packages.nix
-index c4d402335439..162e385f909e 100644
---- a/pkgs/applications/editors/sublime/4/packages.nix
-+++ b/pkgs/applications/editors/sublime/4/packages.nix
-@@ -11,9 +11,9 @@ in
-   } { };
- 
-   sublime4-dev = common {
--    buildVersion = "4207";
-+    buildVersion = "4212";
-     dev = true;
--    x64sha256 = "q8UVYQhLu18Lh1sLp+1jR4Kx1taDsRUOmHY4km6opJA=";
--    aarch64sha256 = "sZwAZCMsvJuCvxpmjn829SxsV0IIuI+SEPjbQJwNO7Q=";
-+    x64sha256 = "AA6ZsWNXs6J4JXI0tbJPDoAhoN8Jj58jhD0hLnTEFNI=";
-+    aarch64sha256 = "oz9Y7JgQEQskPF23bw6LfBMi0Rke8DDOok0H4ZD+uS0=";
-   } { };
- }
+The PR's base branch is set to `staging`, but 156 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
+- If the changes should go to the `staging` branch, rebase your PR onto the correct merge-base:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/staging HEAD) $(git merge-base upstream/master HEAD)
+  git rebase --onto 2e032a04454b525daa6c6651264aaa5d3e98cf54 748f45f31383ced2612fb24cd9a2830f3b445eef
+  git push --force-with-lease
+  ```
