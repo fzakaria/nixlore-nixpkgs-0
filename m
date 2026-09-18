@@ -1,57 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama: 0.34.0 -> 0.34.2
-Date: Fri, 18 Sep 2026 18:16:59 +0000
-Message-ID: <564673.patch.47107300556d@nixpkgs.nixlore.dev>
-In-Reply-To: <564673@nixpkgs.nixlore.dev>
-References: <564673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flatpak: 1.18.1 -> 1.18.4
+Date: Fri, 18 Sep 2026 18:17:36 +0000
+Message-ID: <564674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564673/commits/47107300556d193cb2b53dc9f8df8e14f4165fd9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564674
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ollama/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Diff: https://github.com/flatpak/flatpak/compare/1.18.1...1.18.2
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 7f0ea47b66a6..7e2dd142fc47 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -111,12 +111,12 @@ let
-   # vendored in-tree. Pre-stage the pin (tracks upstream's
-   # `LLAMA_CPP_VERSION` file) so the FetchContent step uses our copy
-   # instead of trying to clone over the network in the sandbox.
--  llamaCppVersion = "b10760";
-+  llamaCppVersion = "b10969";
-   llamaCppSrc = fetchFromGitHub {
-     owner = "ggml-org";
-     repo = "llama.cpp";
-     tag = llamaCppVersion;
--    hash = "sha256-+WI/1TAJWG1m9ttS2RO43C+1oL/5xpZTaHn7vQh4+kc=";
-+    hash = "sha256-kEkmOPM475O625g3AkQc+sXSHQSHqE7cacoV7KJv+08=";
-   };
- 
-   wrapperOptions = [
-@@ -152,16 +152,16 @@ let
- in
- goBuild (finalAttrs: {
-   pname = "ollama";
--  version = "0.34.0";
-+  version = "0.34.2";
- 
-   src = fetchFromGitHub {
-     owner = "ollama";
-     repo = "ollama";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-s8jFSGo8BJDxe4gSaruJ66JeDnyTBJ0x3dQ5KxWbuTU=";
-+    hash = "sha256-Etp0hBtQvDwcsauGw2bz1d2r5GB9euOJ6MMgZJF5TXA=";
-   };
- 
--  vendorHash = "sha256-RxmV/VgCydZRGfhWoxDUo3lw8ujCnfQiB1o7PcIikLw=";
-+  vendorHash = "sha256-45FfI47tNHBPYOBLRrwuhADCUtkjAhlFrExlEy9piMI=";
-   proxyVendor = true;
- 
-   env =
+Changelog: https://github.com/flatpak/flatpak/releases/tag/1.18.2
+
+Fixes: CVE-2026-97024, [GHSA-8xgq-v545-vgvf](https://github.com/flatpak/flatpak/security/advisories/GHSA-8xgq-v545-vgvf)
+Fixes: CVE-2026-97023, [GHSA-5p67-xh8x-rq54](https://github.com/flatpak/flatpak/security/advisories/GHSA-5p67-xh8x-rq54)
+Fixes: CVE-2026-97025, [GHSA-7rvf-rqr3-43j4](https://github.com/flatpak/flatpak/security/advisories/GHSA-7rvf-rqr3-43j4)
+Fixes: CVE-2026-97026, [GHSA-r9w3-qx54-qvc8](https://github.com/flatpak/flatpak/security/advisories/GHSA-r9w3-qx54-qvc8)
+Fixes: CVE-2026-97027, [GHSA-v64f-hrwr-j4vh](https://github.com/flatpak/flatpak/security/advisories/GHSA-v64f-hrwr-j4vh)
+Fixes: CVE-2026-97029, [GHSA-f3p8-vr7v-gxf2](https://github.com/flatpak/flatpak/security/advisories/GHSA-f3p8-vr7v-gxf2)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564674
+base-commit: 0bcc952e2ea5102cdf4da27de827072f28d99523
