@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zcode: init at 3.10.1
-Date: Fri, 18 Sep 2026 05:40:47 +0000
-Message-ID: <557501.c5725705874@nixpkgs.nixlore.dev>
-In-Reply-To: <557501@nixpkgs.nixlore.dev>
-References: <557501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sequoia-sq: 1.4.0 -> 1.4.1
+Date: Fri, 18 Sep 2026 08:28:47 +0000
+Message-ID: <557259.merged.1789720127@nixpkgs.nixlore.dev>
+In-Reply-To: <557259@nixpkgs.nixlore.dev>
+References: <557259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557501#issuecomment-5725705874
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557259
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, note that the current policy also require you to disclose in commit messages.
+Merged into master as 1a47e67972f0fe7b08ed30dc3f4be1d3f8d23193.
