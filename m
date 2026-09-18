@@ -1,19 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] policycoreutils: fix CVE-2026-19079
-Date: Fri, 18 Sep 2026 04:05:18 +0000
-Message-ID: <564430.r5244141840@nixpkgs.nixlore.dev>
-In-Reply-To: <564430@nixpkgs.nixlore.dev>
-References: <564430@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-26.05]_ocamlPackages.cstruct:_6.2?= =?utf-8?q?.0_=E2=86=92_6.3.0?=
+Date: Fri, 18 Sep 2026 04:13:26 +0000
+Message-ID: <564433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564430#pullrequestreview-5244141840
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564433
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #562265.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564433
+base-commit: 3effb3e17b61352ee8a0d09c0eb626e16e38a331
