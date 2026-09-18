@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] policycoreutils: fix CVE-2026-19079
-Date: Fri, 18 Sep 2026 04:14:23 +0000
-Message-ID: <564434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] policycoreutils: fix CVE-2026-19079
+Date: Fri, 18 Sep 2026 04:14:24 +0000
+Message-ID: <564434.patch.6e744e259995@nixpkgs.nixlore.dev>
+In-Reply-To: <564434@nixpkgs.nixlore.dev>
+References: <564434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564434/commits/6e744e25999574e448fd81a5a974e11532ca90f9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #564430.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 97caf07e99994d421e96ef9a5f2335b243fa3bcf)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564434
-base-commit: 3effb3e17b61352ee8a0d09c0eb626e16e38a331
+ pkgs/by-name/po/policycoreutils/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/by-name/po/policycoreutils/package.nix b/pkgs/by-name/po/policycoreutils/package.nix
+index 89a2e30e324c..092b0183bac7 100644
+--- a/pkgs/by-name/po/policycoreutils/package.nix
++++ b/pkgs/by-name/po/policycoreutils/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   gettext,
+   libsepol,
+   libselinux,
+@@ -20,6 +21,16 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-BU5B7AOXMaXua3l6jguNbjRu4dCpusLyUttIwj+aixs=";
+   };
+ 
++  patches = [
++    # https://nvd.nist.gov/vuln/detail/CVE-2026-19079
++    (fetchpatch {
++      name = "CVE-2026-19079.patch";
++      url = "https://github.com/SELinuxProject/selinux/commit/a556538c2d5d2583273e025b45c02651fef47679.patch";
++      stripLen = 1;
++      hash = "sha256-na/4xfW1R5VwvwHTUHXSs23pOD8Z/ClbBET+oxJe+uA=";
++    })
++  ];
++
+   postPatch = ''
+     # Fix install references
+     substituteInPlace po/Makefile \
