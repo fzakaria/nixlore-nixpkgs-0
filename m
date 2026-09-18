@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-mqtt-datasource: 1.3.6 -> 1.3.7
-Date: Fri, 18 Sep 2026 20:57:30 +0000
-Message-ID: <564588.r5252541641@nixpkgs.nixlore.dev>
-In-Reply-To: <564588@nixpkgs.nixlore.dev>
-References: <564588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.ovh_ovh: 2.19.0 -> 2.20.0
+Date: Fri, 18 Sep 2026 20:57:45 +0000
+Message-ID: <564659.merged.1789765065@nixpkgs.nixlore.dev>
+In-Reply-To: <564659@nixpkgs.nixlore.dev>
+References: <564659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564588#pullrequestreview-5252541641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564659
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as a8745a3304cb87baea2c5199a53fcb1059d35d1b.
