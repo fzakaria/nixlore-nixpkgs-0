@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guile-fibers: 1.3.1 -> 1.4.1
-Date: Sat, 29 Aug 2026 23:12:20 +0000
-Message-ID: <446612.closed.1788045140@nixpkgs.nixlore.dev>
-In-Reply-To: <446612@nixpkgs.nixlore.dev>
-References: <446612@nixpkgs.nixlore.dev>
+Subject: Re: nixos/crowdsec: enrolling into the console doesn't work
+Date: Fri, 18 Sep 2026 04:15:13 +0000
+Message-ID: <446764.c5725060099@nixpkgs.nixlore.dev>
+In-Reply-To: <446764@nixpkgs.nixlore.dev>
+References: <446764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/446612
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/446764#issuecomment-5725060099
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+One year later, nothing works. NixOS module is broken from the beginning and it still available instead of being removed until it's fixed.
