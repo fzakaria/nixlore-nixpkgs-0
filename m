@@ -1,15 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.25.0 -> 4.25.2
-Date: Fri, 18 Sep 2026 08:26:17 +0000
-Message-ID: <562792.merged.1789719977@nixpkgs.nixlore.dev>
-In-Reply-To: <562792@nixpkgs.nixlore.dev>
-References: <562792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoolman: 0.23.1 -> 0.27.1
+Date: Fri, 18 Sep 2026 11:08:06 +0000
+Message-ID: <562916.c5729126097@nixpkgs.nixlore.dev>
+In-Reply-To: <562916@nixpkgs.nixlore.dev>
+References: <562916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562792
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562916#issuecomment-5729126097
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89e17fa4351fdfc5e9435b401075acdf5e7f5e40.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 562916`
+Commit: `beba3af79ba1b403bd4b645eb3a71beb0079783c`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- spoolman
