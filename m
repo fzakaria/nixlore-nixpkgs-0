@@ -1,97 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] parlov: init at 0.8.0
-Date: Fri, 18 Sep 2026 18:04:08 +0000
-Message-ID: <564669.patch.7973470f6126@nixpkgs.nixlore.dev>
-In-Reply-To: <564669@nixpkgs.nixlore.dev>
-References: <564669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.waterfurnace: 1.9.0 -> 1.9.7
+Date: Fri, 18 Sep 2026 18:04:58 +0000
+Message-ID: <564670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564669/commits/7973470f6126cb0738a6dec28ed4b3f6ae02a6c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564670
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool to detect HTTP oracle vulnerabilities through differential
-probing of RFC-compliant servers
+Diff: https://github.com/sdague/waterfurnace/compare/v1.9.0...v1.9.7
 
-https://github.com/gnufood/parlov
+Changelog: https://github.com/sdague/waterfurnace/blob/v1.9.7/HISTORY.rst
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/pa/parlov/package.nix | 68 ++++++++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/pa/parlov/package.nix
-
-diff --git a/pkgs/by-name/pa/parlov/package.nix b/pkgs/by-name/pa/parlov/package.nix
-new file mode 100644
-index 000000000000..84246ef8ca9c
---- /dev/null
-+++ b/pkgs/by-name/pa/parlov/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  cacert,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "parlov";
-+  version = "0.8.0";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "gnufood";
-+    repo = "parlov";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NExg4gOnYLNk34LBa5bFwxOAYIC2d86knoAlCqxdMrQ=";
-+  };
-+
-+  cargoHash = "sha256-gNejVgmWb6whiyWU49scwE3zWS1dljBFz8c6UicUwY4=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  preCheck = ''
-+    export SSL_CERT_FILE=${cacert}/etc/ssl/certs/ca-bundle.crt
-+    export SSL_CERT_DIR=${cacert}/etc/ssl/certs
-+    export CLICOLOR=0
-+    export TERM=dumb
-+    export NO_COLOR=1
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  checkFlags = [
-+    # Skip tests that require network access
-+    "--skip=scan::tests::pipeline::run_plan_specs_returns_exchanges_on_empty_plan"
-+    "--skip=scan::tests::verdict::first_threshold_crossed_by_stays_none_when_not_exhaustive"
-+    "--skip=scan::tests::verdict::stop_decision_none_when_exhaustive"
-+    # Snapshot is unstable due to terminal coloring differences
-+    "--skip=snap_"
-+    "--skip=snapshot_"
-+    "--skip=snap_delete_405_vs_404_table"
-+    "--skip=snap_head_204_vs_404_table"
-+    "--skip=snap_patch_422_vs_404_table"
-+    "--skip=snapshot_table_"
-+    "--skip=emg_body_diff_only_table"
-+    "--skip=emg_status_plus_body_table"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-+    description = "Tool to detect HTTP oracle vulnerabilities through differential probing of RFC-compliant servers";
-+    homepage = "https://github.com/gnufood/parlov";
-+    changelog = "https://github.com/gnufood/parlov/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      asl20
-+      mit
-+    ];
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "parlov";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/564670
+base-commit: 2e032a04454b525daa6c6651264aaa5d3e98cf54
