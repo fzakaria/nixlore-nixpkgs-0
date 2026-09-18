@@ -1,27 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "stephsi" <stephsi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/tests/searx: fix and split into two tests
-Date: Fri, 18 Sep 2026 11:13:35 +0000
-Message-ID: <564242.rc4046197128@nixpkgs.nixlore.dev>
-In-Reply-To: <564242.rc4039680525@nixpkgs.nixlore.dev>
-References: <564242@nixpkgs.nixlore.dev> <564242.rc4039680525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ketch: 0.14.0 -> 0.17.0
+Date: Fri, 18 Sep 2026 11:17:16 +0000
+Message-ID: <564213.c5729220284@nixpkgs.nixlore.dev>
+In-Reply-To: <564213@nixpkgs.nixlore.dev>
+References: <564213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564242#discussion_r4046197128
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564213#issuecomment-5729220284
+X-GitHub-Login: stephsi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/searx.nix b/nixos/tests/searx.nix
-> @@ -1,103 +1,119 @@
-> [...]
-> +          )
-> +    '';
-> +  };
-> +
-> +  # searx running in uWSGI with nginx as proxy
-> +  fancy = runTest {
-> +    name = "searx-fancy";
-> +    meta = with pkgs.lib.maintainers; {
-
-Ok, done.
+Thanks for the quick review and the totally valid point.
+should be fixed now
