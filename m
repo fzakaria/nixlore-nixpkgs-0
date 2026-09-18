@@ -1,15 +1,17 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-26.05] mattermost-desktop: 6.2.2 -> 6.3.0
-Date: Fri, 18 Sep 2026 10:44:14 +0000
-Message-ID: <564531.c5728884288@nixpkgs.nixlore.dev>
-In-Reply-To: <564531@nixpkgs.nixlore.dev>
-References: <564531@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.6.8 -> 0.7.1
+Date: Fri, 18 Sep 2026 10:44:15 +0000
+Message-ID: <564504.r5246920163@nixpkgs.nixlore.dev>
+In-Reply-To: <564504@nixpkgs.nixlore.dev>
+References: <564504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564531#issuecomment-5728884288
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564504#pullrequestreview-5246920163
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: samiser <samiser@users.noreply.github.com>
