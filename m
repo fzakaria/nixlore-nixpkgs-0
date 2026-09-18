@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09
-Date: Fri, 18 Sep 2026 22:28:59 +0000
-Message-ID: <563797.rc4051162900@nixpkgs.nixlore.dev>
-In-Reply-To: <563797.rc4050708112@nixpkgs.nixlore.dev>
-References: <563797@nixpkgs.nixlore.dev> <563797.rc4050708112@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2026 22:29:14 +0000
+Message-ID: <563797.rc4051163983@nixpkgs.nixlore.dev>
+In-Reply-To: <563797.rc4050705345@nixpkgs.nixlore.dev>
+References: <563797@nixpkgs.nixlore.dev> <563797.rc4050705345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797#discussion_r4051162900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797#discussion_r4051163983
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/hy/hydra/nix-perl.nix b/pkgs/by-name/hy/hydra/nix-perl.nix
 > @@ -0,0 +1,70 @@
 > [...]
-> +    doCheck = !stdenv.hostPlatform.isDarwin;
-> +
-> +    nativeCheckInputs = [
-> +      perlPackages.Test2Harness
+> +    mesonFlags = [
+> +      (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
 > +    ];
 > +
-> +    strictDeps = false;
+> +    mesonCheckFlags = [ "--print-errorlogs" ];
 > +
+> +    # `perlPackages.Test2Harness` is marked broken for Darwin
+> +    doCheck = !stdenv.hostPlatform.isDarwin;
 
-perl thingy. Fixed it.
+Managed to get it to work. I don't like the hack, but it works...
