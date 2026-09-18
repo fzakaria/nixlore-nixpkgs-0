@@ -1,15 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic: don't disable geoclue2's demo agent
-Date: Fri, 18 Sep 2026 17:22:08 +0000
-Message-ID: <562703.merged.1789752128@nixpkgs.nixlore.dev>
-In-Reply-To: <562703@nixpkgs.nixlore.dev>
-References: <562703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chameleonultragui: move icon to spec-compliant location
+Date: Fri, 18 Sep 2026 22:07:56 +0000
+Message-ID: <563005.merged.1789769276@nixpkgs.nixlore.dev>
+In-Reply-To: <563005@nixpkgs.nixlore.dev>
+References: <563005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562703
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563005
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ad903c10c5e8a6f32b4ba387eeb8b7640c397d27.
+Merged into master as bccbbf803692bffc3d90d2459680b2a166fd6416.
