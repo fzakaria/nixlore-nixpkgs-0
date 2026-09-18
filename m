@@ -1,49 +1,40 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] haskell: use lib.subtractLists
-Date: Fri, 18 Sep 2026 18:58:52 +0000
-Message-ID: <564688.patch.80de0d3c2856@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] nixos/cgit: use lib.genAttrs'
+Date: Fri, 18 Sep 2026 18:58:53 +0000
+Message-ID: <564688.patch.c8e25ed8a296@nixpkgs.nixlore.dev>
 In-Reply-To: <564688@nixpkgs.nixlore.dev>
 References: <564688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564688/commits/80de0d3c2856e6d384afa1b7857531ce14c49741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564688/commits/c8e25ed8a296293a7ed673852f75c186644a46e4
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/release-haskell.nix | 13 +------------
- 1 file changed, 1 insertion(+), 12 deletions(-)
+ nixos/modules/services/networking/cgit.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-index 686d09922259..7f761442f852 100644
---- a/pkgs/top-level/release-haskell.nix
-+++ b/pkgs/top-level/release-haskell.nix
-@@ -185,17 +185,6 @@ let
+diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+index 47ddbc2f9772..af5c28d3872c 100644
+--- a/nixos/modules/services/networking/cgit.nix
++++ b/nixos/modules/services/networking/cgit.nix
+@@ -21,8 +21,6 @@ let
+       (listOf settingType)
+     ];
  
-   recursiveUpdateMany = builtins.foldl' lib.recursiveUpdate { };
- 
--  # Remove multiple elements from a list at once.
--  #
--  # removeMany
--  #   :: [a]  -- list of elements to remove
--  #   -> [a]  -- list of elements from which to remove
--  #   -> [a]
--  #
--  # > removeMany ["aarch64-linux" "aarch64-darwin"] ["aarch64-linux" "aarch64-darwin" "x86_64-linux"]
--  # ["x86_64-linux"]
--  removeMany = itemsToRemove: list: lib.foldr lib.remove list itemsToRemove;
+-  genAttrs' = names: f: lib.listToAttrs (map f names);
 -
-   # Recursively remove platforms from the values in an attribute set.
-   #
-   # removePlatforms
-@@ -219,7 +208,7 @@ let
-   removePlatforms =
-     platformsToRemove: packageSet:
-     lib.mapAttrsRecursive (
--      _: val: if lib.isList val then removeMany platformsToRemove val else val
-+      _: val: if lib.isList val then lib.subtractLists platformsToRemove val else val
-     ) packageSet;
- 
-   jobs = recursiveUpdateMany [
+   regexEscape =
+     let
+       # taken from https://github.com/python/cpython/blob/05cb728d68a278d11466f9a6c8258d914135c96c/Lib/re.py#L251-L266
+@@ -300,7 +298,7 @@ in
+       lib.mapAttrsToList (name: cfg: {
+         ${cfg.nginx.virtualHost} = {
+           locations =
+-            (genAttrs' [ "cgit.css" "cgit.js" "cgit.png" "favicon.ico" "robots.txt" ] (
++            (lib.genAttrs' [ "cgit.css" "cgit.js" "cgit.png" "favicon.ico" "robots.txt" ] (
+               fileName:
+               lib.nameValuePair "= ${stripLocation cfg}/${fileName}" {
+                 alias = lib.mkDefault "${cfg.package}/cgit/${fileName}";
