@@ -1,30 +1,65 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] deezer-desktop: 7.1.320 -> 7.1.330
-Date: Fri, 18 Sep 2026 11:21:39 +0000
-Message-ID: <564541.c5729265230@nixpkgs.nixlore.dev>
-In-Reply-To: <564541@nixpkgs.nixlore.dev>
-References: <564541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cyclopts: 4.25.2 -> 4.25.3
+Date: Fri, 18 Sep 2026 11:23:26 +0000
+Message-ID: <564486.c5729283270@nixpkgs.nixlore.dev>
+In-Reply-To: <564486@nixpkgs.nixlore.dev>
+References: <564486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564541#issuecomment-5729265230
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564486#issuecomment-5729283270
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@FelixLusseau wants to merge this PR.
+## `nixpkgs-review` result
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: FelixLusseau is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: FelixLusseau is a maintainer of all touched packages on the release-26.05 branch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+Command: `nixpkgs-review pr 564486`
+Commit: `c4c096b70b7287684fa9867baa8d15820e0e839d`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 39 packages built:
+
+- ark-pixel-font
+- bambuddy
+- connect-box
+- ghcherry
+- ha-mcp
+- home-assistant-custom-components.ha_mcp_tools
+- mcp-nixos
+- music-assistant
+- oterm
+- past-time
+- pdf-mcp
+- prefect
+- python313Packages.connect-box3
+- python313Packages.cyclopts
+- python313Packages.emerge
+- python313Packages.emmiai-noether
+- python313Packages.emsutil
+- python313Packages.fast-simplification
+- python313Packages.fastmcp
+- python313Packages.gstools
+- python313Packages.ha-mcp
+- python313Packages.prefect
+- python313Packages.pykrige
+- python313Packages.pylitterbot
+- python313Packages.pyvista
+- python314Packages.connect-box3
+- python314Packages.cyclopts
+- python314Packages.emerge
+- python314Packages.emmiai-noether
+- python314Packages.emsutil
+- python314Packages.fast-simplification
+- python314Packages.fastmcp
+- python314Packages.gstools
+- python314Packages.ha-mcp
+- python314Packages.prefect
+- python314Packages.pykrige
+- python314Packages.pylitterbot
+- python314Packages.pyvista
+- tests.home-assistant-components.litterrobot
