@@ -1,61 +1,15 @@
-From: "rajil" <rajil@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_bulwark_1.9.2_=E2=86=92_1.10.0?=
-Date: Fri, 18 Sep 2026 00:12:21 +0000
-Message-ID: <564384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] netboxPlugins.netbox-wdm: init at 0.2.2, netboxPlugins.netbox-fms: init at 0.3.0
+Date: Fri, 18 Sep 2026 00:13:36 +0000
+Message-ID: <564381.c5723011750@nixpkgs.nixlore.dev>
+In-Reply-To: <564381@nixpkgs.nixlore.dev>
+References: <564381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564384
-X-GitHub-Login: rajil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564381#issuecomment-5723011750
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (26.11)
-
-### Package name
-
-bulwark
-
-### Upstream version
-
-1.10.0
-
-### Nixpkgs version
-
-1.9.2
-
-### Changelog
-
-https://github.com/bulwarkmail/webmail/releases/tag/1.10.0
-
-### Additional context
-
-_No response_
-
-### Notify maintainers
-
-@Cameo007 
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/564384
+https://github.com/user-attachments/assets/7563a4aa-cd88-43f7-bf7f-d48d7561d93c
