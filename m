@@ -1,27 +1,24 @@
-From: "reu" <reu@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bend2: init at 2.0.5
-Date: Fri, 18 Sep 2026 02:34:35 +0000
-Message-ID: <564391.c5724292951@nixpkgs.nixlore.dev>
-In-Reply-To: <564391@nixpkgs.nixlore.dev>
-References: <564391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] wgnord: 0.2.1 -> 0.2.2
+Date: Fri, 18 Sep 2026 02:34:36 +0000
+Message-ID: <564414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564391#issuecomment-5724292951
-X-GitHub-Login: reu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564414
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #562767.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 564391`
-Commit: `78e038eaaa056561e978189a6f74201e1f775c3f`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- bend2
+GitHub: https://github.com/NixOS/nixpkgs/pull/564414
+base-commit: d0ef68bc7f1aa0ad1b4088a6592c2c95dcfb0d0a
