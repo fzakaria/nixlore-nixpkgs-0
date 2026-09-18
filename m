@@ -1,66 +1,49 @@
 From: "DanConwayDev" <DanConwayDev@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] ngit: 3.0.3 -> 3.1.0
-Date: Fri, 18 Sep 2026 15:07:47 +0000
-Message-ID: <564621.patch.f3a901b3425f@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] ngit: disable terminal colours during checks
+Date: Fri, 18 Sep 2026 15:07:48 +0000
+Message-ID: <564621.patch.b704e44eb4b1@nixpkgs.nixlore.dev>
 In-Reply-To: <564621@nixpkgs.nixlore.dev>
 References: <564621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564621/commits/f3a901b3425fbc647b29742f2b0d231885223395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564621/commits/b704e44eb4b10a6a14c5d5cb6c505508f5f43ba9
 X-GitHub-Login: DanConwayDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Package the canonical v3.1.0 release alongside the Grasp 3.1.1 release it
-uses upstream. Extend the existing shell substitution to the new install
-lookup fixtures, which generate scripts after ordinary shebang patching.
+The CI plan and projection tests search human-rendered output for contiguous
+plain text. ANSI styling splits those strings when colour output is enabled,
+causing five assertions to fail in the Linux package review.
 
-Keep system libgit2/libssh2, debug workspace checks and platform conditions.
-The locked libgit2 bindings accept the packaged 1.9.7 library. No backports
-or changes to upstream test deadlines are introduced.
+Set CLICOLOR and CLICOLOR_FORCE to zero before checks so terminal detection
+and forced styling cannot affect the text assertions. Keep all tests enabled
+and leave the installed program's colour behaviour unchanged.
 
-Validation: canonical source and locked crate checksums checked and Cargo
-staging hash computed. Formatting, parsing and Linux, Darwin, ARM cross and
-UCRT64 evaluation pass; non-executable cross checks omit Grasp. Full builds
-and multi-platform review remain pending. Missing paths in this VM's Nix
-store prevented ordinary sandboxed dependency-hash validation.
+Validation: a focused probe using the released console 0.16.6 dependency
+reproduces the step/log substring failure with forced colours and passes with
+these settings. Nix formatting, evaluation, instantiation and diff checks
+pass. Full package tests remain for the multi-platform review rerun.
 
 Assisted-by: Codex (GPT-6)
 ---
- pkgs/by-name/ng/ngit/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ng/ngit/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ng/ngit/package.nix b/pkgs/by-name/ng/ngit/package.nix
-index 17db596d3fd3..3959b2c04fc1 100644
+index 3959b2c04fc1..5b66cced0c5f 100644
 --- a/pkgs/by-name/ng/ngit/package.nix
 +++ b/pkgs/by-name/ng/ngit/package.nix
-@@ -26,7 +26,7 @@ assert lib.assertMsg (
+@@ -90,6 +90,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   # debug builds. Match upstream CI so the account integration tests use it.
+   checkType = "debug";
  
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ngit";
--  version = "3.0.3";
-+  version = "3.1.0";
- 
-   __structuredAttrs = true;
- 
-@@ -36,16 +36,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchgit {
-     url = "https://ngit.dev/ngit.git";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EjS0HAsRK8ARl4Km48qAunEY9bLha4DFbaaLax+SS8I=";
-+    hash = "sha256-Tze+YFScwxcdBO2wqNLa3golC9vCCeeeq1+IZtJtD9I=";
-   };
- 
--  cargoHash = "sha256-aDUE2EdL3zL1SIyTgd3Ge5egH2vZh89+ZOVrIkQY4Eg=";
-+  cargoHash = "sha256-sCECc3GSvj6+PDAewbvRHKLtf23qa+PxDAd42gUuYbY=";
- 
-   postPatch = lib.optionalString stdenv.hostPlatform.isUnix ''
-     # These fixtures create executable scripts after ordinary shebang patching.
-     substituteInPlace src/lib/self_update.rs tests/installer_templates.rs \
-       --replace-fail '#!/usr/bin/env bash' '#!${stdenv.shell}'
--    substituteInPlace tests/remote_helper_launcher.rs \
-+    substituteInPlace src/lib/install_lookup.rs tests/remote_helper_launcher.rs \
-       --replace-fail '#!/bin/sh' '#!${stdenv.shell}'
-   '';
- 
++  preCheck = ''
++    # CI rendering tests assert plain text, even when the builder has a terminal.
++    export CLICOLOR=0
++    export CLICOLOR_FORCE=0
++  '';
++
+   postInstall = lib.optionalString stdenv.hostPlatform.isUnix ''
+     wrapProgram "$out/bin/ngit" \
+       --prefix PATH : ${lib.makeBinPath [ git ]} \
