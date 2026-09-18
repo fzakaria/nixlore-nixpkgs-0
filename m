@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-signal: 26.08 -> 26.09
-Date: Fri, 18 Sep 2026 16:08:24 +0000
-Message-ID: <563933.c5732745531@nixpkgs.nixlore.dev>
-In-Reply-To: <563933@nixpkgs.nixlore.dev>
-References: <563933@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.160.0 -> 1.161.0
+Date: Fri, 18 Sep 2026 16:12:05 +0000
+Message-ID: <563667.r5249989381@nixpkgs.nixlore.dev>
+In-Reply-To: <563667@nixpkgs.nixlore.dev>
+References: <563667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563933#issuecomment-5732745531
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563667#pullrequestreview-5249989381
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564640
+Approved.
+
+LGTM, would merge in a few hours.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
