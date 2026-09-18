@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.garmin_connect: 3.0.16 -> 3.0.17
-Date: Fri, 18 Sep 2026 03:16:37 +0000
-Message-ID: <564421.patch.9a064f636728@nixpkgs.nixlore.dev>
-In-Reply-To: <564421@nixpkgs.nixlore.dev>
-References: <564421@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mattermost: 11.7.8 -> 11.7.11; mattermostLatest: 11.8.3 -> 11.10.2
+Date: Fri, 18 Sep 2026 03:16:44 +0000
+Message-ID: <564422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564421/commits/9a064f6367285e1e3e61ef63b3653576119469d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564422
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-components/garmin_connect/package.nix              | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+nodejs dependencies broke; see:
+- https://github.com/NixOS/nixpkgs/pull/547928#issuecomment-5701611548
+- https://nixpkgs-update-logs.nix-community.org/mattermost/2026-09-07.log
 
-diff --git a/pkgs/servers/home-assistant/custom-components/garmin_connect/package.nix b/pkgs/servers/home-assistant/custom-components/garmin_connect/package.nix
-index e92880a31426..97138db9e0b6 100644
---- a/pkgs/servers/home-assistant/custom-components/garmin_connect/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/garmin_connect/package.nix
-@@ -8,13 +8,13 @@
- buildHomeAssistantComponent rec {
-   owner = "cyberjunky";
-   domain = "garmin_connect";
--  version = "3.0.16";
-+  version = "3.0.17";
- 
-   src = fetchFromGitHub {
-     owner = "cyberjunky";
-     repo = "home-assistant-garmin_connect";
-     tag = version;
--    hash = "sha256-GHwGogWAlugqWMndJ1C/UaYITy+hrOF+G5rKW5OXNEI=";
-+    hash = "sha256-SMHn/y4ldiGDXrD1P78/rsgKN4EaOdhIy16YBTJ0Dao=";
-   };
- 
-   dependencies = [
+Tested via mattermost.tests and mattermostLatest.tests
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564422
+base-commit: b4e037ce9f419710bbc324f3f25633df78dcfb91
