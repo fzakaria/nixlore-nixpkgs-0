@@ -1,27 +1,30 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immichframe: 1.0.37.0 -> 1.0.39.0
-Date: Fri, 18 Sep 2026 20:21:46 +0000
-Message-ID: <564632.c5735724513@nixpkgs.nixlore.dev>
-In-Reply-To: <564632@nixpkgs.nixlore.dev>
-References: <564632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ripdrag: 0.4.12 -> 0.4.13
+Date: Fri, 18 Sep 2026 20:21:50 +0000
+Message-ID: <564580.c5735725313@nixpkgs.nixlore.dev>
+In-Reply-To: <564580@nixpkgs.nixlore.dev>
+References: <564580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564632#issuecomment-5735724513
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564580#issuecomment-5735725313
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this is failing tests due to this breaking change: https://github.com/immichFrame/ImmichFrame/pull/698. There's now a sqlite database that immichframe tries (and fails) to open:
+@JarvisCraft wants to merge this PR.
 
-```
-$ journalctl -u immichframe
-...
-machine # [  270.939847] ImmichFrame.WebApi[3645]: Unhandled exception. ImmichFrame.Core.Exceptions.ImmichFrameException: Cannot open the settings database in '/nix/store/9dra9d2y5d755v82c1y4qq2dk5qjrvap-Config'. The config directory has to exist and be writable by the user ImmichFrame runs as (uid 1000 in the official Docker image). For a bind mount, fix it on the host with 'chown -R 1000:1000 /path/to/config'; a read-only mount does not work.
-```
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
 
-That's probably an easy enough fix, but the really disappointing change is:
-
-> The database is now the source of truth. Your existing Settings.yml/Settings.json is imported once on the first start into a SQLite database (immichframe.db) in the config directory. After that, edits to that file are ignored — change settings in the admin UI instead.
-
-Which really does not play nicely with how this module is structured. I'm going to reach out to upstream and see how committed they are to this change: https://github.com/immichFrame/ImmichFrame/discussions/708
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
