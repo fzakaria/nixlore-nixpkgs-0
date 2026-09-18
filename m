@@ -1,19 +1,15 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernix: 0.3.6 -> 0.3.7
-Date: Fri, 18 Sep 2026 14:19:24 +0000
-Message-ID: <564605.r5248810698@nixpkgs.nixlore.dev>
-In-Reply-To: <564605@nixpkgs.nixlore.dev>
-References: <564605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] python3Packages: remove explicit strictDeps
+Date: Fri, 18 Sep 2026 14:21:10 +0000
+Message-ID: <564599.c5731360216@nixpkgs.nixlore.dev>
+In-Reply-To: <564599@nixpkgs.nixlore.dev>
+References: <564599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564605#pullrequestreview-5248810698
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564599#issuecomment-5731360216
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-@NixOS/nixpkgs-merge-bot merge
-
-Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
+Noting this :eyes:
