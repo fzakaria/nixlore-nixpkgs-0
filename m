@@ -1,49 +1,37 @@
-From: "fstracke" <fstracke@users.noreply.github.com>
+From: "Fritz Stracke" <fritz.stracke@rwth-aachen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [26.05] backport hamlib_4: fix severe CVE-2026-54634
-Date: Fri, 18 Sep 2026 16:12:00 +0000
-Message-ID: <564641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add fstracke
+Date: Fri, 18 Sep 2026 16:12:01 +0000
+Message-ID: <564641.patch.477c62b35360@nixpkgs.nixlore.dev>
+In-Reply-To: <564641@nixpkgs.nixlore.dev>
+References: <564641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564641/commits/477c62b35360e208a1a48cd4f0fe6758dfc0c8f7
 X-GitHub-Login: fstracke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport changes commited to master in https://github.com/NixOS/nixpkgs/pull/528494 and https://github.com/NixOS/nixpkgs/pull/542254. These commits update hamlib_4 to the newest version, which resolves severe CVE-2026-54634.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ x Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [x] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 3629ab97a9e28d35485ae66397275c739fb91baa)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564641
-base-commit: cf9d2fb3e50fa1cd5114c47505ea9177f7ff5f49
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0f0797964509..90d0c22036bc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9420,6 +9420,13 @@
+     githubId = 2881922;
+     name = "Francis St-Amour";
+   };
++  fstracke = {
++    email = "fritz.stracke@rwth-aachen.de";
++    github = "fstracke";
++    githubId = 31512703;
++    name = "Fritz Stracke";
++    keys = [ { fingerprint = "7A9D 6DB2 0C5A AA55 7838  EEE6 B8CA 2D9A D8F0 506F"; } ];
++  };
+   ftrvxmtrx = {
+     email = "ftrvxmtrx@gmail.com";
+     github = "ftrvxmtrx";
