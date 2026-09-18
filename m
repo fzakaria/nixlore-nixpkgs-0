@@ -1,31 +1,30 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/20] python3Packages.alibabacloud-gateway-pop: remove redundant __structuredAttrs
-Date: Fri, 18 Sep 2026 16:52:58 +0000
-Message-ID: <564651.patch.7088103971c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/20] python3Packages.brei: remove redundant __structuredAttrs
+Date: Fri, 18 Sep 2026 16:52:59 +0000
+Message-ID: <564651.patch.add929451740@nixpkgs.nixlore.dev>
 In-Reply-To: <564651@nixpkgs.nixlore.dev>
 References: <564651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651/commits/7088103971c097cd02fd669678301f724eb75189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651/commits/add929451740ba7c366006dd61a477800f461b6b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/alibabacloud-gateway-pop/default.nix         | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/brei/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
-index 72bac3a485c9..42870a34514b 100644
---- a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
-+++ b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
-@@ -12,8 +12,6 @@ buildPythonPackage (finalAttrs: {
-   version = "0.1.6";
+diff --git a/pkgs/development/python-modules/brei/default.nix b/pkgs/development/python-modules/brei/default.nix
+index b725a689ffdc..733899f54d07 100644
+--- a/pkgs/development/python-modules/brei/default.nix
++++ b/pkgs/development/python-modules/brei/default.nix
+@@ -16,7 +16,6 @@ buildPythonPackage (finalAttrs: {
+   pname = "brei";
+   version = "0.2.4";
    pyproject = true;
- 
 -  __structuredAttrs = true;
--
-   src = fetchPypi {
-     pname = "alibabacloud_gateway_pop";
-     inherit (finalAttrs) version;
+ 
+   src = fetchFromGitHub {
+     owner = "entangled";
