@@ -1,54 +1,43 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.xcode: add 27
-Date: Fri, 18 Sep 2026 10:46:10 +0000
-Message-ID: <564549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.xcode: add 27
+Date: Fri, 18 Sep 2026 10:46:11 +0000
+Message-ID: <564549.patch.ed6522729797@nixpkgs.nixlore.dev>
+In-Reply-To: <564549@nixpkgs.nixlore.dev>
+References: <564549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564549/commits/ed6522729797aa3ba4aa00077728e5775df0e2ec
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-```console
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A darwin.xcode_27
-/nix/store/shrhnz2nm9hkldxq6zlh96bh713kcv4i-Xcode.app
-```
-https://github.com/user-attachments/assets/f0af27c5-4a3c-4086-a571-39412befcfde
-
-https://github.com/user-attachments/assets/17d970f1-4f57-4951-b8a0-d9fb0bb7485c
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564549
-base-commit: f5733a291af3fe49013b565d9899dd8be603640e
+ pkgs/os-specific/darwin/xcode/default.nix | 1 +
+ pkgs/top-level/darwin-packages.nix        | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/pkgs/os-specific/darwin/xcode/default.nix b/pkgs/os-specific/darwin/xcode/default.nix
+index 9eb6e413c5fb..0984b319ddbd 100644
+--- a/pkgs/os-specific/darwin/xcode/default.nix
++++ b/pkgs/os-specific/darwin/xcode/default.nix
+@@ -135,6 +135,7 @@ lib.makeExtensible (self: {
+   xcode_26_5_Apple_silicon = requireXcode "26.5_Apple_silicon" "sha256-lavdscO0z4Tyf22vV8QMooOt5yYFwnTi1oe3yA+wTdA=";
+   xcode_26_6 = requireXcode "26.6_Universal" "sha256-D2xuCXVhTLJLScQ1sxaVH8nANfgkm7/+9iYdi7/FCLI=";
+   xcode_26_6_Apple_silicon = requireXcode "26.6_Apple_silicon" "sha256-UOtZRrSPNhwCLGgpNJTPrdOrVKq+7UHnUJjlxakZmOA=";
++  xcode_27 = requireXcode "27" "sha256-k0YuMjPbP5Adnnx6KhQXGRi8kRLPpXJN+EUxpqYHwOE=";
+   xcode =
+     self."xcode_${
+       lib.replaceStrings [ "." ] [ "_" ] (
+diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
+index 6d6a5988c224..587563efc5a9 100644
+--- a/pkgs/top-level/darwin-packages.nix
++++ b/pkgs/top-level/darwin-packages.nix
+@@ -142,6 +142,7 @@ makeScopeWithSplicing' {
+         xcode_26_5_Apple_silicon
+         xcode_26_6
+         xcode_26_6_Apple_silicon
++        xcode_27
+         xcode
+         requireXcode
+         ;
