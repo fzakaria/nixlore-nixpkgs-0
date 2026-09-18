@@ -1,43 +1,17 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uv: 0.12.11 -> 0.12.16
-Date: Fri, 18 Sep 2026 01:06:51 +0000
-Message-ID: <564396.patch.8c79448794ea@nixpkgs.nixlore.dev>
-In-Reply-To: <564396@nixpkgs.nixlore.dev>
-References: <564396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Infinidream: init at 0.16.1
+Date: Fri, 18 Sep 2026 01:08:11 +0000
+Message-ID: <564296.r5243016973@nixpkgs.nixlore.dev>
+In-Reply-To: <564296@nixpkgs.nixlore.dev>
+References: <564296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564396/commits/8c79448794ea99491ae5d834a9e6806108dddf17
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564296#pullrequestreview-5243016973
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uv/uv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
-index c63cc5169faa..dee6131c7bab 100644
---- a/pkgs/by-name/uv/uv/package.nix
-+++ b/pkgs/by-name/uv/uv/package.nix
-@@ -18,17 +18,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uv";
--  version = "0.12.11";
-+  version = "0.12.16";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "astral-sh";
-     repo = "uv";
-     tag = finalAttrs.version;
--    hash = "sha256-JMlgO+3locpTzxjDURqSTh0ZUplRGlbky76rDXmPgjM=";
-+    hash = "sha256-Q0lQ8wjqM2ZcLS+s6nitzjSk6XvGPaWgAgDVts130l8=";
-   };
- 
--  cargoHash = "sha256-c4Kgtxvm0sMnnVdrs2O6w0MDTqllTuCHlyg31GnG1tY=";
-+  cargoHash = "sha256-9yqbPs2eTUO+i1r06+eT4+OgN2opVGyOABjaL+fIUzk=";
- 
-   buildInputs = [
-     rust-jemalloc-sys
+Not sure whether this meets the [requirements for inclusion](https://github.com/NixOS/nixpkgs/tree/master/pkgs#quick-start-to-adding-a-package), seems like quite a small package?
