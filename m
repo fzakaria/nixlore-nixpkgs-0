@@ -1,12 +1,12 @@
 From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] chromium,chromedriver: 153.0.8010.47 -> 153.0.8010.52
-Date: Fri, 18 Sep 2026 15:45:21 +0000
-Message-ID: <564634.patch.79463330d501@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ungoogled-chromium: 153.0.8010.47-1 -> 153.0.8010.52-1
+Date: Fri, 18 Sep 2026 15:45:22 +0000
+Message-ID: <564634.patch.cb5f6d3e3b52@nixpkgs.nixlore.dev>
 In-Reply-To: <564634@nixpkgs.nixlore.dev>
 References: <564634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564634/commits/79463330d5019ba5954e24cd368576d3549c2a11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564634/commits/cb5f6d3e3b521b733e6ff9998d98c1df74a6b381
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,29 +22,33 @@ CVE-2026-93387 CVE-2026-93373 CVE-2026-93381 CVE-2026-93379
 CVE-2026-93377 CVE-2026-93380 CVE-2026-93384 CVE-2026-93383
 CVE-2026-93376 CVE-2026-93378 CVE-2026-93385 CVE-2026-93386
 ---
- .../networking/browsers/chromium/info.json    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ .../networking/browsers/chromium/info.json    | 22 +++++++++----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/chromium/info.json b/pkgs/applications/networking/browsers/chromium/info.json
-index 3641623861a7..c0e0284d4a8c 100644
+index c0e0284d4a8c..f6f23c822bc1 100644
 --- a/pkgs/applications/networking/browsers/chromium/info.json
 +++ b/pkgs/applications/networking/browsers/chromium/info.json
-@@ -1,10 +1,10 @@
- {
-   "chromium": {
+@@ -853,7 +853,7 @@
+     }
+   },
+   "ungoogled-chromium": {
 -    "version": "153.0.8010.47",
 +    "version": "153.0.8010.52",
-     "chromedriver": {
--      "version": "153.0.8010.48",
--      "hash_darwin": "sha256-/4yv3KWuvKNAro9oeK+PFsTOrg878yS11aDYSX5S890=",
--      "hash_darwin_aarch64": "sha256-5eO1WwJ8iQrXUjHb776Z1YahR/A8aCoX7JrJXQEcIQ8="
-+      "version": "153.0.8010.53",
-+      "hash_darwin": "sha256-+g0M1BmVkU71+f+uciKOK/tD93aLiFqlEHAP7quudbY=",
-+      "hash_darwin_aarch64": "sha256-CuInj6fujnr93Vx95zC/pngr+Vg830DgrifOaO6MOgw="
-     },
      "deps": {
        "depot_tools": {
-@@ -21,8 +21,8 @@
+         "rev": "6411ed52842756261c66b6b8ece6b53ade2570f1",
+@@ -865,16 +865,16 @@
+         "hash": "sha256-qvQ13Ws2tb4i2Hdu34kBHivYPAn8w06zjLdQgK4BIJg="
+       },
+       "ungoogled-patches": {
+-        "rev": "153.0.8010.47-1",
+-        "hash": "sha256-J/IiNmqJzL35TfiGbsqrXnI8lUizCWuxzVBHgo7cG80="
++        "rev": "153.0.8010.52-1",
++        "hash": "sha256-Znc2H5KFzaLj3/pQjGJx4o8u4w/SLoIhrlElBv8jo+k="
+       },
+       "npmHash": "sha256-pF0JtwFpPC4/fodbhSJnQKkczA9WlDg4VqEAy9aDVLg="
+     },
      "DEPS": {
        "src": {
          "url": "https://chromium.googlesource.com/chromium/src.git",
@@ -55,7 +59,7 @@ index 3641623861a7..c0e0284d4a8c 100644
          "recompress": true
        },
        "src/third_party/clang-format/script": {
-@@ -617,8 +617,8 @@
+@@ -1469,8 +1469,8 @@
        },
        "src/third_party/pdfium": {
          "url": "https://pdfium.googlesource.com/pdfium.git",
@@ -66,7 +70,7 @@ index 3641623861a7..c0e0284d4a8c 100644
        },
        "src/third_party/perfetto": {
          "url": "https://chromium.googlesource.com/external/github.com/google/perfetto.git",
-@@ -672,8 +672,8 @@
+@@ -1524,8 +1524,8 @@
        },
        "src/third_party/skia": {
          "url": "https://skia.googlesource.com/skia.git",
@@ -77,7 +81,7 @@ index 3641623861a7..c0e0284d4a8c 100644
        },
        "src/third_party/smhasher/src": {
          "url": "https://chromium.googlesource.com/external/smhasher.git",
-@@ -842,8 +842,8 @@
+@@ -1694,8 +1694,8 @@
        },
        "src/v8": {
          "url": "https://chromium.googlesource.com/v8/v8.git",
