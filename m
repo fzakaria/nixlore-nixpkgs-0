@@ -1,32 +1,30 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-roborock: fix license
-Date: Fri, 18 Sep 2026 13:18:00 +0000
-Message-ID: <564591.patch.8cb7947a674f@nixpkgs.nixlore.dev>
-In-Reply-To: <564591@nixpkgs.nixlore.dev>
-References: <564591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tclPackages.expect{,_5}: fix unpatched shebangs for bash scripts
+Date: Fri, 18 Sep 2026 13:19:21 +0000
+Message-ID: <564577.r5248210530@nixpkgs.nixlore.dev>
+In-Reply-To: <564577@nixpkgs.nixlore.dev>
+References: <564577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564591/commits/8cb7947a674ff69c129a1c941b217a0e45a98270
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564577#pullrequestreview-5248210530
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/development/python-modules/python-roborock/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 27eecba9eeee..26fb2800402a 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -86,7 +86,7 @@ buildPythonPackage (finalAttrs: {
-     description = "Python library & console tool for controlling Roborock vacuum";
-     homepage = "https://github.com/Python-roborock/python-roborock";
-     changelog = "https://github.com/Python-roborock/python-roborock/blob/${finalAttrs.src.tag}/CHANGELOG.md";
--    license = lib.licenses.gpl3Only;
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ fab ];
-     mainProgram = "roborock";
-   };
+Hmm, this is something I should really go fix upstream.
+
+All of those references are because of [an outdated pattern that can be replaced by `#!/usr/bin/env tclsh`](https://wiki.tcl-lang.org/page/exec+magic)
+
+```sh
+#!/bin/sh
+# -*- tcl -*-
+# The next line is executed by /bin/sh, but not tcl \
+exec tclsh "$0" ${1+"$@"}
+```
+
+Let's merge this PR for now. LGTM
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>
