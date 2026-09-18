@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "mcmah309" <mcmah309@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Policycoreutils: policycoreutils: toctou race condition in fixfiles allows arbitrary selinux label manipulation
-Date: Fri, 18 Sep 2026 04:13:26 +0000
-Message-ID: <551117.closed.1789704806@nixpkgs.nixlore.dev>
-In-Reply-To: <551117@nixpkgs.nixlore.dev>
-References: <551117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containeryard: 0.3.12 -> 0.3.13
+Date: Fri, 18 Sep 2026 12:10:50 +0000
+Message-ID: <551298.c5729787825@nixpkgs.nixlore.dev>
+In-Reply-To: <551298@nixpkgs.nixlore.dev>
+References: <551298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/551117
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/551298#issuecomment-5729787825
+X-GitHub-Login: mcmah309
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge
