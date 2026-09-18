@@ -1,42 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tpnote: 1.27.0 -> 1.27.1
-Date: Fri, 18 Sep 2026 23:11:09 +0000
-Message-ID: <564746.patch.8a40eb4b94f6@nixpkgs.nixlore.dev>
-In-Reply-To: <564746@nixpkgs.nixlore.dev>
-References: <564746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] chromium,chromedriver: 153.0.8010.47 -> 153.0.8010.52
+Date: Fri, 18 Sep 2026 23:19:13 +0000
+Message-ID: <564694.r5253418246@nixpkgs.nixlore.dev>
+In-Reply-To: <564694@nixpkgs.nixlore.dev>
+References: <564694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564746/commits/8a40eb4b94f663141166214e74f323f24e76af3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564694#pullrequestreview-5253418246
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tp/tpnote/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/tp/tpnote/package.nix b/pkgs/by-name/tp/tpnote/package.nix
-index 16c95a8b4f3c..252d27c74980 100644
---- a/pkgs/by-name/tp/tpnote/package.nix
-+++ b/pkgs/by-name/tp/tpnote/package.nix
-@@ -13,16 +13,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tpnote";
--  version = "1.27.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "getreu";
-     repo = "tp-note";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-nef0Gk54UCCT8g/q1Xog+JU26vrBA3MBBSz1sXRDIFE=";
-+    hash = "sha256-SfgsD/vvSPTRZQx7ZEJ5qOvCE+BUsplaZUhYidg+DvA=";
-   };
- 
--  cargoHash = "sha256-dv3Y7MP9xWoruY7nO6E4d2eE/zz9yMiRegW+QJ7Lqf4=";
-+  cargoHash = "sha256-SVWp0BHAfR9KRrk3tBzt0XeybXPDu89E1nQ9io+RWIg=";
- 
-   nativeBuildInputs = [
-     cmake
+~~~shellSession
+$ nix-build -A stable -A ungoogled nixos/tests/chromium.nix
+/nix/store/jiy30bd5dvhi5zick164i0qbi4qckkx3-vm-test-run-chromium-stable
+/nix/store/gc5v29ds1ihs9nf1dxn31r2pcghx3j4l-vm-test-run-chromium-ungoogled
+~~~
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564694`
+Commit: `76a10e1391c3cbc6ee6f70d43c2a92599fd0c6e1`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 25 packages built:
+
+- authentik
+- aws-azure-login
+- chromedriver
+- chromium
+- decktape
+- flaresolverr
+- google-lighthouse
+- gotenberg
+- grafana-kiosk
+- html2pdf
+- mermaid-cli
+- mermaid-filter
+- percollate
+- puppeteer-cli
+- repath-studio
+- selendroid
+- selenium-server-standalone
+- sharedown
+- single-file-cli
+- sitespeed-io
+- undetected-chromedriver
+- ungoogled-chromium
+- vhs
+- vscode-extensions.yzane.markdown-pdf
+- wayback
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
