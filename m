@@ -1,15 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] foomatic-db: update / foomatic-db*: strictDeps
-Date: Fri, 18 Sep 2026 04:23:12 +0000
-Message-ID: <552653.merged.1789705392@nixpkgs.nixlore.dev>
-In-Reply-To: <552653@nixpkgs.nixlore.dev>
-References: <552653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langchain-anthropic: 1.5.2 -> 1.5.6
+Date: Fri, 18 Sep 2026 17:55:59 +0000
+Message-ID: <552613.closed.1789754159@nixpkgs.nixlore.dev>
+In-Reply-To: <552613@nixpkgs.nixlore.dev>
+References: <552613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552653
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552613
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8e6446fd15a0d146577edbc7a48e39ff1446fd7.
+Closed without merging.
