@@ -1,24 +1,40 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] python3Packages.libretranslate: 1.9.5 -> 1.9.6
-Date: Fri, 18 Sep 2026 06:54:30 +0000
-Message-ID: <564461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.libretranslate: 1.9.5 -> 1.9.6
+Date: Fri, 18 Sep 2026 06:54:31 +0000
+Message-ID: <564461.patch.375555df8da3@nixpkgs.nixlore.dev>
+In-Reply-To: <564461@nixpkgs.nixlore.dev>
+References: <564461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564461/commits/375555df8da3a1132e3a06431bea5047875625e0
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #524683.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b2d144bcf391087536154abc67a922028569bb18)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564461
-base-commit: d70770bf2bb127575259c045b731ad221465cb2b
+ pkgs/development/python-modules/libretranslate/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/libretranslate/default.nix b/pkgs/development/python-modules/libretranslate/default.nix
+index 7a5561effa66..b3ababe0bd61 100644
+--- a/pkgs/development/python-modules/libretranslate/default.nix
++++ b/pkgs/development/python-modules/libretranslate/default.nix
+@@ -39,14 +39,14 @@ let
+ in
+ buildPythonPackage (finalAttrs: {
+   pname = "libretranslate";
+-  version = "1.9.5";
++  version = "1.9.6";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "LibreTranslate";
+     repo = "LibreTranslate";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-VcMo1GX+ituQOW8Dpt0ABJG5fsJbFuxAPmi59Byg5ww=";
++    hash = "sha256-AIjbwx2WoynN/ExGNQ2fhHxjEM/2LIvgydaA7ylU0D8=";
+   };
+ 
+   build-system = [
