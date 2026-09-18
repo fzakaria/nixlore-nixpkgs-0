@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Unbound: 1.26.0 -> 1.26.1
-Date: Fri, 18 Sep 2026 22:18:30 +0000
-Message-ID: <564725.closed.1789769910@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2026 22:18:32 +0000
+Message-ID: <564725.reopened.1789769912@nixpkgs.nixlore.dev>
 In-Reply-To: <564725@nixpkgs.nixlore.dev>
 References: <564725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
