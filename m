@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csol: init at 1.6.0
-Date: Fri, 18 Sep 2026 07:40:02 +0000
-Message-ID: <526134.merged.1789717202@nixpkgs.nixlore.dev>
-In-Reply-To: <526134@nixpkgs.nixlore.dev>
-References: <526134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ONLYOFFICE DesktopEditors: updates
+Date: Fri, 18 Sep 2026 14:42:37 +0000
+Message-ID: <526315.c5731642358@nixpkgs.nixlore.dev>
+In-Reply-To: <526315@nixpkgs.nixlore.dev>
+References: <526315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526134
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/526315#issuecomment-5731642358
+X-GitHub-Login: emmanuelrosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f487d2561bb5ec79f91faf791846cb29186f2c9b.
+I saved a copy of the package in this PR at https://github.com/emmanuelrosa/onlyoffice4nixos
+
+ONLYOFFICE DesktopEditors can be installed from there. Bring your own fonts.
+
+Signing out...
