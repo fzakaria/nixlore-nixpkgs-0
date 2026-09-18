@@ -1,27 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "tgarea" <tgarea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xmlstarlet: 1.6.1 -> 1.7.0
-Date: Fri, 18 Sep 2026 13:59:51 +0000
-Message-ID: <564063.rc4047393306@nixpkgs.nixlore.dev>
-In-Reply-To: <564063.rc4047023709@nixpkgs.nixlore.dev>
-References: <564063@nixpkgs.nixlore.dev> <564063.rc4047023709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libation: 14.2.0 -> 14.2.2
+Date: Fri, 18 Sep 2026 14:05:58 +0000
+Message-ID: <564071.c5731150843@nixpkgs.nixlore.dev>
+In-Reply-To: <564071@nixpkgs.nixlore.dev>
+References: <564071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564063#discussion_r4047393306
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564071#issuecomment-5731150843
+X-GitHub-Login: tgarea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xm/xmlstarlet/package.nix b/pkgs/by-name/xm/xmlstarlet/package.nix
-> @@ -1,44 +1,34 @@
-> [...]
-> -    url = "mirror://sourceforge/xmlstar/xmlstarlet-${finalAttrs.version}.tar.gz";
-> -    sha256 = "1jp737nvfcf6wyb54fla868yrr39kcbijijmjpyk4lrpyg23in0m";
-> +  src = fetchFromGitHub {
-> +    owner = "xmlstarlet";
-> +    repo = "xmlstarlet";
-> +    tag = "${finalAttrs.version}";
-> +    hash = "sha256-dnuDDr14ACB16r1/N9g71RxPaVjHbikjDef3OLqzMZQ=";
->    };
+As someone that's new to this, what happens next? In nixpkgs/CONTRIBUTING.md it reads:
 
-btw, how did you locate this new upstream repo? Is there any link from there original homepage to the new one for example?
+How to merge pull requests yourself
+
+You can invoke the nixpkgs-merge-bot by commenting @NixOS/nixpkgs-merge-bot merge. The bot will verify the following conditions, refusing to merge otherwise:
+
+    the PR author should be @r-ryantm or a Nixpkgs committer;
+    the invoker should be among the package maintainers on the targeted branch;
+    the package should reside in pkgs/by-name.
+
+
+I see that one of the criteria has been met (the package should reside in pkgs/by-name). However, is it true that just a random contributor like myself can merge it? Or does a nixpkgs comitter have to come by and merge the package?
