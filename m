@@ -1,45 +1,63 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "andreszb" <andreszb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.12.11 -> 0.12.16
-Date: Fri, 18 Sep 2026 01:32:17 +0000
-Message-ID: <564396.c5723662643@nixpkgs.nixlore.dev>
-In-Reply-To: <564396@nixpkgs.nixlore.dev>
-References: <564396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/dynacat: init module
+Date: Fri, 18 Sep 2026 01:32:35 +0000
+Message-ID: <564403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564396#issuecomment-5723662643
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564403
+X-GitHub-Login: andreszb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Adds `services.dynacat`. I packaged Dynacat in #562771 and this is the follow-up PR with the matching NixOS module.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+Since [Dynacat](https://github.com/Panonim/dynacat) is a fork of [Glance](https://github.com/glanceapp/glance), this module is heavily based on the existing [glance.nix](https://github.com/NixOS/nixpkgs/blob/9e597d73df3d79c9936c4824c99ca1031b17382d/nixos/modules/services/web-apps/glance.nix). A new module is needed rather than reusing Glance's because:
+- Some settings differ such as assets-path, cache-dir, db-path and allow-editing which don't exist in Glance.
+- Users may want to run both dashboards.
+- Dynacat resolves its OIDC endpoints at startup and won't start at all if the issuer is unreachable, so the unit orders on `network-online.target` rather than following Glance n`etwork.target`.
+- The config schemas match today but may diverge in the future.
 
-Command: `nixpkgs-review pr 564396 -p uv -p uv.tests`
-Commit: [`8c79448794ea99491ae5d834a9e6806108dddf17`](https://github.com/NixOS/nixpkgs/commit/8c79448794ea99491ae5d834a9e6806108dddf17) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8c79448794ea99491ae5d834a9e6806108dddf17..pull/564396/head))
-Merge: [`94f37a768aaee853ab5cc0c8cab3e8a618eb48a2`](https://github.com/NixOS/nixpkgs/commit/94f37a768aaee853ab5cc0c8cab3e8a618eb48a2)
+Here's a diff of glance.nix vs dynacat.nix: [https://www.diffchecker.com/jwQtNXQc/](https://www.diffchecker.com/jwQtNXQc/)
 
-Triggered by @Prince213 (25235514)
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/35294041128/attempts/1
+It is important to note that Dynacat's default config is to `allow-editing` set to True but this module changed that to False. The NixOS config is regenerated on every start, meaning editor changes don't survive a restart anyways and if the user has not configured an `auth` section anyone who can reach the port could rewrite the config. Enabling editing requires an explicit flip to True to acknowledge their edits would be lost after restart. There's precedent on other modules such as home assistant.
+
+Added a test that covers a defaults-only start, secret substitution, and the editor being off by default and on when enabled.
+
+**Assisted-by: Claude Code (Claude Opus 5)**
+
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [X] [NixOS tests] in [nixos/tests].
+  - [X] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [X] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [X] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [X] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 2 packages built:
-
-- uv
-- uv.tests.uv-python
-
----
-### `aarch64-linux`
-:white_check_mark: 2 packages built:
-
-- uv
-- uv.tests.uv-python
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 2 packages built:
-
-- uv
-- uv.tests.uv-python
+GitHub: https://github.com/NixOS/nixpkgs/pull/564403
+base-commit: 3b82936be60d97b515ae617fe513c692de786ae1
