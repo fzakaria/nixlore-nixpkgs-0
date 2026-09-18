@@ -1,46 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zensical: 0.0.61 -> 0.0.62
-Date: Fri, 18 Sep 2026 09:21:10 +0000
-Message-ID: <564499.patch.aa684ef04a81@nixpkgs.nixlore.dev>
-In-Reply-To: <564499@nixpkgs.nixlore.dev>
-References: <564499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpak: 2.12.7 -> 2.13.3
+Date: Fri, 18 Sep 2026 09:23:51 +0000
+Message-ID: <564492.c5727993402@nixpkgs.nixlore.dev>
+In-Reply-To: <564492@nixpkgs.nixlore.dev>
+References: <564492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564499/commits/aa684ef04a81d8a8288f09e3e9fb6a53d5963032
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564492#issuecomment-5727993402
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zensical/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@rachalaraj wants to merge this PR.
 
-diff --git a/pkgs/by-name/ze/zensical/package.nix b/pkgs/by-name/ze/zensical/package.nix
-index 67f9f2e84739..65c85c96aa7c 100644
---- a/pkgs/by-name/ze/zensical/package.nix
-+++ b/pkgs/by-name/ze/zensical/package.nix
-@@ -8,7 +8,7 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "zensical";
--  version = "0.0.61";
-+  version = "0.0.62";
-   pyproject = true;
- 
-   # We fetch from PyPi, because GitHub repo does not contain all sources.
-@@ -16,12 +16,12 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   # We could combine sources, but then nix-update won't work.
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-TDw/WhFdqh47NI09qwmryKZ+zEMpxdHZgDJeEYfZ410=";
-+    hash = "sha256-JEkTXqwWHrBTvxE435lLGHlOerQg9zlBplumbkOzdhM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-gT7ITTfU2HSWnIZu4aH8DE0Z0HL4mApJT23oEc6XaCE=";
-+    hash = "sha256-Ic8dAm55ib4X3fJ0ckOwp1fchpq2t1gN0DRVnrSiXUg=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rachalaraj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rachalaraj is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
