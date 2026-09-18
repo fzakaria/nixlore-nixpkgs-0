@@ -1,17 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tzdata: fix unpatched shebang
-Date: Fri, 18 Sep 2026 00:14:34 +0000
-Message-ID: <564219.c5723019847@nixpkgs.nixlore.dev>
-In-Reply-To: <564219@nixpkgs.nixlore.dev>
-References: <564219@nixpkgs.nixlore.dev>
+Subject: Re: Binary cache server seemingly blocks proxy which speeds up connection for certain countries
+Date: Fri, 18 Sep 2026 00:19:35 +0000
+Message-ID: <564288.c5723063968@nixpkgs.nixlore.dev>
+In-Reply-To: <564288@nixpkgs.nixlore.dev>
+References: <564288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564219#issuecomment-5723019847
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564288#issuecomment-5723063968
+X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should probably check these:
+> When you say "blocks proxies", what symptoms do you get? A 403 response? No connection? Connection reset? The full Nix command output will be helpful for diagnosis.
 
-https://github.com/user-attachments/assets/6775509e-576a-494a-85c8-909ec1a968a9
+Cc @veothat Can you provide more infomation? (also BTW do you have any ways for us to contact you?)
