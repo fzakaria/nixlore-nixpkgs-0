@@ -1,17 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gogup: 1.3.0 -> 1.7.1
-Date: Wed, 16 Sep 2026 11:31:32 +0000
-Message-ID: <536481.r5222048767@nixpkgs.nixlore.dev>
-In-Reply-To: <536481@nixpkgs.nixlore.dev>
-References: <536481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.langsmith: 0.8.18 -> 0.9.3
+Date: Fri, 18 Sep 2026 17:56:45 +0000
+Message-ID: <536402.c5734055258@nixpkgs.nixlore.dev>
+In-Reply-To: <536402@nixpkgs.nixlore.dev>
+References: <536402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536481#pullrequestreview-5222048767
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/536402#issuecomment-5734055258
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+stale
