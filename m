@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ansible-doctor: 8.4.1 -> 8.4.2
-Date: Fri, 18 Sep 2026 05:25:30 +0000
-Message-ID: <564443.patch.e33ec6e46365@nixpkgs.nixlore.dev>
-In-Reply-To: <564443@nixpkgs.nixlore.dev>
-References: <564443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: import upstream patch in the hope to fix unpacking flakyness
+Date: Fri, 18 Sep 2026 05:29:08 +0000
+Message-ID: <564332.rc4044063382@nixpkgs.nixlore.dev>
+In-Reply-To: <564332.rc4043372166@nixpkgs.nixlore.dev>
+References: <564332@nixpkgs.nixlore.dev> <564332.rc4043372166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564443/commits/e33ec6e463650bba333728adffce4bb20ca1237e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564332#discussion_r4044063382
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/ansible-doctor/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/libreoffice/default.nix b/pkgs/applications/office/libreoffice/default.nix
+> @@ -429,6 +429,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      })
+>  
+>      ./fix-unpack-collabora.patch
+> +  ]
+> +  ++ lib.optionals (lib.versionAtLeast version "26.8" && lib.versionAtLeast "26.8.999" version) [
 
-diff --git a/pkgs/by-name/an/ansible-doctor/package.nix b/pkgs/by-name/an/ansible-doctor/package.nix
-index b665969195a3..5cabc4d99b6d 100644
---- a/pkgs/by-name/an/ansible-doctor/package.nix
-+++ b/pkgs/by-name/an/ansible-doctor/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "ansible-doctor";
--  version = "8.4.1";
-+  version = "8.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "thegeeklab";
-     repo = "ansible-doctor";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-q9KYsZnfCNyHWnu7hSn/6FUza+CWb/7X8HhqDatjtr4=";
-+    hash = "sha256-4+WsSfXfTo+46liUpIX8AbB1rGdP2BY+zThhutpIw3w=";
-   };
- 
-   build-system = with python3Packages; [
+I expect to lower 999 to the real version where it is included, I am just not sure what it will be. You are right about older, it will be cleaner to put there the exact version where the patch no longer applies (force-pushed).
