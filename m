@@ -1,15 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] COSMIC stable 1.8.0
-Date: Fri, 18 Sep 2026 21:46:12 +0000
-Message-ID: <562003.c5736566576@nixpkgs.nixlore.dev>
-In-Reply-To: <562003@nixpkgs.nixlore.dev>
-References: <562003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxModules.njs: 1.0.0 -> 1.0.1
+Date: Fri, 18 Sep 2026 21:47:27 +0000
+Message-ID: <561594.merged.1789768047@nixpkgs.nixlore.dev>
+In-Reply-To: <561594@nixpkgs.nixlore.dev>
+References: <561594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562003#issuecomment-5736566576
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561594
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that's a fair stance. But is that relevant enough to also have that in our changelog?
+Merged into master as 9edc34dc4658d9f982f63ec88bcc62ba5a695970.
