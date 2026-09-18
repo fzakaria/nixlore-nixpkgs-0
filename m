@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "alberand" <alberand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] masterpdfeditor: 5.9.98 -> 5.9.99
-Date: Thu, 17 Sep 2026 07:04:03 +0000
-Message-ID: <556131.c5710412910@nixpkgs.nixlore.dev>
-In-Reply-To: <556131@nixpkgs.nixlore.dev>
-References: <556131@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfstests: 2026.07.21 -> 2026.09.02
+Date: Fri, 18 Sep 2026 09:46:12 +0000
+Message-ID: <556351.r5246462904@nixpkgs.nixlore.dev>
+In-Reply-To: <556351@nixpkgs.nixlore.dev>
+References: <556351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556131#issuecomment-5710412910
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556351#pullrequestreview-5246462904
+X-GitHub-Login: alberand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564124
+Approved.
+
+Reviewed-by: alberand <alberand@users.noreply.github.com>
