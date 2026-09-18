@@ -1,30 +1,31 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/20] vapor: remove redundant __structuredAttrs
-Date: Fri, 18 Sep 2026 16:52:57 +0000
-Message-ID: <564651.patch.cbfa4ef94220@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/20] python3Packages.alibabacloud-gateway-pop: remove redundant __structuredAttrs
+Date: Fri, 18 Sep 2026 16:52:58 +0000
+Message-ID: <564651.patch.7088103971c0@nixpkgs.nixlore.dev>
 In-Reply-To: <564651@nixpkgs.nixlore.dev>
 References: <564651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651/commits/cbfa4ef942207b93d2516b64be5d12fe9e225b92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651/commits/7088103971c097cd02fd669678301f724eb75189
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/va/vapor/package.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../python-modules/alibabacloud-gateway-pop/default.nix         | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/by-name/va/vapor/package.nix b/pkgs/by-name/va/vapor/package.nix
-index 76b9f3e30134..e6d7a7de79dc 100644
---- a/pkgs/by-name/va/vapor/package.nix
-+++ b/pkgs/by-name/va/vapor/package.nix
-@@ -12,7 +12,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-   pname = "vapor";
-   version = "0.1.0";
+diff --git a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
+index 72bac3a485c9..42870a34514b 100644
+--- a/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
++++ b/pkgs/development/python-modules/alibabacloud-gateway-pop/default.nix
+@@ -12,8 +12,6 @@ buildPythonPackage (finalAttrs: {
+   version = "0.1.6";
    pyproject = true;
--  __structuredAttrs = true;
  
-   src = fetchFromGitHub {
-     owner = "Kalkaro";
+-  __structuredAttrs = true;
+-
+   src = fetchPypi {
+     pname = "alibabacloud_gateway_pop";
+     inherit (finalAttrs) version;
