@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "con-f-use" <con-f-use@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] myx: 0.4.0 -> 0.5.0
-Date: Fri, 18 Sep 2026 20:46:43 +0000
-Message-ID: <564703.r5252462393@nixpkgs.nixlore.dev>
-In-Reply-To: <564703@nixpkgs.nixlore.dev>
-References: <564703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] treewide: disable bulk updates for python monorepos
+Date: Fri, 18 Sep 2026 20:47:00 +0000
+Message-ID: <564691.c5735981905@nixpkgs.nixlore.dev>
+In-Reply-To: <564691@nixpkgs.nixlore.dev>
+References: <564691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564703#pullrequestreview-5252462393
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564691#issuecomment-5735981905
+X-GitHub-Login: con-f-use
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Looks good for `devpi-*`.
