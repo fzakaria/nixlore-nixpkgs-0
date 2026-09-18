@@ -1,49 +1,76 @@
-From: "VZstless" <VZstless@users.noreply.github.com>
+From: "VZstless" <i@vzstless.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] codechecker: 6.28.0 -> 6.29.1
-Date: Fri, 18 Sep 2026 11:06:22 +0000
-Message-ID: <564553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] codechecker: 6.28.0 -> 6.29.1
+Date: Fri, 18 Sep 2026 11:06:23 +0000
+Message-ID: <564553.patch.2442f0426226@nixpkgs.nixlore.dev>
+In-Reply-To: <564553@nixpkgs.nixlore.dev>
+References: <564553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564553/commits/2442f042622670a55c341c47510d4cab0abc7740
 X-GitHub-Login: VZstless
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-dependencies are re-configured according to the latest build log on my machine.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564553
-base-commit: 99b76fd9b396189197d2ecce519ab6d7cd522ab5
+ pkgs/by-name/co/codechecker/package.nix | 26 +++++++++++++------------
+ 1 file changed, 14 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/by-name/co/codechecker/package.nix b/pkgs/by-name/co/codechecker/package.nix
+index 371c6b048095..127512136155 100644
+--- a/pkgs/by-name/co/codechecker/package.nix
++++ b/pkgs/by-name/co/codechecker/package.nix
+@@ -16,7 +16,7 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "codechecker";
+-  version = "6.28.0";
++  version = "6.29.1";
+   pyproject = true;
+ 
+   strictDeps = true;
+@@ -24,7 +24,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-wxV+/hzsk7RrzWTXNz5HyweYdFFI1upNS508QRPCefo=";
++    hash = "sha256-0D8eO+UumjZXh/t00IUcBLtUUwXJINbFaUG+svkOScQ=";
+   };
+ 
+   build-system = with python3Packages; [
+@@ -32,23 +32,25 @@ python3Packages.buildPythonApplication rec {
+   ];
+ 
+   dependencies = with python3Packages; [
+-    alembic
+-    argcomplete
+-    authlib
+-    distutils # required in python312 to call subcommands (see https://github.com/Ericsson/codechecker/issues/4350)
+     lxml
++    thrift
++    sqlalchemy
++    prettytable
+     multiprocess
+-    portalocker
++    gitpython
++    types-pyyaml
++    alembic
+     psutil
++    requests
++    types-setuptools
+     semver
+-    sqlalchemy
+-    thrift
+-    gitpython
+     pyyaml
+-    requests
+-    types-pyyaml
+     sarif-tools
++    argcomplete
+     types-psutil
++    types-lxml
++    authlib
++    portalocker
+   ];
+ 
+   pythonRelaxDeps = true;
