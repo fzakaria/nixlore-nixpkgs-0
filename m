@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.torchrl: drop broken tests
-Date: Fri, 18 Sep 2026 07:03:41 +0000
-Message-ID: <564355.merged.1789715021@nixpkgs.nixlore.dev>
-In-Reply-To: <564355@nixpkgs.nixlore.dev>
-References: <564355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uv: 0.12.11 -> 0.12.16
+Date: Fri, 18 Sep 2026 07:04:38 +0000
+Message-ID: <564396.merged.1789715078@nixpkgs.nixlore.dev>
+In-Reply-To: <564396@nixpkgs.nixlore.dev>
+References: <564396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564396
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae3c85859f8ad081dcc89e2f344192c1ec37e2b8.
+Merged into master as 3ac4e0c61d346217e280f75f7502b16a2e9ee2f0.
