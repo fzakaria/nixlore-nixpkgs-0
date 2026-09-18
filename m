@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tclPackages.expect{,_5}: fix unpatched shebangs for bash scripts
-Date: Fri, 18 Sep 2026 13:36:22 +0000
-Message-ID: <564577.merged.1789738582@nixpkgs.nixlore.dev>
-In-Reply-To: <564577@nixpkgs.nixlore.dev>
-References: <564577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.9.0 -> 1.9.1
+Date: Fri, 18 Sep 2026 13:38:39 +0000
+Message-ID: <564562.merged.1789738719@nixpkgs.nixlore.dev>
+In-Reply-To: <564562@nixpkgs.nixlore.dev>
+References: <564562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564577
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564562
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4d1bee9f38a507d30108d59441b1e16df6d25ed5.
+Merged into release-26.05 as bef5bf0362c46905fa5761fd92b9205ea0c3ba22.
