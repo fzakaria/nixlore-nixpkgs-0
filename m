@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deezer-desktop: 7.1.320 -> 7.1.330
-Date: Fri, 18 Sep 2026 10:32:23 +0000
-Message-ID: <564541.patch.147d41bc81a5@nixpkgs.nixlore.dev>
-In-Reply-To: <564541@nixpkgs.nixlore.dev>
-References: <564541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pgschema: 1.12.5 -> 1.13.0
+Date: Fri, 18 Sep 2026 10:33:01 +0000
+Message-ID: <564358.c5728765390@nixpkgs.nixlore.dev>
+In-Reply-To: <564358@nixpkgs.nixlore.dev>
+References: <564358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564541/commits/147d41bc81a584575bd4a1aeb7b415daa9d2efc5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564358#issuecomment-5728765390
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 728ecd4b4bd29e31ce65307eee06ed1e5c8a4b6f)
----
- pkgs/by-name/de/deezer-desktop/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@bengsparks wants to merge this PR.
 
-diff --git a/pkgs/by-name/de/deezer-desktop/package.nix b/pkgs/by-name/de/deezer-desktop/package.nix
-index 1f12e1b5720b..64bf5807fa14 100644
---- a/pkgs/by-name/de/deezer-desktop/package.nix
-+++ b/pkgs/by-name/de/deezer-desktop/package.nix
-@@ -8,15 +8,15 @@
- }:
- 
- let
--  version = "7.1.320";
-+  version = "7.1.330";
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-x64.tar.xz";
--      hash = "sha256-qCi7Yi2phMtN4IWo8eR0SFIe90TpOk2jqJKj3URSeNQ=";
-+      hash = "sha256-DZ5BjNJYS0Ke7Cgc0xCjojbUWpMfOR5lKOMyN4gOhIA=";
-     };
-     aarch64-linux = fetchurl {
-       url = "https://github.com/aunetx/deezer-linux/releases/download/v${version}/deezer-desktop-${version}-arm64.tar.xz";
--      hash = "sha256-xgpdmrM3+v9o0sKyYv09MxdD6xoTNff3hPgD+loyhNE=";
-+      hash = "sha256-oKDwECjatV/dT/cnGN6Sk6RTIVDiKI8R0AAYmRvVlmo=";
-     };
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: bengsparks is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: bengsparks is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
