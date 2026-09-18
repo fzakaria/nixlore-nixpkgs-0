@@ -1,17 +1,23 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "enzuru" <enzuru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wiim: 0.1.7 -> 0.1.8
-Date: Fri, 18 Sep 2026 16:12:30 +0000
-Message-ID: <564382.r5249993758@nixpkgs.nixlore.dev>
-In-Reply-To: <564382@nixpkgs.nixlore.dev>
-References: <564382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnome-mahjongg: 49.1.1 -> 51.0
+Date: Fri, 18 Sep 2026 16:15:34 +0000
+Message-ID: <564416.c5732830331@nixpkgs.nixlore.dev>
+In-Reply-To: <564416@nixpkgs.nixlore.dev>
+References: <564416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564382#pullrequestreview-5249993758
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564416#issuecomment-5732830331
+X-GitHub-Login: enzuru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@thunze I apologize, I misremembered this part from my last reading:
 
-Reviewed-by: JamieMagee <JamieMagee@users.noreply.github.com>
+> In the case of LLM‐based AI tooling used for commits, this must be in the form of an Assisted-by: Git commit trailer, including at least the tool name and the primary model name and version used for the contribution. A Co-authored-by: trailer does not satisfy this policy.
+
+I believe I have rectified the issue now with:
+
+> Assisted-by: Claude Code (model: Claude Opus 5, claude-opus-5)
+
+I would like to confirm again that I've tested building and using the application locally.
