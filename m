@@ -1,30 +1,19 @@
-From: "maevii" <maevii@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/{k3s,rke2}: avoid IFD when generating auto-deploy chart manifests
-Date: Fri, 18 Sep 2026 13:31:35 +0000
-Message-ID: <561842.rc4047168464@nixpkgs.nixlore.dev>
-In-Reply-To: <561842.patch.011c1bdb102b@nixpkgs.nixlore.dev>
-References: <561842@nixpkgs.nixlore.dev> <561842.patch.011c1bdb102b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slang-server: 0.2.10 -> 0.3.0
+Date: Fri, 18 Sep 2026 13:33:15 +0000
+Message-ID: <561788.c5730742896@nixpkgs.nixlore.dev>
+In-Reply-To: <561788@nixpkgs.nixlore.dev>
+References: <561788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561842#discussion_r4047168464
-X-GitHub-Login: maevii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561788#issuecomment-5730742896
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/rancher/default.nix b/nixos/modules/services/cluster/rancher/default.nix
-> @@ -162,15 +154,33 @@ let
-> [...]
-> +            extraFiles = map (
-> +              x:
-> +              if builtins.isAttrs x then
-> +                pkgs.writers.writeJSON "auto-deploy-chart-${name}-extra" x
-> +              else
-> +                mkExtraDeployManifest x
-> +            ) value.extraDeploy;
-> +            allFiles = [ crFile ] ++ extraFiles;
+> > Also I wasn’t sure if I could assign myself as maintainer to packages with a large number of dependents
+> 
+> Generally we invite anyone to contribute and assume responsibility. Skimming through the eval results this seems to primarily affect the c#/dotnet ecosystem, and the same upstream is trusted by Arch, so I don't see much of an issue.
 
-```suggestion
-            allFiles = [ crFile ] ++ map mkExtraDeployManifest value.extraDeploy;
-```
-`mkExtraDeployManifest` already handles the `isAttrs` case, I'd also collapse it into the `allFiles` declaration for readability
+Doesn’t arch have minimal oversight of packages though?
