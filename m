@@ -1,29 +1,15 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
-Date: Fri, 18 Sep 2026 07:03:22 +0000
-Message-ID: <563730.rc4044545645@nixpkgs.nixlore.dev>
-In-Reply-To: <563730.patch.feaaaaedcf3f@nixpkgs.nixlore.dev>
-References: <563730@nixpkgs.nixlore.dev> <563730.patch.feaaaaedcf3f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nodejs_26: 26.8.2 -> 26.9.0
+Date: Fri, 18 Sep 2026 07:03:48 +0000
+Message-ID: <563999.c5726440450@nixpkgs.nixlore.dev>
+In-Reply-To: <563999@nixpkgs.nixlore.dev>
+References: <563999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#discussion_r4044545645
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563999#issuecomment-5726440450
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rh/rhine/package.nix b/pkgs/by-name/rh/rhine/package.nix
-> @@ -0,0 +1,88 @@
-> [...]
-> +  inherit (lib.trivial)
-> +    boolToString
-> +    ;
-> +  zig = zig_0_16;
-> +in
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "rhine";
-> +  version = "0.3.0";
-
-Rhine tagged `0.4.0` a few days ago:
-
-https://codeberg.org/Sivecano/rhine/releases/tag/0.4.0
+I reverted this one until there's a fix.
