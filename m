@@ -1,48 +1,51 @@
-From: "SchweGELBin" <schwegelbin@gmail.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 26.08 -> 26.09
-Date: Fri, 18 Sep 2026 16:30:46 +0000
-Message-ID: <564644.patch.71fe4ee3e3d8@nixpkgs.nixlore.dev>
-In-Reply-To: <564644@nixpkgs.nixlore.dev>
-References: <564644@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/52] treewide: remove explicit strictDeps from buildPython* packages
+Date: Fri, 18 Sep 2026 16:32:06 +0000
+Message-ID: <564645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564644/commits/71fe4ee3e3d863e9a7ddaae583a26655aaadefeb
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564645
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3dbabc1f68738537ea2ea0efb6efb9f2d163e9cc)
----
- pkgs/by-name/ma/mautrix-whatsapp/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Followup to https://github.com/NixOS/nixpkgs/pull/564599 , but now the rest of the tree (mostly: https://github.com/NixOS/nixpkgs/pull/564567).
 
-diff --git a/pkgs/by-name/ma/mautrix-whatsapp/package.nix b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-index 70804bb29811..3ec20994c647 100644
---- a/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-+++ b/pkgs/by-name/ma/mautrix-whatsapp/package.nix
-@@ -14,20 +14,20 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "26.08";
--  tag = "v0.2608.0";
-+  version = "26.09";
-+  tag = "v0.2609.0";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "whatsapp";
-     inherit tag;
--    hash = "sha256-gB+XIS8b1W9wOcKnSlLgctjaD1mBvkNrS3ak9Xq39wg=";
-+    hash = "sha256-u+Ck8ckCbFu+Q7pVM7T05InqDq7NknqYOAb0wis93OU=";
-   };
- 
-   buildInputs = lib.optional (!withGoolm) olm;
-   tags = lib.optional withGoolm "goolm";
- 
--  vendorHash = "sha256-02XiudW2yxseGWyNegNUIfA8RBJCyjhhgeKncLy6nQg=";
-+  vendorHash = "sha256-Kpireqd1Cll0XZvnouUJV4BJYJRWPlhQRDhLekujg60=";
- 
-   ldflags = [
-     "-s"
+Again zero rebuilds.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564645
+base-commit: 2446ec72331f3a92de0b69ca37ea5fc1c196f087
