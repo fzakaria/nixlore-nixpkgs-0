@@ -1,62 +1,56 @@
 From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] wsjtz: 2.7.0-rc7-1.48 -> 2.0.16
-Date: Fri, 18 Sep 2026 16:12:04 +0000
-Message-ID: <564641.patch.5d9a92b4e8b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] wsjtz: 2.0.16 -> 2.0.18, fix desktopitem to avoid against wsjtx
+Date: Fri, 18 Sep 2026 16:12:05 +0000
+Message-ID: <564641.patch.9d2df06bbd00@nixpkgs.nixlore.dev>
 In-Reply-To: <564641@nixpkgs.nixlore.dev>
 References: <564641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564641/commits/5d9a92b4e8b56f5989a839d5ebab468699785907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564641/commits/9d2df06bbd000460a2485f8a0d6c9c5b1cb99d73
 X-GitHub-Login: fstracke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 54b83152fd5b3b4f1fc4ba9dfebc70553d369961)
+(cherry picked from commit e7a98248f5ba18bb1ec90872ed9cb7819ead0244)
 ---
- pkgs/by-name/ws/wsjtz/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ pkgs/by-name/ws/wsjtz/package.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ws/wsjtz/package.nix b/pkgs/by-name/ws/wsjtz/package.nix
-index 715b1b60f03b..a18366c48128 100644
+index a18366c48128..46cb703b9ee4 100644
 --- a/pkgs/by-name/ws/wsjtz/package.nix
 +++ b/pkgs/by-name/ws/wsjtz/package.nix
-@@ -1,17 +1,19 @@
- {
-   lib,
--  fetchzip,
-+  fetchFromGitHub,
-   wsjtx,
- }:
- 
+@@ -7,18 +7,22 @@
  wsjtx.overrideAttrs (
    finalAttrs: old: {
      pname = "wsjtz";
--    version = "2.7.0-rc7-1.48";
-+    version = "2.0.16";
+-    version = "2.0.16";
++    version = "2.0.18";
  
--    src = fetchzip {
--      url = "mirror://sourceforge/wsjt-z/Source/wsjtz-${finalAttrs.version}.zip";
--      hash = "sha256-8PHbBlF0MtIgLn4HCFkbGivy8vBwg7NbvjMLaRj+4nI=";
-+    src = fetchFromGitHub {
-+      owner = "sq9fve";
-+      repo = "wsjt-z";
-+      tag = "v${finalAttrs.version}";
-+      hash = "sha256-O7HHAr3am4bH4b/RldoaB9LWWhciUbDc+u+lPO60UUY=";
+     src = fetchFromGitHub {
+       owner = "sq9fve";
+       repo = "wsjt-z";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-O7HHAr3am4bH4b/RldoaB9LWWhciUbDc+u+lPO60UUY=";
++      hash = "sha256-YxO4pSdKKeO0Ye7Ay/0gdjPvceLbC5eMQk1ZBh1ZHCw=";
      };
  
      postInstall = ''
-@@ -19,12 +21,9 @@ wsjtx.overrideAttrs (
+       mv $out/bin/wsjtx $out/bin/wsjtz
        mv $out/bin/wsjtx_app_version $out/bin/wsjtz_app_version
++
++      substituteInPlace $out/share/applications/wsjtx.desktop \
++        --replace-fail "Exec=wsjtx" "Exec=wsjtz" \
++        --replace-fail "Name=wsjtx" "Name=wsjtz"
      '';
  
--    # Source isn't available in Git.
--    passthru = lib.removeAttrs old.passthru [ "updateScript" ];
--
      meta = {
-       description = "WSJT-X fork, primarily focused on automation and enhanced functionality";
--      homepage = "https://sourceforge.net/projects/wsjt-z/";
-+      homepage = "https://github.com/sq9fve/wsjt-z";
+@@ -27,6 +31,7 @@ wsjtx.overrideAttrs (
        license = lib.licenses.gpl3Only;
        platforms = lib.platforms.linux;
        maintainers = with lib.maintainers; [
++        Cryolitia
+         scd31
+       ];
+       mainProgram = "wsjtz";
