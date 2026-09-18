@@ -1,53 +1,57 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] python3Packages: remove explicit strictDeps
-Date: Fri, 18 Sep 2026 14:02:45 +0000
-Message-ID: <564599@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] python3Packages.cflib: remove explicit strictDeps, modernize
+Date: Fri, 18 Sep 2026 14:02:46 +0000
+Message-ID: <564599.patch.937d6d8e8256@nixpkgs.nixlore.dev>
+In-Reply-To: <564599@nixpkgs.nixlore.dev>
+References: <564599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564599/commits/937d6d8e825606842ea64c758c5556d8a6637811
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `buildPython*` functions already enable `strictDeps`, adding them again at the derivation level is clutter at best and causes confusion at worst.
-
-Also modernize any packages I touched. This PR should be zero rebuilds, so I avoided setting `__structuredAttrs`.
-
-Any remaining `strictDeps` in `pkgs/development/python-modules` are still necessary because they are passed to different functions (mostly `mkDerivation`).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564599
-base-commit: 0c19ce491e34864ef03ec0a7cee9ed707209d6a9
+ pkgs/development/python-modules/cflib/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cflib/default.nix b/pkgs/development/python-modules/cflib/default.nix
+index 898dca90e8c4..fe301e32afe0 100644
+--- a/pkgs/development/python-modules/cflib/default.nix
++++ b/pkgs/development/python-modules/cflib/default.nix
+@@ -14,7 +14,7 @@
+   udevCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage (finalAttrs: {
+   pname = "cflib";
+   version = "0.1.31";
+   pyproject = true;
+@@ -22,12 +22,10 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "bitcraze";
+     repo = "crazyflie-lib-python";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-PYAkN52dx1qeRKoe5FwpKj1A4oJNYb7Dx8vko9Pwspw=";
+   };
+ 
+-  strictDeps = true;
+-
+   build-system = [
+     setuptools
+     setuptools-scm
+@@ -84,9 +82,9 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python library for the Crazyflie quadcopter by Bitcraze";
+     homepage = "https://github.com/bitcraze/crazyflie-lib-python";
+-    changelog = "https://github.com/bitcraze/crazyflie-lib-python/releases/tag/${src.tag}";
++    changelog = "https://github.com/bitcraze/crazyflie-lib-python/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.gpl2Only;
+     maintainers = [ lib.maintainers.brianmcgillion ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
