@@ -1,39 +1,24 @@
-From: "Clara Engler" <cve@cve.cx>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libresprite: fix build issue on aarch64-darwin
-Date: Fri, 18 Sep 2026 08:01:41 +0000
-Message-ID: <564476.patch.3d77a15338b3@nixpkgs.nixlore.dev>
-In-Reply-To: <564476@nixpkgs.nixlore.dev>
-References: <564476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] apptainer-overriden-nixos: 1.5.0 -> 1.5.1
+Date: Fri, 18 Sep 2026 08:02:51 +0000
+Message-ID: <564477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564476/commits/3d77a15338b385edf63967fe92d3c4aad058a762
-X-GitHub-Login: cvengler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564477
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #564475 by checking for the existence of the file before calling
-substitute on it.
----
- pkgs/by-name/li/libresprite/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #517566.
 
-diff --git a/pkgs/by-name/li/libresprite/package.nix b/pkgs/by-name/li/libresprite/package.nix
-index 87df7ef2e689..5e9898612924 100644
---- a/pkgs/by-name/li/libresprite/package.nix
-+++ b/pkgs/by-name/li/libresprite/package.nix
-@@ -88,9 +88,11 @@ stdenv.mkDerivation (finalAttrs: {
-       install -Dm644 "$src"/doc"$size".png "$dst"/mimetypes/aseprite.png
-     done
- 
--    substituteInPlace $out/share/thumbnailers/libresprite.thumbnailer \
--      --replace-fail "TryExec=libresprite-thumbnailer" "TryExec=$out/bin/libresprite-thumbnailer" \
--      --replace-fail "Exec=libresprite-thumbnailer" "Exec=$out/bin/libresprite-thumbnailer"
-+    if [ -f $out/share/thumbnailers/libresprite.thumbnailer ]; then
-+      substituteInPlace $out/share/thumbnailers/libresprite.thumbnailer \
-+        --replace-fail "TryExec=libresprite-thumbnailer" "TryExec=$out/bin/libresprite-thumbnailer" \
-+        --replace-fail "Exec=libresprite-thumbnailer" "Exec=$out/bin/libresprite-thumbnailer"
-+    fi
-   '';
- 
-   passthru.tests = {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564477
+base-commit: d70770bf2bb127575259c045b731ad221465cb2b
