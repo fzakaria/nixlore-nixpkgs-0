@@ -1,97 +1,116 @@
-From: "sadorowo" <sadorowo@users.noreply.github.com>
+From: "caniko" <caniko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dispatcharr: init at 0.28.2
-Date: Fri, 18 Sep 2026 11:05:35 +0000
-Message-ID: <548530.rc4046144096@nixpkgs.nixlore.dev>
-In-Reply-To: <548530.rc3741258175@nixpkgs.nixlore.dev>
-References: <548530@nixpkgs.nixlore.dev> <548530.rc3741258175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] omniroute: init at 3.8.53, add nixos module
+Date: Fri, 18 Sep 2026 20:48:30 +0000
+Message-ID: <548454.c5735995857@nixpkgs.nixlore.dev>
+In-Reply-To: <548454@nixpkgs.nixlore.dev>
+References: <548454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548530#discussion_r4046144096
-X-GitHub-Login: sadorowo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548454#issuecomment-5735995857
+X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/dispatcharr.nix b/nixos/modules/services/web-apps/dispatcharr.nix
-> @@ -0,0 +1,276 @@
-> [...]
-> +    ];
-> +    DISPATCHARR_STATE_DIRECTORY = cfg.dataDir;
-> +    DISPATCHARR_DATA_DIRECTORY = "${cfg.dataDir}/data";
-> +    DISPATCHARR_PLUGINS_DIR = "${cfg.dataDir}/data/plugins";
-> +    # Redis settings are read from environment variables by upstream.
-> +    REDIS_HOST = "localhost";
-> +    REDIS_PORT = toString config.services.redis.servers.dispatcharr.port;
-> +    REDIS_DB = "0";
+Heads-up on a related admission defect I hit running 3.8.50 as a gateway for coding agents, with a tested patch on offer.
 
-[Currently no](https://github.com/Dispatcharr/Dispatcharr/issues/1427), but [a PR](https://github.com/Dispatcharr/Dispatcharr/pull/1428) is in progress.
+**Symptom:** concurrent heavy (≥256 KiB) chat bodies shed `503 chat_admission_busy` (`queue_timeout`, `activeHeavy:1`) while a single slow upstream stream holds the only heavyweight lease — heap far below the 0.75 shed ratio. Same class as diegosouzapw/OmniRoute#13648, but one layer deeper: the byte-stage path (`admitChatRequest`) never consults the healthy-headroom budget — that bypass exists only in `admitChatStructure`, which no route calls.
 
-When using this implementation on my host, I'm getting timeouts:
+**Fix** (`src/shared/middleware/chatBodyAdmission.ts`): consult heap-gated headroom after the primary lease in `acquireHeavyWithin` (new optional 5th param, existing callers unaffected), wire it into both `admitChatRequest` (new `heapPressureCheck` option, same contract as structural) and the structural fallback, and dispatch a fair wakeup on headroom release. Primary-first ordering and cancellation checks preserved; ceilings unchanged under pressure/exhaustion.
+
+**Verification:** 11-case bun suite against the pinned source (primary-first, headroom admit, pressured shed, 4th-shed ceiling, mid-wait wakeup incl. mixed structural+byte waiters, chunked bodies, abort accounting, SSE lifecycle for both lease kinds) — green on patched, fails exactly the defect cases on pristine.
+
+Would you take this into the PR (patch below, against tag `v3.8.50`)? Happy to reshape it to your preference, or open a PR against your branch if that's easier.
+```diff
+diff --git a/src/shared/middleware/chatBodyAdmission.ts b/src/shared/middleware/chatBodyAdmission.ts
+--- a/src/shared/middleware/chatBodyAdmission.ts
++++ b/src/shared/middleware/chatBodyAdmission.ts
+@@ -293,6 +293,9 @@ export class ChatAdmissionController {
+         released = true;
+         this.#activeHealthy = Math.max(0, this.#activeHealthy - 1);
+         done();
++        // Wake one parked waiter: freed headroom is claimable on its next
++        // loop turn, same as a freed primary lease.
++        this.#dispatchFair();
+       },
+     };
+   }
+@@ -393,13 +396,24 @@ export class ChatAdmissionController {
+     timeoutMs: number,
+     signal?: AbortSignal,
+     queuedBytes = 0,
+-    sessionKey = "default"
++    sessionKey = "default",
++    /**
++     * Optional bounded extra capacity consulted on every loop turn after the
++     * primary lease (e.g. heap-gated healthy headroom). Lets a waiter parked
++     * behind a slow upstream stream claim headroom freed while it waited
++     * instead of shedding at the deadline.
++     */
++    tryHeadroom?: () => ChatAdmissionLease | null
+   ): Promise<ChatAdmissionLease | null> {
+     const deadline = Date.now() + Math.max(0, Math.floor(timeoutMs));
+     for (;;) {
+       if (signal?.aborted) return null;
+       const lease = this.tryAcquireHeavy();
+       if (lease) return lease;
++      // Primary-first: headroom is overflow only, never preferred while the
++      // primary lease is free.
++      const headroom = tryHeadroom?.();
++      if (headroom) return headroom;
+       const remaining = deadline - Date.now();
+       if (remaining <= 0) {
+         // Wait window exhausted (or queueMs=0 immediate reject) with capacity still
+@@ -837,7 +851,11 @@ export async function admitChatStructure(
+     options.queueMs ?? 0,
+     options.signal,
+     CHAT_LARGE_BODY_BYTES,
+-    options.sessionId
++    options.sessionId,
++    // Same heap-gated overflow as the fast path above, so a waiter parked
++    // here also claims headroom freed mid-wait instead of shedding while a
++    // woken non-participating waiter re-parks.
++    () => (heapPressureCheck() ? null : controller.tryAcquireHealthyHeadroom())
+   );
+   return acquired
+     ? { admit: true, lease: acquired }
+@@ -956,6 +974,13 @@ export async function admitChatRequest(
+     largeBodyBytes?: number;
+     hardMaxBytes?: number;
+     queueMs?: number;
++    /**
++     * Heap-pressure probe consulted only when the primary heavyweight lease is
++     * busy (same contract as admitChatStructure). Defaults to
++     * `defaultHeapPressureCheck` (live V8 heap stats). Tests inject a
++     * deterministic override.
++     */
++    heapPressureCheck?: () => boolean;
+   } = {}
+ ): Promise<ChatRequestAdmission> {
+   const sessionId = options.sessionId ?? resolveSessionId(request);
+@@ -1009,9 +1034,23 @@ export async function admitChatRequest(
+   }
+ 
+   let lease: ChatAdmissionLease | null = null;
++  const heapPressureCheck = options.heapPressureCheck ?? defaultHeapPressureCheck;
++  // Heap-gated overflow shared with the wait loop below: consulted only after
++  // the primary lease, so headroom never preempts free primary capacity.
++  const tryHeadroom = () =>
++    heapPressureCheck() ? null : controller.tryAcquireHealthyHeadroom();
+   const reserve = async (bytes = 0): Promise<boolean> => {
+     if (lease) return true;
+-    lease = await controller.acquireHeavyWithin(queueMs, request.signal, bytes, sessionId);
++    // Sole entry point is the signal-aware loop: it checks cancellation first
++    // on every turn, then primary, then headroom — an aborted request never
++    // takes a lease here.
++    lease = await controller.acquireHeavyWithin(
++      queueMs,
++      request.signal,
++      bytes,
++      sessionId,
++      tryHeadroom
++    );
+     return lease !== null;
+   };
+ 
 ```
-wrz 16 19:49:07 thor daphne[3167555]: Traceback (most recent call last):
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/zxs6mb5qpbsd5qvh642i5y6qd2dvn33n-python3.14-redis-8.0.1/lib/python3.14/site-packages/redis/asyncio/connection.py", line 783, in read_response
-wrz 16 19:49:07 thor daphne[3167555]:     response = await self._parser.read_response(
-wrz 16 19:49:07 thor daphne[3167555]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:         disable_decoding=disable_decoding, push_request=push_request
-wrz 16 19:49:07 thor daphne[3167555]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:     )
-wrz 16 19:49:07 thor daphne[3167555]:     ^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/zxs6mb5qpbsd5qvh642i5y6qd2dvn33n-python3.14-redis-8.0.1/lib/python3.14/site-packages/redis/_parsers/resp3.py", line 185, in read_response
-wrz 16 19:49:07 thor daphne[3167555]:     response = await self._read_response(
-wrz 16 19:49:07 thor daphne[3167555]:                ^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:         disable_decoding=disable_decoding, push_request=push_request
-wrz 16 19:49:07 thor daphne[3167555]:         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:     )
-wrz 16 19:49:07 thor daphne[3167555]:     ^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/zxs6mb5qpbsd5qvh642i5y6qd2dvn33n-python3.14-redis-8.0.1/lib/python3.14/site-packages/redis/_parsers/resp3.py", line 197, in _read_response
-wrz 16 19:49:07 thor daphne[3167555]:     raw = await self._readline()
-wrz 16 19:49:07 thor daphne[3167555]:           ^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/zxs6mb5qpbsd5qvh642i5y6qd2dvn33n-python3.14-redis-8.0.1/lib/python3.14/site-packages/redis/_parsers/base.py", line 578, in _readline
-wrz 16 19:49:07 thor daphne[3167555]:     data = await self._stream.readline()
-wrz 16 19:49:07 thor daphne[3167555]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/lib/python3.14/asyncio/streams.py", line 569, in readline
-wrz 16 19:49:07 thor daphne[3167555]:     line = await self.readuntil(sep)
-wrz 16 19:49:07 thor daphne[3167555]:            ^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/lib/python3.14/asyncio/streams.py", line 684, in readuntil
-wrz 16 19:49:07 thor daphne[3167555]:     await self._wait_for_data('readuntil')
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/lib/python3.14/asyncio/streams.py", line 546, in _wait_for_data
-wrz 16 19:49:07 thor daphne[3167555]:     await self._waiter
-wrz 16 19:49:07 thor daphne[3167555]: asyncio.exceptions.CancelledError
-wrz 16 19:49:07 thor daphne[3167555]: The above exception was the direct cause of the following exception:
-wrz 16 19:49:07 thor daphne[3167555]: Traceback (most recent call last):
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/zxs6mb5qpbsd5qvh642i5y6qd2dvn33n-python3.14-redis-8.0.1/lib/python3.14/site-packages/redis/asyncio/connection.py", line 782, in read_response
-wrz 16 19:49:07 thor daphne[3167555]:     async with async_timeout(read_timeout):
-wrz 16 19:49:07 thor daphne[3167555]:                ~~~~~~~~~~~~~^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/d64q19q1xjdwfhqx6czvrjgrhq0n3lcc-python3-3.14.7/lib/python3.14/asyncio/timeouts.py", line 115, in __aexit__
-wrz 16 19:49:07 thor daphne[3167555]:     raise TimeoutError from exc_val
-wrz 16 19:49:07 thor daphne[3167555]: TimeoutError
-wrz 16 19:49:07 thor daphne[3167555]: During handling of the above exception, another exception occurred:
-wrz 16 19:49:07 thor daphne[3167555]: Traceback (most recent call last):
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/jsfi9dk879z6ns6a9y0ik6gay4bn0iz5-python3.14-channels-4.3.2/lib/python3.14/site-packages/channels/routing.py", line 48, in __call__
-wrz 16 19:49:07 thor daphne[3167555]:     return await application(scope, receive, send)
-wrz 16 19:49:07 thor daphne[3167555]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/j2ah56xnwpqbm0qg1cs1jnqfp81x3q84-dispatcharr-0.31.0/lib/python3.14/site-packages/dispatcharr/jwt_ws_auth.py", line 47, in __call__
-wrz 16 19:49:07 thor daphne[3167555]:     return await super().__call__(scope, receive, send)
-wrz 16 19:49:07 thor daphne[3167555]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/jsfi9dk879z6ns6a9y0ik6gay4bn0iz5-python3.14-channels-4.3.2/lib/python3.14/site-packages/channels/middleware.py", line 24, in __call__
-wrz 16 19:49:07 thor daphne[3167555]:     return await self.inner(scope, receive, send)
-wrz 16 19:49:07 thor daphne[3167555]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/jsfi9dk879z6ns6a9y0ik6gay4bn0iz5-python3.14-channels-4.3.2/lib/python3.14/site-packages/channels/routing.py", line 118, in __call__
-wrz 16 19:49:07 thor daphne[3167555]:     return await application(
-wrz 16 19:49:07 thor daphne[3167555]:            ^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:     ...<10 lines>...
-wrz 16 19:49:07 thor daphne[3167555]:     )
-wrz 16 19:49:07 thor daphne[3167555]:     ^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/jsfi9dk879z6ns6a9y0ik6gay4bn0iz5-python3.14-channels-4.3.2/lib/python3.14/site-packages/channels/consumer.py", line 95, in app
-wrz 16 19:49:07 thor daphne[3167555]:     return await consumer(scope, receive, send)
-wrz 16 19:49:07 thor daphne[3167555]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/jsfi9dk879z6ns6a9y0ik6gay4bn0iz5-python3.14-channels-4.3.2/lib/python3.14/site-packages/channels/consumer.py", line 58, in __call__
-wrz 16 19:49:07 thor daphne[3167555]:     await await_many_dispatch(
-wrz 16 19:49:07 thor daphne[3167555]:         [receive, self.channel_receive], self.dispatch
-wrz 16 19:49:07 thor daphne[3167555]:     )
-wrz 16 19:49:07 thor daphne[3167555]:   File "/nix/store/jsfi9dk879z6ns6a9y0ik6gay4bn0iz5-python3.14-channels-4.3.2/lib/python3.14/site-packages/channels/utils.py", line 57, in await_many_dispatch
-wrz 16 19:49:07 thor daphne[3167555]:     await task
-wrz 16 19:49:07 thor daphne[3167555]: redis.exceptions.TimeoutError: Timeout reading from 127.0.0.1:6379
-```
-Redis server is running and it's stable, so that's not the issue.
-However the app is working fine, even with Redis timeouts.
