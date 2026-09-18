@@ -1,39 +1,44 @@
-From: "Georgi Dimitrov" <georgijd92@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] panvimdoc: add updateScript
-Date: Fri, 18 Sep 2026 17:10:32 +0000
-Message-ID: <564658.patch.46210330765a@nixpkgs.nixlore.dev>
-In-Reply-To: <564658@nixpkgs.nixlore.dev>
-References: <564658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netboxPlugins.netbox-notices: init at 1.3.0
+Date: Fri, 18 Sep 2026 17:10:40 +0000
+Message-ID: <564655.c5733488025@nixpkgs.nixlore.dev>
+In-Reply-To: <564655@nixpkgs.nixlore.dev>
+References: <564655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564658/commits/46210330765a1944c9e9be707bc6634a9bf8ddee
-X-GitHub-Login: geodimm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564655#issuecomment-5733488025
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/panvimdoc/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/panvimdoc/package.nix b/pkgs/by-name/pa/panvimdoc/package.nix
-index e0ef42fe67b4..475ef95d23e2 100644
---- a/pkgs/by-name/pa/panvimdoc/package.nix
-+++ b/pkgs/by-name/pa/panvimdoc/package.nix
-@@ -6,6 +6,7 @@
-   vim,
-   neovim-unwrapped,
-   makeWrapper,
-+  nix-update-script,
- }:
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -39,6 +40,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     }
-   '';
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Write documentation in pandoc markdown. Generate documentation in vimdoc";
-     homepage = "https://github.com/kdheepak/panvimdoc";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564655`
+Commit: [`75e4f4b890d4319b573a351ff773730c77aa60d8`](https://github.com/NixOS/nixpkgs/commit/75e4f4b890d4319b573a351ff773730c77aa60d8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/75e4f4b890d4319b573a351ff773730c77aa60d8..pull/564655/head))
+Merge: [`1f4fb9f2ba7dafe9bb8bac81efa457f6a450ff00`](https://github.com/NixOS/nixpkgs/commit/1f4fb9f2ba7dafe9bb8bac81efa457f6a450ff00)
+
+Triggered by @felbinger (26925347)
+Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/35372233473/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-notices
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- netboxPlugins.netbox-notices
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
