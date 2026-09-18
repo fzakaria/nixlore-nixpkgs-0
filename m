@@ -1,33 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Cameo007" <Cameo007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-windows-ai-studio.windows-ai-studio: 1.6.11 -> 1.6.13
-Date: Fri, 18 Sep 2026 05:33:29 +0000
-Message-ID: <564444.patch.7b82d90af780@nixpkgs.nixlore.dev>
-In-Reply-To: <564444@nixpkgs.nixlore.dev>
-References: <564444@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bulwark_1.9.2_=E2=86=92_1.10.0?=
+Date: Fri, 18 Sep 2026 05:34:10 +0000
+Message-ID: <564384.c5725656641@nixpkgs.nixlore.dev>
+In-Reply-To: <564384@nixpkgs.nixlore.dev>
+References: <564384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564444/commits/7b82d90af78005bea9b77255666e9b34f5d5710c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564384#issuecomment-5725656641
+X-GitHub-Login: Cameo007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ms-windows-ai-studio.windows-ai-studio/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-index 4ee44d2104c1..b3d9654d2b4c 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-windows-ai-studio.windows-ai-studio/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "windows-ai-studio";
-     publisher = "ms-windows-ai-studio";
--    version = "1.6.11";
--    hash = "sha256-J1hoK2yPkjl0NBy+7dzn3FJO54PQiBO52xt83N5B1QE=";
-+    version = "1.6.13";
-+    hash = "sha256-eGnAi5ce46u61uEM/1ltUJ9qri37vlq74hJAIowB1lM=";
-   };
- 
-   meta = {
+Thank you, I’ll check it out.
+I saw the new version this morning btw. So just as a hint for you, maybe try to be not too, I don’t know how to say it, but you are always directly asking "when is this merged" (Stalwart PR) and also directly opening an issue even though the maintainers will probably notice by themselves, which might create unnecessary pressure for some people.
