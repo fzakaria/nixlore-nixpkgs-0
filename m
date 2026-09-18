@@ -1,38 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.miou: 0.10.0 -> 0.10.3
-Date: Fri, 18 Sep 2026 04:30:37 +0000
-Message-ID: <564435.patch.532eaa3a32cc@nixpkgs.nixlore.dev>
-In-Reply-To: <564435@nixpkgs.nixlore.dev>
-References: <564435@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] mattermost: 11.7.8 -> 11.7.11; mattermostLatest: 11.8.3 -> 11.10.2
+Date: Fri, 18 Sep 2026 04:30:51 +0000
+Message-ID: <564436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564435/commits/532eaa3a32cc1ad47d3119801acc88b04ec5bd0a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564436
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/miou/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #564422.
 
-diff --git a/pkgs/development/ocaml-modules/miou/default.nix b/pkgs/development/ocaml-modules/miou/default.nix
-index 962a2189598e..99c75341e781 100644
---- a/pkgs/development/ocaml-modules/miou/default.nix
-+++ b/pkgs/development/ocaml-modules/miou/default.nix
-@@ -7,13 +7,13 @@
- 
- buildDunePackage (finalAttrs: {
-   pname = "miou";
--  version = "0.10.0";
-+  version = "0.10.3";
- 
-   minimalOCamlVersion = "5.2";
- 
-   src = fetchurl {
-     url = "https://github.com/robur-coop/miou/releases/download/v${finalAttrs.version}/miou-${finalAttrs.version}.tbz";
--    hash = "sha256-vxlUxvZqydMGs7T5SLGfWdLDJyE6+TDhnZ+8c/E0+hg=";
-+    hash = "sha256-xIZSrtgp0bKTSDLHUKO+PGdSYBeu9C7vs7PpqDkpnLs=";
-   };
- 
-   buildInputs = [ dune-configurator ];
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564436
+base-commit: 3effb3e17b61352ee8a0d09c0eb626e16e38a331
