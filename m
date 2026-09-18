@@ -1,15 +1,15 @@
-From: "FelixLusseau" <FelixLusseau@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] deezer-desktop: 7.1.320 -> 7.1.330
-Date: Fri, 18 Sep 2026 11:11:44 +0000
-Message-ID: <564541.c5729164177@nixpkgs.nixlore.dev>
-In-Reply-To: <564541@nixpkgs.nixlore.dev>
-References: <564541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] policycoreutils: fix CVE-2026-19079
+Date: Fri, 18 Sep 2026 11:17:35 +0000
+Message-ID: <564434.c5729223792@nixpkgs.nixlore.dev>
+In-Reply-To: <564434@nixpkgs.nixlore.dev>
+References: <564434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564541#issuecomment-5729164177
-X-GitHub-Login: FelixLusseau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564434#issuecomment-5729223792
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+@ofborg build policycoreutils
