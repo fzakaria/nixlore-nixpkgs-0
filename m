@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vmaware: 2.8.1 -> 2.8.2
-Date: Fri, 18 Sep 2026 21:16:30 +0000
-Message-ID: <564716.patch.5774d4419ee7@nixpkgs.nixlore.dev>
-In-Reply-To: <564716@nixpkgs.nixlore.dev>
-References: <564716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tgrep: 1.0.8 -> 1.0.9
+Date: Fri, 18 Sep 2026 21:16:38 +0000
+Message-ID: <564699.c5736289112@nixpkgs.nixlore.dev>
+In-Reply-To: <564699@nixpkgs.nixlore.dev>
+References: <564699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564716/commits/5774d4419ee7c16a9740600880eeba35f421f845
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564699#issuecomment-5736289112
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vm/vmaware/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vm/vmaware/package.nix b/pkgs/by-name/vm/vmaware/package.nix
-index da682a1f2848..faa5018f1110 100644
---- a/pkgs/by-name/vm/vmaware/package.nix
-+++ b/pkgs/by-name/vm/vmaware/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vmaware";
--  version = "2.8.1";
-+  version = "2.8.2";
- 
-   strictDeps = true;
-   __structuredAttrs = true;
-@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "NotRequiem";
-     repo = "VMAware";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-hSnN3GIowHbL+SEgsnx1jr7busZ9BPw38ODhSw9lw6I=";
-+    hash = "sha256-vVB5DDzrxlrGwL+eYPGdvv3/ibYCKMFjj3+Q6UTheVA=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564699`
+Commit: [`34cab9f8ed39f22d0ec7b37e0351b5413c0f8722`](https://github.com/NixOS/nixpkgs/commit/34cab9f8ed39f22d0ec7b37e0351b5413c0f8722) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/34cab9f8ed39f22d0ec7b37e0351b5413c0f8722..pull/564699/head))
+Merge: [`5d153315bf5cd1ffb5e6d6531fc0777cefc015d4`](https://github.com/NixOS/nixpkgs/commit/5d153315bf5cd1ffb5e6d6531fc0777cefc015d4)
+
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/35395240028/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tgrep
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tgrep
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- tgrep
