@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vicrodh" <vicrodh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] partclone: 0.3.48 -> 0.3.50
-Date: Fri, 18 Sep 2026 16:52:16 +0000
-Message-ID: <564649.patch.e612d4b36913@nixpkgs.nixlore.dev>
-In-Reply-To: <564649@nixpkgs.nixlore.dev>
-References: <564649@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbz: remove
+Date: Fri, 18 Sep 2026 16:52:33 +0000
+Message-ID: <564650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564649/commits/e612d4b36913aeb139143257eddd0e65f1602511
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564650
+X-GitHub-Login: vicrodh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/partclone/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The upstream repository is no longer available, so `qbz` can no longer be built from source.
 
-diff --git a/pkgs/by-name/pa/partclone/package.nix b/pkgs/by-name/pa/partclone/package.nix
-index 2f396ff7dd20..bf408ff1bc3e 100644
---- a/pkgs/by-name/pa/partclone/package.nix
-+++ b/pkgs/by-name/pa/partclone/package.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "partclone";
--  version = "0.3.48";
-+  version = "0.3.50";
- 
-   src = fetchFromGitHub {
-     owner = "Thomas-Tsai";
-     repo = "partclone";
-     rev = finalAttrs.version;
--    hash = "sha256-mN4hIIFBHCawpHq6qGcSmBTsuQk2/gngSgnXMka1HTA=";
-+    hash = "sha256-k63VP/F8mGdE17CWMBTuJeJ9W2MdPLcG4bxsWm08VcA=";
-   };
- 
-   nativeBuildInputs = [
+I am one of the package's maintainers and I am requesting its removal. A throw alias has been added to `pkgs/top-level/aliases.nix`.
+
+cc @felixsinger @fpletz (co-maintainers)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564650
+base-commit: 454d321a959c773820610dd70686394047dc8163
