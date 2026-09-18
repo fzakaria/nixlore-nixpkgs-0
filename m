@@ -1,35 +1,50 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "jellyfin-desktop: fix video playback"
-Date: Fri, 18 Sep 2026 07:09:30 +0000
-Message-ID: <564464.patch.52140733ff40@nixpkgs.nixlore.dev>
-In-Reply-To: <564464@nixpkgs.nixlore.dev>
-References: <564464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.jax: 0.11.1 -> 0.11.2
+Date: Fri, 18 Sep 2026 07:12:13 +0000
+Message-ID: <564465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564464/commits/52140733ff402b12cbb4c6308bba26c973d5ed5c
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564465
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 52d502602a07a4d5fe3201733dbf99ef35396cef.
+## Things done
 
-The workaround is not needed anymore, since commit
-42cfbb8ab7cf8bf2a446395125328393067addb4 ("qt6: 6.11.1 -> 6.11.2").
+Diff: https://github.com/google/jax/compare/jax-v0.11.1...jax-v0.11.2
+Changelog: https://docs.jax.dev/en/latest/changelog.html
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/je/jellyfin-desktop/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/je/jellyfin-desktop/package.nix b/pkgs/by-name/je/jellyfin-desktop/package.nix
-index e8bc5d94209a..4dec684f4dca 100644
---- a/pkgs/by-name/je/jellyfin-desktop/package.nix
-+++ b/pkgs/by-name/je/jellyfin-desktop/package.nix
-@@ -63,8 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
-   qtWrapperArgs = [
-     "--set QT_STYLE_OVERRIDE Fusion"
-     "--set NIX_SSL_CERT_FILE ${cacert}/etc/ssl/certs/ca-bundle.crt"
--    # Disable hardware acceleration to fix severe flickering in video playback.
--    "--set-default QTWEBENGINE_FORCE_USE_GBM 0"
-   ];
- 
-   postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/564465
+base-commit: 2b91130b47dff0a8c04c38e280cbb7619bf92bc2
