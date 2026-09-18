@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "codifryed" <codifryed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: 1.80.0 -> 1.80.3
-Date: Fri, 18 Sep 2026 09:55:51 +0000
-Message-ID: <560754.merged.1789725351@nixpkgs.nixlore.dev>
-In-Reply-To: <560754@nixpkgs.nixlore.dev>
-References: <560754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coolercontrol: 4.3.1 -> 5.0.1
+Date: Fri, 18 Sep 2026 12:10:47 +0000
+Message-ID: <560610.c5729787356@nixpkgs.nixlore.dev>
+In-Reply-To: <560610@nixpkgs.nixlore.dev>
+References: <560610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560754
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560610#issuecomment-5729787356
+X-GitHub-Login: codifryed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40d20c654c8aa7b284f35af96cc2e0cb0c649a06.
+Thanks @OPNA2608, good catch, as usual.
+
+I did a scan to try and catch anything else I may have missed and updated to 5.0.1.
+
+For the next release I'll also do an upstream change which should help enable basic plugin service support as well.
