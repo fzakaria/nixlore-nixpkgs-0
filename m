@@ -1,20 +1,24 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rio-tiler: 9.4.3 -> 9.4.6
-Date: Fri, 18 Sep 2026 16:29:17 +0000
-Message-ID: <564618.c5732996872@nixpkgs.nixlore.dev>
-In-Reply-To: <564618@nixpkgs.nixlore.dev>
-References: <564618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] mautrix-whatsapp: 26.08 -> 26.09
+Date: Fri, 18 Sep 2026 16:30:45 +0000
+Message-ID: <564644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564618#issuecomment-5732996872
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564644
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-  python3.13-rio-tiler> =========================== short test summary info ============================
-  python3.13-rio-tiler> FAILED tests/test_geoxarray.py::test_geoxarray_reader - AssertionError: assert 1 == 0
-  python3.13-rio-tiler> = 1 failed, 463 passed, 1 skipped, 12 deselected, 18 xpassed, 24 warnings in 75.82s (0:01:15) =
+Bot-based backport to `release-26.05`, triggered by a label in #563929.
 
-```
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564644
+base-commit: 1734a22879f8ad1f02d4602e2f0f86d906f19665
