@@ -1,36 +1,44 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Contract for files containing secrets
-Date: Fri, 18 Sep 2026 14:59:10 +0000
-Message-ID: <495303.rc4047889272@nixpkgs.nixlore.dev>
-In-Reply-To: <495303.rc3715480574@nixpkgs.nixlore.dev>
-References: <495303@nixpkgs.nixlore.dev> <495303.rc3715480574@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2026 15:24:14 +0000
+Message-ID: <495303.rc4048100048@nixpkgs.nixlore.dev>
+In-Reply-To: <495303.patch.dea828c56967@nixpkgs.nixlore.dev>
+References: <495303@nixpkgs.nixlore.dev> <495303.patch.dea828c56967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#discussion_r4047889272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/495303#discussion_r4048100048
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/testing/hardcoded-secret.nix b/nixos/modules/testing/hardcoded-secret.nix
-> @@ -0,0 +1,127 @@
+> diff --git a/nixos/modules/services/web-apps/stash.nix b/nixos/modules/services/web-apps/stash.nix
+> @@ -366,6 +366,69 @@ let
 > [...]
-> +      }
-> +    '';
-> +    type = attrsOf (
-> +      submodule (
-> +        { name, ... }:
-> +        {
-> +          options = {
-> +            input = mkOption {
+> +                    Linux group that must own the secret file.
+> +                  '';
+> +                  type = types.str;
+> +                  default = cfg.group;
+> +                  readOnly = true;
+> +                };
+> +              };
+> +            };
 
-Maybe reserve input+output for the "contract" part, and pick an intentionally different word for the configuration of a provider.
+I think you could factor this into the following, relying on option merging to do the combining.
+Basically "somewhere/secret-input.nix" contains the entire module except the `default`s and `defaultText`s in my suggestion:
 
-To me something like this seems easier to follow:
-```diff
-         testing.hardcoded-secret."stash-password" = {
--          input = config.services.stash.passwordFile.input;
-+          target = config.services.stash.passwordFile.input;
-           content = "MyPassword";
-         };
+```suggestion
+            type = types.submodule {
+              imports = [ ./somewhere/secret-input.nix ];
+              option = {
+                owner = mkOption {
+                  default = cfg.user;
+                  defaultText = literalExpression "services.stash.user";
+                };
+                group = mkOption {
+                  default = cfg.group;
+                  defaultText = literalExpression "services.stash.group";
+                };
+              };
+            };
 ```
