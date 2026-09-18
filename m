@@ -1,15 +1,31 @@
-From: "Bohreromir" <Bohreromir@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] artisan: 4.0.2 -> 4.2.0
-Date: Fri, 18 Sep 2026 06:42:20 +0000
-Message-ID: <556033.c5726239717@nixpkgs.nixlore.dev>
-In-Reply-To: <556033@nixpkgs.nixlore.dev>
-References: <556033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gerbera: 3.0.0 -> 3.2.1
+Date: Fri, 18 Sep 2026 11:05:05 +0000
+Message-ID: <555878.rc4046141136@nixpkgs.nixlore.dev>
+In-Reply-To: <555878.patch.1f8fd82845e0@nixpkgs.nixlore.dev>
+References: <555878@nixpkgs.nixlore.dev> <555878.patch.1f8fd82845e0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556033#issuecomment-5726239717
-X-GitHub-Login: Bohreromir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555878#discussion_r4046141136
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done in here: https://github.com/NixOS/nixpkgs/pull/564327
+> diff --git a/pkgs/by-name/ge/gerbera/package.nix b/pkgs/by-name/ge/gerbera/package.nix
+> @@ -123,15 +126,26 @@ let
+> [...]
+>      repo = "gerbera";
+>      owner = "gerbera";
+>      rev = "v${finalAttrs.version}";
+> -    sha256 = "sha256-dszd4WSTjOWwLNha0yq1gtC5kxCrJMhnnhKYaor8JyU=";
+> +    sha256 = "sha256-6GEJjX0wDjwXHGgn5d0UOdAyPXS5jekDuI2SY82vOtM=";
+>    };
+>  
+> +  patches = [
+
+add a comment explaining what the patches do, e.g.
+```suggestion
+  patches = [
+    # next 2 patches fix build with newer gcc versions
+```
