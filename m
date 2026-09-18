@@ -1,15 +1,15 @@
 From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hetznercloud_hcloud: 1.68.0 -> 1.69.0
+Subject: Re: [PATCH 0/1] terraform-providers.aminueza_minio: 3.41.1 -> 3.43.0
 Date: Fri, 18 Sep 2026 06:08:51 +0000
-Message-ID: <564429.merged.1789711731@nixpkgs.nixlore.dev>
-In-Reply-To: <564429@nixpkgs.nixlore.dev>
-References: <564429@nixpkgs.nixlore.dev>
+Message-ID: <564432.merged.1789711731@nixpkgs.nixlore.dev>
+In-Reply-To: <564432@nixpkgs.nixlore.dev>
+References: <564432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564432
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c4ab93888f613afb275dc803f9a4216e5660511.
+Merged into master as 48c2aa9a95efe0da77a26ded1a794c0842f5d2d8.
