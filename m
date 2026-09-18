@@ -1,52 +1,17 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gettext: move unpatched script with large closure into passthru
-Date: Fri, 18 Sep 2026 22:47:26 +0000
-Message-ID: <564740.patch.f23cf2e17856@nixpkgs.nixlore.dev>
-In-Reply-To: <564740@nixpkgs.nixlore.dev>
-References: <564740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/52] treewide: remove explicit strictDeps from buildPython* packages
+Date: Fri, 18 Sep 2026 22:50:47 +0000
+Message-ID: <564645.r5253281007@nixpkgs.nixlore.dev>
+In-Reply-To: <564645@nixpkgs.nixlore.dev>
+References: <564645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564740/commits/f23cf2e1785649008fe0e82c452124996c002fcb
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564645#pullrequestreview-5253281007
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gettext/default.nix | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/libraries/gettext/default.nix b/pkgs/development/libraries/gettext/default.nix
-index aa242f4e262a..a995ed3bdfab 100644
---- a/pkgs/development/libraries/gettext/default.nix
-+++ b/pkgs/development/libraries/gettext/default.nix
-@@ -5,6 +5,8 @@
-   libiconv,
-   bashNonInteractive,
-   updateAutotoolsGnuConfigScriptsHook,
-+  writeShellScriptBin,
-+  python3,
- }:
- 
- # Note: this package is used for bootstrapping fetchurl, and thus
-@@ -107,6 +109,20 @@ stdenv.mkDerivation (finalAttrs: {
-   enableParallelBuilding = true;
-   enableParallelChecking = false; # fails sometimes
- 
-+  preFixup = ''
-+    # Don't pull in large dependencies for scripts, but also don't leave them impurely executable
-+    # Requires python, included in passthru instead
-+    chmod a-x $out/bin/spit
-+  '';
-+
-+  passthru.spit =
-+    let
-+      python = python3.withPackages (ps: [ ps.requests ]);
-+    in
-+    writeShellScriptBin "spit" ''
-+      exec ${python.interpreter} ${finalAttrs.finalPackage.outPath}/bin/spit "$@"
-+    '';
-+
-   __structuredAttrs = true;
- 
-   meta = {
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
