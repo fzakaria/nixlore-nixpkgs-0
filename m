@@ -1,8 +1,8 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apptainer-overriden-nixos: 1.5.0 -> 1.5.1
-Date: Fri, 18 Sep 2026 06:51:03 +0000
-Message-ID: <517566.closed.1789714263@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2026 06:51:07 +0000
+Message-ID: <517566.reopened.1789714267@nixpkgs.nixlore.dev>
 In-Reply-To: <517566@nixpkgs.nixlore.dev>
 References: <517566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
