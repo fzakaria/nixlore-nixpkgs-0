@@ -1,15 +1,19 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pgschema: 1.12.5 -> 1.13.0
-Date: Fri, 18 Sep 2026 10:23:49 +0000
-Message-ID: <564358.c5728668222@nixpkgs.nixlore.dev>
-In-Reply-To: <564358@nixpkgs.nixlore.dev>
-References: <564358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libresprite: fix build issue on aarch64-darwin
+Date: Fri, 18 Sep 2026 10:26:02 +0000
+Message-ID: <564476.r5246785571@nixpkgs.nixlore.dev>
+In-Reply-To: <564476@nixpkgs.nixlore.dev>
+References: <564476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564358#issuecomment-5728668222
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564476#pullrequestreview-5246785571
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+LGTM
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
