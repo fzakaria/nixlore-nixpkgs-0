@@ -1,73 +1,47 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] talosctl: Add withQemu parameter
-Date: Fri, 18 Sep 2026 17:02:44 +0000
-Message-ID: <564654.patch.e275b2613a13@nixpkgs.nixlore.dev>
-In-Reply-To: <564654@nixpkgs.nixlore.dev>
-References: <564654@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netboxPlugins.netbox-notices: init at 1.3.0
+Date: Fri, 18 Sep 2026 17:04:15 +0000
+Message-ID: <564655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564654/commits/e275b2613a1366726c1a7f7faa6a434193f3ff9e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564655
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7d3368be55d2c33075ac80d056da5caff2e116de)
----
- pkgs/by-name/ta/talosctl/package.nix | 27 ++++++++++++++++++++-------
- 1 file changed, 20 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ta/talosctl/package.nix b/pkgs/by-name/ta/talosctl/package.nix
-index 57bac41477a6..ccf9815d52f9 100644
---- a/pkgs/by-name/ta/talosctl/package.nix
-+++ b/pkgs/by-name/ta/talosctl/package.nix
-@@ -4,7 +4,10 @@
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-+  makeWrapper,
-   versionCheckHook,
-+  withQemu ? false,
-+  qemu,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -20,6 +23,11 @@ buildGoModule (finalAttrs: {
- 
-   vendorHash = "sha256-8v4xJT4HfE3tTFPPxXeqKMHNE/kKUVGE73flW17zXKM=";
- 
-+  postPatch = lib.optionalString withQemu ''
-+    substituteInPlace pkg/provision/providers/qemu/arch.go \
-+      --replace-fail '/opt/homebrew' '${lib.getLib qemu}'
-+  '';
-+
-   ldflags = [
-     "-s"
-     "-w"
-@@ -33,14 +41,19 @@ buildGoModule (finalAttrs: {
- 
-   subPackages = [ "cmd/talosctl" ];
- 
--  nativeBuildInputs = [ installShellFiles ];
-+  nativeBuildInputs = [ installShellFiles ] ++ lib.optionals withQemu [ makeWrapper ];
- 
--  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
--    installShellCompletion --cmd talosctl \
--      --bash <($out/bin/talosctl completion bash) \
--      --fish <($out/bin/talosctl completion fish) \
--      --zsh <($out/bin/talosctl completion zsh)
--  '';
-+  postInstall =
-+    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd talosctl \
-+        --bash <($out/bin/talosctl completion bash) \
-+        --fish <($out/bin/talosctl completion fish) \
-+        --zsh <($out/bin/talosctl completion zsh)
-+    ''
-+    + lib.optionalString withQemu ''
-+      wrapProgram $out/bin/talosctl \
-+        --suffix PATH : ${lib.makeBinPath [ qemu ]}
-+    '';
- 
-   doCheck = false; # no tests
- 
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564655
+base-commit: ad903c10c5e8a6f32b4ba387eeb8b7640c397d27
