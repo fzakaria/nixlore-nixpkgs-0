@@ -1,39 +1,17 @@
-From: "Anne Jan Brouwer" <brouwer@annejan.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] qtpass: 1.8.1 -> 1.8.3
-Date: Fri, 18 Sep 2026 22:13:47 +0000
-Message-ID: <564728.patch.f57e41b44ba9@nixpkgs.nixlore.dev>
-In-Reply-To: <564728@nixpkgs.nixlore.dev>
-References: <564728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbound: 1.26.0 -> 1.26.1
+Date: Fri, 18 Sep 2026 22:15:49 +0000
+Message-ID: <564725.r5253104523@nixpkgs.nixlore.dev>
+In-Reply-To: <564725@nixpkgs.nixlore.dev>
+References: <564725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564728/commits/f57e41b44ba96e3bb89074087493e39b27c031fe
-X-GitHub-Login: annejan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564725#pullrequestreview-5253104523
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/IJHack/QtPass/releases/tag/v1.8.3
----
- pkgs/by-name/qt/qtpass/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/qt/qtpass/package.nix b/pkgs/by-name/qt/qtpass/package.nix
-index 7ebad9e3f1e1..af2d1694003c 100644
---- a/pkgs/by-name/qt/qtpass/package.nix
-+++ b/pkgs/by-name/qt/qtpass/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "qtpass";
--  version = "1.8.1";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "IJHack";
-     repo = "QtPass";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-FDqRM7wMyxWBHWg5LYIlXoL4RAtx3wK45IIXn0Z4zXM=";
-+    hash = "sha256-6PIQwMtz5Zv+BOmM4BsZwz1btgMsB2+hJieVGERjS6M=";
-   };
- 
-   postPatch = ''
+The PR's base branch is set to `master`, but this PR causes 36728 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
