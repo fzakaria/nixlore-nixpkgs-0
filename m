@@ -1,49 +1,59 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openthread-border-router: 2026.06.0 -> 2026.09.0
-Date: Fri, 18 Sep 2026 17:42:55 +0000
-Message-ID: <564662@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openthread-border-router: 2026.06.0 -> 2026.09.0
+Date: Fri, 18 Sep 2026 17:42:56 +0000
+Message-ID: <564662.patch.d66cd5e724c3@nixpkgs.nixlore.dev>
+In-Reply-To: <564662@nixpkgs.nixlore.dev>
+References: <564662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564662/commits/d66cd5e724c3f9fe0b4fbcffedbb3add1920b000
 X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not entirely sure if we want to fully switch to the native nftables firewall implementation, but then I can't think of a reason against it tbh. Open for discussion.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564662
-base-commit: 0874614fff284b0c0783043a3d517b898b8938d0
+ pkgs/by-name/op/openthread-border-router/package.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
+index 5f968dc5d0c8..a2b96f332f8b 100644
+--- a/pkgs/by-name/op/openthread-border-router/package.nix
++++ b/pkgs/by-name/op/openthread-border-router/package.nix
+@@ -15,13 +15,13 @@
+ }:
+ let
+   pname = "openthread-border-router";
+-  version = "2026.06.0";
++  version = "2026.09.0";
+ 
+   src = fetchFromGitHub {
+     owner = "openthread";
+     repo = "ot-br-posix";
+     tag = "v${version}";
+-    hash = "sha256-7si62h1nXnAzEmloThCcOeY3VhfSIFV+7kWKgJywcvk=";
++    hash = "sha256-b/RuAy/A1e5kWJ2x4+/sZ7VDGW1StiXMF/g6kXHSoWQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -29,7 +29,7 @@ let
+     pname = "${pname}-frontend";
+     inherit version;
+     src = "${src}/src/web/web-service/frontend";
+-    npmDepsHash = "sha256-7UVfPICyIbHEClpr3p7eDR46OUzS8mVf6P7phnDpVLk=";
++    npmDepsHash = "sha256-8KenFVtfxC0jkfZHHuYeV2Dj2kmzHUQTeACvRtOyZLA=";
+     dontNpmBuild = true;
+   };
+ in
+@@ -69,11 +69,8 @@ stdenv.mkDerivation {
+   '';
+ 
+   cmakeFlags = [
+-    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+-
+     (lib.cmakeBool "BUILD_TESTING" false)
+     (lib.cmakeBool "INSTALL_SYSTEMD_UNIT" false)
+-    (lib.cmakeBool "Boost_USE_STATIC_LIBS" false)
+     (lib.cmakeBool "OTBR_REST" true)
+ 
+     # OpenThread's built-in mDNS publisher (upstream default). No Avahi daemon needed.
