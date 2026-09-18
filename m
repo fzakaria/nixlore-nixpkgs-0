@@ -1,49 +1,49 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/19] treewide: replace reimplemented helpers with existing lib functions
-Date: Fri, 18 Sep 2026 18:58:39 +0000
-Message-ID: <564688@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/19] mozilla binary packages: use lib.hasPrefix
+Date: Fri, 18 Sep 2026 18:58:40 +0000
+Message-ID: <564688.patch.63bb1ff4fd86@nixpkgs.nixlore.dev>
+In-Reply-To: <564688@nixpkgs.nixlore.dev>
+References: <564688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564688/commits/63bb1ff4fd86d1b643e9b52973642a00e50f2d5e
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Some regexing and AST search revealed many functions that were already defined
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564688
-base-commit: bf68538028d2e18ae913a4c595c42e75c765512d
+ pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 +---
+ .../networking/mailreaders/thunderbird-bin/default.nix        | 4 +---
+ 2 files changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+index 07423c272088..f1e04ee17191 100644
+--- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
++++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+@@ -44,9 +44,7 @@ let
+ 
+   arch = mozillaPlatforms.${stdenv.hostPlatform.system};
+ 
+-  isPrefixOf = prefix: string: builtins.substring 0 (builtins.stringLength prefix) string == prefix;
+-
+-  sourceMatches = locale: source: (isPrefixOf source.locale locale) && source.arch == arch;
++  sourceMatches = locale: source: (lib.hasPrefix source.locale locale) && source.arch == arch;
+ 
+   policies = {
+     DisableAppUpdate = true;
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+index a0403dccbbeb..ab490aa4cf5a 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+@@ -46,9 +46,7 @@ let
+ 
+   arch = mozillaPlatforms.${stdenv.hostPlatform.system} or throwSystem;
+ 
+-  isPrefixOf = prefix: string: builtins.substring 0 (builtins.stringLength prefix) string == prefix;
+-
+-  sourceMatches = locale: source: (isPrefixOf source.locale locale) && source.arch == arch;
++  sourceMatches = locale: source: (lib.hasPrefix source.locale locale) && source.arch == arch;
+ 
+   defaultSource = lib.findFirst (sourceMatches "en-US") { } sources;
+ 
