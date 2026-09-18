@@ -1,81 +1,93 @@
-From: "brudel" <brudel13742@gmail.com>
+From: "anispwyn" <anispwyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailspin: 6.1.0 -> 7.0.0
-Date: Fri, 18 Sep 2026 05:57:53 +0000
-Message-ID: <564448.patch.04c6d45ed927@nixpkgs.nixlore.dev>
-In-Reply-To: <564448@nixpkgs.nixlore.dev>
-References: <564448@nixpkgs.nixlore.dev>
+Subject: Build failure: nodejs-slim_26.x86_64-linux
+Date: Fri, 18 Sep 2026 06:00:07 +0000
+Message-ID: <564449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564448/commits/04c6d45ed92719fe7d7b12753b5f65f7295db247
-X-GitHub-Login: brudel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564449
+X-GitHub-Login: anispwyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bensadeh/tailspin/blob/7.0.0/CHANGELOG.md
+### Nixpkgs version
 
-Also:
-- Drop the postPatch that rewrote tests/utils.rs's hardcoded
-  target/debug path. That file is gone upstream; tests now locate
-  the binary via Cargo's CARGO_BIN_EXE_tspin, which is target-triple
-  aware, so the workaround is obsolete.
-- Add procps to nativeCheckInputs: new e2e tests in this release
-  supervise the pager subprocess via pgrep/kill, which requires
-  procps to be on PATH during the check phase.
-- Skip four of those e2e tests on non-Linux/Cygwin via checkFlags:
-  they depend on pgrep, which procps doesn't provide there. The
-  program itself works fine on Darwin, confirmed in review.
-  (per review from @abus-sh)
+- Unstable (26.11)
 
-Assisted-by: Claude Sonnet 5
+### Steps to reproduce
+
+- use nixos-unstable-small
+- build either latest or v26
+- build succeed but test fails
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/345890932
+
+### Relevant log output
+
+```console
+ok 5769 wpt/test-webstorage
+  ---
+  duration_ms: 2008.84500
+  ...
+ok 5770 wpt/test-workers
+  ---
+  duration_ms: 707.24800
+  ...
+
+Failed tests:
+out/Release/node /build/node-v26.9.0/test/parallel/test-fs-cp-async-file-modes.mjs
+make: *** [Makefile:631: test-ci-js] Error 1
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.4, NixOS, 26.11 (Zokor), 26.11.20260908.d6524aa`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.95.2
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/anisp/.config/nix/nix.conf:/nix/store/44wk614nwm58bak0f6gf80xq0xxdfk4z-stylix-kde-config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/anisp/.local/share/flatpak/exports/etc/xdg/nix/nix.conf:/var/lib/flatpak/exports/etc/xdg/nix/nix.conf:/home/anisp/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/anisp/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/anisp/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/i3x3d9ym1ja94vpjn14in2snyg2rpnnn-lix-2.95.2/share`
+ - nixpkgs: `/nix/store/j0xsrr9a6dx6b4rf3lnzmak43ff82cs6-source`
+
+
+
+### Notify maintainers
+
+
+
+@aduh95 take your time!
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
 ---
- pkgs/by-name/ta/tailspin/package.nix | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/by-name/ta/tailspin/package.nix b/pkgs/by-name/ta/tailspin/package.nix
-index df4bee0faadd..922f0f984cf0 100644
---- a/pkgs/by-name/ta/tailspin/package.nix
-+++ b/pkgs/by-name/ta/tailspin/package.nix
-@@ -3,6 +3,7 @@
-   rustPlatform,
-   fetchFromGitHub,
-   installShellFiles,
-+  procps,
-   stdenv,
-   versionCheckHook,
-   nix-update-script,
-@@ -10,23 +11,27 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "tailspin";
--  version = "6.1.0";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "bensadeh";
-     repo = "tailspin";
-     tag = finalAttrs.version;
--    hash = "sha256-9+uu9q9tGIWFnyYpy+HHD5UUCsxUDLRlZlo0Ap4ezsY=";
-+    hash = "sha256-RI604v8ImQSgvNUGsnCLe6FuzEMJwE0tNVuFLmJLwvM=";
-   };
- 
--  cargoHash = "sha256-C3OORW5aeDrRDTlfvRNW3RLE0p8wFs1qbIKl/XpzThs=";
-+  cargoHash = "sha256-kcd6rBoonoCKuybVIVtZqt+njHFhVDTjTyF2UURuOSI=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  postPatch = ''
--    substituteInPlace tests/utils.rs --replace-fail \
--      'target/debug' "target/${stdenv.hostPlatform.rust.rustcTargetSpec}/$cargoCheckType"
--  '';
-+  nativeCheckInputs = [ procps ];
-+  checkFlags = lib.optionals (!(stdenv.hostPlatform.isLinux || stdenv.hostPlatform.isCygwin)) [
-+    # Requires pgrep, which is not provided by procps on non-Linux systems
-+    "--skip=failing_pager_spawn_kills_the_exec_child"
-+    "--skip=pager_killed_by_ctrl_c_is_a_quiet_quit"
-+    "--skip=quitting_the_pager_kills_the_exec_child"
-+    "--skip=stream_error_while_paging_kills_the_pager"
-+  ];
- 
-   postInstall = ''
-     installShellCompletion completions/tspin.{bash,fish,zsh}
+GitHub: https://github.com/NixOS/nixpkgs/issues/564449
