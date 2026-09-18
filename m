@@ -1,51 +1,43 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sentence-transformers: 6.0.1 -> 6.1.0
-Date: Fri, 18 Sep 2026 16:20:46 +0000
-Message-ID: <564643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sentence-transformers: 6.0.1 -> 6.1.0
+Date: Fri, 18 Sep 2026 16:20:47 +0000
+Message-ID: <564643.patch.724a48be73ad@nixpkgs.nixlore.dev>
+In-Reply-To: <564643@nixpkgs.nixlore.dev>
+References: <564643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564643/commits/724a48be73ad84b3202b6a75aec3fcb2abae6f3c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/huggingface/sentence-transformers/compare/v6.0.1...v6.1.0
+
 Changelog: https://github.com/huggingface/sentence-transformers/releases/tag/v6.1.0
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564643
-base-commit: 7d3fd0a06203d55c2b13a7e6b13d4963e593e953
+ .../python-modules/sentence-transformers/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/sentence-transformers/default.nix b/pkgs/development/python-modules/sentence-transformers/default.nix
+index 441d0c5fd0aa..20db7606562f 100644
+--- a/pkgs/development/python-modules/sentence-transformers/default.nix
++++ b/pkgs/development/python-modules/sentence-transformers/default.nix
+@@ -34,7 +34,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "sentence-transformers";
+-  version = "6.0.1";
++  version = "6.1.0";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -42,7 +42,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "huggingface";
+     repo = "sentence-transformers";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-SKN9n9rYku3VUzafSiDflkz02V0NV7pXPHZIbKURoTk=";
++    hash = "sha256-65ImwbtYh07BeztkXd/wbiYMTFRg8yYRmJcrLyjU1V0=";
+   };
+ 
+   build-system = [ setuptools ];
