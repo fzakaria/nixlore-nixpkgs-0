@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitsnpicas: 2.2 -> 2.2.2
-Date: Fri, 18 Sep 2026 21:00:21 +0000
-Message-ID: <564713.patch.cddb37976076@nixpkgs.nixlore.dev>
-In-Reply-To: <564713@nixpkgs.nixlore.dev>
-References: <564713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esp-generate: 1.3.0 -> 1.4.0
+Date: Fri, 18 Sep 2026 21:01:08 +0000
+Message-ID: <564614.r5252567102@nixpkgs.nixlore.dev>
+In-Reply-To: <564614@nixpkgs.nixlore.dev>
+References: <564614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564713/commits/cddb37976076b2658fb9af638e07fea6cb249762
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564614#pullrequestreview-5252567102
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitsnpicas/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/bi/bitsnpicas/package.nix b/pkgs/by-name/bi/bitsnpicas/package.nix
-index caa1bcb23339..f9c2523d4c59 100644
---- a/pkgs/by-name/bi/bitsnpicas/package.nix
-+++ b/pkgs/by-name/bi/bitsnpicas/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "bitsnpicas";
--  version = "2.2";
-+  version = "2.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "kreativekorp";
-     repo = "bitsnpicas";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-TIpnefPLHgKXJfBhrYbYG+/kpHjWpk/VrJvu1LKHf4o=";
-+    hash = "sha256-+LmAav7E5boKNVby4YusSqNGt4PSSnefxsF10O8/deo=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
