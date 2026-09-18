@@ -1,17 +1,21 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.73 -> 1.0.83
-Date: Fri, 18 Sep 2026 17:18:46 +0000
-Message-ID: <562292.c5733599070@nixpkgs.nixlore.dev>
-In-Reply-To: <562292@nixpkgs.nixlore.dev>
-References: <562292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/nixos: restructure manual into {guides,reference}
+Date: Fri, 18 Sep 2026 17:40:01 +0000
+Message-ID: <562318.r5250816727@nixpkgs.nixlore.dev>
+In-Reply-To: <562318@nixpkgs.nixlore.dev>
+References: <562318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562292#issuecomment-5733599070
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562318#pullrequestreview-5250816727
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @me-and shucks so sorry! Errant nix-update usage, will try to be more vigilant in the future.
+Approved.
 
-No worries! I was briefly confused when looking at the commit logs and thought it was worth mentioning, but as problems go it's not an issue!
+lgtm
+
+Nice reordering of the pages in the navigation. This is way more intuitive now.
+
+Reviewed-by: friedow <friedow@users.noreply.github.com>
