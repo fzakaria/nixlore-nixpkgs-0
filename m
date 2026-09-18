@@ -1,49 +1,49 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openobserve: 1.0.1 -> 1.0.3
-Date: Fri, 18 Sep 2026 12:47:57 +0000
-Message-ID: <564579@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openobserve: 1.0.1 -> 1.0.2
+Date: Fri, 18 Sep 2026 12:47:58 +0000
+Message-ID: <564579.patch.cac97ae76a1e@nixpkgs.nixlore.dev>
+In-Reply-To: <564579@nixpkgs.nixlore.dev>
+References: <564579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564579/commits/cac97ae76a1eb3ccc9cea58c94a18feded5aeefe
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch version was bumped in the middle of getting the previous PR merged...
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564579
-base-commit: b95fc8a18fe27d39389c28dee407fbac8952ec98
+ pkgs/by-name/op/openobserve/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/openobserve/package.nix b/pkgs/by-name/op/openobserve/package.nix
+index 31afdf0a5864..10dfbe81dacc 100644
+--- a/pkgs/by-name/op/openobserve/package.nix
++++ b/pkgs/by-name/op/openobserve/package.nix
+@@ -22,7 +22,7 @@
+ }:
+ 
+ let
+-  version = "1.0.1";
++  version = "1.0.2";
+   updateScript = gitUpdater {
+     rev-prefix = "v";
+     ignoredVersions = "rc";
+@@ -47,7 +47,7 @@ if enableEnterprise then
+ 
+     src = fetchurl {
+       url = "https://downloads.openobserve.ai/releases/o2-enterprise/v${finalAttrs.version}/openobserve-ee-v${finalAttrs.version}-linux-amd64-musl.tar.gz";
+-      hash = "sha256-dcdprmmIIF/8QfrWYkLspFjqTDUuHHE4RFpUPSHIqcA=";
++      hash = "sha256-W8nKGI4Cq4nIW9JkNecRroKSTxHWYzCapSicW5rlJnw=";
+     };
+ 
+     # The tarball is a single flat `openobserve` binary.
+@@ -139,7 +139,7 @@ else
+         owner = "openobserve";
+         repo = "openobserve";
+         tag = "v${finalAttrs.version}";
+-        hash = "sha256-rC4aykzrcMskAtEyW3XJyAYG4H0p+mTe66uyrfZr+3U=";
++        hash = "sha256-hO4gdMGCJ/LVI3JoUyZxv3RK3TQ9FqDz9lJV7szeP3E=";
+       };
+ 
+       patches = [
