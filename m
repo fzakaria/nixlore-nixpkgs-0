@@ -1,53 +1,53 @@
-From: "Katja Ramona Sophie Kwast (zaphyra)" <git@zaphyra.eu>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomuks: 26.08 -> 26.09
-Date: Fri, 18 Sep 2026 18:36:55 +0000
-Message-ID: <564683.patch.074d2a65bcdd@nixpkgs.nixlore.dev>
-In-Reply-To: <564683@nixpkgs.nixlore.dev>
-References: <564683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] octomap: 1.10.0 -> 1.10.1, casadi: fix python build
+Date: Fri, 18 Sep 2026 18:37:31 +0000
+Message-ID: <564684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564683/commits/074d2a65bcdd6f6b0ff860d92065cc0900972430
-X-GitHub-Login: katjakwast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564684
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gomuks/gomuks/releases/tag/v0.2609.0
----
- pkgs/by-name/go/gomuks-web/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/OctoMap/octomap/compare/v1.10.0...v1.10.1
 
-diff --git a/pkgs/by-name/go/gomuks-web/package.nix b/pkgs/by-name/go/gomuks-web/package.nix
-index c6f53fcf3a09..5e70fe8a626f 100644
---- a/pkgs/by-name/go/gomuks-web/package.nix
-+++ b/pkgs/by-name/go/gomuks-web/package.nix
-@@ -11,17 +11,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gomuks-web";
--  version = "26.08";
-+  version = "26.09";
- 
-   src = fetchFromGitHub {
-     owner = "gomuks";
-     repo = "gomuks";
-     tag = "v0.${lib.replaceStrings [ "." ] [ "" ] finalAttrs.version}.0";
--    hash = "sha256-2HjMHd6qUkRiF/XdP/iW7TT55tHnJHsLRCIakTf4DQc=";
-+    hash = "sha256-s/xB4L5m0OuaZUG7ESOxPRGq9dSzlhfzppexvZD2fKc=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-EAzCVLxxB5n3exq/NXY3ORMcrHRh6LqONAzXp1n3sgg=";
-+  vendorHash = "sha256-8Ctgfpaz+feXhlZszrwZ/SUQLhOdMQkJVzxgywFrga8=";
- 
-   nativeBuildInputs = [
-     nodejs
-@@ -37,7 +37,7 @@ buildGoModule (finalAttrs: {
-     npmRoot = "web";
-     npmDeps = fetchNpmDeps {
-       src = "${finalAttrs.src}/web";
--      hash = "sha256-2QXKaUXe15svQQia1sWwab42vI68He3pBN7xiOZ+UKE=";
-+      hash = "sha256-t45wpiuBy9S2UaI/bQJqHOCWn11QWlcEuP7lNrgH90E=";
-     };
-   };
- 
+Changelog: https://github.com/OctoMap/octomap/releases/tag/v1.10.1
+
+While here, fix casadi broken by #563966
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564684
+base-commit: c80073788adf88abfdc443465311f00e7a231600
