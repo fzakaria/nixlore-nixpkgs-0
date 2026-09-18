@@ -1,15 +1,17 @@
-From: "me-and" <me-and@users.noreply.github.com>
+From: "elafarge" <elafarge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-copilot-cli: 1.0.73 -> 1.0.83
-Date: Fri, 18 Sep 2026 09:58:03 +0000
-Message-ID: <562292.c5728388211@nixpkgs.nixlore.dev>
-In-Reply-To: <562292@nixpkgs.nixlore.dev>
-References: <562292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] davinci-resolve: fix source hash
+Date: Fri, 18 Sep 2026 10:44:05 +0000
+Message-ID: <562336.c5728882716@nixpkgs.nixlore.dev>
+In-Reply-To: <562336@nixpkgs.nixlore.dev>
+References: <562336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562292#issuecomment-5728388211
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562336#issuecomment-5728882716
+X-GitHub-Login: elafarge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Too late now, but ideally the commit message would have been updated to accurately report the version change here.
+@toXel if I get things right, PR needs to be approved by a committer before it can be merged. I don't have access to the committer list, by any chance, could you ping one ? 
+
+Unless I'm mistaken and all we need is to force trigger the CI, which I don't think I can do either :cry:
