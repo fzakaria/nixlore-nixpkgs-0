@@ -1,62 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protobuf: 36.1 -> 36.2
-Date: Fri, 18 Sep 2026 08:52:10 +0000
-Message-ID: <564481.c5727610543@nixpkgs.nixlore.dev>
-In-Reply-To: <564481@nixpkgs.nixlore.dev>
-References: <564481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiounifi: 95 -> 96
+Date: Fri, 18 Sep 2026 08:53:03 +0000
+Message-ID: <564482.r5245987120@nixpkgs.nixlore.dev>
+In-Reply-To: <564482@nixpkgs.nixlore.dev>
+References: <564482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564481#issuecomment-5727610543
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564482#pullrequestreview-5245987120
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 564481 --package protobuf.tests --package protobuf`
-Commit: `ba6dee0339eb6edd2801b3172d6af6c30d1eade6`
-
----
-### `x86_64-linux`
-
-  ✅ 4 tests built:
-
-- protobuf.tests.grpc
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.version
-- protobuf.tests.celery
-
-  ✅ 1 package built:
-
-- protobuf
-
----
-### `aarch64-linux`
-
-  ✅ 4 tests built:
-
-- protobuf.tests.version
-- protobuf.tests.grpc
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.celery
-
-  ✅ 1 package built:
-
-- protobuf
-
----
-### `aarch64-darwin`
-
-  ✅ 4 tests built:
-
-- protobuf.tests.version
-- protobuf.tests.pythonProtobuf
-- protobuf.tests.grpc
-- protobuf.tests.celery
-
-  ✅ 1 package built:
-
-- protobuf
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
