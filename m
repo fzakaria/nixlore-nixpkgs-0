@@ -1,73 +1,49 @@
-From: "zackmsa777-a11y" <zackmsa777-a11y@users.noreply.github.com>
+From: "fugidev" <fugidev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustftechh: init at 0.1.0
-Date: Fri, 18 Sep 2026 12:55:49 +0000
-Message-ID: <564581.patch.fd034a1c1705@nixpkgs.nixlore.dev>
-In-Reply-To: <564581@nixpkgs.nixlore.dev>
-References: <564581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sable-unwrapped: 1.20.0 -> 1.22.6
+Date: Fri, 18 Sep 2026 12:56:07 +0000
+Message-ID: <564582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564581/commits/fd034a1c17054c9b9d69157524d2a7705654bd58
-X-GitHub-Login: zackmsa777-a11y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564582
+X-GitHub-Login: fugidev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix        |  6 ++++++
- pkgs/by-name/ru/rustftechh/package.nix | 30 ++++++++++++++++++++++++++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/ru/rustftechh/package.nix
+resolves #561536
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 8495bc41199a..3a13f772ae2d 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -32334,6 +32334,12 @@
-     githubId = 19353212;
-     name = "Maxwell Anderson";
-   };
-+  zackmsa777-a11y = {
-+    name = "zackmsa777-a11y";
-+    email = "zackmsa777-a11y@users.noreply.github.com";
-+    github = "zackmsa777-a11y";
-+    githubId = 243164115;
-+  };
-   zagy = {
-     email = "cz@flyingcircus.io";
-     github = "zagy";
-diff --git a/pkgs/by-name/ru/rustftechh/package.nix b/pkgs/by-name/ru/rustftechh/package.nix
-new file mode 100644
-index 000000000000..042c356fda4f
---- /dev/null
-+++ b/pkgs/by-name/ru/rustftechh/package.nix
-@@ -0,0 +1,30 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchCrate,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "rustftechh";
-+  version = "0.1.0";
-+
-+  src = fetchCrate {
-+    inherit (finalAttrs) pname version;
-+    hash = "sha256-9gnfvRGw0FHnn8L2Q6vM6wMAYec6xcrR+MzcqI0ZAuw=";
-+  };
-+
-+  cargoHash = "sha256-HI0RhTn0GvjVq/pof2ZICOnwJgtYr0SKac+i55M2ptc=";
-+
-+  meta = {
-+    description = "Blazingly fast system information fetch tool written in Rust";
-+    homepage = "https://github.com/zackmsa777-a11y/rustfetch";
-+    changelog = "https://github.com/zackmsa777-a11y/rustfetch/blob/master/CHANGELOG.md";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    mainProgram = "rustfetch";
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ zackmsa777-a11y ];
-+  };
-+})
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564582
+base-commit: 9d1b13854f70055eb6dabe945d54637a4f53db25
