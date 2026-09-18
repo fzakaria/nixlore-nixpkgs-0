@@ -1,29 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.catkin-pkg: 1.1.0 -> 1.1.1
-Date: Fri, 18 Sep 2026 08:29:20 +0000
-Message-ID: <564457.c5727366263@nixpkgs.nixlore.dev>
-In-Reply-To: <564457@nixpkgs.nixlore.dev>
-References: <564457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix graphical nixos tests on darwin
+Date: Fri, 18 Sep 2026 08:31:28 +0000
+Message-ID: <564419.r5245813304@nixpkgs.nixlore.dev>
+In-Reply-To: <564419@nixpkgs.nixlore.dev>
+References: <564419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564457#issuecomment-5727366263
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564419#pullrequestreview-5245813304
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wentasah wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :x: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: wentasah is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+Thanks for the PR! I really appreciate the commit separation. Looks good, could you please share what commands exactly did you run and on which platforms?
 
-:x: Pull Request could not be merged (#305350)
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
