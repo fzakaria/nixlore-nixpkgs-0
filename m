@@ -1,25 +1,48 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk-doc: fix unpatched shebang, modernize
-Date: Fri, 18 Sep 2026 19:46:14 +0000
-Message-ID: <564567.r5251949826@nixpkgs.nixlore.dev>
-In-Reply-To: <564567@nixpkgs.nixlore.dev>
-References: <564567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aw-watcher-steam: init at 0-unstable-2025-06-16
+Date: Fri, 18 Sep 2026 19:48:41 +0000
+Message-ID: <564642.c5735359477@nixpkgs.nixlore.dev>
+In-Reply-To: <564642@nixpkgs.nixlore.dev>
+References: <564642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564567#pullrequestreview-5251949826
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564642#issuecomment-5735359477
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-- Diff LGTM
-- After rebasing on the merge base between `master` and `staging` (2e032a04454b525daa6c6651264aaa5d3e98cf54 at the time of writing) on `x86_64-linux`:
-  - Verified that `gtk-doc` builds
-  - Verified that `$out/bin/gtkdocize --help` outputs help text
-  - Verified that the build output diff is what you'd expect (store paths + the fixed shebang)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Thanks!
+Command: `nixpkgs-review pr 564642`
+Commit: [`6a259ddee155a4b962d4fd21b860a76f8fd9ad6e`](https://github.com/NixOS/nixpkgs/commit/6a259ddee155a4b962d4fd21b860a76f8fd9ad6e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6a259ddee155a4b962d4fd21b860a76f8fd9ad6e..pull/564642/head))
+Merge: [`90043c272f28ee325507d5ef799599906bd2d95b`](https://github.com/NixOS/nixpkgs/commit/90043c272f28ee325507d5ef799599906bd2d95b)
 
-Reviewed-by: thunze <thunze@users.noreply.github.com>
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35387627443/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aw-watcher-steam
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- aw-watcher-steam
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- aw-watcher-steam
