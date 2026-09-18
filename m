@@ -1,8 +1,8 @@
 From: "elisaado" <elisaado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mattermost-desktop: fix aarch64 build by ignoring musl in patchelf
-Date: Fri, 18 Sep 2026 15:41:20 +0000
-Message-ID: <564042.closed.1789746080@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2026 15:41:22 +0000
+Message-ID: <564042.reopened.1789746082@nixpkgs.nixlore.dev>
 In-Reply-To: <564042@nixpkgs.nixlore.dev>
 References: <564042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
