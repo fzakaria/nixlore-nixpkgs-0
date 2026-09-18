@@ -1,15 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sessionprobe: init at 1.0.0
-Date: Fri, 18 Sep 2026 19:22:10 +0000
-Message-ID: <564689.r5251724442@nixpkgs.nixlore.dev>
-In-Reply-To: <564689@nixpkgs.nixlore.dev>
-References: <564689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chromium,chromedriver: 153.0.8010.47 -> 153.0.8010.52
+Date: Fri, 18 Sep 2026 19:26:20 +0000
+Message-ID: <564634.merged.1789759580@nixpkgs.nixlore.dev>
+In-Reply-To: <564634@nixpkgs.nixlore.dev>
+References: <564634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564689#pullrequestreview-5251724442
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564634
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds successfully on Darwin for me with `__darwinAllowLocalNetworking = true;`
+Merged into master as a3365ac4cf5f51831bc8f27e2c7ea6c2e48023ae.
