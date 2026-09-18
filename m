@@ -1,43 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] nuclei: 3.11.0 -> 3.11.1
-Date: Fri, 18 Sep 2026 10:05:26 +0000
-Message-ID: <564536.patch.b618c906a20b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] nuclei: remove obsolete ldflags entry
+Date: Fri, 18 Sep 2026 10:05:27 +0000
+Message-ID: <564536.patch.d3b1ffad238e@nixpkgs.nixlore.dev>
 In-Reply-To: <564536@nixpkgs.nixlore.dev>
 References: <564536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564536/commits/b618c906a20b737d2bed9b7d08a3a9527e758e17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564536/commits/d3b1ffad238e75170e1adad630a3eb5c08920165
 X-GitHub-Login: Misaka13514
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit defd937660b01c503f56b9b4e8243425a8bd3ce6)
+(cherry picked from commit 520a0c08e92f7bc65c14953366ecd9b21df5f632)
 ---
- pkgs/by-name/nu/nuclei/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nu/nuclei/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/nu/nuclei/package.nix b/pkgs/by-name/nu/nuclei/package.nix
-index e29430a782c4..15807d402560 100644
+index 15807d402560..b1cd5b4b0169 100644
 --- a/pkgs/by-name/nu/nuclei/package.nix
 +++ b/pkgs/by-name/nu/nuclei/package.nix
-@@ -7,16 +7,16 @@
+@@ -24,10 +24,7 @@ buildGoModule (finalAttrs: {
  
- buildGoModule (finalAttrs: {
-   pname = "nuclei";
--  version = "3.11.0";
-+  version = "3.11.1";
+   nativeInstallCheckInputs = [ versionCheckHook ];
  
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-1cEOdL/SKoG4wVt5sYOXHAbO5Id+OpV4FdPjA5Apc8c=";
-+    hash = "sha256-iXeMYiri3gwfjXnWgSgGOtcXFqZynSzGXnVIM6hOH5Y=";
-   };
+-  ldflags = [
+-    "-w"
+-    "-s"
+-  ];
++  ldflags = [ "-s" ];
  
--  vendorHash = "sha256-CKb1RUk3Qdmj6umXBWfoQSaqIwNMbcia5XeO08xNCa4=";
-+  vendorHash = "sha256-N7Oj55t5PO17sRkxafbG4UsejjpLBVAoSC5t0R2tD1k=";
- 
-   proxyVendor = true; # hash mismatch between Linux and Darwin
- 
+   # Test files are not part of the release tarball
+   doCheck = false;
