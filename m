@@ -1,40 +1,39 @@
 From: "Anne Jan Brouwer" <brouwer@annejan.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] qtpass: point QT_TOOL.lrelease.binary at qttools
-Date: Fri, 18 Sep 2026 22:13:46 +0000
-Message-ID: <564728.patch.021a107a4d0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] qtpass: 1.8.1 -> 1.8.3
+Date: Fri, 18 Sep 2026 22:13:47 +0000
+Message-ID: <564728.patch.f57e41b44ba9@nixpkgs.nixlore.dev>
 In-Reply-To: <564728@nixpkgs.nixlore.dev>
 References: <564728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564728/commits/021a107a4d0d7783892044e5cc622dd74480a6eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564728/commits/f57e41b44ba96e3bb89074087493e39b27c031fe
 X-GitHub-Login: annejan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CONFIG += lrelease finds lrelease through qtPrepareTool, which ignores
-QMAKE_LRELEASE and only honours QT_TOOL.lrelease.binary, so the build
-still ran qtbase's bin/lrelease, which does not exist in nixpkgs.
+https://github.com/IJHack/QtPass/releases/tag/v1.8.3
 ---
- pkgs/by-name/qt/qtpass/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/qt/qtpass/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/qt/qtpass/package.nix b/pkgs/by-name/qt/qtpass/package.nix
-index 9a8dad288945..7ebad9e3f1e1 100644
+index 7ebad9e3f1e1..af2d1694003c 100644
 --- a/pkgs/by-name/qt/qtpass/package.nix
 +++ b/pkgs/by-name/qt/qtpass/package.nix
-@@ -45,9 +45,11 @@ stdenv.mkDerivation (finalAttrs: {
-   ]);
+@@ -13,13 +13,13 @@
  
-   qmakeFlags = [
--    # qtpass.pri expects lrelease/lupdate next to qmake ($$[QT_INSTALL_BINS]);
--    # in nixpkgs they live in qttools, and the build runs both.
--    "QMAKE_LRELEASE=${lib.getDev qt6Packages.qttools}/bin/lrelease"
-+    # lrelease/lupdate live in qttools, not next to qmake. CONFIG += lrelease
-+    # resolves the tool through qtPrepareTool, which only honours
-+    # QT_TOOL.lrelease.binary (see https://github.com/NixOS/nixpkgs/issues/214765);
-+    # QMAKE_LUPDATE covers qtpass.pri's lupdate.
-+    "QT_TOOL.lrelease.binary=${lib.getDev qt6Packages.qttools}/bin/lrelease"
-     "QMAKE_LUPDATE=${lib.getDev qt6Packages.qttools}/bin/lupdate"
-   ];
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "qtpass";
+-  version = "1.8.1";
++  version = "1.8.3";
  
+   src = fetchFromGitHub {
+     owner = "IJHack";
+     repo = "QtPass";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-FDqRM7wMyxWBHWg5LYIlXoL4RAtx3wK45IIXn0Z4zXM=";
++    hash = "sha256-6PIQwMtz5Zv+BOmM4BsZwz1btgMsB2+hJieVGERjS6M=";
+   };
+ 
+   postPatch = ''
