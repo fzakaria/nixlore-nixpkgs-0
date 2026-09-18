@@ -1,89 +1,29 @@
-From: "novalkun" <novalkun@gmail.com>
+From: "novalkun" <novalkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wgnord: 0.2.1 -> 0.2.2
-Date: Fri, 18 Sep 2026 02:34:37 +0000
-Message-ID: <564414.patch.7e2b3626c4f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] wgnord: 0.2.1 -> 0.2.2
+Date: Fri, 18 Sep 2026 02:37:05 +0000
+Message-ID: <564414.r5243718469@nixpkgs.nixlore.dev>
 In-Reply-To: <564414@nixpkgs.nixlore.dev>
 References: <564414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564414/commits/7e2b3626c4f3c3a7c84dfdac53cd083684a67909
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564414#pullrequestreview-5243718469
+X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update src.hash, install template.conf, turn the new query alias
-into a function so resholve can see curl, add gawk for status,
-and adopt the package.
+Approved.
 
-Resolves #438189
-Supersedes #453208
+Backport of #562767 to `release-26.05`.
 
-(cherry picked from commit 0d761b20d3d2b3b0470e8a41ca47a2d7c52b959f)
----
- pkgs/by-name/wg/wgnord/package.nix | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+Verified:
+- Content is identical to the merged change on `master` — same result blob, single commit with a proper `cherry picked from commit 0d761b20...` marker.
+- `release-26.05` is still on 0.2.1, so this is a clean patch-version update.
+- 0.2.2 source hash re-checked against the upstream tarball and matches.
+- The resholve adjustments are correct for 0.2.2: `gawk` for the new `status` function, `template.conf` installation + substitution, and the `query` alias rewritten as a function so resholve can resolve `curl`.
 
-diff --git a/pkgs/by-name/wg/wgnord/package.nix b/pkgs/by-name/wg/wgnord/package.nix
-index 6fbaf93240be..e2eaeb6a0fad 100644
---- a/pkgs/by-name/wg/wgnord/package.nix
-+++ b/pkgs/by-name/wg/wgnord/package.nix
-@@ -2,6 +2,7 @@
-   bash,
-   coreutils,
-   curl,
-+  gawk,
-   fetchFromGitHub,
-   gnugrep,
-   gnused,
-@@ -14,19 +15,21 @@
- 
- resholve.mkDerivation (finalAttrs: {
-   pname = "wgnord";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "phirecc";
-     repo = "wgnord";
-     rev = finalAttrs.version;
--    hash = "sha256-26cfYXtZVQ7kIRxY6oNGCqIjdw/hjwXhVKimVgolLgk=";
-+    hash = "sha256-K7O3SI24bkaLuEF+7FmbXUx7H0gPKsLttEmSCc3PT2c=";
-   };
- 
-   postPatch = ''
-+    sed -i 's|^alias query=.*|query() { curl -s -H "User-Agent: NordApp Linux $version $kernel-generic" "$@"; }|' wgnord
-     substituteInPlace wgnord \
--      --replace '$conf_dir/countries.txt' "$out/share/countries.txt" \
--      --replace '$conf_dir/countries_iso31662.txt' "$out/share/countries_iso31662.txt"
-+      --replace-fail '$conf_dir/countries.txt' "$out/share/countries.txt" \
-+      --replace-fail '$conf_dir/countries_iso31662.txt' "$out/share/countries_iso31662.txt" \
-+      --replace-fail '$conf_dir/template.conf' "$out/share/template.conf"
-   '';
- 
-   dontBuild = true;
-@@ -35,6 +38,7 @@ resholve.mkDerivation (finalAttrs: {
-     install -Dm 755 wgnord -t $out/bin/
-     install -Dm 644 countries.txt -t $out/share/
-     install -Dm 644 countries_iso31662.txt -t $out/share/
-+    install -Dm 644 template.conf -t $out/share/
-   '';
- 
-   solutions.default = {
-@@ -43,6 +47,7 @@ resholve.mkDerivation (finalAttrs: {
-     inputs = [
-       coreutils
-       curl
-+      gawk
-       gnugrep
-       gnused
-       iproute2
-@@ -59,7 +64,7 @@ resholve.mkDerivation (finalAttrs: {
-   meta = {
-     description = "NordVPN Wireguard (NordLynx) client in POSIX shell";
-     homepage = "https://github.com/phirecc/wgnord";
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ novalkun ];
-     license = lib.licenses.mit;
-     mainProgram = "wgnord";
-     platforms = lib.platforms.linux;
+Acceptable for the release per CONTRIBUTING ("patch versions with fixes"). Built/tested on `master`; the checks on this branch were still finishing at the time of review.
+
+Heads-up for the merger: the merge-bot can't merge this one, since `wgnord` has no maintainers registered on `release-26.05` yet (the `novalkun` adoption is part of this very backport), so this needs a committer to merge.
+
+Reviewed-by: novalkun <novalkun@users.noreply.github.com>
