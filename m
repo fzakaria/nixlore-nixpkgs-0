@@ -1,30 +1,22 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "abathur" <abathur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ripdrag: 0.4.12 -> 0.4.13
-Date: Fri, 18 Sep 2026 20:21:50 +0000
-Message-ID: <564580.c5735725313@nixpkgs.nixlore.dev>
-In-Reply-To: <564580@nixpkgs.nixlore.dev>
-References: <564580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [WIP] bats.libraries: run tests, update bats-detik
+Date: Fri, 18 Sep 2026 20:22:54 +0000
+Message-ID: <564706.rc4050417673@nixpkgs.nixlore.dev>
+In-Reply-To: <564706.patch.7ae571586284@nixpkgs.nixlore.dev>
+References: <564706@nixpkgs.nixlore.dev> <564706.patch.7ae571586284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564580#issuecomment-5735725313
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564706#discussion_r4050417673
+X-GitHub-Login: abathur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JarvisCraft wants to merge this PR.
+> diff --git a/pkgs/by-name/ba/bats/libraries.nix b/pkgs/by-name/ba/bats/libraries.nix
+> @@ -47,6 +56,21 @@
+>        cp -r src "$out/share/bats/bats-file"
+>        runHook postInstall
+>      '';
+> +    passthru.testPatch = ''
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: JarvisCraft is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: JarvisCraft is a maintainer of all touched packages on the master branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+I don't love the split between test-related patching and the tests, but see comment on the test function for reflection on reason.
