@@ -1,50 +1,29 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dnadd: restrict to linux platform
-Date: Fri, 18 Sep 2026 13:17:45 +0000
-Message-ID: <564590@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dnadd: restrict to linux platform
+Date: Fri, 18 Sep 2026 13:17:46 +0000
+Message-ID: <564590.patch.e54a41f61d84@nixpkgs.nixlore.dev>
+In-Reply-To: <564590@nixpkgs.nixlore.dev>
+References: <564590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564590/commits/e54a41f61d84b28ab57002734c1502b9e1e24383
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/issues/563742
-
-Fixes Hydra Darwin build failure by restricting the package to Linux, as dnadd is intended for use on NixOS.
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564590
-base-commit: c0902c23ee443fac774a5161ee65d19393ace14b
+ pkgs/by-name/dn/dnadd/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/by-name/dn/dnadd/package.nix b/pkgs/by-name/dn/dnadd/package.nix
+index acf61ac35d53..699e95ea8486 100644
+--- a/pkgs/by-name/dn/dnadd/package.nix
++++ b/pkgs/by-name/dn/dnadd/package.nix
+@@ -24,5 +24,6 @@ stdenv.mkDerivation (finalAttrs: {
+     mainProgram = "dnadd";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ joelancaster ];
++    platforms = lib.platforms.linux;
+   };
+ })
