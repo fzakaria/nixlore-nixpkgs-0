@@ -1,24 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Martin Kontsek" <martinkontsek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] winbox4: 4.3 -> 4.4
-Date: Fri, 18 Sep 2026 20:53:00 +0000
-Message-ID: <564711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] winbox4: 4.3 -> 4.4
+Date: Fri, 18 Sep 2026 20:53:01 +0000
+Message-ID: <564711.patch.29c9a5197f0c@nixpkgs.nixlore.dev>
+In-Reply-To: <564711@nixpkgs.nixlore.dev>
+References: <564711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564711/commits/29c9a5197f0c7c871aa535d17cb43134c0bd2780
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #564702.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 4d92d634f6962a3d3992e4888e1ebe48a37fe0ca)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564711
-base-commit: 05a3006032dae0c1cd1a6258c8ff62a01f3b6ad7
+ pkgs/by-name/wi/winbox4/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/wi/winbox4/package.nix b/pkgs/by-name/wi/winbox4/package.nix
+index 098ba203cc0e..c073609988d5 100644
+--- a/pkgs/by-name/wi/winbox4/package.nix
++++ b/pkgs/by-name/wi/winbox4/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ let
+   pname = "winbox";
+-  version = "4.3";
++  version = "4.4";
+ 
+   metaCommon = {
+     description = "Graphical configuration utility for RouterOS-based devices";
+@@ -23,13 +23,13 @@ let
+   x86_64-zip = callPackage ./build-from-zip.nix {
+     inherit pname version metaCommon;
+ 
+-    hash = "sha256-VzYArCTfOKegbqQxixJ1QkfuxLVMbJCwpXEA1nZ4ekw=";
++    hash = "sha256-SbH6q6tVgExJGqKUfvut6WeBXVPfdpjMeHagwdY2zcE=";
+   };
+ 
+   x86_64-dmg = callPackage ./build-from-dmg.nix {
+     inherit pname version metaCommon;
+ 
+-    hash = "sha256-VoHQPjITOFiz3FQceMG644yzNVtf2YMmrHJeC9i6tXA=";
++    hash = "sha256-v/Bw+0EBkdVRyZiNR3lv99JF0napgbFKkMpvhpi+Shg=";
+   };
+ in
+ (if stdenvNoCC.hostPlatform.isDarwin then x86_64-dmg else x86_64-zip).overrideAttrs (oldAttrs: {
