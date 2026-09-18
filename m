@@ -1,47 +1,89 @@
-From: "Mamkin-Xakep" <Mamkin-Xakep@users.noreply.github.com>
+From: "Mamkin-Xakep" <mamkin@xakep.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] budslink: init at 0.2.1
-Date: Fri, 18 Sep 2026 18:32:31 +0000
-Message-ID: <564679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] budslink: init at 0.2.1
+Date: Fri, 18 Sep 2026 18:32:32 +0000
+Message-ID: <564679.patch.5bfd8ef67345@nixpkgs.nixlore.dev>
+In-Reply-To: <564679@nixpkgs.nixlore.dev>
+References: <564679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564679/commits/5bfd8ef6734539be8a7b75c9674bacf87c94e97c
 X-GitHub-Login: Mamkin-Xakep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+budslink: init at 0.2.1
 
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564679
-base-commit: ffe2cd162577b320f308c58b376e731e6983f98d
+ pkgs/by-name/bu/budslink/package.nix | 61 ++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/bu/budslink/package.nix
+
+diff --git a/pkgs/by-name/bu/budslink/package.nix b/pkgs/by-name/bu/budslink/package.nix
+new file mode 100644
+index 000000000000..2c38885ab4e6
+--- /dev/null
++++ b/pkgs/by-name/bu/budslink/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  gobject-introspection,
++  wrapGAppsHook4,
++  desktop-file-utils,
++  gettext,
++  glib,
++  gtk4,
++  libadwaita,
++  gjs,
++  libpulseaudio,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "budslink";
++  version = "0.2.1";
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "maniacx";
++    repo = "BudsLink";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-bOVymVN9WoGUKvYUZ93OcIu3Avw1ybmAK3W4uViXzQc=";
++  };
++
++  postPatch = ''
++    substituteInPlace meson.build \
++      --replace-fail "get_option('libdir'),  APP_ID)" "get_option('libdir'))"
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    gobject-introspection
++    wrapGAppsHook4
++    desktop-file-utils
++    gettext
++    gjs
++  ];
++
++  buildInputs = [
++    glib
++    libadwaita
++    libpulseaudio
++  ];
++
++  meta = {
++    description = "Feature control and battery monitoring for Bluetooth earbuds";
++    homepage = "https://github.com/maniacx/BudsLink";
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    mainProgram = "budslink";
++  };
++})
