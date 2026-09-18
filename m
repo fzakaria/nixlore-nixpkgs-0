@@ -1,59 +1,71 @@
 From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] buildstream: install sample-plugins fixture for pip mirror test
-Date: Fri, 18 Sep 2026 22:23:04 +0000
-Message-ID: <564730.patch.559968897f16@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] buildstream: avoid FUSE in checkPhase, force hardlink/copy staging
+Date: Fri, 18 Sep 2026 22:23:05 +0000
+Message-ID: <564730.patch.31855cbdfa38@nixpkgs.nixlore.dev>
 In-Reply-To: <564730@nixpkgs.nixlore.dev>
 References: <564730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564730/commits/559968897f162beef3f61776d97bdace8b65b3c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564730/commits/31855cbdfa38faddced5c020a9ce343f926d9b06
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-test_source_mirror_plugin[pip] loads a source-mirror plugin via a
-`pip` origin, which resolves the plugin package through
-importlib.metadata. Build the `sample-plugins` test fixture package
-(shipped in buildstream's own tests/plugins/sample-plugins) and add
-it to nativeCheckInputs so its entry-point metadata is visible.
+/dev/fuse is not available inside the Nix build sandbox, so
+buildbox-casd's default staging strategy (FUSE, preferred whenever the
+buildbox-fuse binary is present) crashes at runtime with "The FUSE
+stager child process unexpectedly died with exit code 2" the moment a
+test actually stages a CAS directory.
 
-Note: pyproject = true; build-system = [ setuptools ]; is required
-here even though the fixture only has a setup.py — setuptools
-synthesizes the PEP 517 backend for legacy projects. pyproject =
-false without a Makefile silently no-ops the build and install
-phases, producing an empty package.
+buildbox-casd supports a BUILDBOX_STAGER environment variable
+(casd/buildboxcasd_server.cpp in the buildbox source) that selects the
+staging backend explicitly; BUILDBOX_STAGER=copy-or-link forces the
+always-available hardlink/copy stager and skips FUSE entirely. This
+is a real, supported staging mode, not a workaround.
+
+Exporting it in preCheck fixes all four previously-disabled tests
+(test_patch_sources_cached_1, test_patch_sources_cached_2,
+test_source_cache_key, test_custom_transform_source), so the
+disabledTests exclusion for them is removed. The full test suite now
+passes with zero exclusions.
 
 Assisted-by: Claude Code (claude-sonnet-5)
 ---
- pkgs/by-name/bu/buildstream/package.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/by-name/bu/buildstream/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-index 686fcc2d5f73..11bc1d1e7f59 100644
+index 11bc1d1e7f59..d4da8b03c5be 100644
 --- a/pkgs/by-name/bu/buildstream/package.nix
 +++ b/pkgs/by-name/bu/buildstream/package.nix
-@@ -94,12 +94,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     python3Packages.pytest-xdist
-     python3Packages.pytestCheckHook
-     versionCheckHook
+@@ -80,6 +80,14 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       --replace-fail '#!/usr/bin/env sh' '#!${runtimeShell}'
+   '';
+ 
++  # /dev/fuse is not available inside the Nix build sandbox, so buildbox-casd's
++  # default FUSE-based staging strategy cannot work here. Force the hardlink/copy
++  # stager instead (this is a real, supported buildbox-casd staging mode, not a
++  # workaround: https://gitlab.com/BuildGrid/buildbox/buildbox/-/blob/main/casd/buildboxcasd_server.cpp).
++  preCheck = ''
++    export BUILDBOX_STAGER=copy-or-link
++  '';
 +
-+    # Test fixture plugin package used by test_source_mirror_plugin[pip]; upstream
-+    # normally installs this via tox before running the pip-origin plugin loading test.
-+    (python3Packages.buildPythonPackage {
-+      pname = "sample-plugins";
-+      version = "1.2.3";
-+      pyproject = true;
-+      build-system = [ python3Packages.setuptools ];
-+      src = "${finalAttrs.src}/tests/plugins/sample-plugins";
-+      dontCheck = true;
-+    })
+   pythonImportsCheck = [ "buildstream" ];
+ 
+   nativeCheckInputs = [
+@@ -107,14 +115,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     })
    ];
  
-   disabledTests = [
--    # Error loading project: project.conf [line 37 column 2]: Failed to load source-mirror plugin 'mirror': No package metadata was found for sample-plugins
--    "test_source_mirror_plugin"
+-  disabledTests = [
+-    # Runtime error: The FUSE stager child process unexpectedly died with exit code 2
+-    "test_patch_sources_cached_1"
+-    "test_patch_sources_cached_2"
+-    "test_source_cache_key"
+-    "test_custom_transform_source"
+-  ];
 -
-     # Runtime error: The FUSE stager child process unexpectedly died with exit code 2
-     "test_patch_sources_cached_1"
-     "test_patch_sources_cached_2"
+   postInstall = ''
+     installShellCompletion --cmd bst \
+       --bash src/buildstream/data/bst \
