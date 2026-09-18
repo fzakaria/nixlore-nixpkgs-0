@@ -1,27 +1,52 @@
-From: "abathur" <abathur@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] bats.libraries: run tests, update bats-detik
-Date: Fri, 18 Sep 2026 20:28:01 +0000
-Message-ID: <564706.rc4050449031@nixpkgs.nixlore.dev>
-In-Reply-To: <564706.patch.7ae571586284@nixpkgs.nixlore.dev>
-References: <564706@nixpkgs.nixlore.dev> <564706.patch.7ae571586284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gomuks: 26.08 -> 26.09
+Date: Fri, 18 Sep 2026 20:29:43 +0000
+Message-ID: <564683.c5735805876@nixpkgs.nixlore.dev>
+In-Reply-To: <564683@nixpkgs.nixlore.dev>
+References: <564683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564706#discussion_r4050449031
-X-GitHub-Login: abathur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564683#issuecomment-5735805876
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/bats/package.nix b/pkgs/by-name/ba/bats/package.nix
-> @@ -156,50 +160,78 @@ resholve.mkDerivation (finalAttrs: {
-> [...]
-> +      src = library.src;
-> +      patches = library.patches;
-> +
-> +      dontBuild = true;
-> +      doCheck = true;
-> +
-> +      nativeCheckInputs = [
-> +        batsWithLibraries
+## :x: `nixpkgs-review` result
 
-This is using batsWithLibraries because a few of the libraries inter-depend on bats-support. Could technically just use a bats with that, here, but we already declare one with the whole set for the basic library usability smoke test.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+
+Command: `nixpkgs-review pr 564683`
+Commit: [`074d2a65bcdd6f6b0ff860d92065cc0900972430`](https://github.com/NixOS/nixpkgs/commit/074d2a65bcdd6f6b0ff860d92065cc0900972430) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/074d2a65bcdd6f6b0ff860d92065cc0900972430..pull/564683/head))
+Merge: [`1891cfac2d4122a18cdb4eec15ce2aedb02d9288`](https://github.com/NixOS/nixpkgs/commit/1891cfac2d4122a18cdb4eec15ce2aedb02d9288)
+
+Triggered by @thetayloredman (26350849)
+Logs: https://github.com/thetayloredman/nixpkgs-review-gha/actions/runs/35390652308/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- gomuks-desktop
+:white_check_mark: 1 package built:
+
+- gomuks-web
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- gomuks-desktop
+:white_check_mark: 1 package built:
+
+- gomuks-web
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- gomuks-web
