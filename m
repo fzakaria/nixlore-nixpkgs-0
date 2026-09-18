@@ -1,28 +1,17 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gtk-doc: fix unpatched shebang, modernize
-Date: Fri, 18 Sep 2026 13:09:36 +0000
-Message-ID: <564567.rc4047001945@nixpkgs.nixlore.dev>
-In-Reply-To: <564567.patch.26c3ff7b213a@nixpkgs.nixlore.dev>
-References: <564567@nixpkgs.nixlore.dev> <564567.patch.26c3ff7b213a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.9.0 -> 1.9.1
+Date: Fri, 18 Sep 2026 13:12:01 +0000
+Message-ID: <564562.c5730484493@nixpkgs.nixlore.dev>
+In-Reply-To: <564562@nixpkgs.nixlore.dev>
+References: <564562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564567#discussion_r4047001945
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564562#issuecomment-5730484493
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtk-doc/package.nix b/pkgs/by-name/gt/gtk-doc/package.nix
-> @@ -32,11 +33,9 @@ python3.pkgs.buildPythonApplication (finalAttrs: {
->  
->    postPatch = ''
->      substituteInPlace meson.build \
-> -      --replace "pkg-config" "$PKG_CONFIG"
-> +      --replace-fail "pkg-config" "$PKG_CONFIG"
->    '';
->  
-> -  strictDeps = true;
+I already backported manually and deployed to my server.  Everything's been running fine for the last week.
 
-Why did you remove `strictDeps`?
-
-edit: saw your commit message, I think it's probably still good practice to set it explicitly?
+The changes to the derivation are a bit longer than usual, but we're just mirroring what upstream did in this patch-level version bump.  The worst case is that these changes have some impact on performance, although upstream claim that shouldn't be the case.  So, this is still fine to backport.
