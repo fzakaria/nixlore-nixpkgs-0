@@ -1,20 +1,27 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf2docx: fix license
-Date: Fri, 18 Sep 2026 12:26:01 +0000
-Message-ID: <564166.c5729956784@nixpkgs.nixlore.dev>
-In-Reply-To: <564166@nixpkgs.nixlore.dev>
-References: <564166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmlstarlet: 1.6.1 -> 1.7.0
+Date: Fri, 18 Sep 2026 13:12:31 +0000
+Message-ID: <564063.rc4047023709@nixpkgs.nixlore.dev>
+In-Reply-To: <564063.patch.a940c632a579@nixpkgs.nixlore.dev>
+References: <564063@nixpkgs.nixlore.dev> <564063.patch.a940c632a579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564166#issuecomment-5729956784
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564063#discussion_r4047023709
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Sigmanificient Thanks! Here's the [script](https://gist.github.com/AlexAntonik/d29e886f9adec4382ae6e4f09dcfe4d1).
+> diff --git a/pkgs/by-name/xm/xmlstarlet/package.nix b/pkgs/by-name/xm/xmlstarlet/package.nix
+> @@ -1,44 +1,34 @@
+> [...]
+> -    url = "mirror://sourceforge/xmlstar/xmlstarlet-${finalAttrs.version}.tar.gz";
+> -    sha256 = "1jp737nvfcf6wyb54fla868yrr39kcbijijmjpyk4lrpyg23in0m";
+> +  src = fetchFromGitHub {
+> +    owner = "xmlstarlet";
+> +    repo = "xmlstarlet";
+> +    tag = "${finalAttrs.version}";
+> +    hash = "sha256-dnuDDr14ACB16r1/N9g71RxPaVjHbikjDef3OLqzMZQ=";
+>    };
 
-The results are pretty noisy, but with some additional manual filtering, Its about ~40% true positive. Beyond that, it's pretty much a manual job - I went through the first 12 cases and found that things can get quite ambiguous.
-
-I'm planning to gradually check the list a bit every day, which should get me through in ~2 months.
-P.S. Opened tracking issue - https://github.com/NixOS/nixpkgs/issues/564638
+used by arch https://archlinux.org/packages/extra/x86_64/xmlstarlet/ :+1:
