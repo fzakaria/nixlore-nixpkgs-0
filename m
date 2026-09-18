@@ -1,49 +1,58 @@
 From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] mozilla binary packages: use lib.hasPrefix
-Date: Fri, 18 Sep 2026 18:58:40 +0000
-Message-ID: <564688.patch.63bb1ff4fd86@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] lib.attrsets: use lib.filterAttrs, lib.mapAttrs and lib.genAttrs
+Date: Fri, 18 Sep 2026 18:58:41 +0000
+Message-ID: <564688.patch.d3f13e3324ed@nixpkgs.nixlore.dev>
 In-Reply-To: <564688@nixpkgs.nixlore.dev>
 References: <564688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564688/commits/63bb1ff4fd86d1b643e9b52973642a00e50f2d5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564688/commits/d3f13e3324ed0f9be94d95b1a6dc0063553f8f00
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/firefox-bin/default.nix | 4 +---
- .../networking/mailreaders/thunderbird-bin/default.nix        | 4 +---
- 2 files changed, 2 insertions(+), 6 deletions(-)
+ lib/attrsets.nix | 22 ++--------------------
+ 1 file changed, 2 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-index 07423c272088..f1e04ee17191 100644
---- a/pkgs/applications/networking/browsers/firefox-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-@@ -44,9 +44,7 @@ let
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index a70567260a51..989e21157113 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -699,20 +699,7 @@ rec {
+   */
+   filterAttrsRecursive =
+     pred: set:
+-    listToAttrs (
+-      concatMap (
+-        name:
+-        let
+-          v = set.${name};
+-        in
+-        if pred name v then
+-          [
+-            (nameValuePair name (if isAttrs v then filterAttrsRecursive pred v else v))
+-          ]
+-        else
+-          [ ]
+-      ) (attrNames set)
+-    );
++    mapAttrs (_: v: if isAttrs v then filterAttrsRecursive pred v else v) (filterAttrs pred set);
  
-   arch = mozillaPlatforms.${stdenv.hostPlatform.system};
+   /**
+     Like [`lib.lists.foldl'`](#function-library-lib.lists.foldl-prime) but for attribute sets.
+@@ -1528,12 +1515,7 @@ rec {
+   */
+   zipAttrsWithNames =
+     names: f: sets:
+-    listToAttrs (
+-      map (name: {
+-        inherit name;
+-        value = f name (catAttrs name sets);
+-      }) names
+-    );
++    genAttrs names (name: f name (catAttrs name sets));
  
--  isPrefixOf = prefix: string: builtins.substring 0 (builtins.stringLength prefix) string == prefix;
--
--  sourceMatches = locale: source: (isPrefixOf source.locale locale) && source.arch == arch;
-+  sourceMatches = locale: source: (lib.hasPrefix source.locale locale) && source.arch == arch;
- 
-   policies = {
-     DisableAppUpdate = true;
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-index a0403dccbbeb..ab490aa4cf5a 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
-@@ -46,9 +46,7 @@ let
- 
-   arch = mozillaPlatforms.${stdenv.hostPlatform.system} or throwSystem;
- 
--  isPrefixOf = prefix: string: builtins.substring 0 (builtins.stringLength prefix) string == prefix;
--
--  sourceMatches = locale: source: (isPrefixOf source.locale locale) && source.arch == arch;
-+  sourceMatches = locale: source: (lib.hasPrefix source.locale locale) && source.arch == arch;
- 
-   defaultSource = lib.findFirst (sourceMatches "en-US") { } sources;
- 
+   /**
+     Merge sets of attributes and use the function `f` to merge attribute values.
