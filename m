@@ -1,55 +1,61 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/21] python3Packages.libsavitar: remove explicit strictDeps, modernize
-Date: Fri, 18 Sep 2026 14:02:57 +0000
-Message-ID: <564599.patch.3dc20c4e021b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/21] python3Packages.nanoeigenpy: remove explicit strictDeps, modernize
+Date: Fri, 18 Sep 2026 14:02:58 +0000
+Message-ID: <564599.patch.36400d56d9dc@nixpkgs.nixlore.dev>
 In-Reply-To: <564599@nixpkgs.nixlore.dev>
 References: <564599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564599/commits/3dc20c4e021b45695d7a9e64c49068faeb487f55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564599/commits/36400d56d9dc064723fb71661ba33d68ad29733d
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libsavitar/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../development/python-modules/nanoeigenpy/default.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libsavitar/default.nix b/pkgs/development/python-modules/libsavitar/default.nix
-index 027ee4cae84e..5c206495885e 100644
---- a/pkgs/development/python-modules/libsavitar/default.nix
-+++ b/pkgs/development/python-modules/libsavitar/default.nix
-@@ -8,7 +8,7 @@
-   distutils,
+diff --git a/pkgs/development/python-modules/nanoeigenpy/default.nix b/pkgs/development/python-modules/nanoeigenpy/default.nix
+index cb0bc0f29bc3..3c521499d5f5 100644
+--- a/pkgs/development/python-modules/nanoeigenpy/default.nix
++++ b/pkgs/development/python-modules/nanoeigenpy/default.nix
+@@ -21,7 +21,7 @@
+   scipy,
  }:
  
 -buildPythonPackage rec {
 +buildPythonPackage (finalAttrs: {
-   pname = "libsavitar";
-   version = "4.12.0";
-   pyproject = false;
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   pname = "nanoeigenpy";
+   version = "0.5.0";
+   pyproject = false; # Built with cmake
+@@ -29,7 +29,7 @@ buildPythonPackage rec {
    src = fetchFromGitHub {
-     owner = "Ultimaker";
-     repo = "libSavitar";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-MAA1WtGED6lvU6N4BE6wwY1aYaFrCq/gkmQFz3VWqNA=";
+     owner = "Simple-Robotics";
+     repo = "nanoeigenpy";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-FWNIZFzY7BXC3vQKsIUFIJr3dQ8V1+OOmt5mKQP9/3M=";
    };
  
-@@ -37,8 +37,6 @@ buildPythonPackage rec {
-     distutils
+@@ -58,8 +58,6 @@ buildPythonPackage rec {
+     # (lib.cmakeBool "BUILD_WITH_ACCELERATE_SUPPORT" stdenv.hostPlatform.isDarwin)
    ];
  
 -  strictDeps = true;
 -
+   buildInputs = [ jrl-cmakemodules ];
+   nativeBuildInputs = jrl-cmakemodules.docsNativeBuildInputs ++ [ nanobind ];
+   propagatedBuildInputs = [
+@@ -91,9 +89,9 @@ buildPythonPackage rec {
    meta = {
-     description = "C++ implementation of 3mf loading with SIP python bindings";
-     homepage = "https://github.com/Ultimaker/libSavitar";
-@@ -46,4 +44,4 @@ buildPythonPackage rec {
-     platforms = lib.platforms.unix;
-     maintainers = [ ];
+     description = "Support library for bindings between Eigen in C++ and Python, based on nanobind";
+     homepage = "https://github.com/Simple-Robotics/nanoeigenpy";
+-    changelog = "https://github.com/Simple-Robotics/nanoeigenpy/releases/tag/${src.tag}";
++    changelog = "https://github.com/Simple-Robotics/nanoeigenpy/releases/tag/${finalAttrs.src.tag}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ nim65s ];
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
    };
 -}
 +})
