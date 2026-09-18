@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flying-carpet: 10.0.4 -> 10.0.5
-Date: Fri, 18 Sep 2026 12:58:22 +0000
-Message-ID: <564584.patch.bd6ed7723298@nixpkgs.nixlore.dev>
-In-Reply-To: <564584@nixpkgs.nixlore.dev>
-References: <564584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] labplot: add missing deps; enable tests; update meta; add extra options
+Date: Fri, 18 Sep 2026 13:01:11 +0000
+Message-ID: <564576.c5730355032@nixpkgs.nixlore.dev>
+In-Reply-To: <564576@nixpkgs.nixlore.dev>
+References: <564576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564584/commits/bd6ed77232980d5b7d0f84ff199733b9ec7387fe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564576#issuecomment-5730355032
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flying-carpet/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flying-carpet/package.nix b/pkgs/by-name/fl/flying-carpet/package.nix
-index 62640acb9e10..d4d6e950a036 100644
---- a/pkgs/by-name/fl/flying-carpet/package.nix
-+++ b/pkgs/by-name/fl/flying-carpet/package.nix
-@@ -19,16 +19,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "flying-carpet";
--  version = "10.0.4";
-+  version = "10.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "spieglt";
-     repo = "FlyingCarpet";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-v7W3rHmEmxR/YpmrSBMmFSkHwrlxwnutHyNju6Jsqh0=";
-+    hash = "sha256-A+OxZ2e2JNV1iH6m6pDtPFL4ESnwajvGp4ReDlK3S04=";
-   };
- 
--  cargoHash = "sha256-WZ93Gk2n8GJox7I4o/McC0AgrBh6CZAJFcXWvALk9TM=";
-+  cargoHash = "sha256-F+fJb1S221qRNcxXJD6ZLGfeq8cMkIRf/SiaO3V/YGM=";
- 
-   nativeBuildInputs = [
-     cargo-tauri.hook
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564576`
+Commit: [`c3c80c7a0faa75daee24504d7510c20728e7eb01`](https://github.com/NixOS/nixpkgs/commit/c3c80c7a0faa75daee24504d7510c20728e7eb01) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c3c80c7a0faa75daee24504d7510c20728e7eb01..pull/564576/head))
+Merge: [`fb441735c016f7b9f8cd93f0108f8d8816b8fa26`](https://github.com/NixOS/nixpkgs/commit/fb441735c016f7b9f8cd93f0108f8d8816b8fa26)
+
+Triggered by @AhmedAmrNabil (43810060)
+Logs: https://github.com/AhmedAmrNabil/nixpkgs-review-gha/actions/runs/35345679734/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- labplot
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- labplot
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
