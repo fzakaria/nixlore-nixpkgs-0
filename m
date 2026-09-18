@@ -1,80 +1,39 @@
-From: "Fritz Stracke" <fritz.stracke@rwth-aachen.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] hamlib_4: 4.6.2 -> 4.7.1
-Date: Fri, 18 Sep 2026 16:12:02 +0000
-Message-ID: <564641.patch.5c094880bc58@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] hamlib_4: 4.7.1 -> 4.7.2
+Date: Fri, 18 Sep 2026 16:12:03 +0000
+Message-ID: <564641.patch.efdce6eb986e@nixpkgs.nixlore.dev>
 In-Reply-To: <564641@nixpkgs.nixlore.dev>
 References: <564641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564641/commits/5c094880bc58eec4c85d2211f0b260092a26dc9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564641/commits/efdce6eb986e28cd8b59ff2dc67fff4b97763737
 X-GitHub-Login: fstracke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes of v4.1.7: https://github.com/Hamlib/Hamlib/releases/tag/4.7.1
-Full commit-log since v4.6.2: https://github.com/Hamlib/Hamlib/compare/4.6.2...4.7.1
-
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-
-(cherry picked from commit 07feee855f1d8b87aa29796cf62b7be27b9269d0)
-
-Reason: Security Vunerability Fix
+(cherry picked from commit 370f7e5169e286472bde62dde7c028179d77cce3)
 ---
- pkgs/by-name/ha/hamlib_4/package.nix | 19 +++++++++++++------
- 1 file changed, 13 insertions(+), 6 deletions(-)
+ pkgs/by-name/ha/hamlib_4/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ha/hamlib_4/package.nix b/pkgs/by-name/ha/hamlib_4/package.nix
-index 1eade7399d8e..002afe022247 100644
+index 002afe022247..27d07cf1fbdd 100644
 --- a/pkgs/by-name/ha/hamlib_4/package.nix
 +++ b/pkgs/by-name/ha/hamlib_4/package.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-   stdenv,
--  fetchurl,
-+  fetchFromGitHub,
-   perl,
-   swig,
-+  autoreconfHook,
-   gd,
-   ncurses,
-   python311,
-@@ -23,11 +24,13 @@ let
+@@ -24,13 +24,13 @@ let
  in
  stdenv.mkDerivation (finalAttrs: {
    pname = "hamlib";
--  version = "4.6.2";
-+  version = "4.7.1";
+-  version = "4.7.1";
++  version = "4.7.2";
  
--  src = fetchurl {
--    url = "mirror://sourceforge/hamlib/hamlib-${finalAttrs.version}.tar.gz";
--    hash = "sha256-sqxz9E3RFh6V/e5slSdhRHV2R7+S1/2zae4v5B7Ueug=";
-+  src = fetchFromGitHub {
-+    owner = "Hamlib";
-+    repo = "Hamlib";
-+    tag = finalAttrs.version;
-+    hash = "sha256-nI8gDACxlci2Q9V2W4D1DYDUL74JwlCs+qyyNkXOPu4=";
+   src = fetchFromGitHub {
+     owner = "Hamlib";
+     repo = "Hamlib";
+     tag = finalAttrs.version;
+-    hash = "sha256-nI8gDACxlci2Q9V2W4D1DYDUL74JwlCs+qyyNkXOPu4=";
++    hash = "sha256-t1GgCYH+AJE5UZKQu+9uqx7fJDv4zuT0OzWxicZFfdQ=";
    };
  
    strictDeps = true;
-@@ -36,6 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
-     swig
-     pkg-config
-     libtool
-+    autoreconfHook
-   ]
-   ++ lib.optionals pythonBindings [ python3 ]
-   ++ lib.optionals tclBindings [ tcl ]
-@@ -78,7 +82,10 @@ stdenv.mkDerivation (finalAttrs: {
-       lgpl2Plus
-     ];
-     homepage = "https://hamlib.sourceforge.net";
--    maintainers = with lib.maintainers; [ relrod ];
-+    maintainers = with lib.maintainers; [
-+      relrod
-+      fstracke
-+    ];
-     platforms = with lib.platforms; unix;
-   };
- })
