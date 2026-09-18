@@ -1,32 +1,25 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] apptainer-overriden-nixos: 1.5.0 -> 1.5.1
-Date: Fri, 18 Sep 2026 07:16:48 +0000
-Message-ID: <517566.c5726572579@nixpkgs.nixlore.dev>
+Date: Fri, 18 Sep 2026 07:46:53 +0000
+Message-ID: <517566.r5245460436@nixpkgs.nixlore.dev>
 In-Reply-To: <517566@nixpkgs.nixlore.dev>
 References: <517566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517566#issuecomment-5726572579
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/517566#pullrequestreview-5245460436
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`b0ab82d`](https://github.com/Defelo/nixpkgs-review-gha/commit/b0ab82d778a1d560a28162740e63d23dad3e546c))
+```console
+❯ nix run github:NixOS/nixpkgs/refs/pull/517566/head#apptainer exec $(nix build --no-link --print-out-paths github:NixOS/nixpkgs/refs/pull/517566/head#apptainer.tests.image-hello-cowsay) hello
+INFO:    gocryptfs not found, will not be able to use gocryptfs
+WARNING: passwd file doesn't exist in container, not updating
+WARNING: group file doesn't exist in container, not updating
+Hello, world!
+```
 
-Command: `nixpkgs-review pr 517566 -a apptainer.tests`
-Commit: [`db5da36a7b82d79557f41efb4680c122db134dee`](https://github.com/NixOS/nixpkgs/commit/db5da36a7b82d79557f41efb4680c122db134dee) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/db5da36a7b82d79557f41efb4680c122db134dee..pull/517566/head))
-Merge: [`b68d017cfa39b3ecc2f90040a7bcb3efcae47d51`](https://github.com/NixOS/nixpkgs/commit/b68d017cfa39b3ecc2f90040a7bcb3efcae47d51)
-
-Triggered by @ShamrockLee (44064051)
-Logs: https://github.com/ShamrockLee/nixpkgs-review-gha/actions/runs/35286029445/attempts/3
-
----
-### `x86_64-linux`
-:white_check_mark: 3 packages built:
-
-- apptainer
-- apptainer-overriden-nixos
-- apptainer.tests.image-hello-cowsay
+Reviewed-by: ShamrockLee <ShamrockLee@users.noreply.github.com>
