@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caelestia-shell: 2.4.0 -> 2.5.0
-Date: Fri, 18 Sep 2026 19:32:03 +0000
-Message-ID: <564695.patch.be70a981dbef@nixpkgs.nixlore.dev>
-In-Reply-To: <564695@nixpkgs.nixlore.dev>
-References: <564695@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] matrix-synapse-unwrapped: 1.160.0 -> 1.161.0
+Date: Fri, 18 Sep 2026 19:34:51 +0000
+Message-ID: <564696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564695/commits/be70a981dbefe68982e881973e9ff8a8437e82b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564696
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caelestia-shell/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #563667.
 
-diff --git a/pkgs/by-name/ca/caelestia-shell/package.nix b/pkgs/by-name/ca/caelestia-shell/package.nix
-index e43949741ecc..fdfe56bb6fdc 100644
---- a/pkgs/by-name/ca/caelestia-shell/package.nix
-+++ b/pkgs/by-name/ca/caelestia-shell/package.nix
-@@ -33,8 +33,8 @@
-   withCli ? true,
- }:
- let
--  version = "2.4.0";
--  rev = "24aa15eefdb146350d2548c0a015b04eddbd1008";
-+  version = "2.5.0";
-+  rev = "d999d4878ee4cec134168e60d913714566a8cfa6";
- 
-   m3shapes_src = fetchFromGitHub {
-     owner = "soramanew";
-@@ -75,7 +75,7 @@ let
- 
-   shellSrc = fetchurl {
-     url = "https://github.com/caelestia-dots/shell/releases/download/v${version}/caelestia-shell-v${version}.tar.gz";
--    hash = "sha256-r3SRcn/zBplpgVD598GGCJzNFxpQne8zK8uh3hyzF3E=";
-+    hash = "sha256-a++f7/n5xq/rb98Lm7HPw8/X3/TCoCDoB51nIJdfO2o=";
-   };
- 
-   extras = stdenv.mkDerivation {
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564696
+base-commit: cf9d2fb3e50fa1cd5114c47505ea9177f7ff5f49
