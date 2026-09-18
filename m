@@ -1,47 +1,27 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "jackrosenberg" <jackrosenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] less: 704 -> 710
-Date: Fri, 18 Sep 2026 11:58:44 +0000
-Message-ID: <564373.c5729649445@nixpkgs.nixlore.dev>
-In-Reply-To: <564373@nixpkgs.nixlore.dev>
-References: <564373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pangolin-cli: 0.16.0 -> 0.17.0
+Date: Fri, 18 Sep 2026 11:59:20 +0000
+Message-ID: <564306.c5729656597@nixpkgs.nixlore.dev>
+In-Reply-To: <564306@nixpkgs.nixlore.dev>
+References: <564306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564373#issuecomment-5729649445
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564306#issuecomment-5729656597
+X-GitHub-Login: jackrosenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
 
-Expand this for a reproducible command.
-```sh
-npb --base 152f4985fc74823ed69318c92c10e80ce15ac509 --head 9e597d73df3d79c9936c4824c99ca1031b17382d --patch 9e597d73df3d79c9936c4824c99ca1031b17382d...fb0f7b5e70246c59f7de0a401513549ed175a434 -p less -p gzip -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
+Command: `nixpkgs-review pr 564306`
+Commit: `87047d96887ce2d731c3476f629a736e597e71bc`
+
+---
 ### `x86_64-linux`
 
-✅ → ✅ · 3 packages
-- `gzip.tests.makecheck`
-- `gzip`
-- `less`
+  ✅ 1 package built:
 
-### `aarch64-linux`
-
-✅ → ✅ · 3 packages
-- `gzip.tests.makecheck`
-- `gzip`
-- `less`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 3 packages
-- `gzip.tests.makecheck`
-- `gzip`
-- `less`
+- pangolin-cli
