@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "tbaldwin-dev" <tbaldwin-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustfs: 1.0.2 -> 1.0.3
-Date: Fri, 18 Sep 2026 13:12:45 +0000
-Message-ID: <563801.c5730493210@nixpkgs.nixlore.dev>
-In-Reply-To: <563801@nixpkgs.nixlore.dev>
-References: <563801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra: 12.1.2 -> 12.1.4
+Date: Fri, 18 Sep 2026 13:21:43 +0000
+Message-ID: <563623.c5730602666@nixpkgs.nixlore.dev>
+In-Reply-To: <563623@nixpkgs.nixlore.dev>
+References: <563623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563801#issuecomment-5730493210
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563623#issuecomment-5730602666
+X-GitHub-Login: tbaldwin-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been seeing some awful performance on reads on my simple install of 1.0.0-rc.6. I'm currently building 1.0.1-preview.5 to test it using https://github.com/NixOS/nixpkgs/pull/564589
+> @tbaldwin-dev Thank you for taking this review on and being so thorough with it. I have mostly stopped using Ghidra and am mostly around because putting this all onto @roblabla feels inconsiderate. Do you want to become a maintainer?
+
+I'm happy to help out. I use Ghidra quite frequently so I'd be willing to be co-maintiner with @roblaba.
