@@ -1,62 +1,34 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/test-driver: fix GPU Qemu argument condition
-Date: Fri, 18 Sep 2026 03:02:16 +0000
-Message-ID: <564419.patch.0f6944200e01@nixpkgs.nixlore.dev>
-In-Reply-To: <564419@nixpkgs.nixlore.dev>
-References: <564419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] artisan: 4.0.2 -> 4.2.0
+Date: Fri, 18 Sep 2026 03:05:18 +0000
+Message-ID: <564327.c5724532695@nixpkgs.nixlore.dev>
+In-Reply-To: <564327@nixpkgs.nixlore.dev>
+References: <564327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564419/commits/0f6944200e0199ddaa54647fd1f6dedaa7d8b5bf
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564327#issuecomment-5724532695
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In 48995a6ef97c08b338838cb37578ef0aa0b46fd9 (#527511), the `isLinux`
-and `isAarch64` condition were taken from the `hostPkgs`, and not the
-guest system's `pkgs`.
+## :white_check_mark: `nixpkgs-review` result
 
-Graphical NixOS tests on aarch64-darwin work with this commit thanks
-to the removed `isLinux` argument, and the `isAarch64` argument should
-be taken from the guest's OS, per [qemu's docs][1]:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-> The recommended option is virtio-gpu-pci; this is the only one which
-> will work correctly with KVM. You may also need to ensure your guest
-> kernel is configured with support for this;
+Command: `nixpkgs-review pr 564327`
+Commit: [`22dc41ec5f551abf198713fff388e055f2b3eefa`](https://github.com/NixOS/nixpkgs/commit/22dc41ec5f551abf198713fff388e055f2b3eefa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/22dc41ec5f551abf198713fff388e055f2b3eefa..pull/564327/head))
+Merge: [`d1d44f89f4c2a0f3b9e6a0bca757f8a0d104b2d7`](https://github.com/NixOS/nixpkgs/commit/d1d44f89f4c2a0f3b9e6a0bca757f8a0d104b2d7)
 
-[1]: https://www.qemu.org/docs/master/system/arm/virt
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/35301716750/attempts/1
+
 ---
- nixos/lib/testing/driver.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/nixos/lib/testing/driver.nix b/nixos/lib/testing/driver.nix
-index 31173219f88c..2cdbb72bc5fe 100644
---- a/nixos/lib/testing/driver.nix
-+++ b/nixos/lib/testing/driver.nix
-@@ -14,7 +14,7 @@ let
- 
-   inherit (config) sshBackdoor;
- 
--  inherit (hostPkgs.stdenv.hostPlatform) isLinux isAarch64;
-+  inherit (hostPkgs.stdenv.hostPlatform) isLinux;
- 
-   # Reifies and correctly wraps the python test driver for
-   # the respective qemu version and with or without ocr support
-@@ -249,7 +249,7 @@ in
-     passthru.driver = config.driver;
- 
-     nodeDefaults =
--      { config, ... }:
-+      { config, pkgs, ... }:
-       {
-         # This is needed for the SSH backdoor to function.
-         # Set this to `true` by default to not change essential QEMU flags
-@@ -258,7 +258,7 @@ in
-         # If needed, this can still be turned off.
-         virtualisation.qemu.enableSharedMemory = lib.mkDefault isLinux;
-         # Needed for screenshots to work (in e.g `nixosTests.login`)
--        virtualisation.qemu.options = lib.optionals (isLinux && isAarch64) [
-+        virtualisation.qemu.options = lib.optionals pkgs.stdenv.hostPlatform.isAarch64 [
-           "-device virtio-gpu-pci"
-         ];
- 
+- artisan
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
