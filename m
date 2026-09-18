@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encrypted-dns-server: 0.9.21 -> 0.9.22
-Date: Fri, 18 Sep 2026 20:18:58 +0000
-Message-ID: <564349.r5252245930@nixpkgs.nixlore.dev>
-In-Reply-To: <564349@nixpkgs.nixlore.dev>
-References: <564349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upsun: 5.11.0 -> 5.11.1
+Date: Fri, 18 Sep 2026 20:19:04 +0000
+Message-ID: <564439.merged.1789762744@nixpkgs.nixlore.dev>
+In-Reply-To: <564439@nixpkgs.nixlore.dev>
+References: <564439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564349#pullrequestreview-5252245930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564439
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3e1d8baf552ae6c4d12ae7703d23a001950bb9c4.
