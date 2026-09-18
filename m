@@ -1,50 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.tombi-toml.tombi: 1.5.2 -> 1.5.5
-Date: Fri, 18 Sep 2026 12:29:34 +0000
-Message-ID: <564571.patch.224c2c6b107d@nixpkgs.nixlore.dev>
-In-Reply-To: <564571@nixpkgs.nixlore.dev>
-References: <564571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libxml2: patch shebang for xml2-config, modernize
+Date: Fri, 18 Sep 2026 12:30:21 +0000
+Message-ID: <564572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564571/commits/224c2c6b107d7d726660ff6d40ab0ef492edcc9a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564572
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/tombi-toml.tombi/default.nix        | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Found via https://github.com/NixOS/nixpkgs/pull/564161
 
-diff --git a/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix b/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix
-index a0af327a4a56..c92653a5eefc 100644
---- a/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/tombi-toml.tombi/default.nix
-@@ -7,15 +7,15 @@
- let
-   supported = {
-     x86_64-linux = {
--      hash = "sha256-PdUKx/IOMI9xegw8NmOqcAh6WZzizwNOVcbq4XgJED4=";
-+      hash = "sha256-gdyO/zg0NS8Md0o8WG96/0SrMw+VdJnRge6Io16l30Q=";
-       arch = "linux-x64";
-     };
-     aarch64-linux = {
--      hash = "sha256-qBmWuA9hmJRGthMA38gHULPzjcf/JdR1XuXmUR3PWuY=";
-+      hash = "sha256-MLj1xREDTZCrWVsTZGifSUNFKKMLGDtF3xV9kIR3umQ=";
-       arch = "linux-arm64";
-     };
-     aarch64-darwin = {
--      hash = "sha256-N+kxQnaaCN+hIZ9WEaOuReEeiYa/N7Bd1/Z/NRL/gCQ=";
-+      hash = "sha256-4fy778ogxyuN6irrAO9ZTHAMH9Va/QjF4PoHEZCBdFY=";
-       arch = "darwin-arm64";
-     };
-   };
-@@ -30,7 +30,7 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = base // {
-     name = "tombi";
-     publisher = "tombi-toml";
--    version = "1.5.2";
-+    version = "1.5.5";
-   };
-   meta = {
-     description = "TOML Language Server";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564572
+base-commit: bd369297a611566062cb3c7a0a2104c99dba28cc
