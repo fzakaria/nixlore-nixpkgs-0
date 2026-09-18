@@ -1,46 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Golbinex" <Golbinex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulwark: 1.9.2 -> 1.10.0
-Date: Fri, 18 Sep 2026 20:01:02 +0000
-Message-ID: <564700.c5735496805@nixpkgs.nixlore.dev>
-In-Reply-To: <564700@nixpkgs.nixlore.dev>
-References: <564700@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.miheater: init at 2.1.2
+Date: Fri, 18 Sep 2026 20:01:11 +0000
+Message-ID: <564701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564700#issuecomment-5735496805
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564701
+X-GitHub-Login: Golbinex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+miheater integration that allows local control of Xiaomi heaters without cloud.
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 564700`
-Commit: [`6ca918529651448946fe1d790a88c90a643879d0`](https://github.com/NixOS/nixpkgs/commit/6ca918529651448946fe1d790a88c90a643879d0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6ca918529651448946fe1d790a88c90a643879d0..pull/564700/head))
-Merge: [`dffed8170035ab0541f68c2a489a05ee99d42d0f`](https://github.com/NixOS/nixpkgs/commit/dffed8170035ab0541f68c2a489a05ee99d42d0f)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @Cameo007 (80521473)
-Logs: https://github.com/Cameo007/nixpkgs-review-gha/actions/runs/35388535558/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:x: 1 package failed to build:
-
-- bulwark
-
----
-### `aarch64-linux`
-:x: 1 package failed to build:
-
-- bulwark
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:x: 1 package failed to build:
-
-- bulwark
+GitHub: https://github.com/NixOS/nixpkgs/pull/564701
+base-commit: 9325698ec8e58746d831ef358002887fbeaf4ae4
