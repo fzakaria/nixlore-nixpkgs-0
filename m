@@ -1,56 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.catkin-pkg: migrate to finalAttrs
-Date: Fri, 18 Sep 2026 06:46:58 +0000
-Message-ID: <564457.patch.0cd245dce4a5@nixpkgs.nixlore.dev>
-In-Reply-To: <564457@nixpkgs.nixlore.dev>
-References: <564457@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.tencentcloud-sdk-python: 3.1.176 -> 3.1.177
+Date: Fri, 18 Sep 2026 06:48:10 +0000
+Message-ID: <564458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564457/commits/0cd245dce4a51b611a312a4f1b791dc8d4a26306
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564458
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/catkin-pkg/default.nix            | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.176...3.1.177
 
-diff --git a/pkgs/development/python-modules/catkin-pkg/default.nix b/pkgs/development/python-modules/catkin-pkg/default.nix
-index d45e5b5ac22f..3b29e0ca8d79 100644
---- a/pkgs/development/python-modules/catkin-pkg/default.nix
-+++ b/pkgs/development/python-modules/catkin-pkg/default.nix
-@@ -9,7 +9,7 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "catkin-pkg";
-   version = "1.1.1";
- 
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "ros-infrastructure";
-     repo = "catkin_pkg";
--    tag = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-g259RzK7CfFOUJNAXUolrAgRUoKkvlKRy3LyCmrya2E=";
-   };
- 
-@@ -37,12 +37,10 @@ buildPythonPackage rec {
-   disabledTestPaths = [ "test/test_flake8.py" ];
- 
-   meta = {
--    changelog = "https://github.com/ros-infrastructure/catkin_pkg/blob/${src.tag}/CHANGELOG.rst";
-+    changelog = "https://github.com/ros-infrastructure/catkin_pkg/blob/${finalAttrs.src.tag}/CHANGELOG.rst";
-     description = "Library for retrieving information about catkin packages";
-     homepage = "http://wiki.ros.org/catkin_pkg";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [
--      wentasah
--    ];
-+    maintainers = with lib.maintainers; [ wentasah ];
-   };
--}
-+})
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.177/CHANGELOG.md
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564458
+base-commit: e6d44bcd4a8ceb2e3315299d6faaa6f92511b409
