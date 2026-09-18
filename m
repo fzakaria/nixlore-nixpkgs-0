@@ -1,15 +1,17 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] cargo-release: 1.1.5 -> 1.1.6
-Date: Fri, 18 Sep 2026 20:13:28 +0000
-Message-ID: <564532.c5735631833@nixpkgs.nixlore.dev>
-In-Reply-To: <564532@nixpkgs.nixlore.dev>
-References: <564532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ansible-doctor: 8.4.1 -> 8.4.2
+Date: Fri, 18 Sep 2026 20:14:02 +0000
+Message-ID: <564443.r5252206736@nixpkgs.nixlore.dev>
+In-Reply-To: <564443@nixpkgs.nixlore.dev>
+References: <564443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564532#issuecomment-5735631833
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564443#pullrequestreview-5252206736
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
