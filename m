@@ -1,24 +1,34 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Leona Maroni" <dev@leona.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] nginxStable: 1.30.4 -> 1.30.5, nginxMainline: 1.31.4 -> 1.31.5
-Date: Fri, 18 Sep 2026 20:17:35 +0000
-Message-ID: <564705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginxMainline: 1.31.4 -> 1.31.5
+Date: Fri, 18 Sep 2026 20:17:36 +0000
+Message-ID: <564705.patch.345c3b08eee0@nixpkgs.nixlore.dev>
+In-Reply-To: <564705@nixpkgs.nixlore.dev>
+References: <564705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564705/commits/345c3b08eee0e229f83e4347883c23ff60cd2206
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #563625.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+https://github.com/nginx/nginx/releases/tag/release-1.31.5
+https://github.com/nginx/nginx/releases/tag/release-1.31.6
+(cherry picked from commit d0723cadfde8d5bb14fc552084975f5a2b4aa81e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564705
-base-commit: 0002f0a60117c563990a908608f2758dfa6d5839
+ pkgs/servers/http/nginx/mainline.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
+index 58bbfb93e598..71e52d995183 100644
+--- a/pkgs/servers/http/nginx/mainline.nix
++++ b/pkgs/servers/http/nginx/mainline.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... }@args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.31.5";
+-  hash = "sha256-6VFgfVNINmJL02trRacdv7BVI33q43ONprvzJw2tonk=";
++  version = "1.31.6";
++  hash = "sha256-l07VKYpeOY4AhwTtXbKE5lX8JwxZZJPbzK2kUkSPyfE=";
+ }
