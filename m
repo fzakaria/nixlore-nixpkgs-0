@@ -1,15 +1,32 @@
-From: "ccicnce113424" <ccicnce113424@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hostapd,wpa_supplicant: 2.11 -> 2.12
-Date: Sat, 19 Sep 2026 04:28:18 +0000
-Message-ID: <561106.r5254576302@nixpkgs.nixlore.dev>
-In-Reply-To: <561106@nixpkgs.nixlore.dev>
-References: <561106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb-apache: 2.29.2 -> 2.30.1
+Date: Sat, 19 Sep 2026 05:33:20 +0000
+Message-ID: <561264.c5739682826@nixpkgs.nixlore.dev>
+In-Reply-To: <561264@nixpkgs.nixlore.dev>
+References: <561264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561106#pullrequestreview-5254576302
-X-GitHub-Login: ccicnce113424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561264#issuecomment-5739682826
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 561264`
+Commit: `42a7d1d37e625350b169a0f59b339e67724e40b9`
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- postgresql16Packages.timescaledb
+- postgresql16Packages.timescaledb-apache
+- postgresql17Packages.timescaledb
+- postgresql17Packages.timescaledb-apache
+- postgresqlPackages.timescaledb (postgresql18Packages.timescaledb)
+- postgresqlPackages.timescaledb-apache (postgresql18Packages.timescaledb-apache)
