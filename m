@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "coreyoconnor" <coreyoconnor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] all-the-package-names: 2.0.2558 -> 2.0.2568
-Date: Sat, 19 Sep 2026 23:22:52 +0000
-Message-ID: <565070.patch.80b47eb3b4b3@nixpkgs.nixlore.dev>
-In-Reply-To: <565070@nixpkgs.nixlore.dev>
-References: <565070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordpass: 7.6.18 -> 7.10.9
+Date: Sat, 19 Sep 2026 23:27:59 +0000
+Message-ID: <565071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565070/commits/80b47eb3b4b37d24b28cb9d669c40e782bc20adc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565071
+X-GitHub-Login: coreyoconnor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/all-the-package-names/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/al/all-the-package-names/package.nix b/pkgs/by-name/al/all-the-package-names/package.nix
-index 452bb57c26d0..eb4767f51872 100644
---- a/pkgs/by-name/al/all-the-package-names/package.nix
-+++ b/pkgs/by-name/al/all-the-package-names/package.nix
-@@ -7,16 +7,16 @@
- 
- buildNpmPackage rec {
-   pname = "all-the-package-names";
--  version = "2.0.2558";
-+  version = "2.0.2568";
- 
-   src = fetchFromGitHub {
-     owner = "nice-registry";
-     repo = "all-the-package-names";
-     tag = "v${version}";
--    hash = "sha256-Dvl4URH8h8dDGfOZQ9rHiris8nhOoEtA2mRCdu7aiwo=";
-+    hash = "sha256-9Okp0Fli+MyVYqOQDg867ic/t+bOJr86MVIshntiy78=";
-   };
- 
--  npmDepsHash = "sha256-TkVVFdZ4h4hCMhXEXqHx2TwbdVZErTqdJqaTDHAc33w=";
-+  npmDepsHash = "sha256-YOvzCKN2PqbyOgR5qhshI52/grQT2DStbdJgWBrVvsI=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565071
+base-commit: c96521d7ed010d6e59f583c5f1e7c43b6917030d
