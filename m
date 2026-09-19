@@ -1,15 +1,17 @@
 From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-26.05] kid3: 3.9.7 -> 3.10.1
-Date: Sat, 19 Sep 2026 12:40:36 +0000
-Message-ID: <550817.c5741944481@nixpkgs.nixlore.dev>
+Date: Sat, 19 Sep 2026 12:42:12 +0000
+Message-ID: <550817.r5255763673@nixpkgs.nixlore.dev>
 In-Reply-To: <550817@nixpkgs.nixlore.dev>
 References: <550817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550817#issuecomment-5741944481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/550817#pullrequestreview-5255763673
 X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: tallesCoelho <tallesCoelho@users.noreply.github.com>
