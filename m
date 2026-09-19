@@ -1,78 +1,36 @@
-From: "lair001" <lair001@users.noreply.github.com>
+From: "Samuel Lair" <lair001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] theme-forge-stellar-burst, theme-forge-stellar-loom, theme-forge-solar-sail, theme-forge-nebular-fusion: init
-Date: Sat, 19 Sep 2026 16:20:39 +0000
-Message-ID: <564975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add lair001
+Date: Sat, 19 Sep 2026 16:20:40 +0000
+Message-ID: <564975.patch.0f252b8ff14c@nixpkgs.nixlore.dev>
+In-Reply-To: <564975@nixpkgs.nixlore.dev>
+References: <564975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564975/commits/0f252b8ff14c3b9fbea8ffed38faa56feb5b9082
 X-GitHub-Login: lair001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds three command-line tools and a desktop app from the Theme Forge family as new `pkgs/by-name` packages. The three CLIs are built from source with `buildNpmPackage` (Node 22):
-
-| Package | Version | Commands | Description |
-| --- | --- | --- | --- |
-| [`theme-forge-stellar-burst`](https://github.com/Knowledge-Forge-AI/theme-forge-stellar-burst) | 0.7.0 | `tfsb`, `tfsb-studio-service` | Declarative SVG compiler, transactional installer and drift checker. Its small native directory-snapshot addon is compiled from C during the build. |
-| [`theme-forge-stellar-loom`](https://github.com/Knowledge-Forge-AI/theme-forge-stellar-loom) | 0.5.0 | `tfsl`, `tfsl-batch` | Starlight theme builder |
-| [`theme-forge-solar-sail`](https://github.com/Knowledge-Forge-AI/theme-forge-solar-sail) | 0.3.0 | `tfss` | Tailwind v4 / shadcn/ui theme compiler |
-
-Each CLI package has a `passthru.tests.smoke` that runs every installed command against a small fixture. It checks that the output is deterministic and that invalid input is rejected. The Burst test also loads the source-built native addon and runs a `tfsb-studio-service` JSON-RPC session. The Loom test runs its catalog exchange, which checks the installed files against their build-time hashes.
-
-It also adds **theme-forge-nebular-fusion 0.8.0** (`tfnf`), the Tauri 2 desktop workbench that uses these three CLIs. It's built from source with `rustPlatform.buildRustPackage`, `cargo-tauri.hook` and `npmHooks.npmConfigHook`. Its bundled tools come from the three packages above, not from upstream's tarballs: Burst's `tfsb-studio-service` sidecar with its source-built addon, and the Loom and Solar Sail payloads. `postPatch` deletes upstream's `authenticated-inputs/` directory, so none of those tarballs reach the build.
-
-Points for review in that commit:
-- **Patched Node pin:** `postPatch` rebinds upstream's embedded-runtime pin (official Node.js 22.23.4) to the `nodejs_22` used for the build. Upstream issue: Knowledge-Forge-AI/theme-forge-nebular-fusion#22.
-- **Bytes kept as built:** the app checks its sidecar runtime and all payload files against digests compiled into the binary, so the package sets `dontStrip`, `dontPatchELF`, `dontPatchShebangs` and `dontWrapGApps`.
-- **Prebuilt npm build tools:** the frontend and docs preview use their npm dependencies' prebuilt native bindings (rolldown, esbuild, Pagefind) at build time.
-
-What its `passthru.tests.smoke` checks:
-- the packaged sidecar runtime and all 350 payload files still match the app's manifest;
-- it starts the sidecar exactly as the app does;
-- it runs a protocol 1.2 JSON-RPC initialize/shutdown.
-
-The GUI itself is not exercised by the test. I checked it by hand on aarch64-darwin. Built on x86_64-linux and aarch64-linux with `sandbox = true` (run 48166228329), and on aarch64-darwin.
-
-The PR also adds `lair001` to `maintainers/maintainer-list.nix`.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-Both Linux systems were built natively on GitHub-hosted runners with `sandbox = true` ([run 48164333833](https://github.com/Knowledge-Forge-AI/theme-forge-packages/actions/runs/48164333833)). aarch64-darwin was built locally.
-
-## Automation disclosure
-
-This revision was prepared with LLM assistance, recorded in each commit's `Assisted-by:` trailers. I reviewed the changes and the build/test results and take responsibility for the contribution.
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Code (Claude Opus 5.5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564975
-base-commit: 27aaf0097b95baddb9a204cd1f8b53a1146b5f10
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a25c76d217fd..a9efe561b8a0 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -16581,6 +16581,12 @@
+     githubId = 55911173;
+     name = "Gwendolyn Quasebarth";
+   };
++  lair001 = {
++    email = "lair001@gmail.com";
++    github = "lair001";
++    githubId = 19999488;
++    name = "Samuel Lair";
++  };
+   lajdre = {
+     name = "Lajdre";
+     email = "lajdre.dev@tuta.com";
