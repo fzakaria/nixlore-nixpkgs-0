@@ -1,120 +1,50 @@
-From: "Rachala Raj" <rachaalaraj@gmail.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bibata-caelestia: init at 0-unstable-2026-09-05
-Date: Sat, 19 Sep 2026 07:52:02 +0000
-Message-ID: <564814.patch.2370c1b281ae@nixpkgs.nixlore.dev>
-In-Reply-To: <564814@nixpkgs.nixlore.dev>
-References: <564814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] claude-code: 2.1.276 -> 2.1.278
+Date: Sat, 19 Sep 2026 07:53:25 +0000
+Message-ID: <564811.c5740320199@nixpkgs.nixlore.dev>
+In-Reply-To: <564811@nixpkgs.nixlore.dev>
+References: <564811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564814/commits/2370c1b281ae1ee9b4eb2ff77e8dff74b54efe3c
-X-GitHub-Login: rachalaraj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564811#issuecomment-5740320199
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Antigravity (Gemini 3.8 Flash)
----
- pkgs/by-name/bi/bibata-caelestia/package.nix | 94 ++++++++++++++++++++
- 1 file changed, 94 insertions(+)
- create mode 100644 pkgs/by-name/bi/bibata-caelestia/package.nix
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bibata-caelestia/package.nix b/pkgs/by-name/bi/bibata-caelestia/package.nix
-new file mode 100644
-index 000000000000..e1597ec6cf26
---- /dev/null
-+++ b/pkgs/by-name/bi/bibata-caelestia/package.nix
-@@ -0,0 +1,94 @@
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  python3,
-+  gobject-introspection,
-+  librsvg,
-+  hyprcursor,
-+  nix-update-script,
-+}:
-+
-+let
-+  pythonEnv = python3.withPackages (ps: [
-+    ps.pygobject3
-+    ps.pycairo
-+    ps.pillow
-+  ]);
-+in
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "bibata-caelestia";
-+  version = "0-unstable-2026-09-05";
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dim-ghub";
-+    repo = "Bibata-Caelestia";
-+    rev = "8b808e86b617ecc94ae500b1c32b804cc11dd57f";
-+    hash = "sha256-Mjiwo1M28ghRmLDQzJc83irc9RDI/lYIh9A81V8M8qI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    gobject-introspection
-+    hyprcursor
-+    pythonEnv
-+  ];
-+
-+  buildInputs = [
-+    librsvg
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace builder.py \
-+      --replace-fail 'search_dirs.append(Path(__file__).parent / "templates")' \
-+                     'search_dirs.append(Path(__file__).parent / "templates"); search_dirs.append(Path(os.environ.get("BIBATA_TEMPLATES_DIR", Path(__file__).resolve().parent.parent / "share/bibata-caelestia/templates")))'
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    export HOME="$TMPDIR"
-+    python3 builder.py build --dest "$TMPDIR/Bibata-Caelestia" --size 24
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -dm 0755 "$out/share/icons"
-+    cp -rf "$TMPDIR/Bibata-Caelestia" "$out/share/icons/"
-+
-+    install -dm 0755 "$out/share/bibata-caelestia/templates"
-+    cp -rf templates/*.svg "$out/share/bibata-caelestia/templates/"
-+
-+    install -Dm 0755 builder.py "$out/bin/bibata-caelestia-builder"
-+    wrapProgram "$out/bin/bibata-caelestia-builder" \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          hyprcursor
-+          pythonEnv
-+        ]
-+      }" \
-+      --prefix GI_TYPELIB_PATH : "${lib.makeSearchPath "lib/girepository-1.0" [ librsvg ]}" \
-+      --set BIBATA_TEMPLATES_DIR "$out/share/bibata-caelestia/templates"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version=branch" ];
-+  };
-+
-+  meta = {
-+    description = "Dynamic Material You themeable cursor theme based on Bibata Modern Classic for Caelestia";
-+    homepage = "https://github.com/dim-ghub/Bibata-Caelestia";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ rachalaraj ];
-+    mainProgram = "bibata-caelestia-builder";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564811`
+Commit: [`84fe9b9161100231328948e503893d4c9c7068eb`](https://github.com/NixOS/nixpkgs/commit/84fe9b9161100231328948e503893d4c9c7068eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/84fe9b9161100231328948e503893d4c9c7068eb..pull/564811/head))
+Merge: [`d21e130366f2a63f242af74915b6e5b828508847`](https://github.com/NixOS/nixpkgs/commit/d21e130366f2a63f242af74915b6e5b828508847)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/35430274877/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- vscode-extensions.anthropic.claude-code
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 3 packages built:
+
+- claude-agent-acp
+- claude-code
+- vscode-extensions.anthropic.claude-code
