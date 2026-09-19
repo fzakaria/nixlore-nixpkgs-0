@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/82] glibc: 2.42-84 -> 2.44-25
-Date: Sat, 19 Sep 2026 17:31:42 +0000
-Message-ID: <557451.c5743944312@nixpkgs.nixlore.dev>
-In-Reply-To: <557451@nixpkgs.nixlore.dev>
-References: <557451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2026.09.09.08.26.stable_02 -> 0.2026.09.16.08.27.stable_02
+Date: Sat, 19 Sep 2026 17:41:49 +0000
+Message-ID: <557470.r5256782253@nixpkgs.nixlore.dev>
+In-Reply-To: <557470@nixpkgs.nixlore.dev>
+References: <557470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451#issuecomment-5743944312
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557470#pullrequestreview-5256782253
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, a mass rebuild?  Intended for Hydra?  (it does have free capacity now)
+Approved.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
