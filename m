@@ -1,55 +1,87 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [26.05] kuma: 2.12.3 -> 2.12.11
-Date: Sat, 19 Sep 2026 16:34:15 +0000
-Message-ID: <564977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kuma: 2.12.3 -> 2.12.11
+Date: Sat, 19 Sep 2026 16:34:16 +0000
+Message-ID: <564977.patch.e113d6276b01@nixpkgs.nixlore.dev>
+In-Reply-To: <564977@nixpkgs.nixlore.dev>
+References: <564977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564977/commits/e113d6276b01ba1c5876c2594d095a593b1a74c6
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backports #564272 to `release-26.05` by updating Kuma to 2.12.11, fixing [CVE-2026-52724](https://github.com/kumahq/kuma/security/advisories/GHSA-wvmp-6r4v-j6cv). The final `kuma-dp` rejects an untrusted TLS certificate by default.
+Fixes CVE-2026-52724.
 
-Release notes: https://github.com/kumahq/kuma/releases/tag/v2.12.11
-Upstream fix: https://redirect.github.com/kumahq/kuma/pull/16794
-Closes #563865.
+https://redirect.github.com/kumahq/kuma/releases/tag/v2.12.11
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Not-cherry-picked-because: release-26.05 requires the fixed 2.12.11 release and uses a different package definition
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564977
-base-commit: c9e7fd6ece29986cf71572dd0fa447d8cd5c97a7
+ .../networking/cluster/kuma/default.nix        | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
+index a2d3ff4d459e..3250c5da0fde 100644
+--- a/pkgs/applications/networking/cluster/kuma/default.nix
++++ b/pkgs/applications/networking/cluster/kuma/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  buildGoModule,
++  buildGo126Module,
+   coredns,
+   installShellFiles,
+   isFull ? false,
+@@ -15,19 +15,19 @@
+   ],
+ }:
+ 
+-buildGoModule rec {
++buildGo126Module rec {
+   inherit pname;
+-  version = "2.12.3";
++  version = "2.12.11";
+   tags = lib.optionals enableGateway [ "gateway" ];
+ 
+   src = fetchFromGitHub {
+     owner = "kumahq";
+     repo = "kuma";
+-    tag = version;
+-    hash = "sha256-C/q3fCcMMnqjXeoO/t/YOKHLq8HDNfF+x75nCcjwwvE=";
++    tag = "v${version}";
++    hash = "sha256-OhPCwJfLhfbU3f64jSvAYNlJSveJx8a8SyIknk9t+Vg=";
+   };
+ 
+-  vendorHash = "sha256-KgZYKopW+FOdwBIGxa2RLiEbefZ/1vAhcsWtcYhgdFs=";
++  vendorHash = "sha256-N7PzdRkVvaQ1oXbOt1eoqFMyBtkbw9/P8DujxRaa48M=";
+ 
+   # no test files
+   doCheck = false;
+@@ -55,13 +55,13 @@ buildGoModule rec {
+ 
+   ldflags =
+     let
+-      prefix = "github.com/kumahq/kuma/pkg/version";
++      prefix = "github.com/kumahq/kuma/v2/pkg/version";
+     in
+     [
+       "-s"
+       "-w"
+       "-X ${prefix}.version=${version}"
+-      "-X ${prefix}.gitTag=${version}"
++      "-X ${prefix}.gitTag=v${version}"
+       "-X ${prefix}.gitCommit=${version}"
+       "-X ${prefix}.buildDate=${version}"
+     ];
+@@ -69,7 +69,7 @@ buildGoModule rec {
+   meta = {
+     description = "Service mesh controller";
+     homepage = "https://kuma.io/";
+-    changelog = "https://github.com/kumahq/kuma/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/kumahq/kuma/releases/tag/v${version}";
+     license = lib.licenses.asl20;
+   };
+ }
