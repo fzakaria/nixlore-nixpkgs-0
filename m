@@ -1,15 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.snes9x2010: 0-unstable-2026-08-16 -> 0-unstable-2026-09-13
-Date: Sat, 19 Sep 2026 21:56:57 +0000
-Message-ID: <562956.merged.1789855017@nixpkgs.nixlore.dev>
-In-Reply-To: <562956@nixpkgs.nixlore.dev>
-References: <562956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maki: init at 0.6.5
+Date: Sat, 19 Sep 2026 22:07:30 +0000
+Message-ID: <562625.rc4054931787@nixpkgs.nixlore.dev>
+In-Reply-To: <562625.patch.f0b9fb42ac4f@nixpkgs.nixlore.dev>
+References: <562625@nixpkgs.nixlore.dev> <562625.patch.f0b9fb42ac4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562956
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562625#discussion_r4054931787
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7b9dde7b7dae45179c76f82b72fce81bdae7cdc.
+> diff --git a/pkgs/by-name/ma/maki/package.nix b/pkgs/by-name/ma/maki/package.nix
+> @@ -0,0 +1,70 @@
+> [...]
+> +  ];
+> +
+> +  buildInputs = [
+> +    curl
+> +    openssl
+> +    zlib
+> +  ]
+> +  ++ lib.optionals stdenv.isLinux [
+
+```suggestion
+  ++ lib.optionals stdenv.hostPlatform.isLinux [
+```
