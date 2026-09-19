@@ -1,15 +1,15 @@
-From: "whananaki" <whananaki@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] widevine-cdm: 4.10.3050.0 -> 4.10.3112.0 and update build process
-Date: Sat, 19 Sep 2026 01:27:46 +0000
-Message-ID: <553148.c5738253561@nixpkgs.nixlore.dev>
-In-Reply-To: <553148@nixpkgs.nixlore.dev>
-References: <553148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] octodns: 1.21.1 -> 1.22.0
+Date: Sat, 19 Sep 2026 14:44:41 +0000
+Message-ID: <553509.merged.1789829081@nixpkgs.nixlore.dev>
+In-Reply-To: <553509@nixpkgs.nixlore.dev>
+References: <553509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553148#issuecomment-5738253561
-X-GitHub-Login: whananaki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553509
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I test this change on my aarch64 NixOS system? Currently I use an overlay for getting widevine-cdm on my machine, is it easy to make a new overlay with this change to test it?
+Merged into master as 01c0fe38bcc62a96bcc8b5b9b42714cb03757274.
