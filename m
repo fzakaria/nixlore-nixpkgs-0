@@ -1,30 +1,56 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-09-03 -> 0-unstable-2026-09-14
-Date: Sat, 19 Sep 2026 01:19:31 +0000
-Message-ID: <563446.c5738199702@nixpkgs.nixlore.dev>
-In-Reply-To: <563446@nixpkgs.nixlore.dev>
-References: <563446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vencord: 1.15.5 -> 1.15.6
+Date: Sat, 19 Sep 2026 01:19:38 +0000
+Message-ID: <563518.r5253963231@nixpkgs.nixlore.dev>
+In-Reply-To: <563518@nixpkgs.nixlore.dev>
+References: <563518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563446#issuecomment-5738199702
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563518#pullrequestreview-5253963231
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tuxy wants to merge this PR.
+Approved.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: tuxy is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: tuxy is a maintainer of all touched packages on the master branch.
+## `nixpkgs-review` result for [#563518](https://github.com/NixOS/nixpkgs/pull/563518)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 563518 -p vencord -p vencord.passthru.tests`
+Commit: [`8d0515f8b56535daf5ac010bd2e3611375d7101e`](https://github.com/NixOS/nixpkgs/commit/8d0515f8b56535daf5ac010bd2e3611375d7101e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8d0515f8b56535daf5ac010bd2e3611375d7101e..pull/563518/head))
+Merge: [`ef300a77ea7867c80701d67150921701abe7608c`](https://github.com/NixOS/nixpkgs/commit/ef300a77ea7867c80701d67150921701abe7608c)
+
+Logs: https://github.com/ryand56/nixpkgs-review-gha/actions/runs/35411717090
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- vencord
+- vencord.passthru.tests.discord
+- vencord.passthru.tests.discord-canary
+- vencord.passthru.tests.discord-development
+- vencord.passthru.tests.discord-ptb
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vencord
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 5 packages built:
+
+- vencord
+- vencord.passthru.tests.discord
+- vencord.passthru.tests.discord-canary
+- vencord.passthru.tests.discord-development
+- vencord.passthru.tests.discord-ptb
+
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>
