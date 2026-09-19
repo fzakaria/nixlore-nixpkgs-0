@@ -1,77 +1,57 @@
-From: "eymeric" <hatchchien@protonmail.com>
+From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/music-assistant: document how to provide service credentials
-Date: Sat, 19 Sep 2026 10:18:39 +0000
-Message-ID: <564869.patch.342b1af4abce@nixpkgs.nixlore.dev>
-In-Reply-To: <564869@nixpkgs.nixlore.dev>
-References: <564869@nixpkgs.nixlore.dev>
+Subject: Poppler: poppler: unbounded cpu loop in splashoutputdev::tilingpatternfill via unvalidated tiling-pattern repeat count (denial of service)
+Date: Sat, 19 Sep 2026 10:19:05 +0000
+Message-ID: <564870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564869/commits/342b1af4abceb99175e2f01cb46cde7de45ff96b
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564870
+X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-assisted-by: opencode Big Pickle
----
- .../manual/release-notes/rl-2611.section.md   |  9 +++++++
- .../services/audio/music-assistant.nix        | 26 +++++++++++++++++++
- 2 files changed, 35 insertions(+)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2668)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
-index e855f9077971..309caccbb5d5 100644
---- a/nixos/doc/manual/release-notes/rl-2611.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2611.section.md
-@@ -162,6 +162,15 @@
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
- 
-+- `services.music-assistant` no longer ships the service API credentials that upstream bundles
-+  only in its official release builds. Providers that rely on them (`spotify`, `qobuz`,
-+  `apple_music`, `theaudiodb`, `fanarttv`) no longer work out of the box. Register your own
-+  credentials and pass them through `MASS_APP_VAR_*` environment variables or a
-+  `MASS_APP_VARS_FILE` JSON file, as described in
-+  [](#opt-services.music-assistant.providers). The credentials are not covered by the
-+  Apache-2.0 license of the source code and may not be redistributed; see the
-+  [upstream NOTICE](https://github.com/music-assistant/server/blob/5456607e50f70fe7b5d9446d6909121c8487f952/NOTICE).
-+
- - [`services.freshrss`](#opt-services.freshrss.enable) blocks feeds on local and private networks, such as `127.0.0.1`, LAN or NAT64 addresses, by default since `freshrss` 1.30.0.
-   Allow self-hosted feeds, for example from RSS-Bridge, with [](#opt-services.freshrss.internalHostAllowlist) or under *System configuration* in the web UI.
- 
-diff --git a/nixos/modules/services/audio/music-assistant.nix b/nixos/modules/services/audio/music-assistant.nix
-index 947e19c302b8..008ae1bd42ec 100644
---- a/nixos/modules/services/audio/music-assistant.nix
-+++ b/nixos/modules/services/audio/music-assistant.nix
-@@ -70,6 +70,32 @@ in
-       ];
-       description = ''
-         List of provider names for which dependencies will be installed.
-+
-+        Providers that need shared service credentials (`spotify`, `qobuz`, `apple_music`,
-+        `theaudiodb`, `fanarttv`) do not work out of the box. Register your own credentials
-+        with the service and pass them to Music Assistant through the matching `MASS_APP_VAR_*`
-+        environment variable:
-+
-+        ```nix
-+        services.music-assistant.providers = [ "spotify" ];
-+
-+        systemd.services.music-assistant.environment = {
-+          MASS_APP_VAR_SPOTIFY_CLIENT_ID = "your-client-id";
-+        };
-+        ```
-+
-+        To pass multiple values at once, point Music Assistant at a JSON map of app variables
-+        with the `MASS_APP_VARS_FILE` environment variable. The upstream
-+        [app_vars.py](https://github.com/music-assistant/server/blob/dev/music_assistant/helpers/app_vars.py)
-+        file lists the supported variables and the provider documentation (for example
-+        <https://www.music-assistant.io/music-providers/spotify/>) describes the setup steps.
-+        Qobuz and Tidal cannot be configured this way, and Spotify restricts apps registered
-+        by third parties.
-+
-+        Nixpkgs does not ship these credentials: they are bundled only in the official Music
-+        Assistant release builds, are not covered by the Apache-2.0 license of the source code
-+        and may not be redistributed (see the upstream
-+        [NOTICE file](https://github.com/music-assistant/server/blob/dev/NOTICE)).
-       '';
-     };
-   };
+## [CVE-2026-93653](https://nvd.nist.gov/vuln/detail/CVE-2026-93653)
+
+**5.5 MEDIUM** | CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H
+- CVSS version (CVSS): 3.1
+- Attack Vector (AV): Local (L)
+- Attack Complexity (AC): Low (L)
+- Privileges Required (PR): None (N)
+- User Interaction (UI): Required (R)
+- Scope (S): Unchanged (U)
+- Confidentiality (C): None (N)
+- Integrity (I): None (N)
+- Availability (A): High (H)
+- Modified Attack Vector (MAV): Local (L)
+- Modified Attack Complexity (MAC): Low (L)
+- Modified Privileges Required (MPR): None (N)
+- Modified User Interaction (MUI): Required (R)
+- Modified Confidentiality (MC): None (N)
+- Modified Scope (MS): Unchanged (U)
+- Modified Integrity (MI): None (N)
+- Modified Availability (MA): High (H)
+
+**Poppler: poppler: unbounded cpu loop in splashoutputdev::tilingpatternfill via unvalidated tiling-pattern repeat count (denial of service)**
+A denial of service flaw was found in Poppler's Splash backend. A crafted PDF with tiling-pattern geometry approaching the int32 boundary can cause SplashOutputDev::tilingPatternFill to compute an attacker-controlled repeat count that drives an excessively long loop in the pattern-fill scanline routine, without a corresponding memory allocation. An attacker could exploit this by supplying a malicious PDF to an application that renders it via Poppler's Splash backend, causing the rendering process to consume 100% CPU for an attacker-controlled, extended duration.
+
+### References
+
+- https://access.redhat.com/security/cve/CVE-2026-93653 (`x_refsource_REDHAT`, `vdb-entry`)
+- [RHBZ#2537005](https://bugzilla.redhat.com/show_bug.cgi?id=2537005) (`x_refsource_REDHAT`, `issue-tracking`)
+
+### Affected packages
+
+- `poppler` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler+in%3Atitle+-%3E+in%3Atitle))
+- `poppler_gi` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler_gi+in%3Atitle+-%3E+in%3Atitle))
+- `poppler_min` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+poppler_min+in%3Atitle+-%3E+in%3Atitle))
+Affected package maintainers: cc @jtojnar, @Hythera
+
+# Next steps
+
+- Start here if this is your first security issue: [Triaging and fixing security issues](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#triaging-and-fixing)
+- Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/564870
