@@ -1,36 +1,38 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/56] linux-builder-vz: persist Nix database
-Date: Sat, 19 Sep 2026 18:28:16 +0000
-Message-ID: <565007.patch.8e2dade8b293@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/56] linux-builder-vz: order store registration after tmpfiles
+Date: Sat, 19 Sep 2026 18:28:17 +0000
+Message-ID: <565007.patch.2abbaae08ad9@nixpkgs.nixlore.dev>
 In-Reply-To: <565007@nixpkgs.nixlore.dev>
 References: <565007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565007/commits/8e2dade8b2931bb5c81a5de110bfb763cf6e22f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565007/commits/2abbaae08ad963aada6df3a0bcc3cbd4b37cdbbe
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise on reboot the builder "forgets" about any store paths present
-under /nix/store that are not part of the initial registration.
+While nix-store --load-db should create missing directories itself, it's
+better to let tmpfiles service to prepare directories before
+registration.
 ---
- nixos/modules/virtualisation/vz-vm.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/vm-base.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/vz-vm.nix b/nixos/modules/virtualisation/vz-vm.nix
-index 5d1fa1a23ae2..4011545e3df4 100644
---- a/nixos/modules/virtualisation/vz-vm.nix
-+++ b/nixos/modules/virtualisation/vz-vm.nix
-@@ -255,8 +255,9 @@ in
-         };
-       }
-       // lib.optionalAttrs (!cfg.writableStoreUseTmpfs && vzCfg.diskImage != null) {
--        # Second disk, hence /dev/vdb: store image is always first.
--        "/nix/.rw-store" = lib.mkVMOverride {
-+        # Second disk, hence /dev/vdb: store image is always first. Mount all of
-+        # /nix so the Nix database persists together with the writable store.
-+        "/nix" = lib.mkVMOverride {
-           device = "/dev/vdb";
-           fsType = "ext4";
-           autoFormat = true;
+diff --git a/nixos/modules/virtualisation/vm-base.nix b/nixos/modules/virtualisation/vm-base.nix
+index 4eb949e32acb..746e344046c0 100644
+--- a/nixos/modules/virtualisation/vm-base.nix
++++ b/nixos/modules/virtualisation/vm-base.nix
+@@ -143,7 +143,11 @@ in
+         "nix-daemon.socket"
+         "nix-daemon.service"
+       ];
+-      after = [ "local-fs.target" ];
++      after = [
++        "local-fs.target"
++        "systemd-tmpfiles-setup.service"
++      ];
++      requires = [ "systemd-tmpfiles-setup.service" ];
+       conflicts = [ "shutdown.target" ];
+       restartIfChanged = false;
+       serviceConfig = {
