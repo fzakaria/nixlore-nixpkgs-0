@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 26.2 -> 26.3
-Date: Sat, 19 Sep 2026 22:04:10 +0000
-Message-ID: <563836.merged.1789855450@nixpkgs.nixlore.dev>
-In-Reply-To: <563836@nixpkgs.nixlore.dev>
-References: <563836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwd: add patchset to fix exploitable memory-safety bugs
+Date: Sat, 19 Sep 2026 22:06:53 +0000
+Message-ID: <564040.r5257992936@nixpkgs.nixlore.dev>
+In-Reply-To: <564040@nixpkgs.nixlore.dev>
+References: <564040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563836
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564040#pullrequestreview-5257992936
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4306ea652b4a0b86b096be9d958bcdadb20373d1.
+Approved.
+
+patches seem reasonable to me as well.
+
+Reviewed-by: mdaniels5757 <mdaniels5757@users.noreply.github.com>
