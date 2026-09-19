@@ -1,134 +1,170 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.{parsing,gel}: init for gel-server
-Date: Sat, 19 Sep 2026 14:28:35 +0000
-Message-ID: <564944.patch.c7505a15cc81@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] gel-server: init at 7.1
+Date: Sat, 19 Sep 2026 14:28:36 +0000
+Message-ID: <564944.patch.9dca634fe766@nixpkgs.nixlore.dev>
 In-Reply-To: <564944@nixpkgs.nixlore.dev>
 References: <564944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564944/commits/c7505a15cc812a07f3c357dcd5d3f61c4ee60fe7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564944/commits/9dca634fe7669c32262859dc116cab4846f81afb
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-parsing 2.0.4 (pure-Python PEG library) and gel 3.1.0b1 (Python
-driver required by gel-server's build and runtime).
+Native Gel database server built against gel-postgresql (wired via
+EDGEDB_BUILD_PG_CONFIG). Only the build_py / build_ext (Cython +
+Rust) / build_parsers / build_metadata setup.py subcommands run;
+build_postgres and build_ui never run here.
 
 Assisted-by: OpenCode (Muse Spark)
 ---
- .../python-modules/gel/default.nix            | 45 +++++++++++++++++++
- .../python-modules/parsing/default.nix        | 29 ++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 3 files changed, 78 insertions(+)
- create mode 100644 pkgs/development/python-modules/gel/default.nix
- create mode 100644 pkgs/development/python-modules/parsing/default.nix
+ pkgs/by-name/ge/gel-server/package.nix | 139 +++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gel-server/package.nix
 
-diff --git a/pkgs/development/python-modules/gel/default.nix b/pkgs/development/python-modules/gel/default.nix
+diff --git a/pkgs/by-name/ge/gel-server/package.nix b/pkgs/by-name/ge/gel-server/package.nix
 new file mode 100644
-index 000000000000..368fea70fff9
+index 000000000000..ac4800098fbe
 --- /dev/null
-+++ b/pkgs/development/python-modules/gel/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/ge/gel-server/package.nix
+@@ -0,0 +1,139 @@
++# Gel database server (geldata/gel), built without the in-tree
++# PostgreSQL: the Gel-tracked fork comes from the gel-postgresql package
++# and is wired via EDGEDB_BUILD_PG_CONFIG (setup.py honors the env
++# fallback when --pg-config is absent). Only the build_py / build_ext
++# (Cython + Rust) / build_parsers / build_metadata subcommands run;
++# build_postgres and build_ui are intentionally never invoked here.
 +{
 +  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+  setuptools-rust,
++  fetchFromGitHub,
++  python312Packages,
 +  rustPlatform,
++  pkg-config,
++  openssl,
++  gel-postgresql,
++  gel-server,
++  testers,
 +}:
-+buildPythonPackage rec {
-+  pname = "gel";
-+  version = "3.1.0b1";
++python312Packages.buildPythonApplication rec {
++  pname = "gel-server";
++  version = "7.1";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-HarnVvWRDIxjlPAuabrzBM450IreKmMkvqCOn2lW5kE=";
++  src = fetchFromGitHub {
++    owner = "geldata";
++    repo = "gel";
++    rev = "e0ef1b92dec1910bb40585c7a818944c4717ec29";
++    hash = "sha256-1VmaVEwFpt2ZpAQzH/9ravn4D51gyEGBeeDBu1pyHwk=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-rust
-+  ];
++  py-pgproto = fetchFromGitHub {
++    owner = "MagicStack";
++    repo = "py-pgproto";
++    rev = "9f415b2c834df119422c011e5163e21064bff6ad";
++    hash = "sha256-ZVw2+FM0R7MeUTKh8u0+p8puERWrRmWKtvDbtg5+e4A=";
++  };
 +
-+  dependencies = [];
++  libpg-query = fetchFromGitHub {
++    owner = "geldata";
++    repo = "libpg_query";
++    rev = "e6028fb253c3ea75aea5c67bd3178538d8fde049";
++    hash = "sha256-IMT3R6HEAVyCXElpH5p4Es67ZYBXDy6XhmMVt+wrVwc=";
++  };
++
++  postUnpack = ''
++    # Assemble the submodules setup.py expects, without the postgres/
++    # submodule (built separately as gel-postgresql).
++    cp -r ${py-pgproto} source/edb/server/pgproto
++    chmod -R u+w source/edb/server/pgproto
++    cp -r ${libpg-query} source/edb/pgsql/parser/libpg_query
++    chmod -R u+w source/edb/pgsql/parser/libpg_query
++  '';
 +
 +  cargoDeps = rustPlatform.fetchCargoVendor {
 +    inherit src;
-+    name = "${pname}-${version}";
-+    # Resolved from the first worker build log (standard fakeHash flow);
-+    # whether the sdist even needs cargo is unproven until then.
++    name = "${pname}-${version}-cargo-deps";
++    # Resolved from the first worker build log (standard fakeHash flow).
 +    hash = lib.fakeHash;
 +  };
 +
-+  nativeBuildInputs = [rustPlatform.cargoSetupHook];
++  build-system = with python312Packages; [
++    setuptools
++    cython
++    setuptools-rust
++    wheel
++    packaging
++    parsing
++    gel
++  ];
 +
-+  pythonImportsCheck = ["gel"];
++  nativeBuildInputs = [
++    pkg-config
++    rustPlatform.cargoSetupHook
++  ];
++
++  buildInputs = [
++    openssl
++  ];
++
++  dependencies = with python312Packages; [
++    gel
++    httptools
++    immutables
++    parsing
++    uvloop
++    click
++    cryptography
++    graphql-core
++    psutil
++    setproctitle
++    webauthn
++    argon2-cffi
++    aiosmtplib
++    tiktoken
++    mistral-common
++    calver
++  ];
++
++  # Bypass the default `build` (which would build in-tree postgres, the UI,
++  # and git-clone pgvector): run only the server subcommands, then install
++  # from the build tree. pg_config points at the Gel-tracked fork.
++  __structuredAttrs = true;
++
++  EDGEDB_BUILD_PG_CONFIG = "${gel-postgresql}/bin/pg_config";
++
++  buildPhase = ''
++    runHook preBuild
++    python setup.py build_py build_ext build_parsers build_metadata
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    python setup.py install --skip-build --prefix=$out
++    runHook postInstall
++  '';
++
++  pythonImportsCheck = ["edb"];
++
++  passthru.tests.version = testers.testVersion {
++    package = gel-server;
++    command = "gel-server --version";
++  };
 +
 +  meta = {
-+    description = "Python client for Gel (used by gel-server)";
-+    homepage = "https://github.com/geldata/gel-python";
++    description = "Gel database server";
++    longDescription = ''
++      Native Gel 7.1 server built against the Gel-tracked PostgreSQL
++      fork (gel-postgresql, wired via EDGEDB_BUILD_PG_CONFIG). The
++      in-tree postgres/UI builds never run here; pgvector and
++      edb_stat_statements ship inside gel-postgresql.
++    '';
++    homepage = "https://github.com/geldata/gel";
++    changelog = "https://github.com/geldata/gel/releases/tag/v${version}";
 +    license = lib.licenses.asl20;
-+    # The sdist build path is unproven; the worker build is authoritative.
-+    broken = false;
++    mainProgram = "gel-server";
++    # Linux-only review scope; Darwin builds are untested, do not advertise.
++    platforms = lib.platforms.linux;
 +  };
 +}
-diff --git a/pkgs/development/python-modules/parsing/default.nix b/pkgs/development/python-modules/parsing/default.nix
-new file mode 100644
-index 000000000000..f12d90fdcc49
---- /dev/null
-+++ b/pkgs/development/python-modules/parsing/default.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
-+}:
-+buildPythonPackage rec {
-+  pname = "parsing";
-+  version = "2.0.4";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-iCtcON9AyCdlwEIYP41I/K4wUCNp6w/wwzBqLPcpodg=";
-+  };
-+
-+  build-system = [setuptools];
-+
-+  # Pure-Python PEG parser library; no runtime dependencies.
-+  dependencies = [];
-+
-+  pythonImportsCheck = ["parsing"];
-+
-+  meta = {
-+    description = "PEG parser library for Python";
-+    homepage = "https://github.com/MagicStack/parsing";
-+    license = lib.licenses.asl20;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 27f82626d138..8c8f40322e6f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6672,6 +6672,8 @@ self: super: with self; {
- 
-   gdsfactory = callPackage ../development/python-modules/gdsfactory { };
- 
-+  gel = callPackage ../development/python-modules/gel { };
-+
-   gdstk = callPackage ../development/python-modules/gdstk { };
- 
-   ge25519 = callPackage ../development/python-modules/ge25519 { };
-@@ -13204,6 +13206,8 @@ self: super: with self; {
- 
-   parsel = callPackage ../development/python-modules/parsel { };
- 
-+  parsing = callPackage ../development/python-modules/parsing { };
-+
-   parsimonious = callPackage ../development/python-modules/parsimonious { };
- 
-   parsley = callPackage ../development/python-modules/parsley { };
