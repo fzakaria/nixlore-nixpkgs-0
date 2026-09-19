@@ -1,19 +1,30 @@
-From: "pancaek" <pancaek@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] times-newer-roman: fix unstable version scheme
-Date: Sat, 19 Sep 2026 00:52:01 +0000
-Message-ID: <563210.r5253842269@nixpkgs.nixlore.dev>
-In-Reply-To: <563210@nixpkgs.nixlore.dev>
-References: <563210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2026-08-20 -> 0-unstable-2026-09-04
+Date: Sat, 19 Sep 2026 00:54:51 +0000
+Message-ID: <563201.c5738027627@nixpkgs.nixlore.dev>
+In-Reply-To: <563201@nixpkgs.nixlore.dev>
+References: <563201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563210#pullrequestreview-5253842269
-X-GitHub-Login: pancaek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563201#issuecomment-5738027627
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@igorcafe wants to merge this PR.
 
-LGTM! In font metadata you'll see `1.000;PS 001.000;hotconv 1.0.88;makeotf.lib2.5.64775` but it seems that 1.000 is just the default and has not really been used like a version number (eg. no FONTLOG or similar)
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: igorcafe is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: pancaek <pancaek@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
