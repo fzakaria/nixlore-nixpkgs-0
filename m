@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goaccess: 1.11 -> 1.12
-Date: Sat, 19 Sep 2026 04:58:57 +0000
-Message-ID: <564786.patch.8f5c8b073468@nixpkgs.nixlore.dev>
-In-Reply-To: <564786@nixpkgs.nixlore.dev>
-References: <564786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caelestia-shell: 2.4.0 -> 2.5.0
+Date: Sat, 19 Sep 2026 05:00:21 +0000
+Message-ID: <564695.c5739505078@nixpkgs.nixlore.dev>
+In-Reply-To: <564695@nixpkgs.nixlore.dev>
+References: <564695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564786/commits/8f5c8b073468c8f8e4be4abd67e0ad26f927246e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564695#issuecomment-5739505078
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/goaccess/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@rachalaraj wants to merge this PR.
 
-diff --git a/pkgs/by-name/go/goaccess/package.nix b/pkgs/by-name/go/goaccess/package.nix
-index dc2ee4b52ccd..31b9c50920a3 100644
---- a/pkgs/by-name/go/goaccess/package.nix
-+++ b/pkgs/by-name/go/goaccess/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "goaccess";
--  version = "1.11";
-+  version = "1.12";
- 
-   src = fetchFromGitHub {
-     owner = "allinurl";
-     repo = "goaccess";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-9Z57T0MPs3ytwi32fMF67j8h7ml20cw4Hf+/DEg5AQY=";
-+    hash = "sha256-hLabLVnLCCIAuQbzUxiPomLzFXGk65Ea+COdDqPW0pM=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook ];
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: rachalaraj is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: rachalaraj is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
