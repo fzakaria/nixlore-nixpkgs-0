@@ -1,23 +1,39 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Docs: what to do with commonmark directives?
-Date: Sat, 19 Sep 2026 13:29:46 +0000
-Message-ID: <560490.c5742272582@nixpkgs.nixlore.dev>
-In-Reply-To: <560490@nixpkgs.nixlore.dev>
-References: <560490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pyiceberg: 0.11.1 -> 0.12.0
+Date: Sat, 19 Sep 2026 13:36:42 +0000
+Message-ID: <560480.c5742317492@nixpkgs.nixlore.dev>
+In-Reply-To: <560480@nixpkgs.nixlore.dev>
+References: <560480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560490#issuecomment-5742272582
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560480#issuecomment-5742317492
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What a rabbit whole ^^. Thank you very much for taking this effort ❤️ 
+I'm getting this on two different hosts now when i try to nixpkgs-review:
+```
+https://github.com/NixOS/nixpkgs/pull/560480 failed to build: Failed to instantiate review shell derivation for caching: warning: experimental feature 'no-url-literals' has been stabilized and renamed; use 'lint-url-literals = fatal' setting instead
+error:
+       … while calling the 'derivationStrict' builtin
+         at «nix-internal»/derivation-internal.nix:37:12:
+           36|
+           37|   strict = derivationStrict drvAttrs;
+             |            ^
+           38|
 
-> The creator of Sätteri said that it currently does not parse anonymous directives, since she aimed for parity with remark-directive, but said that she would be happy to support it if it is part of a spec. The problem is, I think, that there isn't really an authoritative spec.
+       … while evaluating derivation 'review-shell'
+         whose name attribute is located at /home/pbsds/.cache/nixpkgs-review/pr-560480-2/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:651:11
 
-Maybe you can link to the initial proposal; Adding support for anonymous directives would make the parser more error resistant (better UX) and there is an argument that remark-directives also got it wrong. Also: adding would not break remark compatibility.
+       … while evaluating attribute 'nativeBuildInputs' of derivation 'review-shell'
+         at /home/pbsds/.cache/nixpkgs-review/pr-560480-2/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:719:11:
+          718|           depsBuildBuild = buildBuildOutputs;
+          719|           nativeBuildInputs = buildHostOutputs;
+             |           ^
+          720|           depsBuildTarget = buildTargetOutputs;
 
-Alternatively we could also open a PR to remark-directives first, so sätteri would follow.
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
 
-Maybe she is open to it. If not, we can keep maintaining the additional preprocessing step for now.
+       error: tensorflow-bin: unsupported configuration: x86_64-linux_314
+```
