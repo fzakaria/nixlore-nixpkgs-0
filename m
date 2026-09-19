@@ -1,12 +1,12 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
-Date: Sat, 19 Sep 2026 15:34:09 +0000
-Message-ID: <564913.c5743117602@nixpkgs.nixlore.dev>
-In-Reply-To: <564913@nixpkgs.nixlore.dev>
-References: <564913@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sniffcrack: init at 0-unstable-2026-08-19
+Date: Sat, 19 Sep 2026 15:34:13 +0000
+Message-ID: <564866.c5743118143@nixpkgs.nixlore.dev>
+In-Reply-To: <564866@nixpkgs.nixlore.dev>
+References: <564866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564913#issuecomment-5743117602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564866#issuecomment-5743118143
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,27 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Command: `nixpkgs-review pr 564913`
-Commit: [`38893cd95877e5a891a4a8f3cef037ad9d79d83f`](https://github.com/NixOS/nixpkgs/commit/38893cd95877e5a891a4a8f3cef037ad9d79d83f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/38893cd95877e5a891a4a8f3cef037ad9d79d83f..pull/564913/head))
-Merge: [`ec0e5405001d1f1c01f7408615963ec0858d3c35`](https://github.com/NixOS/nixpkgs/commit/ec0e5405001d1f1c01f7408615963ec0858d3c35)
+Command: `nixpkgs-review pr 564866`
+Commit: [`6e68e158bcdaf3b276063cb40f41efb8cce00005`](https://github.com/NixOS/nixpkgs/commit/6e68e158bcdaf3b276063cb40f41efb8cce00005) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6e68e158bcdaf3b276063cb40f41efb8cce00005..pull/564866/head))
+Merge: [`619e86cfd2f78a9e6a60b0323c4726d645a5d48f`](https://github.com/NixOS/nixpkgs/commit/619e86cfd2f78a9e6a60b0323c4726d645a5d48f)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35452043621/attempts/1
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35451943997/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python313Packages.buildstream-plugins-community
-- python314Packages.buildstream-plugins-community
+- sniffcrack
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- python314Packages.buildstream-plugins-community
-- python313Packages.buildstream-plugins-community
+- sniffcrack
 
 ---
 ### `x86_64-darwin`
