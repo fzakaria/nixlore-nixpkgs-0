@@ -1,20 +1,24 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpgo-plugin-auth: 1.0.16 -> 1.0.17
-Date: Sat, 19 Sep 2026 07:06:53 +0000
-Message-ID: <564753.r5254949765@nixpkgs.nixlore.dev>
-In-Reply-To: <564753@nixpkgs.nixlore.dev>
-References: <564753@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] Revert "jellyfin-desktop: fix video playback"
+Date: Sat, 19 Sep 2026 07:07:03 +0000
+Message-ID: <564804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564753#pullrequestreview-5254949765
-X-GitHub-Login: connor-grady
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564804
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #564464.
 
-LGTM
-@NixOS/nixpkgs-merge-bot merge
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564804
+base-commit: 08a8cda3b58fb828f8b511f93dda305968f696fc
