@@ -1,101 +1,77 @@
-From: "V. Luna" <git@luna.ht>
+From: "taylorstools" <taylorstools@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] uxncli: init at 1.0-unstable-2026-09-11
-Date: Sat, 19 Sep 2026 04:00:10 +0000
-Message-ID: <564777.patch.e9876a843fa5@nixpkgs.nixlore.dev>
-In-Reply-To: <564777@nixpkgs.nixlore.dev>
-References: <564777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dms-shell: install icon to share/icons/hicolor
+Date: Sat, 19 Sep 2026 04:03:16 +0000
+Message-ID: <564778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564777/commits/e9876a843fa5074fc56320fa8817c9237d3ae89d
-X-GitHub-Login: vkluna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564778
+X-GitHub-Login: taylorstools
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix    | 12 ++++----
- pkgs/by-name/ux/uxncli/package.nix | 46 ++++++++++++++++++++++++++++++
- 2 files changed, 52 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ux/uxncli/package.nix
+`dms-shell` installs its app icon to `$out/share/hicolor/scalable/apps/danklogo.svg`. That path is missing the `icons/` component, so the file sits outside every XDG icon search path and cannot be resolved by name.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c67250240d0c..ddeb05011c77 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -30679,18 +30679,18 @@
-     githubId = 1476338;
-     name = "Viktor Illmer";
-   };
--  vlaci = {
--    email = "laszlo.vasko@outlook.com";
--    github = "vlaci";
--    githubId = 1771332;
--    name = "László Vaskó";
--  };
-   vkluna = {
-     email = "git@luna.ht";
-     github = "vkluna";
-     githubId = 76712878;
-     name = "V. Luna";
-   };
-+  vlaci = {
-+    email = "laszlo.vasko@outlook.com";
-+    github = "vlaci";
-+    githubId = 1771332;
-+    name = "László Vaskó";
-+  };
-   vlinkz = {
-     email = "vmfuentes64@gmail.com";
-     github = "vlinkz";
-diff --git a/pkgs/by-name/ux/uxncli/package.nix b/pkgs/by-name/ux/uxncli/package.nix
-new file mode 100644
-index 000000000000..ab5e72ff59d1
---- /dev/null
-+++ b/pkgs/by-name/ux/uxncli/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromSourcehut,
-+  unstableGitUpdater,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  __structuredAttrs = true;
-+
-+  pname = "uxncli";
-+  version = "1.0-unstable-2026-09-11";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~rabbits";
-+    repo = "uxncli";
-+    rev = "e3e49f62806d91cf8647efcd5dbcc4a0c861ab50";
-+    hash = "sha256-xpB6GRJck8krB3iUy9x3aO68t65Lnpym7hfEN6lBiBY=";
-+  };
-+
-+  strictDeps = true;
-+
-+  buildFlags = [ "bin/uxncli" ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 bin/uxncli $out/bin/uxncli
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-+  meta = {
-+    homepage = "https://git.sr.ht/~rabbits/uxncli";
-+    description = "Partial Varvara Ordinator, written in C89";
-+    longDescription = ''
-+      A partial emulator for the Varvara Ordinator, written in ANSI C.
-+
-+      This emulator has a limited features, it has just enough device support as to be capable of assembling roms with Drifblim.
-+    '';
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ vkluna ];
-+    mainProgram = "uxncli";
-+    platforms = lib.platforms.unix;
-+  };
-+})
+All three desktop entries the package installs declare `Icon=danklogo`, so none of them resolve an icon:
+
+- `com.danklinux.dms.desktop`, matched by `app_id` for the windows the shell spawns (Settings, System Monitor, and Settings' sub-windows). These show no taskbar icon.
+- `com.danklinux.dms.notepad.desktop`, handler for `text/plain` and `text/markdown`.
+- `dms-open.desktop`, handler for `http`, `https` and `x-scheme-handler/dms`.
+
+Upstream's own `flake.nix` installs to `share/icons/hicolor/scalable/apps/` and is not affected. This is the only occurrence of the mistake in `pkgs/`.
+
+Verified with DankMaterialShell's Running Apps bar widget: before the change the entry falls back to drawing the first letter of the app name, after it the icon renders. All three entries are `NoDisplay=true`, so the icon only ever appears in taskbars and handler dialogs, never in an app menu.
+
+Before:
+
+    $ ls result/share/hicolor/scalable/apps/
+    danklogo.svg
+    $ ls result/share/icons/
+    No such file or directory
+
+After:
+
+    $ ls result/share/icons/hicolor/scalable/apps/
+    danklogo.svg
+
+`release-26.05` carries 1.4.6 with the same typo, so the `backport release-26.05` label may be worth adding (I cannot set labels). Impact there is smaller, since 1.4.6 ships only `dms-open.desktop`.
+
+Upstream master has since renamed the key to `Icon=com.danklinux.dms` and added `assets/com.danklinux.dms.svg`. When `dms-shell` moves past that commit, this line should install that file under that name instead.
+
+Disclosure: the diagnosis and this summary were produced with LLM assistance (Claude Code, claude-opus-5), reviewed and verified by me. The commit carries an `Assisted-by:` trailer.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564778
+base-commit: 20b1ddd1aa5ace70c9468305030aa4f9ef79671b
