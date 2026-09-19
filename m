@@ -1,23 +1,29 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixt: 2.9.2 -> 2.9.3
+Subject: [PATCH 1/2] nixf, nixt, nixd: 2.9.2 -> 2.9.3
 Date: Sat, 19 Sep 2026 19:43:28 +0000
-Message-ID: <565022.patch.2aa14bef8a8f@nixpkgs.nixlore.dev>
-In-Reply-To: <565022@nixpkgs.nixlore.dev>
-References: <565022@nixpkgs.nixlore.dev>
+Message-ID: <565023.patch.160c479cfe2c@nixpkgs.nixlore.dev>
+In-Reply-To: <565023@nixpkgs.nixlore.dev>
+References: <565023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565022/commits/2aa14bef8a8f95a0c005fc7eb689c2a3e473ac0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565023/commits/160c479cfe2c337a50fdaf6046fadb84c5bc93f2
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/nix-community/nixd/releases/tag/2.9.3
+
+Upstream now always links LLVM statically and removed the `llvm_static`
+meson option, so stop passing it.
+
+Assisted-by: Claude Code (claude-opus-5-5)
 ---
- pkgs/development/tools/language-servers/nixd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/tools/language-servers/nixd/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index 2df99b4665de..b537d6912590 100644
+index 2df99b4665de..9cfaa5008550 100644
 --- a/pkgs/development/tools/language-servers/nixd/default.nix
 +++ b/pkgs/development/tools/language-servers/nixd/default.nix
 @@ -25,13 +25,13 @@
@@ -36,3 +42,12 @@ index 2df99b4665de..b537d6912590 100644
      };
  
      nativeBuildInputs = [
+@@ -152,8 +152,6 @@ in
+ 
+       nativeBuildInputs = common.nativeBuildInputs ++ [ cmake ];
+ 
+-      mesonFlags = [ (lib.mesonBool "llvm_static" true) ];
+-
+       disallowedRequisites = [ (lib.getLib llvmPackages.llvm) ];
+ 
+       # See https://github.com/nix-community/nixd/issues/519
