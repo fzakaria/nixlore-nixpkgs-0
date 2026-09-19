@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubecolor: 0.7.1 -> 0.8.0
-Date: Sat, 19 Sep 2026 19:56:42 +0000
-Message-ID: <565030.patch.98cf8d6e8a66@nixpkgs.nixlore.dev>
-In-Reply-To: <565030@nixpkgs.nixlore.dev>
-References: <565030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] ngit-grasp: init at 3.1.1; ngit: init at 3.1.0
+Date: Sat, 19 Sep 2026 19:58:09 +0000
+Message-ID: <564621.c5744881449@nixpkgs.nixlore.dev>
+In-Reply-To: <564621@nixpkgs.nixlore.dev>
+References: <564621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565030/commits/98cf8d6e8a66f66d638f656d6e571ea4591be995
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564621#issuecomment-5744881449
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubecolor/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ku/kubecolor/package.nix b/pkgs/by-name/ku/kubecolor/package.nix
-index 398d25cb6a05..8eeca683c5c9 100644
---- a/pkgs/by-name/ku/kubecolor/package.nix
-+++ b/pkgs/by-name/ku/kubecolor/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "kubecolor";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubecolor";
-     repo = "kubecolor";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-C/AKB4hUt56mWi1m4oH5PilHB8+NTzFccYDt+bg2ub0=";
-+    sha256 = "sha256-ePjiWDvNWZ3RnB5Lz3K7BhWCnlsz458Nj1KauYze55I=";
-   };
- 
--  vendorHash = "sha256-XJoKoLKGR3iGgTT9PUpxhC8clzcafqshyvuCfYCv954=";
-+  vendorHash = "sha256-z3I5XP/ZebZeSSM/+dzJvPG1OK7fFW2vVYPHLhhG1xo=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564621`
+Commit: [`02bea64771d68abc40b55c69c2a37a2f2d0021d2`](https://github.com/NixOS/nixpkgs/commit/02bea64771d68abc40b55c69c2a37a2f2d0021d2) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/02bea64771d68abc40b55c69c2a37a2f2d0021d2..pull/564621/head))
+Merge: [`3934722b82fa565d27850aad7b4fd685dc0860a9`](https://github.com/NixOS/nixpkgs/commit/3934722b82fa565d27850aad7b4fd685dc0860a9)
+
+Triggered by @DanConwayDev (114834599)
+Logs: https://github.com/DanConwayDev/nixpkgs-review-gha/actions/runs/35463119770/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- ngit
+:white_check_mark: 1 package built:
+
+- ngit-grasp
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- ngit
+:white_check_mark: 1 package built:
+
+- ngit-grasp
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 2 packages failed to build:
+
+- ngit
+- ngit-grasp
