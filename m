@@ -1,15 +1,19 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hanazono: use installFonts
-Date: Sat, 19 Sep 2026 16:20:44 +0000
-Message-ID: <562714.merged.1789834844@nixpkgs.nixlore.dev>
-In-Reply-To: <562714@nixpkgs.nixlore.dev>
-References: <562714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wivrn: 26.6.2 -> 26.9
+Date: Sat, 19 Sep 2026 16:25:03 +0000
+Message-ID: <562838.c5743462464@nixpkgs.nixlore.dev>
+In-Reply-To: <562838@nixpkgs.nixlore.dev>
+References: <562838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562714
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562838#issuecomment-5743462464
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 015cf4165e2ed3e2816537b20b627ef5fe6ee4d2.
+> I am not too familiar with contributing to Nix, but shouldn't the bot have added all the package maintainers as reviewers? Could the maintainer list be outdated somehow?
+
+https://github.com/orgs/NixOS/teams/?query=%40PassiveLemon
+
+It seems they're not in `https://github.com/orgs/NixOS/teams/nixpkgs-maintainers`, making the bot unable to ping them. If the invitation email has expired consider asking on matrix to have it resent
