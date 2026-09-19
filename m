@@ -1,15 +1,15 @@
-From: "sesav" <sesav@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.django-modern-rest: init at 0.17.0
-Date: Wed, 16 Sep 2026 22:22:29 +0000
-Message-ID: <503348.c5705415834@nixpkgs.nixlore.dev>
-In-Reply-To: <503348@nixpkgs.nixlore.dev>
-References: <503348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] typesense: 29.0 -> 30.2; python3Packages.typesense: 1.3.0 -> 2.0.0
+Date: Sat, 19 Sep 2026 10:55:05 +0000
+Message-ID: <503394.c5741234450@nixpkgs.nixlore.dev>
+In-Reply-To: <503394@nixpkgs.nixlore.dev>
+References: <503394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503348#issuecomment-5705415834
-X-GitHub-Login: sesav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/503394#issuecomment-5741234450
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@natsukium Hello, I'm back once again. The PR is now updated to the most recent version. Could you take a look at this?
+@phanirithvij Any progress?
