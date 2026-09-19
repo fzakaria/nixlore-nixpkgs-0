@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.bsnes-mercury: 0-unstable-2026-08-23 -> 0-unstable-2026-09-04
-Date: Sat, 19 Sep 2026 00:54:49 +0000
-Message-ID: <562672.c5738027323@nixpkgs.nixlore.dev>
-In-Reply-To: <562672@nixpkgs.nixlore.dev>
-References: <562672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.mame2003-plus: 0-unstable-2026-08-28 -> 0-unstable-2026-09-09
+Date: Sat, 19 Sep 2026 00:54:50 +0000
+Message-ID: <562852.c5738027474@nixpkgs.nixlore.dev>
+In-Reply-To: <562852@nixpkgs.nixlore.dev>
+References: <562852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562672#issuecomment-5738027323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562852#issuecomment-5738027474
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
