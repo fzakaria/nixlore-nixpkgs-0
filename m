@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.njs: 1.0.0 -> 1.0.1
-Date: Fri, 18 Sep 2026 21:47:27 +0000
-Message-ID: <561594.merged.1789768047@nixpkgs.nixlore.dev>
-In-Reply-To: <561594@nixpkgs.nixlore.dev>
-References: <561594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.picodrive: 0-unstable-2026-08-20 -> 0-unstable-2026-09-04
+Date: Sat, 19 Sep 2026 00:47:35 +0000
+Message-ID: <561847.c5737977195@nixpkgs.nixlore.dev>
+In-Reply-To: <561847@nixpkgs.nixlore.dev>
+References: <561847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561594
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561847#issuecomment-5737977195
+X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9edc34dc4658d9f982f63ec88bcc62ba5a695970.
+@NixOS/nixpkgs-merge-bot merge
