@@ -1,17 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjfx: fix build with withWebKit = true using CMake >= 4.4.0
-Date: Sat, 19 Sep 2026 21:45:49 +0000
-Message-ID: <564856.r5257884074@nixpkgs.nixlore.dev>
-In-Reply-To: <564856@nixpkgs.nixlore.dev>
-References: <564856@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bbedit: adopt, add iedame as maintainer
+Date: Sat, 19 Sep 2026 21:45:59 +0000
+Message-ID: <565005.merged.1789854359@nixpkgs.nixlore.dev>
+In-Reply-To: <565005@nixpkgs.nixlore.dev>
+References: <565005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564856#pullrequestreview-5257884074
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565005
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rhendric <rhendric@users.noreply.github.com>
+Merged into master as 7dad56030e0e94bd7304c0a75b1a7a86ce22bd11.
