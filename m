@@ -1,17 +1,21 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] dprint-plugins.dprint-plugin-biome: 0.12.11 -> 0.12.12
-Date: Wed, 16 Sep 2026 14:03:20 +0000
-Message-ID: <528062.r5223737440@nixpkgs.nixlore.dev>
-In-Reply-To: <528062@nixpkgs.nixlore.dev>
-References: <528062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rimsort: 1.0.76 -> 1.14.1, remove weirdrock from maintainers
+Date: Sat, 19 Sep 2026 19:01:26 +0000
+Message-ID: <528328.c5744545613@nixpkgs.nixlore.dev>
+In-Reply-To: <528328@nixpkgs.nixlore.dev>
+References: <528328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528062#pullrequestreview-5223737440
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528328#issuecomment-5744545613
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Updated to RimSort 1.14.0.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+The commit titles have been updated. Good catch.
+
+As requested https://github.com/NixOS/nixpkgs/pull/528328#discussion_r4000776505, I also modified the `pname` of the package `python3Packages.stemworkspy` to `steamworks`. So now there are 2 unrelated packages: `steamworks` and `python3Packages.steamworks` (the upstream repository is https://github.com/philippj/SteamworksPy, but its `setup.py` uses only `steamworks`). PyPI uses `steamworkspy`: https://pypi.org/project/steamworkspy/, but the package has not been updated there for a long time. If this is not the desired result, let me know. 
+
+Thanks for the reviews.
