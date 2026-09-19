@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.picodrive: 0-unstable-2026-08-20 -> 0-unstable-2026-09-04
-Date: Sat, 19 Sep 2026 00:54:44 +0000
-Message-ID: <561847.c5738026848@nixpkgs.nixlore.dev>
-In-Reply-To: <561847@nixpkgs.nixlore.dev>
-References: <561847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pcfx: 0-unstable-2026-08-23 -> 0-unstable-2026-09-04
+Date: Sat, 19 Sep 2026 00:54:45 +0000
+Message-ID: <561872.c5738026943@nixpkgs.nixlore.dev>
+In-Reply-To: <561872@nixpkgs.nixlore.dev>
+References: <561872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561847#issuecomment-5738026848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561872#issuecomment-5738026943
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
