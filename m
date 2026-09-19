@@ -1,27 +1,16 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Infinidream: init at 0.16.1
-Date: Sat, 19 Sep 2026 07:06:24 +0000
-Message-ID: <564296.rc4052512500@nixpkgs.nixlore.dev>
-In-Reply-To: <564296.rc4048793499@nixpkgs.nixlore.dev>
-References: <564296@nixpkgs.nixlore.dev> <564296.rc4048793499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "jellyfin-desktop: fix video playback"
+Date: Sat, 19 Sep 2026 07:07:05 +0000
+Message-ID: <564464.c5740115697@nixpkgs.nixlore.dev>
+In-Reply-To: <564464@nixpkgs.nixlore.dev>
+References: <564464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564296#discussion_r4052512500
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564464#issuecomment-5740115697
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/infinidream/package.nix b/pkgs/by-name/in/infinidream/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +  __structuredAttrs = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "e-dream-ai";
-> +    repo = "client";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-sMnin5FDGFQy2YxMigE1RXkuCsEQYiF9g5b8zwJJ0h0=";
-> +  };
-
-done
+Successfully created backport PR for `release-26.05`:
+- #564804
