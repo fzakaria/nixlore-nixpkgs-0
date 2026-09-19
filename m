@@ -1,74 +1,62 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "RealHypnoticOcelot" <RealHypnoticOcelot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sift: 0.9.0 -> 0.9.2
-Date: Sat, 19 Sep 2026 17:42:04 +0000
-Message-ID: <564992.c5744017881@nixpkgs.nixlore.dev>
-In-Reply-To: <564992@nixpkgs.nixlore.dev>
-References: <564992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mcpelauncher-client_1.7.6-qt6_=E2=86=92_1.8.4-q?= =?utf-8?q?t6?=
+Date: Sat, 19 Sep 2026 17:45:14 +0000
+Message-ID: <564995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564992#issuecomment-5744017881
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564995
+X-GitHub-Login: RealHypnoticOcelot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+- Unstable (26.11)
 
-Command: `nixpkgs-review pr 564992`
-Commit: [`5fa5ecba218e5e2ab5c01669e1e2be8baea8e3bc`](https://github.com/NixOS/nixpkgs/commit/5fa5ecba218e5e2ab5c01669e1e2be8baea8e3bc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5fa5ecba218e5e2ab5c01669e1e2be8baea8e3bc..pull/564992/head))
-Merge: [`df9d07685c032f65ea65ea8467ef1e81f75478ed`](https://github.com/NixOS/nixpkgs/commit/df9d07685c032f65ea65ea8467ef1e81f75478ed)
+### Package name
 
-Triggered by @tbutter (1336537)
-Logs: https://github.com/tbutter/nixpkgs-review-gha/actions/runs/35458605233/attempts/1
+mcpelauncher-client
 
-Download packages from cache:
+### Upstream version
 
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/7fgj1d9ws2d9kz1v2a9pq3s5jp7mj20v-sift-0.9.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/j0mh5byb1g18q58kylkh5zvnynm70hid-sift-0.9.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://tbutter-nix-review.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    tbutter-nix-review.cachix.org-1:JZj2eTT/1uyi2tcy0QiggOSmRMLb2e0ZyYQjcw09ZwI=
-  ' \
-  /nix/store/i3zb41mnc72w3a0a7rg8y3p97jii7afq-sift-0.9.2
-```
+1.8.4-qt6
+
+### Nixpkgs version
+
+1.7.6-qt6
+
+### Changelog
+
+qt6 builds now support launching 26.50, several textinput changes, gameactivity rewrite, Fix a bug in the linux release, fixed a bug in the User interface for update detection, Fixed Google Login Error missing Email
+
+### Additional context
+
+I'm encountering the "Google Login Error missing Email" issue on the current Nixpkgs version.
+
+### Notify maintainers
+
+@aleksana
+@morxemplum
+@phanirithvij
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
 
-- sift
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
 
-- sift
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- sift
+GitHub: https://github.com/NixOS/nixpkgs/issues/564995
