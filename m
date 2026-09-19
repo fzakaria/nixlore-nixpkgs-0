@@ -1,38 +1,41 @@
-From: "rnhmjoj" <rnhmjoj@eurofusion.eu>
+From: "0xdeafbeef" <0xdeafbeef@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mkvtoolnix: 100.0 -> 102.0
-Date: Sat, 19 Sep 2026 15:16:59 +0000
-Message-ID: <564959.patch.8d4b64a98432@nixpkgs.nixlore.dev>
-In-Reply-To: <564959@nixpkgs.nixlore.dev>
-References: <564959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] steve: init at 1.5.2
+Date: Sat, 19 Sep 2026 15:21:59 +0000
+Message-ID: <564960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564959/commits/8d4b64a98432ed80562a7b1224d9189145a9156c
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564960
+X-GitHub-Login: 0xdeafbeef
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mk/mkvtoolnix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/mk/mkvtoolnix/package.nix b/pkgs/by-name/mk/mkvtoolnix/package.nix
-index 2419af49df28..ff549c688a38 100644
---- a/pkgs/by-name/mk/mkvtoolnix/package.nix
-+++ b/pkgs/by-name/mk/mkvtoolnix/package.nix
-@@ -49,13 +49,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mkvtoolnix";
--  version = "100.0";
-+  version = "102.0";
- 
-   src = fetchFromCodeberg {
-     owner = "mbunkus";
-     repo = "mkvtoolnix";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-85mL3/x7SoTgOxU/YCFh58vcGzHLG3qPbbG4MD5dB9o=";
-+    hash = "sha256-YsenzSOMwh+jDOgdYHQhiicdHEHIGzd3UqPyecdgJaI=";
-   };
- 
-   passthru = {
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Additional validation:
+- Cross-compiled from x86_64-linux to aarch64-linux.
+- All upstream server tests passed with CUSE in a NixOS VM.
+- `lib/tests/maintainers.nix`, nixfmt and nixpkgs-vet passed.
+- Tested with make, ninja and cargo as clients.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564960
+base-commit: 4f42284700478407c81293d7bc3a38f8f49102e5
