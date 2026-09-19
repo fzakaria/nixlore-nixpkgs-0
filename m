@@ -1,47 +1,31 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shaperglot-cli: 1.2.1 -> 1.2.2
-Date: Sat, 19 Sep 2026 17:58:37 +0000
-Message-ID: <564973.r5256866532@nixpkgs.nixlore.dev>
-In-Reply-To: <564973@nixpkgs.nixlore.dev>
-References: <564973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciphey: init at 0.12.1
+Date: Sat, 19 Sep 2026 17:58:50 +0000
+Message-ID: <564949.rc4054125349@nixpkgs.nixlore.dev>
+In-Reply-To: <564949.patch.9af2f8eaadcb@nixpkgs.nixlore.dev>
+References: <564949@nixpkgs.nixlore.dev> <564949.patch.9af2f8eaadcb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564973#pullrequestreview-5256866532
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564949#discussion_r4054125349
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ci/ciphey/package.nix b/pkgs/by-name/ci/ciphey/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    LIBSQLITE3_SYS_USE_PKG_CONFIG = true;
+> +    RUSTONIG_SYSTEM_LIBONIG = true;
+> +    ZSTD_SYS_USE_PKG_CONFIG = true;
+> +  };
+> +
+> +  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-https://nixpkgs-update-logs.nix-community.org/shaperglot-cli/2026-09-19.log
+```suggestion
+  __darwinAllowLocalNetworking = true;
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 564973`
-Commit: `6285cebcd56a698553a2b774e1e80c881a9cf46b`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shaperglot-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shaperglot-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- shaperglot-cli
-
-Reviewed-by: kachick <kachick@users.noreply.github.com>
+  passthru.updateScript = nix-update-script { };
+```
