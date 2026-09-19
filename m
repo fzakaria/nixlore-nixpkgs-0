@@ -1,102 +1,198 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nordvpn: add meshnet support
-Date: Sat, 19 Sep 2026 00:17:35 +0000
-Message-ID: <564752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libtelio: init at 6.2.4
+Date: Sat, 19 Sep 2026 00:17:36 +0000
+Message-ID: <564752.patch.977e797f5c75@nixpkgs.nixlore.dev>
+In-Reply-To: <564752@nixpkgs.nixlore.dev>
+References: <564752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564752/commits/977e797f5c75cfed61113d2707f0e55f51c69d3f
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream sources: [nordvpn-linux 5.4.0], [libtelio 6.2.4], [libdrop 9.0.0].
+Native (Rust) meshnet library consumed by nordvpn-linux's cgo
+bindings (github.com/NordSecurity/libtelio-go, already vendored as a
+Go dependency). Version must stay in lockstep with LIBTELIO_VERSION
+in nordvpn-linux's lib-versions.env, hence "nixpkgs-update: no auto
+update".
 
-## Background
-
-The `nordvpn` package and module were originally written by `different-error`, whose GitHub account is currently suspended (a suspension they dispute). I ([@novalkun](https://github.com/novalkun)) took over maintainership at 5.4.0 and am picking up meshnet as unfinished work flagged from the module's first commit. This PR uses techniques from `different-error`'s parallel implementation, credited via `Co-authored-by`.
-
-## Changes
-
-- Add top-level `libtelio` and `libdrop` packages, built from source with Rust tests enabled. Their versions track `nordvpn-linux`'s `lib-versions.env`; automatic independent updates are disabled.
-- Build `nordvpn-linux` with the public/FOSS `telio`, `drop`, and `cdnrc` Go tags, and install `cmd/fileshare` as `nordfileshare`.
-- Add a `--hosts-readonly` flag backed by `NoopHostsSetter`, so the daemon leaves `/etc/hosts` unchanged. Peer hostnames do not resolve; use meshnet IP addresses instead. The upstream submission and previously reported rejection are documented in [the review thread].
-- Give the `norduserd` and fileshare sockets group `nordvpn` and mode `0660`, allowing the unprivileged main daemon to communicate across users. Start the `norduserd` user service only for members of the configured group, since non-members cannot assign their socket to that group. Custom groups remain supported.
-- Add `CAP_NET_RAW` for libtelio's ping support and trust the `nordlynx` firewall interface.
-- Set `main.RemotePath=/apps/linux/config` to match upstream's documented production configuration; otherwise remote configuration downloads use the wrong CDN path.
-- Use `LD_LIBRARY_PATH` wrappers because adding an RPATH with `patchelf` corrupts these Go binaries' ELF layout.
-- Run the DNS package tests, including the read-only hosts setter. Exclude only `TestDiscoverNameserverIp` from that package because the build sandbox has no default gateway.
-- Extend the VM test with non-member service checks and explicit fileshare startup/socket assertions, and add a NixOS release note.
-
-Live testing previously caught `cargo test` overwriting the release `libtelio.so` with a mock-adapter variant despite successful builds and VM tests. The package snapshots the production shared object before `checkPhase` and installs that snapshot.
-
-This PR remains independent of [the hardening PR]. NordWhisper remains unsupported because it requires the proprietary `quench` library; the proprietary `moose` tag is also excluded.
-
-## How to test
-
-Enable `services.nordvpn.enable = true;`, add the testing user to the `nordvpn` group, and set `networking.firewall.checkReversePath = "loose";` when using the firewall. Build against this PR with:
-
-```sh
-nixos-rebuild build-vm \
-  -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/pull/564752/head.tar.gz \
-  -I nixos-config=./configuration.nix
-```
-
-Inside the VM, check `nordvpn status`. A real NordVPN account is required for `nordvpn login` and `nordvpn set meshnet on`; use `nordvpn mesh peer list` and `nordvpn fileshare list` to inspect the services.
-
-## AI disclosure
-
-Originally prepared with Claude Code (Claude Sonnet 5 / `claude-sonnet-5`), then reviewed and revised with OpenCode using GPT-6.1 Sol (`openai/gpt-6.1-sol`). AI assistance covered code and test changes, review, commit messages, and this description. Build and VM checks and live-test commands were executed through OpenCode; I performed the privileged activation and restoration of test configurations on my hardware. Relevant commits carry `Assisted-by:` trailers, and `different-error`'s work retains `Co-authored-by:` attribution.
-
-## Things done
-
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] Basic functionality of all binary files, usually in `./result/bin/`.
-  - [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-
-## Testing performed locally
-
-- Built `nordvpn.cli` on `x86_64-linux`, including the `libdrop` and `libtelio` Rust test suites and Go tests with the meshnet/fileshare build tags. The DNS package tests pass with the gateway-dependent discovery test excluded.
-- Ran `nixosTests.nordvpn`: all five scenarios pass, covering the disabled module and four user/group combinations. Tests check trusted interfaces, socket ownership/mode, the expected fileshare exit code when meshnet is disabled, and that non-members are skipped without socket creation or restarts while authorized users continue to work.
-- Reproduced the non-member `chown` failure in a separate VM with `ConditionGroup` disabled, then verified the condition avoids it in all four user/group scenarios.
-- Ran the repository formatter with `--fail-on-change` on the changed files: zero changes. `git diff --check` passes.
-- Live-tested on an `x86_64-linux` NixOS 26.05 host with only the NordVPN module/package replaced: the native adapter creates `nordlynx`, connects to a DERP relay, and survives two additional off/on cycles. `/etc/hosts` stays byte-identical throughout.
-- Verified both user sockets have group `nordvpn` and mode `0660`, the fileshare socket is listening, and `nordvpn fileshare list` successfully queries the daemon. No peers were registered, so peer-to-peer traffic and actual file transfers were not tested.
-- Disabled meshnet and restored the original system generation. Confirmed the original package is active, `nordvpn mesh` and `nordfileshare` are unavailable again, no `nordlynx` interface or fileshare process/listener remains, and HTTPS access works.
-
-The [previous nixpkgs-review report] built the earlier HEAD on `x86_64-linux` and `aarch64-linux`. This revision was tested locally on `x86_64-linux`; I have not run `nixpkgs-review` myself.
-
-[nordvpn-linux 5.4.0]: https://github.com/NordSecurity/nordvpn-linux/releases/tag/5.4.0
-[libtelio 6.2.4]: https://github.com/NordSecurity/libtelio/releases/tag/v6.2.4
-[libdrop 9.0.0]: https://github.com/NordSecurity/libdrop/releases/tag/v9.0.0
-[the review thread]: https://github.com/NixOS/nixpkgs/pull/564752#discussion_r4175182796
-[the hardening PR]: https://github.com/NixOS/nixpkgs/pull/568291
-[previous nixpkgs-review report]: https://github.com/NixOS/nixpkgs/pull/564752#issuecomment-6121649063
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: different-error <tundra.louse2584@eagereverest.com>
+Assisted-by: Claude Code (Sonnet 5, claude-sonnet-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564752
-base-commit: 5dc9790b3874d2828a802ec3fa64e5ff69565187
+ pkgs/by-name/li/libtelio/libtelio.patch      |  11 ++
+ pkgs/by-name/li/libtelio/llt-proto-rev.patch |  26 +++++
+ pkgs/by-name/li/libtelio/package.nix         | 112 +++++++++++++++++++
+ 3 files changed, 149 insertions(+)
+ create mode 100644 pkgs/by-name/li/libtelio/libtelio.patch
+ create mode 100644 pkgs/by-name/li/libtelio/llt-proto-rev.patch
+ create mode 100644 pkgs/by-name/li/libtelio/package.nix
+
+diff --git a/pkgs/by-name/li/libtelio/libtelio.patch b/pkgs/by-name/li/libtelio/libtelio.patch
+new file mode 100644
+index 000000000000..7d14eddf82d5
+--- /dev/null
++++ b/pkgs/by-name/li/libtelio/libtelio.patch
+@@ -0,0 +1,11 @@
++--- a/test_runner.sh
+++++ b/test_runner.sh
++@@ -1,7 +1,3 @@
++ #!/usr/bin/env bash
++
++-if command -v sudo &> /dev/null; then
++-    sudo -E $@
++-else
++-    $@
++-fi
+++$@
+diff --git a/pkgs/by-name/li/libtelio/llt-proto-rev.patch b/pkgs/by-name/li/libtelio/llt-proto-rev.patch
+new file mode 100644
+index 000000000000..cf17fa9cb553
+--- /dev/null
++++ b/pkgs/by-name/li/libtelio/llt-proto-rev.patch
+@@ -0,0 +1,26 @@
++The llt-proto repo has an ens.proto file required by libtelio.
++The rust crate for llt-proto incorrectly does not contain that file.
++Use an unmerged PR change which fixes the broken rust crate.
++Note: https://github.com/NordSecurity/llt-proto/pull/2
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -2520,7 +2520,7 @@
++ [[package]]
++ name = "llt-proto"
++ version = "0.1.0"
++-source = "git+https://github.com/NordSecurity/llt-proto.git?tag=v1.0.0#4a9e79beebee837a7873636a164c88cf0971a4df"
+++source = "git+https://github.com/NordSecurity/llt-proto.git?rev=2226e2bac38ac6f3343bf551308691f378608cd5#2226e2bac38ac6f3343bf551308691f378608cd5"
++ dependencies = [
++  "anyhow",
++  "prost",
++--- a/crates/telio-proto/Cargo.toml
+++++ b/crates/telio-proto/Cargo.toml
++@@ -11,7 +11,7 @@
++
++ [dependencies]
++ http = "1.3.1"
++-llt-proto = { git = "https://github.com/NordSecurity/llt-proto.git", tag = "v1.0.0" }
+++llt-proto = { git = "https://github.com/NordSecurity/llt-proto.git", rev = "2226e2bac38ac6f3343bf551308691f378608cd5" }
++ hyper-util.workspace = true
++ prost = "0.14.1"
++ protobuf = "3.7.2"
+diff --git a/pkgs/by-name/li/libtelio/package.nix b/pkgs/by-name/li/libtelio/package.nix
+new file mode 100644
+index 000000000000..53f78302b553
+--- /dev/null
++++ b/pkgs/by-name/li/libtelio/package.nix
+@@ -0,0 +1,112 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  cmake,
++  gitMinimal,
++  libpcap,
++  llvmPackages,
++  protobuf,
++  python3,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "libtelio";
++  # nixpkgs-update: no auto update
++  version = "6.2.4"; # keep in sync with LIBTELIO_VERSION in nordvpn-linux's lib-versions.env
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "NordSecurity";
++    repo = "libtelio";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mnGVkTfpHiig+FnXQivIP+d0AYWZ6z2wu6XcQHP0p1E=";
++    # pulls in 3rd-party/rust_build_utils, referenced from build.rs
++    fetchSubmodules = true;
++  };
++
++  # skip git-secrets pre-commit-hook
++  env.BYPASS_LLT_SECRETS = "1";
++
++  # llt-proto's published crate is missing a .proto file its build.rs needs
++  cargoPatches = [
++    ./llt-proto-rev.patch
++  ];
++
++  # do not re-exec with sudo
++  patches = [
++    ./libtelio.patch
++  ];
++
++  postPatch = ''
++    patchShebangs test_runner.sh
++  '';
++
++  cargoHash = "sha256-9sbWBAo+Ok+2g9srI/loN1Rwv75Qi5xFCmJHBooekKs=";
++
++  nativeBuildInputs = [
++    cmake # required for aws-lc-sys
++    gitMinimal # required for neptun, falls back to empty string
++    protobuf # required for llt-proto
++    python3
++    rustPlatform.bindgenHook
++  ];
++
++  buildInputs = [
++    llvmPackages.libclang.lib
++    libpcap
++  ];
++
++  # avoid building the unrelated clis/* workspace members
++  buildAndTestSubdir = ".";
++  cargoBuildFlags = [
++    "-p"
++    "telio"
++  ];
++
++  cargoTestFlags = [
++    "--"
++    "--skip=device::tests::test_default_features_when_provider_is_empty"
++    "--skip=device::tests::test_default_features_when_direct_is_empty"
++    "--skip=device::tests::test_enable_all_direct_features"
++  ];
++
++  doCheck = true;
++
++  # save shared object before cargo test relinks it with a test only variant
++  postBuild = ''
++    install -Dm755 "$(find target -name libtelio.so -path '*/release/*' | head -1)" "$TMPDIR/libtelio.so"
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 "$TMPDIR/libtelio.so" -t $out/lib
++    runHook postInstall
++  '';
++
++  # telio_utils::git::version_tag() reads the version from a fixed offset
++  postFixup = ''
++    python3 -c "
++    path = '$out/lib/libtelio.so'
++    placeholder = b'VERSION_PLACEHOLDER' + b'@' * 109 + b'\0'
++    assert len(placeholder) == 129
++    new = ('${finalAttrs.version}'.encode() + b'\0' * 129)[:129]
++    with open(path, 'r+b') as f:
++      data = f.read()
++      assert data.count(placeholder) == 1
++      f.seek(0)
++      f.write(data.replace(placeholder, new))
++    "
++  '';
++
++  meta = {
++    description = "Native meshnet library used by NordVPN's meshnet feature";
++    homepage = "https://github.com/NordSecurity/libtelio";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      different-error
++      novalkun
++    ];
++    platforms = lib.platforms.linux;
++  };
++})
