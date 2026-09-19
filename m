@@ -1,99 +1,48 @@
-From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sigtool: move to an updated nix-community fork
-Date: Sat, 19 Sep 2026 14:13:01 +0000
-Message-ID: <564939.patch.83e65837c5cc@nixpkgs.nixlore.dev>
-In-Reply-To: <564939@nixpkgs.nixlore.dev>
-References: <564939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 153.0.8010.47 -> 153.0.8010.52
+Date: Sat, 19 Sep 2026 14:14:30 +0000
+Message-ID: <564937.c5742561044@nixpkgs.nixlore.dev>
+In-Reply-To: <564937@nixpkgs.nixlore.dev>
+References: <564937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564939/commits/83e65837c5cc949d1bb6f07259e9374e57040300
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564937#issuecomment-5742561044
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Move sigtool source to nix-community/sigtool
-Add support for options required by swift-build
-Add support for nested bundle signing (used by lots of real software)
----
- .../si/sigtool/0001-fix-build-with-gcc.patch  | 24 -------------------
- .../darwin/by-name/si/sigtool/package.nix     | 18 +++++++-------
- 2 files changed, 9 insertions(+), 33 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/by-name/si/sigtool/0001-fix-build-with-gcc.patch
+## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 0428a0a29652928f18d6c33a6f7de2aae9a07a9e → 65461b7afca0c3a6bdca3216585dcc03a0132239
 
-diff --git a/pkgs/os-specific/darwin/by-name/si/sigtool/0001-fix-build-with-gcc.patch b/pkgs/os-specific/darwin/by-name/si/sigtool/0001-fix-build-with-gcc.patch
-deleted file mode 100644
-index dfebbdfb566e..000000000000
---- a/pkgs/os-specific/darwin/by-name/si/sigtool/0001-fix-build-with-gcc.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--From b18ae56b1bee86808d40f89900f999e835a7e1e9 Mon Sep 17 00:00:00 2001
--From: Randy Eckenrode <randy@largeandhighquality.com>
--Date: Fri, 13 Feb 2026 19:05:02 -0500
--Subject: [PATCH] fix-build-with-gcc
--
-----
-- emit.h | 1 +
-- 1 file changed, 1 insertion(+)
--
--diff --git a/emit.h b/emit.h
--index 340f314..a8a6d3b 100644
----- a/emit.h
--+++ b/emit.h
--@@ -6,6 +6,7 @@
-- #include <memory>
-- #include <arpa/inet.h>
-- #include <cmath>
--+#include <cstdint>
-- 
-- namespace SigTool {
-- 
---- 
--2.51.2
--
-diff --git a/pkgs/os-specific/darwin/by-name/si/sigtool/package.nix b/pkgs/os-specific/darwin/by-name/si/sigtool/package.nix
-index d565bd4fb8c8..6c12ad7d93a2 100644
---- a/pkgs/os-specific/darwin/by-name/si/sigtool/package.nix
-+++ b/pkgs/os-specific/darwin/by-name/si/sigtool/package.nix
-@@ -4,26 +4,25 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
-+  libplist,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "sigtool";
--  version = "0.1.3";
-+  version = "0.2.2";
- 
-   src = fetchFromGitHub {
--    owner = "thefloweringash";
-+    owner = "nix-community";
-     repo = "sigtool";
-     rev = "v${version}";
--    sha256 = "sha256-K3VSFaqcZEomF7kROJz+AwxdW1MmxxEFDaRnWnzcw54=";
-+    sha256 = "sha256-czprDpXy+wflnzqIeCIqxwPewYIYv8xlKzRp6eEhcqw=";
-   };
- 
--  patches = [
--    # Fix missing `UINT64_C` when building with GCC on Linux
--    ./0001-fix-build-with-gcc.patch
--  ];
--
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl ];
-+  buildInputs = [
-+    openssl
-+    libplist
-+  ];
- 
-   installFlags = [ "PREFIX=$(out)" ];
- 
-@@ -33,5 +32,6 @@ stdenv.mkDerivation rec {
-     license = lib.licenses.mit;
-     platforms = lib.platforms.unix;
-     mainProgram = "sigtool";
-+    maintainers = [ lib.maintainers.viraptor ];
-   };
- }
+Expand this for a reproducible command.
+```sh
+npb --base 0428a0a29652928f18d6c33a6f7de2aae9a07a9e --head 9271266be65d98ab5291bc33ce61f46df4921338 --patch 9271266be65d98ab5291bc33ce61f46df4921338...65461b7afca0c3a6bdca3216585dcc03a0132239 -s x86_64-linux -s aarch64-linux -s aarch64-darwin
+```
+Expand this for a legend of all symbols below.
+- ✅ = successfully built
+- ❌ = failed to build
+- 🚫 = dependency failed to build
+- ❔ = couldn't try to build
+- ⏩ = failed to evaluate
+- ➖ = doesn't exist
+
+### `x86_64-linux`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `aarch64-linux`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
+
+### `aarch64-darwin`
+
+✅ → ✅ · 3 packages
+- `google-chrome.tests.version`
+- `google-chrome`
+- `netflix`
