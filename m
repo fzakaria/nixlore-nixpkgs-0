@@ -1,24 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pyiceberg: 0.11.1 -> 0.12.0
-Date: Sat, 19 Sep 2026 13:20:39 +0000
-Message-ID: <560480.rc4053295902@nixpkgs.nixlore.dev>
-In-Reply-To: <560480.rc4053271348@nixpkgs.nixlore.dev>
-References: <560480@nixpkgs.nixlore.dev> <560480.rc4053271348@nixpkgs.nixlore.dev>
+Subject: Re: Docs: what to do with commonmark directives?
+Date: Sat, 19 Sep 2026 13:29:46 +0000
+Message-ID: <560490.c5742272582@nixpkgs.nixlore.dev>
+In-Reply-To: <560490@nixpkgs.nixlore.dev>
+References: <560490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560480#discussion_r4053295902
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560490#issuecomment-5742272582
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyiceberg/default.nix b/pkgs/development/python-modules/pyiceberg/default.nix
-> @@ -293,13 +286,9 @@ buildPythonPackage (finalAttrs: {
->      # Hangs forever (from tests/io/test_pyarrow.py)
->      "test_getting_length_of_file_gcs"
->  
-> -    # Timing sensitive
-> -    # AssertionError: assert 8 == 5
-> -    "test_hive_wait_for_lock"
+What a rabbit whole ^^. Thank you very much for taking this effort ❤️ 
 
-Agreed. I added it back.
+> The creator of Sätteri said that it currently does not parse anonymous directives, since she aimed for parity with remark-directive, but said that she would be happy to support it if it is part of a spec. The problem is, I think, that there isn't really an authoritative spec.
+
+Maybe you can link to the initial proposal; Adding support for anonymous directives would make the parser more error resistant (better UX) and there is an argument that remark-directives also got it wrong. Also: adding would not break remark compatibility.
+
+Alternatively we could also open a PR to remark-directives first, so sätteri would follow.
+
+Maybe she is open to it. If not, we can keep maintaining the additional preprocessing step for now.
