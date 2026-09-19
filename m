@@ -1,49 +1,56 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] onetbb: fix nullptr deref in hwloc probe
-Date: Sat, 19 Sep 2026 23:52:49 +0000
-Message-ID: <565075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] onetbb: fix nullptr deref in hwloc probe
+Date: Sat, 19 Sep 2026 23:52:50 +0000
+Message-ID: <565075.patch.e19b7d221ab5@nixpkgs.nixlore.dev>
+In-Reply-To: <565075@nixpkgs.nixlore.dev>
+References: <565075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565075/commits/e19b7d221ab55887ea6f755e3d54e730d6f52f9a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This fixes OpenVINO CPU plugin initialization in the Nix sandbox.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565075
-base-commit: 6819cbce301cc60f6e95ffbde396d1de61c2f54c
+ .../on/onetbb/fix-hwloc-nullptr-deref.patch       | 15 +++++++++++++++
+ pkgs/by-name/on/onetbb/package.nix                |  3 +++
+ 2 files changed, 18 insertions(+)
+ create mode 100644 pkgs/by-name/on/onetbb/fix-hwloc-nullptr-deref.patch
+
+diff --git a/pkgs/by-name/on/onetbb/fix-hwloc-nullptr-deref.patch b/pkgs/by-name/on/onetbb/fix-hwloc-nullptr-deref.patch
+new file mode 100644
+index 000000000000..65b69293e155
+--- /dev/null
++++ b/pkgs/by-name/on/onetbb/fix-hwloc-nullptr-deref.patch
+@@ -0,0 +1,15 @@
++diff --git a/src/tbbbind/tbb_bind.cpp b/src/tbbbind/tbb_bind.cpp
++index 26fa6747..2adccea5 100644
++--- a/src/tbbbind/tbb_bind.cpp
+++++ b/src/tbbbind/tbb_bind.cpp
++@@ -268,7 +268,9 @@ private:
++         // this function calls the interface that is available in the HWLOC 2.5 only.
++ #if HWLOC_API_VERSION >= 0x20500
++         auto some_core = hwloc_get_next_obj_by_type(topology, HWLOC_OBJ_CORE, nullptr);
++-        hwloc_get_obj_with_same_locality(topology, some_core, HWLOC_OBJ_CORE, nullptr, nullptr, 0);
+++        if (some_core) {
+++            hwloc_get_obj_with_same_locality(topology, some_core, HWLOC_OBJ_CORE, nullptr, nullptr, 0);
+++        }
++ #endif
++     }
++ 
+diff --git a/pkgs/by-name/on/onetbb/package.nix b/pkgs/by-name/on/onetbb/package.nix
+index 3ab06b8bc1f7..bf9ed333195e 100644
+--- a/pkgs/by-name/on/onetbb/package.nix
++++ b/pkgs/by-name/on/onetbb/package.nix
+@@ -44,6 +44,9 @@ stdenv.mkDerivation (finalAttrs: {
+     #
+     # <https://github.com/uxlfoundation/oneTBB/pull/1849>
+     ./fix-libtbbmalloc-dlopen.patch
++
++    # <https://github.com/uxlfoundation/oneTBB/pull/2194>
++    ./fix-hwloc-nullptr-deref.patch
+   ];
+ 
+   nativeBuildInputs = [
