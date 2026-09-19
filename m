@@ -1,96 +1,24 @@
-From: "cinereal" <cinereal@riseup.net>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/nar-serve: add `maxConcurrency` and `metricsAddress` options
-Date: Sat, 19 Sep 2026 08:12:31 +0000
-Message-ID: <564819.patch.a657c4bb83ec@nixpkgs.nixlore.dev>
-In-Reply-To: <564819@nixpkgs.nixlore.dev>
-References: <564819@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] talosctl: 1.13.7 -> 1.13.8
+Date: Sat, 19 Sep 2026 08:12:41 +0000
+Message-ID: <564820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564819/commits/a657c4bb83ec3b118adfa73ebf1e15450c9bd10c
-X-GitHub-Login: KiaraGrouwstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564820
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`maxConcurrency` bounds how many requests walk an archive at the same time,
-which is what bounds the CPU use of the service. `metricsAddress` starts a
-second listener that serves the Prometheus metrics of the instance.
+Bot-based backport to `release-26.05`, triggered by a label in #549566.
 
-Assisted-by: Claude:claude-fable-5-1
-Claude-Session: https://claude.ai/code/session_01UtSRxzsgQhNzbA1i1AR8Qk
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- .../modules/services/networking/nar-serve.nix | 30 +++++++++++++++++++
- nixos/tests/nar-serve.nix                     |  6 ++++
- 2 files changed, 36 insertions(+)
-
-diff --git a/nixos/modules/services/networking/nar-serve.nix b/nixos/modules/services/networking/nar-serve.nix
-index 33bb692b5de8..207ee3168e96 100644
---- a/nixos/modules/services/networking/nar-serve.nix
-+++ b/nixos/modules/services/networking/nar-serve.nix
-@@ -53,6 +53,34 @@ in
-           Useful to preview static websites where paths are absolute.
-         '';
-       };
-+
-+      maxConcurrency = mkOption {
-+        type = types.ints.unsigned;
-+        default = 0;
-+        description = ''
-+          How many requests can walk an archive at the same time.
-+
-+          Decompressing a NAR up to the wanted file is the whole cost of a
-+          request, thus this is what bounds the CPU use of the service.
-+          Requests over the limit wait for a free slot, they are not refused.
-+
-+          Zero does not limit anything.
-+        '';
-+      };
-+
-+      metricsAddress = mkOption {
-+        type = types.str;
-+        default = "";
-+        example = "127.0.0.1:9464";
-+        description = ''
-+          Address to serve Prometheus metrics from, as `host:port`.
-+
-+          The metrics get their own listener, thus they can stay on an address
-+          that is not the one the service answers the world from.
-+
-+          An empty string does not serve metrics.
-+        '';
-+      };
-     };
-   };
- 
-@@ -65,6 +93,8 @@ in
-       environment.PORT = toString cfg.port;
-       environment.NAR_CACHE_URL = cfg.cacheURL;
-       environment.DOMAIN = cfg.domain;
-+      environment.MAX_CONCURRENCY = toString cfg.maxConcurrency;
-+      environment.METRICS_ADDR = cfg.metricsAddress;
- 
-       serviceConfig = {
-         Restart = "always";
-diff --git a/nixos/tests/nar-serve.nix b/nixos/tests/nar-serve.nix
-index ec9d6f3cfaad..fcbbbcc0ed7a 100644
---- a/nixos/tests/nar-serve.nix
-+++ b/nixos/tests/nar-serve.nix
-@@ -16,6 +16,8 @@
-           # https://cache.nixos.org
-           cacheURL = "http://localhost/";
-           domain = "example.com";
-+          maxConcurrency = 2;
-+          metricsAddress = "127.0.0.1:9464";
-         };
-         environment.systemPackages = [
-           pkgs.hello
-@@ -53,5 +55,9 @@
-     server.succeed(
-         'curl -o hello-subdomain -f -H "Host: {}.example.com" http://localhost:8383/bin/hello'.format(drvHash)
-     )
-+
-+    # `metricsAddress` reports what the instance did, on its own listener
-+    server.succeed("curl -sf -o metrics http://127.0.0.1:9464/metrics")
-+    server.succeed("grep -q '^nar_serve_requests_total' metrics")
-   '';
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/564820
+base-commit: a489d5e4e0a399ba2a741d5f68c51efca794d536
