@@ -1,55 +1,178 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] gel-server: init at 7.1
-Date: Sat, 19 Sep 2026 14:28:33 +0000
-Message-ID: <564944@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gel-postgresql: init at 17.4
+Date: Sat, 19 Sep 2026 14:28:34 +0000
+Message-ID: <564944.patch.e59f4fb15ce0@nixpkgs.nixlore.dev>
+In-Reply-To: <564944@nixpkgs.nixlore.dev>
+References: <564944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564944/commits/e59f4fb15ce08cc6239ed16a4284fcbbb7da6690
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds the Gel database server stack (geldata/gel v7.1):
+Gel-tracked PostgreSQL 17 fork at the revision Gel v7.1 builds
+against, with the Gel-coupled extensions (pgvector v0.7.4,
+edb_stat_statements) built into the same installation, mirroring
+upstream's in-tree build. Usable only by gel-server; not a general
+PostgreSQL. No update script: fork revisions move together with
+gel-server releases.
 
-- `gel-postgresql`: Gel-tracked PostgreSQL 17 fork (rev pinned to the
-  gel v7.1 submodule) with pgvector and edb_stat_statements, mirroring
-  upstream's in-tree build. Gel-only, not a general PostgreSQL.
-- `python312Packages.{parsing,gel}`: parsing 2.0.4 and gel 3.1.0b1
-  driver required by the server build and runtime.
-- `gel-server`: native server built against gel-postgresql via
-  EDGEDB_BUILD_PG_CONFIG; in-tree postgres/UI builds never run.
-- `nixos/gel-server`: minimal service module (loopback bind, required
-  passwordFile applied once at bootstrap, no trust-auth) plus
-  `nixosTests.gel-server` (boot, TCP auth, query).
-
-No `gel-server` packaging existed upstream (CLI-only history); the
-server requires its Postgres fork (fork-provided SQL functions, baked
-pg_config path), so stock postgresql cannot substitute.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-Verified locally (no heavy builds per policy): `nix fmt` clean (alejandra),
-`nixpkgs-vet` green on committed HEAD, package/test attributes evaluate,
-dry-run build closures resolve.
-
-Disclosure: this contribution was produced with LLM-based AI tooling
-(OpenCode with Muse Spark) under operator review; see the Assisted-by
-trailers on each commit. The operator is accountable for responding to
-review feedback.
-
+Assisted-by: OpenCode (Muse Spark)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564944
-base-commit: 5344eb5de5cfa6fb77d55c4c9f4d8bfbf9e52700
+ pkgs/by-name/ge/gel-postgresql/package.nix    | 126 ++++++++++++++++++
+ .../gel-postgresql/socketdir-in-run-13+.patch |  11 ++
+ 2 files changed, 137 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gel-postgresql/package.nix
+ create mode 100644 pkgs/by-name/ge/gel-postgresql/socketdir-in-run-13+.patch
+
+diff --git a/pkgs/by-name/ge/gel-postgresql/package.nix b/pkgs/by-name/ge/gel-postgresql/package.nix
+new file mode 100644
+index 000000000000..5f2a9ced3149
+--- /dev/null
++++ b/pkgs/by-name/ge/gel-postgresql/package.nix
+@@ -0,0 +1,126 @@
++{
++  bison,
++  fetchFromGitHub,
++  flex,
++  icu,
++  lib,
++  libuuid,
++  libxml2,
++  lz4,
++  openssl,
++  pkg-config,
++  readline,
++  stdenv,
++  testers,
++  tzdata,
++  zlib,
++  zstd,
++}: let
++  pgvectorVersion = "0.7.4";
++  pgvectorSrc = fetchFromGitHub {
++    owner = "pgvector";
++    repo = "pgvector";
++    rev = "v${pgvectorVersion}";
++    hash = "sha256-qwPaguQUdDHV8q6GDneLq5MuhVroPizpbqt7f08gKJI=";
++  };
++  # edb_stat_statements ships only in-tree with the server (same rev as
++  # gel-server); the whole source is fetched once and the subdirectory
++  # is used below.
++  gelSrc = fetchFromGitHub {
++    owner = "geldata";
++    repo = "gel";
++    rev = "e0ef1b92dec1910bb40585c7a818944c4717ec29";
++    hash = "sha256-1VmaVEwFpt2ZpAQzH/9ravn4D51gyEGBeeDBu1pyHwk=";
++  };
++in
++  stdenv.mkDerivation (finalAttrs: {
++    pname = "gel-postgresql";
++    # Upstream PostgreSQL version the fork tracks; the Gel fork revision is
++    # recorded below and moves together with gel-server releases.
++    version = "17.4";
++
++    src = fetchFromGitHub {
++      owner = "geldata";
++      repo = "postgres";
++      rev = "7e30cce01231dce7966b6ea68349cc89f176c2df";
++      hash = "sha256-D970XpDkgS06zzYkh1IGsmRSkXiW+Fy9HwT8JwZ+k64=";
++    };
++
++    patches = [
++      # NixOS socket-directory conventions (same as stock postgresql;
++      # vendored: by-name packages must be self-contained).
++      ./socketdir-in-run-13+.patch
++    ];
++
++    nativeBuildInputs = [
++      bison
++      flex
++      pkg-config
++    ];
++
++    buildInputs = [
++      icu
++      libuuid
++      libxml2
++      lz4
++      openssl
++      readline
++      tzdata
++      zlib
++      zstd
++    ];
++
++    # Lean, server-managed-clusters-only feature set: no JIT (the Gel server
++    # sets jit=off itself), no systemd/PAM/PLs/GSSAPI (scram/file auth only).
++    # Mirrors stock postgresql_17 flags otherwise for maximal compatibility.
++    configureFlags = [
++      "--with-openssl"
++      "--with-icu"
++      "--sysconfdir=/etc"
++      "--with-system-tzdata=${tzdata}/share/zoneinfo"
++      "--with-uuid=e2fs"
++      "--with-lz4"
++      "--with-zstd"
++    ];
++
++  env.NIX_CFLAGS_COMPILE = "-UUSE_PRIVATE_ENCODING_FUNCS";
++
++  strictDeps = true;
++  __structuredAttrs = true;
++
++  enableParallelBuilding = true;
++
++    postInstall = ''
++      # Gel-coupled extensions, built exactly like upstream's in-tree build
++      # (make PG_CONFIG=..., pgvector with OPT_FLAGS= to defeat -march=native).
++      cp -r ${pgvectorSrc} pgvector
++      chmod -R u+w pgvector
++      make -C pgvector PG_CONFIG=$out/bin/pg_config OPT_FLAGS=
++      make -C pgvector install PG_CONFIG=$out/bin/pg_config OPT_FLAGS=
++      cp -r ${gelSrc}/edb_stat_statements edb_stat_statements
++      chmod -R u+w edb_stat_statements
++      make -C edb_stat_statements PG_CONFIG=$out/bin/pg_config
++      make -C edb_stat_statements install PG_CONFIG=$out/bin/pg_config
++    '';
++
++    passthru.tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++      command = "postgres --version";
++    };
++
++    meta = {
++      description = "PostgreSQL fork for the Gel server (plus pgvector and edb_stat_statements)";
++      longDescription = ''
++        Gel-tracked PostgreSQL 17 fork at the revision Gel v7.1 builds
++        against, with the Gel-coupled extensions (pgvector,
++        edb_stat_statements) built into the same installation, mirroring
++        upstream's in-tree build. Usable only by gel-server; not a general
++        PostgreSQL. No update script: fork revisions move together with
++        gel-server releases.
++      '';
++      homepage = "https://github.com/geldata/postgres";
++      license = lib.licenses.postgresql;
++      # Linux-only review scope; Darwin builds are untested, do not advertise.
++      platforms = lib.platforms.linux;
++    };
++  })
+diff --git a/pkgs/by-name/ge/gel-postgresql/socketdir-in-run-13+.patch b/pkgs/by-name/ge/gel-postgresql/socketdir-in-run-13+.patch
+new file mode 100644
+index 000000000000..fd808b609824
+--- /dev/null
++++ b/pkgs/by-name/ge/gel-postgresql/socketdir-in-run-13+.patch
+@@ -0,0 +1,11 @@
++--- a/src/include/pg_config_manual.h
+++++ b/src/include/pg_config_manual.h
++@@ -201,7 +201,7 @@
++  * support them yet.
++  */
++ #ifndef WIN32
++-#define DEFAULT_PGSOCKET_DIR  "/tmp"
+++#define DEFAULT_PGSOCKET_DIR  "/run/postgresql"
++ #else
++ #define DEFAULT_PGSOCKET_DIR ""
++ #endif
