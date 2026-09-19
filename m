@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "samiser" <samiser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uv: 0.12.16 -> 0.12.17
-Date: Sat, 19 Sep 2026 09:59:26 +0000
-Message-ID: <564779.merged.1789811966@nixpkgs.nixlore.dev>
-In-Reply-To: <564779@nixpkgs.nixlore.dev>
-References: <564779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: update upstream url and homepage
+Date: Sat, 19 Sep 2026 09:59:29 +0000
+Message-ID: <564764.c5740904152@nixpkgs.nixlore.dev>
+In-Reply-To: <564764@nixpkgs.nixlore.dev>
+References: <564764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564779
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564764#issuecomment-5740904152
+X-GitHub-Login: samiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b483aeaa03bf38ea90256ab6630c11631f45b799.
+thanks for handling this!
