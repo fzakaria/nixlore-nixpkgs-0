@@ -1,27 +1,27 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beekeeper-studio: 6.0.5 -> 6.1.1; fix license
-Date: Sat, 19 Sep 2026 15:47:30 +0000
-Message-ID: <563689.c5743210215@nixpkgs.nixlore.dev>
-In-Reply-To: <563689@nixpkgs.nixlore.dev>
-References: <563689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-tools: 0.11.3 -> 0.21.1, update source
+Date: Sat, 19 Sep 2026 15:52:41 +0000
+Message-ID: <563727.rc4053693420@nixpkgs.nixlore.dev>
+In-Reply-To: <563727.patch.4ba13c852571@nixpkgs.nixlore.dev>
+References: <563727@nixpkgs.nixlore.dev> <563727.patch.4ba13c852571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563689#issuecomment-5743210215
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563727#discussion_r4053693420
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
+> @@ -10,13 +10,13 @@
+> [...]
+>    src = fetchFromGitHub {
+> -    owner = "grafana-cold-storage";
+> +    owner = "cortexproject";
+>      repo = "cortex-tools";
+>      tag = "v${finalAttrs.version}";
+> -    hash = "sha256-+GWUC+lnCn5Nw2WytSvW/UsIMmMelCCsnKdBCHuue24=";
+> +    hash = "sha256-TOD5QkZCkgyM2WAwx2BPFqFEfLJO5u867bPW3Y3CTnc=";
+>    };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 563689 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `fccc8bf177944505498c0f71acdeac0d2da10437`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- beekeeper-studio
+is this new upstream official, or a community fork? If it is official, how can i verify this?
