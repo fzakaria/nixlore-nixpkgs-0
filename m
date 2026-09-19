@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unused_deps: 8.5.1 -> 10.0.1
-Date: Sat, 19 Sep 2026 03:36:33 +0000
-Message-ID: <564774.patch.7703ef01b322@nixpkgs.nixlore.dev>
-In-Reply-To: <564774@nixpkgs.nixlore.dev>
-References: <564774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bitsnpicas: 2.2 -> 2.2.2
+Date: Sat, 19 Sep 2026 03:50:45 +0000
+Message-ID: <564775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564774/commits/7703ef01b322e089f0a9e43f6268035d34824131
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564775
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bazel-buildtools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-26.05`, triggered by a label in #564713.
 
-diff --git a/pkgs/by-name/ba/bazel-buildtools/package.nix b/pkgs/by-name/ba/bazel-buildtools/package.nix
-index 5078b9aafe7d..5f21063d6508 100644
---- a/pkgs/by-name/ba/bazel-buildtools/package.nix
-+++ b/pkgs/by-name/ba/bazel-buildtools/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bazel-buildtools";
--  version = "8.5.1";
-+  version = "10.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "bazelbuild";
-     repo = "buildtools";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ykfdajj9KpP9+j0uePYCRf7TDpb1GbGAiR6bI++jslg=";
-+    hash = "sha256-SX/QeVsAn3yqovmjAo6NDFyfetNpRxb/C72zqWwCbaE=";
-   };
- 
--  vendorHash = "sha256-sYZ7ogQY0dWOwJMvLljOjaKeYGYdLrF5AnetregdlYY=";
-+  vendorHash = "sha256-bUvWtQ0DCdAQRETyPJ6gp4qlaPowlpO5l3GHFaEcH94=";
- 
-   preBuild = ''
-     rm -r warn/docs
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564775
+base-commit: 6f055e005396d77059afb3e058cd719bbd82a8f6
