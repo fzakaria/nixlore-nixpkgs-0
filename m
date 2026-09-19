@@ -1,52 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] budgie-backgrounds: 3.0 -> 4.1
-Date: Sat, 19 Sep 2026 10:53:57 +0000
-Message-ID: <564889.patch.e60df650b7a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] budgie-control-center: Support JXL
+Date: Sat, 19 Sep 2026 10:53:58 +0000
+Message-ID: <564889.patch.e49e25592d29@nixpkgs.nixlore.dev>
 In-Reply-To: <564889@nixpkgs.nixlore.dev>
 References: <564889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564889/commits/e60df650b7a80c143e25fd1f472f69fdfe0f12fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564889/commits/e49e25592d29407cea7655fa2fda767199baec14
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/BuddiesOfBudgie/budgie-backgrounds/compare/v3.0...v4.1
+Needed for budgie-backgrounds 4.x, which uses jxl by default.
 ---
- pkgs/by-name/bu/budgie-backgrounds/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/bu/budgie-control-center/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/bu/budgie-backgrounds/package.nix b/pkgs/by-name/bu/budgie-backgrounds/package.nix
-index b4f7b502ace6..fc40c472d55e 100644
---- a/pkgs/by-name/bu/budgie-backgrounds/package.nix
-+++ b/pkgs/by-name/bu/budgie-backgrounds/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromGitHub,
-   imagemagick,
--  jhead,
-   meson,
-   ninja,
-   nix-update-script,
-@@ -11,18 +10,17 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "budgie-backgrounds";
--  version = "3.0";
-+  version = "4.1";
- 
-   src = fetchFromGitHub {
-     owner = "BuddiesOfBudgie";
-     repo = "budgie-backgrounds";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-2E6+WDLIAwqiiPMJw+tLDCT3CnpboH4X0cB87zw/hBQ=";
-+    hash = "sha256-veUGYYUIHfz8MTaVNWaOkWl2byWEQhTSp9iikSPcHsw=";
-   };
- 
-   nativeBuildInputs = [
-     imagemagick
--    jhead
-     meson
-     ninja
-   ];
+diff --git a/pkgs/by-name/bu/budgie-control-center/package.nix b/pkgs/by-name/bu/budgie-control-center/package.nix
+index 271bee669ad4..3ff07ac6650b 100644
+--- a/pkgs/by-name/bu/budgie-control-center/package.nix
++++ b/pkgs/by-name/bu/budgie-control-center/package.nix
+@@ -29,6 +29,7 @@
+   libgtop,
+   libgudev,
+   libhandy,
++  libjxl,
+   libkrb5,
+   libnma,
+   libpulseaudio,
+@@ -148,6 +149,7 @@ stdenv.mkDerivation (finalAttrs: {
+     export GDK_PIXBUF_MODULE_FILE="${
+       gnome._gdkPixbufCacheBuilder_DO_NOT_USE {
+         extraLoaders = [
++          libjxl
+           librsvg
+           webp-pixbuf-loader
+         ];
