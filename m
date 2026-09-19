@@ -1,38 +1,176 @@
 From: "kulczwoj" <kulczwoj.git@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pixinsight: 1.9.4-20260621 -> 1.9.5-20260917
-Date: Sat, 19 Sep 2026 01:08:34 +0000
-Message-ID: <564758.patch.7532b2c2c86b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pixinsight: simplify cuda support
+Date: Sat, 19 Sep 2026 01:08:35 +0000
+Message-ID: <564758.patch.32609b9bf5d0@nixpkgs.nixlore.dev>
 In-Reply-To: <564758@nixpkgs.nixlore.dev>
 References: <564758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564758/commits/7532b2c2c86bfed0182c53225f6903f87f47f68e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564758/commits/32609b9bf5d0b59aa6826eca48cb037c2d9a07b3
 X-GitHub-Login: kulczwoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+PixInsight now ships with libcudnn and no longer uses libtensorflow
+
+Drop libtensorflow-gpu
 ---
- pkgs/by-name/pi/pixinsight/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/pixinsight/default.nix        |  8 +--
+ .../pi/pixinsight/libtensorflow-gpu.nix       | 56 -------------------
+ pkgs/by-name/pi/pixinsight/package.nix        | 28 ++--------
+ 3 files changed, 5 insertions(+), 87 deletions(-)
+ delete mode 100644 pkgs/by-name/pi/pixinsight/libtensorflow-gpu.nix
 
 diff --git a/pkgs/by-name/pi/pixinsight/default.nix b/pkgs/by-name/pi/pixinsight/default.nix
-index 00a2676e7a46..e996851a7904 100644
+index e996851a7904..b2d5864e454a 100644
 --- a/pkgs/by-name/pi/pixinsight/default.nix
 +++ b/pkgs/by-name/pi/pixinsight/default.nix
-@@ -10,12 +10,12 @@
+@@ -5,7 +5,6 @@
+   bubblewrap,
+   fakeroot,
+   unixtools,
+-  cudaSupport,
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "pixinsight";
--  version = "1.9.4-20260621";
-+  version = "1.9.5-20260917";
+@@ -59,12 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+         --install-mime-dir=$out/share/mime \
+         --install-icons-dir=$out/share/icons/hicolor \
+         --no-bin-launcher"
+-  ''
+-  + lib.optionalString cudaSupport ''
+-    # Remove bundled libtensorflow-cpu files
+-    rm -f $out/opt/PixInsight/bin/lib/libtensorflow*
+-  ''
+-  + ''
++
+     runHook postInstall
+   '';
  
-   src = requireFile {
--    name = "PI-linux-x64-${finalAttrs.version}-c.tar.xz";
-+    name = "PI-linux-x64-gpu-${finalAttrs.version}-c.tar.xz";
-     url = "http://pixinsight.com";
--    hash = "sha256-ITJq6q7rLBYe1+6jk2ZtpOSu5M5Z5bRzFPu06PPd7UI=";
-+    hash = "sha256-Aykg4++BKHTXJcHLr6/QwrZjKF6WmMxC1zw0x8DDrbQ=";
-   };
+diff --git a/pkgs/by-name/pi/pixinsight/libtensorflow-gpu.nix b/pkgs/by-name/pi/pixinsight/libtensorflow-gpu.nix
+deleted file mode 100644
+index 50c9505fe19e..000000000000
+--- a/pkgs/by-name/pi/pixinsight/libtensorflow-gpu.nix
++++ /dev/null
+@@ -1,56 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  autoPatchelfHook,
+-  cudaPackages,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "libtensorflow-gpu";
+-  version = "2.18.1";
+-
+-  src = fetchurl {
+-    url = "https://storage.googleapis.com/tensorflow/versions/${finalAttrs.version}/${finalAttrs.pname}-linux-x86_64.tar.gz";
+-    hash = "sha256-9k7DA53E/hh9zzMhX0D6BZOZWwOoiNEi/tdYHONIFeU=";
+-  };
+-
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-  ];
+-
+-  buildInputs = with cudaPackages; [
+-    cudatoolkit
+-    cudnn
+-  ];
+-
+-  sourceRoot = ".";
+-
+-  # Unpack tarball to subdir, preventing copying `env-vars` to $out in `installPhase`
+-  preUnpack = ''
+-    mkdir source
+-    cd source
+-  '';
+-
+-  dontPatch = true;
+-  dontConfigure = true;
+-  dontBuild = true;
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out
+-    cp -pr --reflink=auto -- . $out
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Computation using data flow graphs for scalable machine learning";
+-    homepage = "http://tensorflow.org";
+-    license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ kulczwoj ];
+-    platforms = [ "x86_64-linux" ];
+-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-  };
+-})
+diff --git a/pkgs/by-name/pi/pixinsight/package.nix b/pkgs/by-name/pi/pixinsight/package.nix
+index 1b589aaf1188..038ba4831bf4 100644
+--- a/pkgs/by-name/pi/pixinsight/package.nix
++++ b/pkgs/by-name/pi/pixinsight/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   callPackage,
+   buildFHSEnv,
+-  cudaPackages,
+   config,
+   cudaSupport ? config.cudaSupport,
  
-   nativeBuildInputs = [
+@@ -28,16 +27,7 @@
+ }:
+ 
+ let
+-  pixinsight = callPackage ./. { inherit cudaSupport; };
+-
+-  # For CUDA support (PixInsight ships with `libtensorflow-cpu`)
+-  #
+-  # PixInsight uses C API `libtensorflow`, which differs from library shipped
+-  # with `tensorflow-bin`: in particular it contains `VERS_1.0` embedded.
+-  # Variants from `tensorflow-bin` don't embed it and are rejected as
+-  # incompatible, when PixInsight installs plugins to its internal runtime
+-  # environment and loads their dependencies.
+-  libtensorflow-gpu = callPackage ./libtensorflow-gpu.nix { };
++  pixinsight = callPackage ./. { };
+ 
+   deployPath = "$HOME/.local/share/pixinsight";
+   storePathFile = "${deployPath}/opt/PixInsight/.store-path";
+@@ -103,13 +93,10 @@ buildFHSEnv {
+       # libxcb-cursor # Bundled by PixInsight
+     ])
+     ++ lib.optionals cudaSupport (
++      with pkgs.cudaPackages;
+       [
+-        libtensorflow-gpu
+-      ]
+-      ++ (with pkgs.cudaPackages; [
+         cudatoolkit
+-        cudnn
+-      ])
++      ]
+     );
+ 
+   extraInstallCommands = ''
+@@ -152,16 +139,9 @@ buildFHSEnv {
+       ''--ro-bind "${pixinsight}"/opt /opt''
+     ];
+ 
+-  profile = lib.optionalString cudaSupport ''
+-    export XLA_FLAGS=--xla_gpu_cuda_data_dir=${cudaPackages.cudatoolkit}
+-  '';
+-
+   runScript = "/opt/PixInsight/bin/PixInsight.sh";
+ 
+-  passthru = {
+-    inherit libtensorflow-gpu;
+-    unwrapped = pixinsight;
+-  };
++  passthru.unwrapped = pixinsight;
+ 
+   meta = {
+     inherit (pixinsight.meta)
