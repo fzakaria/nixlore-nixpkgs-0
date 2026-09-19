@@ -1,52 +1,28 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ownik" <ownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sandbox-runtime: 0.0.76 -> 0.0.77
-Date: Sat, 19 Sep 2026 14:08:15 +0000
-Message-ID: <564938.patch.11fed06dcdb8@nixpkgs.nixlore.dev>
-In-Reply-To: <564938@nixpkgs.nixlore.dev>
-References: <564938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins-community: init at 2.3.3
+Date: Sat, 19 Sep 2026 14:11:57 +0000
+Message-ID: <564913.c5742543264@nixpkgs.nixlore.dev>
+In-Reply-To: <564913@nixpkgs.nixlore.dev>
+References: <564913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564938/commits/11fed06dcdb885f383aaa727c4ee33a9c1b1ab94
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564913#issuecomment-5742543264
+X-GitHub-Login: ownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/anthropic-experimental/sandbox-runtime/compare/v0.0.76...v0.0.77
+## `nixpkgs-review` result
 
-Changelog: https://github.com/anthropic-experimental/sandbox-runtime/releases/tag/v0.0.77
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564913`
+Commit: `38893cd95877e5a891a4a8f3cef037ad9d79d83f`
+
 ---
- pkgs/by-name/sa/sandbox-runtime/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/by-name/sa/sandbox-runtime/package.nix b/pkgs/by-name/sa/sandbox-runtime/package.nix
-index 3b3989def24d..7481256ef676 100644
---- a/pkgs/by-name/sa/sandbox-runtime/package.nix
-+++ b/pkgs/by-name/sa/sandbox-runtime/package.nix
-@@ -17,7 +17,7 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "sandbox-runtime";
--  version = "0.0.76";
-+  version = "0.0.77";
- 
-   __structuredAttrs = true;
- 
-@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
-     owner = "anthropic-experimental";
-     repo = "sandbox-runtime";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-NXr4OuTsHl8oD8oyzwlNuDoZOy2zNh6tWEr7q4KYKwI=";
-+    hash = "sha256-iZtwX8S/8At2ZcCBSyf7v1GkLh5wDJvgsAXQz4rviTE=";
-   };
- 
-   postPatch =
-@@ -37,7 +37,7 @@ buildNpmPackage (finalAttrs: {
- 
-   strictDeps = true;
- 
--  npmDepsHash = "sha256-r49lP4aD7kAG7azGH3MAvXnVu2LwlpyToDMmErzdunw=";
-+  npmDepsHash = "sha256-q7chM6jxnE1MyC/EcgYYSrqufWgwM+NVPoWIH/u53lM=";
- 
-   postFixup =
-     let
+  :white_check_mark: 2 packages built:
+
+- python313Packages.buildstream-plugins-community
+- python314Packages.buildstream-plugins-community
