@@ -1,53 +1,124 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Jonathan Zielinski" <jozi@dbc.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] opensearch-dashboards: Backport 496303 to release-26.05
-Date: Sat, 19 Sep 2026 17:48:56 +0000
-Message-ID: <564996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] opensearch-dashboards: init at 3.8.0
+Date: Sat, 19 Sep 2026 17:48:57 +0000
+Message-ID: <564996.patch.32f8cc9b3816@nixpkgs.nixlore.dev>
+In-Reply-To: <564996@nixpkgs.nixlore.dev>
+References: <564996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564996/commits/32f8cc9b38167ccfc9736608d44a1211702b62b1
 X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automated backport to release-26.05 failed, manual backport is in this PR.
-
-PR being backported: https://github.com/NixOS/nixpkgs/pull/496303.
-
-Relevant failure: https://github.com/NixOS/nixpkgs/pull/496303#issuecomment-5743997607
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [x] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Co-authored-by: Dom Rodriguez <shymega@shymega.org.uk>
+(cherry picked from commit 559e22bb5936e9d3f4fb86efecd2f085b3801fc9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564996
-base-commit: 3b02c46036c1f2a3a0e821e3e1a28751079ef616
+ .../op/opensearch-dashboards/package.nix      | 97 +++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/op/opensearch-dashboards/package.nix
+
+diff --git a/pkgs/by-name/op/opensearch-dashboards/package.nix b/pkgs/by-name/op/opensearch-dashboards/package.nix
+new file mode 100644
+index 000000000000..f26797ee37a0
+--- /dev/null
++++ b/pkgs/by-name/op/opensearch-dashboards/package.nix
+@@ -0,0 +1,97 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++
++  # nativeBuildInputs
++  makeWrapper,
++
++  # Runtime deps
++  nodejs,
++  coreutils,
++  which,
++
++  # updateScript
++  writeShellScript,
++  curl,
++  common-updater-scripts,
++  jq,
++
++  # Optional override for disabling security aspects
++  disableSecurity ? false,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "opensearch-dashboards";
++  version = "3.8.0";
++
++  src =
++    finalAttrs.passthru.sources.${stdenv.hostPlatform.system}
++      or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    mkdir -p $out/libexec/opensearch-dashboards $out/bin
++    mv * $out/libexec/opensearch-dashboards/
++    rm -r $out/libexec/opensearch-dashboards/node
++    makeWrapper $out/libexec/opensearch-dashboards/bin/opensearch-dashboards $out/bin/opensearch-dashboards \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          nodejs
++          coreutils
++          which
++        ]
++      }"
++    sed -i 's@NODE=.*@NODE=${nodejs}/bin/node@' $out/libexec/opensearch-dashboards/bin/opensearch-dashboards
++
++    ${lib.optionalString disableSecurity "rm -r $out/libexec/opensearch-dashboards/plugins/securityDashboards"}
++  '';
++
++  passthru = {
++    sources = {
++      "aarch64-linux" = fetchurl {
++        url = "https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/${finalAttrs.version}/opensearch-dashboards-${finalAttrs.version}-linux-arm64.tar.gz";
++        hash = "sha256-J6n9u0LmjxCHGELZWnRreHmpre0YYKNsIu+yWOpLmFs=";
++      };
++      "x86_64-linux" = fetchurl {
++        url = "https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/${finalAttrs.version}/opensearch-dashboards-${finalAttrs.version}-linux-x64.tar.gz";
++        hash = "sha256-cN9Zd4e1qLt4o7by8i4Xv5VoNTzQ7uh6OPND+s/kqyw=";
++      };
++    };
++    updateScript = writeShellScript "update-opensearch-dashboards" ''
++      set -o errexit
++      export PATH="${
++        lib.makeBinPath [
++          curl
++          jq
++          common-updater-scripts
++        ]
++      }"
++      NEW_VERSION="$(curl -s "https://api.github.com/repos/opensearch-project/opensearch-dashboards/tags" | jq -r '.[0].name')"
++      if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
++          echo "No update available."
++          exit 0
++      fi
++      for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
++        update-source-version "opensearch-dashboards" "$NEW_VERSION" --ignore-same-version --source-key="sources.$platform"
++      done
++    '';
++  };
++
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  meta = {
++    changelog = "https://github.com/opensearch-project/OpenSearch-Dashboards/blob/${finalAttrs.version}/release-notes/opensearch-dashboards.release-notes-${finalAttrs.version}.md";
++    description = "Visualize logs and time-stamped data";
++    downloadPage = "https://github.com/opensearch-project/OpenSearch-Dashboards";
++    homepage = "https://opensearch.org/docs/latest/dashboards/index/";
++    license = lib.licenses.asl20;
++    mainProgram = "opensearch-dashboards";
++    maintainers = with lib.maintainers; [
++      makefu
++      shymega
++    ];
++    platforms = lib.attrNames finalAttrs.passthru.sources;
++  };
++})
