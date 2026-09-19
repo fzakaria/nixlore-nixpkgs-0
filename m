@@ -1,42 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yueyinqiu" <yueyinqiu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderkittens: 0-unstable-2026-08-27 -> 0-unstable-2026-09-12
-Date: Sat, 19 Sep 2026 11:27:12 +0000
-Message-ID: <564892.patch.fb435fec9810@nixpkgs.nixlore.dev>
-In-Reply-To: <564892@nixpkgs.nixlore.dev>
-References: <564892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qq: 3.2.32 -> 3.2.34
+Date: Sat, 19 Sep 2026 11:28:48 +0000
+Message-ID: <564893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564892/commits/fb435fec98107bc41eb1e73cce818ebe00ee9b7c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564893
+X-GitHub-Login: yueyinqiu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/th/thunderkittens/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+qq 3.2.32 -> 3.2.34 (Linux) / 7.0.0 -> 7.0.2 (macOS) https://im.qq.com/index/#/log
 
-diff --git a/pkgs/by-name/th/thunderkittens/package.nix b/pkgs/by-name/th/thunderkittens/package.nix
-index f13d5024f4a1..64ea52b11dce 100644
---- a/pkgs/by-name/th/thunderkittens/package.nix
-+++ b/pkgs/by-name/th/thunderkittens/package.nix
-@@ -7,7 +7,7 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "thunderkittens";
--  version = "0-unstable-2026-08-27";
-+  version = "0-unstable-2026-09-12";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -15,8 +15,8 @@ stdenvNoCC.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "HazyResearch";
-     repo = "ThunderKittens";
--    rev = "be0e7e57e90858dfa2bbeab7296ff252755f8a37";
--    hash = "sha256-W/FfJlO0wiGYfdNC5Ef/ipRq7n5SIjnN5eF5YGf6hTQ=";
-+    rev = "67845f5fa48d05343dbbc1ba1403f11061f08d2d";
-+    hash = "sha256-gtINdn4eqc65B6/zG0Qe/Kfaz/uq6tELldSwLtaqakI=";
-   };
- 
-   dontBuild = true;
+Tencent now requires a time-limited signature on the official download URLs, so `fetchurl` can no longer be used directly. Replace it with a custom fixed-output fetcher (`fetchqq`) that signs and downloads at build time. `update.sh` now signs URLs before prefetching hashes.
+
+Note: the signing endpoint is reverse-engineered from the official website's frontend, not a documented public API.
+
+Related flathub issue: https://github.com/flathub/com.qq.QQ/issues/274 (They work around this by switching to beta builds, but those are published via a Tencent doc and may eventually move to the signed V2 URLs as well.)
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564893
+base-commit: 3374fbc61c2de16ca6749470618f9abed55ab042
