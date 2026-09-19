@@ -1,27 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "ArtifyCZ" <ArtifyCZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] angie: 1.12.1 -> 1.12.2
-Date: Sat, 19 Sep 2026 22:18:38 +0000
-Message-ID: <565051.c5745707842@nixpkgs.nixlore.dev>
-In-Reply-To: <565051@nixpkgs.nixlore.dev>
-References: <565051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openttd-jgrpp: 0.73.2 -> 0.73.3
+Date: Sat, 19 Sep 2026 22:19:54 +0000
+Message-ID: <564821.r5258042349@nixpkgs.nixlore.dev>
+In-Reply-To: <564821@nixpkgs.nixlore.dev>
+References: <564821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565051#issuecomment-5745707842
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564821#pullrequestreview-5258042349
+X-GitHub-Login: ArtifyCZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565051 --extra-nixpkgs-config '{ allowInsecurePredicate = x: true; }'`
-Commit: `712fbceb76ef7b9f30f9ebb407076a9f25362dfe`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- angie
+Reviewed-by: ArtifyCZ <ArtifyCZ@users.noreply.github.com>
