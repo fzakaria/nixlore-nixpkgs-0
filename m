@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "joschi" <joschi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slint-lsp, slint-viewer: 1.17.1 -> 1.18.0
-Date: Sat, 19 Sep 2026 21:45:04 +0000
-Message-ID: <564533.merged.1789854304@nixpkgs.nixlore.dev>
-In-Reply-To: <564533@nixpkgs.nixlore.dev>
-References: <564533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omniwm: 0.6.8 -> 0.7.1
+Date: Sat, 19 Sep 2026 21:56:52 +0000
+Message-ID: <564504.c5745589743@nixpkgs.nixlore.dev>
+In-Reply-To: <564504@nixpkgs.nixlore.dev>
+References: <564504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564533
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564504#issuecomment-5745589743
+X-GitHub-Login: joschi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef90b0eb5c6574915e2bd6cc51cb4235eabc4d4c.
+@samiser Done.
