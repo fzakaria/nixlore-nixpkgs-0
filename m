@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shaperglot-cli: 1.2.1 -> 1.2.2
-Date: Sat, 19 Sep 2026 15:59:46 +0000
-Message-ID: <564973.patch.6285cebcd56a@nixpkgs.nixlore.dev>
-In-Reply-To: <564973@nixpkgs.nixlore.dev>
-References: <564973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ciphey: init at 0.12.1
+Date: Sat, 19 Sep 2026 16:03:31 +0000
+Message-ID: <564949.c5743318733@nixpkgs.nixlore.dev>
+In-Reply-To: <564949@nixpkgs.nixlore.dev>
+References: <564949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564973/commits/6285cebcd56a698553a2b774e1e80c881a9cf46b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564949#issuecomment-5743318733
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shaperglot-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sh/shaperglot-cli/package.nix b/pkgs/by-name/sh/shaperglot-cli/package.nix
-index fc1a9f10ac01..e8a876029aae 100644
---- a/pkgs/by-name/sh/shaperglot-cli/package.nix
-+++ b/pkgs/by-name/sh/shaperglot-cli/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "shaperglot-cli";
--  version = "1.2.1";
-+  version = "1.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "googlefonts";
-     repo = "shaperglot";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-g8f8Q2DvYNvm8i6S+9K/jhhUiuGw366dht0Khx3/INg=";
-+    hash = "sha256-VVxOkJ6a5UhQvSCswbgeRCLUEOzAbPhHuhJJAr1VvKA=";
-   };
- 
--  cargoHash = "sha256-ivl3Zq0HRn4yP9JKfbjSaaERjbQ3SAEWhHk6toFp8dE=";
-+  cargoHash = "sha256-WOIYg/QlWEk1StmudlPjpit/cKMkPtqLtf0BhPWQeg8=";
- 
-   cargoBuildFlags = [
-     "--package=shaperglot-cli"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564949`
+Commit: [`12450a5e78ea058345286019257cd4033d8b4c6a`](https://github.com/NixOS/nixpkgs/commit/12450a5e78ea058345286019257cd4033d8b4c6a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/12450a5e78ea058345286019257cd4033d8b4c6a..pull/564949/head))
+Merge: [`82552b68bfad8f01096e1b8be9116d3c22cd0282`](https://github.com/NixOS/nixpkgs/commit/82552b68bfad8f01096e1b8be9116d3c22cd0282)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35452633562/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ciphey
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ciphey
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- ciphey
