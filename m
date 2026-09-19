@@ -1,45 +1,41 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release=26.05] nextcloud-client: 4.0.8 -> 34.0.3
-Date: Sat, 19 Sep 2026 14:02:09 +0000
-Message-ID: <564933.c5742477394@nixpkgs.nixlore.dev>
-In-Reply-To: <564933@nixpkgs.nixlore.dev>
-References: <564933@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xla: add tests.cuda.gpuCheck for GPU-test discovery
+Date: Sat, 19 Sep 2026 14:04:41 +0000
+Message-ID: <564935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564933#issuecomment-5742477394
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564935
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## Motivation
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+GPU-test discovery in CI matches on the `gpuCheck` name:
 
-Command: `nixpkgs-review pr 564933`
-Commit: [`dacfe48a4fe76a7ad572701ee3af966a42bfb982`](https://github.com/NixOS/nixpkgs/commit/dacfe48a4fe76a7ad572701ee3af966a42bfb982) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/dacfe48a4fe76a7ad572701ee3af966a42bfb982..pull/564933/head))
-Merge: [`87b76e5a9a4a949642eb404026ef042bfada27c3`](https://github.com/NixOS/nixpkgs/commit/87b76e5a9a4a949642eb404026ef042bfada27c3)
+- The [NixOS-CUDA Hydra gpu-checks jobset](https://github.com/nixos-cuda/hydra-jobsets/blob/master/jobsets/cuda-tests.nix) walks all of nixpkgs and builds every `passthru.tests.<name>.gpuCheck` (and top-level `passthru.gpuCheck`) that does not require `rocm` — everything else is ignored.
+- `writeGpuTestPython` likewise exposes its tests as `passthru.gpuCheck`, which is how e.g. `cuda-bindings`, `triton`, and `torch` get their GPU tests picked up.
 
-Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/35446910506/attempts/1
+XLA's GPU-host suites (`tests.cuda.pjrt`, `tests.cuda.nccl`, `tests.cuda.hlo`) follow the documented `cudaSupport` testing convention (placed under `tests.cuda` with `requiredSystemFeatures = [ "cuda" ]`, per the [CUDA section of the manual](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/cuda.section.md)) but are **not named `gpuCheck`**, so no auto-discovering CI ever executes them.
 
----
-### `x86_64-linux`
+## What this does
 
-  :white_check_mark: 1 package built:
+- Adds `tests.cuda.gpuCheck`: a single derivation running all three GPU-host suites (PJRT plugin arithmetic + numerical negative, NCCL one-rank all-reduce, HLO Host/Interpreter comparison) with logs collected under its output directory. `requiredSystemFeatures = [ "cuda" ]`, so it schedules on GPU builders.
+- Exposes the composite script as `testers.cuda.gpu` for direct runs.
+- Keeps the individual `pjrt`/`nccl`/`hlo` tests unchanged for targeted runs and finer failure isolation — a `gpuCheck` failure still narrows quickly via the per-suite entries.
+- Adds an `eval.nix` assertion for the new `requiredSystemFeatures` contract and documents the naming convention in the package-local tests README.
 
-- nextcloud-client
+## Notes
 
----
-### `aarch64-linux`
+- Complements nixos-cuda/hydra-jobsets#46, which adds `xla` as a CUDA channel blocker; with this change, `xla.tests.cuda.gpuCheck` is also the natural single entry for channel-blocking the GPU suites.
+- Nothing downstream changes until the CUDA-enabled `xla` (NixOS/nixpkgs#560740) and this change propagate to the channels the NixOS-CUDA jobsets evaluate.
 
-  :white_check_mark: 1 package built:
+## Verification
 
-- nextcloud-client
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+- `nix-instantiate --eval --strict pkgs/by-name/xl/xla/tests/eval.nix --arg nixpkgs ./.` passes, including the new assertion
+- The generated composite script passes shellcheck (as it must at build time via `writeShellApplication`)
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/564935
+base-commit: 9271266be65d98ab5291bc33ce61f46df4921338
