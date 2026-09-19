@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tuxy" <tuxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.mame: 0-unstable-2026-08-20 -> 0-unstable-2026-09-04
-Date: Sat, 19 Sep 2026 01:08:31 +0000
-Message-ID: <563201.merged.1789780111@nixpkgs.nixlore.dev>
-In-Reply-To: <563201@nixpkgs.nixlore.dev>
-References: <563201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xenia-canary: 0-unstable-2026-09-03 -> 0-unstable-2026-09-14
+Date: Sat, 19 Sep 2026 01:15:47 +0000
+Message-ID: <563446.c5738171862@nixpkgs.nixlore.dev>
+In-Reply-To: <563446@nixpkgs.nixlore.dev>
+References: <563446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563201
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563446#issuecomment-5738171862
+X-GitHub-Login: tuxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6e37d92b28be38d48c51828fa88d6ca06fa2590e.
+@NixOS/nixpkgs-merge-bot merge
