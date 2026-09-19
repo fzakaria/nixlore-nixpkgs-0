@@ -1,50 +1,97 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] aurral: run unit and integration tests; add passthru.tests
-Date: Sat, 19 Sep 2026 00:51:24 +0000
-Message-ID: <564755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] aurral: run unit and integration tests
+Date: Sat, 19 Sep 2026 00:51:25 +0000
+Message-ID: <564755.patch.ec44ef931620@nixpkgs.nixlore.dev>
+In-Reply-To: <564755@nixpkgs.nixlore.dev>
+References: <564755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564755/commits/ec44ef9316205191ec2b21b5a11aa383b7abca65
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **aurral: run unit and integration tests**
-- **aurral: add nixos test as passthru.tests**
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Codex, gpt-5.6-sol medium
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564755
-base-commit: 872c024f5933e097b4183733fca10c5dea724342
+ pkgs/by-name/au/aurral/package.nix | 41 ++++++++++++++++++++++++------
+ 1 file changed, 33 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
+index 65ed1cc1e821..d471f124b484 100644
+--- a/pkgs/by-name/au/aurral/package.nix
++++ b/pkgs/by-name/au/aurral/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildNpmPackage,
+   fetchFromGitHub,
++  gitMinimal,
+   nix-update-script,
+   nodejs_26,
+   sqlite,
+@@ -33,11 +34,26 @@ buildNpmPackage (finalAttrs: {
+     ./package.json.patch
+   ];
+ 
++  # https://github.com/lklynet/aurral/pull/873
++  postPatch = ''
++    # Keep automatic ports above Fetch's highest blocked port (10080).
++    substituteInPlace .tests/helpers/backendTestHarness.js \
++      --replace-fail '4100 + Math.floor(Math.random() * 1000)' \
++      '11000 + Math.floor(Math.random() * 1000)'
++  '';
++
+   npmDepsHash = "sha256-NVz5eqDDtMBKiTDl3aX0pHBYGTcYal8lmCf8mbKu31I=";
+ 
+   nodejs = nodejs_26;
+ 
+   env.VITE_APP_VERSION = finalAttrs.version;
++  env.LD_LIBRARY_PATH = lib.makeLibraryPath [ sqlite ];
++  env.FONTCONFIG_FILE = makeFontsConf {
++    fontDirectories = [
++      noto-fonts-color-emoji
++      dejavu_fonts
++    ];
++  };
+ 
+   npmInstallFlags = [
+     "--include=optional"
+@@ -46,6 +62,22 @@ buildNpmPackage (finalAttrs: {
+ 
+   npmBuildFlags = [ "--workspace=frontend" ];
+ 
++  doCheck = true;
++
++  nativeCheckInputs = [
++    ffmpeg
++    gitMinimal
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    npm test
++    npm run test:integration
++
++    runHook postCheck
++  '';
++
+   npmPruneFlags = [
+     "--workspace=backend"
+     "--include=optional"
+@@ -69,14 +101,7 @@ buildNpmPackage (finalAttrs: {
+         yt-dlp
+       ]
+     }\''${PATH:+:}\$PATH
+-    export FONTCONFIG_FILE=${
+-      makeFontsConf {
+-        fontDirectories = [
+-          noto-fonts-color-emoji
+-          dejavu_fonts
+-        ];
+-      }
+-    }
++    export FONTCONFIG_FILE=${finalAttrs.env.FONTCONFIG_FILE}
+     export APP_VERSION=${finalAttrs.version}
+     export NODE_ENV=production
+     case "\$1" in
