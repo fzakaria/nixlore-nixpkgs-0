@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: 2026-06-22 -> 2026-08-18
-Date: Sat, 19 Sep 2026 15:27:54 +0000
-Message-ID: <563604.merged.1789831674@nixpkgs.nixlore.dev>
-In-Reply-To: <563604@nixpkgs.nixlore.dev>
-References: <563604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-{desktop,unwrapped}: 4.12.6 -> 4.12.7
+Date: Sat, 19 Sep 2026 15:40:52 +0000
+Message-ID: <563835.merged.1789832452@nixpkgs.nixlore.dev>
+In-Reply-To: <563835@nixpkgs.nixlore.dev>
+References: <563835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563604
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563835
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6ce73f6de1fd8cfae69e83d0af8a5f4a2f5dd2d.
+Merged into master as e8b49eddfc5b8d07ca8fc66d362cf4f075b77b4a.
