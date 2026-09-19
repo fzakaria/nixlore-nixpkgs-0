@@ -1,24 +1,71 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Linnea_Gr=C3=A4f?= <nea@nea.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] cinny-{desktop,unwrapped}: 4.12.6 -> 4.12.7
-Date: Sat, 19 Sep 2026 15:41:31 +0000
-Message-ID: <564970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinny-{desktop,unwrapped}: 4.12.6 -> 4.12.7
+Date: Sat, 19 Sep 2026 15:41:32 +0000
+Message-ID: <564970.patch.e7a5c4c1295a@nixpkgs.nixlore.dev>
+In-Reply-To: <564970@nixpkgs.nixlore.dev>
+References: <564970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564970/commits/e7a5c4c1295aac7e994b8bd28d49e997ce9e76e1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #563835.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit b1485db5db9396651e5b8c7f442a9fe3ded99378)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564970
-base-commit: 53001f2bf48ef2d9a8f61547179b504eebcb8318
+ pkgs/by-name/ci/cinny-desktop/package.nix   | 6 +++---
+ pkgs/by-name/ci/cinny-unwrapped/package.nix | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+index 40ce95a87313..bcc36379dcb2 100644
+--- a/pkgs/by-name/ci/cinny-desktop/package.nix
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -20,18 +20,18 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cinny-desktop";
+-  version = "4.12.6";
++  version = "4.12.7";
+ 
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny-desktop";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XNbdTRm+oJjnuWEk1AT63HRmOV4OjSK7aj874z+15pE=";
++    hash = "sha256-mGlenx9Dl4YZyg+noNVC+5PYe87Dfi0MGYBpdPjLFH0=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/src-tauri";
+ 
+-  cargoHash = "sha256-2jzsXj6iLf4TRUIgWe+VTEjBtYgnHJPBnZmlfvTlrXs=";
++  cargoHash = "sha256-14PevMGb0nI89uma0dK7JScn8xkefv2VDb/Sh1rt/qI=";
+ 
+   postPatch =
+     let
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+index f1e6010dff07..86c85ad3c06b 100644
+--- a/pkgs/by-name/ci/cinny-unwrapped/package.nix
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -7,17 +7,17 @@
+ buildNpmPackage (finalAttrs: {
+   pname = "cinny-unwrapped";
+   # Remember to update cinny-desktop when bumping this version.
+-  version = "4.12.6";
++  version = "4.12.7";
+ 
+   # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "cinnyapp";
+     repo = "cinny";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-rxW26obe+9FJmWFAZijfEqVQxH8DYSaq5/faoypmV3I=";
++    hash = "sha256-H4a7HgadpuINie5NGQcHtLHW/MHc9Cc01GO4VPPMDr4=";
+   };
+ 
+-  npmDepsHash = "sha256-zzyc04GrmEtqzVo2LPMw6l9Hb24XZF3XVBReWY79Pxc=";
++  npmDepsHash = "sha256-L4QlQE6lzNSbRWgYyVV4Xy85KfSv6jDSnkiTQrxzIaQ=";
+ 
+   # Skip rebuilding native modules since they're not needed for the web app
+   npmRebuildFlags = [
