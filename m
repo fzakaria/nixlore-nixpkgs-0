@@ -1,15 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] numba-cuda: init at 0.30.4
-Date: Fri, 18 Sep 2026 21:54:06 +0000
-Message-ID: <560567.merged.1789768446@nixpkgs.nixlore.dev>
-In-Reply-To: <560567@nixpkgs.nixlore.dev>
-References: <560567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openspec: 1.13.0 -> 1.13.1
+Date: Sat, 19 Sep 2026 01:39:33 +0000
+Message-ID: <560777.c5738325010@nixpkgs.nixlore.dev>
+In-Reply-To: <560777@nixpkgs.nixlore.dev>
+References: <560777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560567
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560777#issuecomment-5738325010
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af6b29351baf835fa63907feb1885aa5c0546c29.
+Posted to *Nixpkgs Review Requests* on matrix
