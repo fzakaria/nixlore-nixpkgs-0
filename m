@@ -1,20 +1,37 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] Add alternative init system backends and NixOS compatibility toggles for FreeBSD systems
-Date: Sat, 19 Sep 2026 13:23:05 +0000
-Message-ID: <564014.c5742228225@nixpkgs.nixlore.dev>
-In-Reply-To: <564014@nixpkgs.nixlore.dev>
-References: <564014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haproxy: fix CVE-2026-90678
+Date: Sat, 19 Sep 2026 13:38:54 +0000
+Message-ID: <563806.r5255889874@nixpkgs.nixlore.dev>
+In-Reply-To: <563806@nixpkgs.nixlore.dev>
+References: <563806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564014#issuecomment-5742228225
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563806#pullrequestreview-5255889874
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like a design discussion before more implementation. Was the direction here agreed with anyone maintaining   
-lib/services? Please open an issue or document covering the system.initSystem model and how backend translation is meant to work, also getting clarity with the maintainers of the individual subsystems involved.
+Approved.
 
-Seperate from that I'd suggest splitting the PR, 2k+ lines of non-trivial change is almost un-reviewable for the different  maintainers involved.
+Looks good.
 
-Did you correctly tag all commits per the automation/AI policy. Currently only the last 2 have `Assisted-by:`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563806 --tests`
+Commit: `3909ba48e9f863f0e9c4e004de858546bfdf1e24`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 test built:
+
+- haproxy.tests.haproxy
+
+  ✅ 1 package built:
+
+- haproxy
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
