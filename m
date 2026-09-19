@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] datamodel-code-generator: fix `mainProgram`
-Date: Sat, 19 Sep 2026 14:10:42 +0000
-Message-ID: <561943.closed.1789827042@nixpkgs.nixlore.dev>
+Date: Sat, 19 Sep 2026 14:10:44 +0000
+Message-ID: <561943.reopened.1789827044@nixpkgs.nixlore.dev>
 In-Reply-To: <561943@nixpkgs.nixlore.dev>
 References: <561943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
