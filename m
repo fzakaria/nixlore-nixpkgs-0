@@ -1,15 +1,15 @@
-From: "suorcd" <suorcd@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] angie: 1.12.1 -> 1.12.2
-Date: Sat, 19 Sep 2026 21:55:48 +0000
-Message-ID: <565051.c5745583708@nixpkgs.nixlore.dev>
-In-Reply-To: <565051@nixpkgs.nixlore.dev>
-References: <565051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ytmusicapi: 1.12.2 -> 1.12.3
+Date: Sat, 19 Sep 2026 22:05:08 +0000
+Message-ID: <565013.merged.1789855508@nixpkgs.nixlore.dev>
+In-Reply-To: <565013@nixpkgs.nixlore.dev>
+References: <565013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565051#issuecomment-5745583708
-X-GitHub-Login: suorcd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565013
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pbsds thanks for landing #564668. This backport is green and mergeable; could you take it? 26.05 also still needs #556784 (drops the stale knownVulnerabilities marker) for angie to stop being marked insecure, and the two do not conflict.
+Merged into master as 06762352dcd96b226f15f7fd6d7b983bee3bb1bf.
