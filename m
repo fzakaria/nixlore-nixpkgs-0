@@ -1,15 +1,38 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@eurofusion.eu>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] landrun: 0.1.15 -> 0.1.17
+Subject: [PATCH 3/3] mkvtoolnix: 100.0 -> 102.0
 Date: Sat, 19 Sep 2026 15:16:59 +0000
-Message-ID: <564927.merged.1789831019@nixpkgs.nixlore.dev>
-In-Reply-To: <564927@nixpkgs.nixlore.dev>
-References: <564927@nixpkgs.nixlore.dev>
+Message-ID: <564959.patch.8d4b64a98432@nixpkgs.nixlore.dev>
+In-Reply-To: <564959@nixpkgs.nixlore.dev>
+References: <564959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564927
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564959/commits/8d4b64a98432ed80562a7b1224d9189145a9156c
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b23d77d7f94a24791e242a28b83215c835393d8.
+---
+ pkgs/by-name/mk/mkvtoolnix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mk/mkvtoolnix/package.nix b/pkgs/by-name/mk/mkvtoolnix/package.nix
+index 2419af49df28..ff549c688a38 100644
+--- a/pkgs/by-name/mk/mkvtoolnix/package.nix
++++ b/pkgs/by-name/mk/mkvtoolnix/package.nix
+@@ -49,13 +49,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mkvtoolnix";
+-  version = "100.0";
++  version = "102.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "mbunkus";
+     repo = "mkvtoolnix";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-85mL3/x7SoTgOxU/YCFh58vcGzHLG3qPbbG4MD5dB9o=";
++    hash = "sha256-YsenzSOMwh+jDOgdYHQhiicdHEHIGzd3UqPyecdgJaI=";
+   };
+ 
+   passthru = {
