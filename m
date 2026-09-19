@@ -1,17 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] golds: 0.8.3 -> 0.8.4
-Date: Wed, 16 Sep 2026 12:33:50 +0000
-Message-ID: <533496.r5222676340@nixpkgs.nixlore.dev>
-In-Reply-To: <533496@nixpkgs.nixlore.dev>
-References: <533496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sunshine: 2026.516.143833 -> 2026.914.233613
+Date: Sat, 19 Sep 2026 14:16:45 +0000
+Message-ID: <533497.r5255985558@nixpkgs.nixlore.dev>
+In-Reply-To: <533497@nixpkgs.nixlore.dev>
+References: <533497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533496#pullrequestreview-5222676340
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/533497#pullrequestreview-5255985558
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>
+Reviewed-by: devusb <devusb@users.noreply.github.com>
