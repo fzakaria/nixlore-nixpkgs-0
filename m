@@ -1,48 +1,30 @@
-From: "axodentally" <axodentally@users.noreply.github.com>
+From: "Jonas Heinrich" <onny@project-insanity.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linecast: 2.3.3 -> 2.6.1
+Subject: [PATCH 2/3] nixos/nextcloud: drop 32
 Date: Sat, 19 Sep 2026 14:06:07 +0000
-Message-ID: <564751.c5742505206@nixpkgs.nixlore.dev>
-In-Reply-To: <564751@nixpkgs.nixlore.dev>
-References: <564751@nixpkgs.nixlore.dev>
+Message-ID: <564936.patch.95e9e42b9a53@nixpkgs.nixlore.dev>
+In-Reply-To: <564936@nixpkgs.nixlore.dev>
+References: <564936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564751#issuecomment-5742505206
-X-GitHub-Login: axodentally
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564936/commits/95e9e42b9a533198e6bb8abde52304fd8de6e529
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
-
-Command: `nixpkgs-review pr 564751`
-Commit: [`292f885b2c376bfb48e14cb63dba76c9db2f041c`](https://github.com/NixOS/nixpkgs/commit/292f885b2c376bfb48e14cb63dba76c9db2f041c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/292f885b2c376bfb48e14cb63dba76c9db2f041c..pull/564751/head))
-Merge: [`b9f0ab4ceee714780682a98054ee2d1e495e0785`](https://github.com/NixOS/nixpkgs/commit/b9f0ab4ceee714780682a98054ee2d1e495e0785)
-
-Logs: https://github.com/axodentally/nixpkgs-review-gha/actions/runs/35447489774/attempts/1
-
 ---
-### `x86_64-linux`
+ nixos/modules/services/web-apps/nextcloud.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-  :white_check_mark: 1 package built:
-
-- linecast
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- linecast
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- linecast
+diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+index ab087cbce682..5b24f4f71cf9 100644
+--- a/nixos/modules/services/web-apps/nextcloud.nix
++++ b/nixos/modules/services/web-apps/nextcloud.nix
+@@ -465,7 +465,6 @@ in
+       type = lib.types.package;
+       description = "Which package to use for the Nextcloud instance.";
+       relatedPackages = [
+-        "nextcloud32"
+         "nextcloud33"
+         "nextcloud34"
+       ];
