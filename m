@@ -1,15 +1,17 @@
-From: "thunze" <thunze@users.noreply.github.com>
+From: "jys1670" <jys1670@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] libsigcxx*: add explicit version suffix to attr, enable structuredAttrs and strictDeps, move to pkgs/by-name
-Date: Sat, 19 Sep 2026 17:35:04 +0000
-Message-ID: <560126.c5743967384@nixpkgs.nixlore.dev>
-In-Reply-To: <560126@nixpkgs.nixlore.dev>
-References: <560126@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.torch
+Date: Sat, 19 Sep 2026 19:56:14 +0000
+Message-ID: <560210.c5744870554@nixpkgs.nixlore.dev>
+In-Reply-To: <560210@nixpkgs.nixlore.dev>
+References: <560210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560126#issuecomment-5743967384
-X-GitHub-Login: thunze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/560210#issuecomment-5744870554
+X-GitHub-Login: jys1670
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+It’s probably worth informing @LunNova about the `torchWithRocm` failures
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python314Packages.torchWithRocm.x86_64-linux
+https://hydra.nixos.org/job/nixos/unstable/nixpkgs.python313Packages.torchWithRocm.x86_64-linux
