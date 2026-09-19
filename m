@@ -1,49 +1,56 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.project-nix-store: 0.11.0 -> 0.12.0
-Date: Sat, 19 Sep 2026 07:26:46 +0000
-Message-ID: <564808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.project-nix-store: 0.11.0 -> 0.12.0
+Date: Sat, 19 Sep 2026 07:26:47 +0000
+Message-ID: <564808.patch.41f9a37623e2@nixpkgs.nixlore.dev>
+In-Reply-To: <564808@nixpkgs.nixlore.dev>
+References: <564808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564808/commits/41f9a37623e24f4af87993a4f9f8e8f8b35bf242
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also bump the -devel version
-
-## Things done
-
-- Built on platform:
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [X] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [X] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564808
-base-commit: 68740713a1d5904edf9ba92a998a522b1b6ce080
+ .../editors/emacs/elisp-packages/nongnu-devel-generated.nix | 6 +++---
+ .../editors/emacs/elisp-packages/nongnu-generated.nix       | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
+index b35517e940d2..af8c23e6b305 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-devel-generated.nix
+@@ -4816,10 +4816,10 @@
+     elpaBuild {
+       pname = "project-nix-store";
+       ename = "project-nix-store";
+-      version = "0.11.0.0.20260912.1";
++      version = "0.12.0.0.20260918.0";
+       src = fetchurl {
+-        url = "https://elpa.nongnu.org/nongnu-devel/project-nix-store-0.11.0.0.20260912.1.tar";
+-        sha256 = "0whycb961p73b5pxxi304zsihnnlrg9r7f719l5f5507vrrjhvy1";
++        url = "https://elpa.nongnu.org/nongnu-devel/project-nix-store-0.12.0.0.20260918.0.tar";
++        sha256 = "0kink7jjq5lssxmvgk6a19rhgwmyzphbkgj7xw81hrcpzglv8apy";
+       };
+       packageRequires = [ ];
+       meta = {
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+index bda6c4f4a2f2..fbd98a3521bb 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/nongnu-generated.nix
+@@ -4838,10 +4838,10 @@
+     elpaBuild {
+       pname = "project-nix-store";
+       ename = "project-nix-store";
+-      version = "0.11.0";
++      version = "0.12.0";
+       src = fetchurl {
+-        url = "https://elpa.nongnu.org/nongnu/project-nix-store-0.11.0.tar";
+-        sha256 = "1f3xsmxfppg5z23pkl1wids359ivhsqlzs6p4s3vaaclxrwrq6kf";
++        url = "https://elpa.nongnu.org/nongnu/project-nix-store-0.12.0.tar";
++        sha256 = "0648bq6i1lysk4y3ddq4yh2qy9113cyx6jvg2a0mypw4mb96y22j";
+       };
+       packageRequires = [ ];
+       meta = {
