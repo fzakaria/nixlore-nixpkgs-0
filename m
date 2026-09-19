@@ -1,15 +1,28 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.datadrivers_nexus: 3.0.0 -> 3.0.1
-Date: Sat, 19 Sep 2026 22:50:19 +0000
-Message-ID: <564999.merged.1789858219@nixpkgs.nixlore.dev>
-In-Reply-To: <564999@nixpkgs.nixlore.dev>
-References: <564999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.reolink: fix version
+Date: Sat, 19 Sep 2026 22:51:16 +0000
+Message-ID: <565035.c5745919640@nixpkgs.nixlore.dev>
+In-Reply-To: <565035@nixpkgs.nixlore.dev>
+References: <565035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564999
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565035#issuecomment-5745919640
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b12b87e0ee9970bde3ae1bb2c523f11b8cd2517.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565035`
+Commit: `c2c46c85e7f93d4b23b8ee91f42e292bcc4d8c83`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.reolink
+- python314Packages.reolink
