@@ -1,42 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickjs-ng: 0.16.2 -> 0.17.0
-Date: Sat, 19 Sep 2026 15:00:22 +0000
-Message-ID: <564802.c5742873335@nixpkgs.nixlore.dev>
-In-Reply-To: <564802@nixpkgs.nixlore.dev>
-References: <564802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 4.5.2 -> 4.6.0
+Date: Sat, 19 Sep 2026 15:01:10 +0000
+Message-ID: <564818.c5742878522@nixpkgs.nixlore.dev>
+In-Reply-To: <564818@nixpkgs.nixlore.dev>
+References: <564818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564802#issuecomment-5742873335
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564818#issuecomment-5742878522
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@erichelgeson wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: erichelgeson is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: erichelgeson is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 564802`
-Commit: [`d45e22ebc07db625387efcbc887e4ae0c571c6e4`](https://github.com/NixOS/nixpkgs/commit/d45e22ebc07db625387efcbc887e4ae0c571c6e4) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d45e22ebc07db625387efcbc887e4ae0c571c6e4..pull/564802/head))
-Merge: [`56d30c1c5cc335a37028a36255f4921d13264eba`](https://github.com/NixOS/nixpkgs/commit/56d30c1c5cc335a37028a36255f4921d13264eba)
-
-Triggered by @sikmir (688044)
-Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/35450260701/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- quickjs-ng
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- quickjs-ng
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- quickjs-ng
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
