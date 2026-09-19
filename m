@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asphyxia: init at 0.10.0
-Date: Sat, 19 Sep 2026 07:57:49 +0000
-Message-ID: <564816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asphyxia: init at 0.10.0
+Date: Sat, 19 Sep 2026 07:57:50 +0000
+Message-ID: <564816.patch.f8e69c3114c6@nixpkgs.nixlore.dev>
+In-Reply-To: <564816@nixpkgs.nixlore.dev>
+References: <564816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564816/commits/f8e69c3114c6944135c32b0c9e19d05de8cb85cd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,59 @@ Content-Transfer-Encoding: 8bit
 Parallel network scanner
 
 https://github.com/jtprogru/asphyxia
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564816
-base-commit: b55c62a1926049d49d392cdc035259e70de7afdc
+ pkgs/by-name/as/asphyxia/package.nix | 45 ++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 pkgs/by-name/as/asphyxia/package.nix
+
+diff --git a/pkgs/by-name/as/asphyxia/package.nix b/pkgs/by-name/as/asphyxia/package.nix
+new file mode 100644
+index 000000000000..65615fbd3e1c
+--- /dev/null
++++ b/pkgs/by-name/as/asphyxia/package.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  fetchFromGitHub,
++  libpcap,
++  nix-update-script,
++  pkg-config,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "asphyxia";
++  version = "0.10.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "jtprogru";
++    repo = "asphyxia";
++    tag = finalAttrs.version;
++    hash = "sha256-XjpGhdHYzTCFtQ2W9KD8VY7RSvQPPgbxJD80GIAaKFM=";
++  };
++
++  cargoHash = "sha256-lOH8mrZiauXoI7jYFHQ/klo9enS0aOixk5b6InUED2o=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ libpcap ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = {
++    description = "Parallel network scanner";
++    homepage = "https://github.com/jtprogru/asphyxia";
++    changelog = "https://github.com/jtprogru/asphyxia/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "asphyxia";
++  };
++})
