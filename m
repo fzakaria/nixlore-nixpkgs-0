@@ -1,27 +1,25 @@
-From: "FraGag" <FraGag@users.noreply.github.com>
+From: "ekhh" <ekhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] karakeep: Show the server version in the web UI
-Date: Sat, 19 Sep 2026 20:37:27 +0000
-Message-ID: <565043.c5745124164@nixpkgs.nixlore.dev>
-In-Reply-To: <565043@nixpkgs.nixlore.dev>
-References: <565043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad: fix auto_connect failures
+Date: Sat, 19 Sep 2026 20:39:43 +0000
+Message-ID: <564824.rc4054640954@nixpkgs.nixlore.dev>
+In-Reply-To: <564824.rc4052935865@nixpkgs.nixlore.dev>
+References: <564824@nixpkgs.nixlore.dev> <564824.rc4052935865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565043#issuecomment-5745124164
-X-GitHub-Login: FraGag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564824#discussion_r4054640954
+X-GitHub-Login: ekhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/mu/mullvad/package.nix b/pkgs/by-name/mu/mullvad/package.nix
+> @@ -83,7 +95,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      darwin.libpcap
+>    ];
+>  
+> +  env.MULLVAD_RESOURCE_DIR = relaysList.directory;
+>    postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+> +    mkdir -p ${relaysList.directory}
+> +    cp ${relaysList.file} ${relaysList.directory}/relays.json
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review rev HEAD -r .`
-Commit: `46ef36cca8d34fa8d198b557c128e2b67ad5f4ca`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- karakeep
+I moved it.
