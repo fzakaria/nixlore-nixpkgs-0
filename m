@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.optuna-dashboard: 0.20.0 -> 0.21.0
-Date: Sat, 19 Sep 2026 17:03:34 +0000
-Message-ID: <561858.merged.1789837414@nixpkgs.nixlore.dev>
-In-Reply-To: <561858@nixpkgs.nixlore.dev>
-References: <561858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liteparse: 2.14.2 -> 2.14.4
+Date: Sat, 19 Sep 2026 20:59:20 +0000
+Message-ID: <561880.c5745261040@nixpkgs.nixlore.dev>
+In-Reply-To: <561880@nixpkgs.nixlore.dev>
+References: <561880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561858
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561880#issuecomment-5745261040
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8735a17396aa1436267425bfe698a53ef787ad14.
+@NixOS/nixpkgs-merge-bot merge
