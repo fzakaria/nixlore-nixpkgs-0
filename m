@@ -1,36 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] padthv1: 1.4.3 -> 1.5.0
-Date: Sat, 19 Sep 2026 07:43:02 +0000
-Message-ID: <564809.patch.6e88288a4c9a@nixpkgs.nixlore.dev>
-In-Reply-To: <564809@nixpkgs.nixlore.dev>
-References: <564809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] talosctl: Add withQemu parameter
+Date: Sat, 19 Sep 2026 07:43:14 +0000
+Message-ID: <564654.c5740276870@nixpkgs.nixlore.dev>
+In-Reply-To: <564654@nixpkgs.nixlore.dev>
+References: <564654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564809/commits/6e88288a4c9ac18d5a347506bfddf1cf5ef51b49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564654#issuecomment-5740276870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/padthv1/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@johanot wants to merge this PR.
 
-diff --git a/pkgs/by-name/pa/padthv1/package.nix b/pkgs/by-name/pa/padthv1/package.nix
-index f427ac93ef42..17d1b974e710 100644
---- a/pkgs/by-name/pa/padthv1/package.nix
-+++ b/pkgs/by-name/pa/padthv1/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "padthv1";
--  version = "1.4.3";
-+  version = "1.5.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/padthv1/padthv1-${finalAttrs.version}.tar.gz";
--    hash = "sha256-LtQ3TSnyJdi4Cb3C3jBLLd+BuK5XXMNEHZj7Cu9/3qw=";
-+    hash = "sha256-23qiYiLQNWzzE0XKP/2uvlZbPtN1yV7x7q5O2ibYl2o=";
-   };
- 
-   nativeBuildInputs = [
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: johanot is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: johanot is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
