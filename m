@@ -1,121 +1,82 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] typedb: init at 3.13.0
-Date: Sat, 19 Sep 2026 23:13:06 +0000
-Message-ID: <565068.patch.5effda1803e1@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] typedb-console: init at 3.13.0
+Date: Sat, 19 Sep 2026 23:13:07 +0000
+Message-ID: <565068.patch.5ea0bafb2f4d@nixpkgs.nixlore.dev>
 In-Reply-To: <565068@nixpkgs.nixlore.dev>
 References: <565068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565068/commits/5effda1803e1ac4b6c94f9ede48e3524d8a692dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565068/commits/5ea0bafb2f4d819e2b623f88eb9db4773fcf58aa
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Source-built server via rustPlatform.buildRustPackage (installed as
-typedb-server, version from the VERSION file). Hermetic unit gates
-(--lib --bins); integration suites stay with upstream CI. Version
-smoke test included.
+Command-line client for TypeDB. Ships the Console binary only; loader
+and typeql-check stay out of scope. Carries a one-line Cargo.lock
+refresh (driver 3.12.0 -> 3.12.3, matching the manifests) until a
+release tag ships a current lock.
 ---
- maintainers/maintainer-list.nix |  6 +++
- pkgs/by-name/typedb/package.nix | 78 +++++++++++++++++++++++++++++++++
- 2 files changed, 84 insertions(+)
- create mode 100644 pkgs/by-name/typedb/package.nix
+ pkgs/by-name/typedb-console/package.nix | 57 +++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/typedb-console/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 45b211cbc521..e1b5c741af87 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4205,6 +4205,12 @@
-     githubId = 5555066;
-     name = "Andrew Cann";
-   };
-+  caniko = {
-+    email = "gpg@rotas.mozmail.com";
-+    github = "caniko";
-+    githubId = 29519599;
-+    name = "Can H. Tartanoglu";
-+  };
-   cap = {
-     name = "cap";
-     email = "nixos_xasenw9@digitalpostkasten.de";
-diff --git a/pkgs/by-name/typedb/package.nix b/pkgs/by-name/typedb/package.nix
+diff --git a/pkgs/by-name/typedb-console/package.nix b/pkgs/by-name/typedb-console/package.nix
 new file mode 100644
-index 000000000000..d282acc32071
+index 000000000000..19875dc64f87
 --- /dev/null
-+++ b/pkgs/by-name/typedb/package.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/by-name/typedb-console/package.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  protobuf,
-+  lz4,
-+  zlib,
-+  zstd,
-+  bzip2,
-+  snappy,
++  fetchgit,
 +  testers,
 +}:
 +rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "typedb";
++  pname = "typedb-console";
 +  version = "3.13.0";
 +
-+  src = fetchFromGitHub {
-+    owner = "typedb";
-+    repo = "typedb";
-+    tag = finalAttrs.version;
-+    hash = "sha256-wlu6WPLWfMvuk4cNTBNv7ugtlK3sU5r2DXuEHcaCk9o=";
++  # fetchgit (not fetchFromGitHub): the repo's .gitattributes forces CRLF
++  # line endings on *.bat in GitHub-generated tarballs, which would change
++  # the nar hash depending on archive generation. A pinned-rev clone is
++  # byte-stable.
++  src = fetchgit {
++    url = "https://github.com/typedb/typedb-tools.git";
++    rev = "27547be8e39021dffd84c393185f4efcd049074c";
++    hash = "sha256-WOp5yKCK2hayW6NPKdJNLx+o+IiBBKAkR94AGdDbTCk=";
 +  };
 +
-+  cargoHash = "sha256-/sSNWMagtomilssh7aSRQtlqOWwyF89FVtDpY5D4T5A=";
++  cargoHash = "sha256-G0+g5NJ6SJo3N5rsTVu7KQfCDQoz9NfENN4jeWH2MJI=";
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    # tonic-build (server/service/admin/proto) needs protoc at build time.
-+    protobuf
-+  ];
++  # Upstream console-3.13.0 tag ships a Cargo.lock pinning typedb-driver
++  # 3.12.0 while the manifests require 3.12.3, so --locked resolution fails
++  # on the pristine tag. This is the same one-line refresh as upstream PR
++  # <typedb-tools lock refresh>; drop it once a release tag carries a
++  # current lock.
++  postPatch = ''
++    substituteInPlace Cargo.lock \
++      --replace-fail 'git+https://github.com/typedb/typedb-driver?tag=3.12.0#39db6731ba004c8c959cdb3b69a0f05a10793235' \
++      'git+https://github.com/typedb/typedb-driver?tag=3.12.3#f487d961884010ff305d4395c41e80fa620251c6'
++  '';
 +
-+  buildInputs = [
-+    # RocksDB (storage) C++ compression dependencies. The `bindgen-runtime`
-+    # feature uses pre-generated bindings, so no libclang is required.
-+    lz4
-+    zlib
-+    zstd
-+    bzip2
-+    snappy
-+  ];
-+
-+  PROTOC = "${protobuf}/bin/protoc";
-+
-+  # Unit suites only: lib/bins are hermetic, while the process-spawning
-+  # integration suites (assembly, behaviour, crash recovery) need excluded
-+  # infrastructure. Narrowed with evidence from remote builds.
-+  doCheck = true;
-+  checkFlags = [
-+    "--locked"
-+    "--lib"
-+    "--bins"
-+  ];
-+
++  # This package ships the Console only (the task's "client"): the sibling
++  # loader and typeql-check binaries stay in their own future packages.
 +  postInstall = ''
-+    mv $out/bin/typedb_server_bin $out/bin/typedb-server
-+    mkdir -p $out/share/typedb
-+    cp $src/server/config.yml $out/share/typedb/config.yml.example
++    rm -f $out/bin/typedb-loader $out/bin/typeql-check
 +  '';
 +
 +  passthru.tests.version = testers.testVersion {
 +    package = finalAttrs.finalPackage;
-+    command = "typedb-server --version";
++    command = "typedb-console --version";
 +    version = finalAttrs.version;
 +  };
 +
 +  meta = {
-+    description = "Strongly-typed database with a rich and logical type system";
++    description = "Command-line client (Console) for TypeDB";
 +    homepage = "https://typedb.com";
 +    license = lib.licenses.mpl20;
-+    mainProgram = "typedb-server";
++    mainProgram = "typedb-console";
 +    maintainers = with lib.maintainers; [ caniko ];
 +    platforms = [
 +      "x86_64-linux"
