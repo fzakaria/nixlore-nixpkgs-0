@@ -1,72 +1,46 @@
-From: "Nico Felbinger" <nico@felbinger.eu>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netboxPlugins.netbox-sqids: init at 0.2.0
-Date: Sat, 19 Sep 2026 13:18:55 +0000
-Message-ID: <564917.patch.12e424e1f60f@nixpkgs.nixlore.dev>
-In-Reply-To: <564917@nixpkgs.nixlore.dev>
-References: <564917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-switch-cli: 5.0.1 -> 5.10.5
+Date: Sat, 19 Sep 2026 13:20:48 +0000
+Message-ID: <564797.c5742213181@nixpkgs.nixlore.dev>
+In-Reply-To: <564797@nixpkgs.nixlore.dev>
+References: <564797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564917/commits/12e424e1f60fa60174b07796a2928633d3ebe745
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564797#issuecomment-5742213181
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../netbox/plugins/netbox-sqids/package.nix   | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/ne/netbox/plugins/netbox-sqids/package.nix
+This is now ready:
 
-diff --git a/pkgs/by-name/ne/netbox/plugins/netbox-sqids/package.nix b/pkgs/by-name/ne/netbox/plugins/netbox-sqids/package.nix
-new file mode 100644
-index 000000000000..55c43c9fdd7f
---- /dev/null
-+++ b/pkgs/by-name/ne/netbox/plugins/netbox-sqids/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  sqids,
-+  netbox,
-+  python,
-+}:
-+buildPythonPackage (finalAttrs: {
-+  pname = "netbox-sqids";
-+  version = "0.2.0";
-+  pyproject = true;
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "jsenecal";
-+    repo = "netbox-sqids";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-B9BUjaKUqORlITbjiDYFetCaSx8lL0ECRU9yuPkoA0k=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ sqids ];
-+
-+  nativeCheckInputs = [ netbox ];
-+
-+  preFixup = ''
-+    export PYTHONPATH=${netbox}/opt/netbox/netbox:$PYTHONPATH
-+  '';
-+
-+  dontUsePythonImportsCheck = python.pythonVersion != netbox.python.pythonVersion;
-+
-+  pythonImportsCheck = [ "netbox_sqids" ];
-+
-+  passthru.pluginName = "netbox_sqids";
-+
-+  meta = {
-+    description = "NetBox plugin for short, URL-safe, globally unique identifiers";
-+    homepage = "https://github.com/jsenecal/netbox-sqids";
-+    changelog = "https://github.com/jsenecal/netbox-sqids/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ felbinger ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
+## :white_check_mark: `nixpkgs-review` result for [#564797](https://github.com/NixOS/nixpkgs/pull/564797)
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 564797`
+Commit: [`86b1a31275168daf8325415d5c107feb00164517`](https://github.com/NixOS/nixpkgs/commit/86b1a31275168daf8325415d5c107feb00164517) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/86b1a31275168daf8325415d5c107feb00164517..pull/564797/head))
+Merge: [`8f94fd590de4fe5b8fbe9b7e7d4679f4217d53f0`](https://github.com/NixOS/nixpkgs/commit/8f94fd590de4fe5b8fbe9b7e7d4679f4217d53f0)
+
+Logs: https://github.com/bryango/nixpkgs-review-gha/actions/runs/35426916324/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cc-switch-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cc-switch-cli
+
+---
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- cc-switch-cli
