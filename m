@@ -1,15 +1,15 @@
-From: "Gernomaly" <Gernomaly@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] schildi-revenge: update deps.json
-Date: Sat, 19 Sep 2026 14:17:20 +0000
-Message-ID: <559954.closed.1789827440@nixpkgs.nixlore.dev>
-In-Reply-To: <559954@nixpkgs.nixlore.dev>
-References: <559954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rox-filer: drop
+Date: Sat, 19 Sep 2026 18:37:17 +0000
+Message-ID: <560005.merged.1789843037@nixpkgs.nixlore.dev>
+In-Reply-To: <560005@nixpkgs.nixlore.dev>
+References: <560005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559954
-X-GitHub-Login: Gernomaly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560005
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a565d99a59a6efd72efbe8984d15a0305d0d8539.
