@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tantivy: 0.26.0 -> 0.26.2
-Date: Sat, 19 Sep 2026 21:30:30 +0000
-Message-ID: <564969.r5257780137@nixpkgs.nixlore.dev>
-In-Reply-To: <564969@nixpkgs.nixlore.dev>
-References: <564969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] b612: update meta.homepage link
+Date: Sat, 19 Sep 2026 21:31:10 +0000
+Message-ID: <565049.r5257784661@nixpkgs.nixlore.dev>
+In-Reply-To: <565049@nixpkgs.nixlore.dev>
+References: <565049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564969#pullrequestreview-5257780137
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565049#pullrequestreview-5257784661
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
