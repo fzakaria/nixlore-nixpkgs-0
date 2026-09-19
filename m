@@ -1,17 +1,15 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildstream-plugins: Use `finalAttrs` pattern, fix `meta.changelog`
-Date: Thu, 17 Sep 2026 18:06:04 +0000
-Message-ID: <510073.r5239609189@nixpkgs.nixlore.dev>
-In-Reply-To: <510073@nixpkgs.nixlore.dev>
-References: <510073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] honk: drop
+Date: Sat, 19 Sep 2026 09:20:32 +0000
+Message-ID: <510538.c5740729225@nixpkgs.nixlore.dev>
+In-Reply-To: <510538@nixpkgs.nixlore.dev>
+References: <510538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510073#pullrequestreview-5239609189
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/510538#issuecomment-5740729225
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Skyb0rg007 <Skyb0rg007@users.noreply.github.com>
+Planning to merge this by the end of tomorrow. Please address your feedback before.
