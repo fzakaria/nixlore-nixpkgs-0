@@ -1,19 +1,24 @@
-From: "ashuttl" <ashuttl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linecast: 2.3.3 -> 2.6.1
-Date: Sat, 19 Sep 2026 01:23:33 +0000
-Message-ID: <564751.r5253977675@nixpkgs.nixlore.dev>
-In-Reply-To: <564751@nixpkgs.nixlore.dev>
-References: <564751@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] gpauth: fix runtime TLS support
+Date: Sat, 19 Sep 2026 01:44:10 +0000
+Message-ID: <564760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564751#pullrequestreview-5253977675
-X-GitHub-Login: ashuttl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564760
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #564159.
 
-Thanks for bumping this!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: ashuttl <ashuttl@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564760
+base-commit: 7bd422bd83279d5f47c0b1f7d888e150c299b78b
