@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gomuks: 26.08 -> 26.09
-Date: Sat, 19 Sep 2026 13:44:36 +0000
-Message-ID: <564683.merged.1789825476@nixpkgs.nixlore.dev>
-In-Reply-To: <564683@nixpkgs.nixlore.dev>
-References: <564683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnadd: restrict to linux platform
+Date: Sat, 19 Sep 2026 13:47:30 +0000
+Message-ID: <564590.merged.1789825650@nixpkgs.nixlore.dev>
+In-Reply-To: <564590@nixpkgs.nixlore.dev>
+References: <564590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564683
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564590
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 339f8e5622690a103973207fc865df6bd95d858f.
+Merged into master as cc00699a7857ee5bb1f4622a0361e9a6bbf4ae05.
