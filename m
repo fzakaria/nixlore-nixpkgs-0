@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "FraGag" <FraGag@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [26.05] linuxPackages_7_2.nct6687d: backport Linux 7.2 strncpy() fix
-Date: Sat, 19 Sep 2026 20:37:16 +0000
-Message-ID: <565042.c5745123095@nixpkgs.nixlore.dev>
-In-Reply-To: <565042@nixpkgs.nixlore.dev>
-References: <565042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] karakeep: Show the server version in the web UI
+Date: Sat, 19 Sep 2026 20:37:27 +0000
+Message-ID: <565043.c5745124164@nixpkgs.nixlore.dev>
+In-Reply-To: <565043@nixpkgs.nixlore.dev>
+References: <565043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565042#issuecomment-5745123095
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565043#issuecomment-5745124164
+X-GitHub-Login: FraGag
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works on my machine.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review rev HEAD -r .`
+Commit: `46ef36cca8d34fa8d198b557c128e2b67ad5f4ca`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- karakeep
