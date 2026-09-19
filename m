@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.mypy-boto3-ec2: 1.43.97 -> 1.43.98
-Date: Sat, 19 Sep 2026 08:37:03 +0000
-Message-ID: <564833.patch.006f7a392b2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.mypy-boto3-glue: 1.43.94 -> 1.43.98
+Date: Sat, 19 Sep 2026 08:37:04 +0000
+Message-ID: <564833.patch.e4fc9294ddbc@nixpkgs.nixlore.dev>
 In-Reply-To: <564833@nixpkgs.nixlore.dev>
 References: <564833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564833/commits/006f7a392b2eeb8732e44249c262f3814a71ba46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564833/commits/e4fc9294ddbcdb7ddcf322237dd58b6f2c9b1aeb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 92ed885075f8..b14aad3a505d 100644
+index b14aad3a505d..6deb7b03b2cb 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -443,8 +443,8 @@ in
-       "sha256-dXNkOcMonYrBh4yzeubd+v3mW42s9XpmpfvgbtgoJgY=";
+@@ -571,8 +571,8 @@ in
+       "sha256-vMz4YKm78XMavlPUNiSVAYmAbyUBrJhUXbFrhxIvUJA=";
  
-   mypy-boto3-ec2 =
--    buildMypyBoto3Package "ec2" "1.43.97"
--      "sha256-8Z38sXkFUQRi8l2SxUvMh+mHSa0Eh6mYT6KgSdTyWGs=";
-+    buildMypyBoto3Package "ec2" "1.43.98"
-+      "sha256-NmDnuX37V2soiOmcAblB0bM9+dl180Zf/DMIbT0Nvaw=";
- 
-   mypy-boto3-ec2-instance-connect =
-     buildMypyBoto3Package "ec2-instance-connect" "1.43.0"
+   mypy-boto3-glue =
+-    buildMypyBoto3Package "glue" "1.43.94"
+-      "sha256-sqiuAhdQg1wAwNjrMXz6KgOWNZQ5OLQ80J73omFgLaM=";
++    buildMypyBoto3Package "glue" "1.43.98"
++      "sha256-NCo2cg1tdT9wrRkpQR6NwY4K8Vo1a6HYf6BEQ9yszmM=";
+   mypy-boto3-grafana =
+     buildMypyBoto3Package "grafana" "1.43.11"
+       "sha256-XJOSLyL1+uEweZ9zER7IhH3DFLaLtpJKvuRIn8Ri+P4=";
