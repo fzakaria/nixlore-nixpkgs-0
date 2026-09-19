@@ -1,12 +1,12 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/56] {qemu,vz}-vm: share store registration info
-Date: Sat, 19 Sep 2026 18:28:21 +0000
-Message-ID: <565007.patch.32d95359f0a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/56] vz-vm: factor guest filesystem layout
+Date: Sat, 19 Sep 2026 18:28:22 +0000
+Message-ID: <565007.patch.7b9d19f734d6@nixpkgs.nixlore.dev>
 In-Reply-To: <565007@nixpkgs.nixlore.dev>
 References: <565007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565007/commits/32d95359f0a224eaf2f52533f28fc70608224c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565007/commits/7b9d19f734d69bd38ed62fcd8fa099195e23c648
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,69 +14,91 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Codex, gpt-5.6-sol medium
 ---
- nixos/lib/store-registration-info.nix    | 12 ++++++++++++
- nixos/modules/virtualisation/qemu-vm.nix | 10 ++++++++--
- nixos/modules/virtualisation/vz-vm.nix   | 10 ++++++++--
- 3 files changed, 28 insertions(+), 4 deletions(-)
- create mode 100644 nixos/lib/store-registration-info.nix
+ .../virtualisation/vz-vm-file-systems.nix     | 34 +++++++++++++++++++
+ nixos/modules/virtualisation/vz-vm.nix        | 32 +++--------------
+ 2 files changed, 39 insertions(+), 27 deletions(-)
+ create mode 100644 nixos/modules/virtualisation/vz-vm-file-systems.nix
 
-diff --git a/nixos/lib/store-registration-info.nix b/nixos/lib/store-registration-info.nix
+diff --git a/nixos/modules/virtualisation/vz-vm-file-systems.nix b/nixos/modules/virtualisation/vz-vm-file-systems.nix
 new file mode 100644
-index 000000000000..33655062def7
+index 000000000000..22811162e745
 --- /dev/null
-+++ b/nixos/lib/store-registration-info.nix
-@@ -0,0 +1,12 @@
++++ b/nixos/modules/virtualisation/vz-vm-file-systems.nix
+@@ -0,0 +1,34 @@
 +{
-+  hostPkgs,
-+  rootPaths,
++  diskImage,
++  lib,
++  sharedDirectories,
++  writableStoreUseTmpfs,
 +}:
 +
-+let
-+  regInfo = hostPkgs.closureInfo { inherit rootPaths; };
-+in
 +{
-+  inherit regInfo;
-+  regInfoPath = "/nix/.ro-store/${baseNameOf regInfo}/registration";
++  "/" = lib.mkVMOverride {
++    device = "tmpfs";
++    fsType = "tmpfs";
++    neededForBoot = true;
++    options = [ "mode=0755" ];
++  };
 +}
-diff --git a/nixos/modules/virtualisation/qemu-vm.nix b/nixos/modules/virtualisation/qemu-vm.nix
-index c944f189d511..629fe868cecd 100644
---- a/nixos/modules/virtualisation/qemu-vm.nix
-+++ b/nixos/modules/virtualisation/qemu-vm.nix
-@@ -350,8 +350,14 @@ let
-         "$@"
-   '';
- 
--  regInfo = hostPkgs.closureInfo { rootPaths = config.virtualisation.additionalPaths; };
--  regInfoPath = "/nix/.ro-store/${baseNameOf regInfo}/registration";
-+  inherit
-+    (import ../../lib/store-registration-info.nix {
-+      inherit hostPkgs;
-+      rootPaths = config.virtualisation.additionalPaths;
-+    })
-+    regInfo
-+    regInfoPath
-+    ;
-   regInfoParam = optionalString (
-     cfg.useNixStoreImage || cfg.mountHostNixStore
-   ) " regInfo=${regInfoPath}";
++// lib.optionalAttrs (!writableStoreUseTmpfs && diskImage != null) {
++  # Second disk, hence /dev/vdb: store image is always first. Mount all of
++  # /nix so the Nix database persists together with the writable store.
++  "/nix" = lib.mkVMOverride {
++    device = "/dev/vdb";
++    fsType = "ext4";
++    autoFormat = true;
++    neededForBoot = true;
++  };
++}
++// lib.mapAttrs' (
++  _: share:
++  lib.nameValuePair share.target (
++    lib.mkVMOverride {
++      device = share.tag;
++      fsType = "virtiofs";
++    }
++  )
++) sharedDirectories
 diff --git a/nixos/modules/virtualisation/vz-vm.nix b/nixos/modules/virtualisation/vz-vm.nix
-index d05d016bf256..c993e4a267ff 100644
+index c993e4a267ff..c6fdc6e3a697 100644
 --- a/nixos/modules/virtualisation/vz-vm.nix
 +++ b/nixos/modules/virtualisation/vz-vm.nix
-@@ -13,8 +13,14 @@ let
+@@ -253,33 +253,11 @@ in
+       ];
  
-   hostPkgs = cfg.host.pkgs;
+       # Override per entry and not as a whole: see note in vm-base.nix.
+-      fileSystems = {
+-        "/" = lib.mkVMOverride {
+-          device = "tmpfs";
+-          fsType = "tmpfs";
+-          neededForBoot = true;
+-          options = [ "mode=0755" ];
+-        };
+-      }
+-      // lib.optionalAttrs (!cfg.writableStoreUseTmpfs && vzCfg.diskImage != null) {
+-        # Second disk, hence /dev/vdb: store image is always first. Mount all of
+-        # /nix so the Nix database persists together with the writable store.
+-        "/nix" = lib.mkVMOverride {
+-          device = "/dev/vdb";
+-          fsType = "ext4";
+-          autoFormat = true;
+-          neededForBoot = true;
+-        };
+-      }
+-      // lib.mapAttrs' (
+-        _: share:
+-        lib.nameValuePair share.target (
+-          lib.mkVMOverride {
+-            device = share.tag;
+-            fsType = "virtiofs";
+-          }
+-        )
+-      ) cfg.sharedDirectories;
++      fileSystems = import ./vz-vm-file-systems.nix {
++        inherit lib;
++        inherit (cfg) sharedDirectories writableStoreUseTmpfs;
++        diskImage = vzCfg.diskImage;
++      };
  
--  regInfo = hostPkgs.closureInfo { rootPaths = cfg.additionalPaths; };
--  regInfoPath = "/nix/.ro-store/${baseNameOf regInfo}/registration";
-+  inherit
-+    (import ../../lib/store-registration-info.nix {
-+      inherit hostPkgs;
-+      rootPaths = cfg.additionalPaths;
-+    })
-+    regInfo
-+    regInfoPath
-+    ;
- 
-   # Host-built erofs store image, named by closure hash so only a changed guest rebuilds it.
-   # A derivation is not an option: it would need the Linux builder this VM provides.
+       # DHCP and DNS come from host NAT
+       networking.useDHCP = lib.mkDefault true;
