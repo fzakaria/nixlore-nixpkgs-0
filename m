@@ -1,97 +1,78 @@
 From: "Sayuri Nekomiya" <contactme@awsl.rip>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] evil-winrm: fix startup with Ruby 3.4
-Date: Sat, 19 Sep 2026 06:35:35 +0000
-Message-ID: <564799.patch.502be539f374@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] evil-winrm-py: fix pypsrp transport compatibility
+Date: Sat, 19 Sep 2026 06:35:36 +0000
+Message-ID: <564799.patch.c9ac205bbdc6@nixpkgs.nixlore.dev>
 In-Reply-To: <564799@nixpkgs.nixlore.dev>
 References: <564799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564799/commits/502be539f3747201920c059be1bdd8c38eb28c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564799/commits/c9ac205bbdc65238ad0e74a3a4d0e7dc8d29f1d0
 X-GitHub-Login: YuriNek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ruby 3.4 no longer includes csv as a default gem, but winrm-fs requires it. Add csv to the bundle and add a version test to catch startup regressions.
+Preserve the upstream pypsrp 0.8.1 constraint by adding and selecting a legacy version option. Version 0.9.1 passes arguments unsupported by the custom WSMan transport, causing connection setup to fail. Restrict dependency relaxation to prompt_toolkit and tqdm.
 
 Assisted-by: OpenCode (OpenAI gpt-6-astra)
 ---
- pkgs/by-name/ev/evil-winrm/Gemfile      |  1 +
- pkgs/by-name/ev/evil-winrm/Gemfile.lock |  2 ++
- pkgs/by-name/ev/evil-winrm/gemset.nix   | 10 ++++++++++
- pkgs/by-name/ev/evil-winrm/package.nix  |  5 +++++
- 4 files changed, 18 insertions(+)
+ pkgs/by-name/ev/evil-winrm-py/package.nix          |  7 +++++--
+ pkgs/development/python-modules/pypsrp/default.nix | 10 ++++++++--
+ 2 files changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ev/evil-winrm/Gemfile b/pkgs/by-name/ev/evil-winrm/Gemfile
-index ebdf6f575a05..908e9cf75fbc 100644
---- a/pkgs/by-name/ev/evil-winrm/Gemfile
-+++ b/pkgs/by-name/ev/evil-winrm/Gemfile
-@@ -5,3 +5,4 @@ gem 'winrm-fs'
- gem 'stringio'
- gem 'logger'
- gem 'fileutils'
-+gem 'csv'
-diff --git a/pkgs/by-name/ev/evil-winrm/Gemfile.lock b/pkgs/by-name/ev/evil-winrm/Gemfile.lock
-index 0c88daea6d14..d466acfa6faa 100644
---- a/pkgs/by-name/ev/evil-winrm/Gemfile.lock
-+++ b/pkgs/by-name/ev/evil-winrm/Gemfile.lock
-@@ -4,6 +4,7 @@ GEM
-     base64 (0.3.0)
-     bigdecimal (3.3.1)
-     builder (3.3.0)
-+    csv (3.3.2)
-     erubi (1.13.1)
-     ffi (1.17.2)
-     fileutils (1.7.3)
-@@ -48,6 +49,7 @@ PLATFORMS
-   ruby
- 
- DEPENDENCIES
-+  csv
-   fileutils
-   logger
-   stringio
-diff --git a/pkgs/by-name/ev/evil-winrm/gemset.nix b/pkgs/by-name/ev/evil-winrm/gemset.nix
-index 54c38cb871a5..ed4910fd629a 100644
---- a/pkgs/by-name/ev/evil-winrm/gemset.nix
-+++ b/pkgs/by-name/ev/evil-winrm/gemset.nix
-@@ -29,6 +29,16 @@
-     };
-     version = "3.3.0";
+diff --git a/pkgs/by-name/ev/evil-winrm-py/package.nix b/pkgs/by-name/ev/evil-winrm-py/package.nix
+index 4eb8e297b66d..11dc75e9413a 100644
+--- a/pkgs/by-name/ev/evil-winrm-py/package.nix
++++ b/pkgs/by-name/ev/evil-winrm-py/package.nix
+@@ -20,7 +20,10 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     hash = "sha256-xB+JLeh5MUWHd9wWLEVFLkN4QxyRaaa1p6442hsshXc=";
    };
-+  csv = {
-+    groups = [ "default" ];
-+    platforms = [ ];
-+    source = {
-+      remotes = [ "https://rubygems.org" ];
-+      sha256 = "0kmx36jjh2sahd989vcvw74lrlv07dqc3rnxchc5sj2ywqsw3w3g";
-+      type = "gem";
-+    };
-+    version = "3.3.2";
-+  };
-   erubi = {
-     groups = [ "default" ];
-     platforms = [ ];
-diff --git a/pkgs/by-name/ev/evil-winrm/package.nix b/pkgs/by-name/ev/evil-winrm/package.nix
-index d1e8cb0de4dd..b9c841d3f8ac 100644
---- a/pkgs/by-name/ev/evil-winrm/package.nix
-+++ b/pkgs/by-name/ev/evil-winrm/package.nix
-@@ -7,6 +7,7 @@
-   bundlerUpdateScript,
-   writeText,
-   krb5,
-+  testers,
-   sslLegacyProvider ? false,
+ 
+-  pythonRelaxDeps = true;
++  pythonRelaxDeps = [
++    "prompt_toolkit"
++    "tqdm"
++  ];
+ 
+   # Removes the additional binary ewp
+   postPatch = ''
+@@ -33,7 +36,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+   dependencies =
+     with python3Packages;
+     [
+-      pypsrp
++      (pypsrp.override { legacy = true; })
+       prompt-toolkit
+       tqdm
+     ]
+diff --git a/pkgs/development/python-modules/pypsrp/default.nix b/pkgs/development/python-modules/pypsrp/default.nix
+index 908a539a6916..08fb53783791 100644
+--- a/pkgs/development/python-modules/pypsrp/default.nix
++++ b/pkgs/development/python-modules/pypsrp/default.nix
+@@ -16,18 +16,24 @@
+   requests-credssp,
+   setuptools,
+   xmldiff,
++  # evil-winrm-py requires the 0.8.1 WSMan transport API.
++  legacy ? false,
  }:
- let
-@@ -64,6 +65,10 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
  
-   passthru.updateScript = bundlerUpdateScript "evil-winrm";
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+    version = "v${finalAttrs.version}";
-+  };
+ buildPythonPackage (finalAttrs: {
+   pname = "pypsrp";
+-  version = "0.9.1";
++  version = if legacy then "0.8.1" else "0.9.1";
+   pyproject = true;
  
-   meta = {
-     description = "WinRM shell for hacking/pentesting";
+   src = fetchFromGitHub {
+     owner = "jborean93";
+     repo = "pypsrp";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-a0xTYrdy0SwYQ7NS/hm80BAarjhUazP/I/J7PlsIWIM=";
++    hash =
++      if legacy then
++        "sha256-Pwfc9e39sYPdcHN1cZtxxGEglEYzPp4yOYLD5/4SSiU="
++      else
++        "sha256-a0xTYrdy0SwYQ7NS/hm80BAarjhUazP/I/J7PlsIWIM=";
+   };
+ 
+   build-system = [ setuptools ];
