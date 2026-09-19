@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nxc-rs: init at 0.4.8
-Date: Sat, 19 Sep 2026 20:18:33 +0000
-Message-ID: <565029.c5745010984@nixpkgs.nixlore.dev>
+Date: Sat, 19 Sep 2026 20:18:36 +0000
+Message-ID: <565029.c5745011268@nixpkgs.nixlore.dev>
 In-Reply-To: <565029@nixpkgs.nixlore.dev>
 References: <565029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565029#issuecomment-5745010984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565029#issuecomment-5745011268
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
