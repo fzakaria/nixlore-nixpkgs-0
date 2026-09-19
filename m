@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devin-desktop: 3.9.19 -> 3.10.31
-Date: Sat, 19 Sep 2026 10:26:57 +0000
-Message-ID: <564281.merged.1789813617@nixpkgs.nixlore.dev>
-In-Reply-To: <564281@nixpkgs.nixlore.dev>
-References: <564281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xmlstarlet: 1.6.1 -> 1.7.0
+Date: Sat, 19 Sep 2026 12:58:07 +0000
+Message-ID: <564063.merged.1789822687@nixpkgs.nixlore.dev>
+In-Reply-To: <564063@nixpkgs.nixlore.dev>
+References: <564063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564281
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564063
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c80073788adf88abfdc443465311f00e7a231600.
+Merged into master as cc68001cf9818d72ad52c5207447e587f3d67100.
