@@ -1,44 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Jost Alemann" <alemann@posteo.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/56] nsncd: 1.5.2 -> 1.5.3
-Date: Sat, 19 Sep 2026 18:28:29 +0000
-Message-ID: <565007.patch.c3f5869af0ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/56] ty: 0.0.80 -> 0.0.81
+Date: Sat, 19 Sep 2026 18:28:30 +0000
+Message-ID: <565007.patch.c6c86bc48b60@nixpkgs.nixlore.dev>
 In-Reply-To: <565007@nixpkgs.nixlore.dev>
 References: <565007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565007/commits/c3f5869af0ac24cf93821b80ce2ef7cde017d60b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565007/commits/c6c86bc48b60e5639e59018eaf217f6764f7d534
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/astral-sh/ty/releases/tag/0.0.81
+Diff: https://github.com/astral-sh/ty/compare/0.0.80...0.0.81
 ---
- pkgs/by-name/ns/nsncd/package.nix | 6 +++---
+ pkgs/by-name/ty/ty/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ns/nsncd/package.nix b/pkgs/by-name/ns/nsncd/package.nix
-index ce5f7ef6fd0f..dbd5f8d491c5 100644
---- a/pkgs/by-name/ns/nsncd/package.nix
-+++ b/pkgs/by-name/ns/nsncd/package.nix
-@@ -8,7 +8,7 @@
- }:
+diff --git a/pkgs/by-name/ty/ty/package.nix b/pkgs/by-name/ty/ty/package.nix
+index 9d6c632bcdfd..51be66815373 100644
+--- a/pkgs/by-name/ty/ty/package.nix
++++ b/pkgs/by-name/ty/ty/package.nix
+@@ -17,7 +17,7 @@
  
- let
--  version = "1.5.2";
-+  version = "1.5.3";
- in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "ty";
+-  version = "0.0.80";
++  version = "0.0.81";
+   __structuredAttrs = true;
  
- rustPlatform.buildRustPackage {
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
-     owner = "twosigma";
-     repo = "nsncd";
-     tag = "v${version}";
--    hash = "sha256-HNg2pf6dUQW95B8x/xWa53+GZVWzpTMRVeqWT3dp/M8=";
-+    hash = "sha256-CyZlvyD8PDPxnIGoQrOvx++GLNBatqfM9c+Ekt0PXHs=";
+   src = fetchFromGitHub {
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     repo = "ty";
+     tag = finalAttrs.version;
+     fetchSubmodules = true;
+-    hash = "sha256-Fr806UFsB9zLUsqjSeg31x2Gs5sl1G3QNLSLuolb0HI=";
++    hash = "sha256-5jTSF3Fb/mwelgeSlSoYRynII20TuF77DER1WeO38sQ=";
    };
  
--  cargoHash = "sha256-kjxRhrgKPLCKWc3/gOvdcmQX7IdxFLuwcV7DRZIte78=";
-+  cargoHash = "sha256-MC/WMnBrUr16tOhtP9ueHNLb2cLT8o3A6kwWOWLvFPk=";
+   # For Darwin platforms, remove the integration test for file notifications,
+@@ -39,7 +39,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   checkFlags = [
-     # Relies on the test environment to be able to resolve "localhost"
+   cargoBuildFlags = [ "--package=ty" ];
+ 
+-  cargoHash = "sha256-pPILCWR81PQQrpq6PyFs4z8tQBHhg+WAqthAsfLbMIo=";
++  cargoHash = "sha256-EPVKH8i9fNk9dqEMW/ToN70TqvmzTX6zdgLkWtBf4bA=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = [ rust-jemalloc-sys ];
