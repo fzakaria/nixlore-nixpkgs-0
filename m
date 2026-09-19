@@ -1,15 +1,15 @@
-From: "fstracke" <fstracke@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Hamlib: rigctld `send_raw` Stack Out-of-Bounds Write and Uninitialized Memory Disclosure
-Date: Sat, 19 Sep 2026 13:06:48 +0000
-Message-ID: <564516.closed.1789823208@nixpkgs.nixlore.dev>
-In-Reply-To: <564516@nixpkgs.nixlore.dev>
-References: <564516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.pylance: 11.0.0 -> 12.0.0
+Date: Sat, 19 Sep 2026 13:16:16 +0000
+Message-ID: <564346.merged.1789823776@nixpkgs.nixlore.dev>
+In-Reply-To: <564346@nixpkgs.nixlore.dev>
+References: <564346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564516
-X-GitHub-Login: fstracke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564346
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 0d31864cb8a7946f9b38e00605f3830c4334079b.
