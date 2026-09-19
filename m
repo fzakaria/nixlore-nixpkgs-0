@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taterclient-ddnet: 10.8.7 -> 10.9.0
-Date: Sat, 19 Sep 2026 21:51:37 +0000
-Message-ID: <563614.merged.1789854697@nixpkgs.nixlore.dev>
-In-Reply-To: <563614@nixpkgs.nixlore.dev>
-References: <563614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 26.2 -> 26.3
+Date: Sat, 19 Sep 2026 22:04:10 +0000
+Message-ID: <563836.merged.1789855450@nixpkgs.nixlore.dev>
+In-Reply-To: <563836@nixpkgs.nixlore.dev>
+References: <563836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563614
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563836
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 118e78361b5edc53e54cf4e18bcc046f777c9b3f.
+Merged into master as 4306ea652b4a0b86b096be9d958bcdadb20373d1.
