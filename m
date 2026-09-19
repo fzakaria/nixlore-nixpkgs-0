@@ -1,51 +1,47 @@
-From: "mfrw" <mfrw@users.noreply.github.com>
+From: "Muhammad Falak R Wani" <falakreyaz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] uv: 0.12.16 -> 0.12.17
-Date: Sat, 19 Sep 2026 04:04:22 +0000
-Message-ID: <564779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] uv: 0.12.16 -> 0.12.17
+Date: Sat, 19 Sep 2026 04:04:23 +0000
+Message-ID: <564779.patch.dff0b8f6e729@nixpkgs.nixlore.dev>
+In-Reply-To: <564779@nixpkgs.nixlore.dev>
+References: <564779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564779/commits/dff0b8f6e7299ae2ac94060ed77a7a38eb81b85a
 X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
-
-## Things done
 Diff: https://github.com/astral-sh/uv/compare/0.12.16...0.12.17
 Changelog: https://github.com/astral-sh/uv/blob/0.12.17/CHANGELOG.md
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Muhammad Falak R Wani <falakreyaz@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564779
-base-commit: 20b1ddd1aa5ace70c9468305030aa4f9ef79671b
+ pkgs/by-name/uv/uv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/uv/uv/package.nix b/pkgs/by-name/uv/uv/package.nix
+index dee6131c7bab..1389fa027df6 100644
+--- a/pkgs/by-name/uv/uv/package.nix
++++ b/pkgs/by-name/uv/uv/package.nix
+@@ -18,17 +18,17 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "uv";
+-  version = "0.12.16";
++  version = "0.12.17";
+   __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "astral-sh";
+     repo = "uv";
+     tag = finalAttrs.version;
+-    hash = "sha256-Q0lQ8wjqM2ZcLS+s6nitzjSk6XvGPaWgAgDVts130l8=";
++    hash = "sha256-e/AA9/Uou8c1usaVxGc/kzHSo5bzJOmupWOGk7L8+KI=";
+   };
+ 
+-  cargoHash = "sha256-9yqbPs2eTUO+i1r06+eT4+OgN2opVGyOABjaL+fIUzk=";
++  cargoHash = "sha256-6AKm5l3snX1gmN5uAp0N9NVFd0nPBdtHz8WwZiFoYPU=";
+ 
+   buildInputs = [
+     rust-jemalloc-sys
