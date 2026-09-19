@@ -1,31 +1,114 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] b612: update meta.homepage link
-Date: Sat, 19 Sep 2026 21:16:51 +0000
-Message-ID: <565049.patch.cd1b16d6407e@nixpkgs.nixlore.dev>
-In-Reply-To: <565049@nixpkgs.nixlore.dev>
-References: <565049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flax: fix evaluation on python>=3.14
+Date: Sat, 19 Sep 2026 21:17:18 +0000
+Message-ID: <564951.c5745366777@nixpkgs.nixlore.dev>
+In-Reply-To: <564951@nixpkgs.nixlore.dev>
+References: <564951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565049/commits/cd1b16d6407e2cf9450d514380b053184bf974c0
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564951#issuecomment-5745366777
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/b6/b612/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/b6/b612/package.nix b/pkgs/by-name/b6/b612/package.nix
-index 4812e55b09c2..b7648aac7386 100644
---- a/pkgs/by-name/b6/b612/package.nix
-+++ b/pkgs/by-name/b6/b612/package.nix
-@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [ installFonts ];
- 
-   meta = {
--    homepage = "https://b612-font.com/";
-+    homepage = "https://projects.eclipse.org/projects/polarsys.b612";
-     description = "Highly legible font family for use on aircraft cockpit screens";
-     longDescription = ''
-       B612 is the result of a research project initiated by Airbus. The font
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564951`
+Commit: `4003935d39f4a96d85e96f822fadc307f4128f8f`
+
+---
+### `x86_64-linux`
+
+  ✅ 38 packages built:
+
+- minari
+- python313Packages.ale-py
+- python313Packages.lerobot
+- python313Packages.minari
+- python313Packages.brax
+- python313Packages.botorch
+- python313Packages.evosax
+- python313Packages.flax
+- python313Packages.numpyro
+- python313Packages.optuna-dashboard
+- python313Packages.ax-platform
+- python313Packages.syne-tune
+- python313Packages.bambi
+- python313Packages.stable-baselines3
+- python313Packages.pettingzoo
+- python313Packages.waymax
+- python313Packages.tianshou
+- python313Packages.nutpie
+- python313Packages.clu
+- python313Packages.shimmy
+- python313Packages.vmas
+- python313Packages.skrl
+- python313Packages.torchrl
+- python313Packages.gymnasium
+- python314Packages.ale-py
+- python314Packages.evosax
+- python314Packages.flax
+- python314Packages.gymnasium
+- python314Packages.stable-baselines3
+- python314Packages.tianshou
+- python314Packages.shimmy
+- python314Packages.brax
+- python314Packages.lerobot
+- python314Packages.skrl
+- python314Packages.minari
+- python314Packages.pettingzoo
+- python314Packages.vmas
+- python313Packages.flowjax
+
+---
+### `aarch64-linux`
+
+  ✅ 36 packages built:
+
+- minari
+- python313Packages.evosax
+- python313Packages.brax
+- python313Packages.minari
+- python313Packages.flowjax
+- python313Packages.bambi
+- python313Packages.flax
+- python313Packages.numpyro
+- python313Packages.botorch
+- python313Packages.pettingzoo
+- python313Packages.optuna-dashboard
+- python313Packages.ax-platform
+- python313Packages.ale-py
+- python313Packages.waymax
+- python313Packages.syne-tune
+- python313Packages.tianshou
+- python313Packages.stable-baselines3
+- python313Packages.nutpie
+- python313Packages.shimmy
+- python313Packages.skrl
+- python313Packages.vmas
+- python314Packages.ale-py
+- python314Packages.evosax
+- python314Packages.flax
+- python313Packages.lerobot
+- python314Packages.tianshou
+- python314Packages.gymnasium
+- python314Packages.stable-baselines3
+- python314Packages.lerobot
+- python314Packages.brax
+- python314Packages.pettingzoo
+- python314Packages.shimmy
+- python314Packages.minari
+- python314Packages.skrl
+- python314Packages.vmas
+- python313Packages.gymnasium
+
+---
+### `aarch64-darwin`
+
+  ✅ 2 packages built:
+
+- python314Packages.evosax
+- python314Packages.flax
