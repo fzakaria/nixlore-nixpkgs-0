@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: 0.11.3 -> 0.21.1, update source
-Date: Sat, 19 Sep 2026 15:52:41 +0000
-Message-ID: <563727.rc4053693420@nixpkgs.nixlore.dev>
-In-Reply-To: <563727.patch.4ba13c852571@nixpkgs.nixlore.dev>
-References: <563727@nixpkgs.nixlore.dev> <563727.patch.4ba13c852571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mango: 0.16.3 -> 0.17.2
+Date: Sat, 19 Sep 2026 15:52:47 +0000
+Message-ID: <563813.merged.1789833167@nixpkgs.nixlore.dev>
+In-Reply-To: <563813@nixpkgs.nixlore.dev>
+References: <563813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563727#discussion_r4053693420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563813
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cortex-tools/package.nix b/pkgs/by-name/co/cortex-tools/package.nix
-> @@ -10,13 +10,13 @@
-> [...]
->    src = fetchFromGitHub {
-> -    owner = "grafana-cold-storage";
-> +    owner = "cortexproject";
->      repo = "cortex-tools";
->      tag = "v${finalAttrs.version}";
-> -    hash = "sha256-+GWUC+lnCn5Nw2WytSvW/UsIMmMelCCsnKdBCHuue24=";
-> +    hash = "sha256-TOD5QkZCkgyM2WAwx2BPFqFEfLJO5u867bPW3Y3CTnc=";
->    };
-
-is this new upstream official, or a community fork? If it is official, how can i verify this?
+Merged into master as 51e52e230196b840f50bebf208520760473eeacd.
