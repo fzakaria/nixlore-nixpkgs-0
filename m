@@ -1,36 +1,29 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "BarutSRB" <BarutSRB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] gpauth: fix runtime TLS support
-Date: Sat, 19 Sep 2026 02:11:56 +0000
-Message-ID: <564760.c5738520073@nixpkgs.nixlore.dev>
-In-Reply-To: <564760@nixpkgs.nixlore.dev>
-References: <564760@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] omniwm: update upstream url and homepage
+Date: Sat, 19 Sep 2026 02:11:57 +0000
+Message-ID: <564764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564760#issuecomment-5738520073
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564764
+X-GitHub-Login: BarutSRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+OmniWM (upstream author here) moved from the personal `BarutSRB` account to the `OmniNull` organization: https://github.com/OmniNull/OmniWM. GitHub redirects the old URLs, so nothing is broken today; this updates `src.url` and `meta.homepage` to the canonical location.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The release asset and its hash are unchanged, so the fixed-output derivation and the package output are identical — no rebuild. A version bump (0.6.8 → 0.7.0) is intentionally not part of this PR.
 
-Command: `nixpkgs-review pr 564760`
-Commit: `c385fdaff9f588d75cdb578ac1817c45946337b6`
+## Things done
+
+- [x] Built on platform(s): not applicable — fixed-output hash unchanged, package output identical
+- [ ] Tested, as applicable: not applicable
+- [x] Tested compilation of all packages that depend on this change: no dependents
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)
+- [x] Fits [maintainers/README.md](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md)
+
+cc @mmfallacy @samiser
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gpauth
-- gpclient
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- gpauth
-- gpclient
+GitHub: https://github.com/NixOS/nixpkgs/pull/564764
+base-commit: dc581c9de5e9e60883fde9813238549a36d5e746
