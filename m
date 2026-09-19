@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dolphin: 0-unstable-2026-08-27 -> 0-unstable-2026-09-09
-Date: Sat, 19 Sep 2026 00:54:43 +0000
-Message-ID: <561862.c5738026723@nixpkgs.nixlore.dev>
-In-Reply-To: <561862@nixpkgs.nixlore.dev>
-References: <561862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.picodrive: 0-unstable-2026-08-20 -> 0-unstable-2026-09-04
+Date: Sat, 19 Sep 2026 00:54:44 +0000
+Message-ID: <561847.c5738026848@nixpkgs.nixlore.dev>
+In-Reply-To: <561847@nixpkgs.nixlore.dev>
+References: <561847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561862#issuecomment-5738026723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561847#issuecomment-5738026848
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
