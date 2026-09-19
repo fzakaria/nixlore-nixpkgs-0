@@ -1,49 +1,72 @@
-From: "tbutter" <tbutter@users.noreply.github.com>
+From: "Thomas Butter" <tbutter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdiscid: 0.6.5 -> 0.7.0
-Date: Sat, 19 Sep 2026 19:35:25 +0000
-Message-ID: <565021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdiscid: 0.6.5 -> 0.7.0
+Date: Sat, 19 Sep 2026 19:35:26 +0000
+Message-ID: <565021.patch.ae1fcbe6b3e8@nixpkgs.nixlore.dev>
+In-Reply-To: <565021@nixpkgs.nixlore.dev>
+References: <565021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565021/commits/ae1fcbe6b3e80b1bd28d340121461c72ea733dab
 X-GitHub-Login: tbutter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 0.7.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565021
-base-commit: 6c54c353672d1c3fb3426ccaffce9b4e718fb98b
+ pkgs/by-name/li/libdiscid/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/li/libdiscid/package.nix b/pkgs/by-name/li/libdiscid/package.nix
+index 30b94e95684c..0334da8694a9 100644
+--- a/pkgs/by-name/li/libdiscid/package.nix
++++ b/pkgs/by-name/li/libdiscid/package.nix
+@@ -4,12 +4,13 @@
+   fetchFromGitHub,
+   cmake,
+   pkg-config,
++  testers,
+   nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libdiscid";
+-  version = "0.6.5";
++  version = "0.7.0";
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -20,9 +21,15 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "metabrainz";
+     repo = "libdiscid";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-lGq2iGt7c4h8HntEPeQcd7X+IykRLm0kvjrLswRWSSs=";
++    hash = "sha256-ynQuEzHblXnqvV6bKtjJNFuwUkd/ACVCy+jFfUAD+jo=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace libdiscid.pc.in \
++      --replace-fail 'libdir=@libdir@' 'libdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
++      --replace-fail 'includedir=@includedir@' 'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
++  '';
++
+   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
+     NIX_LDFLAGS = toString [
+       "-framework"
+@@ -32,12 +39,16 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+   };
+ 
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++    updateScript = nix-update-script { };
++  };
+ 
+   meta = {
+     description = "C library for creating MusicBrainz DiscIDs from audio CDs";
+     homepage = "https://musicbrainz.org/doc/libdiscid";
+     license = lib.licenses.lgpl21;
+     platforms = lib.platforms.all;
++    pkgConfigModules = [ "libdiscid" ];
+   };
+ })
