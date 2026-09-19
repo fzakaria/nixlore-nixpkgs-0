@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "jellyfin-desktop: fix video playback"
-Date: Sat, 19 Sep 2026 07:07:05 +0000
-Message-ID: <564464.c5740115697@nixpkgs.nixlore.dev>
-In-Reply-To: <564464@nixpkgs.nixlore.dev>
-References: <564464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Infinidream: init at 0.16.1
+Date: Sat, 19 Sep 2026 07:38:47 +0000
+Message-ID: <564296.c5740258152@nixpkgs.nixlore.dev>
+In-Reply-To: <564296@nixpkgs.nixlore.dev>
+References: <564296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564464#issuecomment-5740115697
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564296#issuecomment-5740258152
+X-GitHub-Login: MaxwellDupre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564804
+I pushed the change to with fetchSubmodules added, and my local copy is at commit 5b5c8b5 but Github is still showing f914d81. My local git says there is not diff between my local copy and Github and both are at commit 5b5c8b5. And I have no idea why or how to change.
