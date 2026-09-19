@@ -1,15 +1,30 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpxtool: 0.33.8 -> 0.34.1
-Date: Sat, 19 Sep 2026 17:15:02 +0000
-Message-ID: <564376.merged.1789838102@nixpkgs.nixlore.dev>
-In-Reply-To: <564376@nixpkgs.nixlore.dev>
-References: <564376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Infinidream: init at 0.16.1
+Date: Sat, 19 Sep 2026 17:41:22 +0000
+Message-ID: <564296.rc4054051987@nixpkgs.nixlore.dev>
+In-Reply-To: <564296.patch.df1f2d823206@nixpkgs.nixlore.dev>
+References: <564296@nixpkgs.nixlore.dev> <564296.patch.df1f2d823206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564376
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564296#discussion_r4054051987
+X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fbda6220872877bf71914f193302ee287162de9.
+> diff --git a/pkgs/by-name/in/infinidream/package.nix b/pkgs/by-name/in/infinidream/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +
+> +  strictDeps = true;
+> +  __structuredAttrs = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "e-dream-ai";
+> +    repo = "client";
+> +    tag = "v${finalAttrs.version}";
+
+```suggestion
+    tag = finalAttrs.version;
+```
+My bad, the upstream names their releases differently from their tags.
