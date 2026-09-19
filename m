@@ -1,40 +1,24 @@
-From: =?utf-8?q?Th=C3=A9o_Bori?= <theobori@disroot.org>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megabasterd: 8.58 -> 8.60
-Date: Sat, 19 Sep 2026 12:11:59 +0000
-Message-ID: <564900.patch.a507de941c29@nixpkgs.nixlore.dev>
-In-Reply-To: <564900@nixpkgs.nixlore.dev>
-References: <564900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] treewide: fix various metadata urls
+Date: Sat, 19 Sep 2026 12:14:00 +0000
+Message-ID: <564898.rc4053143206@nixpkgs.nixlore.dev>
+In-Reply-To: <564898.patch.c0e04db029ca@nixpkgs.nixlore.dev>
+References: <564898@nixpkgs.nixlore.dev> <564898.patch.c0e04db029ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564900/commits/a507de941c295bbcba42d4ca7780853ebe037282
-X-GitHub-Login: theobori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564898#discussion_r4053143206
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/megabasterd/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ec/ec2stepshell/package.nix b/pkgs/by-name/ec/ec2stepshell/package.nix
+> @@ -4,6 +4,9 @@
+>    fetchFromGitHub,
+>  }:
+>  
+> +let
+> +  rev = "ab1298fa7f2650de711e86e870a693dcce0e1935";
+> +in
 
-diff --git a/pkgs/by-name/me/megabasterd/package.nix b/pkgs/by-name/me/megabasterd/package.nix
-index 41dd23b5e871..605ff7c89e51 100644
---- a/pkgs/by-name/me/megabasterd/package.nix
-+++ b/pkgs/by-name/me/megabasterd/package.nix
-@@ -6,7 +6,7 @@
-   maven,
- }:
- let
--  version = "8.58";
-+  version = "8.60";
- in
- maven.buildMavenPackage {
-   pname = "megabasterd";
-@@ -16,7 +16,7 @@ maven.buildMavenPackage {
-     owner = "tonikelope";
-     repo = "megabasterd";
-     tag = "v${version}";
--    hash = "sha256-cF0OU/b4BthRmWYUB0ZjE/gRO//T73njgp3iZt+USgA=";
-+    hash = "sha256-bSN7kNNqgWuEStXmGcz/IlKnkuE7VDZOIjAY0fVUGVQ=";
-   };
- 
-   mvnHash = "sha256-JZ8INISDHPVhxylKwQc2DybPqxfwcGpkWxDhq8Fpqt8=";
+i dont think this need a `let`-`in`, could be `finalAttrs.src.rev`. TBH, the changelog does not seems very qualitative
