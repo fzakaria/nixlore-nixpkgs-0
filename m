@@ -1,17 +1,17 @@
-From: "0david0mp" <0david0mp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 2.6.3 -> 2.8.2
-Date: Sat, 19 Sep 2026 13:36:12 +0000
-Message-ID: <562903.r5255884322@nixpkgs.nixlore.dev>
-In-Reply-To: <562903@nixpkgs.nixlore.dev>
-References: <562903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xinetd: Remove lib.getExe evaluation warning
+Date: Sat, 19 Sep 2026 14:19:57 +0000
+Message-ID: <563006.c5742598427@nixpkgs.nixlore.dev>
+In-Reply-To: <563006@nixpkgs.nixlore.dev>
+References: <563006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562903#pullrequestreview-5255884322
-X-GitHub-Login: 0david0mp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563006#issuecomment-5742598427
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> without having meta.mainProgram set
 
-Reviewed-by: 0david0mp <0david0mp@users.noreply.github.com>
+Why not setting it there instead?
