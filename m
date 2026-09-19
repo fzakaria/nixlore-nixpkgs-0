@@ -1,29 +1,15 @@
-From: "Anton-4" <Anton-4@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roc: alpha4 -> nightly-2026-11-09-9e85de7
-Date: Sat, 19 Sep 2026 17:40:56 +0000
-Message-ID: <564994.rc4054049522@nixpkgs.nixlore.dev>
-In-Reply-To: <564994.patch.16023b7c0ee1@nixpkgs.nixlore.dev>
-References: <564994@nixpkgs.nixlore.dev> <564994.patch.16023b7c0ee1@nixpkgs.nixlore.dev>
+Subject: Re: libheif: security issues < 1.23.3 (backport needed)
+Date: Sat, 19 Sep 2026 17:41:06 +0000
+Message-ID: <564855.c5744011035@nixpkgs.nixlore.dev>
+In-Reply-To: <564855@nixpkgs.nixlore.dev>
+References: <564855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564994#discussion_r4054049522
-X-GitHub-Login: Anton-4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564855#issuecomment-5744011035
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/roc/build.zig.zon.nix b/pkgs/by-name/ro/roc/build.zig.zon.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    aarch64-darwin = {
-> +      name = "N-V-__8AAI7KVRG6J1Tp9i70olobTIwsFtoF_O54b2H3PnHZ";
-> +      path = fetchzip {
-> +        url = "https://github.com/roc-lang/roc-bootstrap/releases/download/llvm-21.1.8-scaling-2/aarch64-macos-none.tar.xz";
-> +        hash = "sha256-KuB1/tJhRhEl6crTIbnYo/+s1D/pVbaJApjS8/Iy4mo=";
-> +      };
-> +    };
-> +  };
-
-This may go against the nix philosophy.
-I was hitting  link failures on the libstdc++-only symbols because nixpkgs' LLVM is built against libstdc++, so I went with our bundle.
-There may be cleaner workarounds if I dig into this further, let me know if that is necessary.
+uninteresting since the merge for 1.23.4 is in staging for both unstable and stable.
