@@ -1,41 +1,53 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "ekhh" <ekhh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mint-l-icons: 1.8.2 -> 1.8.3
-Date: Sat, 19 Sep 2026 08:16:30 +0000
-Message-ID: <564823.patch.7e81733450cc@nixpkgs.nixlore.dev>
-In-Reply-To: <564823@nixpkgs.nixlore.dev>
-References: <564823@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mullvad: fix auto_connect failures
+Date: Sat, 19 Sep 2026 08:16:54 +0000
+Message-ID: <564824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564823/commits/7e81733450ccaeca283ee17198be9a415f625bba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564824
+X-GitHub-Login: ekhh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/mint-l-icons/compare/5f5957bc87af839ffdcaa779d099b217bb6825a2...ddb43425b35aaf15a8d5ba74059b5b72c2a383e2
----
- pkgs/by-name/mi/mint-l-icons/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Currently, an empty system with a valid `device.json` and `settings.json` configured with `auto_connect` results in no network connectivity and `Failure to generate tunnel parameters` output on boot. [According to upstream](https://github.com/mullvad/mullvadvpn-app/issues/10622), proper functioning of `auto_connect` requires the presence of `$MULLVAD_RESOURCE_DIR` (specifically `relays.json`) absent in the build.
 
-diff --git a/pkgs/by-name/mi/mint-l-icons/package.nix b/pkgs/by-name/mi/mint-l-icons/package.nix
-index 24d70ff2e05e..f743c92c4bb4 100644
---- a/pkgs/by-name/mi/mint-l-icons/package.nix
-+++ b/pkgs/by-name/mi/mint-l-icons/package.nix
-@@ -9,14 +9,14 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "mint-l-icons";
--  version = "1.8.2";
-+  version = "1.8.3";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = "mint-l-icons";
-     # They don't really do tags, this is just a named commit.
--    rev = "5f5957bc87af839ffdcaa779d099b217bb6825a2";
--    hash = "sha256-9CwO0x9+hcUSZDviysn5EvH48oJuO6QhsfeNqWakm9M=";
-+    rev = "ddb43425b35aaf15a8d5ba74059b5b72c2a383e2";
-+    hash = "sha256-Vfhlor9RZpDc7zLs90hRreZco3uR/OmoH3QQvMg0kVk=";
-   };
- 
-   propagatedBuildInputs = [
+This PR attempts to fix that by storing the relays; tested with `--impure` on my own machine.
+
+Closes #533367.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564824
+base-commit: a322c65bf7233456788a9ebf03bc067db7dc090a
