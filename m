@@ -1,19 +1,17 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "Gernomaly" <Gernomaly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.17.1 -> 2.18.1
-Date: Sat, 19 Sep 2026 08:40:22 +0000
-Message-ID: <559697.r5255133047@nixpkgs.nixlore.dev>
-In-Reply-To: <559697@nixpkgs.nixlore.dev>
-References: <559697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schildi-revenge: update deps.json
+Date: Sat, 19 Sep 2026 14:17:20 +0000
+Message-ID: <559954.c5742580737@nixpkgs.nixlore.dev>
+In-Reply-To: <559954@nixpkgs.nixlore.dev>
+References: <559954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559697#pullrequestreview-5255133047
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559954#issuecomment-5742580737
+X-GitHub-Login: Gernomaly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+outdated and seems to be fixed.
 
-CI failed due to a transient error.
-
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+Thanks for the PR!
