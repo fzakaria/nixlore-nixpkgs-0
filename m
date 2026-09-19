@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "connor-grady" <connor-grady@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pv: 1.11.0 -> 1.12.0
-Date: Sat, 19 Sep 2026 06:53:33 +0000
-Message-ID: <564784.c5740053349@nixpkgs.nixlore.dev>
-In-Reply-To: <564784@nixpkgs.nixlore.dev>
-References: <564784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sftpgo-plugin-auth: 1.0.16 -> 1.0.17
+Date: Sat, 19 Sep 2026 07:06:53 +0000
+Message-ID: <564753.r5254949765@nixpkgs.nixlore.dev>
+In-Reply-To: <564753@nixpkgs.nixlore.dev>
+References: <564753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564784#issuecomment-5740053349
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564753#pullrequestreview-5254949765
+X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3337
+LGTM
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: connor-grady <connor-grady@users.noreply.github.com>
