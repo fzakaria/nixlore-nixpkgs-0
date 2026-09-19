@@ -1,31 +1,45 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bbedit: adopt, add iedame as maintainer
-Date: Sat, 19 Sep 2026 18:13:01 +0000
-Message-ID: <565005.patch.43d82f439453@nixpkgs.nixlore.dev>
-In-Reply-To: <565005@nixpkgs.nixlore.dev>
-References: <565005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] shaperglot-cli: 1.2.1 -> 1.2.2
+Date: Sat, 19 Sep 2026 18:16:59 +0000
+Message-ID: <565004.r5256955916@nixpkgs.nixlore.dev>
+In-Reply-To: <565004@nixpkgs.nixlore.dev>
+References: <565004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565005/commits/43d82f439453e9cedc0704df5b4fd74d7d958d7b
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565004#pullrequestreview-5256955916
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bb/bbedit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/bb/bbedit/package.nix b/pkgs/by-name/bb/bbedit/package.nix
-index e2a82850ce15..cadb3f5b0522 100644
---- a/pkgs/by-name/bb/bbedit/package.nix
-+++ b/pkgs/by-name/bb/bbedit/package.nix
-@@ -34,7 +34,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Powerful and full-featured professional HTML and text editor for macOS";
-     homepage = "https://www.barebones.com/products/bbedit/";
-     license = lib.licenses.unfree;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ iedame ];
-     platforms = lib.platforms.darwin;
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   };
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565004`
+Commit: `3efa347712c0e12fc27f77f9bbbec13d60c7ced9`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- shaperglot-cli
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>
