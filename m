@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] angie: 1.12.1 -> 1.12.2
-Date: Sat, 19 Sep 2026 21:22:33 +0000
-Message-ID: <564668.merged.1789852953@nixpkgs.nixlore.dev>
-In-Reply-To: <564668@nixpkgs.nixlore.dev>
-References: <564668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] angie: 1.12.1 -> 1.12.2
+Date: Sat, 19 Sep 2026 21:23:04 +0000
+Message-ID: <565051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564668
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565051
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0956046a42c2f6b4176f1d49f32473a18645058.
+Bot-based backport to `release-26.05`, triggered by a label in #564668.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565051
+base-commit: 598c4fca687d0b8cd887f17b06975b1bdefaeaec
