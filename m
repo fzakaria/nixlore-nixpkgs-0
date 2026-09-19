@@ -1,15 +1,25 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Vendored Chromium/Electron versions
-Date: Fri, 18 Sep 2026 19:49:18 +0000
-Message-ID: <559231.c5735366011@nixpkgs.nixlore.dev>
-In-Reply-To: <559231@nixpkgs.nixlore.dev>
-References: <559231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opsdroid: 0.30.0 -> 0.31.0
+Date: Sat, 19 Sep 2026 15:11:19 +0000
+Message-ID: <559242.rc4053559886@nixpkgs.nixlore.dev>
+In-Reply-To: <559242.patch.5d1dc7dd76db@nixpkgs.nixlore.dev>
+References: <559242@nixpkgs.nixlore.dev> <559242.patch.5d1dc7dd76db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/559231#issuecomment-5735366011
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559242#discussion_r4053559886
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@coreyoconnor Please update nordpass. The version in-tree right now is using an EOL Electron version. I'd recommend devendoring Electron so that security patches are kept up-to-date.
+> diff --git a/pkgs/by-name/op/opsdroid/package.nix b/pkgs/by-name/op/opsdroid/package.nix
+
+perhaps
+```suggestion
+  python312Packages,
+}:
+let 
+  # webexteamssdk is broken on python>=3.13
+	python3Packages = python312Packages;
+in
+```
