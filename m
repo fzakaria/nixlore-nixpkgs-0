@@ -1,42 +1,29 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aurral: add nixos test as passthru.tests
-Date: Sat, 19 Sep 2026 00:51:26 +0000
-Message-ID: <564755.patch.3bdc51c9699b@nixpkgs.nixlore.dev>
-In-Reply-To: <564755@nixpkgs.nixlore.dev>
-References: <564755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.bubble-card: 3.3.0 -> 3.4.0
+Date: Sat, 19 Sep 2026 00:54:41 +0000
+Message-ID: <564732.c5738026449@nixpkgs.nixlore.dev>
+In-Reply-To: <564732@nixpkgs.nixlore.dev>
+References: <564732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564755/commits/3bdc51c9699b265f88adf3fc88e5dde7f4557860
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564732#issuecomment-5738026449
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/aurral/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+@pta2002 wants to merge this PR.
 
-diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
-index d471f124b484..b2780300bcf2 100644
---- a/pkgs/by-name/au/aurral/package.nix
-+++ b/pkgs/by-name/au/aurral/package.nix
-@@ -13,6 +13,7 @@
-   makeFontsConf,
-   noto-fonts-color-emoji,
-   dejavu_fonts,
-+  nixosTests,
- }:
- 
- buildNpmPackage (finalAttrs: {
-@@ -122,7 +123,10 @@ buildNpmPackage (finalAttrs: {
-     chmod +x $out/bin/aurral
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = nixosTests.aurral;
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     description = "Aurral is the Lidarr companion for self-hosted music discovery";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :x: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: pta2002 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+
+:x: Pull Request could not be merged (#305350)
