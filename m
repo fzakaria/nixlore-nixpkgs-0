@@ -1,34 +1,29 @@
-From: "Benedikt Peetz" <benedikt.peetz@b-peetz.de>
+From: "marie-bnl" <marie-bnl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] landrun: add `bpeetz` as maintainer
+Subject: Request: Sane defaults in ccacheWrapper
 Date: Sat, 19 Sep 2026 13:40:41 +0000
-Message-ID: <564927.patch.745012f18158@nixpkgs.nixlore.dev>
-In-Reply-To: <564927@nixpkgs.nixlore.dev>
-References: <564927@nixpkgs.nixlore.dev>
+Message-ID: <564928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564927/commits/745012f1815823f579834a1046859851f26373ea
-X-GitHub-Login: bpeetz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564928
+X-GitHub-Login: marie-bnl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/landrun/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+As far as I understand,
 
-diff --git a/pkgs/by-name/la/landrun/package.nix b/pkgs/by-name/la/landrun/package.nix
-index 00c15a6177b8..204b74d96aee 100644
---- a/pkgs/by-name/la/landrun/package.nix
-+++ b/pkgs/by-name/la/landrun/package.nix
-@@ -103,7 +103,10 @@ buildGoModule (finalAttrs: {
-     homepage = "https://github.com/Zouuup/landrun";
-     changelog = "https://github.com/Zouuup/landrun/releases/tag/${finalAttrs.src.tag}";
-     license = lib.licenses.gpl2Only;
--    maintainers = [ lib.maintainers.fliegendewurst ];
-+    maintainers = [
-+      lib.maintainers.fliegendewurst
-+      lib.maintainers.bpeetz
-+    ];
-     platforms = lib.platforms.linux;
-   };
- })
+The nature of the Nix sandbox makes `ccache` unusable without overriding some variables. Namely,
+
+- `CCACHE_DIR` defaults to `/homeless-shelter/.cache/ccache` which is not writeable
+- `CCACHE_UMASK` doesn't allow sharing the cache between multiple users whilst Nix builds are made by various users (`nixbld`N)
+
+There is no point in keeping these defaults that can never work, I suggest that ccacheWrapper by default sets `CCACHE_DIR` to a writeable directory, say `/ccache`, and `CCACHE_UMASK` to `007` as suggested in the [Nix Wiki CCache page](https://nixos.wiki/wiki/CCache).
+
+Then you could just override your derivations to use `ccacheStdenv`, add the extra-sandbox-path `/ccache=$YOUR_CCACHE_DIRECTORY`, fix the permissions of `$YOUR_CCACHE_DIRECTORY` and it would just work, no need for overriding.
+
+As a bonus, why not check the permissions of `CCACHE_DIR` at eval-time (the environment variables should probably be made an attrset anyway to allow merging ccacheWrapper's default with the extra option the user sets) and display a nice error message with instructions on how to set-up a directory with the right permissions.
+
+**Side-note:** The Wiki also suggests setting `CCACHE_COMPRESS` and `CCACHE_SLOPPINESS` though I don't understand these so I don't know why. But if they also allow better integration with the sandbox maybe they should be set by default as well.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/564928
