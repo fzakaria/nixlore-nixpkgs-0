@@ -1,15 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tclPackages.expect{,_5}: fix unpatched shebangs for bash scripts
-Date: Sat, 19 Sep 2026 15:58:06 +0000
-Message-ID: <564577.c5743282379@nixpkgs.nixlore.dev>
-In-Reply-To: <564577@nixpkgs.nixlore.dev>
-References: <564577@nixpkgs.nixlore.dev>
+Subject: Re: nixos/amdgpu: overdrive default ppfeaturemask disables GFXOFF and breaks s2idle on Navi 48
+Date: Sat, 19 Sep 2026 15:58:52 +0000
+Message-ID: <564601.c5743287140@nixpkgs.nixlore.dev>
+In-Reply-To: <564601@nixpkgs.nixlore.dev>
+References: <564601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564577#issuecomment-5743282379
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564601#issuecomment-5743287140
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tcltk-depot/expect/pull/17
+Possibly, but AMDGPU overclocking is generally considered best effort by upstream and this may not get fixed.
