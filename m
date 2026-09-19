@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "igorcafe" <igorcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] hydra: 0-unstable-2026-03-16 -> 0-unstable-2026-09-09
-Date: Fri, 18 Sep 2026 22:29:14 +0000
-Message-ID: <563797.rc4051163983@nixpkgs.nixlore.dev>
-In-Reply-To: <563797.rc4050705345@nixpkgs.nixlore.dev>
-References: <563797@nixpkgs.nixlore.dev> <563797.rc4050705345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.flycast: 0-unstable-2026-09-04 -> 0-unstable-2026-09-15
+Date: Sat, 19 Sep 2026 00:48:49 +0000
+Message-ID: <563647.c5737985463@nixpkgs.nixlore.dev>
+In-Reply-To: <563647@nixpkgs.nixlore.dev>
+References: <563647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563797#discussion_r4051163983
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563647#issuecomment-5737985463
+X-GitHub-Login: igorcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hydra/nix-perl.nix b/pkgs/by-name/hy/hydra/nix-perl.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +    mesonFlags = [
-> +      (lib.mesonEnable "tests" finalAttrs.finalPackage.doCheck)
-> +    ];
-> +
-> +    mesonCheckFlags = [ "--print-errorlogs" ];
-> +
-> +    # `perlPackages.Test2Harness` is marked broken for Darwin
-> +    doCheck = !stdenv.hostPlatform.isDarwin;
-
-Managed to get it to work. I don't like the hack, but it works...
+@NixOS/nixpkgs-merge-bot merge
