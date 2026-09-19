@@ -1,31 +1,24 @@
-From: "Logan Devine" <logan@zirco.dev>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gomuks-desktop: fix build for gomuks 26.09
-Date: Sat, 19 Sep 2026 15:36:02 +0000
-Message-ID: <564964.patch.43740219505d@nixpkgs.nixlore.dev>
-In-Reply-To: <564964@nixpkgs.nixlore.dev>
-References: <564964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] coredns: 1.14.6 -> 1.14.7
+Date: Sat, 19 Sep 2026 15:36:44 +0000
+Message-ID: <564965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564964/commits/43740219505d4e01d08eab81c63e66b67becf960
-X-GitHub-Login: thetayloredman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564965
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gomuks-desktop/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #564357.
 
-diff --git a/pkgs/by-name/go/gomuks-desktop/package.nix b/pkgs/by-name/go/gomuks-desktop/package.nix
-index fcf203c1d000..fdb353dc76dc 100644
---- a/pkgs/by-name/go/gomuks-desktop/package.nix
-+++ b/pkgs/by-name/go/gomuks-desktop/package.nix
-@@ -25,7 +25,7 @@ buildNpmPackage (finalAttrs: {
-   npmBuildScript = "package";
- 
-   npmDepsFetcherVersion = 2;
--  npmDepsHash = "sha256-nyf59B0QV5MjMCUwc12lZduZt6y761QKolmgM9mR4qQ=";
-+  npmDepsHash = "sha256-eAQev2MSzweUVofoLceFCrL1OMsqYXmegpHKgJwHDXA=";
- 
-   patches = [
-     # allow specifying location of icons and gomuks-web binary at runtime
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564965
+base-commit: 9e6b042f58adc5056f47ee189f06f42e96876e4d
