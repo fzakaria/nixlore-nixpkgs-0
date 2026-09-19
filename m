@@ -1,86 +1,237 @@
 From: "Can H. Tartanoglu" <gpg@rotas.mozmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/19] typedb-console: init at 3.13.0
-Date: Sat, 19 Sep 2026 23:13:07 +0000
-Message-ID: <565068.patch.5ea0bafb2f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/19] nixos/typedb: service module and server+client integration test
+Date: Sat, 19 Sep 2026 23:13:08 +0000
+Message-ID: <565068.patch.7682ff766399@nixpkgs.nixlore.dev>
 In-Reply-To: <565068@nixpkgs.nixlore.dev>
 References: <565068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565068/commits/5ea0bafb2f4d819e2b623f88eb9db4773fcf58aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565068/commits/7682ff7663996936ac796c8d7e64b9e10bf0a639
 X-GitHub-Login: caniko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Command-line client for TypeDB. Ships the Console binary only; loader
-and typeql-check stay out of scope. Carries a one-line Cargo.lock
-refresh (driver 3.12.0 -> 3.12.3, matching the manifests) until a
-release tag ships a current lock.
+Foreground systemd service with DynamicUser, loopback binding and
+firewall opt-in, telemetry reporting off by default. Test exercises
+schema/insert/query/restart-persistence through typedb-console.
 ---
- pkgs/by-name/typedb-console/package.nix | 57 +++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/typedb-console/package.nix
+ nixos/modules/module-list.nix               |   1 +
+ nixos/modules/services/databases/typedb.nix | 133 ++++++++++++++++++++
+ nixos/tests/typedb.nix                      |  55 ++++++++
+ 3 files changed, 189 insertions(+)
+ create mode 100644 nixos/modules/services/databases/typedb.nix
+ create mode 100644 nixos/tests/typedb.nix
 
-diff --git a/pkgs/by-name/typedb-console/package.nix b/pkgs/by-name/typedb-console/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7f1eb380cd40..3ac124859f58 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -539,6 +539,7 @@
+   ./services/databases/rethinkdb.nix
+   ./services/databases/surrealdb.nix
+   ./services/databases/tigerbeetle.nix
++  ./services/databases/typedb.nix
+   ./services/databases/victorialogs.nix
+   ./services/databases/victoriametrics.nix
+   ./services/desktops/accountsservice.nix
+diff --git a/nixos/modules/services/databases/typedb.nix b/nixos/modules/services/databases/typedb.nix
 new file mode 100644
-index 000000000000..19875dc64f87
+index 000000000000..000f1fbdff4a
 --- /dev/null
-+++ b/pkgs/by-name/typedb-console/package.nix
-@@ -0,0 +1,57 @@
++++ b/nixos/modules/services/databases/typedb.nix
+@@ -0,0 +1,133 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.services.typedb;
++in
++{
++  options = {
++    services.typedb = {
++      enable = lib.mkEnableOption "TypeDB, a strongly-typed database with a rich and logical type system";
++
++      package = lib.mkPackageOption pkgs "typedb" { };
++
++      listenAddress = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1:1729";
++        example = "127.0.0.1:1729";
++        description = ''
++          Address (host:port) the TypeDB driver protocol listens on.
++          Loopback by default; set a LAN address together with
++          {option}`openFirewall` only on trusted networks (TypeDB has no
++          read-only role; any credential holder can write).
++        '';
++      };
++
++      httpListenAddress = lib.mkOption {
++        type = lib.types.str;
++        default = "127.0.0.1:8000";
++        example = "127.0.0.1:8000";
++        description = ''
++          Address (host:port) the TypeDB HTTP endpoint listens on.
++        '';
++      };
++
++      openFirewall = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Open the firewall for the driver and HTTP ports. Off by default;
++          the service binds loopback unless the addresses above say otherwise.
++        '';
++      };
++
++      diagnosticsReporting = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Send metrics and error reports to the vendor. Off by default;
++          enable explicitly if you want to share telemetry with TypeDB.
++        '';
++      };
++
++      diagnosticsMonitoring = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = ''
++          Expose the diagnostics monitoring HTTP endpoint (default port 4104).
++          Off by default.
++        '';
++      };
++
++      extraFlags = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
++        default = [ ];
++        example = [
++          "--server.advertise-address"
++          "db.internal:1729"
++        ];
++        description = ''
++          Additional command line flags for typedb-server. Every server
++          config.yml key is also a --dotted.path flag.
++        '';
++      };
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++
++    networking.firewall = lib.mkIf cfg.openFirewall {
++      allowedTCPPorts = [
++        1729
++        8000
++      ];
++    };
++
++    systemd.services.typedb = {
++      description = "TypeDB server";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      serviceConfig = {
++        ExecStart = lib.concatStringsSep " " (
++          [
++            "${cfg.package}/bin/typedb-server"
++            "--storage.data-directory=/var/lib/typedb/data"
++            "--logging.directory=/var/log/typedb"
++            "--server.listen-address=${cfg.listenAddress}"
++            "--server.http.listen-address=${cfg.httpListenAddress}"
++            "--diagnostics.reporting.metrics=${lib.boolToString cfg.diagnosticsReporting}"
++            "--diagnostics.reporting.errors=${lib.boolToString cfg.diagnosticsReporting}"
++            "--diagnostics.monitoring.enabled=${lib.boolToString cfg.diagnosticsMonitoring}"
++          ]
++          ++ cfg.extraFlags
++        );
++        DynamicUser = true;
++        StateDirectory = "typedb";
++        LogsDirectory = "typedb";
++        Restart = "on-failure";
++        CapabilityBoundingSet = "";
++        NoNewPrivileges = true;
++        PrivateTmp = true;
++        ProtectHome = true;
++        ProtectClock = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        ProtectHostname = true;
++        RestrictAddressFamilies = [
++          "AF_UNIX"
++          "AF_INET"
++          "AF_INET6"
++        ];
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ caniko ];
++}
+diff --git a/nixos/tests/typedb.nix b/nixos/tests/typedb.nix
+new file mode 100644
+index 000000000000..dd02129f9b1f
+--- /dev/null
++++ b/nixos/tests/typedb.nix
+@@ -0,0 +1,55 @@
++# Integration test: TypeDB server (services.typedb) with the Console client.
++# Exercises schema/insert/query through typedb-console, then reboots and
++# proves the data survived (restart persistence).
 +{
 +  lib,
-+  rustPlatform,
-+  fetchgit,
-+  testers,
++  pkgs,
++  ...
 +}:
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "typedb-console";
-+  version = "3.13.0";
++{
++  name = "typedb";
 +
-+  # fetchgit (not fetchFromGitHub): the repo's .gitattributes forces CRLF
-+  # line endings on *.bat in GitHub-generated tarballs, which would change
-+  # the nar hash depending on archive generation. A pinned-rev clone is
-+  # byte-stable.
-+  src = fetchgit {
-+    url = "https://github.com/typedb/typedb-tools.git";
-+    rev = "27547be8e39021dffd84c393185f4efcd049074c";
-+    hash = "sha256-WOp5yKCK2hayW6NPKdJNLx+o+IiBBKAkR94AGdDbTCk=";
-+  };
++  nodes.server =
++    { pkgs, ... }:
++    {
++      services.typedb.enable = true;
++      environment.systemPackages = [ pkgs.typedb-console ];
++    };
 +
-+  cargoHash = "sha256-G0+g5NJ6SJo3N5rsTVu7KQfCDQoz9NfENN4jeWH2MJI=";
++  testScript = ''
++    start_all()
++    server.wait_for_unit("typedb.service")
++    server.wait_for_open_port(1729)
 +
-+  # Upstream console-3.13.0 tag ships a Cargo.lock pinning typedb-driver
-+  # 3.12.0 while the manifests require 3.12.3, so --locked resolution fails
-+  # on the pristine tag. This is the same one-line refresh as upstream PR
-+  # <typedb-tools lock refresh>; drop it once a release tag carries a
-+  # current lock.
-+  postPatch = ''
-+    substituteInPlace Cargo.lock \
-+      --replace-fail 'git+https://github.com/typedb/typedb-driver?tag=3.12.0#39db6731ba004c8c959cdb3b69a0f05a10793235' \
-+      'git+https://github.com/typedb/typedb-driver?tag=3.12.3#f487d961884010ff305d4395c41e80fa620251c6'
++    console = "typedb-console --address 127.0.0.1:1729 --tls-disabled --username admin --password password"
++
++    # Schema + write + read through the Console client.
++    server.succeed(
++        f"{console}"
++        ' --command "database create testdb"'
++        ' --command "transaction testdb schema"'
++        ' --command "define entity person, owns name; attribute name, value string;"'
++        ' --command "commit"'
++        ' --command "transaction testdb write"'
++        " --command 'insert $p isa person, has name \"ada\";'"
++        ' --command "commit"'
++        ' --command "transaction testdb read"'
++        ' --command "match $p isa person, has name $n; select $n;"'
++        " | grep -q ada"
++    )
++
++    # Restart persistence: reboot, same query still answers.
++    server.shutdown()
++    server.start()
++    server.wait_for_unit("typedb.service")
++    server.wait_for_open_port(1729)
++    server.succeed(
++        f"{console}"
++        ' --command "transaction testdb read"'
++        ' --command "match $p isa person, has name $n; select $n;"'
++        " | grep -q ada"
++    )
 +  '';
 +
-+  # This package ships the Console only (the task's "client"): the sibling
-+  # loader and typeql-check binaries stay in their own future packages.
-+  postInstall = ''
-+    rm -f $out/bin/typedb-loader $out/bin/typeql-check
-+  '';
-+
-+  passthru.tests.version = testers.testVersion {
-+    package = finalAttrs.finalPackage;
-+    command = "typedb-console --version";
-+    version = finalAttrs.version;
-+  };
-+
-+  meta = {
-+    description = "Command-line client (Console) for TypeDB";
-+    homepage = "https://typedb.com";
-+    license = lib.licenses.mpl20;
-+    mainProgram = "typedb-console";
-+    maintainers = with lib.maintainers; [ caniko ];
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
-+  };
-+})
++  meta.maintainers = with lib.maintainers; [ caniko ];
++}
