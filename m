@@ -1,19 +1,19 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "Plamper" <Plamper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextvi: 7.5 -> 7.6
-Date: Sat, 19 Sep 2026 19:33:15 +0000
-Message-ID: <565019.r5257302805@nixpkgs.nixlore.dev>
-In-Reply-To: <565019@nixpkgs.nixlore.dev>
-References: <565019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovi-tool: 2.3.3 -> 2.3.4
+Date: Sat, 19 Sep 2026 19:33:57 +0000
+Message-ID: <564722.r5257307045@nixpkgs.nixlore.dev>
+In-Reply-To: <564722@nixpkgs.nixlore.dev>
+References: <564722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565019#pullrequestreview-5257302805
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564722#pullrequestreview-5257307045
+X-GitHub-Login: Plamper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically on behalf of @sikmir (688044) following the successful run of `nixpkgs-review` ([Logs](https://github.com/sikmir/nixpkgs-review-gha/actions/runs/35464465325/attempts/1))
+New Matroska file support works for me
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Reviewed-by: Plamper <Plamper@users.noreply.github.com>
