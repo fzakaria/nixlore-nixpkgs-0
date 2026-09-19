@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.tombi-toml.tombi: 1.5.2 -> 1.5.5
-Date: Sat, 19 Sep 2026 13:05:36 +0000
-Message-ID: <564571.merged.1789823136@nixpkgs.nixlore.dev>
-In-Reply-To: <564571@nixpkgs.nixlore.dev>
-References: <564571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderkittens: 0-unstable-2026-08-27 -> 0-unstable-2026-09-12
+Date: Sat, 19 Sep 2026 13:07:00 +0000
+Message-ID: <564892.r5255828517@nixpkgs.nixlore.dev>
+In-Reply-To: <564892@nixpkgs.nixlore.dev>
+References: <564892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564571
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564892#pullrequestreview-5255828517
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acfcc000e70f023091d8b3078422900190427442.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
