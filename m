@@ -1,30 +1,84 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "V. Luna" <git@luna.ht>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] bitsnpicas: 2.2 -> 2.2.2
+Subject: [PATCH 2/3] uxn2: init at 1.0-unstable-2026-09-16
 Date: Sat, 19 Sep 2026 04:00:09 +0000
-Message-ID: <564775.c5739200816@nixpkgs.nixlore.dev>
-In-Reply-To: <564775@nixpkgs.nixlore.dev>
-References: <564775@nixpkgs.nixlore.dev>
+Message-ID: <564777.patch.af605acdb7e4@nixpkgs.nixlore.dev>
+In-Reply-To: <564777@nixpkgs.nixlore.dev>
+References: <564777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564775#issuecomment-5739200816
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564777/commits/af605acdb7e458819b8db5474ae7df7b0a50c4cc
+X-GitHub-Login: vkluna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kachick wants to merge this PR.
+---
+ pkgs/by-name/ux/uxn2/package.nix | 59 ++++++++++++++++++++++++++++++++
+ 1 file changed, 59 insertions(+)
+ create mode 100644 pkgs/by-name/ux/uxn2/package.nix
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: kachick is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: kachick is a maintainer of all touched packages on the release-26.05 branch.
-
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
+diff --git a/pkgs/by-name/ux/uxn2/package.nix b/pkgs/by-name/ux/uxn2/package.nix
+new file mode 100644
+index 000000000000..a3e907f8dcba
+--- /dev/null
++++ b/pkgs/by-name/ux/uxn2/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  stdenv,
++  fetchFromSourcehut,
++  SDL2,
++  unstableGitUpdater,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++
++  pname = "uxn2";
++  version = "1.0-unstable-2026-09-16";
++
++  src = fetchFromSourcehut {
++    owner = "~rabbits";
++    repo = "uxn2";
++    rev = "4ec66b5df3e9e31968f795b6bba17ec42068e6c6";
++    hash = "sha256-Ukm+QTaKFc5b2w4S3837AN1bZtorx7zJlDVfXQaH/ow=";
++  };
++
++  outputs = [
++    "out"
++    "man"
++  ];
++
++  nativeBuildInputs = [
++    SDL2
++  ];
++
++  buildInputs = [
++    SDL2
++  ];
++
++  strictDeps = true;
++
++  buildFlags = [ "bin/uxn2" ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 bin/uxn2 $out/bin/uxn2
++    install -Dm644 doc/man/uxntal.7 $man/share/man/man7/uxntal.7
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    homepage = "https://git.sr.ht/~rabbits/uxn2";
++    description = "Varvara Ordinator, written in C89(SDL2)";
++    longDescription = ''
++      A graphical emulator for the Varvara Computer, written in C99(SDL2).
++    '';
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ vkluna ];
++    mainProgram = "uxn2";
++    inherit (SDL2.meta) platforms;
++  };
++})
