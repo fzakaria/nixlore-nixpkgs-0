@@ -1,51 +1,134 @@
-From: "thetayloredman" <thetayloredman@users.noreply.github.com>
+From: "Logan Devine" <logan@zirco.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gomuks-desktop: add support for aarch64-darwin
-Date: Sat, 19 Sep 2026 01:07:23 +0000
-Message-ID: <564757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gomuks-desktop: add support for aarch64-darwin
+Date: Sat, 19 Sep 2026 01:07:24 +0000
+Message-ID: <564757.patch.44bd81ebcad9@nixpkgs.nixlore.dev>
+In-Reply-To: <564757@nixpkgs.nixlore.dev>
+References: <564757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564757/commits/44bd81ebcad95985348be0488a4a2672020070ed
 X-GitHub-Login: thetayloredman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds Darwin support to `gomuks-desktop`.
-
-Required some workarounds to get code signing to work, but these are similar to other electron apps.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564757
-base-commit: ae2c8404ae614776df5a490c54f7f381b3b12c7a
+ .../electron-forge-disable-signing.patch      | 25 ++++++++++++++
+ pkgs/by-name/go/gomuks-desktop/package.nix    | 33 ++++++++++++++++---
+ 2 files changed, 53 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/go/gomuks-desktop/electron-forge-disable-signing.patch
+
+diff --git a/pkgs/by-name/go/gomuks-desktop/electron-forge-disable-signing.patch b/pkgs/by-name/go/gomuks-desktop/electron-forge-disable-signing.patch
+new file mode 100644
+index 000000000000..88e2cebd39fb
+--- /dev/null
++++ b/pkgs/by-name/go/gomuks-desktop/electron-forge-disable-signing.patch
+@@ -0,0 +1,25 @@
++diff --git a/forge.config.ts b/forge.config.ts
++index d7271ed0..9ff769a9 100644
++--- a/forge.config.ts
+++++ b/forge.config.ts
++@@ -53,12 +53,6 @@ const config: ForgeConfig = {
++ 		],
++ 		appVersion,
++ 		icon: "icon",
++-		osxSign: {},
++-		osxNotarize: process.env.APPLE_API_KEY_PATH ? {
++-			appleApiKey: process.env.APPLE_API_KEY_PATH,
++-			appleApiKeyId: process.env.APPLE_API_KEY_ID!,
++-			appleApiIssuer: process.env.APPLE_API_ISSUER!,
++-		} : undefined,
++ 		appBundleId: "app.gomuks.desktop",
++ 		appCategoryType: "public.app-category.social-networking",
++ 		extraResource: ["tray@2x.png", "trayTemplate@2x.png", "icon.png"],
++@@ -153,6 +147,7 @@ const config: ForgeConfig = {
++ 		}),
++ 		new FusesPlugin({
++ 			version: FuseVersion.V1,
+++			resetAdHocDarwinSignature: false,
++ 			[FuseV1Options.RunAsNode]: false,
++ 			[FuseV1Options.EnableCookieEncryption]: true,
++ 			[FuseV1Options.EnableNodeOptionsEnvironmentVariable]: false,
+diff --git a/pkgs/by-name/go/gomuks-desktop/package.nix b/pkgs/by-name/go/gomuks-desktop/package.nix
+index fdb353dc76dc..758811da585f 100644
+--- a/pkgs/by-name/go/gomuks-desktop/package.nix
++++ b/pkgs/by-name/go/gomuks-desktop/package.nix
+@@ -5,14 +5,15 @@
+   makeDesktopItem,
+   copyDesktopItems,
+ 
+-  electron_42,
++  electron_44,
+   zip,
+   makeWrapper,
++  darwin,
+ 
+   gomuks-web,
+ }:
+ let
+-  electron = electron_42;
++  electron = electron_44;
+ in
+ buildNpmPackage (finalAttrs: {
+   pname = "gomuks-desktop";
+@@ -30,12 +31,18 @@ buildNpmPackage (finalAttrs: {
+   patches = [
+     # allow specifying location of icons and gomuks-web binary at runtime
+     ./resources-path.patch
++
++    # prevent electron forge from signing the app itself
++    ./electron-forge-disable-signing.patch
+   ];
+ 
+   nativeBuildInputs = [
+     zip
+     makeWrapper
+     copyDesktopItems
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.autoSignDarwinBinariesHook
+   ];
+ 
+   env = {
+@@ -62,7 +69,8 @@ buildNpmPackage (finalAttrs: {
+ 
+   installPhase = ''
+     runHook preInstall
+-
++  ''
++  + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+     mkdir -p $out/share/gomuks-desktop
+     cp -r out/gomuks-desktop-*/resources $out/share/gomuks-desktop
+ 
+@@ -78,6 +86,22 @@ buildNpmPackage (finalAttrs: {
+ 
+     runHook copyDesktopItems
+     runHook postInstall
++  ''
++  + lib.optionalString (stdenv.hostPlatform.isDarwin) ''
++    mkdir -p $out/Applications
++
++    cp -r out/gomuks-desktop-*/gomuks-desktop.app $out/Applications/
++    mv $out/Applications/{gomuks-desktop,Gomuks}.app
++
++    mv $out/Applications/Gomuks.app/Contents/MacOS/gomuks-desktop \
++      $out/Applications/Gomuks.app/Contents/MacOS/gomuks-desktop-bin
++    makeWrapper $out/Applications/Gomuks.app/Contents/MacOS/gomuks-desktop-bin \
++      $out/Applications/Gomuks.app/Contents/MacOS/gomuks-desktop \
++      --set-default GOMUKS_DESKTOP_BINARY_PATH ${gomuks-web}/bin/gomuks-web \
++      --set-default GOMUKS_DESKTOP_RESOURCES_PATH $out/Applications/Gomuks.app/Contents/Resources/ \
++      --inherit-argv0
++
++    runHook postInstall
+   '';
+ 
+   desktopItems = [
+@@ -108,7 +132,6 @@ buildNpmPackage (finalAttrs: {
+       logn
+       xaltsc
+     ];
+-    platforms = with lib.platforms; linux ++ darwin ++ windows;
+-    broken = stdenv.hostPlatform.isDarwin;
++    platforms = electron.meta.platforms;
+   };
+ })
