@@ -1,27 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sniffcrack: init at 0-unstable-2026-08-19
-Date: Sat, 19 Sep 2026 13:33:03 +0000
-Message-ID: <564866.c5742292890@nixpkgs.nixlore.dev>
-In-Reply-To: <564866@nixpkgs.nixlore.dev>
-References: <564866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terminal-space-program: 0.40.0 -> 0.43.0
+Date: Sat, 19 Sep 2026 13:33:20 +0000
+Message-ID: <564911.merged.1789824800@nixpkgs.nixlore.dev>
+In-Reply-To: <564911@nixpkgs.nixlore.dev>
+References: <564911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564866#issuecomment-5742292890
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564911
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 564866`
-Commit: `6e68e158bcdaf3b276063cb40f41efb8cce00005`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sniffcrack
+Merged into master as 79791c0ef894cf0b6a1663eec31e7bb6e3ac3b02.
