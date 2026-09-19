@@ -1,47 +1,59 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pika-backup: use finalAttrs
-Date: Sat, 19 Sep 2026 15:10:13 +0000
-Message-ID: <564957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pika-backup: use finalAttrs
+Date: Sat, 19 Sep 2026 15:10:14 +0000
+Message-ID: <564957.patch.ad8e740695ea@nixpkgs.nixlore.dev>
+In-Reply-To: <564957@nixpkgs.nixlore.dev>
+References: <564957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564957/commits/ad8e740695ea3f4699388def7e194a8859ef5d10
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564957
-base-commit: 026012b83eea2ed02230a03aad415ffe495151b6
+ pkgs/by-name/pi/pika-backup/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/pi/pika-backup/package.nix b/pkgs/by-name/pi/pika-backup/package.nix
+index 3d579a62eff6..8173f212f434 100644
+--- a/pkgs/by-name/pi/pika-backup/package.nix
++++ b/pkgs/by-name/pi/pika-backup/package.nix
+@@ -22,7 +22,7 @@
+   nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "pika-backup";
+   version = "0.8.4";
+ 
+@@ -30,12 +30,12 @@ stdenv.mkDerivation rec {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "pika-backup";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-7Nr/KmjI7zcocfsPxVsYRC+Tye9Qu7pa+14f6nAPgRk=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit pname version src;
++    inherit (finalAttrs) pname version src;
+     hash = "sha256-tQz+2+6Yeqenis7QDRlmMTQIaLRE1uOC4tTRUrEeyXw=";
+   };
+ 
+@@ -77,10 +77,10 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Simple backups based on borg";
+     homepage = "https://apps.gnome.org/app/org.gnome.World.PikaBackup";
+-    changelog = "https://gitlab.gnome.org/World/pika-backup/-/blob/${src.tag}/CHANGELOG.md";
++    changelog = "https://gitlab.gnome.org/World/pika-backup/-/blob/${finalAttrs.src.tag}/CHANGELOG.md";
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [ dotlambda ];
+     teams = [ lib.teams.gnome-circle ];
+     platforms = lib.platforms.linux;
+   };
+-}
++})
