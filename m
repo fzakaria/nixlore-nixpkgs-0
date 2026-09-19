@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "flyingpeakock" <flyingpeakock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gogh: 1229 -> 1235
-Date: Sat, 19 Sep 2026 20:19:40 +0000
-Message-ID: <565036.patch.0453d5aa2d10@nixpkgs.nixlore.dev>
-In-Reply-To: <565036@nixpkgs.nixlore.dev>
-References: <565036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] calibre-web: fix ModuleNotFoundError
+Date: Sat, 19 Sep 2026 20:20:26 +0000
+Message-ID: <565037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565036/commits/0453d5aa2d107a354bdf95b05ebbc1746bc17639
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565037
+X-GitHub-Login: flyingpeakock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gogh/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fixes https://github.com/NixOS/nixpkgs/issues/565032
 
-diff --git a/pkgs/by-name/go/gogh/package.nix b/pkgs/by-name/go/gogh/package.nix
-index 67bb87033eda..cf262b16c5ab 100644
---- a/pkgs/by-name/go/gogh/package.nix
-+++ b/pkgs/by-name/go/gogh/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "gogh";
--  version = "1229";
-+  version = "1235";
- 
-   src = fetchFromGitHub {
-     owner = "Gogh-Co";
-     repo = "Gogh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-REtbdVgCg2TN9Um6EwUp6OMBU87TjvEGzA7+6IIHa54=";
-+    hash = "sha256-1AaV1nauYQUeV2VLIuWvCHc3c0H595yqHTcFuKsEbjw=";
-   };
- 
-   postPatch = ''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565037
+base-commit: 4d7128a9cc72ca2debe5f08544d72fe1aaa0230b
