@@ -1,21 +1,15 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] feather: 2.8.1 -> 2.9.1
-Date: Sat, 19 Sep 2026 16:41:28 +0000
-Message-ID: <564208.r5256496959@nixpkgs.nixlore.dev>
-In-Reply-To: <564208@nixpkgs.nixlore.dev>
-References: <564208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.b2sdk: 2.12.0 -> 2.13.6
+Date: Sat, 19 Sep 2026 17:04:26 +0000
+Message-ID: <564142.c5743746990@nixpkgs.nixlore.dev>
+In-Reply-To: <564142@nixpkgs.nixlore.dev>
+References: <564142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564208#pullrequestreview-5256496959
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564142#issuecomment-5743746990
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Works fine for me, tested with Ledger and Trezor, thanks! I didn't notice that there were newer tags, I was manually checking releases instead which doesn't have 2.9.0+ :/
-
-No idea about wm_class but it's not working in 2.8.1 either so it's not a regression.
-
-Reviewed-by: surfaceflinger <surfaceflinger@users.noreply.github.com>
+seems like the build failure is a regression https://hydra.nixos.org/build/345077769
