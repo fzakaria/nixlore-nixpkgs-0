@@ -1,30 +1,68 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "YuriNek0" <YuriNek0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oils-for-unix: 0.37.0 -> 0.38.0
-Date: Sat, 19 Sep 2026 06:33:14 +0000
-Message-ID: <564768.c5739953695@nixpkgs.nixlore.dev>
-In-Reply-To: <564768@nixpkgs.nixlore.dev>
-References: <564768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] evil-winrm, evil-winrm-py: fix runtime dependency failures
+Date: Sat, 19 Sep 2026 06:35:34 +0000
+Message-ID: <564799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564768#issuecomment-5739953695
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564799
+X-GitHub-Login: YuriNek0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Melkor333 wants to merge this PR.
+Fix two runtime failures in the WinRM clients.
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_check_mark: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Melkor333 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Melkor333 is a maintainer of all touched packages on the master branch.
+### evil-winrm
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Starting the application fails with:
+
+```
+cannot load such file -- csv (LoadError)
+```
+
+Ruby 3.4 no longer includes csv as a default gem, while `winrm-fs` requires it. Add csv to the bundle and add a startup/version test.
+
+### evil-winrm-py
+
+Opening a connection fails with:
+
+```
+TypeError: _TransportHTTPEWP.send() got an unexpected keyword argument 'retries_on_read_timeout'
+```
+
+Upstream explicitly pins pypsrp to 0.8.1: https://github.com/adityatelange/evil-winrm-py/blob/v1.7.0/setup.py
+
+The package previously relaxed all dependency constraints, allowing
+the incompatible pypsrp 0.9.1 transport API.
+
+Add an explicit legacy version option to the pypsrp expression and
+select it for evil-winrm-py. Restrict dependency relaxation to
+prompt_toolkit and tqdm. The default pypsrp 0.9.1 derivation is unchanged.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+## AI assistance disclosure
+
+OpenCode using OpenAI gpt-6-astra assisted with the implementation, commit messages, and this PR description.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564799
+base-commit: 0d09407335a5640fb18cb9608f674797694b45cd
