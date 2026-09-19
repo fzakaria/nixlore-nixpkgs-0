@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "leenaars" <leenaars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd: 260.2 -> 260.4
-Date: Sat, 19 Sep 2026 09:26:14 +0000
-Message-ID: <558350.c5740755165@nixpkgs.nixlore.dev>
-In-Reply-To: <558350@nixpkgs.nixlore.dev>
-References: <558350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/configuration: replace removed package from example
+Date: Sat, 19 Sep 2026 14:16:15 +0000
+Message-ID: <558271.c5742573430@nixpkgs.nixlore.dev>
+In-Reply-To: <558271@nixpkgs.nixlore.dev>
+References: <558271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558350#issuecomment-5740755165
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558271#issuecomment-5742573430
+X-GitHub-Login: leenaars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another systemd reexec timeout is in https://hydra.nixos.org/build/346066894/step/20/log/tail (another channel blocker), ~but I haven't triaged that one thoroughly~ EDIT: now confirmed by the same diff as above.
+@jackrosenberg: Like so? Feel free to tweak if not.
+
+I'm aware of the -ng but since it is just an example, I felt it made more sense to pick something that has been around longer. The longevity of -ng is always a bit precarious.
