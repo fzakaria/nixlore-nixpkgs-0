@@ -1,47 +1,33 @@
-From: "anund" <anund@users.noreply.github.com>
+From: "jlamur" <jlamur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: comfyui: torch-bin cannot be substituted, so CUDA means building torch from source
-Date: Sat, 19 Sep 2026 17:28:16 +0000
-Message-ID: <553299.c5743920462@nixpkgs.nixlore.dev>
-In-Reply-To: <553299@nixpkgs.nixlore.dev>
-References: <553299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] widevine-cdm: 4.10.3050.0 -> 4.10.3112.0 and update build process
+Date: Sat, 19 Sep 2026 18:05:46 +0000
+Message-ID: <553148.c5744191934@nixpkgs.nixlore.dev>
+In-Reply-To: <553148@nixpkgs.nixlore.dev>
+References: <553148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/553299#issuecomment-5743920462
-X-GitHub-Login: anund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553148#issuecomment-5744191934
+X-GitHub-Login: jlamur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apologies, you are correct the change is a noop for rocm systems. In building a reproduction I found my local issue stems from some shenanigans in system overlays.
+> How can I test this change on my aarch64 NixOS system? Currently I use an overlay for getting widevine-cdm on my machine, is it easy to make a new overlay with this change to test it?
 
-  Reproduction attempt for reference:
+You have basically two options, either patch your nixpkgs (cf. https://wiki.nixos.org/wiki/Nixpkgs/Patching_Nixpkgs) with the PR patch: https://github.com/NixOS/nixpkgs/pull/553148.patch, or build the widevine-cdm package from this PR and overlay it into your nixpkgs, eg. with something like:
 ```nix
-# pkgs/by-name/co/comfyui-plugin/package.nix
-{
-  python3Packages,
-  stdenvNoCC,
-}:
-
-stdenvNoCC.mkDerivation (finalAttrs: {
-  pname = "comfyui-plugin";
-  version = "unstable";
-
-  buildInputs = [
-    python3Packages.torch
-  ];
-})
+let
+  pkgs = import <nixpkgs> {
+    overlays = [ (_: _: {
+      inherit (forkedPkgs) widevine-cdm;
+    }) ];
+  };
+  forkedPkgs = import (builtins.fetchTarball {
+    url = "https://github.com/fmbearmf/nixpkgs/archive/449c8b0fbcc87f228294bffad31c0020a6233335.zip";
+  }) { };
+in pkgs.nixos {
+  networking.hostName = "hostname";
+  # your conf
+}
 ```
-```bash
-λ › NIXPKGS_ALLOW_UNFREE=1 nix-build . -A pkgs.pkgsCuda.comfyui -A pkgs.pkgsCuda.comfyui-plugin --dry-run 2>&1 | grep '\-torch-\|comfyui'
-  -> /nix/store/cil26ll55vjsnhf1qv9h8hjdghvcralp-python3.14-torch-2.13.0.drv
-  -> /nix/store/45p9pgak3lbmkq5f9in26187fk386762-python3.14-torch-2.13.0.drv
-  /nix/store/ds45rjvz73v5k3gi3nj3b64bmn7p5s5m-comfyui-plugin-unstable.drv
-  /nix/store/wg21ha6n6h2f398gh06qycv1ribhsn9p-comfyui-0.34.1.drv
-```
-Confirming rocm avoids the issue:
-```
-λ › nix-build . -A pkgs.pkgsRocm.comfyui -A pkgs.pkgsRocm.comfyui-plugin --dry-run 2>&1 | grep '\-torch-\|comfyui'
-  /nix/store/2kx2yrcyz2gmh3v4gfn5lanvqmjg04yv-python3.14-torch-2.13.0.drv
-  /nix/store/ghl4i1c18blw7nvnrqqr06pi0zgagdp3-comfyui-plugin-unstable.drv
-  /nix/store/hw2x7hdpay06j75q0q5mw1av0yn5ilm7-comfyui-0.34.1.drv
-```
+or, depending on how you build your configuration, you can also pass the overlay to [nixpkgs.overlays](https://search.nixos.org/options?channel=26.05&query=nixpkgs.overlays&type=options#show=option%253Anixpkgs.overlays).
