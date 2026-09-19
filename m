@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpauth: fix runtime TLS support
-Date: Sat, 19 Sep 2026 01:44:11 +0000
-Message-ID: <564159.c5738354715@nixpkgs.nixlore.dev>
-In-Reply-To: <564159@nixpkgs.nixlore.dev>
-References: <564159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xreader: 4.6.5 -> 4.6.7, xepub: init at 1.0.1
+Date: Sat, 19 Sep 2026 02:44:12 +0000
+Message-ID: <564257.merged.1789785852@nixpkgs.nixlore.dev>
+In-Reply-To: <564257@nixpkgs.nixlore.dev>
+References: <564257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564159#issuecomment-5738354715
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564257
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564760
+Merged into master as 20b1ddd1aa5ace70c9468305030aa4f9ef79671b.
