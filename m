@@ -1,38 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ginkgo: 2.32.2 -> 2.33.0
-Date: Sat, 19 Sep 2026 21:03:17 +0000
-Message-ID: <565046.patch.e881eaf49096@nixpkgs.nixlore.dev>
-In-Reply-To: <565046@nixpkgs.nixlore.dev>
-References: <565046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nxc-rs: init at 0.4.8
+Date: Sat, 19 Sep 2026 21:09:11 +0000
+Message-ID: <565029.c5745314911@nixpkgs.nixlore.dev>
+In-Reply-To: <565029@nixpkgs.nixlore.dev>
+References: <565029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565046/commits/e881eaf490962fd37131554ebef90e8687b213bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565029#issuecomment-5745314911
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/ginkgo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gi/ginkgo/package.nix b/pkgs/by-name/gi/ginkgo/package.nix
-index 3de830d2d615..f48793ed90f5 100644
---- a/pkgs/by-name/gi/ginkgo/package.nix
-+++ b/pkgs/by-name/gi/ginkgo/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ginkgo";
--  version = "2.32.2";
-+  version = "2.33.0";
- 
-   src = fetchFromGitHub {
-     owner = "onsi";
-     repo = "ginkgo";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-tPw47ItW6S7ULab4ioXhvssd6eNV2CGMM3pzz8dtb9g=";
-+    sha256 = "sha256-jnYnaML+MYOoMB1AKTdCQrmTXunKdWAYafvk7ZbFi8w=";
-   };
-   vendorHash = "sha256-lj8b9f5q9hbPML7uLca74lTCadNOCtGIDmvP+CUwJx4=";
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565029`
+Commit: [`47820da2d2d3fdc19e8994de1f7473983a7ec8fa`](https://github.com/NixOS/nixpkgs/commit/47820da2d2d3fdc19e8994de1f7473983a7ec8fa) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/47820da2d2d3fdc19e8994de1f7473983a7ec8fa..pull/565029/head))
+Merge: [`d84acabeb6a48055cfd5ccb060efe6664fcca86c`](https://github.com/NixOS/nixpkgs/commit/d84acabeb6a48055cfd5ccb060efe6664fcca86c)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35468450147/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nxc-rs
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nxc-rs
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- nxc-rs
