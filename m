@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "llakala" <llakala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opsdroid: 0.30.0 -> 0.31.0
-Date: Sat, 19 Sep 2026 15:12:28 +0000
-Message-ID: <559242.c5742955156@nixpkgs.nixlore.dev>
-In-Reply-To: <559242@nixpkgs.nixlore.dev>
-References: <559242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [26.05] npins: 0.4.1 -> 0.4.2
+Date: Sat, 19 Sep 2026 15:17:07 +0000
+Message-ID: <559196.r5256155994@nixpkgs.nixlore.dev>
+In-Reply-To: <559196@nixpkgs.nixlore.dev>
+References: <559196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559242#issuecomment-5742955156
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559196#pullrequestreview-5256155994
+X-GitHub-Login: llakala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or a switch/flag to remove webexteamssdk from the build closure?
+Approved.
+
+Builds and functions locally.
+
+Reviewed-by: llakala <llakala@users.noreply.github.com>
