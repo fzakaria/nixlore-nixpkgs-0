@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/github-script/manual-file-edits: convert to TypeScript
-Date: Sat, 19 Sep 2026 00:58:45 +0000
-Message-ID: <559963.c5738053321@nixpkgs.nixlore.dev>
-In-Reply-To: <559963@nixpkgs.nixlore.dev>
-References: <559963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: 2.17.1 -> 2.18.1
+Date: Sat, 19 Sep 2026 08:40:22 +0000
+Message-ID: <559697.r5255133047@nixpkgs.nixlore.dev>
+In-Reply-To: <559697@nixpkgs.nixlore.dev>
+References: <559697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559963#issuecomment-5738053321
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/559697#pullrequestreview-5255133047
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #564756
+Approved.
+
+CI failed due to a transient error.
+
+Reviewed-by: chvp <chvp@users.noreply.github.com>
