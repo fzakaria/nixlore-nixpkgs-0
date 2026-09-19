@@ -1,15 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Eschguy" <Eschguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] panvimdoc: 5.0.0 -> 6.0.0
-Date: Sat, 19 Sep 2026 16:16:27 +0000
-Message-ID: <564658.merged.1789834587@nixpkgs.nixlore.dev>
-In-Reply-To: <564658@nixpkgs.nixlore.dev>
-References: <564658@nixpkgs.nixlore.dev>
+Subject: Re: Mealie before 3.21.0 Information Disclosure via Ratings Endpoint
+Date: Sat, 19 Sep 2026 16:17:43 +0000
+Message-ID: <564886.c5743414795@nixpkgs.nixlore.dev>
+In-Reply-To: <564886@nixpkgs.nixlore.dev>
+References: <564886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564658
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564886#issuecomment-5743414795
+X-GitHub-Login: Eschguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb01ed83eb4189bb0df78f0d2089927acfedc9db.
+I've been working to refactor mealie since they went to pnpm, but don't know quite enough to get it past the finish line.
