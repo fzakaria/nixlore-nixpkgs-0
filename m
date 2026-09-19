@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wivrn: 26.6.2 -> 26.9
-Date: Sat, 19 Sep 2026 16:36:30 +0000
-Message-ID: <562838.merged.1789835790@nixpkgs.nixlore.dev>
-In-Reply-To: <562838@nixpkgs.nixlore.dev>
-References: <562838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macmon: 0.6.1 -> 0.8.2
+Date: Sat, 19 Sep 2026 16:37:36 +0000
+Message-ID: <562942.merged.1789835856@nixpkgs.nixlore.dev>
+In-Reply-To: <562942@nixpkgs.nixlore.dev>
+References: <562942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562942
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2847261a5b15ff596e9e4d7989009a6c5e56021d.
+Merged into master as cb7fa064684a3aabe212e3baf9c5fbc35afa3de9.
