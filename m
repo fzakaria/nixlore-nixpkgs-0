@@ -1,51 +1,120 @@
-From: "rachalaraj" <rachalaraj@users.noreply.github.com>
+From: "Rachala Raj" <rachaalaraj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibata-caelestia: init at 0-unstable-2026-09-05
-Date: Sat, 19 Sep 2026 07:52:01 +0000
-Message-ID: <564814@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibata-caelestia: init at 0-unstable-2026-09-05
+Date: Sat, 19 Sep 2026 07:52:02 +0000
+Message-ID: <564814.patch.2370c1b281ae@nixpkgs.nixlore.dev>
+In-Reply-To: <564814@nixpkgs.nixlore.dev>
+References: <564814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564814
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564814/commits/2370c1b281ae1ee9b4eb2ff77e8dff74b54efe3c
 X-GitHub-Login: rachalaraj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[bibata-caelestia](https://github.com/dim-ghub/Bibata-Caelestia) a dynamic Material You themeable cursor theme based on Bibata Modern Classic for Caelestia.
-
-Upstream repository: https://github.com/dim-ghub/Bibata-Caelestia
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Antigravity (Gemini 3.8 Flash)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/564814
-base-commit: 5a43e367a47932f1c9cbc301b873b532a1bede5f
+ pkgs/by-name/bi/bibata-caelestia/package.nix | 94 ++++++++++++++++++++
+ 1 file changed, 94 insertions(+)
+ create mode 100644 pkgs/by-name/bi/bibata-caelestia/package.nix
+
+diff --git a/pkgs/by-name/bi/bibata-caelestia/package.nix b/pkgs/by-name/bi/bibata-caelestia/package.nix
+new file mode 100644
+index 000000000000..e1597ec6cf26
+--- /dev/null
++++ b/pkgs/by-name/bi/bibata-caelestia/package.nix
+@@ -0,0 +1,94 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  makeWrapper,
++  python3,
++  gobject-introspection,
++  librsvg,
++  hyprcursor,
++  nix-update-script,
++}:
++
++let
++  pythonEnv = python3.withPackages (ps: [
++    ps.pygobject3
++    ps.pycairo
++    ps.pillow
++  ]);
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "bibata-caelestia";
++  version = "0-unstable-2026-09-05";
++  __structuredAttrs = true;
++  strictDeps = true;
++
++  src = fetchFromGitHub {
++    owner = "dim-ghub";
++    repo = "Bibata-Caelestia";
++    rev = "8b808e86b617ecc94ae500b1c32b804cc11dd57f";
++    hash = "sha256-Mjiwo1M28ghRmLDQzJc83irc9RDI/lYIh9A81V8M8qI=";
++  };
++
++  nativeBuildInputs = [
++    makeWrapper
++    gobject-introspection
++    hyprcursor
++    pythonEnv
++  ];
++
++  buildInputs = [
++    librsvg
++  ];
++
++  postPatch = ''
++    substituteInPlace builder.py \
++      --replace-fail 'search_dirs.append(Path(__file__).parent / "templates")' \
++                     'search_dirs.append(Path(__file__).parent / "templates"); search_dirs.append(Path(os.environ.get("BIBATA_TEMPLATES_DIR", Path(__file__).resolve().parent.parent / "share/bibata-caelestia/templates")))'
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    export HOME="$TMPDIR"
++    python3 builder.py build --dest "$TMPDIR/Bibata-Caelestia" --size 24
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    install -dm 0755 "$out/share/icons"
++    cp -rf "$TMPDIR/Bibata-Caelestia" "$out/share/icons/"
++
++    install -dm 0755 "$out/share/bibata-caelestia/templates"
++    cp -rf templates/*.svg "$out/share/bibata-caelestia/templates/"
++
++    install -Dm 0755 builder.py "$out/bin/bibata-caelestia-builder"
++    wrapProgram "$out/bin/bibata-caelestia-builder" \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          hyprcursor
++          pythonEnv
++        ]
++      }" \
++      --prefix GI_TYPELIB_PATH : "${lib.makeSearchPath "lib/girepository-1.0" [ librsvg ]}" \
++      --set BIBATA_TEMPLATES_DIR "$out/share/bibata-caelestia/templates"
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--version=branch" ];
++  };
++
++  meta = {
++    description = "Dynamic Material You themeable cursor theme based on Bibata Modern Classic for Caelestia";
++    homepage = "https://github.com/dim-ghub/Bibata-Caelestia";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ rachalaraj ];
++    mainProgram = "bibata-caelestia-builder";
++    platforms = lib.platforms.linux;
++  };
++})
