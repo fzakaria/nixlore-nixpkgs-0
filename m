@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: exegol4
-Date: Sat, 19 Sep 2026 16:26:16 +0000
-Message-ID: <561021.closed.1789835176@nixpkgs.nixlore.dev>
-In-Reply-To: <561021@nixpkgs.nixlore.dev>
-References: <561021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.defcon: migrate to pyproject
+Date: Sat, 19 Sep 2026 19:35:29 +0000
+Message-ID: <560844.merged.1789846529@nixpkgs.nixlore.dev>
+In-Reply-To: <560844@nixpkgs.nixlore.dev>
+References: <560844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/561021
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560844
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into staging as 6819cbce301cc60f6e95ffbde396d1de61c2f54c.
