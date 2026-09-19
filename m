@@ -1,15 +1,15 @@
-From: "MaxwellDupre" <MaxwellDupre@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Infinidream: init at 0.16.1
-Date: Sat, 19 Sep 2026 07:38:47 +0000
-Message-ID: <564296.c5740258152@nixpkgs.nixlore.dev>
-In-Reply-To: <564296@nixpkgs.nixlore.dev>
-References: <564296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] mattermost: 11.7.8 -> 11.7.11; mattermostLatest: 11.8.3 -> 11.10.2
+Date: Sat, 19 Sep 2026 07:57:14 +0000
+Message-ID: <564436.c5740336159@nixpkgs.nixlore.dev>
+In-Reply-To: <564436@nixpkgs.nixlore.dev>
+References: <564436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564296#issuecomment-5740258152
-X-GitHub-Login: MaxwellDupre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564436#issuecomment-5740336159
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed the change to with fetchSubmodules added, and my local copy is at commit 5b5c8b5 but Github is still showing f914d81. My local git says there is not diff between my local copy and Github and both are at commit 5b5c8b5. And I have no idea why or how to change.
+@ofborg build mattermost.tests mattermostLatest.tests
