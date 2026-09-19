@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyporscheconnectapi: 0.2.8 -> 0.2.9
-Date: Sat, 19 Sep 2026 15:42:38 +0000
-Message-ID: <564953.r5256251122@nixpkgs.nixlore.dev>
-In-Reply-To: <564953@nixpkgs.nixlore.dev>
-References: <564953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] bookstack: 26.05.4 -> 26.05.5
+Date: Sat, 19 Sep 2026 15:44:44 +0000
+Message-ID: <564971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564953#pullrequestreview-5256251122
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564971
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #563974.
 
-Change looks good to me.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/564971
+base-commit: c9e7fd6ece29986cf71572dd0fa447d8cd5c97a7
