@@ -1,17 +1,27 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cirrus-cli: fix license
-Date: Sun, 20 Sep 2026 23:27:00 +0000
-Message-ID: <565295.r5262121195@nixpkgs.nixlore.dev>
-In-Reply-To: <565295@nixpkgs.nixlore.dev>
-References: <565295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bleur: fix src and homepage
+Date: Sun, 20 Sep 2026 23:27:17 +0000
+Message-ID: <565372.c5753506270@nixpkgs.nixlore.dev>
+In-Reply-To: <565372@nixpkgs.nixlore.dev>
+References: <565372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565295#pullrequestreview-5262121195
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565372#issuecomment-5753506270
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565372`
+Commit: `dc1ab7619e27d02d15b7216d675180686886fd4e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- bleur
