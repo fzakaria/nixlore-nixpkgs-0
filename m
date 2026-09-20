@@ -1,40 +1,84 @@
-From: "sinanmohd" <sinanmohd@users.noreply.github.com>
+From: "sinanmohd" <sinan@sinanmohd.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/seatd: harden systemd service
-Date: Sun, 20 Sep 2026 01:35:38 +0000
-Message-ID: <565100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/seatd: harden systemd service
+Date: Sun, 20 Sep 2026 01:35:39 +0000
+Message-ID: <565100.patch.dc869a37657f@nixpkgs.nixlore.dev>
+In-Reply-To: <565100@nixpkgs.nixlore.dev>
+References: <565100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565100/commits/dc869a37657f5d64e829f7b9c346f87d2b6133cf
 X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds sandboxing to `seatd.service`. Part of https://github.com/NixOS/nixpkgs/issues/377827
-
-Directly pulled from upstream systemd service, https://github.com/kennylevinsen/seatd/blob/master/contrib/systemd/seatd.service.
-
-- Built on platform:
-  - [x] x86_64-linux
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565100
-base-commit: 53be7b3d7998afdf553328ebb2ec3aeb21e86ea7
+ nixos/modules/services/desktops/seatd.nix | 54 ++++++++++++++++++++++-
+ 1 file changed, 53 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/desktops/seatd.nix b/nixos/modules/services/desktops/seatd.nix
+index 939b9f338af9..f122ac78f756 100644
+--- a/nixos/modules/services/desktops/seatd.nix
++++ b/nixos/modules/services/desktops/seatd.nix
+@@ -55,8 +55,60 @@ in
+         NotifyAccess = "all";
+         SyslogIdentifier = "seatd";
+         ExecStart = "${lib.getExe' pkgs.s6 "s6-notify-socket-from-fd"} ${pkgs.seatd.bin}/bin/seatd -n 1 -u ${cfg.user} -g ${cfg.group} -l ${cfg.logLevel}";
+-        RestartSec = 1;
+         Restart = "always";
++        RestartSec = 1;
++
++        # Filesystem lockdown
++        ProtectHome = true;
++        ProtectSystem = "strict";
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        PrivateTmp = true;
++        ProtectProc = "invisible";
++        ProcSubset = "pid";
++        UMask = "0077";
++
++        # Privilege escalation
++        NoNewPrivileges = true;
++        RestrictSUIDSGID = true;
++
++        # Network
++        PrivateNetwork = true;
++        IPAddressDeny = "any";
++
++        # System call interfaces
++        SystemCallFilter = [
++          "@system-service"
++          "~@resources"
++        ];
++        SystemCallErrorNumber = "EPERM";
++        SystemCallArchitectures = "native";
++
++        # Kernel
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        LockPersonality = true;
++
++        # Namespaces
++        RestrictNamespaces = true;
++
++        # Service capabilities
++        CapabilityBoundingSet = "CAP_SYS_ADMIN CAP_CHOWN CAP_SYS_TTY_CONFIG CAP_DAC_OVERRIDE";
++        RestrictAddressFamilies = "AF_UNIX";
++        RestrictRealtime = true;
++        MemoryDenyWriteExecute = true;
++        ProtectClock = true;
++        ProtectHostname = true;
++
++        # Devices
++        DevicePolicy = "strict";
++        DeviceAllow = [
++          "char-/dev/console rw"
++          "char-drm rw"
++          "char-input rw"
++          "char-tty rw"
++          "/dev/null rw"
++        ];
+       };
+     };
+   };
