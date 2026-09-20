@@ -1,48 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copyq: add darwin support
-Date: Sun, 20 Sep 2026 06:52:33 +0000
-Message-ID: <565146.c5748237031@nixpkgs.nixlore.dev>
-In-Reply-To: <565146@nixpkgs.nixlore.dev>
-References: <565146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] txtpbfmt: 0-unstable-2026-08-03 -> 0-unstable-2026-09-16
+Date: Sun, 20 Sep 2026 06:52:49 +0000
+Message-ID: <565139.c5748238267@nixpkgs.nixlore.dev>
+In-Reply-To: <565139@nixpkgs.nixlore.dev>
+References: <565139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565146#issuecomment-5748237031
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565139#issuecomment-5748238267
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@aaronjheng wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: aaronjheng is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: aaronjheng is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 565146`
-Commit: [`0962c0e549f1d9d2f0332a0f1e522bc833e70baf`](https://github.com/NixOS/nixpkgs/commit/0962c0e549f1d9d2f0332a0f1e522bc833e70baf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0962c0e549f1d9d2f0332a0f1e522bc833e70baf..pull/565146/head))
-Merge: [`e12b6f8ae41b9918a648a1935d2b761c428223f2`](https://github.com/NixOS/nixpkgs/commit/e12b6f8ae41b9918a648a1935d2b761c428223f2)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35495055006/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- copyq
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- copyq
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- copyq
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
