@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] home-assistant: 2026.9.2 -> 2026.9.3
-Date: Sun, 20 Sep 2026 00:09:43 +0000
-Message-ID: <564747.merged.1789862983@nixpkgs.nixlore.dev>
-In-Reply-To: <564747@nixpkgs.nixlore.dev>
-References: <564747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywiim: init at 2.3.7; music-assistant: add pywiim to wiim provider; music-assistant: add tebriel as maintainer
+Date: Sun, 20 Sep 2026 00:20:12 +0000
+Message-ID: <564967.rc4055354006@nixpkgs.nixlore.dev>
+In-Reply-To: <564967.patch.93fba70c6818@nixpkgs.nixlore.dev>
+References: <564967@nixpkgs.nixlore.dev> <564967.patch.93fba70c6818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564747
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564967#discussion_r4055354006
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a321b03c92803c0e63f2ac27cb6cc01acc8a184.
+> diff --git a/pkgs/development/python-modules/pywiim/default.nix b/pkgs/development/python-modules/pywiim/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  ];
+> +
+> +  dependencies = [
+> +    aiohttp
+> +    pydantic
+> +    async-upnp-client
+> +    m3u8
+> +    mutagen
+
+sort
