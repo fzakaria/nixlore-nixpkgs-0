@@ -1,47 +1,27 @@
-From: "Christian Kruse" <cjk@defunct.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] teamviewer: fix screen sharing by adding pipewire to LD_LIBRARY_PATH
-Date: Sun, 20 Sep 2026 01:29:58 +0000
-Message-ID: <565098.patch.ff7a8ef401f6@nixpkgs.nixlore.dev>
-In-Reply-To: <565098@nixpkgs.nixlore.dev>
-References: <565098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brutecraber: init at 0.9.0
+Date: Sun, 20 Sep 2026 01:31:58 +0000
+Message-ID: <565078.c5746734104@nixpkgs.nixlore.dev>
+In-Reply-To: <565078@nixpkgs.nixlore.dev>
+References: <565078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565098/commits/ff7a8ef401f645781420035e06c932a2dd0c7c08
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565078#issuecomment-5746734104
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TeamViewer_Desktop dlopen()s libpipewire-0.3.so.0 at runtime, but the library
-was not in any of its search paths. As a result, incoming connections were
-refused with "Session is not ready for screen sharing".
+## `nixpkgs-review` result
 
-autoPatchelfHook does not detect this runtime dependency, leaving the package
-incomplete. Add pipewire to the wrapper's LD_LIBRARY_PATH.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-(cherry picked from commit 81b89fa2df358e20a8e68967c49133bfb2bb3168)
+Command: `nixpkgs-review pr 565078`
+Commit: `271d13d5bf5c26c6d08dac9f312c6e943e7e8c8f`
+
 ---
- pkgs/by-name/te/teamviewer/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### `x86_64-linux`
 
-diff --git a/pkgs/by-name/te/teamviewer/package.nix b/pkgs/by-name/te/teamviewer/package.nix
-index 51953fad79ee..e96adfcbaf4d 100644
---- a/pkgs/by-name/te/teamviewer/package.nix
-+++ b/pkgs/by-name/te/teamviewer/package.nix
-@@ -20,6 +20,7 @@
-   icu63,
-   nss,
-   minizip,
-+  pipewire,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -131,6 +132,8 @@ stdenv.mkDerivation (finalAttrs: {
-         libxfixes
-         dbus
-         icu63
-+        # dlopen'd by TeamViewer_Desktop for the Wayland ScreenCast portal
-+        pipewire
-       ]
-     }"
-   ];
+  :white_check_mark: 1 package built:
+
+- brutecraber
