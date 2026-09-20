@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ikebuster: init at 0.2.0
-Date: Sun, 20 Sep 2026 09:52:51 +0000
-Message-ID: <565187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ikebuster: init at 0.2.0
+Date: Sun, 20 Sep 2026 09:52:52 +0000
+Message-ID: <565187.patch.fdd15eb3f76d@nixpkgs.nixlore.dev>
+In-Reply-To: <565187@nixpkgs.nixlore.dev>
+References: <565187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565187/commits/fdd15eb3f76d7ba26cf87fb9d984df094a294969
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,60 @@ Content-Transfer-Encoding: 8bit
 Scanner for IKE
 
 https://github.com/myOmikron/ikebuster
-
-Related to https://github.com/NixOS/nixpkgs/issues/81418
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565187
-base-commit: dc166e7d9dfc6746a77b099e8d2f2a76e69b6900
+ pkgs/by-name/ik/ikebuster/package.nix | 46 +++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/ik/ikebuster/package.nix
+
+diff --git a/pkgs/by-name/ik/ikebuster/package.nix b/pkgs/by-name/ik/ikebuster/package.nix
+new file mode 100644
+index 000000000000..02863c1ebb73
+--- /dev/null
++++ b/pkgs/by-name/ik/ikebuster/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  fetchFromGitHub,
++  libpcap,
++  nix-update-script,
++  pkg-config,
++  rustPlatform,
++  versionCheckHook,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ikebuster";
++  version = "0.2.0";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "myOmikron";
++    repo = "ikebuster";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7+i/Zzjey555M3fv7KBNsgSapehz1OUhzrTUIWmO/qM=";
++  };
++
++  buildFeatures = [ "bin" ];
++
++  cargoHash = "sha256-hFi9CaG4xaP5bf152Be1ihubtmYLEauDkeBhoeXkkAw=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ libpcap ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  # Cargo.lock is outdated
++  doInstallCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Scanner for IKE";
++    homepage = "https://github.com/myOmikron/ikebuster";
++    changelog = "https://github.com/myOmikron/ikebuster/blob/${finalAttrs.src.rev}/Changelog.md";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++    mainProgram = "ikebuster";
++  };
++})
