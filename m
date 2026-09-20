@@ -1,30 +1,27 @@
-From: "yvnth" <yashupress@gmail.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ols: add yvnth as maintainer
-Date: Sun, 20 Sep 2026 22:32:52 +0000
-Message-ID: <565361.patch.26648033f078@nixpkgs.nixlore.dev>
-In-Reply-To: <565361@nixpkgs.nixlore.dev>
-References: <565361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] static-server: 1.2.1 -> 1.4.0
+Date: Sun, 20 Sep 2026 22:35:14 +0000
+Message-ID: <565357.c5753167464@nixpkgs.nixlore.dev>
+In-Reply-To: <565357@nixpkgs.nixlore.dev>
+References: <565357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565361/commits/26648033f078d18111cfc582e7acfe750255d77e
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565357#issuecomment-5753167464
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ol/ols/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ol/ols/package.nix b/pkgs/by-name/ol/ols/package.nix
-index f111c3da209a..b5b0b7ad6818 100644
---- a/pkgs/by-name/ol/ols/package.nix
-+++ b/pkgs/by-name/ol/ols/package.nix
-@@ -58,6 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       astavie
-       atomicptr
-+      yvnth
-     ];
-     mainProgram = "ols";
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565357`
+Commit: `a50200212f1ecfa30ba93c16344e6ed81428c412`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- static-server
