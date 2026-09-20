@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taze: 20.0.1 -> 21.1.0
-Date: Sat, 19 Sep 2026 17:18:38 +0000
-Message-ID: <554255.merged.1789838318@nixpkgs.nixlore.dev>
-In-Reply-To: <554255@nixpkgs.nixlore.dev>
-References: <554255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pokemmo-installer: drop, pokemmo: init at 32920
+Date: Sun, 20 Sep 2026 03:04:55 +0000
+Message-ID: <554418.c5747215871@nixpkgs.nixlore.dev>
+In-Reply-To: <554418@nixpkgs.nixlore.dev>
+References: <554418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554255
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554418#issuecomment-5747215871
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a957e4168b58a5776eb7df95c37c735b326a4c40.
+Thanks for working on this, I'd love to see it available! Could you please resolve the merge conflicts when you have a chance?
