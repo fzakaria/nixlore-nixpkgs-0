@@ -1,80 +1,53 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_zulip:_5.12.4_=E2=86=92_5.13.1?=
-Date: Sun, 20 Sep 2026 09:46:28 +0000
-Message-ID: <565186.patch.86c2caddf63a@nixpkgs.nixlore.dev>
-In-Reply-To: <565186@nixpkgs.nixlore.dev>
-References: <565186@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ikebuster: init at 0.2.0
+Date: Sun, 20 Sep 2026 09:52:51 +0000
+Message-ID: <565187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565186/commits/86c2caddf63aea0e76ad261710613ab0984529a3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 49c81b78455573fb019fda356f073c82d42415f7)
----
- pkgs/by-name/zu/zulip/package.nix | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+Scanner for IKE
 
-diff --git a/pkgs/by-name/zu/zulip/package.nix b/pkgs/by-name/zu/zulip/package.nix
-index 9d1fca11cf12..a71e30515fc9 100644
---- a/pkgs/by-name/zu/zulip/package.nix
-+++ b/pkgs/by-name/zu/zulip/package.nix
-@@ -4,35 +4,38 @@
-   fetchFromGitHub,
-   fetchPnpmDeps,
-   nodejs,
--  pnpm_11,
-+  pnpm_12,
-   pnpmConfigHook,
-   python3,
--  electron_42,
-+  electron_44,
-   makeDesktopItem,
-   makeBinaryWrapper,
-   copyDesktopItems,
- }:
- 
- let
--  electron = electron_42;
--  pnpm = pnpm_11;
-+  electron = electron_44;
-+  pnpm = pnpm_12;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zulip";
--  version = "5.12.4";
-+  version = "5.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "zulip";
-     repo = "zulip-desktop";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0TQKQfjfA1Nn/xvtHF0t6i+whLkyu1kVwuZ62Z0AZgk=";
-+    hash = "sha256-bYN63EQo+c0SIz3BBIwkAS1QqS7+sg7JdpoOekVYq5Q=";
-   };
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   pnpmDeps = fetchPnpmDeps {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-D9Ge0Ao1fnVA1hk+K1ScZ3iCnl1+iqUtZSG5ACO2H2M=";
-+    hash = "sha256-7F1mRrNgU9Ki7yfkz46LXgw10bY5roJP12oo4wSg91s=";
-   };
- 
-   nativeBuildInputs = [
-@@ -91,6 +94,9 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Desktop client for Zulip Chat";
-     homepage = "https://zulip.com";
-+    donationPage = "https://zulip.com/help/support-zulip-project";
-+    downloadPage = "https://github.com/zulip/zulip-desktop";
-+    changelog = "https://github.com/zulip/zulip-desktop/blob/v${finalAttrs.version}/changelog.md";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ andersk ];
-     platforms = lib.platforms.linux;
+https://github.com/myOmikron/ikebuster
+
+Related to https://github.com/NixOS/nixpkgs/issues/81418
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565187
+base-commit: dc166e7d9dfc6746a77b099e8d2f2a76e69b6900
