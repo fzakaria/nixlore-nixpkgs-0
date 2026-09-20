@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.uzem: 0-unstable-2026-04-20 -> 0-unstable-2026-08-23
-Date: Sun, 20 Sep 2026 16:56:27 +0000
-Message-ID: <565195.merged.1789923387@nixpkgs.nixlore.dev>
-In-Reply-To: <565195@nixpkgs.nixlore.dev>
-References: <565195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plotext: 5.3.2 -> 6.1.0
+Date: Sun, 20 Sep 2026 17:14:20 +0000
+Message-ID: <565159.r5261178345@nixpkgs.nixlore.dev>
+In-Reply-To: <565159@nixpkgs.nixlore.dev>
+References: <565159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565195
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565159#pullrequestreview-5261178345
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f39ed3fb9c31e70c60a3458d80513e8957c0836b.
+Changes requested.
+
+nixpkgs-review build failures
