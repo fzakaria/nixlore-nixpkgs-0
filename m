@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tea-dash: 0.3.7 -> 0.3.8
-Date: Sun, 20 Sep 2026 18:47:14 +0000
-Message-ID: <565307.patch.1f29d969ef22@nixpkgs.nixlore.dev>
-In-Reply-To: <565307@nixpkgs.nixlore.dev>
-References: <565307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gvisor: make the package updateable by nixpkgs-update
+Date: Sun, 20 Sep 2026 18:48:02 +0000
+Message-ID: <565284.rc4057751873@nixpkgs.nixlore.dev>
+In-Reply-To: <565284.rc4057644914@nixpkgs.nixlore.dev>
+References: <565284@nixpkgs.nixlore.dev> <565284.rc4057644914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565307/commits/1f29d969ef2242a79e6914e87280810a4de8cb2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565284#discussion_r4057751873
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tea-dash/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/gv/gvisor/update.sh b/pkgs/by-name/gv/gvisor/update.sh
 
-diff --git a/pkgs/by-name/te/tea-dash/package.nix b/pkgs/by-name/te/tea-dash/package.nix
-index 5c3304c3f003..47e0984b7328 100644
---- a/pkgs/by-name/te/tea-dash/package.nix
-+++ b/pkgs/by-name/te/tea-dash/package.nix
-@@ -9,17 +9,17 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tea-dash";
--  version = "0.3.7";
-+  version = "0.3.8";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "gbarany";
-     repo = "tea-dash";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-SbbrPWL33PrD02S58c50Gk9xOiu/5pRuccK9vrKViqE=";
-+    hash = "sha256-0MUzkbQzyp1TRZaHnCmIR+1MjBzmqBndaBmVTBMCPGI=";
-   };
- 
--  vendorHash = "sha256-pnZbFXZX34xUUUMCR8zSplbBnwdYfrPDRssHQDcBA6o=";
-+  vendorHash = "sha256-CNty+TgwujfTguhwIXurtz2ILBnGYonVjgrJOtXO644=";
- 
-   ldflags = [
-     "-s"
+No, it isn't because the `'^release-(.*)'` tags don't actually contain the bazel-generated backages. The update script resolves those tags to revs on the synthetic `go` branch. The existing comment in this file explained that vaguely.
