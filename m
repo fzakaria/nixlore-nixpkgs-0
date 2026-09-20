@@ -1,25 +1,42 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: mark as broken on aarch64-linux (last successful Hydra build 2024)
-Date: Sun, 20 Sep 2026 19:16:04 +0000
-Message-ID: <565239.c5752024188@nixpkgs.nixlore.dev>
-In-Reply-To: <565239@nixpkgs.nixlore.dev>
-References: <565239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] schemesh: 1.0.1 -> 1.0.2
+Date: Sun, 20 Sep 2026 19:16:55 +0000
+Message-ID: <565312.c5752030079@nixpkgs.nixlore.dev>
+In-Reply-To: <565312@nixpkgs.nixlore.dev>
+References: <565312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565239#issuecomment-5752024188
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565312#issuecomment-5752030079
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> honestly, there is no need to do (linux aarch64) + (darwin) when isAarch64 covers both cases. You can change this for all 3 packages. just test for stdenv.hostPlatform.isAarch64
+## :white_check_mark: `nixpkgs-review` result
 
-Thanks for the review! I originally split them because the packages are actually failing for completely different reasons on aarch64-linux versus aarch64-darwin.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-My main concern with consolidating them into a single isAarch64 check is maintainability: if someone later fixes the build for just one platform (e.g., they fix Darwin and don't have a Linux machine to test) and they remove the isAarch64 flag, it will immediately re-break aarch64-linux on Hydra.
+Command: `nixpkgs-review pr 565312`
+Commit: [`7d8890e9ffc7080b15ae8bb9afe60eeeec32c2ef`](https://github.com/NixOS/nixpkgs/commit/7d8890e9ffc7080b15ae8bb9afe60eeeec32c2ef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7d8890e9ffc7080b15ae8bb9afe60eeeec32c2ef..pull/565312/head))
+Merge: [`3f6562ad258e93f28a96a7128d53c9e3be45ddec`](https://github.com/NixOS/nixpkgs/commit/3f6562ad258e93f28a96a7128d53c9e3be45ddec)
 
-Splitting them allows future maintainers to easily fix and remove the flags independently. It is also a more historically common pattern in Nixpkgs and makes the specific failure conditions much easier to grep/search for.
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/35531557250/attempts/1
 
-Does that reasoning make sense to keep them separated? If you strongly prefer the single check for brevity, I can change it, but I'd want to add a descriptive comment clearly warning about both platforms.
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Edit: I'm also not 100% sure if this would inadvertently mark aarch64-{freebsd, netbsd, openbsd} as broken, just in case the Unix package actually works on any of those.
+- schemesh
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- schemesh
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- schemesh
