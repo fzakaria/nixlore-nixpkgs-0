@@ -1,17 +1,15 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "AkosSeres" <AkosSeres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] tela-icon-theme: 2025-02-10 -> 2026-07-07, add novalkun as maintainer
-Date: Sun, 20 Sep 2026 15:42:07 +0000
-Message-ID: <565267.r5260964741@nixpkgs.nixlore.dev>
-In-Reply-To: <565267@nixpkgs.nixlore.dev>
-References: <565267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: use JDK 25 for Gradle client
+Date: Sun, 20 Sep 2026 15:42:41 +0000
+Message-ID: <565250.closed.1789918961@nixpkgs.nixlore.dev>
+In-Reply-To: <565250@nixpkgs.nixlore.dev>
+References: <565250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565267#pullrequestreview-5260964741
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565250
+X-GitHub-Login: AkosSeres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: novalkun <novalkun@users.noreply.github.com>
+Closed without merging.
