@@ -1,43 +1,122 @@
 From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rubyPackages.rbtrace: fix riscv64-linux & loongarch64 build
-Date: Sun, 20 Sep 2026 13:56:26 +0000
-Message-ID: <565242.patch.cf624aa9a290@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitlab: fix riscv64-linux
+Date: Sun, 20 Sep 2026 13:56:27 +0000
+Message-ID: <565242.patch.479c2cf64fe0@nixpkgs.nixlore.dev>
 In-Reply-To: <565242@nixpkgs.nixlore.dev>
 References: <565242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565242/commits/cf624aa9a290b7ed07c33571d50330f138fef627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565242/commits/479c2cf64fe05272bb9902c8c5cad45a2b65921c
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ruby-modules/gem-config/default.nix            | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/by-name/gi/gitlab/package.nix | 80 ++++++++++++++++++------------
+ 1 file changed, 47 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index 422c973fe2de..31f930ef1086 100644
---- a/pkgs/development/ruby-modules/gem-config/default.nix
-+++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -1045,6 +1045,20 @@ in
-     buildFlags = [ "--with-ssh" ];
-   };
+diff --git a/pkgs/by-name/gi/gitlab/package.nix b/pkgs/by-name/gi/gitlab/package.nix
+index ddeb9be9bbdb..aa70fd9bb534 100644
+--- a/pkgs/by-name/gi/gitlab/package.nix
++++ b/pkgs/by-name/gi/gitlab/package.nix
+@@ -23,6 +23,9 @@
+   rustc,
+   rustPlatform,
  
-+  rbtrace =
-+    attrs:
-+    # unpack the vendored msgpack so the gnu-config hook can refresh its old config.{guess,sub}
-+    lib.optionalAttrs (stdenv.hostPlatform.isRiscV64 || stdenv.hostPlatform.isLoongArch64) {
-+      dontBuild = false;
-+      postPatch = ''
-+        tar -xzf ext/src/msgpack-1.1.0.tar.gz -C ext/src
-+      '';
-+      preConfigure = ''
-+        tar -czf ext/src/msgpack-1.1.0.tar.gz -C ext/src msgpack-1.1.0
-+        rm -r ext/src/msgpack-1.1.0
-+      '';
-+    };
++  # gitlab-glaz
++  buildPackages,
 +
-   sassc = attrs: {
-     nativeBuildInputs = [ rake ];
-     dontBuild = false;
+   # gpgme
+   pkg-config,
+ 
+@@ -67,45 +70,56 @@ let
+         buildFlags = [ "--enable-system-libraries" ];
+       };
+ 
+-      gitlab-glaz = attrs: {
+-        cargoDeps = rustPlatform.fetchCargoVendor {
+-          src = stdenv.mkDerivation {
+-            inherit (buildRubyGem { inherit (attrs) gemName version source; })
+-              name
+-              src
+-              unpackPhase
+-              nativeBuildInputs
+-              ;
+-            dontBuilt = true;
+-            installPhase = ''
+-              cp -R ext/glaz $out
+-              cp Cargo.lock $out
+-            '';
++      gitlab-glaz =
++        attrs:
++        {
++          cargoDeps = rustPlatform.fetchCargoVendor {
++            src = stdenv.mkDerivation {
++              inherit (buildRubyGem { inherit (attrs) gemName version source; })
++                name
++                src
++                unpackPhase
++                nativeBuildInputs
++                ;
++              dontBuilt = true;
++              installPhase = ''
++                cp -R ext/glaz $out
++                cp Cargo.lock $out
++              '';
++            };
++            hash = "sha256-5fGoW6TpkIQ8OIXjt2fLGzG9xhZ2TT+v2zLH1ecItII=";
+           };
+-          hash = "sha256-5fGoW6TpkIQ8OIXjt2fLGzG9xhZ2TT+v2zLH1ecItII=";
+-        };
+ 
+-        dontBuild = false;
++          dontBuild = false;
+ 
+-        nativeBuildInputs = [
+-          cargo
+-          rustc
+-          rustPlatform.cargoSetupHook
+-          rustPlatform.bindgenHook
+-        ];
++          nativeBuildInputs = [
++            cargo
++            rustc
++            rustPlatform.cargoSetupHook
++            rustPlatform.bindgenHook
++          ];
+ 
+-        disallowedReferences = [
+-          rustc.unwrapped
+-        ];
++          disallowedReferences = [
++            rustc.unwrapped
++          ];
+ 
+-        preInstall = ''
+-          export CARGO_HOME="$PWD/../.cargo/"
+-        '';
++          preInstall = ''
++            export CARGO_HOME="$PWD/../.cargo/"
++          '';
+ 
+-        postInstall = ''
+-          find $out -type f -name .rustc_info.json -delete
+-        '';
+-      };
++          postInstall = ''
++            find $out -type f -name .rustc_info.json -delete
++          '';
++        }
++        // lib.optionalAttrs stdenv.hostPlatform.isRiscV64 {
++          # protoc-bin-vendored ships no riscv64 protoc
++          postPatch = ''
++            substituteInPlace $cargoDepsCopy/source-*/glaz-proto-*/build.rs \
++              --replace-fail 'protoc_bin_vendored::protoc_bin_path()?' \
++                'std::path::PathBuf::from(std::env::var("PROTOC")?)'
++          '';
++          PROTOC = lib.getExe' buildPackages.protobuf "protoc";
++        };
+ 
+       gitlab-glfm-markdown = attrs: {
+         cargoDeps = rustPlatform.fetchCargoVendor {
