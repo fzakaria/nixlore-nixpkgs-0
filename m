@@ -1,19 +1,15 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "alt-romes" <alt-romes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipass: init at 2026.09.0
-Date: Sun, 20 Sep 2026 07:26:27 +0000
-Message-ID: <562875.c5748390062@nixpkgs.nixlore.dev>
-In-Reply-To: <562875@nixpkgs.nixlore.dev>
-References: <562875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc9142.hie-bios: fix build
+Date: Sun, 20 Sep 2026 08:37:12 +0000
+Message-ID: <563044.c5748713955@nixpkgs.nixlore.dev>
+In-Reply-To: <563044@nixpkgs.nixlore.dev>
+References: <563044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562875#issuecomment-5748390062
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563044#issuecomment-5748713955
+X-GitHub-Login: alt-romes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Theming LGTM in the NixOS test as well, so it's probably not *fundamentally* broken.
-
-https://github.com/user-attachments/assets/2fdf82e8-c206-4a05-8184-5ab143ae889c
-
-(The title bar is from IceWM and unrelated)
+We released 0.14 a few days ago! https://hackage.haskell.org/package/haskell-debugger-0.14.0.0
