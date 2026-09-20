@@ -1,39 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sinanmohd" <sinanmohd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pdm-build-locked: 0.3.7 -> 0.3.8
-Date: Sun, 20 Sep 2026 01:52:22 +0000
-Message-ID: <565105.patch.4bf8ecbcd643@nixpkgs.nixlore.dev>
-In-Reply-To: <565105@nixpkgs.nixlore.dev>
-References: <565105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/seatd: harden systemd service
+Date: Sun, 20 Sep 2026 01:53:06 +0000
+Message-ID: <565100.c5746856566@nixpkgs.nixlore.dev>
+In-Reply-To: <565100@nixpkgs.nixlore.dev>
+References: <565100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565105/commits/4bf8ecbcd643bdb8d55fe29d3887e439d36e11db
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565100#issuecomment-5746856566
+X-GitHub-Login: sinanmohd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pdm-build-locked/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pdm-build-locked/default.nix b/pkgs/development/python-modules/pdm-build-locked/default.nix
-index 669d95db81af..39d04b7908b5 100644
---- a/pkgs/development/python-modules/pdm-build-locked/default.nix
-+++ b/pkgs/development/python-modules/pdm-build-locked/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "pdm-build-locked";
--  version = "0.3.7";
-+  version = "0.3.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-build-locked";
-     tag = version;
--    hash = "sha256-ONDKW3KIOKnrOWD/T/W7Do/4/CfgET4TpfYcLha5mVg=";
-+    hash = "sha256-zRgo62TrDM0mch4z4hDnufKhe4cLmqWMxNMheY5uL/8=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565100`
+Commit: `dc869a37657f5d64e829f7b9c346f87d2b6133cf`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
