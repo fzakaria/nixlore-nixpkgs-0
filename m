@@ -1,25 +1,25 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nextcloud33Packages: update
-Date: Sun, 20 Sep 2026 09:06:34 +0000
-Message-ID: <565174.patch.aaebf65ae594@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nextcloud34Packages: update
+Date: Sun, 20 Sep 2026 09:06:35 +0000
+Message-ID: <565174.patch.4cc90cb5b60c@nixpkgs.nixlore.dev>
 In-Reply-To: <565174@nixpkgs.nixlore.dev>
 References: <565174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565174/commits/aaebf65ae594bc8d8cc9028b99e95e7fe2f57c5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565174/commits/4cc90cb5b60c8d308cfa6c10d9a31d7fd6e2cd5c
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nextcloud/packages/33.json | 122 ++++++++++++------------
- 1 file changed, 61 insertions(+), 61 deletions(-)
+ pkgs/servers/nextcloud/packages/34.json | 128 ++++++++++++------------
+ 1 file changed, 64 insertions(+), 64 deletions(-)
 
-diff --git a/pkgs/servers/nextcloud/packages/33.json b/pkgs/servers/nextcloud/packages/33.json
-index e7e7a4ebabd4..abf56db67dd0 100644
---- a/pkgs/servers/nextcloud/packages/33.json
-+++ b/pkgs/servers/nextcloud/packages/33.json
+diff --git a/pkgs/servers/nextcloud/packages/34.json b/pkgs/servers/nextcloud/packages/34.json
+index c83618f2315c..e0889c26045d 100644
+--- a/pkgs/servers/nextcloud/packages/34.json
++++ b/pkgs/servers/nextcloud/packages/34.json
 @@ -1,9 +1,9 @@
  {
    "bookmarks": {
@@ -59,6 +59,19 @@ index e7e7a4ebabd4..abf56db67dd0 100644
 +    "version": "1.0.3",
      "description": "In proprietary environments, changes in events and contacts are nowadays usually pushed to other clients so that they can update their views almost in real-time.\n\nWebDAV however (and in this context, especially CalDAV and CardDAV) doesn't currently support push notifications of clients when a collection has changed. So clients have to periodically ask the server for changes. This causes unnecessary delays and battery usage.\n\nThe WebDAV-Push standard, which is currently in development, wants to solve this problem with an open protocol, too.\n\nThis is the server part of these efforts to draft a standard and provide a working implementation (server + client) in order to demonstrate it.\n\n\nThe current WebDAV-Push draft is provided by [@bitfireAT](https://github.com/bitfireAT).\n          \nThis Nextcloud extension has been developed by [@verdigado](https://github.com/verdigado).",
      "homepage": "",
+     "licenses": [
+@@ -80,9 +80,9 @@
+     ]
+   },
+   "deck": {
+-    "hash": "sha256-2KcGPN1iJdGdwogzpxcFBsrG9eQpoCDiO82MLYMVvDk=",
+-    "url": "https://github.com/nextcloud-releases/deck/releases/download/v1.18.4/deck-v1.18.4.tar.gz",
+-    "version": "1.18.4",
++    "hash": "sha256-2v7GY1/zr1D7b3MzAGTvYVORC+L6Q00u2/gEMmMSIlM=",
++    "url": "https://github.com/nextcloud-releases/deck/releases/download/v1.18.5/deck-v1.18.5.tar.gz",
++    "version": "1.18.5",
+     "description": "Deck is a kanban style organization tool aimed at personal planning and project organization for teams integrated with Nextcloud.\n\n\n- 📥 Add your tasks to cards and put them in order\n- 📄 Write down additional notes in Markdown\n- 🔖 Assign labels for even better organization\n- 👥 Share with your team, friends or family\n- 📎 Attach files and embed them in your Markdown description\n- 💬 Discuss with your team using comments\n- ⚡ Keep track of changes in the activity stream\n- 🚀 Get your project organized",
+     "homepage": "https://github.com/nextcloud/deck",
      "licenses": [
 @@ -90,9 +90,9 @@
      ]
