@@ -1,15 +1,15 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wordpress_6_9: 6.9.7 -> 6.9.8, wordpress_7_0: 7.0.4 -> 7.0.5, wordpress_7_1: 7.1 -> 7.1.1
-Date: Sun, 20 Sep 2026 13:15:30 +0000
-Message-ID: <564339.c5750033219@nixpkgs.nixlore.dev>
-In-Reply-To: <564339@nixpkgs.nixlore.dev>
-References: <564339@nixpkgs.nixlore.dev>
+Subject: Re: Pomerium: Pre-Auth Memory Exhaustion via Unbounded zstd Decompression in HPKE Callback
+Date: Sun, 20 Sep 2026 14:55:59 +0000
+Message-ID: <564517.c5750561732@nixpkgs.nixlore.dev>
+In-Reply-To: <564517@nixpkgs.nixlore.dev>
+References: <564517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564339#issuecomment-5750033219
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564517#issuecomment-5750561732
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+0.32.9 in nixos-unstable is unaffected; let's just sync nixos-26.05 to the current nixos-unstable state.
