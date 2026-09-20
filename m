@@ -1,29 +1,53 @@
-From: "caniko" <caniko@users.noreply.github.com>
+From: "thebigjc" <thebigjc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] typedb, typedb-console, nixos/typedb: init at 3.13.0
-Date: Sun, 20 Sep 2026 04:00:41 +0000
-Message-ID: <565068.c5747498387@nixpkgs.nixlore.dev>
-In-Reply-To: <565068@nixpkgs.nixlore.dev>
-References: <565068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] raiderio-client: init at 6.0.4
+Date: Sun, 20 Sep 2026 04:03:16 +0000
+Message-ID: <565124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565068#issuecomment-5747498387
-X-GitHub-Login: caniko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565124
+X-GitHub-Login: thebigjc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Remote build evidence (nixpkgs-review-gha)
+Add the Raider.IO Desktop Client for World of Warcraft (`raiderio-client`).
+Raider.IO is a companion utility for World of Warcraft Mythic+ and raid progression tracking, addon synchronization, and character profile updates.
+Homepage: https://raider.io
 
-Both packages build from source with unit suites green on both Linux platforms:
+Assisted by AI (Antigravity), reviewed and tested on NixOS by maintainer.
 
-- Run: https://github.com/caniko/nixpkgs-review-gha/actions/runs/35485925059 (PR head `33c6d51c9`)
-- x86_64-linux: **2 packages built: typedb typedb-console** (unit results in the log, e.g. console 36 passed; server member libs green)
-- aarch64-linux: **2 packages built** likewise
-- Cache delivery: `https://attic.candee.baby/nixpkgs-review-gha` (public) — `typedb-3.13.0` (`/nix/store/d03mvf55jikfdbzvkrmaaqwjll0y08mc-typedb-3.13.0`, 72.4 MiB) and `typedb-console-3.13.0` (`/nix/store/lqji7p406a6x30f7xijiw674y1q3a988-...`) pushed and substitutable under the published trust key.
+## Things done
 
-Iteration history for reviewers: by-name layout fix, duplicate maintainer dropped, vendor hashes resolved from fixed-output outputs, libclang via `bindgenHook`, full-tree protocol path patch (subdirectory vendoring drops sibling `proto/`), unit gates scoped around the stale `steps`/`http_steps` helpers and via `cargoTestFlags`.
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Remaining on my side:
-- The `Lint / commits` failure (`2664e9f90` subject lacks a type prefix) needs a history rewrite + force-push; doing that with owner approval, not unilaterally.
-- `Lint / nixpkgs-vet` failed on missing KVM on that runner (infra, unrelated to this change).
-- Awaiting ofborg package builds and the `nixos/tests/typedb.nix` run for the service test evidence.
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565124
+base-commit: 3cd1db6d9dd22f4b1dc12d45da564b98297ccf5b
