@@ -1,39 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.spacelift-io_spacelift: 1.54.0 -> 1.55.0
-Date: Sun, 20 Sep 2026 13:14:15 +0000
-Message-ID: <565232.patch.6d89d26b0339@nixpkgs.nixlore.dev>
-In-Reply-To: <565232@nixpkgs.nixlore.dev>
-References: <565232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jffi: 1.3.15 -> 1.4.1
+Date: Sun, 20 Sep 2026 13:18:09 +0000
+Message-ID: <565220.c5750046360@nixpkgs.nixlore.dev>
+In-Reply-To: <565220@nixpkgs.nixlore.dev>
+References: <565220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565232/commits/6d89d26b0339fa1d2560fb4dc070b9212abbeac8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565220#issuecomment-5750046360
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index ecda5c884561..8066f0e0a44e 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1247,13 +1247,13 @@
-     "vendorHash": "sha256-skswuFKhN4FFpIunbom9rM/FVRJVOFb1WwHeAIaEjn8="
-   },
-   "spacelift-io_spacelift": {
--    "hash": "sha256-YII7lvargOUDhw+pBFcKNrSyjDHhyk3AErN9N9LFrpE=",
-+    "hash": "sha256-Kn43SQM/uxNd32g+nm40fmLStPXyHhuGUX48g16AvKw=",
-     "homepage": "https://registry.terraform.io/providers/spacelift-io/spacelift",
-     "owner": "spacelift-io",
-     "repo": "terraform-provider-spacelift",
--    "rev": "v1.54.0",
-+    "rev": "v1.55.0",
-     "spdx": "MIT",
--    "vendorHash": "sha256-Yg4EcYUckcnAeADgCo1U1pdsltDVrH0Uma7u9vU3nE8="
-+    "vendorHash": "sha256-XpXZqb6j6WdTFowdwNf3e8i9lg69tavzb2H65LyQJvE="
-   },
-   "splunk-terraform_signalfx": {
-     "hash": "sha256-KoPLEVzR/MtMTrufqvxrOuVsfjCUXQ9UMbqjosAy2oc=",
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565220`
+Commit: [`551c629830bdae211d6bd5dc64e62292e0dc4622`](https://github.com/NixOS/nixpkgs/commit/551c629830bdae211d6bd5dc64e62292e0dc4622) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/551c629830bdae211d6bd5dc64e62292e0dc4622..pull/565220/head))
+Merge: [`b00bd65b43b9387e988fa7d98ced4b56d1e42b83`](https://github.com/NixOS/nixpkgs/commit/b00bd65b43b9387e988fa7d98ced4b56d1e42b83)
+
+Logs: https://github.com/bachp/nixpkgs-review-gha/actions/runs/35512893135/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://bachp-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    bachp-nixpkgs-review-gha.cachix.org-1:CI/v+Fc0RnhFck42q60eNjzTJ2fp6HglnI75SuE4PeY=
+  ' \
+  /nix/store/csqf0vvg4bc5c6gxsjsz7ndmvaaccz1h-jffi-1.4.1
+```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://bachp-nixpkgs-review-gha.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    bachp-nixpkgs-review-gha.cachix.org-1:CI/v+Fc0RnhFck42q60eNjzTJ2fp6HglnI75SuE4PeY=
+  ' \
+  /nix/store/0am1dd7dy7clvy24l4qyikl1fy0gim8p-jffi-1.4.1
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jffi
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- jffi
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
