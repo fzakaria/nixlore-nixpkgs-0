@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imnodes: fix version; enable strictDeps, structuredAttrs
-Date: Sun, 20 Sep 2026 01:14:42 +0000
-Message-ID: <561110.merged.1789866882@nixpkgs.nixlore.dev>
-In-Reply-To: <561110@nixpkgs.nixlore.dev>
-References: <561110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gimpPlugins: fix various versions
+Date: Sun, 20 Sep 2026 01:15:08 +0000
+Message-ID: <561125.r5258731909@nixpkgs.nixlore.dev>
+In-Reply-To: <561125@nixpkgs.nixlore.dev>
+References: <561125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561110
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561125#pullrequestreview-5258731909
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb3c75a47c9462501595eba3888c3005d4d3d259.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
