@@ -1,22 +1,19 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qemu-vm: retain gcroots while qemu is running
-Date: Tue, 08 Sep 2026 00:19:53 +0000
-Message-ID: <440579.r5136089555@nixpkgs.nixlore.dev>
-In-Reply-To: <440579@nixpkgs.nixlore.dev>
-References: <440579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests: RFC: change `Machine.systemctl` to use `Machine.succeed`
+Date: Sun, 20 Sep 2026 13:18:46 +0000
+Message-ID: <440661.r5260666551@nixpkgs.nixlore.dev>
+In-Reply-To: <440661@nixpkgs.nixlore.dev>
+References: <440661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440579#pullrequestreview-5136089555
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/440661#pullrequestreview-5260666551
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `staging-nixos`, but 32 commits from the `master` branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the `master` branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request).
-- If the changes should go to the `staging-nixos` branch, rebase your PR onto the correct merge-base:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/staging-nixos HEAD) $(git merge-base upstream/master HEAD)
-  git rebase --onto 6d23318049e1963a9c3a8697eccd122b193330db 016f204450bafc63e4c8c376ab5feb38f213d540
-  git push --force-with-lease
-  ```
+Not tested yet.
+
+I think it's what we wanted, however this method has some use, esp. for talking to user-level daemon instances, so the least we should be doing is adding an `allow_failure` argument that falls back to `self.execute` when `True`.
+
+Re. breaking, I'm unsure: this seems like the right thing to do and something I'd consider rarely enough to be used with a failing call, so we're probably fine. Curious to learn what the others think though.
