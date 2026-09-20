@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] libsepol: fix homepage
-Date: Sun, 20 Sep 2026 03:09:37 +0000
-Message-ID: <565116.patch.56ba49ecebca@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] eigen: fix homepage
+Date: Sun, 20 Sep 2026 03:09:38 +0000
+Message-ID: <565116.patch.5a7f80fcccf8@nixpkgs.nixlore.dev>
 In-Reply-To: <565116@nixpkgs.nixlore.dev>
 References: <565116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/56ba49ecebcaaf5263ead01dc532b1e02538a66a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/5a7f80fcccf8d45195c3ae3bf6fbb68145553141
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libsepol/package.nix | 2 +-
+ pkgs/by-name/ei/eigen/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libsepol/package.nix b/pkgs/by-name/li/libsepol/package.nix
-index a81941faaf6c..1d28815ffb93 100644
---- a/pkgs/by-name/li/libsepol/package.nix
-+++ b/pkgs/by-name/li/libsepol/package.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/ei/eigen/package.nix b/pkgs/by-name/ei/eigen/package.nix
+index 8b1c86f12fd8..7700878c1122 100644
+--- a/pkgs/by-name/ei/eigen/package.nix
++++ b/pkgs/by-name/ei/eigen/package.nix
+@@ -52,7 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+   __structuredAttrs = true;
  
    meta = {
-     description = "SELinux binary policy manipulation library";
--    homepage = "http://userspace.selinuxproject.org";
-+    homepage = "https://github.com/SELinuxProject/selinux";
-     platforms = lib.platforms.linux;
-     # Note: changing maintainers here changes maintainers for all SELinux-related libraries
+-    homepage = "https://eigen.tuxfamily.org";
++    homepage = "https://libeigen.gitlab.io/";
+     description = "C++ template library for linear algebra: vectors, matrices, and related algorithms";
+     license = lib.licenses.lgpl3Plus;
      maintainers = with lib.maintainers; [
