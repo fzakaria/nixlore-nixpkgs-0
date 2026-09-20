@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.Test2Harness: Fix test flakiness on Darwin
-Date: Sun, 20 Sep 2026 07:07:17 +0000
-Message-ID: <565155@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Test2Harness: Fix test flakiness on Darwin
+Date: Sun, 20 Sep 2026 07:07:18 +0000
+Message-ID: <565155.patch.216f0a851568@nixpkgs.nixlore.dev>
+In-Reply-To: <565155@nixpkgs.nixlore.dev>
+References: <565155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565155
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565155/commits/216f0a851568df63f36a6104b423f88c605d85bb
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #558375.
+For some reason when test suite is running in parallel some tests fail,
+while it doesn't seem to be the case when they run serially. Turn off
+parallelisation for Darwin.
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+Failure example: https://hydra.nixos.org/build/344050533/step/2/log
 
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 52278a2d28d4ba7fab392b345764d06d058b4ac2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565155
-base-commit: 6d663c0533ff269008fb84e45930151e37c99db9
+ pkgs/top-level/perl-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 80754256cb66..b52f1e0ec5d2 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -33453,7 +33453,7 @@ with self;
+     checkPhase = ''
+       patchShebangs ./t ./scripts/yath
+       export AUTOMATED_TESTING=1
+-      ./scripts/yath test -j $NIX_BUILD_CORES
++      ./scripts/yath test -j ${if stdenv.hostPlatform.isDarwin then "1" else "$NIX_BUILD_CORES"}
+     '';
+ 
+     # The t/integration/preload.t test is broken on riscv64 & powerpc64
