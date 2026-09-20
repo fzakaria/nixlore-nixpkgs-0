@@ -1,15 +1,15 @@
-From: "ShowhyT" <ShowhyT@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: SIPp through 3.7.7 Buffer Overflow via SIP To Header Tag
-Date: Sun, 20 Sep 2026 16:09:51 +0000
-Message-ID: <563484.closed.1789920591@nixpkgs.nixlore.dev>
-In-Reply-To: <563484@nixpkgs.nixlore.dev>
-References: <563484@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.django_{5,6}
+Date: Sun, 20 Sep 2026 16:26:44 +0000
+Message-ID: <563267.c5751071023@nixpkgs.nixlore.dev>
+In-Reply-To: <563267@nixpkgs.nixlore.dev>
+References: <563267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563484
-X-GitHub-Login: ShowhyT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563267#issuecomment-5751071023
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done for Django 6.0. Planning to take care of 5.2 later tonight in time for the next staging run I hope.
