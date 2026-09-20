@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.virtualenv: fix homepage
-Date: Sun, 20 Sep 2026 03:08:57 +0000
-Message-ID: <565116.patch.4f279f585c31@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] utsushi-networkscan: fix homepage
+Date: Sun, 20 Sep 2026 03:08:58 +0000
+Message-ID: <565116.patch.98e4fa660468@nixpkgs.nixlore.dev>
 In-Reply-To: <565116@nixpkgs.nixlore.dev>
 References: <565116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/4f279f585c31716d42bd68a83f356be12b0aa2e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/98e4fa660468a60835ae4fb3a9f36e4cf9458569
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/virtualenv/default.nix | 2 +-
+ pkgs/by-name/ut/utsushi-networkscan/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
-index ffdd174c3b66..fb5d18fd3b94 100644
---- a/pkgs/development/python-modules/virtualenv/default.nix
-+++ b/pkgs/development/python-modules/virtualenv/default.nix
-@@ -74,7 +74,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/ut/utsushi-networkscan/package.nix b/pkgs/by-name/ut/utsushi-networkscan/package.nix
+index 2a9e882def4c..54177ed789c3 100644
+--- a/pkgs/by-name/ut/utsushi-networkscan/package.nix
++++ b/pkgs/by-name/ut/utsushi-networkscan/package.nix
+@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
    meta = {
-     description = "Tool to create isolated Python environments";
-     mainProgram = "virtualenv";
--    homepage = "http://www.virtualenv.org";
-+    homepage = "https://virtualenv.pypa.io/en/latest/";
-     changelog = "https://github.com/pypa/virtualenv/blob/${version}/docs/changelog.rst";
-     license = lib.licenses.mit;
-     maintainers = [ ];
+-    homepage = "https://support.epson.net/linux/en/imagescanv3.php";
++    homepage = "https://gitlab.com/utsushi/imagescan";
+     description = "Network scan plugin for ImageScan v3";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+     license = lib.licenses.unfree;
