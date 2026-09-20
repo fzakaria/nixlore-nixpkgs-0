@@ -1,65 +1,48 @@
-From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuifimanager: drop qt6gtk2, prevent double wrapping
-Date: Sun, 20 Sep 2026 01:40:44 +0000
-Message-ID: <565104.patch.1c4068cd78da@nixpkgs.nixlore.dev>
-In-Reply-To: <565104@nixpkgs.nixlore.dev>
-References: <565104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] brutecraber: init at 0.9.0
+Date: Sun, 20 Sep 2026 01:44:21 +0000
+Message-ID: <565078.c5746807429@nixpkgs.nixlore.dev>
+In-Reply-To: <565078@nixpkgs.nixlore.dev>
+References: <565078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565104/commits/1c4068cd78da4820d9295d636928d75c0dd3574f
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565078#issuecomment-5746807429
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tu/tuifimanager/package.nix | 20 ++++++--------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tu/tuifimanager/package.nix b/pkgs/by-name/tu/tuifimanager/package.nix
-index 4dab7e11b8a8..bda6ca5778f9 100644
---- a/pkgs/by-name/tu/tuifimanager/package.nix
-+++ b/pkgs/by-name/tu/tuifimanager/package.nix
-@@ -4,7 +4,6 @@
-   python3Packages,
-   fetchFromGitHub,
-   kdePackages,
--  gnome-themes-extra,
-   qt6,
-   makeWrapper,
-   x11Support ? stdenv.hostPlatform.isLinux,
-@@ -44,6 +43,12 @@ lib.throwIf (enableDragAndDrop && !hasDndSupport)
-         makeWrapper
-       ]);
- 
-+    makeWrapperArgs = lib.optionals enableDragAndDrop [
-+      "--set"
-+      "tuifi_synth_dnd"
-+      "True"
-+    ];
-+
-     dependencies = [
-       python3Packages.send2trash
-       python3Packages.uni-curses
-@@ -54,21 +59,8 @@ lib.throwIf (enableDragAndDrop && !hasDndSupport)
-       python3Packages.requests
-       python3Packages.python-xlib
-       kdePackages.qtbase
--      kdePackages.qt6gtk2
-     ]);
- 
--    postFixup =
--      let
--        # fix missing 'adwaita' warning missing with ncurses tui
--        # see: https://github.com/NixOS/nixpkgs/issues/60918
--        theme = gnome-themes-extra;
--      in
--      lib.optionalString enableDragAndDrop ''
--        wrapProgram $out/bin/tuifi \
--          --prefix GTK_PATH : "${theme}/lib/gtk-2.0" \
--          --set tuifi_synth_dnd True
--      '';
--
-     pythonImportsCheck = [ "TUIFIManager" ];
- 
-     meta = {
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565078`
+Commit: [`271d13d5bf5c26c6d08dac9f312c6e943e7e8c8f`](https://github.com/NixOS/nixpkgs/commit/271d13d5bf5c26c6d08dac9f312c6e943e7e8c8f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/271d13d5bf5c26c6d08dac9f312c6e943e7e8c8f..pull/565078/head))
+Merge: [`74f3469a9d645fa9ce573e8c43fd75f197f7d6e9`](https://github.com/NixOS/nixpkgs/commit/74f3469a9d645fa9ce573e8c43fd75f197f7d6e9)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35481995096/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brutecraber
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- brutecraber
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :x: 1 package failed to build:
+
+- brutecraber
