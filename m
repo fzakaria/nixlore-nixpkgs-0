@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tantivy: 0.26.0 -> 0.26.2
-Date: Sun, 20 Sep 2026 07:23:56 +0000
-Message-ID: <564969.c5748378559@nixpkgs.nixlore.dev>
-In-Reply-To: <564969@nixpkgs.nixlore.dev>
-References: <564969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.numpyro: 0.21.0 -> 0.22.0
+Date: Sun, 20 Sep 2026 07:24:28 +0000
+Message-ID: <564941.c5748381014@nixpkgs.nixlore.dev>
+In-Reply-To: <564941@nixpkgs.nixlore.dev>
+References: <564941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564969#issuecomment-5748378559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564941#issuecomment-5748381014
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,44 +16,33 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 564969`
-Commit: `48a9ab96a719112601b0ed2662d69b3b863073d2`
+Command: `nixpkgs-review pr 564941`
+Commit: `ad747a6125e1492483dfa823efd0c05e5f6799ae`
 
 ---
 ### `x86_64-linux`
 
   ✅ 8 packages built:
 
-- python313Packages.tantivy
-- python313Packages.lancedb
-- python314Packages.tantivy
-- python314Packages.lancedb
-- crewai
-- python313Packages.crewai
-- python314Packages.crewai
-- paperless-ngx
+- python313Packages.botorch
+- python313Packages.numpyro
+- python313Packages.flowjax
+- python313Packages.nutpie
+- python313Packages.bambi
+- python313Packages.ax-platform
+- python313Packages.optuna-dashboard
+- python313Packages.syne-tune
 
 ---
 ### `aarch64-linux`
 
   ✅ 8 packages built:
 
-- python313Packages.tantivy
-- python314Packages.lancedb
-- python313Packages.lancedb
-- python314Packages.tantivy
-- python314Packages.crewai
-- crewai
-- python313Packages.crewai
-- paperless-ngx
-
----
-### `aarch64-darwin`
-
-  ✅ 5 packages built:
-
-- python313Packages.tantivy
-- python314Packages.tantivy
-- python313Packages.lancedb
-- python314Packages.lancedb
-- paperless-ngx
+- python313Packages.numpyro
+- python313Packages.flowjax
+- python313Packages.bambi
+- python313Packages.botorch
+- python313Packages.nutpie
+- python313Packages.ax-platform
+- python313Packages.syne-tune
+- python313Packages.optuna-dashboard
