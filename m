@@ -1,47 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kimai: 2.66.0 -> 2.67.0
-Date: Sun, 20 Sep 2026 15:29:50 +0000
-Message-ID: <565270.patch.e958fba2175b@nixpkgs.nixlore.dev>
-In-Reply-To: <565270@nixpkgs.nixlore.dev>
-References: <565270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-cli: use JDK 25 for Gradle client
+Date: Sun, 20 Sep 2026 15:32:28 +0000
+Message-ID: <565250.c5750761427@nixpkgs.nixlore.dev>
+In-Reply-To: <565250@nixpkgs.nixlore.dev>
+References: <565250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565270/commits/e958fba2175b8af6c8db2c0fbf0128f93b6186cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565250#issuecomment-5750761427
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ki/kimai/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
-index 64033d34d98f..c469628eadc9 100644
---- a/pkgs/by-name/ki/kimai/package.nix
-+++ b/pkgs/by-name/ki/kimai/package.nix
-@@ -7,13 +7,13 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "kimai";
--  version = "2.66.0";
-+  version = "2.67.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimai";
-     repo = "kimai";
-     tag = finalAttrs.version;
--    hash = "sha256-cL7XhcNkuXsDV9rbjXTt9N+3pN9lPqUEiuVZ9ZrHx4w=";
-+    hash = "sha256-yeQFo6rwtsRL32Pw+o4uXeS80Hyij4MENtdMybq5WMU=";
-   };
- 
-   php = php.buildEnv {
-@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-TpQV62iRp9zEZsxbqg1EUt/dvU7NzS+K0J4gwcoBiPI=";
-+  vendorHash = "sha256-VV4+pcMuxy0Xq31aq8J51xHUrt/6Bn4bDNb69OOFSo4=";
- 
-   composerNoPlugins = false;
-   postInstall = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565250`
+Commit: [`6db9566627076ab7ca4354d10745120b4285d383`](https://github.com/NixOS/nixpkgs/commit/6db9566627076ab7ca4354d10745120b4285d383) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6db9566627076ab7ca4354d10745120b4285d383..pull/565250/head))
+Merge: [`f0a5285271ce87d711a1235910d0934af57d8f02`](https://github.com/NixOS/nixpkgs/commit/f0a5285271ce87d711a1235910d0934af57d8f02)
+
+Triggered by @AkosSeres (11257907)
+Logs: https://github.com/AkosSeres/nixpkgs-review-gha/actions/runs/35519120237/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- signal-cli
+- scli
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- signal-cli
+- scli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = true)
+:white_check_mark: 2 packages built:
+
+- scli
+- signal-cli
