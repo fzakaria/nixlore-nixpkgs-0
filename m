@@ -1,24 +1,37 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] graphicsmagick: 1.3.47 -> 1.3.48
-Date: Sun, 20 Sep 2026 14:58:20 +0000
-Message-ID: <565261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphicsmagick: 1.3.47 -> 1.3.48
+Date: Sun, 20 Sep 2026 14:58:21 +0000
+Message-ID: <565261.patch.ee1c79d94c35@nixpkgs.nixlore.dev>
+In-Reply-To: <565261@nixpkgs.nixlore.dev>
+References: <565261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565261/commits/ee1c79d94c35f0d0becf4dac59ff7d774c7e1b28
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #545268.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 539ad7384ef885e89a2d116cc0393f47fe642721)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565261
-base-commit: bdf16ba29b97193c00f6115849d2cad62eaf9b38
+ pkgs/by-name/gr/graphicsmagick/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/gr/graphicsmagick/package.nix b/pkgs/by-name/gr/graphicsmagick/package.nix
+index ef76fb84d481..c1bf5eef1084 100644
+--- a/pkgs/by-name/gr/graphicsmagick/package.nix
++++ b/pkgs/by-name/gr/graphicsmagick/package.nix
+@@ -28,11 +28,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "graphicsmagick";
+-  version = "1.3.47";
++  version = "1.3.48";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/graphicsmagick/GraphicsMagick-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-lftoLasCBqnbFo0GWWP0/99aYLCyo3WsofRJL7GNBic=";
++    hash = "sha256-khjreBeREPkTcQZqt1yztN0DS5u0ZLKc6bq3oRl5Iys=";
+   };
+ 
+   outputs = [
