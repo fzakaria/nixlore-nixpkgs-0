@@ -1,79 +1,42 @@
-From: "Sarah Clark" <seclark@nextquestion.net>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.dask-ml: disable failing tests and warnings
-Date: Sun, 20 Sep 2026 21:01:26 +0000
-Message-ID: <565343.patch.5805d420a03c@nixpkgs.nixlore.dev>
-In-Reply-To: <565343@nixpkgs.nixlore.dev>
-References: <565343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eggnog-mapper: fix build on darwin
+Date: Sun, 20 Sep 2026 21:03:29 +0000
+Message-ID: <565338.c5752643490@nixpkgs.nixlore.dev>
+In-Reply-To: <565338@nixpkgs.nixlore.dev>
+References: <565338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343/commits/5805d420a03c212e38518c5e86c77d5e46a6053c
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565338#issuecomment-5752643490
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/dask-ml/default.nix        | 25 ++++++++++++++++---
- 1 file changed, 22 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/dask-ml/default.nix b/pkgs/development/python-modules/dask-ml/default.nix
-index 4153970a052e..68563aeb9876 100644
---- a/pkgs/development/python-modules/dask-ml/default.nix
-+++ b/pkgs/development/python-modules/dask-ml/default.nix
-@@ -24,15 +24,16 @@
-   pytestCheckHook,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage (finalAttrs: {
-   pname = "dask-ml";
-   version = "2025.1.0";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = "dask-ml";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-DHxx0LFuJmGWYuG/WGHj+a5XHAEekBmlHUUb90rl2IY=";
-   };
- 
-@@ -73,6 +74,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  # Meant as informational warnings, but treated as errors
-+  pytestFlags = [
-+    "-Wignore::sklearn.exceptions.SkipTestWarning"
-+    "-Wignore::pandas.errors.Pandas4Warning"
-+  ];
-+
-   disabledTestPaths = [
-     # RuntimeError: Attempting to use an asynchronous Client in a synchronous context of `dask.compute`
-     # https://github.com/dask/dask-ml/issues/1016
-@@ -84,6 +91,18 @@ buildPythonPackage rec {
-     # MockClassifier predates sklearn 1.6 __sklearn_tags__
-     "tests/model_selection/dask_searchcv/test_model_selection.py"
-     "tests/model_selection/dask_searchcv/test_model_selection_sklearn.py"
-+
-+    # AttributeError: 'numpy.ndarray' object has no attribute 'map_blocks'
-+    "tests/preprocessing/test_data.py::TestQuantileTransformer::test_basic"
-+
-+    #  TypeError: fmin_l_bfgs_b() got an unexpected keyword argument 'iprint'
-+    "tests/linear_model/test_glm.py::test_fit_solver[lbfgs]"
-+
-+    # TypeError: Cannot interpret '<StringDtype(na_value=nan)>' as a data type
-+    "tests/preprocessing/test_label.py::TestLabelEncoder::test_input_types"
-+
-+    # AssertionError on is_object_dtype
-+    "tests/preprocessing/test_data.py::TestCategorizer::test_columns"
-   ];
- 
-   disabledTests = [
-@@ -131,4 +150,4 @@ buildPythonPackage rec {
-     license = lib.licenses.bsd3;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-   };
--}
-+})
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565338`
+Commit: [`d9483d1f8a039727c55200862c09014c754c0ced`](https://github.com/NixOS/nixpkgs/commit/d9483d1f8a039727c55200862c09014c754c0ced) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d9483d1f8a039727c55200862c09014c754c0ced..pull/565338/head))
+Merge: [`089eb5ecf045a4f123140afc4c9ee392a05a424e`](https://github.com/NixOS/nixpkgs/commit/089eb5ecf045a4f123140afc4c9ee392a05a424e)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35537264239/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- eggnog-mapper
