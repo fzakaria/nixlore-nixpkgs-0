@@ -1,12 +1,12 @@
 From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
-Date: Sun, 20 Sep 2026 04:01:11 +0000
-Message-ID: <562330.rc4056050910@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2026 04:28:30 +0000
+Message-ID: <562330.rc4056117249@nixpkgs.nixlore.dev>
 In-Reply-To: <562330.rc3991256651@nixpkgs.nixlore.dev>
 References: <562330@nixpkgs.nixlore.dev> <562330.rc3991256651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r4056050910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r4056117249
 X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,45 @@ Content-Transfer-Encoding: 8bit
 >      # fetch all submodules except unused triton submodule that is ~500MB
 >      postFetch = ''
 
-Possibly, which src makes the most sense?
+Upstream seems to have picked this 'manual checkout via cmake' pattern for future dependencies. https://github.com/ROCm/aotriton/tree/0.14b/third_party. Looking at the current postFetch more closely: it can be removed as there are no other submodules in use.
 
-0.1.11 - [torch/srcs src-aiter](https://github.com/NixOS/nixpkgs/blob/43da2fe0fddd5b4002873aaa7c3d3d70778ba472/pkgs/development/python-modules/torch/source/src.nix#L12) and the reference used by [upstream](https://github.com/ROCm/aotriton/blob/0.12b/third_party/aiter.txt)
-0.1.11.post1 - [python3Packages.amd-aiter](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/development/python-modules/amd-aiter/default.nix#L46)
-0.1.22 - [torch/srcs  src_aiter_flash-attention](https://github.com/NixOS/nixpkgs/blob/43da2fe0fddd5b4002873aaa7c3d3d70778ba472/pkgs/development/python-modules/torch/source/src.nix#L18)
+Diff is roughly:
+```diff
+diff --git a/pkgs/development/rocm-modules/aotriton/default.nix b/pkgs/development/rocm-modules/aotriton/default.nix
+index f0238dacde2c..518a5aad7fe4 100644
+--- a/pkgs/development/rocm-modules/aotriton/default.nix
++++ b/pkgs/development/rocm-modules/aotriton/default.nix
+@@ -43,25 +43,20 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "ROCm";
+     repo = "aotriton";
+     tag = finalAttrs.version;
+-    hash = "sha256-zH4hsUczFpaok3CXCjhgFt7kDmvfPRHUBf2kpUegeOc=";
++    hash = "sha256-HVahdCVvLRqwLIZy2sCCvYCXOav6lqoXCs5bmVLr49E=";
+     leaveDotGit = true;
+-    # fetch all submodules except unused triton submodule that is ~500MB
+-    postFetch = ''
+-      cd $out
+-      git reset --hard HEAD
+-      for submodule in $(git config --file .gitmodules --get-regexp path | awk '{print $2}' | grep '^third_party/' | grep -v '^third_party/triton$'); do
+-        git submodule update --init --recursive "$submodule"
+-      done
+-      cd third_party
+-      git clone --depth 1 --branch "v0.1.11" -c advice.detachedHead=false https://github.com/ROCm/aiter.git
+-      find "$out" -name .git -print0 | xargs -0 rm -rf
+-    '';
++    # for reference false is the default, setting it here to document upstream has an unused triton submodule that is ~500MB we don't want to download.
++    fetchSubmodules = false;
+   };
+
+   patches = [
+     ./aiter-no-git-checkout.patch
+   ];
+
++  postPatch = ''
++      ln -s ${python3.pkgs.amd-aiter.src} third_party/aiter
++  '';
++
+   cmakeBuildType = "RelWithDebInfo";
+   separateDebugInfo = true;
+   __structuredAttrs = true;
+```
