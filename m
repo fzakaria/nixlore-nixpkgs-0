@@ -1,65 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] reknife: init at 1.8.0
-Date: Sun, 20 Sep 2026 01:29:53 +0000
-Message-ID: <565097.patch.34963528e488@nixpkgs.nixlore.dev>
-In-Reply-To: <565097@nixpkgs.nixlore.dev>
-References: <565097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] teamviewer: fix screen sharing by adding pipewire to LD_LIBRARY_PATH
+Date: Sun, 20 Sep 2026 01:29:57 +0000
+Message-ID: <565098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565097/commits/34963528e4883797e3335260d7d762f70c4dc2ec
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tool for reverse engineering binaries
+Bot-based backport to `release-26.05`, triggered by a label in #561287.
 
-https://github.com/bl4ckr0ss3/knife
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
 ---
- pkgs/by-name/re/reknife/package.nix | 37 +++++++++++++++++++++++++++++
- 1 file changed, 37 insertions(+)
- create mode 100644 pkgs/by-name/re/reknife/package.nix
-
-diff --git a/pkgs/by-name/re/reknife/package.nix b/pkgs/by-name/re/reknife/package.nix
-new file mode 100644
-index 000000000000..d125bd772915
---- /dev/null
-+++ b/pkgs/by-name/re/reknife/package.nix
-@@ -0,0 +1,37 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "reknife";
-+  version = "1.8.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "bl4ckr0ss3";
-+    repo = "knife";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oloigIVxFpi3DEK4FaAEOzNeho/xWb/NU44Zez/eMmQ=";
-+  };
-+
-+  cargoHash = "sha256-eIK4PyzdGV8TSvKa1XUVbtHWU7ZlPMiba/N0DYu7ps8=";
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool for reverse engineering binaries";
-+    homepage = "https://github.com/bl4ckr0ss3/knife";
-+    changelog = "https://github.com/bl4ckr0ss3/knife/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "knife";
-+  };
-+})
+GitHub: https://github.com/NixOS/nixpkgs/pull/565098
+base-commit: f90a2cc3914c4df18ca65fda38085ea2d4c7666c
