@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stress-ng: 0.22.00 -> 0.22.01
-Date: Sun, 20 Sep 2026 19:03:16 +0000
-Message-ID: <565309.patch.07cd5cf65398@nixpkgs.nixlore.dev>
-In-Reply-To: <565309@nixpkgs.nixlore.dev>
-References: <565309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gvisor: make the package updateable by nixpkgs-update
+Date: Sun, 20 Sep 2026 19:03:48 +0000
+Message-ID: <565284.rc4057787372@nixpkgs.nixlore.dev>
+In-Reply-To: <565284.rc4057644914@nixpkgs.nixlore.dev>
+References: <565284@nixpkgs.nixlore.dev> <565284.rc4057644914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565309/commits/07cd5cf65398c7bc2925586149b2857459b85fe8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565284#discussion_r4057787372
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stress-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/gv/gvisor/update.sh b/pkgs/by-name/gv/gvisor/update.sh
 
-diff --git a/pkgs/by-name/st/stress-ng/package.nix b/pkgs/by-name/st/stress-ng/package.nix
-index 7c65dc73dc1a..aa2bd36d229b 100644
---- a/pkgs/by-name/st/stress-ng/package.nix
-+++ b/pkgs/by-name/st/stress-ng/package.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "stress-ng";
--  version = "0.22.00";
-+  version = "0.22.01";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = "stress-ng";
-     tag = "V${finalAttrs.version}";
--    hash = "sha256-A0I/kU7pmr2ppoHl+4JN2ayuShFyWN5cv/ZZmZy6Hts=";
-+    hash = "sha256-PzHHc7ku4B1b+ksFj/A4nJwzf9LLcglFnXwUS3jOSi4=";
-   };
- 
-   postPatch = ''
+Okay and why exactly do we have to build without Bazel if that is the officially supported way to build gvisor? There is `buildBazelPackage` in nixpkgs.
