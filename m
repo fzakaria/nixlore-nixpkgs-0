@@ -1,60 +1,45 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] minimal-bootstrap: don't keep build compiler by unnecessary RPATH for static-only case
-Date: Sun, 20 Sep 2026 14:22:19 +0000
-Message-ID: <565248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] minimal-bootstrap: don't keep build compiler by unnecessary RPATH for static-only case
+Date: Sun, 20 Sep 2026 14:22:20 +0000
+Message-ID: <565248.patch.5bdfec15edd7@nixpkgs.nixlore.dev>
+In-Reply-To: <565248@nixpkgs.nixlore.dev>
+References: <565248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565248/commits/5bdfec15edd71ba837cf1fa0b0abe86d3b7b415b
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only add the libstdc++ RPATH when `libstdc++.so` exists. In the static only case, the store ref contains the previous GCC.
-
-For x86_64-linux `minimal-bootstrap.gcc-glibc`, closure drops from 337,062,696 to 189,930,568 bytes (-43%).
-
-## Replicating results
-```ShellSession
-$ nix-build https://github.com/NixOS/nixpkgs/archive/fc5a4e2b58ef16c2cf248decf8e0540065da6a15.tar.gz -A minimal-bootstrap.gcc-glibc -o before
-$ nix-build . -A minimal-bootstrap.gcc-glibc -o after
-$ nix path-info --closure-size ./before ./after
-/nix/store/2b0pk87f27sdf00vv634i2ihpcfxlfz6-gcc-15.3.0     337062696
-/nix/store/rkl89wjsrg9lfcxfxpqfi1m22vr6rk4l-gcc-15.3.0     189930568
-$ nix-build . -A minimal-bootstrap.tests.full --no-out-link
-```
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565248
-base-commit: 05f5a3586fcfef2d183a9fedcb41b7be84aac600
+ .../linux/minimal-bootstrap/gcc/wrappercxx.sh            | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh b/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh
+index 9007d4aa1604..43a1d6ab3574 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/wrappercxx.sh
+@@ -36,6 +36,12 @@ for param in "$@"; do
+   prev="$param"
+ done
+ 
++# Don't keep build compiler by unnecessary RPATH for static-only case.
++libstdcxxRpath=""
++if [ -e @libstdcxx@/libstdc++.so ]; then
++  libstdcxxRpath="-Wl,-rpath,@libstdcxx@"
++fi
++
+ # Order of -B is very particular. musl detection in gnulib requires that
+ # libc/.. comes before libgcc, otherwise libc is assumed to be glibc.
+ # Also, libstdcxxinc uses #include_next directives that depend on
+@@ -43,7 +49,8 @@ done
+ exec -a "@origname@" @gcc@ -Wl,-dynamic-linker=@dynlinker@ \
+   @extraflags@ \
+   $extraRpath \
+-  -Wl,-rpath,@libc@,-rpath,@libstdcxx@ \
++  -Wl,-rpath,@libc@ \
++  $libstdcxxRpath \
+   -I @libstdcxxarchinc@ \
+   -I @libstdcxxinc@ \
+   -B@libc@/.. \
