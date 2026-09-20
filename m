@@ -1,27 +1,15 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tether: 0.2.19 -> 0.2.34
-Date: Sun, 20 Sep 2026 15:20:35 +0000
-Message-ID: <564560.rc4057280996@nixpkgs.nixlore.dev>
-In-Reply-To: <564560.rc4055357736@nixpkgs.nixlore.dev>
-References: <564560@nixpkgs.nixlore.dev> <564560.rc4055357736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/56] staging-nixos merge for 2026-09-19
+Date: Sun, 20 Sep 2026 15:21:52 +0000
+Message-ID: <565007.merged.1789917712@nixpkgs.nixlore.dev>
+In-Reply-To: <565007@nixpkgs.nixlore.dev>
+References: <565007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564560#discussion_r4057280996
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565007
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/tether/package.nix b/pkgs/by-name/te/tether/package.nix
-> @@ -59,14 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->      (lib.cmakeFeature "CHROME_MESSAGING_DIR" "etc/chromium/native-messaging-hosts")
->      (lib.cmakeFeature "GOOGLE_CHROME_MESSAGING_DIR" "etc/opt/chrome/native-messaging-hosts")
-> -    (lib.cmakeFeature "BLUETOOTHD_PATH" "${bluez}/libexec/bluetooth/bluetoothd")
->      (lib.cmakeBool "TETHER_BUILD_EXTENSIONS" false)
->    ];
->  
->    doCheck = true;
-> -  enableParallelChecking = false;
-
-that was already addressed upstream a few releases ago
+Merged into master as 29f2d265bda13c9f27beabe30a53735169df250c.
