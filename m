@@ -1,38 +1,246 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] networkmanager-sstp: Mark as vulnerable to CVE-2026-91837
-Date: Sun, 20 Sep 2026 23:17:47 +0000
-Message-ID: <565371.patch.26fa5cd1cdc8@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] networkmanager-iodine: Apply patch for CVE-2026-91837
+Date: Sun, 20 Sep 2026 23:17:48 +0000
+Message-ID: <565371.patch.21adc2a082d7@nixpkgs.nixlore.dev>
 In-Reply-To: <565371@nixpkgs.nixlore.dev>
 References: <565371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565371/commits/26fa5cd1cdc8be4fbd4eb60c34a51c3196d3595a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565371/commits/21adc2a082d791e1513bc8b83539dfc418e7c3fb
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://blogs.gnome.org/mcatanzaro/2026/09/15/privilege-escalation-vulnerabilities-in-networkmanager-plugins/
-
-Unmaintained upstream and no patch currently available:
-https://gitlab.gnome.org/GNOME/network-manager-sstp/-/work_items/67
-
-(cherry picked from commit 8eced6a02d4119f938c3bb792b2ed9c59a494b10)
+(cherry picked from commit e52d50d1e1001145b7c18278feb42969b8c759fe)
 ---
- pkgs/by-name/ne/networkmanager-sstp/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ .../CVE-2026-91837.patch                      | 203 ++++++++++++++++++
+ .../ne/networkmanager-iodine/package.nix      |   4 +
+ 2 files changed, 207 insertions(+)
+ create mode 100644 pkgs/by-name/ne/networkmanager-iodine/CVE-2026-91837.patch
 
-diff --git a/pkgs/by-name/ne/networkmanager-sstp/package.nix b/pkgs/by-name/ne/networkmanager-sstp/package.nix
-index 42df1b088fa8..e394ba6ba658 100644
---- a/pkgs/by-name/ne/networkmanager-sstp/package.nix
-+++ b/pkgs/by-name/ne/networkmanager-sstp/package.nix
-@@ -78,6 +78,9 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "NetworkManager's sstp plugin";
-     inherit (networkmanager.meta) maintainers teams platforms;
-+    knownVulnerabilities = [
-+      "CVE-2026-91838"
-+    ];
-     license = lib.licenses.gpl2Plus;
-   };
- }
+diff --git a/pkgs/by-name/ne/networkmanager-iodine/CVE-2026-91837.patch b/pkgs/by-name/ne/networkmanager-iodine/CVE-2026-91837.patch
+new file mode 100644
+index 000000000000..97f786814930
+--- /dev/null
++++ b/pkgs/by-name/ne/networkmanager-iodine/CVE-2026-91837.patch
+@@ -0,0 +1,203 @@
++diff --git a/src/nm-iodine-service.c b/src/nm-iodine-service.c
++index 75a1610e4281588336985636a2dd4eda03575d3a..2cc74f6859304a895be0080dd50f72ddd29a8219 100644
++--- a/src/nm-iodine-service.c
+++++ b/src/nm-iodine-service.c
++@@ -468,14 +468,58 @@ send_password(gint fd, NMSettingVpn *s_vpn)
++ }
++ 
++ 
++-static gint
+++static gboolean
+++label_is_valid (const gchar *label, gsize len)
+++{
+++	if (len == 0 || len > 63)
+++		return FALSE;
+++	if (label[0] == '-' || label[len - 1] == '-')
+++		return FALSE;
+++	for (gsize i = 0; i < len; i++)
+++		if (!g_ascii_isalnum (label[i]) && label[i] != '-')
+++			return FALSE;
+++	return TRUE;
+++}
+++
+++
+++static gboolean
+++domain_is_valid (const gchar *domain)
+++{
+++	g_autofree char *ascii = NULL;
+++	g_auto (GStrv) labels = NULL;
+++
+++	if (domain == NULL || *domain == '\0')
+++		return FALSE;
+++
+++	/* Normalizes IDN labels to punycode; NULL on malformed UTF-8/encoding */
+++	ascii = g_hostname_to_ascii (domain);
+++	if (ascii == NULL)
+++		return FALSE;
+++
+++	if (strlen (ascii) > 253)
+++		return FALSE;
+++
+++	labels = g_strsplit (ascii, ".", -1);
+++	if (labels == NULL || labels[0] == NULL || labels[1] == NULL)
+++		return FALSE;
+++
+++	for (int i = 0; labels[i] != NULL; i++) {
+++		if (!label_is_valid (labels[i], -1))
+++			return FALSE;
+++	}
+++
+++	return TRUE;
+++}
+++
+++
+++static gboolean
++ nm_iodine_start_iodine_binary (NMIodinePlugin *plugin,
++                                NMSettingVpn *s_vpn,
++                                GError **error)
++ {
++ 	GPid pid;
++ 	const char **iodine_binary = NULL;
++-	GPtrArray *iodine_argv;
+++	g_autoptr (GPtrArray) iodine_argv = g_ptr_array_new_full (12, NULL);
++ 	GSource *iodine_watch;
++ 	GIOChannel *stderr_channel;
++ 	gint stdin_fd, stderr_fd;
++@@ -491,27 +535,20 @@ nm_iodine_start_iodine_binary (NMIodinePlugin *plugin,
++ 	}
++ 
++ 	if (!*iodine_binary) {
++-		g_set_error (error,
++-		             NM_VPN_PLUGIN_ERROR,
++-		             NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
++-		             "%s",
++-		             _("Could not find iodine binary."));
++-		return -1;
+++		g_set_error_literal (error,
+++							 NM_VPN_PLUGIN_ERROR,
+++							 NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
+++							 _("Could not find iodine binary."));
+++		return FALSE;
++ 	}
++ 
++ 	props_fragsize = nm_setting_vpn_get_data_item (s_vpn, NM_IODINE_KEY_FRAGSIZE);
++ 	props_nameserver = nm_setting_vpn_get_data_item (s_vpn, NM_IODINE_KEY_NAMESERVER);
++ 	props_topdomain = nm_setting_vpn_get_data_item (s_vpn, NM_IODINE_KEY_TOPDOMAIN);
++-	iodine_argv = g_ptr_array_new ();
++ 	g_ptr_array_add (iodine_argv, (gpointer) (*iodine_binary));
++ 	/* Run in foreground */
++ 	g_ptr_array_add (iodine_argv, (gpointer) "-f");
++ 
++-	if (props_fragsize && strlen(props_fragsize)) {
++-		g_ptr_array_add (iodine_argv, (gpointer) "-m");
++-		g_ptr_array_add (iodine_argv, (gpointer) props_fragsize);
++-	}
++-
++ 	if (has_user(NM_IODINE_USER)) {
++ 		g_ptr_array_add (iodine_argv, (gpointer) "-u");
++ 		g_ptr_array_add (iodine_argv, (gpointer) NM_IODINE_USER);
++@@ -524,11 +561,51 @@ nm_iodine_start_iodine_binary (NMIodinePlugin *plugin,
++ 	} else
++ 		g_warning("Not running chrooted");
++ 
++-	if (props_nameserver && strlen(props_nameserver))
++-		g_ptr_array_add (iodine_argv, (gpointer) props_nameserver);
+++	if (props_fragsize && strlen(props_fragsize)) {
+++		gchar *end = NULL;
++ 
++-	if (props_topdomain && strlen(props_topdomain))
++-		g_ptr_array_add (iodine_argv, (gpointer) props_topdomain);
+++		(void)g_ascii_strtoll(props_fragsize, &end, 10);
+++		if (end != props_fragsize || *end == '\0') {
+++			g_ptr_array_add (iodine_argv, (gpointer) "-m");
+++			g_ptr_array_add (iodine_argv, (gpointer) props_fragsize);
+++		} else {
+++			g_warning("Failed to parse fragment size");
+++			g_set_error (error,
+++						 NM_VPN_PLUGIN_ERROR,
+++						 NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
+++						 _("Invalid fragment size '%s'"),
+++						 props_fragsize);
+++			return FALSE;
+++		}
+++	}
+++
+++	if (props_nameserver && strlen(props_nameserver)) {
+++		g_autoptr (GInetAddress) addr = g_inet_address_new_from_string (props_nameserver);
+++
+++		if (addr) {
+++			g_ptr_array_add (iodine_argv, (gpointer) props_nameserver);
+++		} else {
+++			g_set_error (error,
+++						 NM_VPN_PLUGIN_ERROR,
+++						 NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
+++						 _("Invalid nameserver '%s'"),
+++						 props_nameserver);
+++			return FALSE;
+++		}
+++	}
+++
+++	if (props_topdomain && strlen(props_topdomain)) {
+++		if (domain_is_valid (props_topdomain))
+++			g_ptr_array_add (iodine_argv, (gpointer) props_topdomain);
+++		else {
+++			g_set_error (error,
+++						 NM_VPN_PLUGIN_ERROR,
+++						 NM_VPN_PLUGIN_ERROR_LAUNCH_FAILED,
+++						 _("Invalid domain '%s'"),
+++						 props_topdomain);
+++			return FALSE;
+++		}
+++	}
++ 
++ 	g_ptr_array_add (iodine_argv, NULL);
++ 
++@@ -536,11 +613,9 @@ nm_iodine_start_iodine_binary (NMIodinePlugin *plugin,
++ 	                               G_SPAWN_DO_NOT_REAP_CHILD,
++ 	                               NULL, NULL,
++ 	                               &pid, &stdin_fd, NULL, &stderr_fd, error)) {
++-		g_ptr_array_free (iodine_argv, TRUE);
++ 		g_warning ("iodine failed to start. error: '%s'", (*error)->message);
++-		return -1;
+++		return FALSE;
++ 	}
++-	g_ptr_array_free (iodine_argv, TRUE);
++ 
++ 	g_message ("iodine started with pid %d", pid);
++ 
++@@ -556,13 +631,13 @@ nm_iodine_start_iodine_binary (NMIodinePlugin *plugin,
++ 	priv->pid = pid;
++ 	iodine_watch = g_child_watch_source_new (pid);
++ 	g_source_set_callback (iodine_watch,
++-	                       (GSourceFunc) iodine_watch_cb,
+++	                       G_SOURCE_FUNC (iodine_watch_cb),
++ 	                       plugin,
++ 	                       NULL);
++ 	g_source_attach (iodine_watch, NULL);
++ 	g_source_unref (iodine_watch);
++ 
++-	return 0;
+++	return TRUE;
++ }
++ 
++ static gboolean
++@@ -572,7 +647,7 @@ real_connect (NMVpnServicePlugin *plugin,
++ {
++ 	NMSettingVpn *s_vpn;
++ 	NMIodinePluginPrivate *priv = nm_iodine_plugin_get_instance_private (NM_IODINE_PLUGIN(plugin));
++-	gint ret = -1;
+++	gboolean success;
++ 
++ 	g_variant_builder_init(&priv->ip4config, G_VARIANT_TYPE_VARDICT);
++ 
++@@ -584,8 +659,8 @@ real_connect (NMVpnServicePlugin *plugin,
++ 	if (!nm_iodine_secrets_validate (s_vpn, error))
++ 		goto out;
++ 
++-	ret = nm_iodine_start_iodine_binary (NM_IODINE_PLUGIN (plugin), s_vpn, error);
++-	if (!ret)
+++	success = nm_iodine_start_iodine_binary (NM_IODINE_PLUGIN (plugin), s_vpn, error);
+++	if (success)
++ 		return TRUE;
++ 
++  out:
+diff --git a/pkgs/by-name/ne/networkmanager-iodine/package.nix b/pkgs/by-name/ne/networkmanager-iodine/package.nix
+index 1b3e6fc95564..1574a8bf79ca 100644
+--- a/pkgs/by-name/ne/networkmanager-iodine/package.nix
++++ b/pkgs/by-name/ne/networkmanager-iodine/package.nix
+@@ -32,6 +32,10 @@ stdenv.mkDerivation {
+     (replaceVars ./fix-paths.patch {
+       inherit iodine;
+     })
++
++    # https://gitlab.gnome.org/GNOME/network-manager-iodine/-/issues/4
++    # https://gitlab.gnome.org/GNOME/network-manager-iodine/-/merge_requests/6
++    ./CVE-2026-91837.patch
+   ];
+ 
+   nativeBuildInputs = [
