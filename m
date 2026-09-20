@@ -1,12 +1,12 @@
 From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/10] tabbed: move to by-name
-Date: Sun, 20 Sep 2026 18:10:57 +0000
-Message-ID: <565300.patch.aa843bcbef9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] virt-top: move to by-name
+Date: Sun, 20 Sep 2026 18:10:58 +0000
+Message-ID: <565300.patch.f9bf64f66ab8@nixpkgs.nixlore.dev>
 In-Reply-To: <565300@nixpkgs.nixlore.dev>
 References: <565300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565300/commits/aa843bcbef9f95103a8dc0ce115a06d8d67c1cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565300/commits/f9bf64f66ab83641934dca2a6a9fb7403a6d7426
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,129 +14,199 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
- .../window-managers/tabbed/default.nix        | 45 -------------------
- pkgs/by-name/ta/tabbed/package.nix            | 45 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  6 ---
- 3 files changed, 45 insertions(+), 51 deletions(-)
- delete mode 100644 pkgs/applications/window-managers/tabbed/default.nix
- create mode 100644 pkgs/by-name/ta/tabbed/package.nix
+ .../virtualization/virt-top/default.nix       | 61 -----------------
+ .../virt-top/gettext-0.25.patch               | 10 ---
+ pkgs/by-name/vi/virt-top/gettext-0.25.patch   | 10 +++
+ pkgs/by-name/vi/virt-top/package.nix          | 65 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 5 files changed, 75 insertions(+), 75 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/virt-top/default.nix
+ delete mode 100644 pkgs/applications/virtualization/virt-top/gettext-0.25.patch
+ create mode 100644 pkgs/by-name/vi/virt-top/gettext-0.25.patch
+ create mode 100644 pkgs/by-name/vi/virt-top/package.nix
 
-diff --git a/pkgs/applications/window-managers/tabbed/default.nix b/pkgs/applications/window-managers/tabbed/default.nix
+diff --git a/pkgs/applications/virtualization/virt-top/default.nix b/pkgs/applications/virtualization/virt-top/default.nix
 deleted file mode 100644
-index d1fb089ca0f1..000000000000
---- a/pkgs/applications/window-managers/tabbed/default.nix
+index 57fe22216e59..000000000000
+--- a/pkgs/applications/virtualization/virt-top/default.nix
 +++ /dev/null
-@@ -1,45 +0,0 @@
+@@ -1,61 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchgit,
--  xorgproto,
--  libx11,
--  libxft,
--  customConfig ? null,
--  patches ? [ ],
+-  ocamlPackages,
+-  autoreconfHook,
+-  libxml2,
+-  pkg-config,
+-  getopt,
+-  gettext,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "tabbed";
--  version = "0.9";
+-stdenv.mkDerivation rec {
+-  pname = "virt-top";
+-  version = "1.1.2";
 -
 -  src = fetchgit {
--    url = "https://git.suckless.org/tabbed";
--    rev = finalAttrs.version;
--    hash = "sha256-IpFbkyNNzMtESjpQNFOUdE6Tl+ezJN85T71Cm7bqljo=";
+-    url = "git://git.annexia.org/virt-top.git";
+-    rev = "v${version}";
+-    hash = "sha256-C1a47pWtjb38bnwmZ2Zq7/LlW3+BF5BGNMRFi97/ngU=";
 -  };
 -
--  inherit patches;
--
--  postPatch = lib.optionalString (customConfig != null) ''
--    cp ${builtins.toFile "config.h" customConfig} ./config.h
--  '';
--
--  buildInputs = [
--    xorgproto
--    libx11
--    libxft
+-  patches = [
+-    ./gettext-0.25.patch
 -  ];
 -
--  makeFlags = [ "CC:=$(CC)" ];
+-  strictDeps = true;
 -
--  installFlags = [ "PREFIX=$(out)" ];
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    pkg-config
+-    getopt
+-    ocamlPackages.ocaml
+-    ocamlPackages.findlib
+-  ];
+-  buildInputs =
+-    with ocamlPackages;
+-    [
+-      ocamlPackages.ocaml
+-      calendar
+-      curses
+-      gettext-stub
+-      ocaml_libvirt
+-    ]
+-    ++ [ libxml2 ];
+-
+-  postPatch = ''
+-    substituteInPlace ocaml-dep.sh.in --replace-fail '#!/bin/bash' '#!${stdenv.shell}'
+-    substituteInPlace ocaml-link.sh.in --replace-fail '#!/bin/bash' '#!${stdenv.shell}'
+-    substituteInPlace configure.ac --replace-fail 'AC_CONFIG_MACRO_DIR([m4])' 'AC_CONFIG_MACRO_DIRS([m4 ${gettext}/share/gettext/m4])'
+-  '';
 -
 -  meta = {
--    homepage = "https://tools.suckless.org/tabbed";
--    description = "Simple generic tabbed fronted to xembed aware applications";
--    license = lib.licenses.mit;
+-    description = "Top-like utility for showing stats of virtualized domains";
+-    homepage = "https://people.redhat.com/~rjones/virt-top/";
+-    license = lib.licenses.gpl2Only;
 -    maintainers = [ ];
 -    platforms = lib.platforms.linux;
+-    mainProgram = "virt-top";
 -  };
--})
-diff --git a/pkgs/by-name/ta/tabbed/package.nix b/pkgs/by-name/ta/tabbed/package.nix
+-}
+diff --git a/pkgs/applications/virtualization/virt-top/gettext-0.25.patch b/pkgs/applications/virtualization/virt-top/gettext-0.25.patch
+deleted file mode 100644
+index 476dbf7d722c..000000000000
+--- a/pkgs/applications/virtualization/virt-top/gettext-0.25.patch
++++ /dev/null
+@@ -1,10 +0,0 @@
+---- a/configure.ac.orig	2025-08-23 01:41:53
+-+++ b/configure.ac	2025-08-23 01:42:14
+-@@ -123,6 +123,7 @@
+- 
+- dnl Check for gettext.
+- AM_GNU_GETTEXT([external])
+-+AM_GNU_GETTEXT_VERSION([0.25])
+- 
+- dnl Write gettext modules for the programs.
+- dnl http://www.le-gall.net/sylvain+violaine/documentation/ocaml-gettext/html/reference-manual/ch03s04.html
+diff --git a/pkgs/by-name/vi/virt-top/gettext-0.25.patch b/pkgs/by-name/vi/virt-top/gettext-0.25.patch
 new file mode 100644
-index 000000000000..d1fb089ca0f1
+index 000000000000..476dbf7d722c
 --- /dev/null
-+++ b/pkgs/by-name/ta/tabbed/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/vi/virt-top/gettext-0.25.patch
+@@ -0,0 +1,10 @@
++--- a/configure.ac.orig	2025-08-23 01:41:53
+++++ b/configure.ac	2025-08-23 01:42:14
++@@ -123,6 +123,7 @@
++ 
++ dnl Check for gettext.
++ AM_GNU_GETTEXT([external])
+++AM_GNU_GETTEXT_VERSION([0.25])
++ 
++ dnl Write gettext modules for the programs.
++ dnl http://www.le-gall.net/sylvain+violaine/documentation/ocaml-gettext/html/reference-manual/ch03s04.html
+diff --git a/pkgs/by-name/vi/virt-top/package.nix b/pkgs/by-name/vi/virt-top/package.nix
+new file mode 100644
+index 000000000000..a4de2b37517b
+--- /dev/null
++++ b/pkgs/by-name/vi/virt-top/package.nix
+@@ -0,0 +1,65 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchgit,
-+  xorgproto,
-+  libx11,
-+  libxft,
-+  customConfig ? null,
-+  patches ? [ ],
++  ocaml-ng,
++  autoreconfHook,
++  libxml2,
++  pkg-config,
++  getopt,
++  gettext,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "tabbed";
-+  version = "0.9";
++let
++  ocamlPackages = ocaml-ng.ocamlPackages_4_14;
++in
++
++stdenv.mkDerivation rec {
++  pname = "virt-top";
++  version = "1.1.2";
 +
 +  src = fetchgit {
-+    url = "https://git.suckless.org/tabbed";
-+    rev = finalAttrs.version;
-+    hash = "sha256-IpFbkyNNzMtESjpQNFOUdE6Tl+ezJN85T71Cm7bqljo=";
++    url = "git://git.annexia.org/virt-top.git";
++    rev = "v${version}";
++    hash = "sha256-C1a47pWtjb38bnwmZ2Zq7/LlW3+BF5BGNMRFi97/ngU=";
 +  };
 +
-+  inherit patches;
-+
-+  postPatch = lib.optionalString (customConfig != null) ''
-+    cp ${builtins.toFile "config.h" customConfig} ./config.h
-+  '';
-+
-+  buildInputs = [
-+    xorgproto
-+    libx11
-+    libxft
++  patches = [
++    ./gettext-0.25.patch
 +  ];
 +
-+  makeFlags = [ "CC:=$(CC)" ];
++  strictDeps = true;
 +
-+  installFlags = [ "PREFIX=$(out)" ];
++  nativeBuildInputs = [
++    autoreconfHook
++    pkg-config
++    getopt
++    ocamlPackages.ocaml
++    ocamlPackages.findlib
++  ];
++  buildInputs =
++    with ocamlPackages;
++    [
++      ocamlPackages.ocaml
++      calendar
++      curses
++      gettext-stub
++      ocaml_libvirt
++    ]
++    ++ [ libxml2 ];
++
++  postPatch = ''
++    substituteInPlace ocaml-dep.sh.in --replace-fail '#!/bin/bash' '#!${stdenv.shell}'
++    substituteInPlace ocaml-link.sh.in --replace-fail '#!/bin/bash' '#!${stdenv.shell}'
++    substituteInPlace configure.ac --replace-fail 'AC_CONFIG_MACRO_DIR([m4])' 'AC_CONFIG_MACRO_DIRS([m4 ${gettext}/share/gettext/m4])'
++  '';
 +
 +  meta = {
-+    homepage = "https://tools.suckless.org/tabbed";
-+    description = "Simple generic tabbed fronted to xembed aware applications";
-+    license = lib.licenses.mit;
++    description = "Top-like utility for showing stats of virtualized domains";
++    homepage = "https://people.redhat.com/~rjones/virt-top/";
++    license = lib.licenses.gpl2Only;
 +    maintainers = [ ];
 +    platforms = lib.platforms.linux;
++    mainProgram = "virt-top";
 +  };
-+})
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2d9da0f3e86d..9365edebdace 100644
+index 9365edebdace..e47b09622659 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -9119,12 +9119,6 @@ with pkgs;
+@@ -9292,10 +9292,6 @@ with pkgs;
  
-   synergyWithoutGUI = synergy.override { withGUI = false; };
+   gnvim = callPackage ../applications/editors/neovim/gnvim/wrapper.nix { };
  
--  tabbed = callPackage ../applications/window-managers/tabbed {
--    # if you prefer a custom config, write the config.h in tabbed.config.h
--    # and enable
--    # customConfig = builtins.readFile ./tabbed.config.h;
+-  virt-top = callPackage ../applications/virtualization/virt-top {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_14;
 -  };
 -
-   taffybar = callPackage ../applications/window-managers/taffybar {
-     inherit (haskellPackages) ghcWithPackages taffybar;
-   };
+   virtualbox = callPackage ../applications/virtualization/virtualbox {
+     stdenv = stdenv_32bit;
+ 
