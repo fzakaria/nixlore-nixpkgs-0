@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nomnatong: 5.16 -> 5.17
-Date: Sun, 20 Sep 2026 12:22:44 +0000
-Message-ID: <529121.c5749769294@nixpkgs.nixlore.dev>
-In-Reply-To: <529121@nixpkgs.nixlore.dev>
-References: <529121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatpak: fix fontconfig path remap
+Date: Sun, 20 Sep 2026 21:39:36 +0000
+Message-ID: <529277.r5261824639@nixpkgs.nixlore.dev>
+In-Reply-To: <529277@nixpkgs.nixlore.dev>
+References: <529277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529121#issuecomment-5749769294
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/529277#pullrequestreview-5261824639
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #565223
+Approved.
+
+The fix works here on latest Flatpak, running `fc-list` inside the sandoxes show correctly all my fonts in `/run/host/fonts`.
+
+Reviewed-by: LuckShiba <LuckShiba@users.noreply.github.com>
