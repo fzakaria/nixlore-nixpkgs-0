@@ -1,13 +1,13 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "kjanat" <kjanat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] actionlint: 1.7.12 -> 1.17.0, change fork due to new maintainer
-Date: Sun, 20 Sep 2026 19:05:39 +0000
-Message-ID: <561437.rc4057791517@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2026 19:49:02 +0000
+Message-ID: <561437.rc4057906790@nixpkgs.nixlore.dev>
 In-Reply-To: <561437.rc3994963477@nixpkgs.nixlore.dev>
 References: <561437@nixpkgs.nixlore.dev> <561437.rc3994963477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#discussion_r4057791517
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#discussion_r4057906790
+X-GitHub-Login: kjanat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    hash = "sha256-zlBSx7zFUEmTMmCL8J0SSUGN8kQrWPlmq84BzYqsuXw=";
 >    };
 
-> As a member of the CI team, I'd also prefer to have access to an actively maintained variant for use in our treefmt config.
-> ...
-> From my perspective, if the fork is well maintained and the original isn't, then it makes more sense to package the fork.
+@jian-lin Trust is a fair concern. I don't think Nixpkgs should *merely* trust fork because it's more recent mainance. Also I do appreciate the age of the fork being a factor.
 
-This seems to ignore the risk of switching to a fork.  In addition, this seems to immediately trust the _newly-created_ fork, which is only one-month old.  Trust has to be built and a fork cannot inherit trust.
+For context, I've been trying to make that trust auditable: releases are immutable and automated, release artifacts carry SHA-256 digests, SBOMs and GitHub artifact attestations. Of course, that doesn't replace reviewing the actual code.
 
-Security of Nixpkgs is important.  CI, especially GitHub Actions, is a popular attack vector.  Packages used in Nixpkgs CI must be carefully chosen.
+I'm obviously somewhat biased here :stuck_out_tongue_winking_eye:, but I'd be very happy to see the Nix community adopt the fork _if_ it can earn that trust.
