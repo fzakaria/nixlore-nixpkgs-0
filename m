@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/20] python3Packages.mkPythonDerivation: warn if strictDeps or structuredAttrs are redundantly set to true
-Date: Sun, 20 Sep 2026 10:23:14 +0000
-Message-ID: <564651.reopened.1789899794@nixpkgs.nixlore.dev>
-In-Reply-To: <564651@nixpkgs.nixlore.dev>
-References: <564651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atmos: 1.228.0 -> 1.229.0
+Date: Sun, 20 Sep 2026 10:36:05 +0000
+Message-ID: <565041.c5749268224@nixpkgs.nixlore.dev>
+In-Reply-To: <565041@nixpkgs.nixlore.dev>
+References: <565041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564651
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565041#issuecomment-5749268224
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@NixOS/nixpkgs-merge-bot merge
