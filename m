@@ -1,39 +1,27 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] utf8cpp: 4.2.0 -> 4.2.1
-Date: Sun, 20 Sep 2026 20:01:20 +0000
-Message-ID: <565324.patch.3c034ce44394@nixpkgs.nixlore.dev>
-In-Reply-To: <565324@nixpkgs.nixlore.dev>
-References: <565324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firestarter: remove `cudatoolkit`
+Date: Sun, 20 Sep 2026 20:03:47 +0000
+Message-ID: <565313.c5752313584@nixpkgs.nixlore.dev>
+In-Reply-To: <565313@nixpkgs.nixlore.dev>
+References: <565313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565324/commits/3c034ce44394077dabdf2bdcc351c4f881c4eaaf
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565313#issuecomment-5752313584
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nemtrif/utfcpp/releases/tag/v4.2.1
----
- pkgs/by-name/ut/utf8cpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ut/utf8cpp/package.nix b/pkgs/by-name/ut/utf8cpp/package.nix
-index e5ee3a2477d3..d0861d2a93bf 100644
---- a/pkgs/by-name/ut/utf8cpp/package.nix
-+++ b/pkgs/by-name/ut/utf8cpp/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "utf8cpp";
--  version = "4.2.0";
-+  version = "4.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "nemtrif";
-     repo = "utfcpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-vc7nKVVZ/h6q+dQUNiuXnkcqX7L2CkG6WUiybLNXAjU=";
-+    hash = "sha256-/YpP2ZThfOL1O7aunjKYv5TCjVzMnXVGEefmBpRBIGY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565313 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
+Commit: `373c70bcc041b85981de305c80faf48824e5087e`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- firestarter
