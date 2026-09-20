@@ -1,101 +1,44 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] packagekit: 1.3.5 -> 1.4.0
-Date: Sun, 20 Sep 2026 12:52:00 +0000
-Message-ID: <565189.r5260605683@nixpkgs.nixlore.dev>
-In-Reply-To: <565189@nixpkgs.nixlore.dev>
-References: <565189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] principia: 2026.07.15 -> 2026.09.19
+Date: Sun, 20 Sep 2026 12:52:58 +0000
+Message-ID: <565227.c5749919532@nixpkgs.nixlore.dev>
+In-Reply-To: <565227@nixpkgs.nixlore.dev>
+References: <565227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565189#pullrequestreview-5260605683
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565227#issuecomment-5749919532
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-1.4.0 comes with a few BC: the removal of the DNF backend feels acceptable given the presence of the DNF5 backend. The removal of the broken backend should not really be an issue.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Given the security fixes, the PR seems reasonable to be merged as is.
+Command: `nixpkgs-review pr 565227`
+Commit: [`eb9f923852a38d07e0b659609ecb6d9ff4a01511`](https://github.com/NixOS/nixpkgs/commit/eb9f923852a38d07e0b659609ecb6d9ff4a01511) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb9f923852a38d07e0b659609ecb6d9ff4a01511..pull/565227/head))
+Merge: [`74dee4f901112a80ae942574f12427b28c50b441`](https://github.com/NixOS/nixpkgs/commit/74dee4f901112a80ae942574f12427b28c50b441)
 
-## `nixpkgs-review` result
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/35511668303/attempts/1
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-Command: `nixpkgs-review pr 565189 --tests`
-Commit: `c44d864a431fab1b8b89b2341ffb48d4e9b68e32`
+- principia
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  ⏩ 1 package marked as broken and skipped:
+- principia
 
-- kdePackages.itinerary
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
 
-  ✅ 2 tests built:
-
-- packagekit.tests.nixos-test
-- gnomeExtensions.easyeffects-preset-selector.tests.gnome-extensions
-
-  ✅ 58 packages built:
-
-- gnome-packagekit
-- easyeffects
-- gnomeExtensions.easyeffects-preset-selector
-- gnome-software
-- haruna
-- kara
-- kde-rounded-corners
-- kdePackages.breeze
-- kdePackages.breeze-gtk
-- kdePackages.dolphin
-- kdePackages.dolphin-plugins
-- kdePackages.dynamic-workspaces
-- kdePackages.frameworkintegration
-- kdePackages.karousel
-- kdePackages.kdenetwork-filesharing
-- kdePackages.kdeplasma-addons
-- kdePackages.kinfocenter
-- kdePackages.koi
-- kdePackages.krohnkite
-- kdePackages.kwin
-- kdePackages.kwin-x11
-- kdePackages.kzones
-- kdePackages.oxygen
-- kdePackages.packagekit-qt (qt6Packages.packagekit-qt)
-- kdePackages.plasma-browser-integration
-- kdePackages.plasma-desktop
-- kdePackages.plasma-integration
-- kdePackages.plasma-login-manager
-- kdePackages.plasma-mobile
-- kdePackages.plasma-pa
-- kdePackages.plasma-setup
-- kdePackages.plasma-welcome
-- kdePackages.plasma-workspace
-- kdePackages.powerdevil
-- kdePackages.sierra-breeze-enhanced (qt6Packages.sierra-breeze-enhanced)
-- kdePackages.xdg-desktop-portal-kde
-- klassy
-- kwin-script-geometry-change
-- nordic
-- packagekit
-- pantheon.elementary-greeter
-- pantheon.elementary-onboarding
-- pantheon.elementary-settings-daemon
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-keyboard
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-quick-settings
-- pantheon.wingpanel-with-indicators
-- plasma-panel-colorizer
-- plasma-panel-spacer-extended
-- simple-scan
-- system-config-printer
-- utterly-nord-plasma
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
