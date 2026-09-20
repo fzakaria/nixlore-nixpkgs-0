@@ -1,23 +1,27 @@
-From: "novalkun" <novalkun@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] static-server: 1.2.1 -> 1.4.0
-Date: Sun, 20 Sep 2026 15:12:05 +0000
-Message-ID: <564931.rc4057263647@nixpkgs.nixlore.dev>
-In-Reply-To: <564931.rc4057226612@nixpkgs.nixlore.dev>
-References: <564931@nixpkgs.nixlore.dev> <564931.rc4057226612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tether: 0.2.19 -> 0.2.34
+Date: Sun, 20 Sep 2026 15:20:35 +0000
+Message-ID: <564560.rc4057280996@nixpkgs.nixlore.dev>
+In-Reply-To: <564560.rc4055357736@nixpkgs.nixlore.dev>
+References: <564560@nixpkgs.nixlore.dev> <564560.rc4055357736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564931#discussion_r4057263647
-X-GitHub-Login: novalkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564560#discussion_r4057280996
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/static-server/package.nix b/pkgs/by-name/st/static-server/package.nix
-> @@ -27,6 +27,8 @@ buildGoModule (finalAttrs: {
->      (replaceVars ./version.patch {
->        inherit (finalAttrs) version;
->      })
-> +    # the certificate bundled with the tests expired in 2025
-> +    ./regenerate-test-cert.patch
+> diff --git a/pkgs/by-name/te/tether/package.nix b/pkgs/by-name/te/tether/package.nix
+> @@ -59,14 +61,13 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>      (lib.cmakeFeature "CHROME_MESSAGING_DIR" "etc/chromium/native-messaging-hosts")
+>      (lib.cmakeFeature "GOOGLE_CHROME_MESSAGING_DIR" "etc/opt/chrome/native-messaging-hosts")
+> -    (lib.cmakeFeature "BLUETOOTHD_PATH" "${bluez}/libexec/bluetooth/bluetoothd")
+>      (lib.cmakeBool "TETHER_BUILD_EXTENSIONS" false)
+>    ];
+>  
+>    doCheck = true;
+> -  enableParallelChecking = false;
 
-Done, thanks. The certificate is now generated in `preCheck` (`openssl` added to `nativeCheckInputs`) and `regenerate-test-cert.patch` is dropped: e96945f76. `nix-build -A static-server` passes `checkPhase`.
+that was already addressed upstream a few releases ago
