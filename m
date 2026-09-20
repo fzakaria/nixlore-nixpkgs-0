@@ -1,17 +1,15 @@
-From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
+From: "fleaz" <fleaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] frigate: 0.17.2 -> 0.18.0
-Date: Sat, 19 Sep 2026 19:00:20 +0000
-Message-ID: <541441.r5257151127@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2026 19:54:08 +0000
+Message-ID: <541441.c5752256515@nixpkgs.nixlore.dev>
 In-Reply-To: <541441@nixpkgs.nixlore.dev>
 References: <541441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541441#pullrequestreview-5257151127
-X-GitHub-Login: nixpkgs-branch-check
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541441#issuecomment-5752256515
+X-GitHub-Login: fleaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to `master`, but this PR causes 4675 rebuilds.
-It is therefore considered a mass rebuild.
-Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
+Upgraded one of my Frigate servers (Intel CPU, Coral TPU, YoloV9 detection model) to this PR, and everything appears to be working.
