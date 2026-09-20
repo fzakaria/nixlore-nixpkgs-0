@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atmos: 1.228.0 -> 1.229.0
-Date: Sun, 20 Sep 2026 10:46:39 +0000
-Message-ID: <565041.merged.1789901199@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2026 10:51:28 +0000
+Message-ID: <565041.c5749337762@nixpkgs.nixlore.dev>
 In-Reply-To: <565041@nixpkgs.nixlore.dev>
 References: <565041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565041
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565041#issuecomment-5749337762
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99404989aa4e5c478d4448355f69fba223d40ab2.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7603
