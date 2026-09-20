@@ -1,15 +1,19 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2026.804.2 -> 2026.920.0
-Date: Sun, 20 Sep 2026 16:18:27 +0000
-Message-ID: <565269.merged.1789921107@nixpkgs.nixlore.dev>
-In-Reply-To: <565269@nixpkgs.nixlore.dev>
-References: <565269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aerion: mark as broken on darwin
+Date: Sun, 20 Sep 2026 16:19:34 +0000
+Message-ID: <565273.r5261038232@nixpkgs.nixlore.dev>
+In-Reply-To: <565273@nixpkgs.nixlore.dev>
+References: <565273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565269
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565273#pullrequestreview-5261038232
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b89bda44683b4b2d6f71fa0b46fee6817705d1d.
+Approved.
+
+LGTM! Maybe add a brief comment to make it clearer why it's broken?
+
+Reviewed-by: iedame <iedame@users.noreply.github.com>
