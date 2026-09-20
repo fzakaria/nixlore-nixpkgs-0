@@ -1,15 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.octopus_energy: 19.0.1 -> 19.1.0
-Date: Sun, 20 Sep 2026 01:51:15 +0000
-Message-ID: <564575.merged.1789869075@nixpkgs.nixlore.dev>
-In-Reply-To: <564575@nixpkgs.nixlore.dev>
-References: <564575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] spade: change upstream to codeberg
+Date: Sun, 20 Sep 2026 01:59:28 +0000
+Message-ID: <564912.rc4055691305@nixpkgs.nixlore.dev>
+In-Reply-To: <564912.rc4055430051@nixpkgs.nixlore.dev>
+References: <564912@nixpkgs.nixlore.dev> <564912.rc4055430051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564575
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564912#discussion_r4055691305
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd9bae72ea19182c4e8063c2692920db0f007a64.
+> diff --git a/pkgs/by-name/sp/spade/package.nix b/pkgs/by-name/sp/spade/package.nix
+> @@ -75,8 +75,8 @@ rustPlatform.buildRustPackage rec {
+>  
+>    meta = {
+>      description = "Better hardware description language";
+> -    homepage = "https://gitlab.com/spade-lang/spade";
+> -    changelog = "https://gitlab.com/spade-lang/spade/-/blob/${src.rev}/CHANGELOG.md";
+> +    homepage = "https://codeberg/spade-lang/spade";
+> +    changelog = "https://codeberg.org/spade-lang/spade/src/branch/main/CHANGELOG.md";
+
+personal preference
