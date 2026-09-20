@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpm: fix version, modernize
-Date: Sun, 20 Sep 2026 11:57:14 +0000
-Message-ID: <555577.merged.1789905434@nixpkgs.nixlore.dev>
-In-Reply-To: <555577@nixpkgs.nixlore.dev>
-References: <555577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ente: add and respect services.ente.api.settings.http.port option
+Date: Sun, 20 Sep 2026 15:02:08 +0000
+Message-ID: <555998.c5750595110@nixpkgs.nixlore.dev>
+In-Reply-To: <555998@nixpkgs.nixlore.dev>
+References: <555998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555577
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/555998#issuecomment-5750595110
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2ee98fc13329d947df501117574039537c795c8c.
+Friendly ping @nicegamer7 (since you merged the the last museum bump)  :slightly_smiling_face:
