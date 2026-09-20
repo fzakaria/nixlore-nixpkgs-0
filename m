@@ -1,31 +1,30 @@
-From: "Rafael Ieda" <git@ieda.me>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradm: mark as broken on aarch64-linux (last successful Hydra build 2018)
-Date: Sun, 20 Sep 2026 06:36:32 +0000
-Message-ID: <565149.patch.32f1472e0ebc@nixpkgs.nixlore.dev>
-In-Reply-To: <565149@nixpkgs.nixlore.dev>
-References: <565149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 1.16.0 -> 1.17.0
+Date: Sun, 20 Sep 2026 06:37:40 +0000
+Message-ID: <565148.c5748170353@nixpkgs.nixlore.dev>
+In-Reply-To: <565148@nixpkgs.nixlore.dev>
+References: <565148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565149/commits/32f1472e0ebc301abe94d5ed2aa116953ab78556
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565148#issuecomment-5748170353
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gradm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+@taranarmo wants to merge this PR.
 
-diff --git a/pkgs/by-name/gr/gradm/package.nix b/pkgs/by-name/gr/gradm/package.nix
-index 72a72ec0afe7..eca591c5d42a 100644
---- a/pkgs/by-name/gr/gradm/package.nix
-+++ b/pkgs/by-name/gr/gradm/package.nix
-@@ -54,6 +54,8 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = "rmdir $out/dev";
- 
-   meta = {
-+    # last successful hydra build on aarch64-linux was in 2018
-+    broken = stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64;
-     description = "grsecurity RBAC administration and policy analysis utility";
-     homepage = "https://grsecurity.net";
-     license = lib.licenses.gpl2Only;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: taranarmo is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: taranarmo is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
