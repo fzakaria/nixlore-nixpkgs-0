@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firestarter: remove `cudatoolkit`
-Date: Sun, 20 Sep 2026 20:05:06 +0000
-Message-ID: <565313.c5752321278@nixpkgs.nixlore.dev>
-In-Reply-To: <565313@nixpkgs.nixlore.dev>
-References: <565313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] microsoft-edge, msedgedriver: 153.0.4234.32 -> 153.0.4234.48
+Date: Sun, 20 Sep 2026 20:05:08 +0000
+Message-ID: <565319.merged.1789934708@nixpkgs.nixlore.dev>
+In-Reply-To: <565319@nixpkgs.nixlore.dev>
+References: <565319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565313#issuecomment-5752321278
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565319
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565313`
-Commit: `373c70bcc041b85981de305c80faf48824e5087e`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- firestarter
+Merged into release-26.05 as 60a8e33e69a2a8a35a56d0137c9c0afeb5f689e4.
