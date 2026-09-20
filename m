@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "jeff-oomu" <jeff-oomu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clippy: separateDebugInfo only when not using 32 bit buildPlatform
-Date: Sun, 20 Sep 2026 18:33:05 +0000
-Message-ID: <565303.reopened.1789929185@nixpkgs.nixlore.dev>
-In-Reply-To: <565303@nixpkgs.nixlore.dev>
-References: <565303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] macdown-se: init at 1.0.0
+Date: Sun, 20 Sep 2026 18:33:30 +0000
+Message-ID: <565297.rc4057718248@nixpkgs.nixlore.dev>
+In-Reply-To: <565297.rc4057679513@nixpkgs.nixlore.dev>
+References: <565297@nixpkgs.nixlore.dev> <565297.rc4057679513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565303
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565297#discussion_r4057718248
+X-GitHub-Login: jeff-oomu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/pkgs/by-name/ma/macdown-se/package.nix b/pkgs/by-name/ma/macdown-se/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +      MacDown SE is the native Apple Silicon continuation of the classic
+> +      native Markdown editor for macOS, featuring built-in Model Context
+> +      Protocol (MCP) server integration and AppKit performance.
+> +    '';
+> +    homepage = "https://github.com/eldris-io/macdown-se";
+> +    license = lib.licenses.mit;
+> +    platforms = [ "aarch64-darwin" ];
+> +    maintainers = [ ];
+
+Done. Added myself to maintainer-list.nix and updated the package derivation. Thank you for the review.
