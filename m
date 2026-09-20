@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-ldap: 3.4.7 -> 3.4.8
-Date: Sun, 20 Sep 2026 06:54:47 +0000
-Message-ID: <565151.patch.9983fb334dca@nixpkgs.nixlore.dev>
-In-Reply-To: <565151@nixpkgs.nixlore.dev>
-References: <565151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [26.05] nextcloud35: init at 35.0.0
+Date: Sun, 20 Sep 2026 06:55:32 +0000
+Message-ID: <565152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565151/commits/9983fb334dca63f21fff8af31e14fc0b88d176c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565152
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-ldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport of https://github.com/NixOS/nixpkgs/pull/564265. Please review the module changes closely, because I'm not sure if they're 100% correct. I think it would be good to document how to add new versions and which things need to be changed for the backports, because I have to figure that out from scratch every single time.
 
-diff --git a/pkgs/development/python-modules/python-ldap/default.nix b/pkgs/development/python-modules/python-ldap/default.nix
-index 23186b37e8db..adcf0813ebe0 100644
---- a/pkgs/development/python-modules/python-ldap/default.nix
-+++ b/pkgs/development/python-modules/python-ldap/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "python-ldap";
--  version = "3.4.7";
-+  version = "3.4.8";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "python-ldap";
-     repo = "python-ldap";
-     tag = "python-ldap-${finalAttrs.version}";
--    hash = "sha256-uSP8c5gid5TBenBaNVdlteHatkctAafz6yFHuIYKiTY=";
-+    hash = "sha256-EvLH8Yyx2iEde4OFk9MkzPtPr/n7NnGxAb8xJTo8Tn8=";
-   };
- 
-   build-system = [
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565152
+base-commit: 6d663c0533ff269008fb84e45930151e37c99db9
