@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] maintainers: add yvnth as maintainer
-Date: Sun, 20 Sep 2026 20:05:41 +0000
-Message-ID: <562893.rc4057949178@nixpkgs.nixlore.dev>
-In-Reply-To: <562893.patch.e8f558638f01@nixpkgs.nixlore.dev>
-References: <562893@nixpkgs.nixlore.dev> <562893.patch.e8f558638f01@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2026 20:22:35 +0000
+Message-ID: <562893.rc4057988783@nixpkgs.nixlore.dev>
+In-Reply-To: <562893.rc4057949178@nixpkgs.nixlore.dev>
+References: <562893@nixpkgs.nixlore.dev> <562893.rc4057949178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562893#discussion_r4057949178
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562893#discussion_r4057988783
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      pkgConfigModules = [ "scenefx-${lib.versions.majorMinor finalAttrs.version}" ];
 > -    platforms = lib.platforms.all;
 
-Please undo this change.
+Done 👍🏼
