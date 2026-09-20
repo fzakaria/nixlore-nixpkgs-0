@@ -1,28 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httrack: 3.50.1 -> 3.50.3
-Date: Sun, 20 Sep 2026 22:10:05 +0000
-Message-ID: <564909.c5753033092@nixpkgs.nixlore.dev>
-In-Reply-To: <564909@nixpkgs.nixlore.dev>
-References: <564909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tether: 0.2.19 -> 0.2.34
+Date: Sun, 20 Sep 2026 22:14:57 +0000
+Message-ID: <564560.merged.1789942497@nixpkgs.nixlore.dev>
+In-Reply-To: <564560@nixpkgs.nixlore.dev>
+References: <564560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564909#issuecomment-5753033092
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564560
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 564909`
-Commit: `1cb6ef11a9d327141e8f0513543a6c8c5869a2de`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- httrack
-- httraqt
+Merged into master as 7894bb0331a2344423f2142029a6bc85fbd46f52.
