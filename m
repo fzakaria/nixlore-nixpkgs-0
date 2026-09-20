@@ -1,47 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pdm-build-locked: 0.3.7 -> 0.3.8
-Date: Sun, 20 Sep 2026 02:37:09 +0000
-Message-ID: <565105.c5747094624@nixpkgs.nixlore.dev>
-In-Reply-To: <565105@nixpkgs.nixlore.dev>
-References: <565105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 6.3.0.10514 -> 6.4.4.10685
+Date: Sun, 20 Sep 2026 02:39:53 +0000
+Message-ID: <565061.c5747107706@nixpkgs.nixlore.dev>
+In-Reply-To: <565061@nixpkgs.nixlore.dev>
+References: <565061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565105#issuecomment-5747094624
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565061#issuecomment-5747107706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@karaolidis wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: karaolidis is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: karaolidis is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 565105`
-Commit: `4bf8ecbcd643bdb8d55fe29d3887e439d36e11db`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- pdm
-- python313Packages.pdm-build-locked
-- python314Packages.pdm-build-locked
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- pdm
-- python313Packages.pdm-build-locked
-- python314Packages.pdm-build-locked
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- pdm
-- python313Packages.pdm-build-locked
-- python314Packages.pdm-build-locked
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
