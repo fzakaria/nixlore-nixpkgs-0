@@ -1,45 +1,54 @@
-From: "repparw" <repparw@users.noreply.github.com>
+From: "repparw" <ubritos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/nspawn: pass extraFlags through the argv array
-Date: Sun, 20 Sep 2026 16:49:01 +0000
-Message-ID: <565286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/nspawn: pass extraFlags through the argv array
+Date: Sun, 20 Sep 2026 16:49:02 +0000
+Message-ID: <565286.patch.188fbf34237c@nixpkgs.nixlore.dev>
+In-Reply-To: <565286@nixpkgs.nixlore.dev>
+References: <565286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565286/commits/188fbf34237c075c144694356afd7fa74d3a1f57
 X-GitHub-Login: repparw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+Preserve each argument including embedded spaces when invoking nspawn.
 
-`containers.<name>.extraFlags` are concatenated into `EXTRA_NSPAWN_FLAGS` and expanded unquoted (`SC2086`). A flag whose value contains spaces is split across argv.
-```nix
-extraFlags = [ "--system-call-filter=~@obsolete @debug" ];
-```
-becomes `--system-call-filter=~@obsolete` plus `@debug`. systemd-nspawn then execs `@debug` as PID 1.
-
-## Change
-
-Append `extraFlags` to the existing bash array with `escapeShellArgs`, the same path as `extraVeths`. Leave `EXTRA_NSPAWN_FLAGS` for bind mounts only.
-
-## Things done
-
-- [ ] Tested using sandboxing (`nix-build`, `_NIXOS_TEST_SANDBOX=1`, or similar)
-- [ ] Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested via NixOS tests (`nixos/tests/containers-*.nix` if applicable)
-- [ ] Tested compilation of all packages that depend on this change using `nixpkgs-review`
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) (commit message + `Assisted-by` trailer)
-
-I did not run NixOS VM tests. The change is argv-passing in the container start script; `nix-instantiate --parse` succeeded and `nixfmt` reported no diff.
-
-## AI disclosure
-
-Drafted with OpenCode using Grok 4.6. Patch reviewed against `nixos-containers.nix` (existing `extraFlags` bash array / `escapeShellArgs` for extraVeths, unquoted `EXTRA_NSPAWN_FLAGS`).
-
+Assisted-by: OpenCode (Grok 4.6)
+Assisted-by: ChatGPT (GPT-6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565286
-base-commit: 8cb8f896983571463db567ccfe6c98925afef48d
+ nixos/modules/virtualisation/nixos-containers.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+index a4e14288fbde..5f1f9e60ab79 100644
+--- a/nixos/modules/virtualisation/nixos-containers.nix
++++ b/nixos/modules/virtualisation/nixos-containers.nix
+@@ -170,6 +170,7 @@ let
+     fi
+ 
+     extraFlags+=(${lib.escapeShellArgs (mapAttrsToList nspawnExtraVethArgs cfg.extraVeths)})
++    extraFlags+=(${lib.escapeShellArgs cfg.extraFlags})
+ 
+     for iface in ''${INTERFACES-}; do
+       extraFlags+=("--network-interface=$iface")
+@@ -517,6 +518,7 @@ let
+ 
+   dummyConfig = {
+     extraVeths = { };
++    extraFlags = [ ];
+     additionalCapabilities = [ ];
+     ephemeral = false;
+     timeoutStartSec = "1min";
+@@ -1215,10 +1217,7 @@ in
+                 ${optionalString cfg.autoStart ''
+                   AUTO_START=1
+                 ''}
+-                EXTRA_NSPAWN_FLAGS="${
+-                  mkBindFlags cfg.bindMounts
+-                  + optionalString (cfg.extraFlags != [ ]) (" " + concatStringsSep " " cfg.extraFlags)
+-                }"
++                EXTRA_NSPAWN_FLAGS="${mkBindFlags cfg.bindMounts}"
+               '';
+             }
+           ) config.containers;
