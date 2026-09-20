@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cortex-tools: 0.11.3 -> 0.21.1, update source
-Date: Sun, 20 Sep 2026 13:27:49 +0000
-Message-ID: <563727.merged.1789910869@nixpkgs.nixlore.dev>
-In-Reply-To: <563727@nixpkgs.nixlore.dev>
-References: <563727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gui-for-singbox: 1.26.1 -> 1.27.0
+Date: Sun, 20 Sep 2026 14:33:49 +0000
+Message-ID: <563605.c5750443453@nixpkgs.nixlore.dev>
+In-Reply-To: <563605@nixpkgs.nixlore.dev>
+References: <563605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563727
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563605#issuecomment-5750443453
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5356b8a210e6aeacea17a02ed4992dbf4f9a7f2b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563605`
+Commit: `4b7c1a65c3588bb8247801a35b3740c1e428125a`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- gui-for-singbox
