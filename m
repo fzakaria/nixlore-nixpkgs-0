@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "anund" <anund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dioxus-cli: update dependencies and add maintainer
-Date: Sun, 20 Sep 2026 01:33:51 +0000
-Message-ID: <562345.merged.1789868031@nixpkgs.nixlore.dev>
-In-Reply-To: <562345@nixpkgs.nixlore.dev>
-References: <562345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
+Date: Sun, 20 Sep 2026 03:50:27 +0000
+Message-ID: <562330.rc4056016931@nixpkgs.nixlore.dev>
+In-Reply-To: <562330.rc3991361070@nixpkgs.nixlore.dev>
+References: <562330@nixpkgs.nixlore.dev> <562330.rc3991361070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562345
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r4056016931
+X-GitHub-Login: anund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4cfd88c7455e631e29a60c4a093d5722b687391c.
+> diff --git a/pkgs/development/rocm-modules/aotriton/aiter-no-git-checkout.patch b/pkgs/development/rocm-modules/aotriton/aiter-no-git-checkout.patch
+> @@ -0,0 +1,102 @@
+> +diff --git a/v3src/CMakeLists.txt b/v3src/CMakeLists.txt
+
+3 releases, 0.14b was released 3 days ago.
