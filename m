@@ -1,32 +1,20 @@
-From: "matthewcroughan" <matt@croughan.sh>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clippy: separateDebugInfo only when not using 32 bit buildPlatform
-Date: Sun, 20 Sep 2026 18:31:03 +0000
-Message-ID: <565303.patch.69b1bbcc1c52@nixpkgs.nixlore.dev>
-In-Reply-To: <565303@nixpkgs.nixlore.dev>
-References: <565303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] various: move to by-name
+Date: Sun, 20 Sep 2026 18:31:50 +0000
+Message-ID: <565300.c5751772679@nixpkgs.nixlore.dev>
+In-Reply-To: <565300@nixpkgs.nixlore.dev>
+References: <565300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565303/commits/69b1bbcc1c525d4a10b9b0d7b7d7b2fe2e0c48a4
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565300#issuecomment-5751772679
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are issues with memory allocation on 32 bit buildPlatforms that are resolved by not using this option
----
- pkgs/development/compilers/rust/clippy.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/compilers/rust/clippy.nix b/pkgs/development/compilers/rust/clippy.nix
-index e5f1b3544f0b..b3a513a1fe23 100644
---- a/pkgs/development/compilers/rust/clippy.nix
-+++ b/pkgs/development/compilers/rust/clippy.nix
-@@ -9,7 +9,7 @@ rustPlatform.buildRustPackage {
-   pname = "clippy";
-   inherit (rustc) version src;
- 
--  separateDebugInfo = true;
-+  separateDebugInfo = !stdenv.buildPlatform.is32bit;
- 
-   # the rust source tarball already has all the dependencies vendored, no need to fetch them again
-   cargoVendorDir = "vendor";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565300`
+Commit: `e49f551f2757be44cac024cbdc072308502d170c`
