@@ -1,17 +1,41 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpris: 1.2 -> 1.3
-Date: Sun, 20 Sep 2026 07:59:21 +0000
-Message-ID: <565057.r5260026071@nixpkgs.nixlore.dev>
-In-Reply-To: <565057@nixpkgs.nixlore.dev>
-References: <565057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vimPlugins: add missing runtimeDeps
+Date: Sun, 20 Sep 2026 08:03:51 +0000
+Message-ID: <565123.c5748559776@nixpkgs.nixlore.dev>
+In-Reply-To: <565123@nixpkgs.nixlore.dev>
+References: <565123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565057#pullrequestreview-5260026071
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565123#issuecomment-5748559776
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565123`
+Commit: `c583a0b375ca5638a95bcd53d07e5a3701e924f5`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.telescope-manix
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- vimPlugins.telescope-manix
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- vimPlugins.telescope-manix
