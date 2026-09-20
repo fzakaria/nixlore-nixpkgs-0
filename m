@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.m2000: 0-unstable-2026-03-31 -> 0-unstable-2026-08-21
-Date: Sun, 20 Sep 2026 16:50:55 +0000
-Message-ID: <565072.c5751209038@nixpkgs.nixlore.dev>
-In-Reply-To: <565072@nixpkgs.nixlore.dev>
-References: <565072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.uzem: 0-unstable-2026-04-20 -> 0-unstable-2026-08-23
+Date: Sun, 20 Sep 2026 16:50:56 +0000
+Message-ID: <565195.c5751209124@nixpkgs.nixlore.dev>
+In-Reply-To: <565195@nixpkgs.nixlore.dev>
+References: <565195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565072#issuecomment-5751209038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565195#issuecomment-5751209124
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
