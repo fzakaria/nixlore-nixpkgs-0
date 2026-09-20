@@ -1,48 +1,52 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lonkero: init at 3.7.3
-Date: Sun, 20 Sep 2026 01:54:37 +0000
-Message-ID: <565079.c5746864641@nixpkgs.nixlore.dev>
-In-Reply-To: <565079@nixpkgs.nixlore.dev>
-References: <565079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] file: add self as co-maintainer, add test, use versionCheckHook
+Date: Sun, 20 Sep 2026 02:08:18 +0000
+Message-ID: <565106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565079#issuecomment-5746864641
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565106
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+- **file: add mdaniels5757 as co-maintainer**
+- **file: add musl build to passthru.tests**
+- **file: always run tests**
+- **file: use versionCheckHook**
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+## Things done
 
-Command: `nixpkgs-review pr 565079`
-Commit: [`9f33e9a812f200968bb08c1199135f1c4345d53d`](https://github.com/NixOS/nixpkgs/commit/9f33e9a812f200968bb08c1199135f1c4345d53d) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9f33e9a812f200968bb08c1199135f1c4345d53d..pull/565079/head))
-Merge: [`c779084a044a65dcd49e9b061dedd52998fbe9a3`](https://github.com/NixOS/nixpkgs/commit/c779084a044a65dcd49e9b061dedd52998fbe9a3)
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35482008439/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lonkero
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- lonkero
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- lonkero
+GitHub: https://github.com/NixOS/nixpkgs/pull/565106
+base-commit: fc5a4e2b58ef16c2cf248decf8e0540065da6a15
