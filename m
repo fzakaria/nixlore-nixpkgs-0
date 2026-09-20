@@ -1,50 +1,49 @@
-From: "Eric Rodrigues Pires" <eric@eric.dev.br>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fw-ectool: fix src and homepage
-Date: Sun, 20 Sep 2026 23:16:22 +0000
-Message-ID: <565370.patch.265a87c26a56@nixpkgs.nixlore.dev>
-In-Reply-To: <565370@nixpkgs.nixlore.dev>
-References: <565370@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-26.05] NetworkManager VPN plug-ins: Fix critical vulnerabilities
+Date: Sun, 20 Sep 2026 23:17:43 +0000
+Message-ID: <565371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565370/commits/265a87c26a564f178bfb896e9b90c0d545999c42
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565371
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fw/fw-ectool/package.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+Partial backport of https://github.com/NixOS/nixpkgs/pull/565363 (not dropping the packages, only marking them as insecure).
 
-diff --git a/pkgs/by-name/fw/fw-ectool/package.nix b/pkgs/by-name/fw/fw-ectool/package.nix
-index 7857fe8bc571..e528e26dfff4 100644
---- a/pkgs/by-name/fw/fw-ectool/package.nix
-+++ b/pkgs/by-name/fw/fw-ectool/package.nix
-@@ -1,7 +1,7 @@
- {
-   stdenv,
-   lib,
--  fetchFromGitLab,
-+  fetchFromGitHub,
-   cmake,
-   pkg-config,
-   libusb1,
-@@ -12,8 +12,7 @@ stdenv.mkDerivation {
-   pname = "fw-ectool";
-   version = "0-unstable-2024-04-23";
- 
--  src = fetchFromGitLab {
--    domain = "gitlab.howett.net";
-+  src = fetchFromGitHub {
-     owner = "DHowett";
-     repo = "ectool";
-     rev = "abdd574ebe3640047988cb928bb6789a15dd1390";
-@@ -44,7 +43,7 @@ stdenv.mkDerivation {
- 
-   meta = {
-     description = "EC-Tool adjusted for usage with framework embedded controller";
--    homepage = "https://gitlab.howett.net/DHowett/ectool";
-+    homepage = "https://github.com/DHowett/ectool";
-     license = lib.licenses.bsd3;
-     maintainers = [ lib.maintainers.mkg20001 ];
-     platforms = lib.platforms.linux;
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565371
+base-commit: 81754a2e3420097245cf5d28a44ec900192642ba
