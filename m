@@ -1,68 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] brutecraber: init at 0.9.0
-Date: Sun, 20 Sep 2026 00:11:56 +0000
-Message-ID: <565078.patch.271d13d5bf5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] brutecraber: mark as broken on darwin
+Date: Sun, 20 Sep 2026 00:11:57 +0000
+Message-ID: <565078.patch.713803611829@nixpkgs.nixlore.dev>
 In-Reply-To: <565078@nixpkgs.nixlore.dev>
 References: <565078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565078/commits/271d13d5bf5c26c6d08dac9f312c6e943e7e8c8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565078/commits/71380361182975d74d9248058766d63bb048ce06
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hash cracker
-
-https://github.com/Erikgavs/brutecraber
 ---
- pkgs/by-name/br/brutecraber/package.nix | 40 +++++++++++++++++++++++++
- 1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/br/brutecraber/package.nix
+ pkgs/by-name/br/brutecraber/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/br/brutecraber/package.nix b/pkgs/by-name/br/brutecraber/package.nix
-new file mode 100644
-index 000000000000..9fb26b983837
---- /dev/null
+index 9fb26b983837..5fffc6a2d796 100644
+--- a/pkgs/by-name/br/brutecraber/package.nix
 +++ b/pkgs/by-name/br/brutecraber/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  ocl-icd,
-+  rustPlatform,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "brutecraber";
-+  version = "0.9.0";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Erikgavs";
-+    repo = "brutecraber";
-+    tag = finalAttrs.version;
-+    hash = "sha256-rTSusRTh+7pPnKdhfyLMAFhsFcQkfFlYUxRJeulv0Ho=";
-+  };
-+
-+  cargoHash = "sha256-b+LrTAW21To7UZC+Rh3NkDGDCrXgiOHUkhE7OFJsBHs=";
-+
-+  buildInputs = [ ocl-icd ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Hash cracker";
-+    homepage = "https://github.com/Erikgavs/brutecraber";
-+    changelog = "https://github.com/Erikgavs/brutecraber/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ fab ];
-+    mainProgram = "brutecraber";
-+  };
-+})
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   fetchFromGitHub,
+   nix-update-script,
+   ocl-icd,
+@@ -36,5 +37,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     license = lib.licenses.gpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "brutecraber";
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
