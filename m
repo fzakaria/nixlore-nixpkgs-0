@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] meson: 1.10.2 -> 1.12.0, modernize
-Date: Thu, 17 Sep 2026 01:57:53 +0000
-Message-ID: <548621.c5707267661@nixpkgs.nixlore.dev>
-In-Reply-To: <548621@nixpkgs.nixlore.dev>
-References: <548621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2026.5.0 -> 2026.7.0
+Date: Sun, 20 Sep 2026 00:49:21 +0000
+Message-ID: <548650.merged.1789865361@nixpkgs.nixlore.dev>
+In-Reply-To: <548650@nixpkgs.nixlore.dev>
+References: <548650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548621#issuecomment-5707267661
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/548650
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in 2b8a77bf809c3f25b30a50f4baa4c56d00b5a2ea; thanks for reporting!
+Merged into master as ed48204d0a9338f7d3389cbe30e9676c73fa2422.
