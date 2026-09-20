@@ -1,15 +1,24 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unciv: 4.21.19 -> 4.22.1
-Date: Sun, 20 Sep 2026 15:24:54 +0000
-Message-ID: <565255.merged.1789917894@nixpkgs.nixlore.dev>
-In-Reply-To: <565255@nixpkgs.nixlore.dev>
-References: <565255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tela-icon-theme: 2025-02-10 -> 2026-07-07, add novalkun as maintainer
+Date: Sun, 20 Sep 2026 15:26:00 +0000
+Message-ID: <565267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565267
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eaa3a2d1dc5b4af898ac00765d5cbffc18a92c5a.
+Bot-based backport to `release-26.05`, triggered by a label in #564167.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565267
+base-commit: cebc5cbd8e40de93ed47ae794f287c89faf9bb91
