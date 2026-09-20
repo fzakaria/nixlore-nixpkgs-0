@@ -1,48 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atmos: fix Darwin build with 1Password SDK dependency
-Date: Sun, 20 Sep 2026 18:44:14 +0000
-Message-ID: <558848.c5751842575@nixpkgs.nixlore.dev>
-In-Reply-To: <558848@nixpkgs.nixlore.dev>
-References: <558848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azurite: 3.35.0 -> 3.37.0
+Date: Sun, 20 Sep 2026 22:33:00 +0000
+Message-ID: <558594.c5753155134@nixpkgs.nixlore.dev>
+In-Reply-To: <558594@nixpkgs.nixlore.dev>
+References: <558594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558848#issuecomment-5751842575
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558594#issuecomment-5753155134
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
-
-Command: `nixpkgs-review pr 558848`
-Commit: [`0dce9cd996b990aeb6b16845e0910050f269208a`](https://github.com/NixOS/nixpkgs/commit/0dce9cd996b990aeb6b16845e0910050f269208a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0dce9cd996b990aeb6b16845e0910050f269208a..pull/558848/head))
-Merge: [`a5438264217fecb8033a9856bea59af4faba295a`](https://github.com/NixOS/nixpkgs/commit/a5438264217fecb8033a9856bea59af4faba295a)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35529675365/attempts/1
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- atmos
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- atmos
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- atmos
+@danielalvsaaker this will cause a lot of rebuilds, but I guess there's no way around it?
