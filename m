@@ -1,51 +1,32 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "AlexAntonik" <antonikavv@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cirrus-cli: fix license
-Date: Sun, 20 Sep 2026 17:50:19 +0000
-Message-ID: <565295@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cirrus-cli: fix license
+Date: Sun, 20 Sep 2026 17:50:20 +0000
+Message-ID: <565295.patch.74175fd8bd88@nixpkgs.nixlore.dev>
+In-Reply-To: <565295@nixpkgs.nixlore.dev>
+References: <565295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565295
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565295/commits/74175fd8bd885e4e5802712af4189edc12766506
 X-GitHub-Login: AlexAntonik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed an incorrect license. [License-changing release](https://github.com/cirruslabs/cirrus-cli/releases#release-v1.0.0).
-
-P.S. If anyone wants to help fix licenses - https://github.com/NixOS/nixpkgs/issues/564638
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: AlexAntonik <antonikavv@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565295
-base-commit: e9ba0678beabf7b6b55d6fb1e52674df336c7a2b
+ pkgs/by-name/ci/cirrus-cli/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ci/cirrus-cli/package.nix b/pkgs/by-name/ci/cirrus-cli/package.nix
+index d9452626d109..23f85cc8750e 100644
+--- a/pkgs/by-name/ci/cirrus-cli/package.nix
++++ b/pkgs/by-name/ci/cirrus-cli/package.nix
+@@ -38,7 +38,7 @@ buildGoModule (finalAttrs: {
+   meta = {
+     description = "CLI for executing Cirrus tasks locally and in any CI";
+     homepage = "https://github.com/cirruslabs/cirrus-cli";
+-    license = lib.licenses.agpl3Plus;
++    license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ techknowlogick ];
+     mainProgram = "cirrus";
+   };
