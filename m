@@ -1,19 +1,15 @@
-From: "0xdeafbeef" <0xdeafbeef@users.noreply.github.com>
+From: "semka612" <semka612@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] steve: init at 1.5.2
-Date: Sun, 20 Sep 2026 11:03:15 +0000
-Message-ID: <564960.rc4056788828@nixpkgs.nixlore.dev>
-In-Reply-To: <564960.rc4056108158@nixpkgs.nixlore.dev>
-References: <564960@nixpkgs.nixlore.dev> <564960.rc4056108158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neuro-karaoke-wrapper: init at 1.8.1
+Date: Sun, 20 Sep 2026 11:08:57 +0000
+Message-ID: <564974.closed.1789902537@nixpkgs.nixlore.dev>
+In-Reply-To: <564974@nixpkgs.nixlore.dev>
+References: <564974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564960#discussion_r4056788828
-X-GitHub-Login: 0xdeafbeef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564974
+X-GitHub-Login: semka612
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/steve/test.nix b/pkgs/by-name/st/steve/test.nix
-> @@ -0,0 +1,33 @@
-> +{ steve }:
-
-Fixed :)
+Closed without merging.
