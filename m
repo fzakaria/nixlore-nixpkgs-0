@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qmk: Use contemporary python packaging guidelines, adopt
-Date: Sun, 20 Sep 2026 01:15:53 +0000
-Message-ID: <556895.rc4055511939@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2026 01:16:28 +0000
+Message-ID: <556895.rc4055513261@nixpkgs.nixlore.dev>
 In-Reply-To: <556895.rc3884283790@nixpkgs.nixlore.dev>
 References: <556895@nixpkgs.nixlore.dev> <556895.rc3884283790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556895#discussion_r4055511939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556895#discussion_r4055513261
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -    maintainers = [ ];
 > +    license = lib.licenses.PLUS lib.licenses.gpl2;
 
-combinators are neat and all, but simplicity goes far
-```suggestion
-    license = lib.licenses.gpl2Plus;
-```
+plus, `lib.licenses.gpl2` is deprecated
