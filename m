@@ -1,15 +1,24 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chipass: Remove old entries from Chromium allowed_origins
-Date: Sun, 20 Sep 2026 11:54:37 +0000
-Message-ID: <565212.merged.1789905277@nixpkgs.nixlore.dev>
-In-Reply-To: <565212@nixpkgs.nixlore.dev>
-References: <565212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] chipass: Remove old entries from Chromium allowed_origins
+Date: Sun, 20 Sep 2026 11:55:10 +0000
+Message-ID: <565219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565212
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565219
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9a0fcab2967f7c00e6a7f1c23d6395d44e3e258f.
+Bot-based backport to `release-26.05`, triggered by a label in #565212.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565219
+base-commit: 8a87685738b91771d06b934846020bc654baa0b1
