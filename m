@@ -1,27 +1,24 @@
-From: "whitequark" <whitequark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] chipass: init at 2026.09.0
-Date: Sun, 20 Sep 2026 10:16:53 +0000
-Message-ID: <565190.rc4056708381@nixpkgs.nixlore.dev>
-In-Reply-To: <565190.patch.33836810328d@nixpkgs.nixlore.dev>
-References: <565190@nixpkgs.nixlore.dev> <565190.patch.33836810328d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] nextcloudPackages: update
+Date: Sun, 20 Sep 2026 10:16:58 +0000
+Message-ID: <565192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565190#discussion_r4056708381
-X-GitHub-Login: whitequark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565192
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ch/chipass/package.nix b/pkgs/by-name/ch/chipass/package.nix
-> @@ -0,0 +1,170 @@
-> [...]
-> +  };
-> +
-> +  # Upstream develops against a build of PCSC from Xcode.
-> +  # The types are incompatible with nixpkgs pcsclite.
-> +  # https://github.com/NixOS/nixpkgs/issues/520227
-> +  postPatch = ''
-> +    substituteInPlace src/keys/drivers/YubiKeyInterfacePCSC.cpp \
-> +      --replace-fail "typedef uint32_t RETVAL;" "typedef int32_t RETVAL;"
+Bot-based backport to `release-26.05`, triggered by a label in #565174.
 
-We should probably fix this upstream...
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565192
+base-commit: 53001f2bf48ef2d9a8f61547179b504eebcb8318
