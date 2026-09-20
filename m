@@ -1,15 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {tranquil-pds, tranquil-pds-frontend}: 0.6.6 -> 0.6.7
-Date: Sun, 20 Sep 2026 21:57:50 +0000
-Message-ID: <565346.merged.1789941470@nixpkgs.nixlore.dev>
-In-Reply-To: <565346@nixpkgs.nixlore.dev>
-References: <565346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vector: 1.8.1 -> 1.9.0
+Date: Sun, 20 Sep 2026 22:02:36 +0000
+Message-ID: <565272.merged.1789941756@nixpkgs.nixlore.dev>
+In-Reply-To: <565272@nixpkgs.nixlore.dev>
+References: <565272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565346
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565272
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a0266e0632090bc9edb8939ce7c61fb2836b147c.
+Merged into master as 39199eb77c824cc0beb8e779b6082620acab7a8d.
