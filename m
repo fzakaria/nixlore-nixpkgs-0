@@ -1,17 +1,33 @@
-From: "programmerlexi" <programmerlexi@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: respect mkDefault and fix defaultText
-Date: Sun, 20 Sep 2026 08:40:57 +0000
-Message-ID: <564052.r5260099491@nixpkgs.nixlore.dev>
-In-Reply-To: <564052@nixpkgs.nixlore.dev>
-References: <564052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sipp: fix CVE-2026-90780 CVE-2026-90779 CVE-2026-90778
+Date: Sun, 20 Sep 2026 09:10:40 +0000
+Message-ID: <563981.r5260153602@nixpkgs.nixlore.dev>
+In-Reply-To: <563981@nixpkgs.nixlore.dev>
+References: <563981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564052#pullrequestreview-5260099491
-X-GitHub-Login: programmerlexi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563981#pullrequestreview-5260153602
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: programmerlexi <programmerlexi@users.noreply.github.com>
+Looks good.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 563981 --tests`
+Commit: `9de4576453e7c18e2095a41d2a3250ba5ca4810b`
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- sipp
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
