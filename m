@@ -1,51 +1,17 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "karaolidis" <karaolidis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] file: add self as co-maintainer, add test, use versionCheckHook
-Date: Sun, 20 Sep 2026 02:26:48 +0000
-Message-ID: <565106.c5747035604@nixpkgs.nixlore.dev>
-In-Reply-To: <565106@nixpkgs.nixlore.dev>
-References: <565106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radarr: 6.3.0.10514 -> 6.4.4.10685
+Date: Sun, 20 Sep 2026 02:26:51 +0000
+Message-ID: <565061.r5259085181@nixpkgs.nixlore.dev>
+In-Reply-To: <565061@nixpkgs.nixlore.dev>
+References: <565061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565106#issuecomment-5747035604
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565061#pullrequestreview-5259085181
+X-GitHub-Login: karaolidis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## [`npb`](https://github.com/samestep/npb/tree/v1.1.3) · 4d1bee9f38a507d30108d59441b1e16df6d25ed5 → 93fd013de3bd188c39e9c5d0263a0581629a550d
+Approved.
 
-Expand this for a reproducible command.
-```sh
-npb --base 4d1bee9f38a507d30108d59441b1e16df6d25ed5 --head 93fd013de3bd188c39e9c5d0263a0581629a550d -p file -s x86_64-linux -s aarch64-linux -s aarch64-darwin
-```
-Expand this for a legend of all symbols below.
-- ✅ = successfully built
-- ❌ = failed to build
-- 🚫 = dependency failed to build
-- ❔ = couldn't try to build
-- ⏩ = failed to evaluate
-- ➖ = doesn't exist
-
-### `x86_64-linux`
-
-✅ → ✅ · 2 packages
-- `file.tests.pkg-config`
-- `file`
-
-➖ → ✅ · 1 package
-- `file.tests.musl`
-
-### `aarch64-linux`
-
-✅ → ✅ · 2 packages
-- `file.tests.pkg-config`
-- `file`
-
-➖ → ✅ · 1 package
-- `file.tests.musl`
-
-### `aarch64-darwin`
-
-✅ → ✅ · 2 packages
-- `file.tests.pkg-config`
-- `file`
+Reviewed-by: karaolidis <karaolidis@users.noreply.github.com>
