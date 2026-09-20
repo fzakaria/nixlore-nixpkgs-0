@@ -1,15 +1,29 @@
-From: "vkluna" <vkluna@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] init: uxn2 and uxncli at 1.0-unstable
-Date: Sun, 20 Sep 2026 00:54:13 +0000
-Message-ID: <564777.c5746539363@nixpkgs.nixlore.dev>
-In-Reply-To: <564777@nixpkgs.nixlore.dev>
-References: <564777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pywiim: init at 2.3.7; music-assistant: add pywiim to wiim provider; music-assistant: add tebriel as maintainer
+Date: Sun, 20 Sep 2026 00:54:46 +0000
+Message-ID: <564967.rc4055463080@nixpkgs.nixlore.dev>
+In-Reply-To: <564967.patch.93fba70c6818@nixpkgs.nixlore.dev>
+References: <564967@nixpkgs.nixlore.dev> <564967.patch.93fba70c6818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564777#issuecomment-5746539363
-X-GitHub-Login: vkluna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564967#discussion_r4055463080
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-everything should be fixed @iedame
+> diff --git a/pkgs/development/python-modules/pywiim/default.nix b/pkgs/development/python-modules/pywiim/default.nix
+> @@ -0,0 +1,85 @@
+> [...]
+> +  pname = "pywiim";
+> +  version = "2.3.7";
+> +  pyproject = true;
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "mjcumming";
+> +    repo = "pywiim";
+> +    rev = "v${version}";
+
+```suggestion
+    tag = "v${finalAttrs.version}";
+```
