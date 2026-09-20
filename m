@@ -1,44 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] principia: 2026.07.15 -> 2026.09.19
-Date: Sun, 20 Sep 2026 12:52:58 +0000
-Message-ID: <565227.c5749919532@nixpkgs.nixlore.dev>
-In-Reply-To: <565227@nixpkgs.nixlore.dev>
-References: <565227@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] microsoft-edge, msedgedriver: 153.0.4234.32 -> 153.0.4234.48
+Date: Sun, 20 Sep 2026 12:53:24 +0000
+Message-ID: <565228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565227#issuecomment-5749919532
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565228
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Changelog: https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnote-stable-channel
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 565227`
-Commit: [`eb9f923852a38d07e0b659609ecb6d9ff4a01511`](https://github.com/NixOS/nixpkgs/commit/eb9f923852a38d07e0b659609ecb6d9ff4a01511) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb9f923852a38d07e0b659609ecb6d9ff4a01511..pull/565227/head))
-Merge: [`74dee4f901112a80ae942574f12427b28c50b441`](https://github.com/NixOS/nixpkgs/commit/74dee4f901112a80ae942574f12427b28c50b441)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @fgaz (8182846)
-Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/35511668303/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- principia
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- principia
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/565228
+base-commit: 8a98837e409f3e8750eeec7fd6d123c96039efc7
