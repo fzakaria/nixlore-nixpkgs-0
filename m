@@ -1,17 +1,15 @@
-From: "EmanuelM153" <EmanuelM153@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eliza: 0-unstable-2026-08-17 -> 0-unstable-2026-09-19
-Date: Sun, 20 Sep 2026 12:51:36 +0000
-Message-ID: <565137.r5260604957@nixpkgs.nixlore.dev>
-In-Reply-To: <565137@nixpkgs.nixlore.dev>
-References: <565137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] nomnatong: 5.16 -> 5.17
+Date: Sun, 20 Sep 2026 12:51:52 +0000
+Message-ID: <565223.merged.1789908712@nixpkgs.nixlore.dev>
+In-Reply-To: <565223@nixpkgs.nixlore.dev>
+References: <565223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565137#pullrequestreview-5260604957
-X-GitHub-Login: EmanuelM153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565223
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: EmanuelM153 <EmanuelM153@users.noreply.github.com>
+Merged into release-26.05 as 42c02a0e8a9d52a283567aeab9ce025b98a1cce8.
