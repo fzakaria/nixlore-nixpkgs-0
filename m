@@ -1,76 +1,65 @@
 From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libdicom: 1.0.5 -> 1.3.0
-Date: Sun, 20 Sep 2026 00:27:55 +0000
-Message-ID: <565083.patch.02f67e25c6aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openslide: 4.0.0 -> 4.0.1
+Date: Sun, 20 Sep 2026 00:27:56 +0000
+Message-ID: <565083.patch.99e979165b7e@nixpkgs.nixlore.dev>
 In-Reply-To: <565083@nixpkgs.nixlore.dev>
 References: <565083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565083/commits/02f67e25c6aa1e479b8eda60886afb51b8c6a2fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565083/commits/99e979165b7e88147f23475233606e0aae6d97df
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://redirect.github.com/ImagingDataCommons/libdicom/releases/tag/v1.3.0
+https://redirect.github.com/openslide/openslide/releases/tag/v4.0.1
 
-OpenSlide 4.0.1 requires libdicom 1.3.0 or newer.
+Fixes CVE-2026-48977 and CVE-2026-54604.
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
 ---
- pkgs/by-name/li/libdicom/package.nix | 22 +++++++---------------
- 1 file changed, 7 insertions(+), 15 deletions(-)
+ pkgs/by-name/op/openslide/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libdicom/package.nix b/pkgs/by-name/li/libdicom/package.nix
-index 9a123655657d..30ee3e767fd2 100644
---- a/pkgs/by-name/li/libdicom/package.nix
-+++ b/pkgs/by-name/li/libdicom/package.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
-   stdenv,
-+  buildPackages,
-   fetchFromGitHub,
--  fetchpatch,
-   uthash,
-   meson,
-   ninja,
-@@ -12,32 +12,24 @@
+diff --git a/pkgs/by-name/op/openslide/package.nix b/pkgs/by-name/op/openslide/package.nix
+index 9cce3bf27e91..3b0aab8f3887 100644
+--- a/pkgs/by-name/op/openslide/package.nix
++++ b/pkgs/by-name/op/openslide/package.nix
+@@ -9,7 +9,6 @@
+   cairo,
+   doxygen,
+   glib,
+-  gdk-pixbuf,
+   libdicom,
+   libjpeg,
+   libpng,
+@@ -23,13 +22,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libdicom";
--  version = "1.0.5";
-+  version = "1.3.0";
+   pname = "openslide";
+-  version = "4.0.0";
++  version = "4.0.1";
  
    src = fetchFromGitHub {
-     owner = "ImagingDataCommons";
-     repo = "libdicom";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-9n0Gp9+fmTM/shgWC8zpwt1pic9BrvDubOt7f+ZDMeE=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Z1x6pA4oRDtrf9tRAnpJ0e+mmh6nSCIpQrtQGSyxFak=";
+     owner = "openslide";
+     repo = "openslide";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9LvQ7FG/0E0WpFyIUyrL4Fvn60iYWejjbgdKHMVOFdI=";
++    hash = "sha256-9OrPdhO6ysDL6xSzCGv6IYWvYErZeMwb/VkU9YZp5Zg=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "CVE-2024-24793.CVE-2024-24794.patch";
--      url = "https://github.com/ImagingDataCommons/libdicom/commit/3661aa4cdbe9c39f67d38ae87520f9e3ed50ab16.patch";
--      excludes = [ "CHANGELOG.md" ];
--      hash = "sha256-/KTp0nKYk6jX4phNHY+nzjEptUBHKM2JkOftS5vHsEw=";
--    })
--  ];
-+  depsBuildBuild = [ buildPackages.stdenv.cc ];
+   depsBuildBuild = [
+@@ -43,10 +42,12 @@ stdenv.mkDerivation (finalAttrs: {
+     doxygen
+   ];
  
--  buildInputs = [ uthash ];
-+  buildInputs = [ uthash ] ++ lib.optionals (finalAttrs.finalPackage.doCheck) [ check ];
- 
-   nativeBuildInputs = [
-     meson
-     ninja
-     pkg-config
--  ]
--  ++ lib.optionals (finalAttrs.finalPackage.doCheck) [ check ];
-+  ];
- 
-   mesonBuildType = "release";
- 
++  # The upstream developer test suite creates a virtualenv and downloads dependencies.
++  mesonFlags = [ "-Dtest=disabled" ];
++
+   buildInputs = [
+     cairo
+     glib
+-    gdk-pixbuf
+     libdicom
+     libjpeg
+     libpng
