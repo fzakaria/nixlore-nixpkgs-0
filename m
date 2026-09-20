@@ -1,51 +1,47 @@
-From: "connor-grady" <connor-grady@users.noreply.github.com>
+From: "Connor Grady" <connor.grady@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sonarr: 4.0.19.2979 -> 4.0.20.3014
-Date: Sun, 20 Sep 2026 07:20:58 +0000
-Message-ID: <565157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sonarr: 4.0.19.2979 -> 4.0.20.3014
+Date: Sun, 20 Sep 2026 07:20:59 +0000
+Message-ID: <565157.patch.92270594a141@nixpkgs.nixlore.dev>
+In-Reply-To: <565157@nixpkgs.nixlore.dev>
+References: <565157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565157/commits/92270594a141f6724f72ccd064ec6e4b68623d53
 X-GitHub-Login: connor-grady
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Changelog](https://github.com/Sonarr/Sonarr/compare/v4.0.19.2979...v4.0.20.3014)
-
-I had to remove the `substituteInPlace` patch that was breaking and appears to no longer be needed.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565157
-base-commit: 2f30c49ee6acf5667775fb4f1c07308bb62d3c57
+ pkgs/by-name/so/sonarr/package.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/by-name/so/sonarr/package.nix b/pkgs/by-name/so/sonarr/package.nix
+index a6d1a5c00089..8b6835eb8131 100644
+--- a/pkgs/by-name/so/sonarr/package.nix
++++ b/pkgs/by-name/so/sonarr/package.nix
+@@ -21,7 +21,7 @@
+   applyPatches,
+ }:
+ let
+-  version = "4.0.19.2979";
++  version = "4.0.20.3014";
+   # The dotnet8 compatibility patches also change `yarn.lock`, so we must pass
+   # the already patched lockfile to `fetchYarnDeps`.
+   src = applyPatches {
+@@ -29,14 +29,10 @@ let
+       owner = "Sonarr";
+       repo = "Sonarr";
+       tag = "v${version}";
+-      hash = "sha256-hYO7I1zaBSYgobd8GvIx/sWyRzflXMFjnnPB21pm4wQ=";
++      hash = "sha256-XEGGcrMAZd/9ta02QlMQD2nwogJSgNCBswlYwyMTRzo=";
+     };
+     postPatch = ''
+       mv src/NuGet.Config NuGet.Config
+-
+-      # error CS0104: 'IPNetwork' is an ambiguous reference between 'Microsoft.AspNetCore.HttpOverrides.IPNetwork' and 'System.Net.IPNetwork'
+-      substituteInPlace src/NzbDrone.Host/Startup.cs \
+-        --replace-fail 'IPNetwork' 'Microsoft.AspNetCore.HttpOverrides.IPNetwork'
+     '';
+     patches = lib.optionals (lib.versionOlder version "5.0") [
+       # Prerequisite for .NET 8 patches, some commits
