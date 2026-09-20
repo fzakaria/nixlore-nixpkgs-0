@@ -1,15 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-branch-check" <nixpkgs-branch-check@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vicinae: 0.28.1 -> 0.29.0
-Date: Sat, 19 Sep 2026 23:55:53 +0000
-Message-ID: <565060.merged.1789862153@nixpkgs.nixlore.dev>
-In-Reply-To: <565060@nixpkgs.nixlore.dev>
-References: <565060@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildGoModule: provide cross-compilers in buildGoModule instead of Go
+Date: Sun, 20 Sep 2026 00:05:24 +0000
+Message-ID: <565065.r5258440793@nixpkgs.nixlore.dev>
+In-Reply-To: <565065@nixpkgs.nixlore.dev>
+References: <565065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565060
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565065#pullrequestreview-5258440793
+X-GitHub-Login: nixpkgs-branch-check
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43309fb05273b177c298b9d6d847bcaa063b3e64.
+Changes requested.
+
+The PR's base branch is set to `master`, but this PR causes 3979 rebuilds.
+It is therefore considered a mass rebuild.
+Please [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to [the right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions) (probably `staging`).
