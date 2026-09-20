@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "azban" <azban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mupen64plus: 0-unstable-2026-08-06 -> 0-unstable-2026-09-12
-Date: Sun, 20 Sep 2026 00:53:43 +0000
-Message-ID: <565094.patch.3317aaf58b2f@nixpkgs.nixlore.dev>
-In-Reply-To: <565094@nixpkgs.nixlore.dev>
-References: <565094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.slskd-api: init at 0.2.4
+Date: Sun, 20 Sep 2026 01:06:39 +0000
+Message-ID: <565090.c5746595038@nixpkgs.nixlore.dev>
+In-Reply-To: <565090@nixpkgs.nixlore.dev>
+References: <565090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565094/commits/3317aaf58b2f35f3bbcd030dbe7cfe22ff730c30
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565090#issuecomment-5746595038
+X-GitHub-Login: azban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix b/pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix
-index 26c4c41dde3f..a574d7752673 100644
---- a/pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/mupen64plus.nix
-@@ -12,13 +12,13 @@
- }:
- mkLibretroCore {
-   core = "mupen64plus-next";
--  version = "0-unstable-2026-08-06";
-+  version = "0-unstable-2026-09-12";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "mupen64plus-libretro-nx";
--    rev = "f275caf4b2bfa1e6d1c51636746ea793f3d80320";
--    hash = "sha256-lnX/W6tIOJY7bA7a5KFN3FUYS+o24bsyGSeTCOwubCs=";
-+    rev = "6752836de8b224febfd5708444755b77712ac939";
-+    hash = "sha256-S1BwZBZi+PyqjH9hfifJONuDEq+V9zhKDW3S+y6Oqmo=";
-   };
- 
-   # Fix for GCC 14
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565090`
+Commit: [`0de2a917712d21e0439ecb23b6d0981f7358b065`](https://github.com/NixOS/nixpkgs/commit/0de2a917712d21e0439ecb23b6d0981f7358b065) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/0de2a917712d21e0439ecb23b6d0981f7358b065..pull/565090/head))
+Merge: [`5f5ec525d836a4932aba94e44c9a6850f57af54e`](https://github.com/NixOS/nixpkgs/commit/5f5ec525d836a4932aba94e44c9a6850f57af54e)
+
+Logs: https://github.com/azban/nixpkgs-review-gha/actions/runs/35479413265/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.slskd-api
+- python314Packages.slskd-api
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python314Packages.slskd-api
+- python313Packages.slskd-api
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.slskd-api
+- python314Packages.slskd-api
