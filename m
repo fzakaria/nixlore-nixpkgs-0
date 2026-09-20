@@ -1,47 +1,48 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] termscp: mark it as linux-only
-Date: Sun, 20 Sep 2026 14:20:05 +0000
-Message-ID: <565247@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] termscp: mark it as linux-only
+Date: Sun, 20 Sep 2026 14:20:06 +0000
+Message-ID: <565247.patch.eb419c2f3453@nixpkgs.nixlore.dev>
+In-Reply-To: <565247@nixpkgs.nixlore.dev>
+References: <565247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565247/commits/eb419c2f34533b1e2c7490c9a3b76f012318e785
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565247
-base-commit: a78318731bc693fe73945ab7a9b00dc65459d69c
+ pkgs/by-name/te/termscp/package.nix | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/by-name/te/termscp/package.nix b/pkgs/by-name/te/termscp/package.nix
+index 8190fa2ef87a..d9a0476064d2 100644
+--- a/pkgs/by-name/te/termscp/package.nix
++++ b/pkgs/by-name/te/termscp/package.nix
+@@ -50,16 +50,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--skip=cli::remote::test::test_should_make_remote_args_from_two_remotes_and_local_dir"
+     "--skip=system::auto_update::test::test_should_check_whether_github_api_is_reachable"
+     "--skip=system::environment::tests::test_system_environment_get_config_dir_err"
+-  ]
+-  ++ lib.optionals stdenvNoCC.hostPlatform.isDarwin [
+-    "--skip=system::watcher::test::should_poll_file_removed"
+-    "--skip=system::watcher::test::should_poll_file_update"
+-    "--skip=system::watcher::test::should_poll_nothing"
+   ];
+ 
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     changelog = "https://github.com/veeso/termscp/blob/v${finalAttrs.version}/CHANGELOG.md";
+@@ -71,6 +64,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       fab
+       gepbird
+     ];
+-    platforms = with lib.platforms; linux ++ darwin;
++    platforms = lib.platforms.linux;
+   };
+ })
