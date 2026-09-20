@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.formencode: fix homepage
-Date: Sun, 20 Sep 2026 03:08:35 +0000
-Message-ID: <565116.patch.a54b32d5af01@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] pmount: fix homepage
+Date: Sun, 20 Sep 2026 03:08:36 +0000
+Message-ID: <565116.patch.41c6e9ca69f8@nixpkgs.nixlore.dev>
 In-Reply-To: <565116@nixpkgs.nixlore.dev>
 References: <565116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/a54b32d5af01cf9dd7cf7ebb2352d50888d7c8ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/41c6e9ca69f8f2a3771dd91dbac9bc06b42e918a
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/formencode/default.nix | 2 +-
+ pkgs/by-name/pm/pmount/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/formencode/default.nix b/pkgs/development/python-modules/formencode/default.nix
-index 71625b5d7ba3..2644a08942f1 100644
---- a/pkgs/development/python-modules/formencode/default.nix
-+++ b/pkgs/development/python-modules/formencode/default.nix
-@@ -45,7 +45,7 @@ buildPythonPackage rec {
+diff --git a/pkgs/by-name/pm/pmount/package.nix b/pkgs/by-name/pm/pmount/package.nix
+index ce6fec43aa6b..b6c98e782caa 100644
+--- a/pkgs/by-name/pm/pmount/package.nix
++++ b/pkgs/by-name/pm/pmount/package.nix
+@@ -95,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = false; # fails 1 out of 1 tests with "Error: could not open fstab-type file: No such file or directory"
  
    meta = {
-     description = "FormEncode validates and converts nested structures";
--    homepage = "http://formencode.org";
-+    homepage = "https://www.formencode.org";
-     license = lib.licenses.mit;
-     maintainers = [ ];
-   };
+-    homepage = "https://bazaar.launchpad.net/~fourmond/pmount/main/files";
++    homepage = "https://salsa.debian.org/debian/pmount";
+     description = "Mount removable devices as normal user";
+     license = lib.licenses.gpl2Only;
+     platforms = lib.platforms.linux;
