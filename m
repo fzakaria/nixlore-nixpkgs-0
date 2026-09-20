@@ -1,55 +1,47 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] swift.swiftArch, swift.swiftOs: fix the eval
-Date: Sun, 20 Sep 2026 19:50:39 +0000
-Message-ID: <565323.patch.bb0f35f8a067@nixpkgs.nixlore.dev>
-In-Reply-To: <565323@nixpkgs.nixlore.dev>
-References: <565323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ustreamer: 6.56 -> 6.67
+Date: Sun, 20 Sep 2026 19:52:23 +0000
+Message-ID: <565322.c5752246498@nixpkgs.nixlore.dev>
+In-Reply-To: <565322@nixpkgs.nixlore.dev>
+References: <565322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565323/commits/bb0f35f8a06752ccce5b8d0c5733378cd6afc22f
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565322#issuecomment-5752246498
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the chnage the eval fails as:
+## :white_check_mark: `nixpkgs-review` result
 
-    $ nix eval 'nixpkgs/staging#swift.swiftArch'
-    error:
-       … in the left operand of the update (//) operator
-         at «github:NixOS/nixpkgs/9cfde996e4f874e9b58a0e9efb5193d565b6daf3»/lib/derivations.nix:265:8:
-          264|     drv
-          265|     // mapAttrs (_: lib.warn msg) drvToWrap
-             |        ^
-          266|     // (
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-       … while calling the 'mapAttrs' builtin
-         at «github:NixOS/nixpkgs/9cfde996e4f874e9b58a0e9efb5193d565b6daf3»/lib/derivations.nix:265:8:
-          264|     drv
-          265|     // mapAttrs (_: lib.warn msg) drvToWrap
-             |        ^
-          266|     // (
+Command: `nixpkgs-review pr 565322`
+Commit: [`bcfea1da19e83dab26709f4d9adbffbdbf9a4a64`](https://github.com/NixOS/nixpkgs/commit/bcfea1da19e83dab26709f4d9adbffbdbf9a4a64) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/bcfea1da19e83dab26709f4d9adbffbdbf9a4a64..pull/565322/head))
+Merge: [`a6dd6bfc08aba48ac4d1a79f7045ceb24b7b4c89`](https://github.com/NixOS/nixpkgs/commit/a6dd6bfc08aba48ac4d1a79f7045ceb24b7b4c89)
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/35533398504/attempts/1
 
-       error: expected a set but found a string: "x86_64"
 ---
- pkgs/development/compilers/swift/by-name/sw/swift/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-index 5d9d5eabcdc2..bc96a9cd7f91 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift/package.nix
-@@ -241,9 +241,9 @@ stdenv.mkDerivation (finalAttrs: {
-   // lib.optionalAttrs config.allowAliases {
-     # Legacy aliases for the old Swift packaging. These should eventually be removed.
-     swift = lib.warnOnInstantiate "`swift` is an alias for this (`swift`) package. Just use it directly." finalAttrs.finalPackage;
--    swiftArch = lib.warnOnInstantiate "'swiftArch' is an alias for 'stdenv.hostPlatform.swift.arch'." stdenv.hostPlatform.swift.arch;
-+    swiftArch = lib.warn "'swiftArch' is an alias for 'stdenv.hostPlatform.swift.arch'." stdenv.hostPlatform.swift.arch;
-     swiftDriver = lib.warnOnInstantiate "'swiftDriver' has been renamed to 'swift-driver'" finalAttrs.passthru.swift-driver;
--    swiftOs = lib.warnOnInstantiate "'swiftOs' is an alias for 'stdenv.hostPlatform.swift.platform'." stdenv.hostPlatform.swift.platform;
-+    swiftOs = lib.warn "'swiftOs' is an alias for 'stdenv.hostPlatform.swift.platform'." stdenv.hostPlatform.swift.platform;
-   };
- 
-   meta = {
+  :white_check_mark: 2 packages built:
+
+- python313Packages.ustreamer
+- ustreamer (python314Packages.ustreamer)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.ustreamer
+- ustreamer (python314Packages.ustreamer)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
