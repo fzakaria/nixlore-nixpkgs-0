@@ -1,8 +1,8 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] python3Packages.mkPythonDerivation: warn if strictDeps or structuredAttrs are redundantly set to true
-Date: Sun, 20 Sep 2026 10:23:13 +0000
-Message-ID: <564651.closed.1789899793@nixpkgs.nixlore.dev>
+Date: Sun, 20 Sep 2026 10:23:14 +0000
+Message-ID: <564651.reopened.1789899794@nixpkgs.nixlore.dev>
 In-Reply-To: <564651@nixpkgs.nixlore.dev>
 References: <564651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.
