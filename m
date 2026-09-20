@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microsoft-edge, msedgedriver: 153.0.4234.32 -> 153.0.4234.48
-Date: Sun, 20 Sep 2026 19:30:47 +0000
-Message-ID: <565228.c5752116705@nixpkgs.nixlore.dev>
-In-Reply-To: <565228@nixpkgs.nixlore.dev>
-References: <565228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ikebuster: init at 0.2.0
+Date: Sun, 20 Sep 2026 19:39:08 +0000
+Message-ID: <565187.merged.1789933148@nixpkgs.nixlore.dev>
+In-Reply-To: <565187@nixpkgs.nixlore.dev>
+References: <565187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565228#issuecomment-5752116705
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565187
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #565319
+Merged into master as 8667f831ca58d9f47949eeb4f5776b6154d1f95f.
