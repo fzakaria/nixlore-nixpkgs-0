@@ -1,15 +1,15 @@
-From: "jagu-sayan" <jagu-sayan@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] scryer: init at 0.17.2
-Date: Fri, 18 Sep 2026 12:15:56 +0000
-Message-ID: <546327.c5729843944@nixpkgs.nixlore.dev>
-In-Reply-To: <546327@nixpkgs.nixlore.dev>
-References: <546327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svgcleaner: fix version
+Date: Sun, 20 Sep 2026 00:59:26 +0000
+Message-ID: <546503.merged.1789865966@nixpkgs.nixlore.dev>
+In-Reply-To: <546503@nixpkgs.nixlore.dev>
+References: <546503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546327#issuecomment-5729843944
-X-GitHub-Login: jagu-sayan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546503
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 :pleading_face:  :pray:
+Merged into master as 65e59f336162139664d9f67ccde848f75c1951f5.
