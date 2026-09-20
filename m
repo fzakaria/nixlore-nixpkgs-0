@@ -1,31 +1,24 @@
-From: "AkosSeres" <seresakos2000@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-cli: prefer IPv4 for Gradle on Darwin
-Date: Sun, 20 Sep 2026 14:29:55 +0000
-Message-ID: <565250.patch.6db956662707@nixpkgs.nixlore.dev>
-In-Reply-To: <565250@nixpkgs.nixlore.dev>
-References: <565250@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] komikku: 50.11.0 -> 51.0.0
+Date: Sun, 20 Sep 2026 14:33:04 +0000
+Message-ID: <565251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565250/commits/6db9566627076ab7ca4354d10745120b4285d383
-X-GitHub-Login: AkosSeres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565251
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signal-cli/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Bot-based backport to `release-26.05`, triggered by a label in #553914.
 
-diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
-index 0e8d93d5c7e6..ddcd3ad5bb88 100644
---- a/pkgs/by-name/si/signal-cli/package.nix
-+++ b/pkgs/by-name/si/signal-cli/package.nix
-@@ -49,6 +49,8 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   __darwinAllowLocalNetworking = true;
- 
-+  env.JAVA_TOOL_OPTIONS = "-Djava.net.preferIPv4Stack=true";
-+
-   # Use the JDK for building
-   gradleFlags = [
-     "-Dfile.encoding=utf-8"
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565251
+base-commit: bdf16ba29b97193c00f6115849d2cad62eaf9b38
