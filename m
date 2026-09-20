@@ -1,36 +1,17 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "geri1701" <geri1701@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.patch: patch bounds
-Date: Sun, 20 Sep 2026 10:13:48 +0000
-Message-ID: <565191.patch.f303b35faaa4@nixpkgs.nixlore.dev>
-In-Reply-To: <565191@nixpkgs.nixlore.dev>
-References: <565191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openslide: 4.0.0 -> 4.0.1
+Date: Sun, 20 Sep 2026 10:15:04 +0000
+Message-ID: <565083.c5749169980@nixpkgs.nixlore.dev>
+In-Reply-To: <565083@nixpkgs.nixlore.dev>
+References: <565083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565191/commits/f303b35faaa44fba0641cc8bf75ade02856267f8
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565083#issuecomment-5749169980
+X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-common.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+> Thanks! Looks like you were faster!
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 5ff7bb190e7f..b2d443c18873 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1458,6 +1458,13 @@ with haskellLib;
- 
-   ] super.dhall-lsp-server;
- 
-+  # No hackage release yet for https://github.com/reflex-frp/patch/pull/66 krank:ignore-line
-+  patch = appendPatch (fetchpatch {
-+    name = "bump-bounds.patch";
-+    url = "https://github.com/reflex-frp/patch/commit/695eb861d0bc75331066a3324885348f0dec6cea.patch";
-+    sha256 = "sha256-KNYt1MO84enSOhO4gcw/9QCasFNGbr6m9m6t1gX5o4c";
-+  }) super.patch;
-+
-   # Tests disabled and broken override needed because of missing lib chrome-test-utils: https://github.com/reflex-frp/reflex-dom/issues/392
-   reflex-dom-core = lib.pipe super.reflex-dom-core [
-     doDistribute
+Thanks for the thorough review and independent verification. I wasn't trying to race you. I just didn't want the security update to remain unattended.
