@@ -1,47 +1,18 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] minimal-bootstrap: header installation should not retain build-time bash and sed
-Date: Sun, 20 Sep 2026 17:38:21 +0000
-Message-ID: <565293.patch.005d5f2d18bb@nixpkgs.nixlore.dev>
-In-Reply-To: <565293@nixpkgs.nixlore.dev>
-References: <565293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.qtile: 0.37.0 -> 0.37.1
+Date: Sun, 20 Sep 2026 17:39:25 +0000
+Message-ID: <565230.c5751482044@nixpkgs.nixlore.dev>
+In-Reply-To: <565230@nixpkgs.nixlore.dev>
+References: <565230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565293/commits/005d5f2d18bb340b5f4d4380fe846e33969fdc2c
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565230#issuecomment-5751482044
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix  | 3 +++
- pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix | 3 +++
- 2 files changed, 6 insertions(+)
+@lavecat i think it is fine, but i am testing it! Sadly the linux kernel is rebuilding so it will take a bit :sweat_smile:
 
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-index 84429548ef45..d9d538af5ce1 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/glibc.nix
-@@ -155,6 +155,9 @@ bash.runCommand "${pname}-${version}"
-     # Install
-     make -j $NIX_BUILD_CORES install-strip
- 
-+    # Header installation tools retain build-time bash and sed unnecessarily.
-+    rm -rf $out/libexec/gcc/*/*/install-tools $out/lib/gcc/*/*/install-tools
-+
-     # libstdc++ gdb pretty-printers + man pages are unused downstream.
-     rm -rf $out/share/gcc-*/python $out/share/man $out/share/info
-   ''
-diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-index 0489f9ceb125..54416459f508 100644
---- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-+++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
-@@ -154,6 +154,9 @@ bash.runCommand "${pname}-${version}"
-     # Install
-     make -j $NIX_BUILD_CORES install-strip
- 
-+    # Header installation tools retain build-time bash and sed unnecessarily.
-+    rm -rf $out/libexec/gcc/*/*/install-tools $out/lib/gcc/*/*/install-tools
-+
-     # libstdc++ gdb pretty-printers + man pages are unused downstream.
-     rm -rf $out/share/gcc-*/python $out/share/man $out/share/info
- 
+Renamed the desktop files.
+Btw, `qtile` needs to be updated alongside `qtile-extras` to avoid breaking stuff! Will be rebasing for that.
