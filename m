@@ -1,214 +1,95 @@
-From: "Corey O'Connor" <coreyoconnor@gmail.com>
+From: "Pheoxy" <Pheoxy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nordpass: remove
-Date: Sun, 20 Sep 2026 04:04:43 +0000
-Message-ID: <565126.patch.65fe6e3a0308@nixpkgs.nixlore.dev>
-In-Reply-To: <565126@nixpkgs.nixlore.dev>
-References: <565126@nixpkgs.nixlore.dev>
+Subject: cosmic-comp: Xwayland cursor size not applied, xrdb missing from PATH
+Date: Sun, 20 Sep 2026 04:09:59 +0000
+Message-ID: <565127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565126/commits/65fe6e3a030810326050742fd4cd6f56a86111d5
-X-GitHub-Login: coreyoconnor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565127
+X-GitHub-Login: Pheoxy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/no/nordpass/package.nix | 176 ---------------------------
- pkgs/top-level/aliases.nix           |   1 +
- 2 files changed, 1 insertion(+), 176 deletions(-)
- delete mode 100644 pkgs/by-name/no/nordpass/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/no/nordpass/package.nix b/pkgs/by-name/no/nordpass/package.nix
-deleted file mode 100644
-index 27bc82024cae..000000000000
---- a/pkgs/by-name/no/nordpass/package.nix
-+++ /dev/null
-@@ -1,176 +0,0 @@
--{
--  fetchurl,
--  lib,
--  stdenv,
--  squashfs-tools,
--  libxtst,
--  libxscrnsaver,
--  libxrender,
--  libxrandr,
--  libxi,
--  libxfixes,
--  libxext,
--  libxdamage,
--  libxcursor,
--  libxcomposite,
--  libx11,
--  libsm,
--  libice,
--  libxshmfence,
--  libxcb,
--  alsa-lib,
--  freetype,
--  glib,
--  pango,
--  cairo,
--  atk,
--  gdk-pixbuf,
--  gtk3,
--  cups,
--  nspr,
--  nss_latest,
--  libpng,
--  libnotify,
--  libgcrypt,
--  systemd,
--  fontconfig,
--  dbus,
--  expat,
--  curlWithGnuTls,
--  zlib,
--  at-spi2-atk,
--  at-spi2-core,
--  libdrm,
--  libgbm,
--  libxkbcommon,
--  harfbuzz,
--  libsecret,
--  buildFHSEnv,
--}:
--
--let
--  # determine these versions from
--  # curl -H 'Snap-Device-Series: 16' http://api.snapcraft.io/v2/snaps/info/nordpass
--  version = "7.6.18";
--  snapVersion = "221";
--  snapId = "00CQ2MvSr0Ex7zwdGhCYTa0ZLMw3H6hf";
--  snapBaseUrl = "https://api.snapcraft.io/api/v1/snaps/download/";
--
--  deps = [
--    alsa-lib
--    at-spi2-atk
--    at-spi2-core
--    atk
--    cairo
--    cups
--    curlWithGnuTls
--    dbus
--    expat
--    fontconfig
--    freetype
--    gdk-pixbuf
--    glib
--    gtk3
--    harfbuzz
--    libdrm
--    libgcrypt
--    libnotify
--    libpng
--    libsecret
--    libxkbcommon
--    libgbm
--    nspr
--    nss_latest
--    pango
--    stdenv.cc.cc
--    systemd
--    libice
--    libsm
--    libx11
--    libxcb
--    libxcomposite
--    libxcursor
--    libxdamage
--    libxext
--    libxfixes
--    libxi
--    libxrandr
--    libxrender
--    libxscrnsaver
--    libxshmfence
--    libxtst
--    zlib
--  ];
--
--  thisPackage = stdenv.mkDerivation {
--    pname = "nordpass";
--
--    inherit version;
--
--    src = fetchurl {
--      url = "${snapBaseUrl}${snapId}_${snapVersion}.snap";
--      hash = "sha256-KIFdUwyojAYTAaBXyLAgsHxMIAfS2rK4b2xtuJjwH8A=";
--    };
--
--    nativeBuildInputs = [ squashfs-tools ];
--
--    dontStrip = true;
--    dontPatchELF = true;
--
--    unpackPhase = ''
--      runHook preUnpack
--      unsquashfs "$src"
--      cd squashfs-root
--      runHook postUnpack
--    '';
--
--    # Prevent double wrapping
--    dontWrapGApps = true;
--
--    installPhase = ''
--      runHook preInstall
--
--      mkdir -p "$out/opt/nordpass"
--      cp -r . "$out/opt/nordpass/"
--
--      mkdir -p $out/bin
--      ln -s "$out/opt/nordpass/nordpass" "$out/bin/nordpass"
--
--      # Desktop file
--      mkdir -p "$out/share/applications/"
--      cp "$out/opt/nordpass/meta/gui/nordpass.desktop" "$out/share/applications/"
--      # Icon
--      mkdir -p "$out/share/icons/hicolor/512x512/apps"
--      cp "$out/opt/nordpass/meta/gui/icon.png" \
--        "$out/share/icons/hicolor/512x512/apps/nordpass.png"
--
--      sed -i -e "s#^Icon=.*\$#Icon=$out/share/icons/hicolor/512x512/apps/nordpass.png#" \
--        "$out/share/applications/nordpass.desktop"
--
--      runHook postInstall
--    '';
--
--    meta = {
--      homepage = "https://nordpass.com/";
--      description = "Secure and simple password manager for a stress-free online experience";
--      license = lib.licenses.unfree;
--      mainProgram = "nordpass";
--      maintainers = with lib.maintainers; [ coconnor ];
--      platforms = [ "x86_64-linux" ];
--      sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    };
--  };
--in
--
--buildFHSEnv {
--  inherit (thisPackage) pname version;
--  targetPkgs = _: deps ++ [ thisPackage ];
--  runScript = "nordpass";
--
--  extraInstallCommands = ''
--    mkdir -p "$out/share"
--    cp -r ${thisPackage}/share/* "$out/share/"
--  '';
--
--  inherit (thisPackage) meta;
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 9ca94a35b3c5..3f36fa1bb559 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1868,6 +1868,7 @@ mapAliases {
-   nodePackages_latest = throw "nodePackages has been removed. Many packages are now available at the top level (e.g. `pkgs.package-name`). Check on https://search.nixos.org to see if the package is still available."; # Added 2026-03-03
-   nofi = throw "'nofi' has been removed due to being archived upstream."; # Added 2026-01-16
-   nomacs-qt6 = nomacs; # Added 2025-08-30
-+  nordpass = throw "nordpass has been removed."; # Added 2026-09-19
-   norouter = throw "norouter has been removed because it has been marked as broken since at least November 2024."; # Added 2025-09-29
-   notary = throw "'notary' has been removed due to being archived upstream. Consider using 'notation' instead."; # Added 2025-11-13
-   notepadqq = throw "'notepadqq' has been removed due to upstream stopping maintenance in 2023."; # Added 2026-02-10
+- Unstable (26.11)
+
+### Describe the bug
+
+`cosmic-comp` sets the cursor theme and size for X11 clients by spawning `xrdb -merge` on the Xwayland display (`src/xwayland.rs`, added upstream in pop-os/cosmic-comp#1976). The nixpkgs package does not put `xrdb` on the compositor's `PATH`, so at Xwayland start cosmic-comp logs
+
+```
+`xrdb` not found, cannot update Xresources.
+```
+
+and no `Xcursor.size` / `Xcursor.theme` resource is ever set (`xrdb -query` against the Xwayland display returns nothing). X11 clients that use libXcursor (Steam, Wine/Proton games, Electron apps under Xwayland) then fall back to libXcursor's screen-derived default size, which on a 1440p output is ~32–48 px instead of the compositor's 24 px — visibly oversized cursors whenever an X11 client sets its own cursor.
+
+The stock package is affected: the `cosmic-comp-1.8.0` output served from cache.nixos.org has no `PATH` entry in its wrapper script and no `xrdb` anywhere in `nix-store -qR`. Pop!_OS only avoids this because `x11-xserver-utils` is installed by its desktop meta-package (cosmic-comp's own `debian/control` does not declare it either); the `nixos-cosmic` flake's package has the same gap.
+
+### Steps to reproduce
+
+1. NixOS unstable with `services.desktopManager.cosmic.enable = true;` and `services.displayManager.cosmic-greeter.enable = true;` (Xwayland enabled, the default).
+2. Log in to COSMIC and start any X11 client, e.g. Steam.
+3. `journalctl --user -b | grep xrdb`
+4. `DISPLAY=:1 nix-shell -p xrdb --run "xrdb -query"` (use the display number Xwayland was started on; `ps -C Xwayland -o args` shows it).
+5. Hover parts of the Steam UI that set their own cursor (links, resize edges), or open a Wine/Proton game menu, and compare the cursor size with the compositor's cursor over a Wayland window.
+
+### Expected behaviour
+
+No `xrdb not found` warning; `xrdb -query` shows `Xcursor.size` and `Xcursor.theme` matching the compositor; X11 clients' cursors are the same size as the compositor's.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+Sep 20 10:30:37.529390 mordred cosmic-comp[2140]: `xrdb` not found, cannot update Xresources.
+Sep 20 10:30:37.540901 mordred cosmic-comp[2140]: `xrdb` not found, cannot update Xresources.
+```
+
+### Additional context
+
+Cause: `pkgs/by-name/co/cosmic-comp/package.nix` wraps the binary via `libcosmicAppHook` but adds nothing to `PATH`. The same class of fix was merged for `cosmic-greeter` in #448844 (`--prefix PATH : ${lib.makeBinPath [ cosmic-randr ]}` in `preFixup`); `megasync` does the same for `xrdb`. I intend to open a PR adding `xrdb` to the wrapper's `PATH`.
+
+Related, not duplicate: #437281 (Steam cursor theme not passed through via `programs.steam` — a different mechanism).
+
+Verified on cosmic-comp 1.8.0: with `xrdb` on the wrapper's `PATH` the warning is gone and `xrdb -query` on the Xwayland display shows `Xcursor.size`/`Xcursor.theme`; without it (stock `cosmic-comp-1.8.0` from the binary cache: no `PATH` entry in the wrapper, no `xrdb` in the closure) the warning and the oversized cursors reproduce.
+
+Automation disclosure: this report was drafted with Claude Code (Claude Opus 5) from my own logs and reviewed by me.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 7.2.6, NixOS, 26.11 (Zokor), 26.11.20260916.b1b8759`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/bgxq0a75z1gzy3x90x0bp6bx2ayigj1j-source`
+
+### Notify maintainers
+
+@NixOS/cosmic
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/565127
