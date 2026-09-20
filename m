@@ -1,31 +1,31 @@
 From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] glibmm: fix homepage
-Date: Sun, 20 Sep 2026 03:08:15 +0000
-Message-ID: <565116.patch.be4b1f2a02e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] gtkmm: fix homepage
+Date: Sun, 20 Sep 2026 03:08:16 +0000
+Message-ID: <565116.patch.51a4062ca21f@nixpkgs.nixlore.dev>
 In-Reply-To: <565116@nixpkgs.nixlore.dev>
 References: <565116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/be4b1f2a02e394cad98d479134ee48fc3b723a0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565116/commits/51a4062ca21f4c545c9bb7c0b8c30bd97cf444ba
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glibmm/package.nix | 2 +-
+ pkgs/by-name/gt/gtkmm4/package.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gl/glibmm/package.nix b/pkgs/by-name/gl/glibmm/package.nix
-index d5c50259eddb..58d4780028cc 100644
---- a/pkgs/by-name/gl/glibmm/package.nix
-+++ b/pkgs/by-name/gl/glibmm/package.nix
-@@ -50,7 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-   meta = {
-     description = "C++ interface to the GLib library";
- 
+diff --git a/pkgs/by-name/gt/gtkmm4/package.nix b/pkgs/by-name/gt/gtkmm4/package.nix
+index 62c759f438c2..f68769073f25 100644
+--- a/pkgs/by-name/gt/gtkmm4/package.nix
++++ b/pkgs/by-name/gt/gtkmm4/package.nix
+@@ -89,7 +89,7 @@ stdenv.mkDerivation (finalAttrs: {
+       There's extensive documentation, including API reference and a
+       tutorial.
+     '';
 -    homepage = "https://gtkmm.org/";
-+    homepage = "https://gitlab.gnome.org/GNOME/glibmm";
- 
++    homepage = "https://gitlab.gnome.org/GNOME/gtkmm";
      license = lib.licenses.lgpl2Plus;
- 
+     teams = [ lib.teams.gnome ];
+     platforms = lib.platforms.unix;
