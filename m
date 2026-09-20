@@ -1,15 +1,16 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_skia_144-unstable-2025-12-02_=E2=86=92_148?=
-Date: Sun, 20 Sep 2026 09:46:43 +0000
-Message-ID: <563197.closed.1789897603@nixpkgs.nixlore.dev>
-In-Reply-To: <563197@nixpkgs.nixlore.dev>
-References: <563197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packagekit: 1.3.5 -> 1.4.0
+Date: Sun, 20 Sep 2026 10:07:45 +0000
+Message-ID: <563549.c5749135485@nixpkgs.nixlore.dev>
+In-Reply-To: <563549@nixpkgs.nixlore.dev>
+References: <563549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563197
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563549#issuecomment-5749135485
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Successfully created backport PR for `release-26.05`:
+- #565189
