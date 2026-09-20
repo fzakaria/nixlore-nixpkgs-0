@@ -1,51 +1,77 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "Eric Rodrigues Pires" <eric@eric.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chipmunk: 7.0.3 -> 7.0.3-unstable-2026-01-08
-Date: Sun, 20 Sep 2026 23:21:55 +0000
-Message-ID: <565373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chipmunk: 7.0.3 -> 7.0.3-unstable-2026-01-08
+Date: Sun, 20 Sep 2026 23:21:56 +0000
+Message-ID: <565373.patch.b35f275f1938@nixpkgs.nixlore.dev>
+In-Reply-To: <565373@nixpkgs.nixlore.dev>
+References: <565373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565373/commits/b35f275f193815628b8c0ee2f86552c5c558f687
 X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous src and homepage are no longer available. Since a fork was already used for patching, and it's the only version left that I could find, I've fixed the links and updated the version.
-
-Tested with `nix build --no-substitute --rebuild .#chipmunk`
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565373
-base-commit: 8f0828c4099ed631ff769613f3c15120285cfafe
+ pkgs/by-name/ch/chipmunk/package.nix | 27 ++++++++++-----------------
+ 1 file changed, 10 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/by-name/ch/chipmunk/package.nix b/pkgs/by-name/ch/chipmunk/package.nix
+index 07b6c31b2040..829a246bb126 100644
+--- a/pkgs/by-name/ch/chipmunk/package.nix
++++ b/pkgs/by-name/ch/chipmunk/package.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  fetchFromCodeberg,
+   cmake,
+   libglut,
+   libGLU,
+@@ -12,27 +12,20 @@
+   xorgproto,
+   libxi,
+   libxmu,
+-  fetchpatch,
+   libxrandr,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "chipmunk";
+-  majorVersion = "7";
+-  version = "${majorVersion}.0.3";
++  version = "7.0.3-unstable-2026-01-08";
+ 
+-  src = fetchurl {
+-    url = "https://chipmunk-physics.net/release/Chipmunk-${majorVersion}.x/Chipmunk-${version}.tgz";
+-    sha256 = "06j9cfxsyrrnyvl7hsf55ac5mgff939mmijliampphlizyg0r2q4";
++  src = fetchFromCodeberg {
++    owner = "slembcke";
++    repo = "Chipmunk2D";
++    rev = "5b45034a8761518800e03dd79f33c3aad0bf7fee";
++    hash = "sha256-y8mTV2ZN1s3vLGwv0mlL3gsYRDHHw5DWQctlKg52WEk=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      url = "https://github.com/slembcke/Chipmunk2D/commit/9a051e6fb970c7afe09ce2d564c163b81df050a8.patch";
+-      sha256 = "0ps8bjba1k544vcdx5w0qk7gcjq94yfigxf67j50s63yf70k2n70";
+-    })
+-  ];
+-
+   nativeBuildInputs = [ cmake ];
+   buildInputs = [
+     libglut
+@@ -55,8 +48,8 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Fast and lightweight 2D game physics library";
+     mainProgram = "chipmunk_demos";
+-    homepage = "http://chipmunk2d.net/";
++    homepage = "https://codeberg.org/slembcke/Chipmunk2D";
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix; # supports Windows and MacOS as well, but those require more work
+   };
+-}
++})
