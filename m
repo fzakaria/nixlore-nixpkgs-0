@@ -1,55 +1,30 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.qtile: run checks in passthru
-Date: Sun, 20 Sep 2026 16:50:04 +0000
-Message-ID: <565288.patch.66f587b4e5a0@nixpkgs.nixlore.dev>
-In-Reply-To: <565288@nixpkgs.nixlore.dev>
-References: <565288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.nestopia: 0-unstable-2026-09-06 -> 0-unstable-2026-09-18
+Date: Sun, 20 Sep 2026 16:50:58 +0000
+Message-ID: <565266.c5751209301@nixpkgs.nixlore.dev>
+In-Reply-To: <565266@nixpkgs.nixlore.dev>
+References: <565266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565288/commits/66f587b4e5a005ec295903d51d370813a6178b71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565266#issuecomment-5751209301
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 31813fff895e505803de0b01463d368f210a6264)
----
- pkgs/development/python-modules/qtile/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+@igorcafe wants to merge this PR.
 
-diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index aa4f2776b5a9..810d15edb074 100644
---- a/pkgs/development/python-modules/qtile/default.nix
-+++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -65,6 +65,7 @@
-   xvfb,
- 
-   # passthru.tests
-+  qtile,
-   nixosTests,
- }:
- 
-@@ -145,6 +146,8 @@ buildPythonPackage (finalAttrs: {
-     librsvg
-   ];
- 
-+  doCheck = false; # The test suite is slow and tends to flaky in hydra jobs
-+
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-asyncio
-@@ -195,7 +198,13 @@ buildPythonPackage (finalAttrs: {
-   ];
- 
-   passthru = {
--    tests.qtile = nixosTests.qtile;
-+    tests = {
-+      nixosTestSession = nixosTests.qtile;
-+      # overridePythonAttrs is not available in finalAttrs.finalPackage
-+      withCheck = qtile.overridePythonAttrs (_: {
-+        doCheck = true;
-+      });
-+    };
-     providedSessions = [ "qtile" ];
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: igorcafe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
