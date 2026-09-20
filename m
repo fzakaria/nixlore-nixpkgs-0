@@ -1,19 +1,27 @@
-From: "Nivalux" <Nivalux@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beszel: 0.18.7 -> 0.20.0
-Date: Sun, 20 Sep 2026 11:56:07 +0000
-Message-ID: <561555.c5749639232@nixpkgs.nixlore.dev>
-In-Reply-To: <561555@nixpkgs.nixlore.dev>
-References: <561555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] actionlint: 1.7.12 -> 1.17.0, change fork due to new maintainer
+Date: Sun, 20 Sep 2026 12:20:28 +0000
+Message-ID: <561437.rc4056921739@nixpkgs.nixlore.dev>
+In-Reply-To: <561437.patch.ac3c547cfd58@nixpkgs.nixlore.dev>
+References: <561437@nixpkgs.nixlore.dev> <561437.patch.ac3c547cfd58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561555#issuecomment-5749639232
-X-GitHub-Login: Nivalux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561437#discussion_r4056921739
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think that is a flakey test, since it worked on my machine, but not on yours or the gha-review.
-I have disabled the tests, until it finishes successfully.
-https://github.com/NixOS/nixpkgs/pull/565200
+> diff --git a/pkgs/by-name/ac/actionlint/package.nix b/pkgs/by-name/ac/actionlint/package.nix
+> @@ -5,34 +5,70 @@
+> [...]
+>      makeWrapper
+> -    ronn
+> +    pandoc
+>      installShellFiles
+>    ];
+>  
+> +  nativeCheckInputs = [
+> +    git
 
-Feel free to take the changes from there, since you put all the initial work into this.
+This can probably be `gitMinimal`?
