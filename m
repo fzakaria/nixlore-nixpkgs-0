@@ -1,10 +1,10 @@
 From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: beads
-Date: Sun, 20 Sep 2026 21:26:33 +0000
-Message-ID: <565349@nixpkgs.nixlore.dev>
+Subject: Build failure: bicep
+Date: Sun, 20 Sep 2026 21:27:51 +0000
+Message-ID: <565350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565350
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ Content-Transfer-Encoding: 8bit
 
 ### Steps to reproduce
 
-1. Run `nix-build -A beads`
+1. Run `nix-build -A bicep`
 
 ### Can Hydra reproduce this build failure?
 
@@ -24,7 +24,7 @@ Yes, Hydra can reproduce this build failure.
 
 ### Link to Hydra build job
 
-https://hydra.nixos.org/build/345889770
+https://hydra.nixos.org/build/345889818
 
 ### Relevant log output
 
@@ -53,7 +53,7 @@ Please see Hydra logs
 
 ### Notify maintainers
 
-@kedry @imcvampire
+_No maintainers found._
 
 ---
 
@@ -75,4 +75,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/565349
+GitHub: https://github.com/NixOS/nixpkgs/issues/565350
