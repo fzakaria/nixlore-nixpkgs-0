@@ -1,46 +1,47 @@
-From: =?utf-8?q?Dyego_Aur=C3=A9lio?= <dyegoaurelio@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages: name the cross compiler by path
-Date: Sun, 20 Sep 2026 14:15:57 +0000
-Message-ID: <565246.patch.144846fbf893@nixpkgs.nixlore.dev>
-In-Reply-To: <565246@nixpkgs.nixlore.dev>
-References: <565246@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] termscp: mark it as linux-only
+Date: Sun, 20 Sep 2026 14:20:05 +0000
+Message-ID: <565247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565246/commits/144846fbf89345050345d065806240e0f08199f0
-X-GitHub-Login: dyegoaurelio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565247
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`crossCabalFlags` passes a bare program name to `--with-ghc`, leaving Cabal
-to resolve it through `PATH`. When the build and host triples match -- under
-`pkgsStatic` on darwin, for instance -- `ghc.targetPrefix` is empty and that
-name is plain `ghc`, exactly what `nativeGhc` installs for building
-`Setup.hs`. `stdenv` puts `nativeGhc` first on `PATH`, so the package set
-compiles with it rather than with its own compiler.
+## Things done
 
-`nativeGhc` is dynamic, so Cabal additionally builds components declaring
-`TemplateHaskell` the dynamic way, which then fails on `.dyn_hi` files a
-static package set never produces.
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-Assisted-by: Claude Code (claude-opus-5)
-Co-authored-by: Lukas Epple <sternenseemann@systemli.org>
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/development/haskell-modules/generic-builder.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-index 0170af29fd30..c7d680c776af 100644
---- a/pkgs/development/haskell-modules/generic-builder.nix
-+++ b/pkgs/development/haskell-modules/generic-builder.nix
-@@ -341,8 +341,8 @@ let
-   '';
- 
-   crossCabalFlags = [
--    "--with-ghc=${ghcCommand}"
--    "--with-ghc-pkg=${ghc.targetPrefix}ghc-pkg"
-+    "--with-ghc=${lib.getExe' ghc ghcCommand}"
-+    "--with-ghc-pkg=${lib.getExe' ghc "${ghc.targetPrefix}ghc-pkg"}"
-     "--with-gcc=${cc}"
-   ]
-   ++ optionals stdenv.hasCC [
+GitHub: https://github.com/NixOS/nixpkgs/pull/565247
+base-commit: a78318731bc693fe73945ab7a9b00dc65459d69c
