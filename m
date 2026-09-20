@@ -1,51 +1,29 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "jeff-oomu" <jeff-oomu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.py-libzfs: update/fix, cockpit: unpin prehistoric Python
-Date: Sun, 20 Sep 2026 18:00:08 +0000
-Message-ID: <565276.c5751592975@nixpkgs.nixlore.dev>
-In-Reply-To: <565276@nixpkgs.nixlore.dev>
-References: <565276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] macdown-se: init at 1.0.0
+Date: Sun, 20 Sep 2026 18:00:21 +0000
+Message-ID: <565297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565276#issuecomment-5751592975
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565297
+X-GitHub-Login: jeff-oomu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Adds `macdown-se` at version 1.0.0.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
+MacDown SE is an open-source Markdown editor for Apple Silicon continuing the classic MacDown project, with Model Context Protocol (MCP) server integration and native AppKit rendering.
 
-Command: `nixpkgs-review pr 565276`
-Commit: [`994c49b8e526b08a3bbc2c700894358e70307bae`](https://github.com/NixOS/nixpkgs/commit/994c49b8e526b08a3bbc2c700894358e70307bae) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/994c49b8e526b08a3bbc2c700894358e70307bae..pull/565276/head))
-Merge: [`9b27a75302320fd2215bed4b231c72f3975a7770`](https://github.com/NixOS/nixpkgs/commit/9b27a75302320fd2215bed4b231c72f3975a7770)
+Homepage: https://github.com/eldris-io/macdown-se
 
-Logs: https://github.com/hatch01/nixpkgs-review-gha/actions/runs/35527390929/attempts/1
+## Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cockpit
-- cockpit-zfs
-- python313Packages.py-libzfs
-- python314Packages.py-libzfs
+- Built on platform:
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [x] Tested basic functionality of all binary files
+- [x] Fits CONTRIBUTING.md, pkgs/README.md
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- cockpit
-- cockpit-zfs
-- python313Packages.py-libzfs
-- python314Packages.py-libzfs
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+GitHub: https://github.com/NixOS/nixpkgs/pull/565297
+base-commit: 52efb593bb00e35658b93e027350528be574f29e
