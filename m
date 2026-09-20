@@ -1,58 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.islpy: 2026.1 -> 2026.2.2
-Date: Sun, 20 Sep 2026 16:07:10 +0000
-Message-ID: <565275.patch.68161dd4ed36@nixpkgs.nixlore.dev>
-In-Reply-To: <565275@nixpkgs.nixlore.dev>
-References: <565275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.vector: 1.8.1 -> 1.9.0
+Date: Sun, 20 Sep 2026 16:08:02 +0000
+Message-ID: <565272.c5750955637@nixpkgs.nixlore.dev>
+In-Reply-To: <565272@nixpkgs.nixlore.dev>
+References: <565272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565275/commits/68161dd4ed362da3e9885ae6c3bf163e0e015292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565272#issuecomment-5750955637
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/inducer/islpy/compare/v2026.1...v2026.2.2
+## `nixpkgs-review` result
 
-Changelog: https://github.com/inducer/islpy/releases/tag/v2026.2.2
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565272`
+Commit: `55d8dc5a9b647db6dac218b5bb36b9888f7d72cc`
+
 ---
- pkgs/development/python-modules/islpy/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/islpy/default.nix b/pkgs/development/python-modules/islpy/default.nix
-index 7f53c3e36a00..23fb30ef3781 100644
---- a/pkgs/development/python-modules/islpy/default.nix
-+++ b/pkgs/development/python-modules/islpy/default.nix
-@@ -5,7 +5,7 @@
- 
-   # build-system
-   cmake,
--  nanobind,
-+  nanobind_3,
-   ninja,
-   pcpp,
-   scikit-build-core,
-@@ -20,19 +20,20 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "islpy";
--  version = "2026.1";
-+  version = "2026.2.2";
-   pyproject = true;
-+  __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "inducer";
-     repo = "islpy";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WZl9ix9ZwJsoUCJ23bYcuYGiJzcOMh7I38PHVxWrPBo=";
-+    hash = "sha256-rsmEMZty80qG1RXf2V5MXwchv0sQZ3jV9Go7FXzKzNY=";
-   };
- 
-   build-system = [
-     cmake
--    nanobind
-+    nanobind_3
-     ninja
-     pcpp
-     scikit-build-core
+  ✅ 6 packages built:
+
+- python313Packages.vector
+- python313Packages.coffea
+- python313Packages.fastjet
+- python314Packages.vector
+- python314Packages.fastjet
+- python314Packages.coffea
+
+---
+### `aarch64-linux`
+
+  ✅ 6 packages built:
+
+- python314Packages.vector
+- python314Packages.fastjet
+- python313Packages.vector
+- python313Packages.coffea
+- python313Packages.fastjet
+- python314Packages.coffea
+
+---
+### `aarch64-darwin`
+
+  ✅ 6 packages built:
+
+- python314Packages.vector
+- python314Packages.coffea
+- python314Packages.fastjet
+- python313Packages.vector
+- python313Packages.fastjet
+- python313Packages.coffea
