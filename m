@@ -1,24 +1,59 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] gh: 2.100.0 -> 2.101.0
-Date: Sun, 20 Sep 2026 03:03:50 +0000
-Message-ID: <565115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh: 2.100.0 -> 2.101.0
+Date: Sun, 20 Sep 2026 03:03:51 +0000
+Message-ID: <565115.patch.f583646c624e@nixpkgs.nixlore.dev>
+In-Reply-To: <565115@nixpkgs.nixlore.dev>
+References: <565115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565115/commits/f583646c624e83b2ba019b8006b40c73774ad96a
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #565073.
+Diff: https://github.com/cli/cli/compare/v2.100.0...v2.101.0
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+Changelog: https://github.com/cli/cli/releases/tag/v2.101.0
+(cherry picked from commit ab12f9865a555b4fa628b475ddb31580412f2145)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565115
-base-commit: f90a2cc3914c4df18ca65fda38085ea2d4c7666c
+ pkgs/by-name/gh/gh/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
+index ad821918966e..9bc297b09b71 100644
+--- a/pkgs/by-name/gh/gh/package.nix
++++ b/pkgs/by-name/gh/gh/package.nix
+@@ -1,16 +1,16 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  buildGoModule,
++  buildGo127Module,
+   installShellFiles,
+   stdenv,
+   versionCheckHook,
+   makeWrapper,
+ }:
+ 
+-buildGoModule (finalAttrs: {
++buildGo127Module (finalAttrs: {
+   pname = "gh";
+-  version = "2.100.0";
++  version = "2.101.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -18,10 +18,10 @@ buildGoModule (finalAttrs: {
+     owner = "cli";
+     repo = "cli";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-9tnSQPSqllE+Ke6LKyNbnOF1drzdEwesEuPdmWD1X5c=";
++    hash = "sha256-EoKF2m5sZP+uQ5AVOKkFqSCACfkeUc7vnH8PHWCO6FE=";
+   };
+ 
+-  vendorHash = "sha256-ZqUs2BnasF3QBX0I2Sxh2A/CnO61Vy6gRn1hkf0n9AY=";
++  vendorHash = "sha256-4KYQBgMNc/sI0mbcXSfJ7A/77VAS6NM8TOzQ3w7AlK8=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
