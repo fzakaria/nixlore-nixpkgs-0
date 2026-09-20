@@ -1,70 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] termscp: modernize
-Date: Sun, 20 Sep 2026 14:20:07 +0000
-Message-ID: <565247.patch.eca0315200a6@nixpkgs.nixlore.dev>
-In-Reply-To: <565247@nixpkgs.nixlore.dev>
-References: <565247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] minimal-bootstrap: don't keep build compiler by unnecessary RPATH for static-only case
+Date: Sun, 20 Sep 2026 14:22:19 +0000
+Message-ID: <565248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565247/commits/eca0315200a6c1f55c40fc93927973e6e2db4f26
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565248
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/termscp/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Only add the libstdc++ RPATH when `libstdc++.so` exists. In the static only case, the store ref contains the previous GCC.
 
-diff --git a/pkgs/by-name/te/termscp/package.nix b/pkgs/by-name/te/termscp/package.nix
-index d9a0476064d2..3bd6f4e46d99 100644
---- a/pkgs/by-name/te/termscp/package.nix
-+++ b/pkgs/by-name/te/termscp/package.nix
-@@ -24,9 +24,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-Var5ZnwX9OyCh+G6/5JF1K/IJR7nQ5508+B1akfsito=";
- 
--  nativeBuildInputs = [
--    pkg-config
--  ];
-+  nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [
-     dbus
-@@ -37,14 +35,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Needed to get openssl-sys to use pkg-config.
-   env.OPENSSL_NO_VENDOR = 1;
- 
--  nativeInstallCheckInputs = [
--    versionCheckHook
--  ];
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   doInstallCheck = true;
- 
-   checkFeatures = [ "isolated-tests" ];
-+
-   checkFlags = [
--    # requires networking
-+    # Tests require networking
-     "--skip=cli::remote::test::test_should_make_remote_args_from_one_bookmark_and_one_remote_with_local_dir"
-     "--skip=cli::remote::test::test_should_make_remote_args_from_two_bookmarks_and_local_dir"
-     "--skip=cli::remote::test::test_should_make_remote_args_from_two_remotes_and_local_dir"
-@@ -55,15 +53,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-+    description = "Terminal UI file transfer and explorer with support for SCP/SFTP/FTP/S3/SMB";
-     changelog = "https://github.com/veeso/termscp/blob/v${finalAttrs.version}/CHANGELOG.md";
--    description = "Feature rich terminal UI file transfer and explorer with support for SCP/SFTP/FTP/S3/SMB";
-     homepage = "https://github.com/veeso/termscp";
-     license = lib.licenses.mit;
--    mainProgram = "termscp";
-     maintainers = with lib.maintainers; [
-       fab
-       gepbird
-     ];
-+    mainProgram = "termscp";
-     platforms = lib.platforms.linux;
-   };
- })
+For x86_64-linux `minimal-bootstrap.gcc-glibc`, closure drops from 337,062,696 to 189,930,568 bytes (-43%).
+
+## Replicating results
+```ShellSession
+$ nix-build https://github.com/NixOS/nixpkgs/archive/fc5a4e2b58ef16c2cf248decf8e0540065da6a15.tar.gz -A minimal-bootstrap.gcc-glibc -o before
+$ nix-build . -A minimal-bootstrap.gcc-glibc -o after
+$ nix path-info --closure-size ./before ./after
+/nix/store/2b0pk87f27sdf00vv634i2ihpcfxlfz6-gcc-15.3.0     337062696
+/nix/store/rkl89wjsrg9lfcxfxpqfi1m22vr6rk4l-gcc-15.3.0     189930568
+$ nix-build . -A minimal-bootstrap.tests.full --no-out-link
+```
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565248
+base-commit: 05f5a3586fcfef2d183a9fedcb41b7be84aac600
