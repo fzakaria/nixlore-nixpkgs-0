@@ -1,77 +1,35 @@
 From: "Jeffrey Allan" <195243343+jeff-oomu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] macdown-se: format with treefmt and enable strictDeps, __structuredAttrs
-Date: Sun, 20 Sep 2026 18:00:23 +0000
-Message-ID: <565297.patch.c00dee35c9e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maintainers: add jeff-oomu
+Date: Sun, 20 Sep 2026 18:00:24 +0000
+Message-ID: <565297.patch.5b54d9ec89ab@nixpkgs.nixlore.dev>
 In-Reply-To: <565297@nixpkgs.nixlore.dev>
 References: <565297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565297/commits/c00dee35c9e9b7da45a7b4fef18f235f0e11ccc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565297/commits/5b54d9ec89abf0fb054688bfef5542727f6ec529
 X-GitHub-Login: jeff-oomu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/macdown-se/package.nix | 24 ++++++++++++++----------
- 1 file changed, 14 insertions(+), 10 deletions(-)
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/ma/macdown-se/package.nix b/pkgs/by-name/ma/macdown-se/package.nix
-index 43acca162b18..adabe4437e1d 100644
---- a/pkgs/by-name/ma/macdown-se/package.nix
-+++ b/pkgs/by-name/ma/macdown-se/package.nix
-@@ -1,15 +1,16 @@
--{ lib
--, stdenvNoCC
--, fetchurl
--, undmg
-+{
-+  lib,
-+  stdenvNoCC,
-+  fetchurl,
-+  undmg,
- }:
- 
--stdenvNoCC.mkDerivation rec {
-+stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "macdown-se";
-   version = "1.0.0";
- 
-   src = fetchurl {
--    url = "https://github.com/eldris-io/macdown-se/releases/download/v${version}/MacDown-SE-${version}.dmg";
-+    url = "https://github.com/eldris-io/macdown-se/releases/download/v${finalAttrs.version}/MacDown-SE-${finalAttrs.version}.dmg";
-     hash = "sha256-gYScYvQnRf9SCtqjA+Da+jg+5qPqfChc0kCAvtrLBjE=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 14ad20ca1d17..c1ef527be94e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13202,6 +13202,12 @@
+     githubId = 1198065;
+     name = "Jeffrey David Johnson";
    };
- 
-@@ -17,6 +18,9 @@ stdenvNoCC.mkDerivation rec {
- 
-   sourceRoot = ".";
- 
-+  strictDeps = true;
-+  __structuredAttrs = true;
-+
-   installPhase = ''
-     runHook preInstall
-     mkdir -p "$out/Applications"
-@@ -27,7 +31,7 @@ stdenvNoCC.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Open-source Markdown editor for Apple Silicon";
-     longDescription = ''
-       MacDown SE is the native Apple Silicon continuation of the classic
-@@ -35,9 +39,9 @@ stdenvNoCC.mkDerivation rec {
-       Protocol (MCP) server integration and AppKit performance.
-     '';
-     homepage = "https://github.com/eldris-io/macdown-se";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     platforms = [ "aarch64-darwin" ];
--    maintainers = with maintainers; [ ];
-+    maintainers = [ ];
-     mainProgram = "macdown-se";
-   };
--}
-+})
++  jeff-oomu = {
++    email = "195243343+jeff-oomu@users.noreply.github.com";
++    github = "jeff-oomu";
++    githubId = 195243343;
++    name = "Jeffrey Allan";
++  };
+   jeffcshelton = {
+     github = "jeffcshelton";
+     githubId = 77426854;
