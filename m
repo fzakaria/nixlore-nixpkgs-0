@@ -1,43 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] microsoft-edge, msedgedriver: 153.0.4234.32 -> 153.0.4234.48
-Date: Sun, 20 Sep 2026 12:59:25 +0000
-Message-ID: <565228.c5749951176@nixpkgs.nixlore.dev>
-In-Reply-To: <565228@nixpkgs.nixlore.dev>
-References: <565228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depot-cli: 2.101.73 -> 2.102.9
+Date: Sun, 20 Sep 2026 13:00:07 +0000
+Message-ID: <565196.c5749954517@nixpkgs.nixlore.dev>
+In-Reply-To: <565196@nixpkgs.nixlore.dev>
+References: <565196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565228#issuecomment-5749951176
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565196#issuecomment-5749954517
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@ethancedwards8 wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: ethancedwards8 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: ethancedwards8 is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 565228`
-Commit: [`b57ec88dd40938e63a3d0b2221cfec83cd7c4692`](https://github.com/NixOS/nixpkgs/commit/b57ec88dd40938e63a3d0b2221cfec83cd7c4692) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b57ec88dd40938e63a3d0b2221cfec83cd7c4692..pull/565228/head))
-Merge: [`d45d972fd815b9043fed106ee860ed508efcd4c6`](https://github.com/NixOS/nixpkgs/commit/d45d972fd815b9043fed106ee860ed508efcd4c6)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35511944833/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- msedgedriver
-- microsoft-edge
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
