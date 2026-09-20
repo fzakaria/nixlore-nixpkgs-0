@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.patch: patch bounds
-Date: Sun, 20 Sep 2026 21:26:10 +0000
-Message-ID: <565191.c5752774790@nixpkgs.nixlore.dev>
-In-Reply-To: <565191@nixpkgs.nixlore.dev>
-References: <565191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] perlPackages.Test2Harness: Fix test flakiness on Darwin
+Date: Sun, 20 Sep 2026 21:43:30 +0000
+Message-ID: <565155.merged.1789940610@nixpkgs.nixlore.dev>
+In-Reply-To: <565155@nixpkgs.nixlore.dev>
+References: <565155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565191#issuecomment-5752774790
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565155
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> GHC 9.14 build still fails with containers >=0.6 && <0.8 (installed: 0.8) for me.
-
-Upstream insists on ignoring hackage
+Merged into release-26.05 as 53be4a29f8715d6a2a84137b7ad310f4f42342a9.
