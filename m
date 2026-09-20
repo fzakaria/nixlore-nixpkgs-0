@@ -1,19 +1,27 @@
-From: "schembriaiden" <schembriaiden@users.noreply.github.com>
+From: "LunNova" <LunNova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ladybird: 0-unstable-2026-06-05 -> 0-unstable-2026-09-18, pdfjs: init at 6.3.289, skia: 144-unstable-2025-12-02 -> 148-unstable-2026-04-14
-Date: Sun, 20 Sep 2026 13:54:43 +0000
-Message-ID: <562350.c5750235452@nixpkgs.nixlore.dev>
-In-Reply-To: <562350@nixpkgs.nixlore.dev>
-References: <562350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
+Date: Sun, 20 Sep 2026 16:58:07 +0000
+Message-ID: <562330.rc4057490163@nixpkgs.nixlore.dev>
+In-Reply-To: <562330.rc3991256651@nixpkgs.nixlore.dev>
+References: <562330@nixpkgs.nixlore.dev> <562330.rc3991256651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562350#issuecomment-5750235452
-X-GitHub-Login: schembriaiden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r4057490163
+X-GitHub-Login: LunNova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is a PR which is causing MacOS and Linux to have different hashes for the same source. I opened an issue upstream:
+> diff --git a/pkgs/development/rocm-modules/aotriton/default.nix b/pkgs/development/rocm-modules/aotriton/default.nix
+> @@ -37,13 +37,13 @@ let
+> [...]
+>      owner = "ROCm";
+>      repo = "aotriton";
+>      tag = finalAttrs.version;
+> -    hash = "sha256-F7JjyS+6gMdCpOFLldTsNJdVzzVwd6lwW7+V8ZOZfig=";
+> +    hash = "sha256-zH4hsUczFpaok3CXCjhgFt7kDmvfPRHUBf2kpUegeOc=";
+>      leaveDotGit = true;
+>      # fetch all submodules except unused triton submodule that is ~500MB
+>      postFetch = ''
 
-https://github.com/LadybirdBrowser/ladybird/issues/12123
-
-So I guess darwin isn't really supported until that is fixed.
+yeah if that works i'd prefer it
