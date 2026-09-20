@@ -1,19 +1,24 @@
-From: "lromor" <lromor@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openslide: 4.0.0 -> 4.0.1
-Date: Sun, 20 Sep 2026 07:06:03 +0000
-Message-ID: <565083.r5259855478@nixpkgs.nixlore.dev>
-In-Reply-To: <565083@nixpkgs.nixlore.dev>
-References: <565083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] perlPackages.Test2Harness: Fix test flakiness on Darwin
+Date: Sun, 20 Sep 2026 07:07:17 +0000
+Message-ID: <565155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565083#pullrequestreview-5259855478
-X-GitHub-Login: lromor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565155
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #558375.
 
-Thanks! Looks like you were faster!
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: lromor <lromor@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565155
+base-commit: 6d663c0533ff269008fb84e45930151e37c99db9
