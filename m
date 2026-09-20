@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eliza: 0-unstable-2026-08-17 -> 0-unstable-2026-09-19
-Date: Sun, 20 Sep 2026 05:27:03 +0000
-Message-ID: <565137.patch.8a9c5f6b1649@nixpkgs.nixlore.dev>
-In-Reply-To: <565137@nixpkgs.nixlore.dev>
-References: <565137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diskwatch: 0.5.7 -> 0.5.8
+Date: Sun, 20 Sep 2026 05:31:38 +0000
+Message-ID: <565117.c5747884802@nixpkgs.nixlore.dev>
+In-Reply-To: <565117@nixpkgs.nixlore.dev>
+References: <565117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565137/commits/8a9c5f6b16498802612c0c7153c6ba6e4ba42376
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565117#issuecomment-5747884802
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/el/eliza/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@tomasriveral wants to merge this PR.
 
-diff --git a/pkgs/by-name/el/eliza/package.nix b/pkgs/by-name/el/eliza/package.nix
-index 85349058ce49..61a44c45fa8e 100644
---- a/pkgs/by-name/el/eliza/package.nix
-+++ b/pkgs/by-name/el/eliza/package.nix
-@@ -7,12 +7,12 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "eliza";
--  version = "0-unstable-2026-08-17";
-+  version = "0-unstable-2026-09-19";
-   src = fetchFromGitHub {
-     owner = "anthay";
-     repo = "ELIZA";
--    rev = "0d34ebc234090a417755afe8fe4a31f75e2e55bf";
--    hash = "sha256-hhyeVmtf9bkqzH5ORBkpgHrSBsHIKb1i/xK7tb3zt4M=";
-+    rev = "4ac38e6694526f2a5c849014d3312a20cdddf842";
-+    hash = "sha256-uXCO6fpf8x94fLwydB7qXTAVum1Y/IvBsxPqIQe+ELw=";
-   };
- 
-   doCheck = true;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tomasriveral is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tomasriveral is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
