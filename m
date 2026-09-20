@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-mcp: 2.33.0 -> 3.0.1
-Date: Sun, 20 Sep 2026 10:08:58 +0000
-Message-ID: <562951.merged.1789898938@nixpkgs.nixlore.dev>
-In-Reply-To: <562951@nixpkgs.nixlore.dev>
-References: <562951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chipass: init at 2026.09.0
+Date: Sun, 20 Sep 2026 10:11:07 +0000
+Message-ID: <562875.merged.1789899067@nixpkgs.nixlore.dev>
+In-Reply-To: <562875@nixpkgs.nixlore.dev>
+References: <562875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562951
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562875
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be8e2073a0fc1909ece0ee343a5425bae9557c42.
+Merged into master as 8511050d199c73b6cc8df75f54a2116ffb11531b.
