@@ -1,32 +1,24 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cirrus-cli: fix license
-Date: Sun, 20 Sep 2026 17:50:20 +0000
-Message-ID: <565295.patch.74175fd8bd88@nixpkgs.nixlore.dev>
-In-Reply-To: <565295@nixpkgs.nixlore.dev>
-References: <565295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] osu-lazer{,-bin}: 2026.804.2 -> 2026.920.0
+Date: Sun, 20 Sep 2026 17:50:53 +0000
+Message-ID: <565296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565295/commits/74175fd8bd885e4e5802712af4189edc12766506
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565296
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/ci/cirrus-cli/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Bot-based backport to `release-26.05`, triggered by a label in #565269.
 
-diff --git a/pkgs/by-name/ci/cirrus-cli/package.nix b/pkgs/by-name/ci/cirrus-cli/package.nix
-index d9452626d109..23f85cc8750e 100644
---- a/pkgs/by-name/ci/cirrus-cli/package.nix
-+++ b/pkgs/by-name/ci/cirrus-cli/package.nix
-@@ -38,7 +38,7 @@ buildGoModule (finalAttrs: {
-   meta = {
-     description = "CLI for executing Cirrus tasks locally and in any CI";
-     homepage = "https://github.com/cirruslabs/cirrus-cli";
--    license = lib.licenses.agpl3Plus;
-+    license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ techknowlogick ];
-     mainProgram = "cirrus";
-   };
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565296
+base-commit: 3fd11995d77cf6907257617f99da7dc8123a3cc9
