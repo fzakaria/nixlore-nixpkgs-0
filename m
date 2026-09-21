@@ -1,45 +1,30 @@
-From: "kinnrai" <me@kinnrai.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jetbrains.pycharm{-oss}: fix Darwin build
-Date: Mon, 21 Sep 2026 13:45:20 +0000
-Message-ID: <565554.patch.fedb6b38e98e@nixpkgs.nixlore.dev>
-In-Reply-To: <565554@nixpkgs.nixlore.dev>
-References: <565554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bisq1: 1.10.7 -> 1.10.8
+Date: Mon, 21 Sep 2026 13:46:12 +0000
+Message-ID: <565439.c5761518497@nixpkgs.nixlore.dev>
+In-Reply-To: <565439@nixpkgs.nixlore.dev>
+References: <565439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565554/commits/fedb6b38e98eee2d3268f736d33b200573cd86b3
-X-GitHub-Login: kinnrai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565439#issuecomment-5761518497
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix | 2 +-
- pkgs/applications/editors/jetbrains/ides/pycharm.nix     | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+@philipmw wants to merge this PR.
 
-diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix b/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
-index ff7628853bd8..bb7cc1b93f0b 100644
---- a/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/pycharm-oss.nix
-@@ -55,7 +55,7 @@ jetbrains.mkJetBrainsProduct {
-   product = "PyCharm Open Source";
-   productShort = "PyCharm";
- 
--  nativeBuildInputs = [
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     # keep-sorted start
-     jetbrains.cythonDebugSpeedupsHook
-     python3
-diff --git a/pkgs/applications/editors/jetbrains/ides/pycharm.nix b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-index b47fa3e6fa30..70806a3004ae 100644
---- a/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-+++ b/pkgs/applications/editors/jetbrains/ides/pycharm.nix
-@@ -51,7 +51,7 @@ jetbrains.mkJetBrainsProduct {
-     else
-       null;
- 
--  nativeBuildInputs = [
-+  nativeBuildInputs = lib.optionals stdenv.hostPlatform.isLinux [
-     # keep-sorted start
-     jetbrains.cythonDebugSpeedupsHook
-     python3
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: philipmw is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: philipmw is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
