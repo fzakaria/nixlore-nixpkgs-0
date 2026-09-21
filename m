@@ -1,15 +1,17 @@
-From: "Skyb0rg007" <Skyb0rg007@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-sbx: 0.39.0 -> 0.43.0
-Date: Mon, 21 Sep 2026 05:36:48 +0000
-Message-ID: <564150.closed.1789969008@nixpkgs.nixlore.dev>
-In-Reply-To: <564150@nixpkgs.nixlore.dev>
-References: <564150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.75.0 -> 0.76.0
+Date: Mon, 21 Sep 2026 07:37:57 +0000
+Message-ID: <564136.r5264094717@nixpkgs.nixlore.dev>
+In-Reply-To: <564136@nixpkgs.nixlore.dev>
+References: <564136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564150
-X-GitHub-Login: Skyb0rg007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564136#pullrequestreview-5264094717
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>
