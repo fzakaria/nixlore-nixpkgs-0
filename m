@@ -1,56 +1,49 @@
-From: =?utf-8?q?Guillaume_Lef=C3=A8vre-Martin?= <91877885+glmlm@users.noreply.github.com>
+From: "evanwporter" <evanwporter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dwl: 0.8 -> 0.9
-Date: Mon, 21 Sep 2026 07:05:55 +0000
-Message-ID: <565434.patch.5c95172feb49@nixpkgs.nixlore.dev>
-In-Reply-To: <565434@nixpkgs.nixlore.dev>
-References: <565434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dwl: 0.8 -> 0.9
+Date: Mon, 21 Sep 2026 07:10:00 +0000
+Message-ID: <565435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565434/commits/5c95172feb49ccc6582715cf3c93860bdc2e5195
-X-GitHub-Login: glmlm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565435
+X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dw/dwl/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bump dwl version from 0.8 to 0.9
 
-diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
-index a91f2bedc620..d5b84654c7de 100644
---- a/pkgs/by-name/dw/dwl/package.nix
-+++ b/pkgs/by-name/dw/dwl/package.nix
-@@ -14,7 +14,7 @@
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
--  wlroots_0_19,
-+  wlroots_0_20,
-   writeText,
-   libxcb-wm,
-   xwayland,
-@@ -39,13 +39,13 @@
- assert withCustomConfigH -> (configH != null);
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dwl";
--  version = "0.8";
-+  version = "0.9";
- 
-   src = fetchFromCodeberg {
-     owner = "dwl";
-     repo = "dwl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-J76L5ZOCYgfcY08wH5cSLG+UdgDrv50lQyEnJNqDkXI=";
-+    hash = "sha256-PYBOi/A9n1611XBEaZW9PolSfjwe1KWoI2VbVrS2s0Q=";
-   };
- 
-   nativeBuildInputs = [
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pixman
-     wayland
-     wayland-protocols
--    wlroots_0_19
-+    wlroots_0_20
-   ]
-   ++ lib.optionals enableXWayland [
-     libx11
+## Things done
+
+- Built on platform:
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565435
+base-commit: ae81c3081e46e037e71edc7b158576f0c5c5b23a
