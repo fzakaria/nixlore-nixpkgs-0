@@ -1,49 +1,49 @@
 From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] skate: adopt
-Date: Mon, 21 Sep 2026 12:49:21 +0000
-Message-ID: <565527.patch.4cbdf0e38639@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python-launcher: adopt
+Date: Mon, 21 Sep 2026 12:49:22 +0000
+Message-ID: <565527.patch.4751a6f0f968@nixpkgs.nixlore.dev>
 In-Reply-To: <565527@nixpkgs.nixlore.dev>
 References: <565527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565527/commits/4cbdf0e38639885404483e5615166d0097854252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565527/commits/4751a6f0f968d633effcdbc14ecbcbb88f4f7d91
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adopt the package as part of #458096. Add novalkun to maintainers and wire up nix-update-script.
+Adopt the package as part of #458096. Add novalkun to maintainers and wire up nix-update-script. versionCheckHook is intentionally not added: the py launcher forwards --version to the selected Python interpreter.
 
 Assisted-by: opencode (deepseek-flash)
 ---
- pkgs/by-name/sk/skate/package.nix | 5 ++++-
+ pkgs/by-name/py/python-launcher/package.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sk/skate/package.nix b/pkgs/by-name/sk/skate/package.nix
-index 89e99bd37929..d56a71467bb6 100644
---- a/pkgs/by-name/sk/skate/package.nix
-+++ b/pkgs/by-name/sk/skate/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
+diff --git a/pkgs/by-name/py/python-launcher/package.nix b/pkgs/by-name/py/python-launcher/package.nix
+index 8b82ae0108ad..d2bb7ad30d5a 100644
+--- a/pkgs/by-name/py/python-launcher/package.nix
++++ b/pkgs/by-name/py/python-launcher/package.nix
+@@ -3,6 +3,7 @@
+   rustPlatform,
    fetchFromGitHub,
+   python3,
 +  nix-update-script,
  }:
  
- buildGoModule (finalAttrs: {
-@@ -24,12 +25,14 @@ buildGoModule (finalAttrs: {
-     "-X=main.Version=${finalAttrs.version}"
-   ];
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -22,12 +23,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   useNextest = true;
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     description = "Personal multi-machine syncable key value store";
-     homepage = "https://github.com/charmbracelet/skate";
-     changelog = "https://github.com/charmbracelet/skate/releases/tag/${finalAttrs.src.rev}";
+     description = "Implementation of the `py` command for Unix-based platforms";
+     homepage = "https://github.com/brettcannon/python-launcher";
+     changelog = "https://github.com/brettcannon/python-launcher/releases/tag/v${finalAttrs.version}";
      license = lib.licenses.mit;
 -    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ novalkun ];
-     mainProgram = "skate";
+     mainProgram = "py";
    };
  })
