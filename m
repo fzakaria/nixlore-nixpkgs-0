@@ -1,49 +1,39 @@
-From: "yushisora" <yushisora@users.noreply.github.com>
+From: "yushi" <git@yushi.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fcitx5-mellow-themes: 0-unstable-2024-11-11 -> 0-unstable-2026-09-10
-Date: Mon, 21 Sep 2026 11:25:42 +0000
-Message-ID: <565508@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fcitx5-mellow-themes: 0-unstable-2024-11-11 -> 0-unstable-2026-09-10
+Date: Mon, 21 Sep 2026 11:25:43 +0000
+Message-ID: <565508.patch.26f75c1174c3@nixpkgs.nixlore.dev>
+In-Reply-To: <565508@nixpkgs.nixlore.dev>
+References: <565508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565508
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565508/commits/26f75c1174c35a1128139a564a170171dd05ac3b
 X-GitHub-Login: yushisora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR updates [fcitx5-mellow-themes](https://github.com/sanweiya/fcitx5-mellow-themes) to its latest commit [2c93b0e](https://github.com/sanweiya/fcitx5-mellow-themes/commit/2c93b0ea3418a55c03f526d963c84a7ccde2c1e9) which fixes a visual bug that occurs with `fcitx5-5.1.22`.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565508
-base-commit: f6c4fbd5e34fc58cd343a96b0ab0175b7202cc46
+ pkgs/by-name/fc/fcitx5-mellow-themes/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/fc/fcitx5-mellow-themes/package.nix b/pkgs/by-name/fc/fcitx5-mellow-themes/package.nix
+index 736bcac619b5..2ebe510fc272 100644
+--- a/pkgs/by-name/fc/fcitx5-mellow-themes/package.nix
++++ b/pkgs/by-name/fc/fcitx5-mellow-themes/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenvNoCC.mkDerivation {
+   pname = "fcitx5-mellow-themes";
+-  version = "0-unstable-2024-11-11";
++  version = "0-unstable-2026-09-10";
+ 
+   src = fetchFromGitHub {
+     owner = "sanweiya";
+     repo = "fcitx5-mellow-themes";
+-    rev = "9694953eb1bd6c9363cf9c76833347bfa5ffd886";
+-    hash = "sha256-+wJOPUmUkR/uR9zdFyrV86D6nsYnC94zHXkEfjmAVjs=";
++    rev = "2c93b0ea3418a55c03f526d963c84a7ccde2c1e9";
++    hash = "sha256-y7Q7BgObG99l0+8UVn24TibmUK3Xdq+/1N/G4o9eYAY=";
+   };
+ 
+   nativeBuildInputs = [ jdupes ];
