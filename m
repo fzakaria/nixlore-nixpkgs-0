@@ -1,24 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-26.05] resources: 1.10.2 -> 51
-Date: Mon, 21 Sep 2026 03:04:43 +0000
-Message-ID: <565399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] resources: fix license
+Date: Mon, 21 Sep 2026 03:04:44 +0000
+Message-ID: <565399.patch.4a9d516560e5@nixpkgs.nixlore.dev>
+In-Reply-To: <565399@nixpkgs.nixlore.dev>
+References: <565399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565399/commits/4a9d516560e5d7f8d2f1c906dd1b43b06e883264
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #563298.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 767361c89d6fdde8f36aca3b9b1cb2475e198feb)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565399
-base-commit: 6a6c23deb24003c23a1a4f03cdc5bf0f34543cf6
+ pkgs/by-name/re/resources/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/resources/package.nix b/pkgs/by-name/re/resources/package.nix
+index e246a11f51c2..4946f8f1e76e 100644
+--- a/pkgs/by-name/re/resources/package.nix
++++ b/pkgs/by-name/re/resources/package.nix
+@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/nokyan/resources/releases/tag/v${finalAttrs.version}";
+     description = "Monitor your system resources and processes";
+     homepage = "https://github.com/nokyan/resources";
+-    license = lib.licenses.gpl3Only;
++    license = lib.licenses.gpl3Plus;
+     mainProgram = "resources";
+     maintainers = with lib.maintainers; [
+       lukas-heiligenbrunner
