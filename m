@@ -1,46 +1,50 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] crush: build with Go 1.27, 0.92.0 -> 0.96.1
-Date: Mon, 21 Sep 2026 08:04:42 +0000
-Message-ID: <565445.c5757315122@nixpkgs.nixlore.dev>
-In-Reply-To: <565445@nixpkgs.nixlore.dev>
-References: <565445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.crewai-{core,cli}: 1.15.23 -> 1.15.45
+Date: Mon, 21 Sep 2026 08:11:43 +0000
+Message-ID: <565450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565445#issuecomment-5757315122
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565450
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Diff : https://github.com/crewAIInc/crewAI/compare/1.15.23...1.15.45
+Changelog : https://github.com/crewAIInc/crewAI/releases/tag/1.15.45
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+## Things done
 
-Command: `nixpkgs-review pr 565445`
-Commit: [`4082402787435b73c70fb61c98b8b935e0ee745c`](https://github.com/NixOS/nixpkgs/commit/4082402787435b73c70fb61c98b8b935e0ee745c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4082402787435b73c70fb61c98b8b935e0ee745c..pull/565445/head))
-Merge: [`bf1ec90ac41349e9769ab85ffa177b7e656c4c1c`](https://github.com/NixOS/nixpkgs/commit/bf1ec90ac41349e9769ab85ffa177b7e656c4c1c)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Triggered by @DaVinci42 (4347318)
-Logs: https://github.com/DaVinci42/nixpkgs-review-gha/actions/runs/35574934700/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- crush
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- crush
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- crush
+GitHub: https://github.com/NixOS/nixpkgs/pull/565450
+base-commit: 8d150a75d715d37a6a1872da4dd4a50f9d01b459
