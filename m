@@ -1,19 +1,30 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.13.1_=E2=86=92_5.13.2?=
-Date: Mon, 21 Sep 2026 12:38:41 +0000
-Message-ID: <565488.r5266676394@nixpkgs.nixlore.dev>
-In-Reply-To: <565488@nixpkgs.nixlore.dev>
-References: <565488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocm: 1.0.15 -> 1.0.17
+Date: Mon, 21 Sep 2026 12:38:57 +0000
+Message-ID: <565358.c5760614738@nixpkgs.nixlore.dev>
+In-Reply-To: <565358@nixpkgs.nixlore.dev>
+References: <565358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565488#pullrequestreview-5266676394
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565358#issuecomment-5760614738
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jfchevrette wants to merge this PR.
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jfchevrette is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jfchevrette is a maintainer of all touched packages on the master branch.
 
-Reviewed-by: yvnth <yvnth@users.noreply.github.com>
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
