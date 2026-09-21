@@ -1,109 +1,57 @@
-From: "Fabio Batista" <fabio@atelie.dev.br>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/_1password-gui: add 1Password Environments MCP server support
-Date: Mon, 21 Sep 2026 04:04:17 +0000
-Message-ID: <565408.patch.2ce07d2ae4f8@nixpkgs.nixlore.dev>
-In-Reply-To: <565408@nixpkgs.nixlore.dev>
-References: <565408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] egoboo: 2.7.3 -> 2.8.1, fix build on darwin, adopt
+Date: Mon, 21 Sep 2026 04:11:14 +0000
+Message-ID: <565409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408/commits/2ce07d2ae4f81554c761ddc8cb7dec318af53440
-X-GitHub-Login: fabiob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565409
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The 1Password desktop app ships an MCP server binary
-(share/1password/1password-mcp) for the 1Password Environments feature.
-Its IPC relay verifies connecting peers via SO_PEERCRED and requires the
-peer's effective GID to be the `onepassword-mcp` group, which must be in
-the user range (GID >= 1000).
+- https://github.com/NixOS/nixpkgs/issues/380688
 
-Upstream's install script creates this group and installs the binary as
-root:onepassword-mcp mode 2755 (setgid). The Nix store can't do either,
-so create the group (with a preallocated GID, like the existing
-onepassword/onepassword-cli entries) and expose the binary through a
-world-executable setgid wrapper, mirroring upstream's mode 2755. The new
-`mcpServer.enable` option, on by default, gates both the group and the
-wrapper.
+- https://github.com/NixOS/nixpkgs/issues/563742
 
-The bundled binary needs no packaging changes: the package uses
-autoPatchelfHook, which patches the interpreter and RUNPATH of every ELF
-file in the output, including this one. The stable and beta channels both
-ship it as `1password-mcp`.
+https://sourceforge.net/projects/egoboo/
 
-Without this, MCP clients fail to authenticate with
-"Rejecting MCP connection: Linux peer effective GID check failed".
+This PR updates ´egoboo´ to latest non-dev version, fixes build on Darwin and add myself as maintainer to the orphaned package.
 
-Assisted-by: OpenCode (GLM-5.3 Flash)
-Assisted-by: OpenCode (DeepSeek V4.1 Flash)
+https://github.com/user-attachments/assets/9f48a700-8969-46c1-ae44-f281db12d325
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- .../doc/manual/release-notes/rl-2705.section.md  |  4 ++++
- nixos/modules/misc/ids.nix                       |  1 +
- nixos/modules/programs/_1password-gui.nix        | 16 ++++++++++++++++
- 3 files changed, 21 insertions(+)
-
-diff --git a/nixos/doc/manual/release-notes/rl-2705.section.md b/nixos/doc/manual/release-notes/rl-2705.section.md
-index 805eb4ed11e9..4f0b75b2a701 100644
---- a/nixos/doc/manual/release-notes/rl-2705.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2705.section.md
-@@ -45,3 +45,7 @@
- - `limine-install-ng`, a Rust rewrite of the Limine bootloader installer, is available for testing. It removes Python from the installer closure and can be enabled with {option}`boot.loader.limine.enableNg`. Unlike the Python installer, it fails the installation when `limine bios-install`, `limine enroll-config` or `sbctl` fail instead of ignoring the error. The Python installer is deprecated and is planned to be replaced by `limine-install-ng` in a future release, so please report any issues.
- 
- - `services.hister` was renamed to `services.nogon`, existing data at `/var/lib/hister` should continue working till nixos 27.11.
-+
-+- [`programs._1password-gui`](#opt-programs._1password-gui.enable) creates the `onepassword-mcp` group and a setgid `1password-mcp` wrapper.
-+  MCP clients can authenticate with the 1Password Environments MCP server bundled with the desktop app.
-+  Set [`programs._1password-gui.mcpServer.enable`](#opt-programs._1password-gui.mcpServer.enable) to `false` to skip both.
-diff --git a/nixos/modules/misc/ids.nix b/nixos/modules/misc/ids.nix
-index c3c177983bbd..c0c0e316a312 100644
---- a/nixos/modules/misc/ids.nix
-+++ b/nixos/modules/misc/ids.nix
-@@ -733,6 +733,7 @@ in
- 
-       onepassword = 31001; # 1Password requires that its GID be larger than 1000
-       onepassword-cli = 31002; # 1Password requires that its GID be larger than 1000
-+      onepassword-mcp = 31003; # 1Password requires that its GID be larger than 1000
- 
-       users = 100;
-       nixbld = 30000;
-diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
-index a27c67b488b3..4e4e1e4496ee 100644
---- a/nixos/modules/programs/_1password-gui.nix
-+++ b/nixos/modules/programs/_1password-gui.nix
-@@ -19,6 +19,10 @@ in
-     programs._1password-gui = {
-       enable = lib.mkEnableOption "the 1Password GUI application";
- 
-+      mcpServer.enable = lib.mkEnableOption "the 1Password Environments local MCP server" // {
-+        default = true;
-+      };
-+
-       customAllowedBrowsers = lib.mkOption {
-         type = lib.types.listOf lib.types.str;
-         default = [ ];
-@@ -55,6 +59,11 @@ in
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
-     users.groups.onepassword.gid = config.ids.gids.onepassword;
-+    # 1password-mcp only accepts peers whose effective GID is the
-+    # onepassword-mcp group, so mirror upstream's setgid install with a wrapper.
-+    users.groups."onepassword-mcp" = lib.mkIf cfg.mcpServer.enable {
-+      gid = config.ids.gids.onepassword-mcp;
-+    };
- 
-     environment.etc."1password/custom_allowed_browsers" = lib.mkIf (cfg.customAllowedBrowsers != [ ]) {
-       text = lib.concatStringsSep "\n" cfg.customAllowedBrowsers;
-@@ -69,6 +78,13 @@ in
-         setuid = false;
-         setgid = true;
-       };
-+      "1password-mcp" = lib.mkIf cfg.mcpServer.enable {
-+        source = "${cfg.package}/share/1password/1password-mcp";
-+        owner = "root";
-+        group = "onepassword-mcp";
-+        setuid = false;
-+        setgid = true;
-+      };
-     };
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/565409
+base-commit: 35e212742ceab4ae1dcfbfd9039a39215c816e8e
