@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "patka-123" <patka-123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlist: fix GitAuthor email
-Date: Mon, 21 Sep 2026 12:06:59 +0000
-Message-ID: <565509.merged.1789992419@nixpkgs.nixlore.dev>
-In-Reply-To: <565509@nixpkgs.nixlore.dev>
-References: <565509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clerk: remove
+Date: Mon, 21 Sep 2026 12:07:21 +0000
+Message-ID: <565494.r5266397092@nixpkgs.nixlore.dev>
+In-Reply-To: <565494@nixpkgs.nixlore.dev>
+References: <565494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565509
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565494#pullrequestreview-5266397092
+X-GitHub-Login: patka-123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 62ee45e771004637ebc8cd0e8ce3e6e28daf1873.
+Approved.
+
+Reviewed-by: patka-123 <patka-123@users.noreply.github.com>
