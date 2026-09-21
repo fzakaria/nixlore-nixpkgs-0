@@ -1,22 +1,30 @@
-From: "EpicEric" <EpicEric@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvdplusrwtools: fix src and homepage
-Date: Mon, 21 Sep 2026 18:45:50 +0000
-Message-ID: <565368.c5765705849@nixpkgs.nixlore.dev>
-In-Reply-To: <565368@nixpkgs.nixlore.dev>
-References: <565368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dask-glm: fixes
+Date: Mon, 21 Sep 2026 18:47:00 +0000
+Message-ID: <565343.c5765720999@nixpkgs.nixlore.dev>
+In-Reply-To: <565343@nixpkgs.nixlore.dev>
+References: <565343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565368#issuecomment-5765705849
-X-GitHub-Login: EpicEric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#issuecomment-5765720999
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I... don't remember where I found the source.
+## `nixpkgs-review` result
 
-However, looking for it again, I did find the following ones:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-- https://www.linuxfromscratch.org/blfs/view/svn/multimedia/dvd-rw-tools.html: https://anduin.linuxfromscratch.org/BLFS/dvd+rw-tools/dvd+rw-tools-7.1.tar.gz
-- https://github.com/openeuler-mirror/dvdplusrw-tools: https://github.com/openeuler-mirror/dvdplusrw-tools/raw/refs/heads/master/dvd+rw-tools-7.1.tar.gz
+Command: `nixpkgs-review pr 565343 --checkout commit`
+Commit: `faab3652b2f3f1fa8c4da6e9924280e53d92fee9`
 
-Both of these have the same hash as the FTP mirror.
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- python314Packages.dask-glm
+- python314Packages.dask-ml
+- python313Packages.dask-glm
+- python313Packages.dask-ml
