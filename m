@@ -1,39 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.colcon-metadata: 0.2.5 -> 0.3.1
-Date: Mon, 21 Sep 2026 16:12:57 +0000
-Message-ID: <565599.patch.97ebcb3285e8@nixpkgs.nixlore.dev>
-In-Reply-To: <565599@nixpkgs.nixlore.dev>
-References: <565599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pokego: 0.5.9 -> 0.6.0
+Date: Mon, 21 Sep 2026 16:17:22 +0000
+Message-ID: <565597.c5763757111@nixpkgs.nixlore.dev>
+In-Reply-To: <565597@nixpkgs.nixlore.dev>
+References: <565597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565599/commits/97ebcb3285e81a2e0b34a6ff586c23e624b8a5a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565597#issuecomment-5763757111
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/colcon-metadata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/colcon-metadata/default.nix b/pkgs/development/python-modules/colcon-metadata/default.nix
-index 16d0d8ae905e..3a523a91324e 100644
---- a/pkgs/development/python-modules/colcon-metadata/default.nix
-+++ b/pkgs/development/python-modules/colcon-metadata/default.nix
-@@ -12,14 +12,14 @@
- }:
- buildPythonPackage rec {
-   pname = "colcon-metadata";
--  version = "0.2.5";
-+  version = "0.3.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "colcon";
-     repo = "colcon-metadata";
-     tag = version;
--    hash = "sha256-CCyhtTsSjaeY/OKO8F1zYpk8yA4HlUoXVTVkyYEpVU8=";
-+    hash = "sha256-y379Bv7dWQKq7wYGd3sm+41iCOiS3qRHg0kYQRPenkU=";
-   };
-   build-system = [ setuptools ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565597`
+Commit: [`f6022675932599d0eb206f0d94a7d79d07a8f34e`](https://github.com/NixOS/nixpkgs/commit/f6022675932599d0eb206f0d94a7d79d07a8f34e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/f6022675932599d0eb206f0d94a7d79d07a8f34e..pull/565597/head))
+Merge: [`d2fd2d8485a402bb193a78acb6b4e89c2c4d5fbb`](https://github.com/NixOS/nixpkgs/commit/d2fd2d8485a402bb193a78acb6b4e89c2c4d5fbb)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/35624032730/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pokego
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- pokego
