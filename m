@@ -1,13 +1,13 @@
-From: "ser" <ser@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Mon, 21 Sep 2026 12:51:53 +0000
-Message-ID: <535319.rc4062265876@nixpkgs.nixlore.dev>
+Date: Mon, 21 Sep 2026 15:05:07 +0000
+Message-ID: <535319.rc4063431907@nixpkgs.nixlore.dev>
 In-Reply-To: <535319.rc4058828432@nixpkgs.nixlore.dev>
 References: <535319@nixpkgs.nixlore.dev> <535319.rc4058828432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4062265876
-X-GitHub-Login: ser
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4063431907
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,7 @@ Content-Transfer-Encoding: 8bit
 > +
 > +                    The token is available by clicking the "Enroll command" button at <https://app.crowdsec.net/security-engines?distribution=linux>
 
-Wait, if there is a plain string inside why the file has name = `console_token.yaml` - it's not a YAML file then. If it is a YAML file, what is the structure of this file? YAML is not just one plain string.
+> Wait, if there is a plain string inside why the file has name = console_token.yaml - it's not a YAML file then. If it is a YAML file, what is the structure of this file? YAML is not just one plain string.
+
+hm... fair point. I'll fix the example and rename it to a `.txt` file.
+It should be just a file with the token inside.
