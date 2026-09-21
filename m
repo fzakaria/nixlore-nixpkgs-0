@@ -1,42 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warpgate: 0.28.4 -> 0.29.0
-Date: Mon, 21 Sep 2026 13:00:20 +0000
-Message-ID: <565543.patch.89c97241d89f@nixpkgs.nixlore.dev>
-In-Reply-To: <565543@nixpkgs.nixlore.dev>
-References: <565543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beads: fix build
+Date: Mon, 21 Sep 2026 13:03:50 +0000
+Message-ID: <565480.c5760931620@nixpkgs.nixlore.dev>
+In-Reply-To: <565480@nixpkgs.nixlore.dev>
+References: <565480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565543/commits/89c97241d89f88b5117bc6b440ac30ac635c79c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565480#issuecomment-5760931620
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warpgate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wa/warpgate/package.nix b/pkgs/by-name/wa/warpgate/package.nix
-index b61d13c757d3..bba8df706bb5 100644
---- a/pkgs/by-name/wa/warpgate/package.nix
-+++ b/pkgs/by-name/wa/warpgate/package.nix
-@@ -39,16 +39,16 @@ rustPlatform.buildRustPackage (
-   in
-   {
-     pname = "warpgate";
--    version = "0.28.4";
-+    version = "0.29.0";
- 
-     src = fetchFromGitHub {
-       owner = "warp-tech";
-       repo = "warpgate";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-BWfkStxPi4LucoADK1YwRZaQwObPtq08eEVK9XG7vfU=";
-+      hash = "sha256-OXVFsscGU+euamUvgyisN2I3kH/SwSo+eag+S+3YW/w=";
-     };
- 
--    cargoHash = "sha256-TVNOCMmL8ICtQImA39jhlfCnghvV90NlRBdSol2MGtY=";
-+    cargoHash = "sha256-zlECC2p2hs5w1zkKc8ikoMyVFp/jie2HsqXGDLAEW7E=";
- 
-     patches = [
-       (replaceVars ./hardcode-version.patch { inherit (finalAttrs) version; })
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565480`
+Commit: [`5bd8a2e6975f9a0e57320d84e7e5c1c2f15d1ca8`](https://github.com/NixOS/nixpkgs/commit/5bd8a2e6975f9a0e57320d84e7e5c1c2f15d1ca8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bd8a2e6975f9a0e57320d84e7e5c1c2f15d1ca8..pull/565480/head))
+Merge: [`d42331ea0b9b298747a554ff0c1665e0e3fa68d9`](https://github.com/NixOS/nixpkgs/commit/d42331ea0b9b298747a554ff0c1665e0e3fa68d9)
+
+Triggered by @imcvampire (9426721)
+Logs: https://github.com/imcvampire/nixpkgs-review-gha/actions/runs/35601549409/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- beads
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- beads
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- beads
