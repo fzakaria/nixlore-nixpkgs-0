@@ -1,15 +1,15 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tiddl: init at 3.4.4
-Date: Mon, 21 Sep 2026 20:36:32 +0000
-Message-ID: <564947.c5767159568@nixpkgs.nixlore.dev>
-In-Reply-To: <564947@nixpkgs.nixlore.dev>
-References: <564947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghidra-extensions.lightkeeper: 1.4.0 -> 1.4.1
+Date: Mon, 21 Sep 2026 20:38:55 +0000
+Message-ID: <564611.merged.1790023135@nixpkgs.nixlore.dev>
+In-Reply-To: <564611@nixpkgs.nixlore.dev>
+References: <564611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564947#issuecomment-5767159568
-X-GitHub-Login: quantenzitrone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564611
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-TBH `lib.licensesSpdx."Apache-2.0"` came up in my editors LSP autocompletion and I was too lazy to look up the obscure attribute name nixpkgs uses.
+Merged into master as 9e76308e861fab2ee4622c692069e46e1ba82e71.
