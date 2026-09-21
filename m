@@ -1,51 +1,47 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glibc: use __libc_secure_getenv instead of secure_getenv
-Date: Mon, 21 Sep 2026 11:16:21 +0000
-Message-ID: <565505@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glibc: use __libc_secure_getenv instead of secure_getenv in patches
+Date: Mon, 21 Sep 2026 11:16:22 +0000
+Message-ID: <565505.patch.6978e0557063@nixpkgs.nixlore.dev>
+In-Reply-To: <565505@nixpkgs.nixlore.dev>
+References: <565505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565505/commits/6978e0557063666d9838c4f333868ce66bbd7e0d
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Current glibc patches introduce code using `secure_getenv`, which is public ABI. glibc internals should follow the convention of calling the `__libc_` prefixed symbols for which the call resolves at link time rather than goint through the PLT for the exported symbol.
-This PR changes those patches to use the `__libc_secure_getenv` symbol instead of `secure_getenv` one.
-This issue was caught by running upstream tests (see #565558).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565505
-base-commit: 3a69921b0ab2fcefae56a43005f88f22bdbf7d70
+ pkgs/development/libraries/glibc/nix-locale-archive.patch | 4 ++--
+ pkgs/development/libraries/glibc/nix-nss-open-files.patch | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/glibc/nix-locale-archive.patch b/pkgs/development/libraries/glibc/nix-locale-archive.patch
+index 15d679d3cf2e..a5bfc2bef3db 100644
+--- a/pkgs/development/libraries/glibc/nix-locale-archive.patch
++++ b/pkgs/development/libraries/glibc/nix-locale-archive.patch
+@@ -10,8 +10,8 @@ index 452e3eb6e3..e2016a8aab 100644
+ +open_locale_archive (void)
+ +{
+ +  int fd = -1;
+-+  char *versioned_path = secure_getenv ("LOCALE_ARCHIVE_2_27");
+-+  char *path = secure_getenv ("LOCALE_ARCHIVE");
+++  char *versioned_path = __libc_secure_getenv ("LOCALE_ARCHIVE_2_27");
+++  char *path = __libc_secure_getenv ("LOCALE_ARCHIVE");
+ +  if (versioned_path)
+ +    fd = __open_nocancel (versioned_path, O_RDONLY|O_LARGEFILE|O_CLOEXEC);
+ +  if (path && fd < 0)
+diff --git a/pkgs/development/libraries/glibc/nix-nss-open-files.patch b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
+index 9a515c4662e2..05bd58f6e534 100644
+--- a/pkgs/development/libraries/glibc/nix-nss-open-files.patch
++++ b/pkgs/development/libraries/glibc/nix-nss-open-files.patch
+@@ -12,7 +12,7 @@ index 1db9e46127..3a567e0224 100644
+ +
+ +      #ifdef NIX_DATAFILE
+ +      // use the Nix environment variable such as `NIX_ETC_PROTOCOLS`
+-+      char *path = secure_getenv (NIX_DATAFILE);
+++      char *path = __libc_secure_getenv (NIX_DATAFILE);
+ +
+ +      // if the environment variable is set, then read from the /nix/store entry instead
+ +      if (path && path[0]) {
