@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.timonwong.shellcheck: 0.39.5 -> 0.40.1
-Date: Mon, 21 Sep 2026 05:12:44 +0000
-Message-ID: <561306.merged.1789967564@nixpkgs.nixlore.dev>
-In-Reply-To: <561306@nixpkgs.nixlore.dev>
-References: <561306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {nginx,openresty}: various closure fixes
+Date: Mon, 21 Sep 2026 06:34:39 +0000
+Message-ID: <561233.r5263671120@nixpkgs.nixlore.dev>
+In-Reply-To: <561233@nixpkgs.nixlore.dev>
+References: <561233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561306
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/561233#pullrequestreview-5263671120
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a54c0f5e5ce3f82fc10c890968285473e3b535e3.
+Approved.
+
+Thanks!
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
