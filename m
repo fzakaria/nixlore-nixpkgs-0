@@ -1,37 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-greeter: make package more configurable
-Date: Mon, 21 Sep 2026 14:04:10 +0000
-Message-ID: <564017.rc4062872054@nixpkgs.nixlore.dev>
-In-Reply-To: <564017.rc4049068363@nixpkgs.nixlore.dev>
-References: <564017@nixpkgs.nixlore.dev> <564017.rc4049068363@nixpkgs.nixlore.dev>
+Subject: Re: Apptainer: Incorrect path matching for 'limit container paths' directive
+Date: Mon, 21 Sep 2026 15:07:54 +0000
+Message-ID: <563862.c5762738207@nixpkgs.nixlore.dev>
+In-Reply-To: <563862@nixpkgs.nixlore.dev>
+References: <563862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564017#discussion_r4062872054
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/563862#issuecomment-5762738207
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
-> @@ -37,7 +40,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
-> [...]
-> +  buildNoDefaultFeatures = true;
-> +
-> +  cargoBuildFlags = [ "--workspace" ];
-> +
-> +  buildFeatures =
-> +    lib.optionals withLogind [ "logind" ]
-> +    ++ lib.optionals withUpower [ "upower" ]
-> +    ++ lib.optionals withNetworkManager [ "networkmanager" ];
-
-I'd say keep all features enabled by default and only disable them when the user has explicitly requested that they be disabled
-
-```
-{
-  ...,
-  withLogind ? true,
-  withSystemd ? true,
-  withUpower ? true,
-  withNetworkManager ? true,
-}
-```
+Updated both unstable and stable `apptainer` from 1.5.0 to 1.5.1.
