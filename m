@@ -1,101 +1,34 @@
 From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Mon, 21 Sep 2026 19:47:44 +0000
-Message-ID: <565635.patch.ce6138c4c541@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] buildGoModule: inherit GOOS and GOARCH from hostSystem instead of go
+Date: Mon, 21 Sep 2026 19:47:45 +0000
+Message-ID: <565635.patch.374e2bd28630@nixpkgs.nixlore.dev>
 In-Reply-To: <565635@nixpkgs.nixlore.dev>
 References: <565635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635/commits/ce6138c4c541a22a0b8acb328af9a38f6397a72d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635/commits/374e2bd28630c9bf9827f563487138c1aa147cff
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+go.GOOS is OS of the host platform of Go, which has no bearing on the
+platform which we are compiling for. Inherit from the hostSystem instead,
+which properly adjusts when cross-compiling.
 ---
- pkgs/development/compilers/go/1.26.nix | 16 +++++++++-------
- pkgs/development/compilers/go/1.27.nix | 16 +++++++++-------
- 2 files changed, 18 insertions(+), 14 deletions(-)
+ pkgs/build-support/go/module.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
-index 74efd4d9e954..2f98863206d8 100644
---- a/pkgs/development/compilers/go/1.26.nix
-+++ b/pkgs/development/compilers/go/1.26.nix
-@@ -66,7 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/build-support/go/module.nix b/pkgs/build-support/go/module.nix
+index bbe918684a0f..e394cde32738 100644
+--- a/pkgs/build-support/go/module.nix
++++ b/pkgs/build-support/go/module.nix
+@@ -217,7 +217,7 @@ lib.extendMkDerivation {
+       nativeBuildInputs = [ go ] ++ nativeBuildInputs;
  
-   env = {
--    inherit (stdenv.targetPlatform.go) GOOS GOARCH GOARM;
-+    # These control the architectures we're building the toolchain itself for in make.bash.
-+    # Go's "target architecture" is our host.
-+    inherit (stdenv.hostPlatform.go) GOOS GOARCH GOARM;
-     # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
-     # Go will nevertheless build a for host system that we will copy over in
-     # the install phase.
-@@ -92,10 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
-     GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
-   }
-   // lib.optionalAttrs isCross {
--    # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
--    # to be different from CC/CXX
--    CC_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}cc";
--    CXX_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}c++";
-+    # Go's "target architecture" is our host, so these variables are the compilers for
-+    # building the toolchain for hostPlatform (passed as GOOS/GOARCH above)
-+    CC_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
-+    CXX_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-   };
+       env = args.env or { } // {
+-        inherit (go) GOOS GOARCH;
++        inherit (stdenv.hostPlatform.go) GOOS GOARCH;
  
-   buildPhase = ''
-@@ -108,8 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
-     export PATH=$(pwd)/bin:$PATH
+         GOTOOLCHAIN = "local";
  
-     ${lib.optionalString isCross ''
--      # Independent from host/target, CC should produce code for the building system.
--      # We only set it when cross-compiling.
-+      # "Command line to run to compile C code for GOHOSTARCH."
-+      # Go's "host" is our buildPlatform.
-       export CC=${buildPackages.stdenv.cc}/bin/cc
-       # Prefer external linker for cross when CGO is supported, since
-       # we haven't taught go's internal linker to pick the correct ELF
-diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
-index 05d99837fecd..2ff13d4aa7e9 100644
---- a/pkgs/development/compilers/go/1.27.nix
-+++ b/pkgs/development/compilers/go/1.27.nix
-@@ -66,7 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   env = {
--    inherit (stdenv.targetPlatform.go) GOOS GOARCH GOARM;
-+    # These control the architectures we're building the toolchain itself for in make.bash.
-+    # Go's "target architecture" is our host.
-+    inherit (stdenv.hostPlatform.go) GOOS GOARCH GOARM;
-     # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
-     # Go will nevertheless build a for host system that we will copy over in
-     # the install phase.
-@@ -92,10 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
-     GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
-   }
-   // lib.optionalAttrs isCross {
--    # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
--    # to be different from CC/CXX
--    CC_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}cc";
--    CXX_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}c++";
-+    # Go's "target architecture" is our host, so these variables are the compilers for
-+    # building the toolchain for hostPlatform (passed as GOOS/GOARCH above)
-+    CC_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
-+    CXX_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
-   };
- 
-   buildPhase = ''
-@@ -108,8 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
-     export PATH=$(pwd)/bin:$PATH
- 
-     ${lib.optionalString isCross ''
--      # Independent from host/target, CC should produce code for the building system.
--      # We only set it when cross-compiling.
-+      # "Command line to run to compile C code for GOHOSTARCH."
-+      # Go's "host" is our buildPlatform.
-       export CC=${buildPackages.stdenv.cc}/bin/cc
-       # Prefer external linker for cross when CGO is supported, since
-       # we haven't taught go's internal linker to pick the correct ELF
