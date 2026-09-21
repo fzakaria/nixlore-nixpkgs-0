@@ -1,85 +1,74 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/44] tensor: use copyDesktopItems for desktop entry installation, use relative exec path
-Date: Mon, 21 Sep 2026 07:20:33 +0000
-Message-ID: <565437.patch.584b732bd75d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/44] termius: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:34 +0000
+Message-ID: <565437.patch.7c2371101bbe@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/584b732bd75d8ddee15c42f3ab172bda80a61ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/7c2371101bbeeaf7b7be589ecf09bb92fd634509
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/te/tensor/package.nix | 35 +++++++++++++++---------------
- 1 file changed, 17 insertions(+), 18 deletions(-)
+ pkgs/by-name/te/termius/package.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/te/tensor/package.nix b/pkgs/by-name/te/tensor/package.nix
-index 3ffba6c2dce0..975bf700db1a 100644
---- a/pkgs/by-name/te/tensor/package.nix
-+++ b/pkgs/by-name/te/tensor/package.nix
+diff --git a/pkgs/by-name/te/termius/package.nix b/pkgs/by-name/te/termius/package.nix
+index 2d4d6676a821..c2712b59de41 100644
+--- a/pkgs/by-name/te/termius/package.nix
++++ b/pkgs/by-name/te/termius/package.nix
 @@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   libsForQt5,
+   alsa-lib,
+   fetchurl,
    makeDesktopItem,
 +  copyDesktopItems,
- }:
+   makeWrapper,
+   stdenv,
+   lib,
+@@ -31,15 +32,17 @@ stdenv.mkDerivation rec {
+     hash = "sha512-9XYNlynJqbBL1Vvf3nvNQiHUyCDV9zVcQamOkwjw5i5d/ILlkoirchfG2x7gnpbA0bkd76S6hgIyRMdbEbLD7Q==";
+   };
  
- # we now have libqmatrixclient so a future version of tensor that supports it
-@@ -24,6 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     libsForQt5.qmake
-     libsForQt5.wrapQtAppsHook
+-  desktopItem = makeDesktopItem {
+-    categories = [ "Network" ];
+-    comment = "The SSH client that works on Desktop and Mobile";
+-    desktopName = "Termius";
+-    exec = "termius-app";
+-    genericName = "Cross-platform SSH client";
+-    icon = "termius-app";
+-    name = "termius-app";
+-  };
++  desktopItems = [
++    (makeDesktopItem {
++      categories = [ "Network" ];
++      comment = "The SSH client that works on Desktop and Mobile";
++      desktopName = "Termius";
++      exec = "termius-app";
++      genericName = "Cross-platform SSH client";
++      icon = "termius-app";
++      name = "termius-app";
++    })
++  ];
+ 
+   dontBuild = true;
+   dontConfigure = true;
+@@ -52,6 +55,7 @@ stdenv.mkDerivation rec {
+     squashfs-tools
+     makeWrapper
+     wrapGAppsHook3
 +    copyDesktopItems
    ];
  
    buildInputs = [
-@@ -31,19 +33,21 @@ stdenv.mkDerivation (finalAttrs: {
-     libsForQt5.qtquickcontrols
-   ];
+@@ -73,8 +77,6 @@ stdenv.mkDerivation rec {
+     mkdir -p $out/opt/termius
+     cp -r ./ $out/opt/termius
  
--  desktopItem = makeDesktopItem {
--    name = "tensor";
--    exec = "@bin@";
--    icon = "tensor.png";
--    comment = finalAttrs.meta.description;
--    desktopName = "Tensor Matrix Client";
--    genericName = finalAttrs.meta.description;
--    categories = [
--      "Chat"
--      "Utility"
--    ];
--    mimeTypes = [ "application/x-chat" ];
--  };
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "tensor";
-+      exec = "tensor";
-+      icon = "tensor.png";
-+      comment = finalAttrs.meta.description;
-+      desktopName = "Tensor Matrix Client";
-+      genericName = finalAttrs.meta.description;
-+      categories = [
-+        "Chat"
-+        "Utility"
-+      ];
-+      mimeTypes = [ "application/x-chat" ];
-+    })
-+  ];
+-    mkdir -p $out/share/applications
+-    cp "${desktopItem}/share/applications/"* "$out/share/applications"
+     install -Dm644 meta/gui/icon.png $out/share/icons/termius-app.png
  
-   installPhase =
-     if stdenv.hostPlatform.isDarwin then
-@@ -62,11 +66,6 @@ stdenv.mkDerivation (finalAttrs: {
-         install -Dm755 tensor $out/bin/tensor
-         install -Dm644 client/logo.png \
-                        $out/share/icons/hicolor/512x512/apps/tensor.png
--        install -Dm644 ${finalAttrs.desktopItem}/share/applications/tensor.desktop \
--                       $out/share/applications/tensor.desktop
--
--        substituteInPlace $out/share/applications/tensor.desktop \
--          --subst-var-by bin $out/bin/tensor
- 
-         runHook postInstall
-       '';
+     runHook postInstall
