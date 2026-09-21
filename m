@@ -1,10 +1,12 @@
-From: "pltrz" <pltrz@users.noreply.github.com>
+From: "Piero Mantovani La Terza" <piero@laterza.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rmcl: init at 0.5.1
-Date: Mon, 21 Sep 2026 21:20:24 +0000
-Message-ID: <565655@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rmcl: init at 0.5.1
+Date: Mon, 21 Sep 2026 21:20:25 +0000
+Message-ID: <565655.patch.0220c2647751@nixpkgs.nixlore.dev>
+In-Reply-To: <565655@nixpkgs.nixlore.dev>
+References: <565655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565655/commits/0220c2647751d5f20b9bf5ced431d93ff33be0e2
 X-GitHub-Login: pltrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +16,163 @@ A minecraft TUI/CLI launcher written in Rust.
 
 https://github.com/objz/rmcl/releases/tag/v0.5.1
 
-I also cross-compiled successfully via `nix-build -A rmcl --argstr system a
-arch64-linux`, and the program appears to run successfully, at least via QEMU.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: Claude Opus 5
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565655
-base-commit: dc8347bb64a696267ae3b548748d6b30f0a81e43
+ pkgs/by-name/rm/rmcl/package.nix | 148 +++++++++++++++++++++++++++++++
+ 1 file changed, 148 insertions(+)
+ create mode 100644 pkgs/by-name/rm/rmcl/package.nix
+
+diff --git a/pkgs/by-name/rm/rmcl/package.nix b/pkgs/by-name/rm/rmcl/package.nix
+new file mode 100644
+index 000000000000..fef20c0a08c2
+--- /dev/null
++++ b/pkgs/by-name/rm/rmcl/package.nix
+@@ -0,0 +1,148 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  makeBinaryWrapper,
++  nix-update-script,
++  versionCheckHook,
++  addDriverRunpath,
++  jdk17,
++  jdk21,
++  jdk25,
++  jdk8,
++  libxcb,
++
++  # Runtime libraries for the JVM/LWJGL child process that rmcl spawns.
++  alsa-lib,
++  flite,
++  glfw3-minecraft,
++  libGL,
++  libdecor,
++  libjack2,
++  libpulseaudio,
++  libx11,
++  libxcursor,
++  libxext,
++  libxi,
++  libxinerama,
++  libxkbcommon,
++  libxrandr,
++  libxxf86vm,
++  openal,
++  pciutils,
++  pipewire,
++  udev,
++  vulkan-loader,
++  wayland,
++  xrandr,
++
++  # `javac`/`jar` build the embedded shim jar; `java` launches Minecraft.
++  # rmcl resolves the JVM at runtime from JAVA_HOME, then `java` on PATH
++  # (i.e. the first entry of `jdks`), and instances may override it via
++  # `java-path` in rmcl`s config. rmcl`s Java picker discovers every `java`
++  # it finds on PATH, so bundling multiple JDKs makes them all selectable
++  # per-instance.
++  jdks ? [
++    jdk25
++    jdk21
++    jdk17
++    jdk8
++  ],
++  additionalLibs ? [ ],
++  additionalPrograms ? [ ],
++}:
++
++let
++  runtimeLibs = [
++    (lib.getLib stdenv.cc.cc)
++
++    glfw3-minecraft
++    openal
++
++    # openal backends
++    alsa-lib
++    libjack2
++    libpulseaudio
++    pipewire
++
++    # glfw
++    libGL
++    libdecor
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxinerama
++    libxkbcommon
++    libxrandr
++    libxxf86vm
++    wayland
++
++    flite # text to speech
++    udev # oshi
++    vulkan-loader # VulkanMod's lwjgl
++  ]
++  ++ additionalLibs;
++
++  runtimePrograms = [
++    pciutils # lspci
++    xrandr # LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
++  ]
++  ++ additionalPrograms;
++in
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rmcl";
++  version = "0.5.1";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "objz";
++    repo = "rmcl";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-zfzkL5m5QaYv1sOLLjAU/EaMEp1QRAZGgw3V298G1OM=";
++  };
++
++  cargoHash = "sha256-C6wicKfU3MAo6Ui2oYQXM5PYkSwlW9MqNdEY5jvDqQ4=";
++
++  # build.rs shells out to javac/jar to compile java/RmclShim.java into a jar
++  # that the binary embeds via include_bytes!.
++  nativeBuildInputs = [
++    (lib.head jdks)
++    makeBinaryWrapper
++  ];
++
++  buildInputs = [ libxcb ];
++
++  # The suite writes config via dirs-next; $HOME is unwritable in the sandbox.
++  preCheck = ''
++    export HOME=$(mktemp -d)
++    export XDG_CONFIG_HOME=$HOME/.config
++  '';
++
++  postInstall = ''
++    install -Dm644 README.md $out/share/doc/rmcl/README.md
++
++    wrapProgram $out/bin/rmcl \
++      --prefix PATH : ${lib.makeBinPath (jdks ++ runtimePrograms)} \
++      --prefix LD_LIBRARY_PATH : ${addDriverRunpath.driverLink}/lib:${lib.makeLibraryPath runtimeLibs}
++  '';
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "--version";
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "A minecraft TUI/CLI launcher written in Rust";
++    homepage = "https://github.com/objz/rmcl";
++    changelog = "https://github.com/objz/rmcl/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.gpl3Only;
++    mainProgram = "rmcl";
++    maintainers = with lib.maintainers; [ pltrz ];
++    platforms = lib.platforms.linux;
++  };
++})
