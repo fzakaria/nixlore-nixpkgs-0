@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rime-zhwiki: 20250823 -> 20260416
-Date: Mon, 21 Sep 2026 22:06:37 +0000
-Message-ID: <565464.r5272298389@nixpkgs.nixlore.dev>
-In-Reply-To: <565464@nixpkgs.nixlore.dev>
-References: <565464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coder: 2.36.5 -> 2.36.6
+Date: Mon, 21 Sep 2026 22:07:17 +0000
+Message-ID: <565490.r5272302732@nixpkgs.nixlore.dev>
+In-Reply-To: <565490@nixpkgs.nixlore.dev>
+References: <565490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565464#pullrequestreview-5272298389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565490#pullrequestreview-5272302732
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
