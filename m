@@ -1,43 +1,51 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "indium114" <indium114@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] aurral: add nixos test as passthru.tests
-Date: Mon, 21 Sep 2026 12:58:12 +0000
-Message-ID: <565541.patch.a656b8566258@nixpkgs.nixlore.dev>
-In-Reply-To: <565541@nixpkgs.nixlore.dev>
-References: <565541@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mindustry: 160.4 -> 160.5
+Date: Mon, 21 Sep 2026 12:59:41 +0000
+Message-ID: <565542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565541/commits/a656b85662584c186a22e35c27cf5d55a3867247
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565542
+X-GitHub-Login: indium114
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3bdc51c9699b265f88adf3fc88e5dde7f4557860)
----
- pkgs/by-name/au/aurral/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Updates mindustry from 160.4 to 160.5
 
-diff --git a/pkgs/by-name/au/aurral/package.nix b/pkgs/by-name/au/aurral/package.nix
-index d471f124b484..b2780300bcf2 100644
---- a/pkgs/by-name/au/aurral/package.nix
-+++ b/pkgs/by-name/au/aurral/package.nix
-@@ -13,6 +13,7 @@
-   makeFontsConf,
-   noto-fonts-color-emoji,
-   dejavu_fonts,
-+  nixosTests,
- }:
- 
- buildNpmPackage (finalAttrs: {
-@@ -122,7 +123,10 @@ buildNpmPackage (finalAttrs: {
-     chmod +x $out/bin/aurral
-   '';
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = nixosTests.aurral;
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     description = "Aurral is the Lidarr companion for self-hosted music discovery";
+Changelog: https://github.com/Anuken/Mindustry/releases/tag/v160.5
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565542
+base-commit: a5da5327da6f803864698265f5670b44ba4c87ce
