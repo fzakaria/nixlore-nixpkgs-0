@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "mx6436" <mx6436@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mycli: 1.44.2 -> 2.20.0
-Date: Mon, 21 Sep 2026 13:46:10 +0000
-Message-ID: <522107.c5761517908@nixpkgs.nixlore.dev>
-In-Reply-To: <522107@nixpkgs.nixlore.dev>
-References: <522107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sjmcl: init at 1.1.0
+Date: Mon, 21 Sep 2026 20:51:14 +0000
+Message-ID: <522416.closed.1790023874@nixpkgs.nixlore.dev>
+In-Reply-To: <522416@nixpkgs.nixlore.dev>
+References: <522416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522107#issuecomment-5761517908
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/522416
+X-GitHub-Login: mx6436
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/3343
+Closed without merging.
