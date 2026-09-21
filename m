@@ -1,49 +1,70 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefoxpwa-unwrapped: 2.19.0 -> 2.20.0, switch to finalAttrs
-Date: Mon, 21 Sep 2026 08:27:03 +0000
-Message-ID: <565454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefoxpwa-unwrapped: switch to finalAttrs
+Date: Mon, 21 Sep 2026 08:27:04 +0000
+Message-ID: <565454.patch.8aea7c492e97@nixpkgs.nixlore.dev>
+In-Reply-To: <565454@nixpkgs.nixlore.dev>
+References: <565454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565454/commits/8aea7c492e97e8b1bb66f1359e90595c84662924
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/filips123/PWAsForFirefox/releases/tag/v2.20.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565454
-base-commit: bef2056cc8bc799d77fc64d69ac43888e09fc290
+ pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+index 29438dd2bf95..ff4c55693236 100644
+--- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
++++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
+@@ -14,26 +14,26 @@
+   stdenv,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "firefoxpwa-unwrapped";
+   version = "2.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "filips123";
+     repo = "PWAsForFirefox";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-T3VtyPmPz9u4sS9tgQxyks2w7VFLuyTjThDYFapiPOc=";
+   };
+ 
+-  sourceRoot = "${src.name}/native";
++  sourceRoot = "${finalAttrs.src.name}/native";
+   buildFeatures = [ "immutable-runtime" ];
+ 
+   cargoHash = "sha256-Uxi/ujhtRK8TbRZTj7cQB9P7hD5Qao7K2rqeNXWLhXQ=";
+ 
+   preConfigure = ''
+-    sed -i 's;version = "0.0.0";version = "${version}";' Cargo.toml
+-    sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "${version}";' Cargo.lock
+-    sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${version}\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
++    sed -i 's;version = "0.0.0";version = "${finalAttrs.version}";' Cargo.toml
++    sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "${finalAttrs.version}";' Cargo.lock
++    sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${finalAttrs.version}\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
+   '';
+ 
+   nativeBuildInputs = [
+@@ -137,7 +137,7 @@ rustPlatform.buildRustPackage rec {
+       possible for the extension to detect and use it.
+     '';
+     homepage = "https://pwasforfirefox.filips.si/";
+-    changelog = "https://github.com/filips123/PWAsForFirefox/releases/tag/v${version}";
++    changelog = "https://github.com/filips123/PWAsForFirefox/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mpl20;
+     platforms = lib.platforms.linux;
+     maintainers = with lib.maintainers; [
+@@ -146,4 +146,4 @@ rustPlatform.buildRustPackage rec {
+     ];
+     mainProgram = "firefoxpwa";
+   };
+-}
++})
