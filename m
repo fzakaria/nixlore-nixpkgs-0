@@ -1,19 +1,32 @@
 From: "OneDeuxTriSeiGo" <OneDeuxTriSeiGo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: llvmPackages.compiler-rt (x86_64-windows)
-Date: Sun, 20 Sep 2026 20:52:47 +0000
-Message-ID: <478659.c5752584892@nixpkgs.nixlore.dev>
+Date: Mon, 21 Sep 2026 09:45:06 +0000
+Message-ID: <478659.c5758498432@nixpkgs.nixlore.dev>
 In-Reply-To: <478659@nixpkgs.nixlore.dev>
 References: <478659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478659#issuecomment-5752584892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/478659#issuecomment-5758498432
 X-GitHub-Login: OneDeuxTriSeiGo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay so the current issue with the cmake clang target triple build failure is fixed upstream in this commit. The bug in question being that the compiler-rt cmake code checks the `CMAKE_XXX_SIMULATE_ID` variable instead of `CMAKE_XXX_COMPILER_FRONTEND_VARIANT`. The former corresponds to ABI compatibility while the latter corresponds to the compiler command line interface.
+So I realised I was building off of an older tip of nixpkgs but I've rebased to top of tree with the patch I posted earlier. This is all that's left causing problems afaict. The cmake build needs `LLVM_CMAKE_DIR` to point to the dir containing LLVMConfig.cmake so it can `find_package(LLVM)`. Should this not happen the build defaults back to a mock/testing setup leading to the warnings/errors shown below.
 
-https://github.com/llvm/llvm-project/commit/77b7183542f7f6b3b47a271324c2ac93feb8f811
+[kh916iklwy4hdsjawia3p91j836gx5vj-compiler-rt-x86_64-pc-windows-msvc-23.1.0.drv.log](https://github.com/user-attachments/files/32460130/kh916iklwy4hdsjawia3p91j836gx5vj-compiler-rt-x86_64-pc-windows-msvc-23.1.0.drv.log)
 
-If you build from `llvmPackages_23` or later this is fixed but the underlying include is still failing to be found.
+```
+-- Could NOT find LLVM (missing: LLVM_DIR)
+CMake Warning at cmake/Modules/CompilerRTUtils.cmake:327 (message):
+  UNSUPPORTED COMPILER-RT CONFIGURATION DETECTED: LLVM cmake package not
+  found.
+
+  Reconfigure with -DLLVM_CMAKE_DIR=/path/to/llvm.
+Call Stack (most recent call first):
+  CMakeLists.txt:128 (load_llvm_config)
+
+-- LLVM_MAIN_SRC_DIR: "/build/compiler-rt-src-23.1.0/llvm"
+-- Attempting to mock the changes made by LLVMConfig.cmake
+-- LLVM_CMAKE_DIR: "/build/compiler-rt-src-23.1.0/llvm/cmake/modules"
+```
