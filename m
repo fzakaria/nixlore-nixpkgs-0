@@ -1,38 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qovery-cli: 1.169.0 -> 1.170.0
-Date: Mon, 21 Sep 2026 13:27:00 +0000
-Message-ID: <565550.patch.f10709e8c3fd@nixpkgs.nixlore.dev>
-In-Reply-To: <565550@nixpkgs.nixlore.dev>
-References: <565550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.apache-tvm-ffi: 0.1.13-post3 -> 0.1.14-post0
+Date: Mon, 21 Sep 2026 13:28:19 +0000
+Message-ID: <565341.c5761273034@nixpkgs.nixlore.dev>
+In-Reply-To: <565341@nixpkgs.nixlore.dev>
+References: <565341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565550/commits/f10709e8c3fda321c102bf57272b2f00285f9c9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565341#issuecomment-5761273034
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qo/qovery-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/qo/qovery-cli/package.nix b/pkgs/by-name/qo/qovery-cli/package.nix
-index ddb0bba052d9..24ce1314be30 100644
---- a/pkgs/by-name/qo/qovery-cli/package.nix
-+++ b/pkgs/by-name/qo/qovery-cli/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "qovery-cli";
--  version = "1.169.0";
-+  version = "1.170.0";
- 
-   src = fetchFromGitHub {
-     owner = "Qovery";
-     repo = "qovery-cli";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-opHxGDUxVgUE02oobyqn4JnXoaNQAN+y1bqXfz+xDcI=";
-+    hash = "sha256-dNKAHPkEtAwzfzj0hX6cZIWzGCBxRZpsAuQlGpxoca8=";
-   };
- 
-   vendorHash = "sha256-XfvbfEVeHMTtNmxqfuOxl4PhH756rIRPnbNPRpyaSuU=";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565341`
+Commit: `bd968c0bbc15cc2ea89888e445b0edd1a1986909`
+
+---
+### `x86_64-linux`
+
+  ✅ 11 packages built:
+
+- python313Packages.apache-tvm-ffi
+- python314Packages.apache-tvm-ffi
+- python313Packages.torch-c-dlpack-ext
+- python313Packages.tilelang
+- python314Packages.torch-c-dlpack-ext
+- python314Packages.flash-attn-4
+- python314Packages.quack-kernels
+- python313Packages.quack-kernels
+- python313Packages.nvidia-cudnn-frontend
+- python314Packages.nvidia-cudnn-frontend
+- python313Packages.flash-attn-4
+
+---
+### `aarch64-linux`
+
+  ✅ 11 packages built:
+
+- python313Packages.apache-tvm-ffi
+- python314Packages.apache-tvm-ffi
+- python313Packages.tilelang
+- python313Packages.torch-c-dlpack-ext
+- python314Packages.torch-c-dlpack-ext
+- python313Packages.quack-kernels
+- python314Packages.flash-attn-4
+- python313Packages.nvidia-cudnn-frontend
+- python314Packages.quack-kernels
+- python314Packages.nvidia-cudnn-frontend
+- python313Packages.flash-attn-4
+
+---
+### `aarch64-darwin`
+
+  ✅ 5 packages built:
+
+- python314Packages.apache-tvm-ffi
+- python313Packages.apache-tvm-ffi
+- python313Packages.torch-c-dlpack-ext
+- python314Packages.torch-c-dlpack-ext
+- python313Packages.tilelang
