@@ -1,115 +1,83 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/44] scenic-view: use copyDesktopItems for desktop entry installation, use finalAttrs
-Date: Mon, 21 Sep 2026 07:20:44 +0000
-Message-ID: <565437.patch.bff0fb36408e@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/44] duckmarines: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:45 +0000
+Message-ID: <565437.patch.6c4f72e3b273@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/bff0fb36408e5cc0a8672bfc56c723806c3c170f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/6c4f72e3b273b1b9bc90cd5e688a7e3673828f8a
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scenic-view/package.nix | 49 ++++++++++++-------------
- 1 file changed, 24 insertions(+), 25 deletions(-)
+ pkgs/by-name/du/duckmarines/package.nix | 26 ++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scenic-view/package.nix b/pkgs/by-name/sc/scenic-view/package.nix
-index ff33518da51a..4055d26fefd6 100644
---- a/pkgs/by-name/sc/scenic-view/package.nix
-+++ b/pkgs/by-name/sc/scenic-view/package.nix
+diff --git a/pkgs/by-name/du/duckmarines/package.nix b/pkgs/by-name/du/duckmarines/package.nix
+index 6dc33196c296..fccf54c8e8cb 100644
+--- a/pkgs/by-name/du/duckmarines/package.nix
++++ b/pkgs/by-name/du/duckmarines/package.nix
 @@ -7,6 +7,7 @@
-   gradle_8,
-   fetchpatch2,
+   lua5_2_compat,
+   makeWrapper,
    makeDesktopItem,
 +  copyDesktopItems,
-   makeWrapper,
+   strip-nondeterminism,
+   zip,
  }:
- let
-@@ -17,36 +18,20 @@ let
-     }
-   );
- 
-+  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
-+  gradle = gradle_8;
-+in
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "scenic-view";
-   version = "11.0.2";
- 
-   src = fetchFromGitHub {
-     owner = "JonathanGiles";
-     repo = "scenic-view";
--    rev = version;
-+    rev = finalAttrs.version;
-     sha256 = "1idfh9hxqs4fchr6gvhblhvjqk4mpl4rnpi84vn1l3yb700z7dwy";
+@@ -23,15 +24,17 @@ stdenv.mkDerivation rec {
+     sha256 = "07ypbwqcgqc5f117yxy9icix76wlybp1cmykc8f3ivdps66hl0k5";
    };
  
--  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
--  gradle = gradle_8;
--
 -  desktopItem = makeDesktopItem {
--    name = "scenic-view";
--    desktopName = "scenic-view";
--    exec = "scenic-view";
--    comment = "JavaFx application to visualize and modify the scenegraph of running JavaFx applications.";
--    mimeTypes = [
--      "application/java"
--      "application/java-vm"
--      "application/java-archive"
--    ];
--    categories = [ "Development" ];
+-    name = "duckmarines";
+-    exec = "duckmarines";
+-    icon = icon;
+-    comment = "Duck-themed action puzzle video game";
+-    desktopName = "Duck Marines";
+-    genericName = "duckmarines";
+-    categories = [ "Game" ];
 -  };
--
--in
--stdenv.mkDerivation rec {
--  inherit pname version src;
--
-   patches = [
-     (fetchpatch2 {
-       url = "https://github.com/JonathanGiles/scenic-view/commit/0f682bba77e9662ce860216987c94e468f5da421.patch?full_index=1";
-@@ -60,10 +45,26 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     gradle
-     makeWrapper
-+    copyDesktopItems
-+  ];
-+
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "scenic-view";
-+      desktopName = "scenic-view";
-+      exec = "scenic-view";
-+      comment = "JavaFx application to visualize and modify the scenegraph of running JavaFx applications.";
-+      mimeTypes = [
-+        "application/java"
-+        "application/java-vm"
-+        "application/java-archive"
-+      ];
-+      categories = [ "Development" ];
++      name = "duckmarines";
++      exec = "duckmarines";
++      icon = icon;
++      comment = "Duck-themed action puzzle video game";
++      desktopName = "Duck Marines";
++      genericName = "duckmarines";
++      categories = [ "Game" ];
 +    })
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "SimonLarsen";
+@@ -49,6 +52,7 @@ stdenv.mkDerivation rec {
+     makeWrapper
+     strip-nondeterminism
+     zip
++    copyDesktopItems
    ];
- 
-   mitmCache = gradle.fetchDeps {
--    inherit pname;
-+    inherit (finalAttrs) pname;
-     data = ./deps.json;
-   };
- 
-@@ -81,8 +82,6 @@ stdenv.mkDerivation rec {
-     runHook postInstall
+   buildInputs = [
+     lua
+@@ -63,6 +67,7 @@ stdenv.mkDerivation rec {
    '';
  
--  desktopItems = [ desktopItem ];
--
+   installPhase = ''
++    runHook preInstall
+     mkdir -p $out/bin
+     mkdir -p $out/share/games/lovegames
+ 
+@@ -71,8 +76,7 @@ stdenv.mkDerivation rec {
+     makeWrapper ${lib.getExe love} $out/bin/duckmarines --add-flags $out/share/games/lovegames/duckmarines.love
+ 
+     chmod +x $out/bin/duckmarines
+-    mkdir -p $out/share/applications
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications/
++    runHook postInstall
+   '';
+ 
    meta = {
-     broken =
-       stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
-@@ -102,4 +101,4 @@ stdenv.mkDerivation rec {
-     maintainers = with lib.maintainers; [ wirew0rm ];
-     platforms = lib.platforms.all;
-   };
--}
-+})
