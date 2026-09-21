@@ -1,19 +1,15 @@
 From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2126.0 -> 2126.1.2
-Date: Mon, 21 Sep 2026 18:13:06 +0000
-Message-ID: <565395.r5270201418@nixpkgs.nixlore.dev>
-In-Reply-To: <565395@nixpkgs.nixlore.dev>
-References: <565395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cubeb: 0-unstable-2026-09-05 -> 0-unstable-2026-09-16
+Date: Mon, 21 Sep 2026 18:15:55 +0000
+Message-ID: <565335.merged.1790014555@nixpkgs.nixlore.dev>
+In-Reply-To: <565335@nixpkgs.nixlore.dev>
+References: <565335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565395#pullrequestreview-5270201418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565335
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-aarch64-darwin failure is preexisting
-
-Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
+Merged into master as bf91d3e80545a62a6f51d0bccc32cfdb81d6f4fd.
