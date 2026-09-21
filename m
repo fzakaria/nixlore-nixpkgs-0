@@ -1,50 +1,42 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-fast-build: 2.0.2 -> 2.0.3
-Date: Mon, 21 Sep 2026 11:55:27 +0000
-Message-ID: <565507.c5760077929@nixpkgs.nixlore.dev>
-In-Reply-To: <565507@nixpkgs.nixlore.dev>
-References: <565507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openlist: fix GitAuthor email
+Date: Mon, 21 Sep 2026 11:58:04 +0000
+Message-ID: <565509.c5760109818@nixpkgs.nixlore.dev>
+In-Reply-To: <565509@nixpkgs.nixlore.dev>
+References: <565509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565507#issuecomment-5760077929
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565509#issuecomment-5760109818
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Command: `nixpkgs-review pr 565507`
-Commit: `c8f8c111151feb57dca80e08bb0b6847fa339b50`
+Command: `nixpkgs-review pr 565509`
+Commit: [`94bd8dbcec9675afc1c4a603db5bfc53fa3696d9`](https://github.com/NixOS/nixpkgs/commit/94bd8dbcec9675afc1c4a603db5bfc53fa3696d9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/94bd8dbcec9675afc1c4a603db5bfc53fa3696d9..pull/565509/head))
+Merge: [`1eedfda0c948c041b081db821b8f3b9b98325159`](https://github.com/NixOS/nixpkgs/commit/1eedfda0c948c041b081db821b8f3b9b98325159)
+
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/35596116261/attempts/1
 
 ---
 ### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
-- lixPackageSets.git.nix-fast-build
-- lixPackageSets.lix_2_94.nix-fast-build
+- openlist
 
 ---
 ### `aarch64-linux`
+:white_check_mark: 1 package built:
 
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.lix_2_94.nix-fast-build
-- lixPackageSets.git.nix-fast-build
-- lixPackageSets.latest.nix-fast-build (lixPackageSets.stable.nix-fast-build, lixPackageSets.lix_2_95.nix-fast-build)
+- openlist
 
 ---
-### `aarch64-darwin`
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
 
-  ✅ 4 packages built:
-
-- nix-fast-build
-- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
-- lixPackageSets.git.nix-fast-build
-- lixPackageSets.lix_2_94.nix-fast-build
+- openlist
