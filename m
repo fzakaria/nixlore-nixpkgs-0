@@ -1,49 +1,47 @@
-From: "joaosreis" <joaosreis@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Santos_Reis?= <joao.reis@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] aws-*: upgrade AWS C libraries to latest versions
-Date: Mon, 21 Sep 2026 14:46:18 +0000
-Message-ID: <565568@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] aws-c-common: 0.12.4 -> 1.0.0
+Date: Mon, 21 Sep 2026 14:46:19 +0000
+Message-ID: <565568.patch.68edea920bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <565568@nixpkgs.nixlore.dev>
+References: <565568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565568/commits/68edea920bd99c5f0c6687db9d0458ca4fab3bc9
 X-GitHub-Login: joaosreis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update multiple AWS C libraries to their latest stable releases.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565568
-base-commit: deb975ca42a29c7ab6c2b563d38a78fab23ce490
+ pkgs/by-name/aw/aws-c-common/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/aw/aws-c-common/package.nix b/pkgs/by-name/aw/aws-c-common/package.nix
+index 46dd7b013a25..d0d61fd14667 100644
+--- a/pkgs/by-name/aw/aws-c-common/package.nix
++++ b/pkgs/by-name/aw/aws-c-common/package.nix
+@@ -9,13 +9,13 @@
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-c-common";
+   # nixpkgs-update: no auto update
+-  version = "0.12.4";
++  version = "1.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "aws-c-common";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-hKCIPZlLPyH7D3Derk2onyqTzWGUtCx+f2+EKtAKlwA=";
++    hash = "sha256-m3CZwGUDnI+DIrxMPGpjVszZ0UI2aSQ18afbscafW6o=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+@@ -38,6 +38,8 @@ stdenv.mkDerivation (finalAttrs: {
+         "promise_test_multiple_waiters"
+         # Flaky test https://github.com/NixOS/nixpkgs/issues/443233
+         "test_memory_usage_maxrss"
++        # Broken upstream test https://github.com/NixOS/nixpkgs/pull/565568#issuecomment-5802423215
++        "test_file_path_read_from_offset_direct_io"
+       ];
+     in
+     ''
