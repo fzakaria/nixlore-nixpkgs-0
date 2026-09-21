@@ -1,49 +1,76 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "Edoardo Signorini" <mail@edoars.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport 26.05] linuxPackages.evdi: 1.14.15 -> 1.15.1
-Date: Mon, 21 Sep 2026 18:07:32 +0000
-Message-ID: <565617@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.evdi: 1.14.15 -> 1.15.0
+Date: Mon, 21 Sep 2026 18:07:33 +0000
+Message-ID: <565617.patch.d3776acea69d@nixpkgs.nixlore.dev>
+In-Reply-To: <565617@nixpkgs.nixlore.dev>
+References: <565617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565617/commits/d3776acea69d3c72bab50162531295cef642979f
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manual backport of #555981 and #564888
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit aaaed3094022326cd2d8f4f7448d90a7bca69ac1)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565617
-base-commit: 1e692926b61281473b47837a6eefea805f62c352
+ pkgs/os-specific/linux/evdi/default.nix            | 14 +++++++-------
+ .../linux/evdi/fix-conftest-probes.patch           | 10 ++++++++++
+ 2 files changed, 17 insertions(+), 7 deletions(-)
+ create mode 100644 pkgs/os-specific/linux/evdi/fix-conftest-probes.patch
+
+diff --git a/pkgs/os-specific/linux/evdi/default.nix b/pkgs/os-specific/linux/evdi/default.nix
+index b6c5b6fdd2fb..38ea0890f98f 100644
+--- a/pkgs/os-specific/linux/evdi/default.nix
++++ b/pkgs/os-specific/linux/evdi/default.nix
+@@ -7,7 +7,6 @@
+   libdrm,
+   python3,
+ }:
+-
+ let
+   python3WithLibs = python3.withPackages (
+     ps: with ps; [
+@@ -17,19 +16,20 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "evdi";
+-  version = "1.14.15";
++  version = "1.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "DisplayLink";
+     repo = "evdi";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-tms+UNws+oBmwLvDFaDSIa/bUdSpK+CADodbsip3tRg=";
++    hash = "sha256-CXF7PvmrPjjNoWXbWxEkFE/Sw4bO6YqDplPwF/OxhB0=";
+   };
+ 
+-  prePatch = ''
+-    substituteInPlace module/Makefile \
+-      --replace-fail '/etc/os-release' '/dev/null'
+-  '';
++  patches = [
++    # Fix feature probes on kernels with allocation profiling enabled.
++    # Upstream: https://github.com/DisplayLink/evdi/pull/592
++    ./fix-conftest-probes.patch
++  ];
+ 
+   env.CFLAGS = toString [
+     "-Wno-error"
+diff --git a/pkgs/os-specific/linux/evdi/fix-conftest-probes.patch b/pkgs/os-specific/linux/evdi/fix-conftest-probes.patch
+new file mode 100644
+index 000000000000..8022eaf08181
+--- /dev/null
++++ b/pkgs/os-specific/linux/evdi/fix-conftest-probes.patch
+@@ -0,0 +1,10 @@
++--- a/module/conftest.sh
+++++ b/module/conftest.sh
++@@ -32,6 +32,7 @@
++ 	done
++ }
++ CFLAGS=$(requote "$@")
+++CFLAGS="$CFLAGS '-DKBUILD_MODNAME=\"conftest\"' '-DKBUILD_BASENAME=\"conftest\"'"
++ 
++ WORKDIR="$(mktemp -d)"
++ trap 'rm -rf "$WORKDIR"' EXIT
