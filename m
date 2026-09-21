@@ -1,33 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thunderbird-153-unwrapped: 153.2.0esr -> 153.3.1esr
-Date: Mon, 21 Sep 2026 06:34:49 +0000
-Message-ID: <565427.patch.a6836cd75356@nixpkgs.nixlore.dev>
-In-Reply-To: <565427@nixpkgs.nixlore.dev>
-References: <565427@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lx-music-desktop: 2.12.5 -> 2.12.6
+Date: Mon, 21 Sep 2026 06:35:27 +0000
+Message-ID: <565428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565427/commits/a6836cd753569627157d3ce02580b08d5281ac4b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565428
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/thunderbird/packages.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 8c2d5732e16f..5febcfeee1e3 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -99,8 +99,8 @@ rec {
-   thunderbird-153 = common {
-     applicationName = "Thunderbird ESR";
- 
--    version = "153.2.0esr";
--    sha512 = "a00f94a63cffcea4268838acd85ed325653fdcbc575fc020471240423fc78c560f1377d3898216e39cece32eb9a24d32dfbf1bfc9522876092621c861c629b7b";
-+    version = "153.3.1esr";
-+    sha512 = "791b4bd4d3e27d3ffe3bf832c54028f12322b11a2a37174d2ef33cb8b30186da546edec11600bb32fc4e737ed75872853984f3307e012c8885467fbe7ad70a54";
- 
-     updateScript = callPackage ./update.nix {
-       attrPath = "thunderbirdPackages.thunderbird-153";
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565428
+base-commit: 2b097e1a7464c633dfe37aa4b4cdd97b2fc9438a
