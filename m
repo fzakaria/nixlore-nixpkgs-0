@@ -1,29 +1,30 @@
-From: "indium114" <indium114@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: 160.4 -> 160.5
-Date: Mon, 21 Sep 2026 13:36:09 +0000
-Message-ID: <565542.c5761380801@nixpkgs.nixlore.dev>
-In-Reply-To: <565542@nixpkgs.nixlore.dev>
-References: <565542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: change electron used to 43
+Date: Mon, 21 Sep 2026 13:36:49 +0000
+Message-ID: <565551.c5761390317@nixpkgs.nixlore.dev>
+In-Reply-To: <565551@nixpkgs.nixlore.dev>
+References: <565551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565542#issuecomment-5761380801
-X-GitHub-Login: indium114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565551#issuecomment-5761390317
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@chvp wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: chvp is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: chvp is a maintainer of all touched packages on the release-26.05 branch.
 
-Command: `nixpkgs-review pr 565542`
-Commit: `89470fc0ec5e1e5cd0414e8fd3c7f5b864073b22`
-
----
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- mindustry
-- mindustry-server
-- mindustry-wayland
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
