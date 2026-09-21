@@ -1,27 +1,21 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-semver-checks: fix build
-Date: Mon, 21 Sep 2026 09:22:50 +0000
-Message-ID: <563137.c5758220629@nixpkgs.nixlore.dev>
-In-Reply-To: <563137@nixpkgs.nixlore.dev>
-References: <563137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/syslog-ng: init
+Date: Mon, 21 Sep 2026 11:01:06 +0000
+Message-ID: <563082.r5265832882@nixpkgs.nixlore.dev>
+In-Reply-To: <563082@nixpkgs.nixlore.dev>
+References: <563082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563137#issuecomment-5758220629
-X-GitHub-Login: FirelightFlagboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563082#pullrequestreview-5265832882
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Sincere apologies for not reviewing this for so long.
 
-Command: `nixpkgs-review pr 563137`
-Commit: `66bd94b2df914ee7b5640c3271d66d6e90f2ef5c`
+The test looks great!
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- cargo-semver-checks
+Reviewed-by: vifino <vifino@users.noreply.github.com>
