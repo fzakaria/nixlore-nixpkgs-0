@@ -1,36 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Florian Engel" <engelflorian@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] monetdb: 11.55.5 -> 11.55.7
-Date: Mon, 21 Sep 2026 15:52:48 +0000
-Message-ID: <565592.patch.bc5deacb0def@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] monetdb: Fix test
+Date: Mon, 21 Sep 2026 15:52:49 +0000
+Message-ID: <565592.patch.32786bc01a43@nixpkgs.nixlore.dev>
 In-Reply-To: <565592@nixpkgs.nixlore.dev>
 References: <565592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565592/commits/bc5deacb0deff4ba4c18c9ad755c14ee40986904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565592/commits/32786bc01a4348910c36b1613a021ee3596ec658
 X-GitHub-Login: StillerHarpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The database is already created by the service.
+Root is now not allowed to create a database.
 ---
- pkgs/by-name/mo/monetdb/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/tests/monetdb.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/pkgs/by-name/mo/monetdb/package.nix b/pkgs/by-name/mo/monetdb/package.nix
-index 69f84d2b5138..c0d29b940050 100644
---- a/pkgs/by-name/mo/monetdb/package.nix
-+++ b/pkgs/by-name/mo/monetdb/package.nix
-@@ -13,11 +13,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "monetdb";
--  version = "11.55.5";
-+  version = "11.55.7";
- 
-   src = fetchurl {
-     url = "https://dev.monetdb.org/downloads/sources/archive/MonetDB-${finalAttrs.version}.tar.bz2";
--    hash = "sha256-u/Jukp09g8i/zcUA0vFqmTMvX4XcNPs/gIRInvZSHj0=";
-+    hash = "sha256-UzBCkjtqGdUaTtWjH+Pn2ci8FWuh+I+aX+kwUFnKzf0=";
-   };
- 
-   nativeBuildInputs = [
+diff --git a/nixos/tests/monetdb.nix b/nixos/tests/monetdb.nix
+index 0ea2d2843635..29b1987616e8 100644
+--- a/nixos/tests/monetdb.nix
++++ b/nixos/tests/monetdb.nix
+@@ -62,8 +62,6 @@ in
+   testScript = ''
+     machine.start()
+     machine.wait_for_unit("monetdb")
+-    machine.succeed("monetdbd create mydbfarm")
+-    machine.succeed("monetdbd start mydbfarm")
+     machine.succeed("monetdb create voc")
+     machine.succeed("monetdb release voc")
+     machine.succeed("cp ${creds} ./.monetdb")
+@@ -74,6 +72,5 @@ in
+     machine.succeed("mclient -d voc ${vocData}/voc_dump.sql")
+     assert "8131" in machine.succeed("mclient -d voc -s \"SELECT count(*) FROM voyages\"")
+     assert "${onboardExpected}" in machine.succeed("mclient -d voc ${onboardPeople}")
+-
+   '';
+ }
