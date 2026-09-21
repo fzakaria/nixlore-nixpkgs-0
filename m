@@ -1,25 +1,15 @@
-From: "tejaslodayadd" <tejaslodayadd@users.noreply.github.com>
+From: "OmnipotentEntity" <OmnipotentEntity@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go-mockery{,_2}: use buildGo127Module
-Date: Mon, 21 Sep 2026 20:55:27 +0000
-Message-ID: <565040.rc4066342606@nixpkgs.nixlore.dev>
-In-Reply-To: <565040.patch.75040c69546d@nixpkgs.nixlore.dev>
-References: <565040@nixpkgs.nixlore.dev> <565040.patch.75040c69546d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.16.5 -> 1.18.2
+Date: Mon, 21 Sep 2026 21:10:20 +0000
+Message-ID: <564806.c5767564583@nixpkgs.nixlore.dev>
+In-Reply-To: <564806@nixpkgs.nixlore.dev>
+References: <564806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565040#discussion_r4066342606
-X-GitHub-Login: tejaslodayadd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564806#issuecomment-5767564583
+X-GitHub-Login: OmnipotentEntity
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/go-mockery_2/package.nix b/pkgs/by-name/go/go-mockery_2/package.nix
-> @@ -1,14 +1,18 @@
->  {
-> -  lib,
-> -  buildGoModule,
-> +  # mockery has historically required dependency (and sometimes source) changes
-> +  # to support new versions of go so always use the latest specific go version
-> +  # that mockery supports rather than buildGoLatestModule.
-> +  # This can be bumped when a mockery release details support for a new version of go.
-
-unnecessary verbose comments
+Thanks for the review.  I don't really have access to a Darwin system, so I don't really have a way of iterating efficiently on these packages.  Do you have a suggestion on the path forward @pbsds ?  Should I just disable these packages?
