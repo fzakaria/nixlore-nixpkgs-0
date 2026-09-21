@@ -1,17 +1,15 @@
-From: "azban" <azban@users.noreply.github.com>
+From: "attilaolah" <attilaolah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librice: 0.3.0 -> 0.4.3
-Date: Sun, 20 Sep 2026 15:49:29 +0000
-Message-ID: <507569.r5260979544@nixpkgs.nixlore.dev>
-In-Reply-To: <507569@nixpkgs.nixlore.dev>
-References: <507569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.types-lxml: 2026.01.01 -> 2026.02.16, add dependency
+Date: Mon, 21 Sep 2026 05:15:08 +0000
+Message-ID: <507572.c5755728343@nixpkgs.nixlore.dev>
+In-Reply-To: <507572@nixpkgs.nixlore.dev>
+References: <507572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507569#pullrequestreview-5260979544
-X-GitHub-Login: azban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507572#issuecomment-5755728343
+X-GitHub-Login: attilaolah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: azban <azban@users.noreply.github.com>
+PTAL, rebased to resolve the merge-conflict. I'd still like to get this one merged if possible, since it is a dependency for other changes I'd like to upstream.
