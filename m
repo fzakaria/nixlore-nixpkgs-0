@@ -1,22 +1,27 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libc: fix build
-Date: Mon, 21 Sep 2026 21:19:31 +0000
-Message-ID: <564733.rc4066516613@nixpkgs.nixlore.dev>
-In-Reply-To: <564733.rc4064384149@nixpkgs.nixlore.dev>
-References: <564733@nixpkgs.nixlore.dev> <564733.rc4064384149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: 3.3.1 -> 3.3.2
+Date: Mon, 21 Sep 2026 21:22:05 +0000
+Message-ID: <564891.rc4066533868@nixpkgs.nixlore.dev>
+In-Reply-To: <564891.patch.7fab5b517750@nixpkgs.nixlore.dev>
+References: <564891@nixpkgs.nixlore.dev> <564891.patch.7fab5b517750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564733#discussion_r4066516613
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564891#discussion_r4066533868
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/libc/default.nix b/pkgs/development/compilers/llvm/common/libc/default.nix
-> @@ -69,10 +78,11 @@ stdenv.mkDerivation (finalAttrs: {
->    prePatch = ''
->      cd ../${finalAttrs.pname}
->      chmod -R u+w ../
-> +    cd ..
+> diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
+> @@ -181,20 +182,39 @@ buildPythonPackage (
+> [...]
+> +          sed -i -E 's/"flit_core==[^"]+"/"flit_core"/' pyproject.toml
+> +          sed -i -E 's/"hatchling==[^"]+"/"hatchling"/' pyproject.toml
+> +          sed -i -E 's/"packaging==[^"]+"/"packaging"/' pyproject.toml
+> +          sed -i -E 's/"pathspec==[^"]+"/"pathspec"/' pyproject.toml
+> +          sed -i -E 's/"pluggy==[^"]+"/"pluggy"/' pyproject.toml
+> +          sed -i -E 's/"tomlkit==[^"]+"/"tomlkit"/' pyproject.toml
+> +          sed -i -E 's/"trove-classifiers==[^"]+"/"trove-classifiers"/' pyproject.toml
+> +        '';
 
-Yeah, I don't like this bit (and I don't understand the initial path change either) - the use of this patch in `compiler-rt` uses `relative = "compiler-rt"`, but here I'd need to use `../compiler-rt` and that doesn't seem to work. Maybe we can use a temporary symlink here instead (rm in `postPatch`), that would also allow for patches for different directories if needed. Also ugly, but in a different way :)
+does pythonRelaxDeps work?
