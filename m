@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-cli: 2.0.7 -> 2.0.8
-Date: Mon, 21 Sep 2026 12:36:06 +0000
-Message-ID: <565526.patch.28af8beab266@nixpkgs.nixlore.dev>
-In-Reply-To: <565526@nixpkgs.nixlore.dev>
-References: <565526@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zulip:_5.13.1_=E2=86=92_5.13.2?=
+Date: Mon, 21 Sep 2026 12:38:40 +0000
+Message-ID: <565488.c5760611180@nixpkgs.nixlore.dev>
+In-Reply-To: <565488@nixpkgs.nixlore.dev>
+References: <565488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565526/commits/28af8beab2663d22c8b34b5c44c89ff2f6b164e5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565488#issuecomment-5760611180
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/mongodb-cli/package.nix b/pkgs/by-name/mo/mongodb-cli/package.nix
-index 561f798fb06c..aa73ce5ca53b 100644
---- a/pkgs/by-name/mo/mongodb-cli/package.nix
-+++ b/pkgs/by-name/mo/mongodb-cli/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "mongodb-cli";
--  version = "2.0.7";
-+  version = "2.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "mongodb";
-     repo = "mongodb-cli";
-     tag = "mongocli/v${finalAttrs.version}";
--    hash = "sha256-vytc/e+e6JE5bwh5hny9C7LWenGctQLUso8GAXgk4j8=";
-+    hash = "sha256-pSxIOiow1G1CQ/lJnmtyVPQdukRDczkbjajblbymcVM=";
-   };
- 
--  vendorHash = "sha256-CswQV9uTnL58TzYaVzx6dc1aZDZQ5b2LWLE1bv+P/2c=";
-+  vendorHash = "sha256-F+WP6/QCQTb19b8LX1CnOJuPSJMmbY3HIgyPQfjVrKE=";
- 
-   subPackages = [ "cmd/mongocli" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565488`
+Commit: [`e9258a46a0298cb413e7eaa1f994ac664e8b05a1`](https://github.com/NixOS/nixpkgs/commit/e9258a46a0298cb413e7eaa1f994ac664e8b05a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e9258a46a0298cb413e7eaa1f994ac664e8b05a1..pull/565488/head))
+Merge: [`a7b0c637b0fa31822828b776e4b20aebdeedfb9f`](https://github.com/NixOS/nixpkgs/commit/a7b0c637b0fa31822828b776e4b20aebdeedfb9f)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/35600366138/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zulip
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zulip
