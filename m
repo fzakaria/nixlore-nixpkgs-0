@@ -1,19 +1,50 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openlist: fix GitAuthor email
-Date: Mon, 21 Sep 2026 12:00:15 +0000
-Message-ID: <565509.r5266335062@nixpkgs.nixlore.dev>
-In-Reply-To: <565509@nixpkgs.nixlore.dev>
-References: <565509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-fast-build: 2.0.2 -> 2.0.3
+Date: Mon, 21 Sep 2026 12:00:43 +0000
+Message-ID: <565507.c5760140501@nixpkgs.nixlore.dev>
+In-Reply-To: <565507@nixpkgs.nixlore.dev>
+References: <565507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565509#pullrequestreview-5266335062
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565507#issuecomment-5760140501
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Diff LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Command: `nixpkgs-review pr 565507`
+Commit: `c8f8c111151feb57dca80e08bb0b6847fa339b50`
+
+---
+### `x86_64-linux`
+
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.lix_2_94.nix-fast-build
+
+---
+### `aarch64-linux`
+
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.lix_2_94.nix-fast-build
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.latest.nix-fast-build (lixPackageSets.stable.nix-fast-build, lixPackageSets.lix_2_95.nix-fast-build)
+
+---
+### `aarch64-darwin`
+
+  ✅ 4 packages built:
+
+- nix-fast-build
+- lixPackageSets.stable.nix-fast-build (lixPackageSets.lix_2_95.nix-fast-build, lixPackageSets.latest.nix-fast-build)
+- lixPackageSets.git.nix-fast-build
+- lixPackageSets.lix_2_94.nix-fast-build
