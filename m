@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linyaps: 1.14.1 -> 1.14.2
-Date: Mon, 21 Sep 2026 22:08:36 +0000
-Message-ID: <565503.r5272313011@nixpkgs.nixlore.dev>
-In-Reply-To: <565503@nixpkgs.nixlore.dev>
-References: <565503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-fast-build: 2.0.2 -> 2.0.3
+Date: Mon, 21 Sep 2026 22:09:08 +0000
+Message-ID: <565507.r5272316861@nixpkgs.nixlore.dev>
+In-Reply-To: <565507@nixpkgs.nixlore.dev>
+References: <565507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565503#pullrequestreview-5272313011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565507#pullrequestreview-5272316861
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
