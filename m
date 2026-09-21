@@ -1,31 +1,45 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.django_5: skip flaky test
-Date: Mon, 21 Sep 2026 17:19:56 +0000
-Message-ID: <565609.patch.b3f4f11e7e41@nixpkgs.nixlore.dev>
-In-Reply-To: <565609@nixpkgs.nixlore.dev>
-References: <565609@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] haskellPackages.polysemy-plugin: apply patch to support doctest 0.25
+Date: Mon, 21 Sep 2026 17:20:12 +0000
+Message-ID: <565610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565609/commits/b3f4f11e7e411e0a7b34c9216360b3410f8e1f39
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565610
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test checks performance and easily fails under cpu pressure.
----
- pkgs/development/python-modules/django/5.nix | 1 +
- 1 file changed, 1 insertion(+)
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
 
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index d9ec648838c7..202233c29318 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -59,6 +59,7 @@ buildPythonPackage rec {
-     ./5.2/pythonpath.patch
-     # disable test that expects timezone issues
-     ./5.2/disable-failing-test.patch
-+    ./6.x/skip-flaky-tests.patch
-   ]
-   ++ lib.optionals withGdal [
-     (replaceVars ./5.2/gdal.patch {
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565610
+base-commit: 8ac889673dc5e2ee4094e662ad1611dd4d46f006
