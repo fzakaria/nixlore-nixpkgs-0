@@ -1,46 +1,48 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "thelolcoder2007" <thelolcoder2007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beads: fix build
-Date: Mon, 21 Sep 2026 13:03:50 +0000
-Message-ID: <565480.c5760931620@nixpkgs.nixlore.dev>
-In-Reply-To: <565480@nixpkgs.nixlore.dev>
-References: <565480@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.fff-nvim: 0.10.3 -> 0.10.4
+Date: Mon, 21 Sep 2026 13:07:52 +0000
+Message-ID: <565544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565480#issuecomment-5760931620
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565544
+X-GitHub-Login: thelolcoder2007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Fixes #565466
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Command: `nixpkgs-review pr 565480`
-Commit: [`5bd8a2e6975f9a0e57320d84e7e5c1c2f15d1ca8`](https://github.com/NixOS/nixpkgs/commit/5bd8a2e6975f9a0e57320d84e7e5c1c2f15d1ca8) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5bd8a2e6975f9a0e57320d84e7e5c1c2f15d1ca8..pull/565480/head))
-Merge: [`d42331ea0b9b298747a554ff0c1665e0e3fa68d9`](https://github.com/NixOS/nixpkgs/commit/d42331ea0b9b298747a554ff0c1665e0e3fa68d9)
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Triggered by @imcvampire (9426721)
-Logs: https://github.com/imcvampire/nixpkgs-review-gha/actions/runs/35601549409/attempts/1
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- beads
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- beads
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- beads
+GitHub: https://github.com/NixOS/nixpkgs/pull/565544
+base-commit: 217f44fa7f59d07075feb36cf7709fd07d88376b
