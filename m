@@ -1,24 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Anthony Wang" <a@unnamed.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-26.05] podman: 5.8.6 -> 5.8.7
-Date: Mon, 21 Sep 2026 22:43:15 +0000
-Message-ID: <565668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] podman: 5.8.6 -> 5.8.7
+Date: Mon, 21 Sep 2026 22:43:16 +0000
+Message-ID: <565668.patch.b07ea88d19f6@nixpkgs.nixlore.dev>
+In-Reply-To: <565668@nixpkgs.nixlore.dev>
+References: <565668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565668/commits/b07ea88d19f6956d3a31207c4e76aefcede2f56b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-26.05`, triggered by a label in #565564.
+Fixes CVE-2025-11395/GHSA-3gcv-x57j-xqxv
 
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit ff1ca372cd2408f946a54151a43d85487e712de3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565668
-base-commit: d2eb0e475c7b28786f2026d3b9a058be9c534b1a
+ pkgs/by-name/po/podman/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
+index daaf786b9e0c..33df438449d5 100644
+--- a/pkgs/by-name/po/podman/package.nix
++++ b/pkgs/by-name/po/podman/package.nix
+@@ -42,13 +42,13 @@
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "podman";
+-  version = "5.8.6";
++  version = "5.8.7";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "podman";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-a0m6y4Cwm395qYsDO0CFInUkm1AbGHCfBg3/RNMEoQs=";
++    hash = "sha256-E13EjBqCK/ABVxWJSZKn6vqpYXjTqqoBR5N7YnOqURI=";
+   };
+ 
+   patches = [
