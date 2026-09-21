@@ -1,45 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] nsncd: 1.5.2 -> 1.5.3
-Date: Mon, 21 Sep 2026 21:07:09 +0000
-Message-ID: <565653.patch.959885609024@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] [Backport staging-nixos-26.05] nsncd: 1.5.2 -> 1.5.3 (#564545)
+Date: Mon, 21 Sep 2026 21:07:10 +0000
+Message-ID: <565653.patch.40183b8940da@nixpkgs.nixlore.dev>
 In-Reply-To: <565653@nixpkgs.nixlore.dev>
 References: <565653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565653/commits/959885609024cc3b3511d74d0bf63bd05b013ab9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565653/commits/40183b8940da138e791ea0c36f8531a6ec573d3a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c3f5869af0ac24cf93821b80ce2ef7cde017d60b)
----
- pkgs/by-name/ns/nsncd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ns/nsncd/package.nix b/pkgs/by-name/ns/nsncd/package.nix
-index 76a044ea6c39..69ec6084f378 100644
---- a/pkgs/by-name/ns/nsncd/package.nix
-+++ b/pkgs/by-name/ns/nsncd/package.nix
-@@ -8,7 +8,7 @@
- }:
- 
- let
--  version = "1.5.2";
-+  version = "1.5.3";
- in
- 
- rustPlatform.buildRustPackage {
-@@ -19,10 +19,10 @@ rustPlatform.buildRustPackage {
-     owner = "twosigma";
-     repo = "nsncd";
-     tag = "v${version}";
--    hash = "sha256-HNg2pf6dUQW95B8x/xWa53+GZVWzpTMRVeqWT3dp/M8=";
-+    hash = "sha256-CyZlvyD8PDPxnIGoQrOvx++GLNBatqfM9c+Ekt0PXHs=";
-   };
- 
--  cargoHash = "sha256-kjxRhrgKPLCKWc3/gOvdcmQX7IdxFLuwcV7DRZIte78=";
-+  cargoHash = "sha256-MC/WMnBrUr16tOhtP9ueHNLb2cLT8o3A6kwWOWLvFPk=";
- 
-   checkFlags = [
-     # Relies on the test environment to be able to resolve "localhost"
+[nixlore: commit 40183b8940da138e791ea0c36f8531a6ec573d3a is a merge and has no patch of its own.]
