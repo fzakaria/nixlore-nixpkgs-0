@@ -1,17 +1,15 @@
-From: "rtfeldman" <rtfeldman@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roc: alpha4 -> nightly-2026-11-09-9e85de7
-Date: Mon, 21 Sep 2026 14:27:21 +0000
-Message-ID: <564994.r5267804475@nixpkgs.nixlore.dev>
-In-Reply-To: <564994@nixpkgs.nixlore.dev>
-References: <564994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalign: fix license
+Date: Mon, 21 Sep 2026 14:27:35 +0000
+Message-ID: <564596.merged.1790000855@nixpkgs.nixlore.dev>
+In-Reply-To: <564596@nixpkgs.nixlore.dev>
+References: <564596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564994#pullrequestreview-5267804475
-X-GitHub-Login: rtfeldman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564596
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: rtfeldman <rtfeldman@users.noreply.github.com>
+Merged into master as 5319d02065d72a2ae15006eb840fc39c83a8b468.
