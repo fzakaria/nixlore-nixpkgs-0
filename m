@@ -1,47 +1,38 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Interval4115
-Date: Mon, 21 Sep 2026 07:53:32 +0000
-Message-ID: <565448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rocqPackages.interval: 4.11.3 -> 4.11.5
+Date: Mon, 21 Sep 2026 07:53:33 +0000
+Message-ID: <565448.patch.78d7054cdfd0@nixpkgs.nixlore.dev>
+In-Reply-To: <565448@nixpkgs.nixlore.dev>
+References: <565448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565448/commits/78d7054cdfd064353281e943cd2b9171d9d535e6
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565448
-base-commit: f23d585969761af24aec16c97996c2b699038540
+ pkgs/development/rocq-modules/interval/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/rocq-modules/interval/default.nix b/pkgs/development/rocq-modules/interval/default.nix
+index c1e92f97e17f..701d7199a8bd 100644
+--- a/pkgs/development/rocq-modules/interval/default.nix
++++ b/pkgs/development/rocq-modules/interval/default.nix
+@@ -23,6 +23,7 @@ mkCoqDerivation rec {
+     in
+     with lib.versions;
+     lib.switch coq.coq-version [
++      (case (range "8.13" "9.3") "4.11.5")
+       (case (range "8.13" "9.1") "4.11.3")
+       (case (range "8.13" "9.0") "4.11.2")
+       (case (range "8.13" "8.20") "4.11.1")
+@@ -35,6 +36,7 @@ mkCoqDerivation rec {
+       (case (range "8.7" "8.11") "3.4.2")
+       (case (range "8.5" "8.6") "3.3.0")
+     ] null;
++  release."4.11.5".hash = "sha256-TSSNS/0asrC3O2rMwhaF81m7BkJ1ouJ1uQeP4f5N1v8=";
+   release."4.11.3".hash = "sha256-Cwovc3ln7ZEEDgMEh+pSUYqD/rtwFk4ED2hTRdy9YRg";
+   release."4.11.2".hash = "sha256-ouhjHtlxcqt06+Pt+UZAzwp83bVYPh3N+8jnsVvapSU=";
+   release."4.11.1".hash = "sha256-QWZvU468rOhK796xCCEawW6rhCRTPnE0iLll9ynKflo=";
