@@ -1,49 +1,45 @@
-From: "Deric-W" <Deric-W@users.noreply.github.com>
+From: "Eric Wolf" <robo-eric@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/borgmatic: improve checks
-Date: Mon, 21 Sep 2026 02:29:02 +0000
-Message-ID: <565397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/borgmatic: improve checks
+Date: Mon, 21 Sep 2026 02:29:03 +0000
+Message-ID: <565397.patch.fcbee82b5bde@nixpkgs.nixlore.dev>
+In-Reply-To: <565397@nixpkgs.nixlore.dev>
+References: <565397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565397/commits/fcbee82b5bdeffdfc0b88feba3121d5afa44811e
 X-GitHub-Login: Deric-W
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replaces `pkgs.runCommandCC` with `pkgs.runCommand` to minimize dependencies when checking configuration files, since borgmatic does not require a C compiler for checking.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+- use `pkgs.runCommand` instead of `pkgs.runCommandCC` to minimize dependencies
+- pass borgmatic executable via `nativeBuildInputs` to allow for cross-compiling
+- pass config file to validate as an input to `runCommand`
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565397
-base-commit: f1866235f965ddc8a84c7871e35e5cfb5bed2878
+ nixos/modules/services/backup/borgmatic.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
+index d2d2bcbd7f84..d23ecc2cbdde 100644
+--- a/nixos/modules/services/backup/borgmatic.nix
++++ b/nixos/modules/services/backup/borgmatic.nix
+@@ -174,10 +174,15 @@ in
+         ) cfg.configurations;
+       borgmaticCheck =
+         name: f:
+-        pkgs.runCommandCC "${name} validation" { } ''
+-          ${pkgs.borgmatic}/bin/borgmatic -c ${f.source} config validate
+-          touch $out
+-        '';
++        pkgs.runCommand "${name} validation"
++          {
++            configFile = f.source;
++            nativeBuildInputs = [ pkgs.borgmatic ];
++          }
++          ''
++            borgmatic -c "$configFile" config validate > /dev/null
++            touch "$out"
++          '';
+     in
+     lib.mkIf cfg.enable {
+ 
