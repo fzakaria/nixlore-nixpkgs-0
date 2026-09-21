@@ -1,15 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsCross.aarch64-multiplatform.tcl-9_0: fix build
-Date: Mon, 21 Sep 2026 12:59:33 +0000
-Message-ID: <563717.merged.1789995573@nixpkgs.nixlore.dev>
-In-Reply-To: <563717@nixpkgs.nixlore.dev>
-References: <563717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl: move configure patching to tcl-8_6, make unconditional
+Date: Mon, 21 Sep 2026 13:38:11 +0000
+Message-ID: <563639.c5761408993@nixpkgs.nixlore.dev>
+In-Reply-To: <563639@nixpkgs.nixlore.dev>
+References: <563639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563717
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563639#issuecomment-5761408993
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5da5327da6f803864698265f5670b44ba4c87ce.
+Done in #563717
