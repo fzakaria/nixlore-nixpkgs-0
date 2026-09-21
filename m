@@ -1,39 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.libusb1: 3.3.1 -> 3.4.0
-Date: Mon, 21 Sep 2026 16:19:42 +0000
-Message-ID: <565601.patch.85dcfcc36f2e@nixpkgs.nixlore.dev>
-In-Reply-To: <565601@nixpkgs.nixlore.dev>
-References: <565601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] akku: 1.1.0-unstable-2026-09-06 -> 1.1.0-unstable-2026-09-13
+Date: Mon, 21 Sep 2026 16:20:15 +0000
+Message-ID: <565600.r5269086901@nixpkgs.nixlore.dev>
+In-Reply-To: <565600@nixpkgs.nixlore.dev>
+References: <565600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565601/commits/85dcfcc36f2e76ad04252b9724a2377cb8712e69
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565600#pullrequestreview-5269086901
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libusb1/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/libusb1/default.nix b/pkgs/development/python-modules/libusb1/default.nix
-index b655e14fd77a..ee82c5614d8d 100644
---- a/pkgs/development/python-modules/libusb1/default.nix
-+++ b/pkgs/development/python-modules/libusb1/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "libusb1";
--  version = "3.3.1";
-+  version = "3.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "vpelletier";
-     repo = "python-libusb1";
-     tag = version;
--    hash = "sha256-nytxew6KogpEpSnRtmY0UNH+07x0k0XLZ/MRC9NSpDg=";
-+    hash = "sha256-w+Q00GWNobqQlvqryZlJl7SZPEMYgMtbuKpUSLneqNw=";
-   };
- 
-   patches = [
+Reviewed-by: nagy <nagy@users.noreply.github.com>
