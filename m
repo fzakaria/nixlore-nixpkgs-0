@@ -1,16 +1,30 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] swift: 5.10.1 -> 6.2.4
-Date: Sun, 20 Sep 2026 19:52:57 +0000
-Message-ID: <557896.c5752249665@nixpkgs.nixlore.dev>
-In-Reply-To: <557896@nixpkgs.nixlore.dev>
-References: <557896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asgi-correlation-id: init at 5.0.1
+Date: Mon, 21 Sep 2026 20:29:42 +0000
+Message-ID: <558043.rc4066153893@nixpkgs.nixlore.dev>
+In-Reply-To: <558043.patch.e1497e7a3ada@nixpkgs.nixlore.dev>
+References: <558043@nixpkgs.nixlore.dev> <558043.patch.e1497e7a3ada@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557896#issuecomment-5752249665
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558043#discussion_r4066153893
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`lib.warnOnInstantiate` does not work on non-derivation attributes, causes eval failures on `staging`. Proposed a possible fix as:
-- https://github.com/NixOS/nixpkgs/pull/565323
+> diff --git a/pkgs/development/python-modules/asgi-correlation-id/default.nix b/pkgs/development/python-modules/asgi-correlation-id/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  buildPythonPackage,
+> +  uv-build,
+> +  starlette,
+> +}:
+> +buildPythonPackage (finalAttrs: {
+> +  pname = "asgi-correlation-id";
+> +  version = "5.0.1";
+> +  pyproject = true;
+
+```suggestion
+  pyproject = true;
+  __structuredAttrs = true;
+```
