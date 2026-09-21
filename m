@@ -1,51 +1,69 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "Ryan Hendrickson" <ryan.hendrickson@alum.mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci/github-script/bot: label PRs for unmaintained packages
-Date: Mon, 21 Sep 2026 01:48:15 +0000
-Message-ID: <565394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci/github-script/bot: label PRs for unmaintained packages
+Date: Mon, 21 Sep 2026 01:48:16 +0000
+Message-ID: <565394.patch.db2eedfcba59@nixpkgs.nixlore.dev>
+In-Reply-To: <565394@nixpkgs.nixlore.dev>
+References: <565394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565394/commits/db2eedfcba5911e3f98edc26157c979f3c04fbad
 X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When a PR touches a maintainer's domain, the bot is sure to send up the signal and bring them running, hopefully ushering the PR to a swift(...ish) conclusion. But not every PR is fortunate enough to have relevant maintainers on the books. Sometimes, the cavalry isn't coming, and the PR is left to wander the land unguided and unreviewed.
-
-Here is a beacon for those who would otherwise be lost, and for those who would rescue them.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565394
-base-commit: 9ab50b6fe32a51e80850fef368cbe93bc057260e
+ ci/github-script/bot.js | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
+
+diff --git a/ci/github-script/bot.js b/ci/github-script/bot.js
+index e262a7082cc5..efb5f4935aa8 100644
+--- a/ci/github-script/bot.js
++++ b/ci/github-script/bot.js
+@@ -465,9 +465,10 @@ export default async ({ github, context, core, dry }) => {
+         let owners = []
+         try {
+           // TODO: Create owner map similar to maintainer map.
+-          owners = (await readFile(`${pull_number}/owners.txt`, 'utf-8')).split(
+-            '\n',
+-          )
++          owners =
++            (await readFile(`${pull_number}/owners.txt`, 'utf-8')).match(
++              /[^\n]+/g,
++            ) || []
+         } catch (e) {
+           // Older artifacts don't have the owners.txt, yet.
+           if (e.code !== 'ENOENT') throw e
+@@ -483,6 +484,18 @@ export default async ({ github, context, core, dry }) => {
+           if (e.code !== 'ENOENT') throw e
+         }
+ 
++        // TODO: Use maintainer map instead of the artifact.
++        const user_maintainers = Object.keys(
++          JSON.parse(
++            await readFile(`${pull_number}/maintainers.json`, 'utf-8'),
++          ),
++        ).map((id) => parseInt(id))
++
++        prLabels['7.unmaintained'] =
++          user_maintainers.length === 0 &&
++          team_maintainers.length === 0 &&
++          owners.length === 0
++
+         // We set this label earlier already, but the current PR state can be very different
+         // after handleReviewers has requested reviews, so update it in this case to prevent
+         // this label from flip-flopping.
+@@ -494,12 +507,7 @@ export default async ({ github, context, core, dry }) => {
+           dry,
+           pull_request,
+           reviews,
+-          // TODO: Use maintainer map instead of the artifact.
+-          user_maintainers: Object.keys(
+-            JSON.parse(
+-              await readFile(`${pull_number}/maintainers.json`, 'utf-8'),
+-            ),
+-          ).map((id) => parseInt(id)),
++          user_maintainers,
+           team_maintainers,
+           owners,
+           getUser,
