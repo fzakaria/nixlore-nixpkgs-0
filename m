@@ -1,49 +1,56 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-webui: 0.11.3 -> 0.11.4
-Date: Mon, 21 Sep 2026 22:06:27 +0000
-Message-ID: <565660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-webui: 0.11.3 -> 0.11.4
+Date: Mon, 21 Sep 2026 22:06:28 +0000
+Message-ID: <565660.patch.2e6a70862005@nixpkgs.nixlore.dev>
+In-Reply-To: <565660@nixpkgs.nixlore.dev>
+References: <565660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565660/commits/2e6a70862005ee4108f3e6e68373c5ea0e373988
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 changelog: https://github.com/open-webui/open-webui/releases/tag/v0.11.4
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565660
-base-commit: ae2c8404ae614776df5a490c54f7f381b3b12c7a
+ pkgs/by-name/op/open-webui/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index edc50db55c8e..dcd3092c9027 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -8,13 +8,13 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.11.3";
++  version = "0.11.4";
+ 
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     tag = "v${version}";
+-    hash = "sha256-bnbH2oHDV2ntjOS+4SkICvuRgQi9UQrewJgmi3WFmRE=";
++    hash = "sha256-Z7pc1o6AK9XySZLYF8YNSnHyrp85nh8ZmiCw4FWCwW8=";
+   };
+ 
+   # we need datasets_3 for SpeechT5 embeddings
+@@ -35,7 +35,7 @@ let
+       url = "https://github.com/pyodide/pyodide/releases/download/${pyodideVersion}/pyodide-${pyodideVersion}.tar.bz2";
+     };
+ 
+-    npmDepsHash = "sha256-QzS+m8bt/4j3uVI9ox4gHkgX2X4Kpj84+jHcr+WqKh8=";
++    npmDepsHash = "sha256-hdgWZAJstRqYtzNuCTeiRIi+rjRsogulSfWXr8EP2UI=";
+ 
+     npmFlags = [ "--force" ];
+ 
+@@ -122,6 +122,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+       google-auth-oauthlib
+       google-cloud-storage
+       google-genai
++      google-re2
+       googleapis-common-protos
+       hiredis
+       httpx
