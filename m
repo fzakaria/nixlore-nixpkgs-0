@@ -1,112 +1,54 @@
-From: "leiserfg" <leiserfg@gmail.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kitty: 0.48.2->0.49.0
-Date: Mon, 21 Sep 2026 07:33:49 +0000
-Message-ID: <565440.patch.ade74860ebdd@nixpkgs.nixlore.dev>
-In-Reply-To: <565440@nixpkgs.nixlore.dev>
-References: <565440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/gaming: init
+Date: Mon, 21 Sep 2026 07:34:21 +0000
+Message-ID: <565441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565440/commits/ade74860ebdd31d4ede320aeeed168c774172cfa
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565441
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ki/kitty/libxkbcommon-runtime-path.patch     | 16 ++++++++--------
- pkgs/by-name/ki/kitty/package.nix                | 10 +++++++---
- 2 files changed, 15 insertions(+), 11 deletions(-)
+The overall gaming ecosystem in Nixpkgs can be quite neglected. Games usually have very specific quirks required to build, install, and keep them functioning on NixOS and Nix-Darwin, which means they often become unmaintained. Addressing this is the main motivation for creating the Gaming team.
 
-diff --git a/pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch b/pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch
-index aa7c5cedaeb1..f949ef87fa25 100644
---- a/pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch
-+++ b/pkgs/by-name/ki/kitty/libxkbcommon-runtime-path.patch
-@@ -1,23 +1,23 @@
--diff --git a/kitty/key_names.py b/kitty/key_names.py
--index 1c4ce3487..00d767d45 100644
----- a/kitty/key_names.py
--+++ b/kitty/key_names.py
--@@ -59,17 +59,7 @@ if is_macos:
-- else:
-+diff --git i/kitty/key_names.py w/kitty/key_names.py
-+index d496339..2a1d9bc 100644
-+--- i/kitty/key_names.py
-++++ w/kitty/key_names.py
-+@@ -67,17 +67,7 @@ def get_key_name_lookup() -> LookupFunc:
-      def load_libxkb_lookup() -> LookupFunc:
-          import ctypes
-+ 
- -        for suffix in ('.0', ''):
- -            with suppress(Exception):
- -                lib = ctypes.CDLL(f'libxkbcommon.so{suffix}')
- -                break
- -        else:
- -            from ctypes.util import find_library
-+-
- -            lname = find_library('xkbcommon')
- -            if lname is None:
- -                raise RuntimeError('Failed to find libxkbcommon')
- -            lib = ctypes.CDLL(lname)
---
- +        lib = ctypes.CDLL('@libxkbcommon@')
-+ 
-          f = lib.xkb_keysym_from_name
-          f.argtypes = [ctypes.c_char_p, ctypes.c_int]
--         f.restype = ctypes.c_int
-diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
-index 74978c0f6060..bbcf968e2eaf 100644
---- a/pkgs/by-name/ki/kitty/package.nix
-+++ b/pkgs/by-name/ki/kitty/package.nix
-@@ -46,26 +46,27 @@
-   makeBinaryWrapper,
-   darwin,
-   cairo,
-+  shader-slang,
- }:
- 
- with python3Packages;
- buildPythonApplication rec {
-   pname = "kitty";
--  version = "0.48.2";
-+  version = "0.49.0";
-   pyproject = false;
- 
-   src = fetchFromGitHub {
-     owner = "kovidgoyal";
-     repo = "kitty";
-     tag = "v${version}";
--    hash = "sha256-qNgVPpvMm8Y/nbBjVvWVuZ954ZXIuWmXhldP3w8MBhU=";
-+    hash = "sha256-C1roiJ+mAm8rEoG5VAQABYUq2FSFVuusNQ0PtLP0tPI=";
-   };
- 
-   goModules =
-     (buildGo126Module {
-       pname = "kitty-go-modules";
-       inherit src version;
--      vendorHash = "sha256-BZudfNfREwNrgalaimC5Lp+UIdFS+jHFLl9mEXcHYMI=";
-+      vendorHash = "sha256-G+eaFOFMIIu2Qo5Mgr3ejwoYrYmNv3EIdEEraDPIdeY=";
-     }).goModules;
- 
-   buildInputs = [
-@@ -108,11 +109,13 @@ buildPythonApplication rec {
-     sphinx
-     furo
-     sphinx-copybutton
-+    sphinx-design
-     sphinxext-opengraph
-     sphinx-inline-tabs
-     go_1_26
-     fontconfig
-     makeBinaryWrapper
-+    shader-slang
-   ]
-   ++ lib.optionals stdenv.hostPlatform.isDarwin [
-     imagemagick
-@@ -294,6 +297,7 @@ buildPythonApplication rec {
-       lib.makeBinPath [
-         imagemagick
-         ncurses.dev
-+        shader-slang
-       ]
-     }"
- 
+Having a dedicated Gaming team also boosts the motivation to package games in Nixpkgs. The team can be pinged for PR reviews, which is incredibly helpful since new game packages are often time-consuming or too niche to catch a general reviewer's attention. As a team, we're simply a group of individuals who genuinely love packaging games in Nixpkgs.
+
+For now, we are initiating the team with @ethancedwards8, @keenanweaver, @l0b0 and me, but anyone interested in maintaining games and related software in Nixpkgs is absolutely welcome to join!
+
+Marking this as a draft for now since the GitHub team is still pending approval and sync, CI will complain until finished. :)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565441
+base-commit: a7dd49464af2178e040f2f2b20e681ddc7ddd043
