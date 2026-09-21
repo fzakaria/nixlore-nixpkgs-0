@@ -1,15 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "shunueda" <shunueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceedling: move to by-name
-Date: Mon, 21 Sep 2026 02:13:01 +0000
-Message-ID: <565237.merged.1789956781@nixpkgs.nixlore.dev>
-In-Reply-To: <565237@nixpkgs.nixlore.dev>
-References: <565237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.38.1 -> 1.40.2
+Date: Mon, 21 Sep 2026 02:21:46 +0000
+Message-ID: <565375.c5754576628@nixpkgs.nixlore.dev>
+In-Reply-To: <565375@nixpkgs.nixlore.dev>
+References: <565375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565237
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565375#issuecomment-5754576628
+X-GitHub-Login: shunueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efbbbc3dcf37021f9c2dde3c471474a79cc1b688.
+@NixOS/nixpkgs-merge-bot merge
