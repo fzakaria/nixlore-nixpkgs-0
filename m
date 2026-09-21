@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.dask-glm: fixes
-Date: Mon, 21 Sep 2026 20:23:43 +0000
-Message-ID: <565343.rc4066101486@nixpkgs.nixlore.dev>
-In-Reply-To: <565343.patch.0b326d2f44a7@nixpkgs.nixlore.dev>
-References: <565343@nixpkgs.nixlore.dev> <565343.patch.0b326d2f44a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/gaming: init
+Date: Mon, 21 Sep 2026 20:39:35 +0000
+Message-ID: <565441.c5767196199@nixpkgs.nixlore.dev>
+In-Reply-To: <565441@nixpkgs.nixlore.dev>
+References: <565441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#discussion_r4066101486
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565441#issuecomment-5767196199
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
-> @@ -17,29 +23,39 @@
-> [...]
-> +  build-system = [
-> +    setuptools_80
-> +    setuptools-scm
-> +  ];
->  
-> -  build-system = [ setuptools-scm ];
-> +  nativeBuildInputs = [
-> +    writableTmpDirAsHomeHook
-
-What exactly is happening when this is missing?
+Hey, if there's space for another member, I would like to join the team :)
