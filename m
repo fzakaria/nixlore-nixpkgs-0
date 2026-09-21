@@ -1,50 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.oelint-data: 1.5.19 -> 1.5.21
-Date: Mon, 21 Sep 2026 11:11:05 +0000
-Message-ID: <565359.c5759538485@nixpkgs.nixlore.dev>
-In-Reply-To: <565359@nixpkgs.nixlore.dev>
-References: <565359@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] tmate: Mark vulnerable
+Date: Mon, 21 Sep 2026 11:11:15 +0000
+Message-ID: <565502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565359#issuecomment-5759538485
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565502
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-26.05`, triggered by a label in #554871.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 565359`
-Commit: `8caf393f513edf797cee8ac62d5e55f5251d0295`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 4 packages built:
-
-- python313Packages.oelint-data
-- python314Packages.oelint-data
-- oelint-adv
-- bitbake-language-server
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 4 packages built:
-
-- python314Packages.oelint-data
-- oelint-adv
-- bitbake-language-server
-- python313Packages.oelint-data
-
----
-### `aarch64-darwin`
-
-  ✅ 4 packages built:
-
-- python314Packages.oelint-data
-- oelint-adv
-- bitbake-language-server
-- python313Packages.oelint-data
+GitHub: https://github.com/NixOS/nixpkgs/pull/565502
+base-commit: cdee87c5a12d36967a494184e5078fdfd8d2bcd3
