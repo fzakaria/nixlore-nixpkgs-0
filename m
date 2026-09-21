@@ -1,105 +1,94 @@
 From: "Marcos Kanagawa" <marcos@kanagawa.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.raygeo: init at 1.53.0
-Date: Mon, 21 Sep 2026 11:47:59 +0000
-Message-ID: <565514.patch.54b54d76fdfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.ruida-pa: init at 0.20.4
+Date: Mon, 21 Sep 2026 11:48:00 +0000
+Message-ID: <565514.patch.f26a45e42ad8@nixpkgs.nixlore.dev>
 In-Reply-To: <565514@nixpkgs.nixlore.dev>
 References: <565514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565514/commits/54b54d76fdfcc39292eab1f3394b20af70a59ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565514/commits/f26a45e42ad82364ed346ff8993a17d21b859d39
 X-GitHub-Login: KanagawaMarcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2D/3D geometry library implemented in Rust via PyO3. Needed by rayforge,
-which is added in this same pull request.
+Analyzer for the binary Ruida CNC controller protocol. Needed by
+rayforge, which is added in this same pull request.
 
-https://github.com/barebaric/raygeo
+The distribution is named ruida-pa but installs the ruidadriver package,
+hence the pythonImportsCheck.
+
+https://github.com/StevenIsaacs/ruida-pa
 
 Assisted-by: Claude Code (claude-opus-5)
 ---
- .../python-modules/raygeo/default.nix         | 60 +++++++++++++++++++
+ .../python-modules/ruida-pa/default.nix       | 46 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/raygeo/default.nix
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/ruida-pa/default.nix
 
-diff --git a/pkgs/development/python-modules/raygeo/default.nix b/pkgs/development/python-modules/raygeo/default.nix
+diff --git a/pkgs/development/python-modules/ruida-pa/default.nix b/pkgs/development/python-modules/ruida-pa/default.nix
 new file mode 100644
-index 000000000000..0a3922e2374a
+index 000000000000..0fd86c48bf3c
 --- /dev/null
-+++ b/pkgs/development/python-modules/raygeo/default.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/development/python-modules/ruida-pa/default.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  cargo,
-+  rustc,
-+  rustPlatform,
-+  msgpack,
-+  numpy,
-+  dejavu_fonts,
-+  makeFontsConf,
-+  pycairo,
-+  pytestCheckHook,
++  setuptools,
++  bokeh,
++  pyserial,
++  rpyc,
++  textual,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "raygeo";
-+  version = "1.53.0";
++  pname = "ruida-pa";
++  version = "0.20.4";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-J+K+dj+72RLkV2DQgbGMQanf23HdQnHfBYkTRnC9F5w=";
++    pname = "ruida_pa";
++    inherit version;
++    hash = "sha256-qvIdg0qkOmIn0ydapleONZHazueO6jzcB+PpsuiW02w=";
 +  };
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-svCZ63IdEbb7wIXPX9n2zsXyG88d49/LIzSjv4LbEgE=";
-+  };
++  build-system = [ setuptools ];
 +
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    cargo
-+    rustc
-+  ];
++  # Upstream wants bokeh >= 3.9; nixpkgs is on 3.8.x and rayforge does not use
++  # the bokeh-backed visualisation.
++  pythonRelaxDeps = [ "bokeh" ];
 +
 +  dependencies = [
-+    msgpack
-+    numpy
++    bokeh
++    pyserial
++    rpyc
++    textual
 +  ];
 +
-+  nativeCheckInputs = [
-+    pycairo
-+    pytestCheckHook
-+  ];
-+
-+  # The text-to-geometry tests render with the DejaVu Sans family and the
-+  # layout tests derive their assertions from real glyph metrics.
-+  env.FONTCONFIG_FILE = makeFontsConf { fontDirectories = [ dejavu_fonts ]; };
-+
-+  pythonImportsCheck = [ "raygeo" ];
++  # The distribution is named ruida-pa but installs the ruidadriver package.
++  pythonImportsCheck = [ "ruidadriver" ];
 +
 +  meta = {
-+    description = "High-performance 2D/3D geometry library backed by Rust";
-+    homepage = "https://github.com/barebaric/raygeo";
++    description = "Analyzer for the binary Ruida CNC controller protocol";
++    homepage = "https://github.com/StevenIsaacs/ruida-pa";
 +    license = lib.licenses.mit;
++    mainProgram = "rpa";
 +    maintainers = with lib.maintainers; [ kanagawamarcos ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6357c637b6e4..89af138c6e56 100644
+index 89af138c6e56..70c8f6dd3336 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17815,6 +17815,8 @@ self: super: with self; {
+@@ -18427,6 +18427,8 @@ self: super: with self; {
  
-   ray = callPackage ../development/python-modules/ray { };
+   ruff-format = callPackage ../development/python-modules/ruff-format { };
  
-+  raygeo = callPackage ../development/python-modules/raygeo { };
++  ruida-pa = callPackage ../development/python-modules/ruida-pa { };
 +
-   raylib = callPackage ../development/python-modules/raylib { inherit (pkgs) raylib; };
+   rules = callPackage ../development/python-modules/rules { };
  
-   razdel = callPackage ../development/python-modules/razdel { };
+   rumps = callPackage ../development/python-modules/rumps { };
