@@ -1,77 +1,88 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/44] scid-vs-pc: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:47 +0000
-Message-ID: <565437.patch.7e258ac04d0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/44] tome2: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:48 +0000
+Message-ID: <565437.patch.857969f4f39e@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/7e258ac04d0d49ee5d8edb6f015fca6895465b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/857969f4f39eb5086643c7acbbb17fda69123bbb
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/scid-vs-pc/package.nix | 31 +++++++++++++-------------
- 1 file changed, 16 insertions(+), 15 deletions(-)
+ pkgs/by-name/to/tome2/package.nix | 40 +++++++++++++++----------------
+ 1 file changed, 20 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/by-name/sc/scid-vs-pc/package.nix b/pkgs/by-name/sc/scid-vs-pc/package.nix
-index da02305d4768..f72a0d655e5b 100644
---- a/pkgs/by-name/sc/scid-vs-pc/package.nix
-+++ b/pkgs/by-name/sc/scid-vs-pc/package.nix
-@@ -9,6 +9,7 @@
-   makeWrapper,
-   which,
+diff --git a/pkgs/by-name/to/tome2/package.nix b/pkgs/by-name/to/tome2/package.nix
+index 4b2ce79a258b..aba715f5a481 100644
+--- a/pkgs/by-name/to/tome2/package.nix
++++ b/pkgs/by-name/to/tome2/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
    makeDesktopItem,
 +  copyDesktopItems,
- }:
- 
- tcl.mkTclDerivation (finalAttrs: {
-@@ -28,6 +29,7 @@ tcl.mkTclDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     makeWrapper
-     which
-+    copyDesktopItems
-   ];
-   buildInputs = [
-     bashNonInteractive
-@@ -46,24 +48,23 @@ tcl.mkTclDerivation (finalAttrs: {
-   ];
- 
-   postInstall = ''
--    mkdir -p $out/share/applications
--    cp $desktopItem/share/applications/* $out/share/applications/
+   ncurses,
+   libx11,
+   boost,
+@@ -12,21 +13,6 @@
+ let
+   pname = "tome2";
+   description = "Dungeon crawler similar to Angband, based on the works of Tolkien";
 -
-     install -D icons/scid.png "$out"/share/icons/hicolor/128x128/apps/scid.png
-   '';
- 
 -  desktopItem = makeDesktopItem {
--    name = "scid-vs-pc";
--    desktopName = "Scid vs. PC";
--    genericName = "Chess Database";
--    comment = finalAttrs.meta.description;
--    icon = "scid";
--    exec = "scid";
+-    desktopName = pname;
+-    name = pname;
+-    exec = "${pname}-x11";
+-    icon = pname;
+-    comment = description;
+-    type = "Application";
 -    categories = [
 -      "Game"
--      "BoardGame"
+-      "RolePlaying"
 -    ];
+-    genericName = pname;
 -  };
+-
+ in
+ stdenv.mkDerivation {
+   inherit pname;
+@@ -45,16 +31,30 @@ stdenv.mkDerivation {
+     boost
+   ];
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++    copyDesktopItems
++  ];
+ 
+   cmakeFlags = [
+     "-DSYSTEM_INSTALL=ON"
+   ];
+ 
+-  postInstall = ''
+-    mkdir -p $out/share/applications
+-    cp ${desktopItem}/share/applications/*.desktop $out/share/applications
+-  '';
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "scid-vs-pc";
-+      desktopName = "Scid vs. PC";
-+      genericName = "Chess Database";
-+      comment = finalAttrs.meta.description;
-+      icon = "scid";
-+      exec = "scid";
++      desktopName = pname;
++      name = pname;
++      exec = "${pname}-x11";
++      icon = pname;
++      comment = description;
++      type = "Application";
 +      categories = [
 +        "Game"
-+        "BoardGame"
++        "RolePlaying"
 +      ];
++      genericName = pname;
 +    })
 +  ];
  
    meta = {
-     description = "Chess database with play and training functionality";
+     inherit description;
