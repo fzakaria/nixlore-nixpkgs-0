@@ -1,19 +1,19 @@
-From: "atomicptr" <atomicptr@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] odin,ols: add yvnth as maintainer
-Date: Mon, 21 Sep 2026 05:13:59 +0000
-Message-ID: <565361.r5263237210@nixpkgs.nixlore.dev>
-In-Reply-To: <565361@nixpkgs.nixlore.dev>
-References: <565361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mela: modernize
+Date: Mon, 21 Sep 2026 05:19:20 +0000
+Message-ID: <565403.r5263260950@nixpkgs.nixlore.dev>
+In-Reply-To: <565403@nixpkgs.nixlore.dev>
+References: <565403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565361#pullrequestreview-5263237210
-X-GitHub-Login: atomicptr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565403#pullrequestreview-5263260950
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Very welcome 👍
+LGTM
 
-Reviewed-by: atomicptr <atomicptr@users.noreply.github.com>
+Reviewed-by: iedame <iedame@users.noreply.github.com>
