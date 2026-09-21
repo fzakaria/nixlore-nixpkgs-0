@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.oelint-parser: 8.12.3 -> 8.13.1
-Date: Mon, 21 Sep 2026 05:24:27 +0000
-Message-ID: <565419.patch.2376eaa74e28@nixpkgs.nixlore.dev>
-In-Reply-To: <565419@nixpkgs.nixlore.dev>
-References: <565419@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] onnxruntime: provide TensorRT support (rebase)
+Date: Mon, 21 Sep 2026 05:30:12 +0000
+Message-ID: <565420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565419/commits/2376eaa74e28223831c6a49c12cfc51d2d5d856a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565420
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+A rebase of #509976, with https://github.com/NixOS/nixpkgs/pull/509976#discussion_r4059396258 taken into account as well.
 
-diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index 1129bf3fdf64..9e91627bc5ec 100644
---- a/pkgs/development/python-modules/oelint-parser/default.nix
-+++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "oelint-parser";
--  version = "8.12.3";
-+  version = "8.13.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-parser";
-     tag = finalAttrs.version;
--    hash = "sha256-8GnbfMX9RedPgvDHkzejkPVSEfhdKAryPRJIT+hNCxk=";
-+    hash = "sha256-wQxOcdowzo8pDRH0iT851ZRYehDUqsCI2W6f2eQQbFA=";
-   };
- 
-   pythonRelaxDeps = [ "regex" ];
+Tested building on x64 with the default CUDA arch list, and `aarch64-linux` for CUDA arch `8.7`.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565420
+base-commit: ceb9606bd1f7fa30717f5d944a188e4842563fda
