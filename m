@@ -1,43 +1,47 @@
-From: "yvnth" <yashupress@gmail.com>
+From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pokego: 0.5.9 -> 0.6.0
-Date: Mon, 21 Sep 2026 16:11:23 +0000
-Message-ID: <565597.patch.f60226759325@nixpkgs.nixlore.dev>
-In-Reply-To: <565597@nixpkgs.nixlore.dev>
-References: <565597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iterm2: 3.6.10 -> 3.7.2
+Date: Mon, 21 Sep 2026 16:12:20 +0000
+Message-ID: <565598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565597/commits/f6022675932599d0eb206f0d94a7d79d07a8f34e
-X-GitHub-Login: yvnth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565598
+X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/pokego/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Automated bump via GitHub Actions running on a macos-latest (aarch64-darwin) runner: a workaround for nix-community/nixpkgs-update#513: the shared nixpkgs-update bot runs on Linux workers and can't evaluate/build darwin-only packages like `iterm2`.
 
-diff --git a/pkgs/by-name/po/pokego/package.nix b/pkgs/by-name/po/pokego/package.nix
-index 07ac8082c5f3..0bfc85a38c1c 100644
---- a/pkgs/by-name/po/pokego/package.nix
-+++ b/pkgs/by-name/po/pokego/package.nix
-@@ -10,17 +10,17 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "pokego";
--  version = "0.5.9";
-+  version = "0.6.0";
-   __structuredAttrs = true;
- 
-   src = fetchFromGitHub {
-     owner = "rubiin";
-     repo = "pokego";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-0FMntKhy3HIXY8dHgQtGw1s3EEBX1DM6mPeb8caqTso=";
-+    hash = "sha256-0zlOyEsgdFmWzQg8/O9VYkM5kZM3c63DHH9rqhLhG70=";
-   };
- 
--  vendorHash = "sha256-Sa3fqzEYRT6oU7Uw8FTCG2ZQDbe2xRcray/Js1iEz3s=";
-+  vendorHash = "sha256-7K17JaXFsjf163g5PXCb5ng2gYdotnZ2IDKk8KFjNj0=";
- 
-   doCheck = false;
- 
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy] — exempt as maintainer-approved automation running an existing update script, no LLM involved in this run's output.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565598
+base-commit: 44053a7bd1e224067724757e3d656b794a1ab073
