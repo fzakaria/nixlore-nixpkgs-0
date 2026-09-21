@@ -1,47 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] home-assistant-custom-components.solis_modbus: init at 4.2.6
-Date: Mon, 21 Sep 2026 17:01:47 +0000
-Message-ID: <565605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] home-assistant-custom-components.solis_modbus: init at 4.2.6
+Date: Mon, 21 Sep 2026 17:01:48 +0000
+Message-ID: <565605.patch.2b0060832de7@nixpkgs.nixlore.dev>
+In-Reply-To: <565605@nixpkgs.nixlore.dev>
+References: <565605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565605/commits/2b0060832de76f709f19ac6510a7c9380cc9c001
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565605
-base-commit: 3ae2bf9ea384a4d84c2ae08996bd147b6967cbb4
+ .../solis_modbus/package.nix                  | 38 +++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/solis_modbus/package.nix
+
+diff --git a/pkgs/servers/home-assistant/custom-components/solis_modbus/package.nix b/pkgs/servers/home-assistant/custom-components/solis_modbus/package.nix
+new file mode 100644
+index 000000000000..7f188d79a90c
+--- /dev/null
++++ b/pkgs/servers/home-assistant/custom-components/solis_modbus/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildHomeAssistantComponent,
++  fetchFromGitHub,
++  pymodbus,
++  pytestCheckHook,
++  pytest-homeassistant-custom-component,
++}:
++
++buildHomeAssistantComponent (finalAttrs: {
++  owner = "Pho3niX90";
++  domain = "solis_modbus";
++  version = "4.2.6";
++
++  src = fetchFromGitHub {
++    owner = "Pho3niX90";
++    repo = "solis_modbus";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-M8ECmFdujnlSVVWckdTEwDAWFFl9yzbTIqK9hMxClpk=";
++  };
++
++  dependencies = [
++    pymodbus
++  ];
++
++  nativeCheckInputs = [
++    pytest-homeassistant-custom-component
++    pytestCheckHook
++  ];
++
++  meta = {
++    description = "Home Assistant integration for Solis inverters";
++    homepage = "https://github.com/Pho3niX90/solis_modbus";
++    changelog = "https://github.com/Pho3niX90/solis_modbus/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ hexa ];
++  };
++})
