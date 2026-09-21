@@ -1,82 +1,49 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.google-cloud-firestore: 2.28.0 -> 2.31.0
-Date: Mon, 21 Sep 2026 19:27:16 +0000
-Message-ID: <565582.c5766242947@nixpkgs.nixlore.dev>
-In-Reply-To: <565582@nixpkgs.nixlore.dev>
-References: <565582@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] forgejo-runner: 13.1.0 -> 13.2.0
+Date: Mon, 21 Sep 2026 19:27:27 +0000
+Message-ID: <565631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565582#issuecomment-5766242947
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565631
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Changelog: https://code.forgejo.org/forgejo/runner/releases/tag/v13.2.0
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 565582 --checkout commit`
-Commit: `d9db3b3244826c763accea5b23dbda4c694ba5f2`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 56 packages built:
-
-- mediagoblin
-- dvc
-- dvc-with-remotes
-- python313Packages.aioaquarite
-- froide-govplan
-- python313Packages.celery
-- python313Packages.celery-batches
-- python313Packages.celery-redbeat
-- python313Packages.celery-singleton
-- python313Packages.django-celery-results
-- python313Packages.django-celery-email
-- python313Packages.django-google-analytics-app
-- python313Packages.django-celery-beat
-- python313Packages.django-raster
-- python313Packages.djmail
-- python313Packages.django-filingcabinet
-- python313Packages.django-structlog
-- python313Packages.dvc-task
-- python313Packages.dvc
-- python313Packages.dvclive
-- python313Packages.dvc-hdfs
-- python313Packages.google-cloud-firestore
-- python313Packages.flower
-- python313Packages.firebase-admin
-- python313Packages.opentelemetry-instrumentation-celery
-- python313Packages.swh-scheduler
-- python313Packages.tenant-schemas-celery
-- python314Packages.aioaquarite
-- python314Packages.celery
-- python314Packages.celery-batches
-- python314Packages.celery-redbeat
-- python314Packages.celery-singleton
-- python314Packages.django-celery-beat
-- python314Packages.django-celery-email
-- python314Packages.django-celery-results
-- python314Packages.django-filingcabinet
-- python314Packages.django-google-analytics-app
-- python314Packages.django-raster
-- python314Packages.django-structlog
-- python314Packages.djmail
-- python314Packages.dvc
-- python314Packages.dvc-hdfs
-- python314Packages.dvc-task
-- python314Packages.dvclive
-- python314Packages.firebase-admin
-- python314Packages.flower
-- python314Packages.google-cloud-firestore
-- python314Packages.mmcv
-- python314Packages.mmengine
-- python314Packages.opentelemetry-instrumentation-celery
-- python313Packages.mmengine
-- python313Packages.mmcv
-- python314Packages.tenant-schemas-celery
-- python314Packages.swh-scheduler
-- swh
-- paperless-ngx
+GitHub: https://github.com/NixOS/nixpkgs/pull/565631
+base-commit: 6c3d51d751f3a25faac43221eba16f1e4cef4f0f
