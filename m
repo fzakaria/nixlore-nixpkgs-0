@@ -1,46 +1,58 @@
-From: "rhousand" <rhousand@users.noreply.github.com>
+From: "lavecat" <lavecat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] titus: init at 1.2.9
-Date: Mon, 21 Sep 2026 16:48:11 +0000
-Message-ID: <565565.r5269359499@nixpkgs.nixlore.dev>
-In-Reply-To: <565565@nixpkgs.nixlore.dev>
-References: <565565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-26.05] python3Packages.qtile: 0.37.0 -> 0.37.1
+Date: Mon, 21 Sep 2026 16:49:04 +0000
+Message-ID: <565603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565565#pullrequestreview-5269359499
-X-GitHub-Login: rhousand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565603
+X-GitHub-Login: lavecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+(cherry picked from commits https://github.com/NixOS/nixpkgs/commit/8ebc2966aefc7e102cd6f87bd6ec2f5a7ba93de3 https://github.com/NixOS/nixpkgs/commit/cddbaca6374bdfb38843f34f01946e175e1ecf17 https://github.com/NixOS/nixpkgs/commit/ce2c0b681ad4c55deeedddd2d91a5d229b9b196c )
+Changelog:
+https://github.com/qtile/qtile/releases/tag/v0.37.1
+Original PR ( on master ):
+https://github.com/NixOS/nixpkgs/pull/565230
+( the Backport failed )
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+- Update version ( 0.37.0 -> 0.37.1 ) and hash
+- Delete restore-generic-desktop-file.patch
+- rename desktop file to match session
 
-Command: `nixpkgs-review pr 565565`
-Commit: `7b28e0766f1c969696d6113ecb699390148c0f75`
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- titus
-
----
-
-Built and ran on aarch64-darwin. `titus version` prints `Titus 1.2.9 (Go port of NoseyParker)`.
-
-Checked a couple of things that looked like they might be redundant, and both turned out to be load-bearing — noting it so nobody else removes them:
-
-- `gitMinimal` in `nativeBuildInputs` is required. Dropping it fails `pkg/enum` tests: `git_test.go:395: failed to init git repo: exec: "git": executable file not found in $PATH`.
-- `__darwinAllowLocalNetworking = true` is required. Built sandboxed without it on aarch64-darwin, `cmd/titus` fails where tests call `httptest.NewServer` (`scan_scoring_scope_test.go:24`).
-
-`buildGo127Module` also matches `go.mod` (`go 1.27.0`), and `asl20` matches upstream's Apache-2.0.
-
-One small thing:
-
-- `versionCheckProgramArg = [ "version" ];` would be better as a string, `versionCheckProgramArg = "version";`. The hook consumes it as a scalar (`pkgs/by-name/ve/versionCheckHook/hook.sh:71`, `cmdArg="$versionCheckProgramArg"`), and with `__structuredAttrs = true` a list becomes a bash array, so only element 0 is used. Works today because there's exactly one element, but a second arg would be silently dropped. In-tree usage is ~440 string to ~36 list.
-
-Reviewed-by: rhousand <rhousand@users.noreply.github.com>
+GitHub: https://github.com/NixOS/nixpkgs/pull/565603
+base-commit: 1e8bc658fc985ef27ccd66d107d767b32bb7ef98
