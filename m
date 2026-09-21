@@ -1,16 +1,15 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pcsx2: 2.6.3 -> 2.8.2
-Date: Sun, 20 Sep 2026 23:57:43 +0000
-Message-ID: <562903.c5753675766@nixpkgs.nixlore.dev>
-In-Reply-To: <562903@nixpkgs.nixlore.dev>
-References: <562903@nixpkgs.nixlore.dev>
+Subject: Re: Periodic merge failure reporting
+Date: Mon, 21 Sep 2026 00:33:08 +0000
+Message-ID: <562905.c5753900445@nixpkgs.nixlore.dev>
+In-Reply-To: <562905@nixpkgs.nixlore.dev>
+References: <562905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562903#issuecomment-5753675766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/562905#issuecomment-5753900445
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #565377
+Periodic merge from `master staging` into [`haskell-updates`](https://github.com/NixOS/nixpkgs/tree/haskell-updates) has [failed](https://github.com/NixOS/nixpkgs/actions/runs/35547925033).
