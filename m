@@ -1,40 +1,49 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "proItheus" <proItheus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_5/5]_yaziPlugins.zoom:_0-unstable-2026-09-09_=E2=86=92_0?= =?utf-8?q?-unstable-2026-09-18?=
-Date: Mon, 21 Sep 2026 18:37:21 +0000
-Message-ID: <565620.patch.ad22b4784fff@nixpkgs.nixlore.dev>
-In-Reply-To: <565620@nixpkgs.nixlore.dev>
-References: <565620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sox_ng: enable ladspa-sdk only on linux to fix darwin build
+Date: Mon, 21 Sep 2026 18:38:55 +0000
+Message-ID: <565621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565620/commits/ad22b4784fff36315189dfc1c962e91045c6c76a
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565621
+X-GitHub-Login: proItheus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compare: https://github.com/yazi-rs/plugins/compare/65255958371798cb82643f08ce739a1affc21f07...f703392df78b5fba5e8f9f1ad0b1cb6d3def9736
----
- pkgs/by-name/ya/yazi/plugins/zoom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Fix sox_ng darwin build by selectively enabling dependency `ladspa-sdk` only on linux by default
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/zoom/default.nix b/pkgs/by-name/ya/yazi/plugins/zoom/default.nix
-index fc6c006074fb..10ae2697fc1c 100644
---- a/pkgs/by-name/ya/yazi/plugins/zoom/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/zoom/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "zoom.yazi";
--  version = "0-unstable-2026-09-09";
-+  version = "0-unstable-2026-09-18";
- 
-   src = fetchFromGitHub {
-     owner = "yazi-rs";
-     repo = "plugins";
--    rev = "65255958371798cb82643f08ce739a1affc21f07";
--    hash = "sha256-QVGXSvkSF7U/mo3iVywxyF/Xj5aXD+wtKGBtXzdQyqo=";
-+    rev = "f703392df78b5fba5e8f9f1ad0b1cb6d3def9736";
-+    hash = "sha256-O1yYAhsf7xMqUrTTSLac06WSxCvUQqedH3DWqGwn/Ok=";
-   };
- 
-   meta = {
+Fixes #565619
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565621
+base-commit: c0e171c1f60d420676ccecb2c1cd8fc851ecb9ac
