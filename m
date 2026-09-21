@@ -1,19 +1,15 @@
-From: "ShadowRZ" <ShadowRZ@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: Packages with broken sources
-Date: Mon, 21 Sep 2026 07:28:36 +0000
-Message-ID: <565384.c5756927901@nixpkgs.nixlore.dev>
-In-Reply-To: <565384@nixpkgs.nixlore.dev>
-References: <565384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.38.1 -> 1.40.2
+Date: Mon, 21 Sep 2026 07:29:25 +0000
+Message-ID: <565375.merged.1789975765@nixpkgs.nixlore.dev>
+In-Reply-To: <565375@nixpkgs.nixlore.dev>
+References: <565375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565384#issuecomment-5756927901
-X-GitHub-Login: ShadowRZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565375
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* `argyllcms`: Attached with this note: `Kind of flacky URL, it was reaturning 406 and inconsistent binaries for a while on me. It might be good to find a mirror`
-* `honk`: Homepage is also unavaliable to me, [according to ip.sb](https://ip.sb/whois/tedunangst.com) root domain is `client transfer prohibited`, `MX` record looks avaliable, will try to send email
-* `getopt`, `gigedit`: To me the source is avaiable?
-
-*More infomation might be added in the future.*
+Merged into master as 7040bdd34966327e40735582e0d44f46e4a3fa46.
