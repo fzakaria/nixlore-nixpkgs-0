@@ -1,41 +1,34 @@
-From: "lavecat" <lirus12345.lave@gmail.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.qtile: 0.37.0 -> 0.37.1
-Date: Mon, 21 Sep 2026 16:49:06 +0000
-Message-ID: <565603.patch.586712108986@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.qtile: rename desktop file to match session
+Date: Mon, 21 Sep 2026 16:49:07 +0000
+Message-ID: <565603.patch.5057d2c47e6f@nixpkgs.nixlore.dev>
 In-Reply-To: <565603@nixpkgs.nixlore.dev>
 References: <565603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565603/commits/586712108986d4d73759e1b8223c4c0876adc4cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565603/commits/5057d2c47e6f040739621ec093d43a7055bed07b
 X-GitHub-Login: lavecat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cddbaca6374bdfb38843f34f01946e175e1ecf17)
+(cherry picked from commit 8ebc2966aefc7e102cd6f87bd6ec2f5a7ba93de3)
 ---
  pkgs/development/python-modules/qtile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/qtile/default.nix b/pkgs/development/python-modules/qtile/default.nix
-index 810d15edb074..5e9b88b8b5fb 100644
+index 5e9b88b8b5fb..c51c2c0f5559 100644
 --- a/pkgs/development/python-modules/qtile/default.nix
 +++ b/pkgs/development/python-modules/qtile/default.nix
-@@ -71,7 +71,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "qtile";
--  version = "0.36.0";
-+  version = "0.37.1";
-   # nixpkgs-update: no auto update
-   # should be updated alongside with `qtile-extras`
- 
-@@ -81,7 +81,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "qtile";
-     repo = "qtile";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-yFh9h3djV52zdZjPYwOWaMzN9ZNhFdZYyxFJreoJBCk=";
-+    hash = "sha256-n45e5/XvzKjH/ehatDPA+UWIlaiwSUhYnoPQOb5cLnA=";
+@@ -209,8 +209,8 @@ buildPythonPackage (finalAttrs: {
    };
  
-   build-system = [
+   postInstall = ''
+-    install resources/qtile.desktop -Dt $out/share/xsessions
+-    install resources/qtile-wayland.desktop -Dt $out/share/wayland-sessions
++    install -Dm644 resources/qtile-generic.desktop $out/share/xsessions/qtile.desktop
++    install -Dm644 resources/qtile-generic.desktop $out/share/wayland-sessions/qtile.desktop
+   '';
+ 
+   meta = {
