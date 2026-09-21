@@ -1,15 +1,27 @@
-From: "OlivierNicole" <OlivierNicole@users.noreply.github.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.linol: fix compatibility with yojson 3.0.0
-Date: Sun, 20 Sep 2026 17:45:41 +0000
-Message-ID: <535238.r5261265591@nixpkgs.nixlore.dev>
-In-Reply-To: <535238@nixpkgs.nixlore.dev>
-References: <535238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Mon, 21 Sep 2026 02:01:09 +0000
+Message-ID: <535319.rc4058828432@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.patch.54382a56eac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535238#pullrequestreview-5261265591
-X-GitHub-Login: OlivierNicole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4058828432
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m sorry, I’m afraid I don’t understand the goal of your changes just by reading the patches. Could you provide a few explanations?
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -324,156 +422,47 @@ in
+> [...]
+>                    type = lib.types.nullOr lib.types.path;
+>                    example = "/run/crowdsec/console_token.yaml";
+>                    description = ''
+>                      The Console Token file to use.
+> +
+> +                    Normally you would do `cscli enroll <token>`, but you can put the token in a file instead and pass the path of that  file to this option.
+> +
+> +                    The token is available by clicking the "Enroll command" button at <https://app.crowdsec.net/security-engines?distribution=linux>
+
+but the token shown here is not an `yaml` file, it's not clear how turn the token which is a string into `console_token.yaml`
