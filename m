@@ -1,47 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] velero: 1.18.2 -> 1.18.3
-Date: Mon, 21 Sep 2026 09:09:39 +0000
-Message-ID: <565470.patch.4844d65d22a1@nixpkgs.nixlore.dev>
-In-Reply-To: <565470@nixpkgs.nixlore.dev>
-References: <565470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] osu-lazer{,-bin}: 2026.920.0 -> 2026.921.0
+Date: Mon, 21 Sep 2026 09:10:16 +0000
+Message-ID: <565462.r5264827091@nixpkgs.nixlore.dev>
+In-Reply-To: <565462@nixpkgs.nixlore.dev>
+References: <565462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565470/commits/4844d65d22a1869a7b59f0d1d7f114c6adb07280
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565462#pullrequestreview-5264827091
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/velero/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ve/velero/package.nix b/pkgs/by-name/ve/velero/package.nix
-index f2ae2dbeb556..c68e101b0fc3 100644
---- a/pkgs/by-name/ve/velero/package.nix
-+++ b/pkgs/by-name/ve/velero/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "velero";
--  version = "1.18.2";
-+  version = "1.18.3";
- 
-   src = fetchFromGitHub {
-     owner = "velero-io";
-     repo = "velero";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-rW9OiVFGI1ZO0UmZLVZ/7gXclOmqKBPh6P/Bd54QjZY=";
-+    hash = "sha256-lvHbR+GaN6DeSv2UkIyR+aN3UWt3fYTCnvZyYhK+wzw=";
-   };
- 
-   ldflags = [
-@@ -26,7 +26,7 @@ buildGoModule (finalAttrs: {
-     "-X github.com/vmware-tanzu/velero/pkg/buildinfo.GitSHA=none"
-   ];
- 
--  vendorHash = "sha256-yoTl5kmM4VKrLgvEUNaKYCiNbspd4VgG8CbulKjnoJE=";
-+  vendorHash = "sha256-mVCy+9ApfxLxEl73gDsb/x5sdrMu3t/zw3H47EwpAxw=";
- 
-   excludedPackages = [
-     "issue-template-gen"
+Reviewed-by: stepbrobd <stepbrobd@users.noreply.github.com>
