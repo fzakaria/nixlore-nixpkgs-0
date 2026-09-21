@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sftpgo: 2.7.5 -> 2.7.6
-Date: Mon, 21 Sep 2026 20:26:22 +0000
-Message-ID: <564836.merged.1790022382@nixpkgs.nixlore.dev>
-In-Reply-To: <564836@nixpkgs.nixlore.dev>
-References: <564836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dtop: 0.9.2 -> 0.9.3
+Date: Mon, 21 Sep 2026 20:26:59 +0000
+Message-ID: <564719.merged.1790022419@nixpkgs.nixlore.dev>
+In-Reply-To: <564719@nixpkgs.nixlore.dev>
+References: <564719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564719
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d50354e07e6869d3c36ed64cc23bfa0112a20c1f.
+Merged into master as 3fdce487a83d7837b54c2f69e287e4d092e7bd0d.
