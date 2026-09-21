@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] runpodctl: 2.13.0 -> 2.14.0
-Date: Mon, 21 Sep 2026 21:48:56 +0000
-Message-ID: <565310.r5272175222@nixpkgs.nixlore.dev>
-In-Reply-To: <565310@nixpkgs.nixlore.dev>
-References: <565310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fw-ectool: fix src and homepage
+Date: Mon, 21 Sep 2026 21:51:09 +0000
+Message-ID: <565370.c5768016215@nixpkgs.nixlore.dev>
+In-Reply-To: <565370@nixpkgs.nixlore.dev>
+References: <565370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565310#pullrequestreview-5272175222
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565370#issuecomment-5768016215
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Ah, the instance went back online lol
