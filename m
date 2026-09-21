@@ -1,17 +1,17 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marimo: 0.24.0 -> 0.24.2
-Date: Mon, 21 Sep 2026 21:12:17 +0000
-Message-ID: <565112.r5271902557@nixpkgs.nixlore.dev>
-In-Reply-To: <565112@nixpkgs.nixlore.dev>
-References: <565112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goresym: 3.4 -> 3.4.1
+Date: Mon, 21 Sep 2026 21:12:36 +0000
+Message-ID: <565101.r5271905045@nixpkgs.nixlore.dev>
+In-Reply-To: <565101@nixpkgs.nixlore.dev>
+References: <565101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565112#pullrequestreview-5271902557
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565101#pullrequestreview-5271905045
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
