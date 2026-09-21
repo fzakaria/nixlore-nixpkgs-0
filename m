@@ -1,31 +1,56 @@
 From: "Evan Porter" <evanwporter@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dwl: add maintainer evanwporter
-Date: Mon, 21 Sep 2026 07:10:01 +0000
-Message-ID: <565435.patch.a89c2f31b280@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dwl: 0.8 -> 0.9
+Date: Mon, 21 Sep 2026 07:10:02 +0000
+Message-ID: <565435.patch.abcd41edf47e@nixpkgs.nixlore.dev>
 In-Reply-To: <565435@nixpkgs.nixlore.dev>
 References: <565435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565435/commits/a89c2f31b28089cffa5e013335ee7b5f7ef18d15
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565435/commits/abcd41edf47ecd2e89f8d4b043dcf74e8756c908
 X-GitHub-Login: evanwporter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/dw/dwl/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/dw/dwl/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
-index a91f2bedc620..e9fbbad52450 100644
+index e9fbbad52450..3c8ae591f601 100644
 --- a/pkgs/by-name/dw/dwl/package.nix
 +++ b/pkgs/by-name/dw/dwl/package.nix
-@@ -126,7 +126,7 @@ stdenv.mkDerivation (finalAttrs: {
-       - Tied to as few external dependencies as possible
-     '';
-     license = lib.licenses.gpl3Only;
--    maintainers = [ ];
-+    maintainers = with lib.maintainers; [ evanwporter ];
-     inherit (wayland.meta) platforms;
-     mainProgram = "dwl";
+@@ -14,7 +14,7 @@
+   wayland,
+   wayland-protocols,
+   wayland-scanner,
+-  wlroots_0_19,
++  wlroots_0_20,
+   writeText,
+   libxcb-wm,
+   xwayland,
+@@ -39,13 +39,13 @@
+ assert withCustomConfigH -> (configH != null);
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dwl";
+-  version = "0.8";
++  version = "0.9";
+ 
+   src = fetchFromCodeberg {
+     owner = "dwl";
+     repo = "dwl";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-J76L5ZOCYgfcY08wH5cSLG+UdgDrv50lQyEnJNqDkXI=";
++    hash = "sha256-PYBOi/A9n1611XBEaZW9PolSfjwe1KWoI2VbVrS2s0Q=";
    };
+ 
+   nativeBuildInputs = [
+@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pixman
+     wayland
+     wayland-protocols
+-    wlroots_0_19
++    wlroots_0_20
+   ]
+   ++ lib.optionals enableXWayland [
+     libx11
