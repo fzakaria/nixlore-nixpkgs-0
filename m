@@ -1,51 +1,22 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] euro-office-documentserver: init at 9.3.7-1
-Date: Mon, 21 Sep 2026 11:10:12 +0000
-Message-ID: <504934.c5759527816@nixpkgs.nixlore.dev>
+Date: Mon, 21 Sep 2026 13:07:23 +0000
+Message-ID: <504934.c5760978626@nixpkgs.nixlore.dev>
 In-Reply-To: <504934@nixpkgs.nixlore.dev>
 References: <504934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#issuecomment-5759527816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/504934#issuecomment-5760978626
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using this in nixos-shell 
+fails at this step
 
+https://github.com/user-attachments/assets/0b035fb9-55cc-4259-9c2d-92d433ab89de
+
+with this error in JS console
 ```
-{
-  pkgs,
-  config,
-  ...
-}:
-{
-
-  environment.etc."nextcloud-admin-pass".text = "test123";
-  services.nextcloud = {
-    enable = true;
-    package = pkgs.nextcloud35;
-    hostName = "localhost";
-    extraApps = {
-      inherit (config.services.nextcloud.package.packages.apps) eurooffice;
-    };
-    extraAppsEnable = true;
-    config.adminpassFile = "/etc/nextcloud-admin-pass";
-    config.dbtype = "sqlite";
-  };
-
-  services.onlyoffice = {
-    enable = true;
-    package = pkgs.euro-office-documentserver;
-    stateDir = "/var/lib/euro-office";
-    hostname = "office.localhost";
-    allowLocalConnections = true;
-    securityNonceFile = "${pkgs.writeText "nixos-test-onlyoffice-nonce.conf" ''
-      set $secure_link_secret "nixostest";
-    ''}";
-  };
-
-}
+404 not found http://office.localhost/9.3.1-yivh7567fd3dal9as3vrfdncwddvxpdi/plugins.json
 ```
-i can configure the documentserver in nextcloud settings but loading a document stucks without any clear error message
