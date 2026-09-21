@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "tristan957" <tristan957@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seconlay: 0-unstable-2026-07-13 -> 0-unstable-2026-09-01
-Date: Sun, 20 Sep 2026 10:06:13 +0000
-Message-ID: <549180.merged.1789898773@nixpkgs.nixlore.dev>
-In-Reply-To: <549180@nixpkgs.nixlore.dev>
-References: <549180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mjmap: 1.0.1 -> 1.1.1
+Date: Mon, 21 Sep 2026 04:02:24 +0000
+Message-ID: <549306.c5755216445@nixpkgs.nixlore.dev>
+In-Reply-To: <549306@nixpkgs.nixlore.dev>
+References: <549306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549180
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549306#issuecomment-5755216445
+X-GitHub-Login: tristan957
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b300ef68d0d83ec57de7b0f4cf0b36434e493311.
+I'd like to become a maintainer of mjmap because I use pretty extensively as a Fastmail user that sends quite a few patches via git-send-email.
