@@ -1,32 +1,51 @@
-From: "Harinn" <prinn.dev@pm.me>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libnut: fix invalid unstable version scheme
-Date: Mon, 21 Sep 2026 15:06:10 +0000
-Message-ID: <565577.patch.f1cf29d23e7b@nixpkgs.nixlore.dev>
-In-Reply-To: <565577@nixpkgs.nixlore.dev>
-References: <565577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: add additional upstream units
+Date: Mon, 21 Sep 2026 15:13:55 +0000
+Message-ID: <565578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565577/commits/f1cf29d23e7b1158f6124993cf677d5aba2a9487
-X-GitHub-Login: MiniHarinn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565578
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As part of https://github.com/NixOS/nixpkgs/issues/541820
----
- pkgs/by-name/li/libnut/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Adds the following systemd units from upstream:
+- `tailscale-online.target`
+- `tailscale-wait-online.service`
 
-diff --git a/pkgs/by-name/li/libnut/package.nix b/pkgs/by-name/li/libnut/package.nix
-index 38684e540dad..0c06e205ac45 100644
---- a/pkgs/by-name/li/libnut/package.nix
-+++ b/pkgs/by-name/li/libnut/package.nix
-@@ -5,7 +5,7 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libnut";
--  version = "unstable-2020-11-06";
-+  version = "0-unstable-2020-11-06";
- 
-   src = fetchgit {
-     url = "https://git.ffmpeg.org/nut.git";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565578
+base-commit: dd91fea7389882f02dd7220f25cadd1555f8c7e4
