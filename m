@@ -1,82 +1,76 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/44] outfox: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:51 +0000
-Message-ID: <565437.patch.2975576dca00@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/44] alephone-*: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:52 +0000
+Message-ID: <565437.patch.5abe0ecf84c3@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/2975576dca0038a7f96eb283905b720467bf7725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/5abe0ecf84c3c947f482b7f7331d35e1418c793d
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ou/outfox/package.nix | 27 ++++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ pkgs/by-name/al/alephone/package.nix | 25 +++++++++++++++----------
+ 1 file changed, 15 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/by-name/ou/outfox/package.nix b/pkgs/by-name/ou/outfox/package.nix
-index 87e594575d35..48d53d22322d 100644
---- a/pkgs/by-name/ou/outfox/package.nix
-+++ b/pkgs/by-name/ou/outfox/package.nix
-@@ -9,11 +9,12 @@
-   libglvnd,
-   libpulseaudio,
+diff --git a/pkgs/by-name/al/alephone/package.nix b/pkgs/by-name/al/alephone/package.nix
+index 5df2542d7234..d75838e21bf6 100644
+--- a/pkgs/by-name/al/alephone/package.nix
++++ b/pkgs/by-name/al/alephone/package.nix
+@@ -14,6 +14,7 @@
+   libsndfile,
+   libvorbis,
    makeDesktopItem,
 +  copyDesktopItems,
    makeWrapper,
-   openldap,
- }:
+   miniupnpc,
+   openal,
+@@ -115,31 +116,35 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         inherit version;
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "outfox";
-   version = "0.5.0-pre043";
+-        desktopItem = makeDesktopItem {
+-          name = desktopName;
+-          exec = "alephone";
+-          genericName = "alephone";
+-          categories = [ "Game" ];
+-          comment = meta.description;
+-          inherit desktopName icon;
+-        };
++        desktopItems = [
++          (makeDesktopItem {
++            name = desktopName;
++            exec = "alephone";
++            genericName = "alephone";
++            categories = [ "Game" ];
++            comment = meta.description;
++            inherit desktopName icon;
++          })
++        ];
  
-@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     autoPatchelfHook
-     makeWrapper
-+    copyDesktopItems
-   ];
+         src = zip;
  
-   buildInputs = [
-@@ -44,24 +46,27 @@ stdenv.mkDerivation rec {
-     openldap
-   ];
+         nativeBuildInputs = [
+           makeWrapper
+           unzip
++          copyDesktopItems
+         ];
  
--  desktop = makeDesktopItem {
--    name = "project-outfox";
--    desktopName = "Project OutFox";
--    genericName = "Rhythm game engine";
--    exec = "OutFox";
--    tryExec = "OutFox";
--    categories = [ "Game" ];
--  };
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "project-outfox";
-+      desktopName = "Project OutFox";
-+      genericName = "Rhythm game engine";
-+      exec = "OutFox";
-+      tryExec = "OutFox";
-+      categories = [ "Game" ];
-+    })
-+  ];
+         dontConfigure = true;
+         dontBuild = true;
  
-   patchPhase = ''
-     find ./Appearance -type f -executable -exec chmod -x {} \;
-   '';
- 
-   installPhase = ''
--    mkdir -p $out/bin $out/share/OutFox $out/share/applications
-+    runHook preInstall
-+    mkdir -p $out/bin $out/share/OutFox
-     cp -r ./. $out/share/OutFox
--    ln -s ${desktop}/share/applications/project-outfox.desktop $out/share/applications/project-outfox.desktop
-     makeWrapper $out/share/OutFox/OutFox $out/bin/OutFox --argv0
-+    runHook postInstall
-   '';
- 
-   meta = {
+         installPhase = ''
+-          mkdir -p $out/bin $out/data/alephone $out/share/applications
++          runHook preInstall
++          mkdir -p $out/bin $out/data/alephone
+           cp -a * $out/data/alephone
+-          cp $desktopItem/share/applications/* $out/share/applications
+           makeWrapper ${finalAttrs.finalPackage}/bin/alephone $out/bin/alephone \
+             --add-flags $out/data/alephone
++          runHook postInstall
+         '';
+       }
+       // extraArgs
