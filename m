@@ -1,19 +1,41 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typos: 1.50.1 -> 1.50.2
-Date: Mon, 21 Sep 2026 18:09:53 +0000
-Message-ID: <565591.r5270173846@nixpkgs.nixlore.dev>
-In-Reply-To: <565591@nixpkgs.nixlore.dev>
-References: <565591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nufmt: 0-unstable-2026-09-03 -> 0-unstable-2026-09-20
+Date: Mon, 21 Sep 2026 18:16:56 +0000
+Message-ID: <565616.c5765336529@nixpkgs.nixlore.dev>
+In-Reply-To: <565616@nixpkgs.nixlore.dev>
+References: <565616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565591#pullrequestreview-5270173846
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565616#issuecomment-5765336529
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Command: `nixpkgs-review pr 565616`
+Commit: `70e57dd47aced8ce01393c3eed64dd8fbfe5359f`
+
+---
+### `x86_64-linux`
+
+  ✅ 1 package built:
+
+- nufmt
+
+---
+### `aarch64-linux`
+
+  ✅ 1 package built:
+
+- nufmt
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- nufmt
