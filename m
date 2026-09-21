@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] egoboo: 2.7.3 -> 2.8.1, fix build on darwin, adopt
-Date: Mon, 21 Sep 2026 14:15:31 +0000
-Message-ID: <565409.merged.1790000131@nixpkgs.nixlore.dev>
-In-Reply-To: <565409@nixpkgs.nixlore.dev>
-References: <565409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cleanvision, python3Packages.findimports: fix licensing
+Date: Mon, 21 Sep 2026 14:18:47 +0000
+Message-ID: <565340.merged.1790000327@nixpkgs.nixlore.dev>
+In-Reply-To: <565340@nixpkgs.nixlore.dev>
+References: <565340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565409
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565340
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a397b5b2ce6c3dbdb1bd1926211b72b6d4a90e88.
+Merged into master as 17c2bac1fda88350410fc2f5f0929b6963a5c196.
