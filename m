@@ -1,80 +1,86 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/44] unigine-heaven: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:25 +0000
-Message-ID: <565437.patch.6fd11a57b975@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/44] ganttproject-bin: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:26 +0000
+Message-ID: <565437.patch.bb2d04e20663@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/6fd11a57b97577ee7ff2fa68776f481d46513626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/bb2d04e20663e1972fd5f2fe379ae241b5008453
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/un/unigine-heaven/package.nix | 23 ++++++++++++++--------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ pkgs/by-name/ga/ganttproject-bin/package.nix | 34 ++++++++++++--------
+ 1 file changed, 20 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/by-name/un/unigine-heaven/package.nix b/pkgs/by-name/un/unigine-heaven/package.nix
-index f423f9a7455c..4b8b6835287d 100644
---- a/pkgs/by-name/un/unigine-heaven/package.nix
-+++ b/pkgs/by-name/un/unigine-heaven/package.nix
-@@ -15,6 +15,7 @@
-   openal,
-   imagemagick,
+diff --git a/pkgs/by-name/ga/ganttproject-bin/package.nix b/pkgs/by-name/ga/ganttproject-bin/package.nix
+index 1dff9cf909b4..2678fe84884c 100644
+--- a/pkgs/by-name/ga/ganttproject-bin/package.nix
++++ b/pkgs/by-name/ga/ganttproject-bin/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchzip,
    makeDesktopItem,
 +  copyDesktopItems,
+   makeWrapper,
+   openjdk17,
  }:
- let
-   version = "4.0";
-@@ -27,13 +28,6 @@ let
-     else
-       throw "Unsupported platform ${stdenv.hostPlatform.system}";
- 
--  desktopItem = makeDesktopItem {
--    name = "Heaven";
--    exec = "heaven";
--    genericName = "A GPU Stress test tool from the UNIGINE";
--    icon = "Heaven";
--    desktopName = "Heaven Benchmark";
--  };
- in
- stdenv.mkDerivation {
-   pname = "unigine-heaven";
-@@ -44,7 +38,19 @@ stdenv.mkDerivation {
-     hash = "sha256-UtsuXe3VYh18K/qTa0gsCnzGmzBhYnjvGZUT1JTY45c=";
+@@ -21,28 +22,33 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-tiEq/xdC0gXiUInLS9xGR/vI/BpdSA+mSf5yukuejc4=";
    };
+ 
+-  nativeBuildInputs = [ makeWrapper ];
++  nativeBuildInputs = [
++    makeWrapper
++    copyDesktopItems
++  ];
+   buildInputs = [ jre ];
  
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "Heaven";
-+      exec = "heaven";
-+      genericName = "A GPU Stress test tool from the UNIGINE";
-+      icon = "Heaven";
-+      desktopName = "Heaven Benchmark";
++      name = "ganttproject";
++      exec = "ganttproject";
++      icon = "ganttproject";
++      desktopName = "GanttProject";
++      genericName = "Shedule and manage projects";
++      comment = finalAttrs.meta.description;
++      categories = [ "Office" ];
 +    })
 +  ];
 +
-   installPhase = ''
-+    runHook preInstall
+   installPhase =
+     let
+-
+-      desktopItem = makeDesktopItem {
+-        name = "ganttproject";
+-        exec = "ganttproject";
+-        icon = "ganttproject";
+-        desktopName = "GanttProject";
+-        genericName = "Shedule and manage projects";
+-        comment = finalAttrs.meta.description;
+-        categories = [ "Office" ];
+-      };
+-
+       javaOptions = [
+         "-Dawt.useSystemAAFontSettings=gasp"
+       ];
+-
+     in
+     ''
++      runHook preInstall
 +
-     sh $src --target $name
+       mkdir -pv "$out/share/ganttproject"
+       cp -rv *  "$out/share/ganttproject"
  
-     mkdir -p $out/lib/unigine/heaven/bin
-@@ -71,13 +77,14 @@ stdenv.mkDerivation {
-         convert $out/lib/unigine/heaven/data/launcher/icon.png -resize "$RES"x"$RES" $out/share/icons/hicolor/"$RES"x"$RES"/apps/Heaven.png
-     done
+@@ -53,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
  
--    ln -s ${desktopItem}/share/applications/* $out/share/applications
-+    runHook postInstall
-   '';
+       mv -v "$out/share/ganttproject/ganttproject" "$out/bin"
  
-   nativeBuildInputs = [
-     autoPatchelfHook
-     makeWrapper
-     imagemagick
-+    copyDesktopItems
-   ];
+-      cp -rv "${desktopItem}/share/applications" "$out/share"
++      runHook postInstall
+     '';
  
-   buildInputs = [
+   meta = {
