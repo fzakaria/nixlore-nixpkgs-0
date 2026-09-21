@@ -1,92 +1,97 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/44] rxvt-unicode-unwrapped: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:39 +0000
-Message-ID: <565437.patch.07821c7df829@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/44] wayst: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:40 +0000
+Message-ID: <565437.patch.cc91afee3db0@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/07821c7df829424887d8c9007c318f16c15a36a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/cc91afee3db06339dea6a7023e405f3f59b91dbc
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../rx/rxvt-unicode-unwrapped/package.nix     | 35 +++++++++++--------
- 1 file changed, 20 insertions(+), 15 deletions(-)
+ pkgs/by-name/wa/wayst/package.nix | 45 ++++++++++++++++---------------
+ 1 file changed, 24 insertions(+), 21 deletions(-)
 
-diff --git a/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix b/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix
-index c324140ab2ed..8c0807777fed 100644
---- a/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix
-+++ b/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix
-@@ -4,6 +4,7 @@
-   fetchurl,
-   fetchpatch,
+diff --git a/pkgs/by-name/wa/wayst/package.nix b/pkgs/by-name/wa/wayst/package.nix
+index 73d75c4b7e36..9c5eb61e7cb6 100644
+--- a/pkgs/by-name/wa/wayst/package.nix
++++ b/pkgs/by-name/wa/wayst/package.nix
+@@ -17,26 +17,9 @@
+   libnotify,
+   xdg-utils,
    makeDesktopItem,
 +  copyDesktopItems,
-   libx11,
-   libxt,
-   libxft,
-@@ -28,19 +29,6 @@ let
-   version = "9.31";
-   description = "Clone of the well-known terminal emulator rxvt";
+ }:
  
+-let
 -  desktopItem = makeDesktopItem {
--    name = pname;
--    exec = "urxvt";
--    icon = "utilities-terminal";
--    comment = description;
--    desktopName = "URxvt";
--    genericName = pname;
+-    desktopName = "Wayst";
+-    name = "wayst";
+-    genericName = "Terminal";
+-    exec = "wayst";
+-    icon = "wayst";
 -    categories = [
 -      "System"
 -      "TerminalEmulator"
 -    ];
+-    keywords = [
+-      "wayst"
+-      "terminal"
+-    ];
+-    comment = "A simple terminal emulator";
 -  };
--
-   fetchPatchFromAUR =
-     {
-       package,
-@@ -64,7 +52,10 @@ stdenv.mkDerivation {
-     sha256 = "qqE/y8FJ/g8/OR+TMnlYD3Spb9MS1u0GuP8DwtRmcug=";
-   };
+-in
+ stdenv.mkDerivation {
+   pname = "wayst";
+   version = "0-unstable-2023-07-16";
+@@ -50,7 +33,10 @@ stdenv.mkDerivation {
+ 
+   makeFlags = [ "INSTALL_DIR=\${out}/bin" ];
  
 -  nativeBuildInputs = [ pkg-config ];
 +  nativeBuildInputs = [
 +    pkg-config
 +    copyDesktopItems
 +  ];
+ 
    buildInputs = [
-     libx11
-     libxt
-@@ -81,6 +72,21 @@ stdenv.mkDerivation {
-   ]
-   ++ lib.optional gdkPixbufSupport gdk-pixbuf;
+     fontconfig
+@@ -65,6 +51,25 @@ stdenv.mkDerivation {
+   ];
+   enableParallelBuilding = true;
  
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = pname;
-+      exec = "urxvt";
-+      icon = "utilities-terminal";
-+      comment = description;
-+      desktopName = "URxvt";
-+      genericName = pname;
++      desktopName = "Wayst";
++      name = "wayst";
++      genericName = "Terminal";
++      exec = "wayst";
++      icon = "wayst";
 +      categories = [
 +        "System"
 +        "TerminalEmulator"
 +      ];
++      keywords = [
++        "wayst"
++        "terminal"
++      ];
++      comment = "A simple terminal emulator";
 +    })
 +  ];
 +
-   outputs = [
-     "out"
-     "terminfo"
-@@ -160,7 +166,6 @@ stdenv.mkDerivation {
-   postInstall = ''
-     mkdir -p $out/nix-support
-     echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
--    cp -r ${desktopItem}/share/applications/ $out/share/
+   postPatch = ''
+     substituteInPlace src/settings.c \
+       --replace xdg-open ${xdg-utils}/bin/xdg-open
+@@ -77,8 +82,6 @@ stdenv.mkDerivation {
    '';
  
-   passthru.tests.test = nixosTests.terminal-emulators.urxvt;
+   postInstall = ''
+-    mkdir -p $out/share/applications
+-    ln -s ${desktopItem}/share/applications/* $out/share/applications
+     install -D icons/wayst.svg $out/share/icons/hicolor/scalable/apps/wayst.svg
+   '';
+ 
