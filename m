@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluffychat: 2.8.0 -> 2.9.4
-Date: Sun, 20 Sep 2026 01:19:55 +0000
-Message-ID: <557524.merged.1789867195@nixpkgs.nixlore.dev>
-In-Reply-To: <557524@nixpkgs.nixlore.dev>
-References: <557524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/yopass: init service
+Date: Mon, 21 Sep 2026 06:24:04 +0000
+Message-ID: <557242.c5756265618@nixpkgs.nixlore.dev>
+In-Reply-To: <557242@nixpkgs.nixlore.dev>
+References: <557242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557524
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557242#issuecomment-5756265618
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38180e371763c77f39208f3e6ed86eb4f6c1edc9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7607
