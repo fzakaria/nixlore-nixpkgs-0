@@ -1,15 +1,15 @@
-From: "AlexAntonik" <AlexAntonik@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-graph: 0.0.6 -> 0.1.1
-Date: Mon, 21 Sep 2026 17:04:04 +0000
-Message-ID: <565557.c5764377073@nixpkgs.nixlore.dev>
-In-Reply-To: <565557@nixpkgs.nixlore.dev>
-References: <565557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] landrun: fix license
+Date: Mon, 21 Sep 2026 17:05:07 +0000
+Message-ID: <565593.merged.1790010307@nixpkgs.nixlore.dev>
+In-Reply-To: <565593@nixpkgs.nixlore.dev>
+References: <565593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565557#issuecomment-5764377073
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565593
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 82c53acd39ab545cdd33c5735300454b9b10ab98.
