@@ -1,56 +1,15 @@
-From: "Evan Porter" <evanwporter@gmail.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dwl: 0.8 -> 0.9
-Date: Mon, 21 Sep 2026 07:10:02 +0000
-Message-ID: <565435.patch.abcd41edf47e@nixpkgs.nixlore.dev>
-In-Reply-To: <565435@nixpkgs.nixlore.dev>
-References: <565435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] radarr: 6.3.0.10514 -> 6.4.4.10685
+Date: Mon, 21 Sep 2026 07:14:17 +0000
+Message-ID: <565425.c5756780603@nixpkgs.nixlore.dev>
+In-Reply-To: <565425@nixpkgs.nixlore.dev>
+References: <565425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565435/commits/abcd41edf47ecd2e89f8d4b043dcf74e8756c908
-X-GitHub-Login: evanwporter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565425#issuecomment-5756780603
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/dw/dwl/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
-index e9fbbad52450..3c8ae591f601 100644
---- a/pkgs/by-name/dw/dwl/package.nix
-+++ b/pkgs/by-name/dw/dwl/package.nix
-@@ -14,7 +14,7 @@
-   wayland,
-   wayland-protocols,
-   wayland-scanner,
--  wlroots_0_19,
-+  wlroots_0_20,
-   writeText,
-   libxcb-wm,
-   xwayland,
-@@ -39,13 +39,13 @@
- assert withCustomConfigH -> (configH != null);
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dwl";
--  version = "0.8";
-+  version = "0.9";
- 
-   src = fetchFromCodeberg {
-     owner = "dwl";
-     repo = "dwl";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-J76L5ZOCYgfcY08wH5cSLG+UdgDrv50lQyEnJNqDkXI=";
-+    hash = "sha256-PYBOi/A9n1611XBEaZW9PolSfjwe1KWoI2VbVrS2s0Q=";
-   };
- 
-   nativeBuildInputs = [
-@@ -61,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     pixman
-     wayland
-     wayland-protocols
--    wlroots_0_19
-+    wlroots_0_20
-   ]
-   ++ lib.optionals enableXWayland [
-     libx11
+@NixOS/nixpkgs-merge-bot merge
