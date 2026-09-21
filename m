@@ -1,92 +1,82 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/44] qpaeq: use copyDesktopItems for desktop entry installation, make exec path relative
-Date: Mon, 21 Sep 2026 07:20:50 +0000
-Message-ID: <565437.patch.9f2cfff9d9e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/44] outfox: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:51 +0000
+Message-ID: <565437.patch.2975576dca00@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/9f2cfff9d9e534fb1fe949a28d4e07a5953fee4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/2975576dca0038a7f96eb283905b720467bf7725
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/qp/qpaeq/package.nix | 39 +++++++++++++++++--------------
- 1 file changed, 21 insertions(+), 18 deletions(-)
+ pkgs/by-name/ou/outfox/package.nix | 27 ++++++++++++++++-----------
+ 1 file changed, 16 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/qp/qpaeq/package.nix b/pkgs/by-name/qp/qpaeq/package.nix
-index 1c382fc44a48..a2bf430a6aae 100644
---- a/pkgs/by-name/qp/qpaeq/package.nix
-+++ b/pkgs/by-name/qp/qpaeq/package.nix
-@@ -3,30 +3,19 @@
-   stdenv,
-   pulseaudio,
+diff --git a/pkgs/by-name/ou/outfox/package.nix b/pkgs/by-name/ou/outfox/package.nix
+index 87e594575d35..48d53d22322d 100644
+--- a/pkgs/by-name/ou/outfox/package.nix
++++ b/pkgs/by-name/ou/outfox/package.nix
+@@ -9,11 +9,12 @@
+   libglvnd,
+   libpulseaudio,
    makeDesktopItem,
 +  copyDesktopItems,
-   qt5,
-   python3,
+   makeWrapper,
+   openldap,
  }:
  
--let
--  desktopItem = makeDesktopItem {
--    name = "qpaeq";
--    exec = "@out@/bin/qpaeq";
--    icon = "audio-volume-high";
--    desktopName = "qpaeq";
--    genericName = "Audio equalizer";
--    categories = [
--      "AudioVideo"
--      "Audio"
--      "Mixer"
--    ];
--    startupNotify = false;
--  };
--in
- stdenv.mkDerivation {
-   pname = "qpaeq";
-   inherit (pulseaudio) version src;
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation {
+   pname = "outfox";
+   version = "0.5.0-pre043";
  
--  nativeBuildInputs = [ qt5.wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    qt5.wrapQtAppsHook
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     autoPatchelfHook
+     makeWrapper
 +    copyDesktopItems
-+  ];
+   ];
  
    buildInputs = [
-     (python3.withPackages (
-@@ -40,17 +29,31 @@ stdenv.mkDerivation {
-   dontBuild = true;
-   dontConfigure = true;
+@@ -44,24 +46,27 @@ stdenv.mkDerivation rec {
+     openldap
+   ];
  
+-  desktop = makeDesktopItem {
+-    name = "project-outfox";
+-    desktopName = "Project OutFox";
+-    genericName = "Rhythm game engine";
+-    exec = "OutFox";
+-    tryExec = "OutFox";
+-    categories = [ "Game" ];
+-  };
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "qpaeq";
-+      exec = "qpaeq";
-+      icon = "audio-volume-high";
-+      desktopName = "qpaeq";
-+      genericName = "Audio equalizer";
-+      categories = [
-+        "AudioVideo"
-+        "Audio"
-+        "Mixer"
-+      ];
-+      startupNotify = false;
++      name = "project-outfox";
++      desktopName = "Project OutFox";
++      genericName = "Rhythm game engine";
++      exec = "OutFox";
++      tryExec = "OutFox";
++      categories = [ "Game" ];
 +    })
 +  ];
-+
-   installPhase = ''
-     runHook preInstall
-     install -D ./src/utils/qpaeq $out/bin/qpaeq
--    install -D ${desktopItem}/share/applications/qpaeq.desktop $out/share/applications/qpaeq.desktop
-     runHook postInstall
+ 
+   patchPhase = ''
+     find ./Appearance -type f -executable -exec chmod -x {} \;
    '';
  
-   preFixup = ''
-     sed "s|,sip|,PyQt5.sip|g" -i $out/bin/qpaeq
-     wrapQtApp $out/bin/qpaeq
--    sed "s|@out@|$out|g" -i $out/share/applications/qpaeq.desktop
+   installPhase = ''
+-    mkdir -p $out/bin $out/share/OutFox $out/share/applications
++    runHook preInstall
++    mkdir -p $out/bin $out/share/OutFox
+     cp -r ./. $out/share/OutFox
+-    ln -s ${desktop}/share/applications/project-outfox.desktop $out/share/applications/project-outfox.desktop
+     makeWrapper $out/share/OutFox/OutFox $out/bin/OutFox --argv0
++    runHook postInstall
    '';
  
    meta = {
