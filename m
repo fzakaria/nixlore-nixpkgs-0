@@ -1,59 +1,101 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "Grayson Tinker" <graysontinker@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Mon, 21 Sep 2026 19:47:43 +0000
-Message-ID: <565635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] go_1_{26,27}: stop misusing build script environment variables
+Date: Mon, 21 Sep 2026 19:47:44 +0000
+Message-ID: <565635.patch.ce6138c4c541@nixpkgs.nixlore.dev>
+In-Reply-To: <565635@nixpkgs.nixlore.dev>
+References: <565635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635/commits/ce6138c4c541a22a0b8acb328af9a38f6397a72d
 X-GitHub-Login: GraysonTinker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Several of these environment variables were being misused in ways that happened to work fine when host == target, but were likely to break otherwise. Using `targetPlatform` in Go doesn't even really make sense, because of it's native support for cross-compiling, so this is a first step towards removing it from the compiler derivation.
-
-Here is the build script, which docs all of these variables: https://github.com/golang/go/blob/go1.27.1/src/make.bash. (It's equivalent for both 1.26 and 1.27.)
-
-The native build evaluates the same, so this only affects cross-compiling. I built `pkgsCross.aarch64-multiplatform.go` from x86_64-linux, and it built fine, but of course I can't run it. If someone who can could test it, I would appreciate it. Especially for a CGO package, where breakage is probably most likely.
-
-Split off from #565065, which has lots of issues, but I'm relatively confident this part is correct.
-
-See also the Golang matrix room for some extra context on this.
-
-Probably best reviewed commit-by-commit; see the review comments for a bit of context on some decisions. The final commit can be dropped if we don't want to take that risk in this PR.
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565635
-base-commit: 597f8f84c2b37fe825a7579066d7cd26b461aa00
+ pkgs/development/compilers/go/1.26.nix | 16 +++++++++-------
+ pkgs/development/compilers/go/1.27.nix | 16 +++++++++-------
+ 2 files changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+index 74efd4d9e954..2f98863206d8 100644
+--- a/pkgs/development/compilers/go/1.26.nix
++++ b/pkgs/development/compilers/go/1.26.nix
+@@ -66,7 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   env = {
+-    inherit (stdenv.targetPlatform.go) GOOS GOARCH GOARM;
++    # These control the architectures we're building the toolchain itself for in make.bash.
++    # Go's "target architecture" is our host.
++    inherit (stdenv.hostPlatform.go) GOOS GOARCH GOARM;
+     # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
+     # Go will nevertheless build a for host system that we will copy over in
+     # the install phase.
+@@ -92,10 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
+     GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+   }
+   // lib.optionalAttrs isCross {
+-    # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
+-    # to be different from CC/CXX
+-    CC_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}cc";
+-    CXX_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}c++";
++    # Go's "target architecture" is our host, so these variables are the compilers for
++    # building the toolchain for hostPlatform (passed as GOOS/GOARCH above)
++    CC_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
++    CXX_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
+   };
+ 
+   buildPhase = ''
+@@ -108,8 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
+     export PATH=$(pwd)/bin:$PATH
+ 
+     ${lib.optionalString isCross ''
+-      # Independent from host/target, CC should produce code for the building system.
+-      # We only set it when cross-compiling.
++      # "Command line to run to compile C code for GOHOSTARCH."
++      # Go's "host" is our buildPlatform.
+       export CC=${buildPackages.stdenv.cc}/bin/cc
+       # Prefer external linker for cross when CGO is supported, since
+       # we haven't taught go's internal linker to pick the correct ELF
+diff --git a/pkgs/development/compilers/go/1.27.nix b/pkgs/development/compilers/go/1.27.nix
+index 05d99837fecd..2ff13d4aa7e9 100644
+--- a/pkgs/development/compilers/go/1.27.nix
++++ b/pkgs/development/compilers/go/1.27.nix
+@@ -66,7 +66,9 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   env = {
+-    inherit (stdenv.targetPlatform.go) GOOS GOARCH GOARM;
++    # These control the architectures we're building the toolchain itself for in make.bash.
++    # Go's "target architecture" is our host.
++    inherit (stdenv.hostPlatform.go) GOOS GOARCH GOARM;
+     # GOHOSTOS/GOHOSTARCH must match the building system, not the host system.
+     # Go will nevertheless build a for host system that we will copy over in
+     # the install phase.
+@@ -92,10 +94,10 @@ stdenv.mkDerivation (finalAttrs: {
+     GOROOT_BOOTSTRAP = "${goBootstrap}/share/go";
+   }
+   // lib.optionalAttrs isCross {
+-    # {CC,CXX}_FOR_TARGET must be only set for cross compilation case as go expect those
+-    # to be different from CC/CXX
+-    CC_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}cc";
+-    CXX_FOR_TARGET = "${targetCC}/bin/${targetCC.targetPrefix}c++";
++    # Go's "target architecture" is our host, so these variables are the compilers for
++    # building the toolchain for hostPlatform (passed as GOOS/GOARCH above)
++    CC_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc";
++    CXX_FOR_TARGET = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}c++";
+   };
+ 
+   buildPhase = ''
+@@ -108,8 +110,8 @@ stdenv.mkDerivation (finalAttrs: {
+     export PATH=$(pwd)/bin:$PATH
+ 
+     ${lib.optionalString isCross ''
+-      # Independent from host/target, CC should produce code for the building system.
+-      # We only set it when cross-compiling.
++      # "Command line to run to compile C code for GOHOSTARCH."
++      # Go's "host" is our buildPlatform.
+       export CC=${buildPackages.stdenv.cc}/bin/cc
+       # Prefer external linker for cross when CGO is supported, since
+       # we haven't taught go's internal linker to pick the correct ELF
