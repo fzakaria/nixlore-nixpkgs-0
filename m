@@ -1,44 +1,30 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] osu-lazer-bin: 2026.920.0 -> 2026.921.0
-Date: Mon, 21 Sep 2026 08:48:05 +0000
-Message-ID: <565462.patch.3b34e8c1f0ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] osu-lazer-bin: add changelog
+Date: Mon, 21 Sep 2026 08:48:06 +0000
+Message-ID: <565462.patch.06547d303747@nixpkgs.nixlore.dev>
 In-Reply-To: <565462@nixpkgs.nixlore.dev>
 References: <565462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565462/commits/3b34e8c1f0ef8fdb1a800eaca0a5263de92e3f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565462/commits/06547d3037471b155acb742d95f51bf453f6fac0
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/os/osu-lazer-bin/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/os/osu-lazer-bin/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/os/osu-lazer-bin/package.nix b/pkgs/by-name/os/osu-lazer-bin/package.nix
-index df5f48131d77..26476fb4694f 100644
+index 26476fb4694f..5ca16a2f30ba 100644
 --- a/pkgs/by-name/os/osu-lazer-bin/package.nix
 +++ b/pkgs/by-name/os/osu-lazer-bin/package.nix
-@@ -10,18 +10,18 @@
- 
- let
-   pname = "osu-lazer-bin";
--  version = "2026.920.0";
-+  version = "2026.921.0";
- 
-   src =
-     {
-       aarch64-darwin = fetchzip {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.app.Apple.Silicon.zip";
--        hash = "sha256-+wL6J8r2LvS/eKmG5pyNUWs6IYPWaS3yu9JP8/UksQc=";
-+        hash = "sha256-Sa00VJXc9RX42s0HKIwZ4vjifHKgERKC6wfiH/bePzY=";
-         stripRoot = false;
-       };
-       x86_64-linux = fetchurl {
-         url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
--        hash = "sha256-D+iFOmBRx/wTfFHvg83stol+hl4SNES2DiC4L5pWYGw=";
-+        hash = "sha256-3O2UY7UBAJyV2+2JGr0vCswu+4TuQzb1scw7fASl/H0=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "osu-lazer-bin: ${stdenvNoCC.system} is unsupported.");
+@@ -29,6 +29,7 @@ let
+   meta = {
+     description = "Rhythm is just a *click* away (AppImage version for score submission and multiplayer, and binary distribution for Darwin systems)";
+     homepage = "https://osu.ppy.sh";
++    changelog = "https://osu.ppy.sh/home/changelog/lazer/${version}";
+     license = with lib.licenses; [
+       mit
+       cc-by-nc-40
