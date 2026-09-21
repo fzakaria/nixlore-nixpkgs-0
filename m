@@ -1,15 +1,24 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lguf-brightness: fix invalid unstable version scheme
-Date: Mon, 21 Sep 2026 22:14:44 +0000
-Message-ID: <565573.merged.1790028884@nixpkgs.nixlore.dev>
-In-Reply-To: <565573@nixpkgs.nixlore.dev>
-References: <565573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] xrdp: 0.10.6 -> 0.10.6.1
+Date: Mon, 21 Sep 2026 22:14:46 +0000
+Message-ID: <565663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565573
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565663
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28125408049f05aa15c019daae27c89b70a74e6c.
+Bot-based backport to `release-26.05`, triggered by a label in #565478.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565663
+base-commit: 1cf5d7fee2d404a833a5cbdf9f999656da0f2e65
