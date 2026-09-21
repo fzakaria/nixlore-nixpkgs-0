@@ -1,42 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 17.10.0 -> 17.12.0
-Date: Mon, 21 Sep 2026 04:25:45 +0000
-Message-ID: <565412.patch.c14fea2479a9@nixpkgs.nixlore.dev>
-In-Reply-To: <565412@nixpkgs.nixlore.dev>
-References: <565412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mela: modernize
+Date: Mon, 21 Sep 2026 04:29:16 +0000
+Message-ID: <565403.c5755408179@nixpkgs.nixlore.dev>
+In-Reply-To: <565403@nixpkgs.nixlore.dev>
+References: <565403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565412/commits/c14fea2479a91d5126819545186b58b0db2adf54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565403#issuecomment-5755408179
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/to/topgrade/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/to/topgrade/package.nix b/pkgs/by-name/to/topgrade/package.nix
-index 52ec1315a698..2036e1dd8ed0 100644
---- a/pkgs/by-name/to/topgrade/package.nix
-+++ b/pkgs/by-name/to/topgrade/package.nix
-@@ -8,16 +8,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "topgrade";
--  version = "17.10.0";
-+  version = "17.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "topgrade-rs";
-     repo = "topgrade";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-tzza9uFeyhdk6GoFfqPrkutWUZz5bJV26gAfHf5bVyA=";
-+    hash = "sha256-7K/iuXx78ATBhOAHSHQjkHRuBxxPeF4fWcEYKHb9DQ8=";
-   };
- 
--  cargoHash = "sha256-DBRYrWE0Qidtt3CDfjDaIAHT0gq+XHunrm8eqybVQuk=";
-+  cargoHash = "sha256-mEH4+0Crhd12LyJeCFKcnciiEJ2mBllaGOUiqUrYKvw=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565403`
+Commit: [`40e1c8f4490c2ba141ffef119884d59b4844e0a1`](https://github.com/NixOS/nixpkgs/commit/40e1c8f4490c2ba141ffef119884d59b4844e0a1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40e1c8f4490c2ba141ffef119884d59b4844e0a1..pull/565403/head))
+Merge: [`137a969e62a052ca769fb53ab7b19aa2d8af195e`](https://github.com/NixOS/nixpkgs/commit/137a969e62a052ca769fb53ab7b19aa2d8af195e)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35560942248/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mela
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- mela
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- mela
