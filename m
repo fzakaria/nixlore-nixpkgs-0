@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/gaming: init
-Date: Mon, 21 Sep 2026 13:59:24 +0000
-Message-ID: <565441.r5267495664@nixpkgs.nixlore.dev>
-In-Reply-To: <565441@nixpkgs.nixlore.dev>
-References: <565441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvdplusrwtools: fix src and homepage
+Date: Mon, 21 Sep 2026 14:02:34 +0000
+Message-ID: <565368.c5761744385@nixpkgs.nixlore.dev>
+In-Reply-To: <565368@nixpkgs.nixlore.dev>
+References: <565368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565441#pullrequestreview-5267495664
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565368#issuecomment-5761744385
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+how did you find this mirror? is it used by other distros?
