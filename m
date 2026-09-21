@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "xiaoxiangmoe" <xiaoxiangmoe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mobsf: 4.5.2 -> 4.5.3
-Date: Mon, 21 Sep 2026 10:30:50 +0000
-Message-ID: <565407.merged.1789986650@nixpkgs.nixlore.dev>
-In-Reply-To: <565407@nixpkgs.nixlore.dev>
-References: <565407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ni: 30.5.0 -> 30.6.0
+Date: Mon, 21 Sep 2026 10:32:13 +0000
+Message-ID: <565414.c5759057704@nixpkgs.nixlore.dev>
+In-Reply-To: <565414@nixpkgs.nixlore.dev>
+References: <565414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565407
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565414#issuecomment-5759057704
+X-GitHub-Login: xiaoxiangmoe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 110e5a0f98af73d43c36196d737b9c9bed9adb47.
+@NixOS/nixpkgs-merge-bot merge
