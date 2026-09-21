@@ -1,72 +1,87 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/44] onlykey: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:55 +0000
-Message-ID: <565437.patch.031400209c07@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/44] smartsynchronize: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:56 +0000
+Message-ID: <565437.patch.818e11cc3c78@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/031400209c0723daa2b8c1f52bc18f82e69651af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/818e11cc3c78ab7d32477170463db631b66f2690
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/on/onlykey/package.nix | 29 ++++++++++++++++-------------
- 1 file changed, 16 insertions(+), 13 deletions(-)
+ pkgs/by-name/sm/smartsynchronize/package.nix | 37 +++++++++++---------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/by-name/on/onlykey/package.nix b/pkgs/by-name/on/onlykey/package.nix
-index 98220dd8dd2d..fe0cd92560a3 100644
---- a/pkgs/by-name/on/onlykey/package.nix
-+++ b/pkgs/by-name/on/onlykey/package.nix
-@@ -4,6 +4,7 @@
-   fetchpatch2,
-   lib,
+diff --git a/pkgs/by-name/sm/smartsynchronize/package.nix b/pkgs/by-name/sm/smartsynchronize/package.nix
+index e0042ada9cbd..f9b9a6565317 100644
+--- a/pkgs/by-name/sm/smartsynchronize/package.nix
++++ b/pkgs/by-name/sm/smartsynchronize/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   fetchurl,
    makeDesktopItem,
 +  copyDesktopItems,
-   nix-update-script,
-   nwjs,
- }:
-@@ -27,17 +28,21 @@ buildNpmPackage (finalAttrs: {
-     })
-   ];
+   openjdk21,
+   gtk3,
+   glib,
+@@ -25,7 +26,10 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-F+Yrr029nPnnCvFEhIxgeXloyt2JRKSw8uOmVySWKzo=";
+   };
+ 
+-  nativeBuildInputs = [ wrapGAppsHook3 ];
++  nativeBuildInputs = [
++    wrapGAppsHook3
++    copyDesktopItems
++  ];
+ 
+   buildInputs = [
+     jre
+@@ -59,7 +63,6 @@ stdenv.mkDerivation (finalAttrs: {
+     cp -av ./lib $out/
+     cp -av bin/smartsynchronize.sh $out/bin/smartsynchronize
+ 
+-    cp -av $desktopItem/share/applications/* $out/share/applications/
+     for icon_size in 32 48 64 128 256; do
+         path=$icon_size'x'$icon_size
+         icon=bin/smartsynchronize-$icon_size.png
+@@ -72,20 +75,22 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
  
 -  desktopItem = makeDesktopItem {
--    name = "onlykey";
--    exec = "onlykey";
--    icon = "onlykey";
--    desktopName = "OnlyKey";
+-    name = "smartsynchronize";
+-    exec = "smartsynchronize";
 -    comment = finalAttrs.meta.description;
--    categories = [
--      "Utility"
+-    icon = "smartsynchronize";
+-    desktopName = "SmartSynchronize";
+-    categories = [ "Development" ];
+-    startupNotify = true;
+-    startupWMClass = "smartsynchronize";
+-    keywords = [
+-      "compare"
+-      "file manager"
 -    ];
--    terminal = false;
 -  };
-+  nativeBuildInputs = [ copyDesktopItems ];
-+
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "onlykey";
-+      exec = "onlykey";
-+      icon = "onlykey";
-+      desktopName = "OnlyKey";
++      name = "smartsynchronize";
++      exec = "smartsynchronize";
 +      comment = finalAttrs.meta.description;
-+      categories = [
-+        "Utility"
++      icon = "smartsynchronize";
++      desktopName = "SmartSynchronize";
++      categories = [ "Development" ];
++      startupNotify = true;
++      startupWMClass = "smartsynchronize";
++      keywords = [
++        "compare"
++        "file manager"
 +      ];
-+      terminal = false;
 +    })
 +  ];
  
-   npmDepsHash = "sha256-DpjB95KEHfAc4GBxY40uUjlN7ifBMUncufVTmTXqDo8=";
- 
-@@ -84,8 +89,6 @@ buildNpmPackage (finalAttrs: {
-     cp -r build "$out/share/onlykey"
-     cp -r node_modules "$out/share/onlykey/node_modules"
- 
--    ln -s "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
--
-     mkdir -p "$out/share/icons/hicolor/128x128/apps"
-     install -D resources/onlykey_logo_128.png "$out/share/icons/hicolor/128x128/apps/onlykey.png"
- 
+   meta = {
+     description = "File Manager, File/Directory Compare";
