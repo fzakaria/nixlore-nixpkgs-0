@@ -1,86 +1,109 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/44] apache-directory-studio: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:31 +0000
-Message-ID: <565437.patch.e2d7016ba0c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/44] charles: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:32 +0000
+Message-ID: <565437.patch.1afc6a0a782d@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/e2d7016ba0c3901c21100422c2b11048e32a5a46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/1afc6a0a782d51d30d10f6faa5da6c636ef26eb9
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ap/apache-directory-studio/package.nix    | 33 +++++++++++--------
- 1 file changed, 20 insertions(+), 13 deletions(-)
+ .../networking/charles/default.nix            | 59 ++++++++++---------
+ 1 file changed, 31 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/by-name/ap/apache-directory-studio/package.nix b/pkgs/by-name/ap/apache-directory-studio/package.nix
-index ab19595bfce3..b54215ae2393 100644
---- a/pkgs/by-name/ap/apache-directory-studio/package.nix
-+++ b/pkgs/by-name/ap/apache-directory-studio/package.nix
-@@ -6,6 +6,7 @@
+diff --git a/pkgs/applications/networking/charles/default.nix b/pkgs/applications/networking/charles/default.nix
+index 84e6ff3de4fa..b24703094081 100644
+--- a/pkgs/applications/networking/charles/default.nix
++++ b/pkgs/applications/networking/charles/default.nix
+@@ -3,6 +3,7 @@
+   stdenv,
    makeWrapper,
-   autoPatchelfHook,
    makeDesktopItem,
 +  copyDesktopItems,
+   fetchurl,
+   undmg,
    glib,
-   libsecret,
-   webkitgtk_4_1,
-@@ -26,18 +27,20 @@ stdenv.mkDerivation (finalAttrs: {
-     else
-       throw "Unsupported system: ${stdenv.hostPlatform.system}";
+@@ -28,30 +29,6 @@ let
+       srcData =
+         sources.${stdenv.hostPlatform.system}
+           or (throw "Unsupported system: ${stdenv.hostPlatform.system} for Charles ${version}. Supported systems are: ${lib.concatStringsSep ", " (builtins.attrNames sources)}");
+-
+-      desktopItem = makeDesktopItem {
+-        categories = [
+-          "Network"
+-          "Development"
+-          "WebDevelopment"
+-          "Java"
+-        ];
+-        desktopName = "Charles";
+-        exec = "${mainProgram} %F";
+-        genericName = "Web Debugging Proxy";
+-        icon = "charles-proxy" + lib.optionalString (lib.versionAtLeast version "5.0") "5";
+-        mimeTypes = [
+-          "application/x-charles-savedsession"
+-          "application/x-charles-savedsession+xml"
+-          "application/x-charles-savedsession+json"
+-          "application/har+json"
+-          "application/vnd.tcpdump.pcap"
+-          "application/x-charles-trace"
+-        ];
+-        name = "Charles";
+-        startupNotify = true;
+-      };
+-
+     in
+     stdenv.mkDerivation {
+       pname = "charles";
+@@ -65,7 +42,36 @@ let
+         ]; # HTTP 104 otherwise
+       };
  
--  desktopItem = makeDesktopItem {
--    name = "apache-directory-studio";
--    exec = "ApacheDirectoryStudio";
--    icon = "apache-directory-studio";
--    comment = "Eclipse-based LDAP browser and directory client";
--    desktopName = "Apache Directory Studio";
--    genericName = "Apache Directory Studio";
--    categories = [
--      "Java"
--      "Network"
--    ];
--  };
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "apache-directory-studio";
-+      exec = "ApacheDirectoryStudio";
-+      icon = "apache-directory-studio";
-+      comment = "Eclipse-based LDAP browser and directory client";
-+      desktopName = "Apache Directory Studio";
-+      genericName = "Apache Directory Studio";
-+      categories = [
-+        "Java"
-+        "Network"
+-      nativeBuildInputs = [ makeWrapper ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ undmg ];
++      nativeBuildInputs = [
++        makeWrapper
++        copyDesktopItems
++      ]
++      ++ lib.optionals stdenv.hostPlatform.isDarwin [ undmg ];
++
++      desktopItems = [
++        (makeDesktopItem {
++          categories = [
++            "Network"
++            "Development"
++            "WebDevelopment"
++            "Java"
++          ];
++          desktopName = "Charles";
++          exec = "${mainProgram} %F";
++          genericName = "Web Debugging Proxy";
++          icon = "charles-proxy" + lib.optionalString (lib.versionAtLeast version "5.0") "5";
++          mimeTypes = [
++            "application/x-charles-savedsession"
++            "application/x-charles-savedsession+xml"
++            "application/x-charles-savedsession+json"
++            "application/har+json"
++            "application/vnd.tcpdump.pcap"
++            "application/x-charles-trace"
++          ];
++          name = "Charles";
++          startupNotify = true;
++        })
 +      ];
-+    })
-+  ];
  
-   buildInputs = [
-     glib
-@@ -47,9 +50,12 @@ stdenv.mkDerivation (finalAttrs: {
-     makeWrapper
-     autoPatchelfHook
-     imagemagick
-+    copyDesktopItems
-   ];
+       sourceRoot = if stdenv.hostPlatform.isDarwin then "." else null;
  
-   installPhase = ''
-+    runHook preInstall
-+
-     dest="$out/libexec/ApacheDirectoryStudio"
-     mkdir -p "$dest"
-     cp -r . "$dest"
-@@ -74,7 +80,8 @@ stdenv.mkDerivation (finalAttrs: {
-         --run "mkdir -p /tmp/SWT-GDBusServer"
-     mkdir -p $out/share/icons/hicolor/48x48/apps
-     magick icon.xpm $out/share/icons/hicolor/48x48/apps/apache-directory-studio.png
--    install -D -t "$out/share/applications" ${finalAttrs.desktopItem}/share/applications/*
-+
-+    runHook postInstall
-   '';
+@@ -97,9 +103,6 @@ let
+               install -D -m644 $fn $out/share/java/$(basename $fn)
+             done
  
-   meta = {
+-            mkdir -p $out/share/applications
+-            ln -s ${desktopItem}/share/applications/* $out/share/applications/
+-
+             ${
+               if lib.versionOlder version "4.0" then
+                 ''
