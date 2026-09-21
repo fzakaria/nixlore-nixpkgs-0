@@ -1,34 +1,24 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] forgejo-runner: 13.1.0 -> 13.2.0
-Date: Mon, 21 Sep 2026 21:58:00 +0000
-Message-ID: <565657.c5768087260@nixpkgs.nixlore.dev>
-In-Reply-To: <565657@nixpkgs.nixlore.dev>
-References: <565657@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport staging-nixos-26.05] kernel updates for 2026-09-21
+Date: Mon, 21 Sep 2026 21:58:06 +0000
+Message-ID: <565659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565657#issuecomment-5768087260
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565659
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `staging-nixos-26.05`, triggered by a label in #565652.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Command: `nixpkgs-review pr 565657`
-Commit: `62ad9749d35adc835daa7a672967390dd21fc35a`
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
 
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- forgejo-runner
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
 
 ---
-### `aarch64-linux`
-
-  ✅ 1 package built:
-
-- forgejo-runner
+GitHub: https://github.com/NixOS/nixpkgs/pull/565659
+base-commit: bbc5b11a7cdf02a36dcf7d2d9f88c7166351bcfb
