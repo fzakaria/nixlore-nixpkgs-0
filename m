@@ -1,51 +1,32 @@
-From: "jackboykin" <jackboykin@users.noreply.github.com>
+From: "Jack Boykin" <jtboykin.jb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_testing: 7.3-rc3 -> 7.3-rc4
-Date: Mon, 21 Sep 2026 06:33:59 +0000
-Message-ID: <565426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_testing: 7.3-rc3 -> 7.3-rc4
+Date: Mon, 21 Sep 2026 06:34:00 +0000
+Message-ID: <565426.patch.e9603fce1733@nixpkgs.nixlore.dev>
+In-Reply-To: <565426@nixpkgs.nixlore.dev>
+References: <565426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565426/commits/e9603fce1733ea5f9e6737186216d80315448835
 X-GitHub-Login: jackboykin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`DMABUF_DEBUG` now defaults to `y` under `DEBUG_KERNEL` (it previously checked the nonexistent `DEBUG`), so it's on in the config. No other relevant config or behavior changes that I can see.
-
-Built and booted on x86_64-linux (amdgpu, KDE Wayland) with no dma-buf warnings.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565426
-base-commit: 2b097e1a7464c633dfe37aa4b4cdd97b2fc9438a
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 66976d48fd8d..7d772f29e59b 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "7.3-rc3",
+-        "hash": "sha256:0zrdl82lfs3jxbx9gfi9klaq5078r18277bhikxyibx0mq78ykax",
++        "version": "7.3-rc4",
++        "hash": "sha256:0bsd7w8xsd06g1kf5ildf6jnsryk5s2w5838ihp3237fh2sz8agr",
+         "lts": false
+     },
+     "6.1": {
