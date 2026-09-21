@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dtop: 0.9.2 -> 0.9.3
-Date: Mon, 21 Sep 2026 20:26:59 +0000
-Message-ID: <564719.merged.1790022419@nixpkgs.nixlore.dev>
-In-Reply-To: <564719@nixpkgs.nixlore.dev>
-References: <564719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-cliff: 2.14.1 -> 2.14.2
+Date: Mon, 21 Sep 2026 20:27:00 +0000
+Message-ID: <564736.merged.1790022420@nixpkgs.nixlore.dev>
+In-Reply-To: <564736@nixpkgs.nixlore.dev>
+References: <564736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564736
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3fdce487a83d7837b54c2f69e287e4d092e7bd0d.
+Merged into master as 60aaeacb18fe9040b98e97f13112eade85215829.
