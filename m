@@ -1,41 +1,17 @@
-From: "Charlotte Van Petegem" <charlotte@vanpetegem.be>
+From: "EpicEric" <EpicEric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xrdp: 0.10.6 -> 0.10.6.1
-Date: Mon, 21 Sep 2026 09:43:19 +0000
-Message-ID: <565478.patch.d43b3e1112c1@nixpkgs.nixlore.dev>
-In-Reply-To: <565478@nixpkgs.nixlore.dev>
-References: <565478@nixpkgs.nixlore.dev>
+Subject: Re: Tracking: Packages with broken sources
+Date: Mon, 21 Sep 2026 09:43:33 +0000
+Message-ID: <565384.c5758479157@nixpkgs.nixlore.dev>
+In-Reply-To: <565384@nixpkgs.nixlore.dev>
+References: <565384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565478/commits/d43b3e1112c1e585e7b261f01129341b75392049
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565384#issuecomment-5758479157
+X-GitHub-Login: EpicEric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/neutrinolabs/xrdp/releases/tag/v0.10.6.1
----
- pkgs/by-name/xr/xrdp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@ShadowRZ linuxsampler.com (the source for `gigedit`) loads for me when behind a proxy; looijaard.name (the source for `getopt`) doesn't
 
-diff --git a/pkgs/by-name/xr/xrdp/package.nix b/pkgs/by-name/xr/xrdp/package.nix
-index ff484fd150ce..52a826b1dd8e 100644
---- a/pkgs/by-name/xr/xrdp/package.nix
-+++ b/pkgs/by-name/xr/xrdp/package.nix
-@@ -78,7 +78,7 @@ let
- 
-   xrdp = stdenv.mkDerivation rec {
-     pname = "xrdp";
--    version = "0.10.6";
-+    version = "0.10.6.1";
- 
-     src = applyPatches {
-       inherit version;
-@@ -89,7 +89,7 @@ let
-         repo = "xrdp";
-         rev = "v${version}";
-         fetchSubmodules = true;
--        hash = "sha256-BoIpWafUWznRHN8BaZmld8vVbZtywaGiooGPnDtDCjM=";
-+        hash = "sha256-yvPgIgM2NxAp9unlm+XVMGqpbHKsTKn33k6RvscdymU=";
-       };
-     };
- 
+argyllcms loaded for me behind a proxy, as well as a few other websites; I've updated the list.
