@@ -1,15 +1,15 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libretro.jollycv: init at 0-unstable-2026-04-02
-Date: Sun, 20 Sep 2026 16:51:02 +0000
-Message-ID: <537221.reopened.1789923062@nixpkgs.nixlore.dev>
-In-Reply-To: <537221@nixpkgs.nixlore.dev>
-References: <537221@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_In_hostapd_before_2.12,_a_missing_bounds_check_in_AP-mode_?= =?utf-8?q?=E2=80=A6?=
+Date: Mon, 21 Sep 2026 15:16:13 +0000
+Message-ID: <537356.closed.1790003773@nixpkgs.nixlore.dev>
+In-Reply-To: <537356@nixpkgs.nixlore.dev>
+References: <537356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/537221
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/537356
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.
