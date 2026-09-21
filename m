@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/_1password-gui: add 1Password Environments MCP server support
-Date: Mon, 21 Sep 2026 18:12:46 +0000
-Message-ID: <565408.r5270176654@nixpkgs.nixlore.dev>
-In-Reply-To: <565408@nixpkgs.nixlore.dev>
-References: <565408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: 2126.0 -> 2126.1.2
+Date: Mon, 21 Sep 2026 18:13:06 +0000
+Message-ID: <565395.r5270201418@nixpkgs.nixlore.dev>
+In-Reply-To: <565395@nixpkgs.nixlore.dev>
+References: <565395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#pullrequestreview-5270176654
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565395#pullrequestreview-5270201418
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+aarch64-darwin failure is preexisting
+
+Reviewed-by: marcin-serwin <marcin-serwin@users.noreply.github.com>
