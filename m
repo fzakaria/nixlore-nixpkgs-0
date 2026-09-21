@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.danielsanmedium.dscodegpt: 3.24.67 -> 3.24.72
-Date: Mon, 21 Sep 2026 20:45:27 +0000
-Message-ID: <565481.merged.1790023527@nixpkgs.nixlore.dev>
-In-Reply-To: <565481@nixpkgs.nixlore.dev>
-References: <565481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
+Date: Mon, 21 Sep 2026 20:45:57 +0000
+Message-ID: <565236.c5767271227@nixpkgs.nixlore.dev>
+In-Reply-To: <565236@nixpkgs.nixlore.dev>
+References: <565236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565481
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#issuecomment-5767271227
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28cbe9ab61d81611717ddcb4bbb61241acb21659.
+Not sure if adding the flag back is a good idea (removed in #395817)
