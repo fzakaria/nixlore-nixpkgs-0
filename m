@@ -1,39 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.stella: 0-unstable-2026-09-10 -> 0-unstable-2026-09-20
-Date: Mon, 21 Sep 2026 16:07:27 +0000
-Message-ID: <565596.patch.310edc4c3b16@nixpkgs.nixlore.dev>
-In-Reply-To: <565596@nixpkgs.nixlore.dev>
-References: <565596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pokego: 0.5.9 -> 0.6.0
+Date: Mon, 21 Sep 2026 16:11:22 +0000
+Message-ID: <565597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565596/commits/310edc4c3b16276a9c6bd78f63bfe9d1136e1980
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565597
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/stella.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Change log: https://github.com/rubiin/pokego/releases/tag/v0.6.0
+Diff: https://github.com/rubiin/pokego/compare/v0.5.9...v0.6.0
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/stella.nix b/pkgs/by-name/li/libretroPackages/cores/stella.nix
-index 9719254d2678..30d8d2699269 100644
---- a/pkgs/by-name/li/libretroPackages/cores/stella.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/stella.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "stella";
--  version = "0-unstable-2026-09-10";
-+  version = "0-unstable-2026-09-20";
- 
-   src = fetchFromGitHub {
-     owner = "stella-emu";
-     repo = "stella";
--    rev = "c65c845c8686c81698ffbd2fc9dfc5ccea5b32a1";
--    hash = "sha256-K1mHkL3kH8y/oGQoVGRwYXt5Xb/O3r+45+uvCYXyWpc=";
-+    rev = "e86e1f6f421b1101e6f1dfdec1545ebe7cbba3ec";
-+    hash = "sha256-oHTMnTF26yMsbvwQcazBwCn5AUz6n1uqRUVb/v8zaNY=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565597
+base-commit: 9883cc59372b4d9dd4d557740137ca526209c3fd
