@@ -1,15 +1,17 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] voxtype: add HIP variant
-Date: Mon, 21 Sep 2026 12:57:15 +0000
-Message-ID: <557139.c5760846509@nixpkgs.nixlore.dev>
-In-Reply-To: <557139@nixpkgs.nixlore.dev>
-References: <557139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/82] glibc: 2.42-84 -> 2.44-25
+Date: Mon, 21 Sep 2026 22:59:17 +0000
+Message-ID: <557451.c5768679271@nixpkgs.nixlore.dev>
+In-Reply-To: <557451@nixpkgs.nixlore.dev>
+References: <557451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557139#issuecomment-5760846509
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557451#issuecomment-5768679271
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000, should I revert my last commit?
+> * Julia, both 1.11 and 1.12 seems broken, cc @NickCao @joshniemela @thomasjm @taranarmo
+
+This is upstream bug https://github.com/JuliaLang/julia/issues/62683, already fixed and backported to stable branches, we can carry these patches.
