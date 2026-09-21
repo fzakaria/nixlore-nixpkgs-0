@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] whisparr_3: init at 3.6.2-release.1727
-Date: Mon, 21 Sep 2026 11:48:48 +0000
-Message-ID: <541612.c5759998306@nixpkgs.nixlore.dev>
-In-Reply-To: <541612@nixpkgs.nixlore.dev>
-References: <541612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvm-mos: init at 0-unstable-2026-04-23
+Date: Mon, 21 Sep 2026 22:42:21 +0000
+Message-ID: <541616.c5768525817@nixpkgs.nixlore.dev>
+In-Reply-To: <541616@nixpkgs.nixlore.dev>
+References: <541616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541612#issuecomment-5759998306
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/541616#issuecomment-5768525817
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you thought about using `whisparr_2` and `whisparr_3` as the package names, with `whisparr = whisparr_2`?  to me that would be more consistent with other things where multiple versions are packaged, and would give a clear path to defaulting it to _3 in the future.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7610
