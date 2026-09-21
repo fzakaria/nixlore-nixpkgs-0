@@ -1,85 +1,115 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/44] jpexs: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:43 +0000
-Message-ID: <565437.patch.32c63f3aa64d@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/44] scenic-view: use copyDesktopItems for desktop entry installation, use finalAttrs
+Date: Mon, 21 Sep 2026 07:20:44 +0000
+Message-ID: <565437.patch.bff0fb36408e@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/32c63f3aa64d383b488aeb2200c6de28f9c2f906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/bff0fb36408e5cc0a8672bfc56c723806c3c170f
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jp/jpexs/package.nix | 37 ++++++++++++++++++-------------
- 1 file changed, 22 insertions(+), 15 deletions(-)
+ pkgs/by-name/sc/scenic-view/package.nix | 49 ++++++++++++-------------
+ 1 file changed, 24 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/by-name/jp/jpexs/package.nix b/pkgs/by-name/jp/jpexs/package.nix
-index 3a497d601d8e..439156f8c6b4 100644
---- a/pkgs/by-name/jp/jpexs/package.nix
-+++ b/pkgs/by-name/jp/jpexs/package.nix
-@@ -4,6 +4,7 @@
-   fetchzip,
-   makeWrapper,
+diff --git a/pkgs/by-name/sc/scenic-view/package.nix b/pkgs/by-name/sc/scenic-view/package.nix
+index ff33518da51a..4055d26fefd6 100644
+--- a/pkgs/by-name/sc/scenic-view/package.nix
++++ b/pkgs/by-name/sc/scenic-view/package.nix
+@@ -7,6 +7,7 @@
+   gradle_8,
+   fetchpatch2,
    makeDesktopItem,
 +  copyDesktopItems,
-   jdk8,
+   makeWrapper,
  }:
+ let
+@@ -17,36 +18,20 @@ let
+     }
+   );
  
-@@ -19,7 +20,10 @@ stdenv.mkDerivation (finalAttrs: {
++  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
++  gradle = gradle_8;
++in
++stdenv.mkDerivation (finalAttrs: {
+   pname = "scenic-view";
+   version = "11.0.2";
  
-   dontBuild = true;
+   src = fetchFromGitHub {
+     owner = "JonathanGiles";
+     repo = "scenic-view";
+-    rev = version;
++    rev = finalAttrs.version;
+     sha256 = "1idfh9hxqs4fchr6gvhblhvjqk4mpl4rnpi84vn1l3yb700z7dwy";
+   };
  
--  nativeBuildInputs = [ makeWrapper ];
-+  nativeBuildInputs = [
-+    makeWrapper
+-  # "Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0."
+-  gradle = gradle_8;
+-
+-  desktopItem = makeDesktopItem {
+-    name = "scenic-view";
+-    desktopName = "scenic-view";
+-    exec = "scenic-view";
+-    comment = "JavaFx application to visualize and modify the scenegraph of running JavaFx applications.";
+-    mimeTypes = [
+-      "application/java"
+-      "application/java-vm"
+-      "application/java-archive"
+-    ];
+-    categories = [ "Development" ];
+-  };
+-
+-in
+-stdenv.mkDerivation rec {
+-  inherit pname version src;
+-
+   patches = [
+     (fetchpatch2 {
+       url = "https://github.com/JonathanGiles/scenic-view/commit/0f682bba77e9662ce860216987c94e468f5da421.patch?full_index=1";
+@@ -60,10 +45,26 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [
+     gradle
+     makeWrapper
 +    copyDesktopItems
 +  ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -30,25 +34,28 @@ stdenv.mkDerivation (finalAttrs: {
-     cp ffdec.jar $out/share/ffdec
-     cp -r lib $out/share/ffdec
-     cp icon.png $out/share/icons/hicolor/512x512/apps/ffdec.png
--    cp -r ${finalAttrs.desktopItem}/share/applications $out/share
- 
-     makeWrapper ${jdk8}/bin/java $out/bin/ffdec \
-       --add-flags "-jar $out/share/ffdec/ffdec.jar"
 +
-+    runHook postInstall
++  desktopItems = [
++    (makeDesktopItem {
++      name = "scenic-view";
++      desktopName = "scenic-view";
++      exec = "scenic-view";
++      comment = "JavaFx application to visualize and modify the scenegraph of running JavaFx applications.";
++      mimeTypes = [
++        "application/java"
++        "application/java-vm"
++        "application/java-archive"
++      ];
++      categories = [ "Development" ];
++    })
+   ];
+ 
+   mitmCache = gradle.fetchDeps {
+-    inherit pname;
++    inherit (finalAttrs) pname;
+     data = ./deps.json;
+   };
+ 
+@@ -81,8 +82,6 @@ stdenv.mkDerivation rec {
+     runHook postInstall
    '';
  
--  desktopItem = makeDesktopItem rec {
--    name = "ffdec";
--    exec = name;
--    icon = name;
--    desktopName = "JPEXS Free Flash Decompiler";
--    genericName = "Flash Decompiler";
--    comment = finalAttrs.meta.description;
--    categories = [
--      "Development"
--      "Java"
--    ];
--    startupWMClass = "com-jpexs-decompiler-flash-gui-Main";
--  };
-+  desktopItems = [
-+    (makeDesktopItem rec {
-+      name = "ffdec";
-+      exec = name;
-+      icon = name;
-+      desktopName = "JPEXS Free Flash Decompiler";
-+      genericName = "Flash Decompiler";
-+      comment = finalAttrs.meta.description;
-+      categories = [
-+        "Development"
-+        "Java"
-+      ];
-+      startupWMClass = "com-jpexs-decompiler-flash-gui-Main";
-+    })
-+  ];
- 
+-  desktopItems = [ desktopItem ];
+-
    meta = {
-     description = "Flash SWF decompiler and editor";
+     broken =
+       stdenv.hostPlatform.isDarwin || (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64);
+@@ -102,4 +101,4 @@ stdenv.mkDerivation rec {
+     maintainers = with lib.maintainers; [ wirew0rm ];
+     platforms = lib.platforms.all;
+   };
+-}
++})
