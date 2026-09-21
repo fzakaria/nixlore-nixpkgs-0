@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megasync: 6.5.1.0 -> 6.6.2.0
-Date: Mon, 21 Sep 2026 20:53:21 +0000
-Message-ID: <565649.patch.c9afe63e4f80@nixpkgs.nixlore.dev>
-In-Reply-To: <565649@nixpkgs.nixlore.dev>
-References: <565649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.misaka: drop
+Date: Mon, 21 Sep 2026 20:55:00 +0000
+Message-ID: <565604.merged.1790024100@nixpkgs.nixlore.dev>
+In-Reply-To: <565604@nixpkgs.nixlore.dev>
+References: <565604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565649/commits/c9afe63e4f803b780f8a510e1f7a84dc0c42aece
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565604
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/megasync/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
-index ebe590af1e0b..5249a73223e4 100644
---- a/pkgs/by-name/me/megasync/package.nix
-+++ b/pkgs/by-name/me/megasync/package.nix
-@@ -34,13 +34,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "megasync";
--  version = "6.5.1.0";
-+  version = "6.6.2.0";
- 
-   src = fetchFromGitHub rec {
-     owner = "meganz";
-     repo = "MEGAsync";
-     tag = "v${finalAttrs.version}_Linux";
--    hash = "sha256-SkLh2YmXCzrVJs01FhqrSIeeacJCB2KPu61fKoZ/26s=";
-+    hash = "sha256-q3eaq3oZ1SUiZhUoML31GWjWsR8nQm9ec0tEa+AwrXg=";
-     fetchSubmodules = false; # DesignTokensImporter cannot be fetched, see #1010 in github:meganz/megasync
-     leaveDotGit = true;
-     postFetch = ''
+Merged into master as 6aba04d0e9e59c4435412f212b1be2d996c03d34.
