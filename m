@@ -1,30 +1,27 @@
-From: "Benedikt Spies" <benedikt.spies@gmail.com>
+From: "alden" <alden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gom: fix cross compilation
-Date: Mon, 21 Sep 2026 23:29:09 +0000
-Message-ID: <565676.patch.457cacba923c@nixpkgs.nixlore.dev>
-In-Reply-To: <565676@nixpkgs.nixlore.dev>
-References: <565676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fooyin: 0.12.6 -> 0.13.1
+Date: Mon, 21 Sep 2026 23:32:25 +0000
+Message-ID: <565675.c5769008489@nixpkgs.nixlore.dev>
+In-Reply-To: <565675@nixpkgs.nixlore.dev>
+References: <565675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565676/commits/457cacba923c72df12216bcc90c8c059e2d6a1f6
-X-GitHub-Login: birneee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565675#issuecomment-5769008489
+X-GitHub-Login: alden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gom/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/gom/package.nix b/pkgs/by-name/go/gom/package.nix
-index 13fe4dd98f14..e2ccfb413861 100644
---- a/pkgs/by-name/go/gom/package.nix
-+++ b/pkgs/by-name/go/gom/package.nix
-@@ -36,6 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-     meson
-     ninja
-     pkg-config
-+    python3
-   ];
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565675`
+Commit: `6f983779b25a35e6a4c2d8efbadd63dd803cab1e`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fooyin
