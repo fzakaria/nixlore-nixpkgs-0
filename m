@@ -1,60 +1,75 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/44] hottext: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:17 +0000
-Message-ID: <565437.patch.21ef1c010bda@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/44] folo: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:18 +0000
+Message-ID: <565437.patch.33c371a1b46a@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/21ef1c010bda9fe51ff5a0ccd2d99a19d50f17dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/33c371a1b46af34d1dbf6350709daa60fb2f0df5
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ho/hottext/package.nix | 23 +++++++++++++----------
- 1 file changed, 13 insertions(+), 10 deletions(-)
+ pkgs/by-name/fo/folo/package.nix | 25 +++++++++++++------------
+ 1 file changed, 13 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/ho/hottext/package.nix b/pkgs/by-name/ho/hottext/package.nix
-index 4519aaf47873..3241b0c391a3 100644
---- a/pkgs/by-name/ho/hottext/package.nix
-+++ b/pkgs/by-name/ho/hottext/package.nix
-@@ -2,6 +2,7 @@
+diff --git a/pkgs/by-name/fo/folo/package.nix b/pkgs/by-name/fo/folo/package.nix
+index b5c36b0cd7a8..abf78960fcaf 100644
+--- a/pkgs/by-name/fo/folo/package.nix
++++ b/pkgs/by-name/fo/folo/package.nix
+@@ -5,6 +5,7 @@
+   imagemagick,
    lib,
-   buildNimPackage,
-   fetchFromSourcehut,
-+  copyDesktopItems,
-   gentium-plus,
    makeDesktopItem,
- }:
-@@ -21,17 +22,19 @@ buildNimPackage (finalAttrs: {
++  copyDesktopItems,
+   makeWrapper,
+   nodejs,
+   pnpm_11,
+@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pnpm_11
+     makeWrapper
+     imagemagick
++    copyDesktopItems
+   ];
  
-   env.HOTTEXT_FONT_PATH = "${gentium-plus}/share/fonts/truetype/GentiumPlus-Regular.ttf";
+   pnpmDeps = fetchPnpmDeps {
+@@ -84,15 +86,17 @@ stdenv.mkDerivation (finalAttrs: {
+     echo 'verifyDepsBeforeRun: false' >> pnpm-workspace.yaml
+   '';
  
 -  desktopItem = makeDesktopItem {
+-    name = "folo";
+-    desktopName = "Folo";
+-    comment = "Next generation information browser";
+-    icon = "follow";
+-    exec = "follow";
 -    categories = [ "Utility" ];
--    comment = finalAttrs.meta.description;
--    desktopName = "hottext";
--    exec = "hottext";
--    name = "hottext";
+-    mimeTypes = [ "x-scheme-handler/follow" ];
 -  };
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+  ];
- 
--  postInstall = ''
--    cp -r $desktopItem/* $out
--  '';
 +  desktopItems = [
 +    (makeDesktopItem {
++      name = "folo";
++      desktopName = "Folo";
++      comment = "Next generation information browser";
++      icon = "follow";
++      exec = "follow";
 +      categories = [ "Utility" ];
-+      comment = finalAttrs.meta.description;
-+      desktopName = "hottext";
-+      exec = "hottext";
-+      name = "hottext";
++      mimeTypes = [ "x-scheme-handler/follow" ];
 +    })
 +  ];
  
-   meta = finalAttrs.src.meta // {
-     description = "Simple RSVP speed-reading utility";
+   icon = finalAttrs.src + "/apps/desktop/resources/icon.png";
+ 
+@@ -126,9 +130,6 @@ stdenv.mkDerivation (finalAttrs: {
+       --add-flags $out/share/follow/apps/desktop \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+ 
+-    install -m 444 -D "${finalAttrs.desktopItem}/share/applications/"* \
+-        -t $out/share/applications/
+-
+     for size in 16 24 32 48 64 128 256 512; do
+       mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+       convert -background none -resize "$size"x"$size" ${finalAttrs.icon} $out/share/icons/hicolor/"$size"x"$size"/apps/follow.png
