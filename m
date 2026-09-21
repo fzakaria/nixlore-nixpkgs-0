@@ -1,15 +1,17 @@
-From: "pseudocc" <pseudocc@users.noreply.github.com>
+From: "Ag1O1" <Ag1O1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-npu-driver: 1.35.0 -> 1.38.0
-Date: Mon, 21 Sep 2026 01:51:32 +0000
-Message-ID: <562304.c5754385388@nixpkgs.nixlore.dev>
-In-Reply-To: <562304@nixpkgs.nixlore.dev>
-References: <562304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tlp: fix small typo
+Date: Mon, 21 Sep 2026 06:06:11 +0000
+Message-ID: <562376.c5756099473@nixpkgs.nixlore.dev>
+In-Reply-To: <562376@nixpkgs.nixlore.dev>
+References: <562376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562304#issuecomment-5754385388
-X-GitHub-Login: pseudocc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562376#issuecomment-5756099473
+X-GitHub-Login: Ag1O1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot
+> Please make sure to follow our commit guidelines, `nixos/tlp: fix small typo` would pass the ci
+
+Fixed that a couple of days ago
