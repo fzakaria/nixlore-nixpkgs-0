@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.jaxe: 0-unstable-2026-04-02 -> 0-unstable-2026-07-24
+Subject: Re: [PATCH 0/1] libretro.snes9x: 0-unstable-2026-09-04 -> 0-unstable-2026-09-20
 Date: Mon, 21 Sep 2026 15:43:48 +0000
-Message-ID: <565406.c5763256188@nixpkgs.nixlore.dev>
-In-Reply-To: <565406@nixpkgs.nixlore.dev>
-References: <565406@nixpkgs.nixlore.dev>
+Message-ID: <565475.c5763256412@nixpkgs.nixlore.dev>
+In-Reply-To: <565475@nixpkgs.nixlore.dev>
+References: <565475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565406#issuecomment-5763256188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565475#issuecomment-5763256412
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
