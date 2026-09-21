@@ -1,46 +1,46 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "rhousand" <rhousand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-graph: 0.0.6 -> 0.1.1
-Date: Mon, 21 Sep 2026 16:46:20 +0000
-Message-ID: <565557.c5764143572@nixpkgs.nixlore.dev>
-In-Reply-To: <565557@nixpkgs.nixlore.dev>
-References: <565557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] titus: init at 1.2.9
+Date: Mon, 21 Sep 2026 16:48:11 +0000
+Message-ID: <565565.r5269359499@nixpkgs.nixlore.dev>
+In-Reply-To: <565565@nixpkgs.nixlore.dev>
+References: <565565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565557#issuecomment-5764143572
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565565#pullrequestreview-5269359499
+X-GitHub-Login: rhousand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+## `nixpkgs-review` result
 
-Command: `nixpkgs-review pr 565557`
-Commit: [`80818806c408fa90bc4bbe5e55df82e2ff7066b9`](https://github.com/NixOS/nixpkgs/commit/80818806c408fa90bc4bbe5e55df82e2ff7066b9) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/80818806c408fa90bc4bbe5e55df82e2ff7066b9..pull/565557/head))
-Merge: [`3f0131e8d393f3980e336c2f007f3d9b922c1c0a`](https://github.com/NixOS/nixpkgs/commit/3f0131e8d393f3980e336c2f007f3d9b922c1c0a)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Triggered by @AlexAntonik (55547934)
-Logs: https://github.com/AlexAntonik/nixpkgs-review-gha/actions/runs/35627273216/attempts/1
+Command: `nixpkgs-review pr 565565`
+Commit: `7b28e0766f1c969696d6113ecb699390148c0f75`
 
 ---
-### `x86_64-linux`
-:white_check_mark: 1 package built:
+### `aarch64-darwin`
 
-- nix-graph
+  ✅ 1 package built:
 
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- nix-graph
+- titus
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
 
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
+Built and ran on aarch64-darwin. `titus version` prints `Titus 1.2.9 (Go port of NoseyParker)`.
 
-- nix-graph
+Checked a couple of things that looked like they might be redundant, and both turned out to be load-bearing — noting it so nobody else removes them:
+
+- `gitMinimal` in `nativeBuildInputs` is required. Dropping it fails `pkg/enum` tests: `git_test.go:395: failed to init git repo: exec: "git": executable file not found in $PATH`.
+- `__darwinAllowLocalNetworking = true` is required. Built sandboxed without it on aarch64-darwin, `cmd/titus` fails where tests call `httptest.NewServer` (`scan_scoring_scope_test.go:24`).
+
+`buildGo127Module` also matches `go.mod` (`go 1.27.0`), and `asl20` matches upstream's Apache-2.0.
+
+One small thing:
+
+- `versionCheckProgramArg = [ "version" ];` would be better as a string, `versionCheckProgramArg = "version";`. The hook consumes it as a scalar (`pkgs/by-name/ve/versionCheckHook/hook.sh:71`, `cmdArg="$versionCheckProgramArg"`), and with `__structuredAttrs = true` a list becomes a bash array, so only element 0 is used. Works today because there's exactly one element, but a second arg would be silently dropped. In-tree usage is ~440 string to ~36 list.
+
+Reviewed-by: rhousand <rhousand@users.noreply.github.com>
