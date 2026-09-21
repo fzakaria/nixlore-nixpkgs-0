@@ -1,24 +1,15 @@
-From: "ekhh" <ekhh@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/limine: respect mkDefault and fix defaultText
-Date: Sun, 20 Sep 2026 19:47:37 +0000
-Message-ID: <564052.rc4057903390@nixpkgs.nixlore.dev>
-In-Reply-To: <564052.rc4057045304@nixpkgs.nixlore.dev>
-References: <564052@nixpkgs.nixlore.dev> <564052.rc4057045304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.ms-azuretools.vscode-bicep: 0.46.1 -> 0.47.16
+Date: Mon, 21 Sep 2026 05:13:14 +0000
+Message-ID: <563634.merged.1789967594@nixpkgs.nixlore.dev>
+In-Reply-To: <563634@nixpkgs.nixlore.dev>
+References: <563634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564052#discussion_r4057903390
-X-GitHub-Login: ekhh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563634
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/limine/limine.nix b/nixos/modules/system/boot/loader/limine/limine.nix
-> @@ -281,7 +281,8 @@ in
->        };
->  
->        backdrop = lib.mkOption {
-> -        default = null;
-> +        default = if (cfg.style.wallpapers == [ defaultWallpaper ]) then "2F302F" else null;
-> +        defaultText = lib.literalExpression "null";
-
-Updated `defaultText`.
+Merged into master as 88668dd96bbc9352b0b31b08c28fc78af612dded.
