@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-custodian: 0.9.51.0 -> 0.9.52.0
-Date: Mon, 21 Sep 2026 09:54:48 +0000
-Message-ID: <562430.merged.1789984488@nixpkgs.nixlore.dev>
-In-Reply-To: <562430@nixpkgs.nixlore.dev>
-References: <562430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tlp: fix small typo
+Date: Mon, 21 Sep 2026 11:42:20 +0000
+Message-ID: <562376.merged.1789990940@nixpkgs.nixlore.dev>
+In-Reply-To: <562376@nixpkgs.nixlore.dev>
+References: <562376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562430
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562376
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c3c9c120674ad369375386db5b35a3575199499.
+Merged into master as d54f2c5d043639b3f1bdeb18d7a217fb81d2775c.
