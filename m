@@ -1,39 +1,56 @@
-From: "leonm1" <leonm1@users.noreply.github.com>
+From: "Matt Leon" <ml@mattleon.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] matter-server: migrate to compatibility layer for matterjs-server
-Date: Mon, 21 Sep 2026 00:30:47 +0000
-Message-ID: <565383@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] matterjs-server: add configuration option for state directory
+Date: Mon, 21 Sep 2026 00:30:48 +0000
+Message-ID: <565383.patch.1f5ab223105d@nixpkgs.nixlore.dev>
+In-Reply-To: <565383@nixpkgs.nixlore.dev>
+References: <565383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565383/commits/1f5ab223105d8fa1c19213a7d008c6dca088d2d6
 X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+This enables matter-server module users' existing config to be ported over to the new matterjs-server module.
 
-Replaces `services.matter-server` with a shim that forwards configuration options to `services.matterjs-server`. Users' stateful data and configuration (including commissioned devices) from matter-server is preserved and migrated to matterjs-server.
-
-This successfully migrated my devices on my local system.
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [x] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
+Signed-off-by: Matt Leon <ml@mattleon.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565383
-base-commit: 616fa2bb9d16e3637ea0b6c41cf09f88ca8244a8
+ .../services/home-automation/matterjs-server.nix       | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/home-automation/matterjs-server.nix b/nixos/modules/services/home-automation/matterjs-server.nix
+index 874572600712..fca867d387d8 100644
+--- a/nixos/modules/services/home-automation/matterjs-server.nix
++++ b/nixos/modules/services/home-automation/matterjs-server.nix
+@@ -35,6 +35,12 @@ in
+       {option}`services.matterjs-server.extraArgs`
+     '';
+ 
++    stateDirectoryName = lib.mkOption {
++      type = lib.types.str;
++      default = "matterjs-server";
++      description = "State directory for configuration data managed by systemd under the state directory root, such as /var/lib.";
++    };
++
+     extraArgs = lib.mkOption {
+       type = lib.types.listOf lib.types.str;
+       default = [ ];
+@@ -73,7 +79,7 @@ in
+           ExecStart = lib.escapeShellArgs (
+             [
+               (lib.getExe cfg.package)
+-              "--storage-path=%S/matterjs-server"
++              "--storage-path=%S/${cfg.stateDirectoryName}"
+               "--listen-address=${cfg.listenAddress}"
+               "--port=${toString cfg.port}"
+               "--production-mode"
+@@ -81,7 +87,7 @@ in
+             ++ cfg.extraArgs
+           );
+ 
+-          StateDirectory = "matterjs-server";
++          StateDirectory = cfg.stateDirectoryName;
+           StateDirectoryMode = "0700";
+ 
+           DynamicUser = true;
