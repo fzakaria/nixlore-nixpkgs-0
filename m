@@ -1,12 +1,12 @@
 From: "Marcos Kanagawa" <marcos@kanagawa.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add kanagawamarcos
-Date: Mon, 21 Sep 2026 17:54:29 +0000
-Message-ID: <565615.patch.9f6ac9f5c282@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ntsc-rs: init at 0.9.6
+Date: Mon, 21 Sep 2026 17:54:30 +0000
+Message-ID: <565615.patch.99270164edb4@nixpkgs.nixlore.dev>
 In-Reply-To: <565615@nixpkgs.nixlore.dev>
 References: <565615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565615/commits/9f6ac9f5c282d3d660bbc3f14c97a377a762b0ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565615/commits/99270164edb43f5b60d012dafedb70a58c87077c
 X-GitHub-Login: KanagawaMarcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,23 +14,152 @@ Content-Transfer-Encoding: 8bit
 
 Assisted-by: Claude Code (claude-opus-5)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/nt/ntsc-rs/package.nix | 139 ++++++++++++++++++++++++++++
+ 1 file changed, 139 insertions(+)
+ create mode 100644 pkgs/by-name/nt/ntsc-rs/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 05512ae83dbd..46cb9fe6a09f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -14712,6 +14712,12 @@
-     githubId = 54859825;
-     keys = [ { fingerprint = "B2D0 AA53 8DBE 60B0 0811  3FC0 2D52 5F67 791E 5834"; } ];
-   };
-+  kanagawamarcos = {
-+    name = "Kanagawa Marcos";
-+    email = "marcos@kanagawa.io";
-+    github = "KanagawaMarcos";
-+    githubId = 19848508;
+diff --git a/pkgs/by-name/nt/ntsc-rs/package.nix b/pkgs/by-name/nt/ntsc-rs/package.nix
+new file mode 100644
+index 000000000000..7102c42ef7bf
+--- /dev/null
++++ b/pkgs/by-name/nt/ntsc-rs/package.nix
+@@ -0,0 +1,139 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++  pkg-config,
++  makeWrapper,
++  copyDesktopItems,
++  makeDesktopItem,
++  fontconfig,
++  glib,
++  gst_all_1,
++  openssl,
++  libGL,
++  libxkbcommon,
++  vulkan-loader,
++  wayland,
++  libx11,
++  libxcursor,
++  libxi,
++  libxrandr,
++}:
++
++let
++  # Upstream's Linux install instructions ask for the base, good, bad, ugly and
++  # libav plugin sets: https://ntsc.rs/docs/standalone-installation/
++  gstPlugins = with gst_all_1; [
++    gstreamer
++    gst-plugins-base
++    gst-plugins-good
++    gst-plugins-bad
++    gst-plugins-ugly
++    gst-libav
++  ];
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "ntsc-rs";
++  version = "0.9.6";
++
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "ntsc-rs";
++    repo = "ntsc-rs";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Igb8FqxmbSCA2oZf0TJi8hA59xTCB27VKUGsE5Gnm0o=";
 +  };
-   kanashimia = {
-     email = "chad@redpilled.dev";
-     github = "kanashimia";
++
++  cargoHash = "sha256-TZHJC4C1MxWyONF1SQGqz0YMZVConjXIyCoFqIzEujc=";
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++    pkg-config
++  ];
++
++  buildInputs = [
++    fontconfig
++    glib
++    openssl
++  ]
++  ++ gstPlugins;
++
++  # Only the standalone GUI and the CLI are built. The OpenFX plugin needs the
++  # openfx git submodule, which the release tarball does not carry, and the
++  # After Effects plugin is not useful on Linux.
++  cargoBuildFlags = [
++    "--package"
++    "ntsc-rs-gui"
++    "--bin"
++    "ntsc-rs-standalone"
++    "--bin"
++    "ntsc-rs-cli"
++  ];
++
++  cargoTestFlags = [
++    "--package"
++    "ntsc-rs"
++    "--package"
++    "ntsc-rs-gui"
++  ];
++
++  postInstall = ''
++    install -Dm444 assets/icon.svg $out/share/icons/hicolor/scalable/apps/ntsc-rs.svg
++  '';
++
++  postFixup = ''
++    # winit and wgpu dlopen these; they are absent from the binary's DT_NEEDED.
++    # wgpu tries Vulkan before falling back to GL, so vulkan-loader matters.
++    patchelf --add-rpath "${
++      lib.makeLibraryPath [
++        libGL
++        libx11
++        libxcursor
++        libxi
++        libxkbcommon
++        libxrandr
++        vulkan-loader
++        wayland
++      ]
++    }" $out/bin/ntsc-rs-standalone
++
++    for bin in ntsc-rs-standalone ntsc-rs-cli; do
++      wrapProgram $out/bin/$bin \
++        --prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "${
++          lib.makeSearchPathOutput "lib" "lib/gstreamer-1.0" gstPlugins
++        }"
++    done
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "ntsc-rs";
++      desktopName = "ntsc-rs";
++      comment = "Analog video and VHS effect";
++      exec = "ntsc-rs-standalone";
++      icon = "ntsc-rs";
++      categories = [
++        "AudioVideo"
++        "AudioVideoEditing"
++        "Video"
++      ];
++    })
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Analog video and VHS effect for images and videos";
++    homepage = "https://ntsc.rs/";
++    changelog = "https://github.com/ntsc-rs/ntsc-rs/releases/tag/v${finalAttrs.version}";
++    # The standalone GUI in crates/gui is GPL-3.0; the ntscrs library it builds
++    # on is tri-licensed MIT/ISC/Apache-2.0.
++    license = lib.licenses.gpl3Only;
++    mainProgram = "ntsc-rs-standalone";
++    maintainers = with lib.maintainers; [ kanagawamarcos ];
++    platforms = lib.platforms.linux;
++  };
++})
