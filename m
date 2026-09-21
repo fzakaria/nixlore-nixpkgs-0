@@ -1,23 +1,17 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/systemd-shutdown: Test pre-exitrd shutdown scripts
-Date: Mon, 21 Sep 2026 15:14:16 +0000
-Message-ID: <565136.rc4063513967@nixpkgs.nixlore.dev>
-In-Reply-To: <565136.rc4061348979@nixpkgs.nixlore.dev>
-References: <565136@nixpkgs.nixlore.dev> <565136.rc4061348979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlax: 2.2.6 -> 2.2.7
+Date: Mon, 21 Sep 2026 15:47:54 +0000
+Message-ID: <565109.r5268706969@nixpkgs.nixlore.dev>
+In-Reply-To: <565109@nixpkgs.nixlore.dev>
+References: <565109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565136#discussion_r4063513967
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565109#pullrequestreview-5268706969
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
-> @@ -1061,7 +1061,7 @@ def console_interact(self) -> None:
->                  break
->              self.send_console(char.decode())
->  
-> -    def wait_for_shutdown(self) -> None:
-> +    def wait_for_shutdown(self, timeout: Duration | None = None) -> None:
+Approved.
 
-Done
+Reviewed-by: 6543 <6543@users.noreply.github.com>
