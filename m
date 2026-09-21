@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ameba-ls: add updateScript, 0.1.0 -> 0.2.0
-Date: Sun, 20 Sep 2026 23:27:49 +0000
-Message-ID: <556801.merged.1789946869@nixpkgs.nixlore.dev>
-In-Reply-To: <556801@nixpkgs.nixlore.dev>
-References: <556801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] wivrn: enable building debug information, remove unnecessary default service environment variables
+Date: Mon, 21 Sep 2026 00:31:48 +0000
+Message-ID: <557049.merged.1789950708@nixpkgs.nixlore.dev>
+In-Reply-To: <557049@nixpkgs.nixlore.dev>
+References: <557049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556801
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557049
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ec4620bc7ec0a19660cf2c8d42aea72801239e8.
+Merged into release-26.05 as 8d26a302cb51d9ab57bdbaff87360c2754a778c3.
