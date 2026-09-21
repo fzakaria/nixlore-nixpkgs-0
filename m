@@ -1,43 +1,56 @@
-From: "rhousand" <rhousand@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shuck: init at 0.2.3
-Date: Mon, 21 Sep 2026 20:34:50 +0000
-Message-ID: <564243.r5271584965@nixpkgs.nixlore.dev>
-In-Reply-To: <564243@nixpkgs.nixlore.dev>
-References: <564243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tcl8Packages.tclreadline: 2.4.1 -> 2.5.0
+Date: Mon, 21 Sep 2026 21:30:55 +0000
+Message-ID: <564089.c5767797581@nixpkgs.nixlore.dev>
+In-Reply-To: <564089@nixpkgs.nixlore.dev>
+References: <564089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564243#pullrequestreview-5271584965
-X-GitHub-Login: rhousand
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564089#issuecomment-5767797581
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-## `nixpkgs-review` result
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Command: `nixpkgs-review pr 564089`
+Commit: [`50a0e86db969d3dd94a0bf011368156386387275`](https://github.com/NixOS/nixpkgs/commit/50a0e86db969d3dd94a0bf011368156386387275) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/50a0e86db969d3dd94a0bf011368156386387275..pull/564089/head))
+Merge: [`c37e64e8e452d5c8bc55a830a8036e827e0c095e`](https://github.com/NixOS/nixpkgs/commit/c37e64e8e452d5c8bc55a830a8036e827e0c095e)
 
-Command: `nixpkgs-review pr 564243`
-Commit: `42269e20182cc90341ceb41dd05ea4002e05058c`
-
----
-### `aarch64-darwin`
-
-  ✅ 1 package built:
-
-- shuck
+Triggered by @fgaz (8182846)
+Logs: https://github.com/fgaz/nixpkgs-review-gha/actions/runs/35633883673/attempts/2
 
 ---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
 
-Re-reviewed at 42269e2. Thanks for making the change.
+- tclreadline (tcl8Packages.tclreadline)
+- tcl9Packages.tclreadline
+- openroad
+- librelane
 
-I checked the darwin gate, since restricting the skip to darwin asserts the test passes on Linux and my original report only covered aarch64-darwin. It holds up. Built on x86_64-linux against a sandboxed builder (`sandbox = true`) and the test runs and passes there:
-```
-test check_watch_reruns_when_files_change ... ok
-```
-507 tests run on Linux with nothing skipped, so gating on darwin is more accurate than the unconditional skip I originally suggested.
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
 
-One small thing, take it or leave it: `stdenv.buildPlatform.isDarwin` is an unusual spelling in the tree, 17 files in `pkgs/by-name` against 2504 using `stdenv.hostPlatform.isDarwin`. Either can be argued for a test skip since tests execute on the build machine, but `hostPlatform` is the dominant convention and is what a reader will expect.
+- tclreadline (tcl8Packages.tclreadline)
+- tcl9Packages.tclreadline
+- openroad
+- librelane
 
-Reviewed-by: rhousand <rhousand@users.noreply.github.com>
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- openroad
+:white_check_mark: 2 packages built:
+
+- tclreadline (tcl8Packages.tclreadline)
+- tcl9Packages.tclreadline
