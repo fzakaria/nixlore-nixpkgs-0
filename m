@@ -1,15 +1,36 @@
-From: "tristan957" <tristan957@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add tristan957
-Date: Mon, 21 Sep 2026 04:00:15 +0000
-Message-ID: <553798.c5755200631@nixpkgs.nixlore.dev>
-In-Reply-To: <553798@nixpkgs.nixlore.dev>
-References: <553798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babashka: install babashka.cli shell completions on supported versions
+Date: Mon, 21 Sep 2026 09:45:14 +0000
+Message-ID: <553908.c5758500120@nixpkgs.nixlore.dev>
+In-Reply-To: <553908@nixpkgs.nixlore.dev>
+References: <553908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553798#issuecomment-5755200631
-X-GitHub-Login: tristan957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553908#issuecomment-5758500120
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol thanks for sharing that bit of information. I've cherry picked the commit over to https://github.com/NixOS/nixpkgs/pull/549306, which is my attempted to update the mjmap package.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 553908`
+Commit: `a42977ace82afb3d3f327f83d9a521a475f870f0`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- babashka
+- babashka-unwrapped
+- bbin
+- clojure-mcp-light
+- keylight-cli
+- neil
+- tests.writers.bin.babashka
+- tests.writers.simple.babashka
+- tests.writers.wrapping.babashka
+- tests.writers.wrapping.babashka-bin
