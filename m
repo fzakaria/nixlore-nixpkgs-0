@@ -1,32 +1,27 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exo: fix license
-Date: Mon, 21 Sep 2026 10:24:18 +0000
-Message-ID: <565489.patch.fe2449e7f6f5@nixpkgs.nixlore.dev>
-In-Reply-To: <565489@nixpkgs.nixlore.dev>
-References: <565489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-hookshot: 7.4.0 -> 7.5.0
+Date: Mon, 21 Sep 2026 10:24:57 +0000
+Message-ID: <565474.c5758974047@nixpkgs.nixlore.dev>
+In-Reply-To: <565474@nixpkgs.nixlore.dev>
+References: <565474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565489/commits/fe2449e7f6f527c8e258f20977a615750f01bdd0
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565474#issuecomment-5758974047
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/ex/exo/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ex/exo/package.nix b/pkgs/by-name/ex/exo/package.nix
-index 099a702cbe1d..852ef7cd1ba6 100644
---- a/pkgs/by-name/ex/exo/package.nix
-+++ b/pkgs/by-name/ex/exo/package.nix
-@@ -228,7 +228,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     description = "Run your own AI cluster at home with everyday devices";
-     homepage = "https://github.com/exo-explore/exo";
-     changelog = "https://github.com/exo-explore/exo/releases/tag/${finalAttrs.src.tag}";
--    license = lib.licenses.gpl3Only;
-+    license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     mainProgram = "exo";
-     knownVulnerabilities = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565474`
+Commit: `2f50bd4d500be537b33f7ff35ec82cba9e803a0a`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- matrix-hookshot
