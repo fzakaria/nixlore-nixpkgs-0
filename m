@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] swipeaerospace: 0.3.1 -> 0.3.3
-Date: Mon, 21 Sep 2026 21:56:54 +0000
-Message-ID: <565468.merged.1790027814@nixpkgs.nixlore.dev>
-In-Reply-To: <565468@nixpkgs.nixlore.dev>
-References: <565468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asn: 0.82.0 -> 0.83.0
+Date: Mon, 21 Sep 2026 21:58:37 +0000
+Message-ID: <565410.merged.1790027917@nixpkgs.nixlore.dev>
+In-Reply-To: <565410@nixpkgs.nixlore.dev>
+References: <565410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565468
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565410
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ea77a2591d462512708b81c06171cac44bf3f1b.
+Merged into master as 77c4ba09eaf87ecfdebef0fe4301c966c3518319.
