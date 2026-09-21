@@ -1,39 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.snes9x: 0-unstable-2026-09-04 -> 0-unstable-2026-09-20
-Date: Mon, 21 Sep 2026 09:30:28 +0000
-Message-ID: <565475.patch.2ab427e2be89@nixpkgs.nixlore.dev>
-In-Reply-To: <565475@nixpkgs.nixlore.dev>
-References: <565475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 1.20.1 -> 1.20.2
+Date: Mon, 21 Sep 2026 09:31:53 +0000
+Message-ID: <565404.c5758337924@nixpkgs.nixlore.dev>
+In-Reply-To: <565404@nixpkgs.nixlore.dev>
+References: <565404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565475/commits/2ab427e2be895976c739fc74c8a473aa50462bca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565404#issuecomment-5758337924
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/snes9x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/snes9x.nix b/pkgs/by-name/li/libretroPackages/cores/snes9x.nix
-index f5dfd90bbf6d..01f6710487d2 100644
---- a/pkgs/by-name/li/libretroPackages/cores/snes9x.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/snes9x.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "snes9x";
--  version = "0-unstable-2026-09-04";
-+  version = "0-unstable-2026-09-20";
- 
-   src = fetchFromGitHub {
-     owner = "snes9xgit";
-     repo = "snes9x";
--    rev = "7a8878f1306f65594c30b7d86dee41d972c2e495";
--    hash = "sha256-DB4FeJa8XiqClxRCw6J3U1d0qJVtYmQ8wnLdRRPLc2w=";
-+    rev = "cf2b0e5d1759a0dd143949db238e377d146b83ff";
-+    hash = "sha256-K43/8IeLZZ84XazeFeD9EnjqtSlv9rk2/6lMSqh9YMI=";
-   };
- 
-   makefile = "Makefile";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565404`
+Commit: [`675295408b904b9724bc7dfd6ffaeac1c975a471`](https://github.com/NixOS/nixpkgs/commit/675295408b904b9724bc7dfd6ffaeac1c975a471) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/675295408b904b9724bc7dfd6ffaeac1c975a471..pull/565404/head))
+Merge: [`2af71159759d361f9bb7b51426f20671e75283fe`](https://github.com/NixOS/nixpkgs/commit/2af71159759d361f9bb7b51426f20671e75283fe)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/35571224360/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- zed-editor
+- zed-editor-fhs
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- zed-editor
