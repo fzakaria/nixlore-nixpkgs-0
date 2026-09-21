@@ -1,15 +1,15 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ripdrag: 0.4.12 -> 0.4.13
-Date: Mon, 21 Sep 2026 13:51:28 +0000
-Message-ID: <564708.c5761592061@nixpkgs.nixlore.dev>
-In-Reply-To: <564708@nixpkgs.nixlore.dev>
-References: <564708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.21.1 -> 2.22.0
+Date: Mon, 21 Sep 2026 13:52:16 +0000
+Message-ID: <565012.merged.1789998736@nixpkgs.nixlore.dev>
+In-Reply-To: <565012@nixpkgs.nixlore.dev>
+References: <565012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564708#issuecomment-5761592061
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565012
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 61510da20b91a972de45ed09fe97dd426a614d39.
