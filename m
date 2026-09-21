@@ -1,34 +1,34 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] linux_6_18: 6.18.52 -> 6.18.53
-Date: Mon, 21 Sep 2026 21:07:16 +0000
-Message-ID: <565653.patch.df628e7afc72@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] linux_6_12: 6.12.110 -> 6.12.111
+Date: Mon, 21 Sep 2026 21:07:17 +0000
+Message-ID: <565653.patch.781dd2e5d731@nixpkgs.nixlore.dev>
 In-Reply-To: <565653@nixpkgs.nixlore.dev>
 References: <565653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565653/commits/df628e7afc72293ec4ae0e6d6bb8cbdb27a59f0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565653/commits/781dd2e5d731d84d5d16428ed865929392f4e840
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6824a2f1903443d08bd5c18f58339798bc91207e)
+(cherry picked from commit 140834816d088ca622e77e901173f52f3558a07f)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 955993ee2a42..3b36f68dbab6 100644
+index 3b36f68dbab6..c2db8d4f7756 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -30,8 +30,8 @@
+@@ -25,8 +25,8 @@
+         "lts": true
+     },
+     "6.12": {
+-        "version": "6.12.110",
+-        "hash": "sha256:0k2w1lr3h1d814707vfmj826gaz67a9n3msla96zzdlvhghikvlc",
++        "version": "6.12.111",
++        "hash": "sha256:044qhkby6dgrb4mmggk6j0m6dmlw96c9a7v0lq9gm221c9kxqncy",
          "lts": true
      },
      "6.18": {
--        "version": "6.18.52",
--        "hash": "sha256:1f11had1amrvhl5f606ikc9ykrlyf0rvln8rkf2hrsjggm7mcs9b",
-+        "version": "6.18.53",
-+        "hash": "sha256:1q6gfh9v2p5v82p84xjypcdb6kxyp4w4sjhlnjkhhjr4qaavlvsd",
-         "lts": true
-     },
-     "7.2": {
