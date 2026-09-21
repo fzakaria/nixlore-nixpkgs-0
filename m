@@ -1,16 +1,15 @@
-From: "KangaZero" <KangaZero@users.noreply.github.com>
+From: "Atemo-C" <Atemo-C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bunster: 0.9.0 -> 0.14.0
-Date: Sun, 23 Aug 2026 03:16:59 +0000
-Message-ID: <445285.c5383962818@nixpkgs.nixlore.dev>
-In-Reply-To: <445285@nixpkgs.nixlore.dev>
-References: <445285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/{systemd,console}: fix `localectl list-keymaps` and `list-locales`
+Date: Mon, 21 Sep 2026 12:35:35 +0000
+Message-ID: <445146.c5760572748@nixpkgs.nixlore.dev>
+In-Reply-To: <445146@nixpkgs.nixlore.dev>
+References: <445146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445285#issuecomment-5383962818
-X-GitHub-Login: KangaZero
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/445146#issuecomment-5760572748
+X-GitHub-Login: Atemo-C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It has been a while but,
-@yunz-dev will this package be updated with the recommended code changes and merged into `master`?
+I do not like to comment on PRs where I do not contribute myself, but are there any updates on this? Cheers.
