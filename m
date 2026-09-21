@@ -1,34 +1,46 @@
-From: "AlexAntonik" <antonikavv@gmail.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnote: fix license
-Date: Mon, 21 Sep 2026 10:11:23 +0000
-Message-ID: <565483.patch.0a77eab0a9ef@nixpkgs.nixlore.dev>
-In-Reply-To: <565483@nixpkgs.nixlore.dev>
-References: <565483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beads: fix build
+Date: Mon, 21 Sep 2026 10:11:25 +0000
+Message-ID: <565480.c5758807562@nixpkgs.nixlore.dev>
+In-Reply-To: <565480@nixpkgs.nixlore.dev>
+References: <565480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565483/commits/0a77eab0a9efbe70c5bf2dc86f94978a9a804281
-X-GitHub-Login: AlexAntonik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565480#issuecomment-5758807562
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: AlexAntonik <antonikavv@gmail.com>
----
- pkgs/by-name/dn/dnote/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+## :x: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/dn/dnote/package.nix b/pkgs/by-name/dn/dnote/package.nix
-index 2a4e15380060..cf4baf62e0a1 100644
---- a/pkgs/by-name/dn/dnote/package.nix
-+++ b/pkgs/by-name/dn/dnote/package.nix
-@@ -128,9 +128,6 @@ buildGoModule rec {
-     changelog = "https://github.com/dnote/dnote/blob/cli-v${version}/CHANGELOG.md";
-     platforms = lib.platforms.unix;
-     maintainers = with lib.maintainers; [ bot-wxt1221 ];
--    license = with lib.licenses; [
--      gpl3Only
--      agpl3Only
--    ];
-+    license = lib.licenses.asl20;
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565480`
+Commit: [`c824275208757e5e60cd7c53b945d9ebbe17dd06`](https://github.com/NixOS/nixpkgs/commit/c824275208757e5e60cd7c53b945d9ebbe17dd06) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c824275208757e5e60cd7c53b945d9ebbe17dd06..pull/565480/head))
+Merge: [`2e5d23ed425849d21ccfd64dd0cc0ea58343d6ca`](https://github.com/NixOS/nixpkgs/commit/2e5d23ed425849d21ccfd64dd0cc0ea58343d6ca)
+
+Triggered by @imcvampire (9426721)
+Logs: https://github.com/imcvampire/nixpkgs-review-gha/actions/runs/35585839165/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- beads
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- beads
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- beads
