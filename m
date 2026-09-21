@@ -1,49 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "leonm1" <leonm1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] renovate: 44.79.2 -> 44.104.0
-Date: Mon, 21 Sep 2026 00:30:35 +0000
-Message-ID: <565382.patch.10116795872b@nixpkgs.nixlore.dev>
-In-Reply-To: <565382@nixpkgs.nixlore.dev>
-References: <565382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] matter-server: migrate to compatibility layer for matterjs-server
+Date: Mon, 21 Sep 2026 00:30:47 +0000
+Message-ID: <565383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565382/commits/10116795872b8ed839f6b87556e0344870812384
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565383
+X-GitHub-Login: leonm1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/renovate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/re/renovate/package.nix b/pkgs/by-name/re/renovate/package.nix
-index 018b03f38b18..1368e5416742 100644
---- a/pkgs/by-name/re/renovate/package.nix
-+++ b/pkgs/by-name/re/renovate/package.nix
-@@ -22,7 +22,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "renovate";
--  version = "44.79.2";
-+  version = "44.104.0";
- 
-   __structuredAttrs = true;
-   strictDeps = true;
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "renovatebot";
-     repo = "renovate";
-     tag = finalAttrs.version;
--    hash = "sha256-Ri+McxQGyuyT0kehg57qeaAhRrHhJbC/PUkgAMi6hvE=";
-+    hash = "sha256-SoSrjApNDeCqKCmoP87jkV8FFsEkDlnXc7W/PKh+jqE=";
-   };
- 
-   postPatch = ''
-@@ -56,7 +56,7 @@ stdenv.mkDerivation (finalAttrs: {
-     inherit (finalAttrs) pname version src;
-     inherit pnpm;
-     fetcherVersion = 4;
--    hash = "sha256-FPLv30F2NwE+2NfXDOqGj++0/IkKYq7LBej/6SgrRhQ=";
-+    hash = "sha256-ywwJgQEqIhxR/VFOd4bsUs7aQwMES5C8nzVx0uA965A=";
-   };
- 
-   env.COREPACK_ENABLE_STRICT = 0;
+Replaces `services.matter-server` with a shim that forwards configuration options to `services.matterjs-server`. Users' stateful data and configuration (including commissioned devices) from matter-server is preserved and migrated to matterjs-server.
+
+This successfully migrated my devices on my local system.
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [x] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565383
+base-commit: 616fa2bb9d16e3637ea0b6c41cf09f88ca8244a8
