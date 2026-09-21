@@ -1,262 +1,913 @@
 From: "Marcos Kanagawa" <marcos@kanagawa.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] emgucv: init at 4.13.0
-Date: Mon, 21 Sep 2026 17:27:05 +0000
-Message-ID: <565611.patch.d7f605a5aea0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] uvtools: init at 7.0.3
+Date: Mon, 21 Sep 2026 17:27:06 +0000
+Message-ID: <565611.patch.8c35a71e0de1@nixpkgs.nixlore.dev>
 In-Reply-To: <565611@nixpkgs.nixlore.dev>
 References: <565611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565611/commits/d7f605a5aea0e8827f772aa15a5b55f247d125a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565611/commits/8c35a71e0de164d4f0fc01c792de4528b6016258
 X-GitHub-Login: KanagawaMarcos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds libcvextern.so, the native half of the Emgu CV OpenCV wrapper,
-following upstream's "mini" profile - the configuration published as the
-Emgu.CV.runtime.mini.* NuGet packages.
-
 Assisted-by: Claude Code (claude-opus-5)
 ---
- pkgs/by-name/em/emgucv/package.nix | 232 +++++++++++++++++++++++++++++
- 1 file changed, 232 insertions(+)
- create mode 100644 pkgs/by-name/em/emgucv/package.nix
+ pkgs/by-name/uv/uvtools/deps.json   | 727 ++++++++++++++++++++++++++++
+ pkgs/by-name/uv/uvtools/package.nix | 152 ++++++
+ 2 files changed, 879 insertions(+)
+ create mode 100644 pkgs/by-name/uv/uvtools/deps.json
+ create mode 100644 pkgs/by-name/uv/uvtools/package.nix
 
-diff --git a/pkgs/by-name/em/emgucv/package.nix b/pkgs/by-name/em/emgucv/package.nix
+diff --git a/pkgs/by-name/uv/uvtools/deps.json b/pkgs/by-name/uv/uvtools/deps.json
 new file mode 100644
-index 000000000000..8770d9ef8673
+index 000000000000..8348d31fe512
 --- /dev/null
-+++ b/pkgs/by-name/em/emgucv/package.nix
-@@ -0,0 +1,232 @@
++++ b/pkgs/by-name/uv/uvtools/deps.json
+@@ -0,0 +1,727 @@
++[
++  {
++    "pname": "Avalonia",
++    "version": "12.1.3",
++    "hash": "sha256-3/tmBbAuFEhmyyN2XrWvclU3nrt+3nXPEQZvMkjYNzQ="
++  },
++  {
++    "pname": "Avalonia.Angle.Windows.Natives",
++    "version": "2.1.27548.20260419",
++    "hash": "sha256-dtZ5AQl+kXPRVe/EwrfSyOMSLywuBBUCjrDIhHijhvk="
++  },
++  {
++    "pname": "Avalonia.BuildServices",
++    "version": "11.3.2",
++    "hash": "sha256-6wx06tjSKWQOlX2czdp6Wh0nuwVapx5qf/s8Qj5we40="
++  },
++  {
++    "pname": "Avalonia.Controls.ColorPicker",
++    "version": "12.1.3",
++    "hash": "sha256-gNusbpdl2w1h4ENp+K8r+CZ0jNLLrTLlNgpw6lhRnhk="
++  },
++  {
++    "pname": "Avalonia.Controls.DataGrid",
++    "version": "12.1.2",
++    "hash": "sha256-EKv+UnSScgONwbIY9NLTRHyGlK9QTCvXIT/bFP+13Go="
++  },
++  {
++    "pname": "Avalonia.Desktop",
++    "version": "12.1.3",
++    "hash": "sha256-y3ZqNYglcHlE0Z8iC9DKkiySEZ3a1wG42M2aJXjMnDs="
++  },
++  {
++    "pname": "Avalonia.Fonts.Inter",
++    "version": "12.1.3",
++    "hash": "sha256-9rSwNg8uc1w/5Pzuw2fxC6I7U1271HrChMUkUeg5Lko="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop",
++    "version": "12.1.3",
++    "hash": "sha256-KUgO49V84mV4sgmKNNFPevnbjmyCndIrpSfmLTh8FHU="
++  },
++  {
++    "pname": "Avalonia.FreeDesktop.AtSpi",
++    "version": "12.1.3",
++    "hash": "sha256-AZSQga8H29EFuPgJKcEFYcolLv87p04d8m0LCvboXcw="
++  },
++  {
++    "pname": "Avalonia.HarfBuzz",
++    "version": "12.1.3",
++    "hash": "sha256-a8iP29LyZLjHsy4cjHcVMpCYlfE4P6qDJZQPDRqqtzQ="
++  },
++  {
++    "pname": "Avalonia.Native",
++    "version": "12.1.3",
++    "hash": "sha256-Zh+hlPbeeFZHoZ7KaTSVhJb60tDypN2i55H1Zc0siO4="
++  },
++  {
++    "pname": "Avalonia.Remote.Protocol",
++    "version": "12.1.3",
++    "hash": "sha256-+JL6fQxCz44Bc5jGoeM1DlMqRt+TsCw4T7oL4/auFpY="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "12.1.1",
++    "hash": "sha256-9oPb5fXc395iy4vuDMdeO5vsldn5JHlso2J72ov6TyU="
++  },
++  {
++    "pname": "Avalonia.Skia",
++    "version": "12.1.3",
++    "hash": "sha256-4pykG9/rHJQTYWA+LGna9H6pBoFBajEp/QVVlWeIHio="
++  },
++  {
++    "pname": "Avalonia.Themes.Fluent",
++    "version": "12.1.3",
++    "hash": "sha256-ZuMdfXYWi9DNBQ0zJKVJeR3kauCD0TPQzuVfP2UbwbE="
++  },
++  {
++    "pname": "Avalonia.Themes.Simple",
++    "version": "12.1.1",
++    "hash": "sha256-08yqLPYRleCNOh1A1GsVmHGjn8QB3F06AM27J+ZD5Gk="
++  },
++  {
++    "pname": "Avalonia.Win32",
++    "version": "12.1.3",
++    "hash": "sha256-2I8/64NBvcOiwmIqj66rhdOpSTSgL4JZLmMb5qqUtyk="
++  },
++  {
++    "pname": "Avalonia.X11",
++    "version": "12.1.3",
++    "hash": "sha256-pjrYlZ9nVRNpp5A3UVDZOfcqGx60AOFlj+VUbg94hC4="
++  },
++  {
++    "pname": "AvaloniaUI.DiagnosticsSupport",
++    "version": "2.2.3",
++    "hash": "sha256-JIFcmHnxVAreGaFJ7nK1RESg0zYINL6Zyc79k2QwFUk="
++  },
++  {
++    "pname": "BinarySerializer",
++    "version": "10.1.0",
++    "hash": "sha256-GcjXcJmagQ03taOTzoiNTzltZ69nr6XwBU1/l3GPj1k="
++  },
++  {
++    "pname": "CommunityToolkit.Diagnostics",
++    "version": "8.4.2",
++    "hash": "sha256-oF/W/1B0cvKwKJDelTCp48+SnLP4GMVNZUIBugNLck0="
++  },
++  {
++    "pname": "CommunityToolkit.HighPerformance",
++    "version": "8.4.2",
++    "hash": "sha256-IgDfOixA81NSrmXaFwx9jAb4jCOQ3s+hsC8qulV/AB0="
++  },
++  {
++    "pname": "CommunityToolkit.Mvvm",
++    "version": "8.4.2",
++    "hash": "sha256-jLS1vo6V+fHsJs80HYT77oJE6IEC68fIgkLpYODjWAU="
++  },
++  {
++    "pname": "DotNext",
++    "version": "6.8.0",
++    "hash": "sha256-VwAd2tSxnh8vsTiEdusAEUiEq+F5uERYE2Avvoz+fNY="
++  },
++  {
++    "pname": "DotNext.IO",
++    "version": "6.8.0",
++    "hash": "sha256-w1R3X4YOR+qTCGaWY2n4nnzZqQubvocviroSexarBQg="
++  },
++  {
++    "pname": "Emgu.CV",
++    "version": "4.13.0.5924",
++    "hash": "sha256-eqQOx679igyQHBhnJ0J7YnxosaPu7XHod/EQL5xCDfM="
++  },
++  {
++    "pname": "EmguExtensions",
++    "version": "0.2.1",
++    "hash": "sha256-qVeC8iUWOpLpbLaSdLT2pOubuKDF+ykyEbm+Dd/2YQs="
++  },
++  {
++    "pname": "EmguExtensions.Avalonia",
++    "version": "0.2.1",
++    "hash": "sha256-Xy4LUjv3STGYKwOWzt3Y2YyBXEHPO/GpjB1dbP3vZUU="
++  },
++  {
++    "pname": "ExCSS",
++    "version": "4.3.1",
++    "hash": "sha256-nNn5+YEaqKSULhtDsImNEyndU/MHna7VpZNUExmo80o="
++  },
++  {
++    "pname": "HarfBuzzSharp",
++    "version": "8.3.1.3",
++    "hash": "sha256-/+ZEhjpOs8B4tMPw3vDyuQqGGZHJEWvy3WaKMaDwmrU="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Linux",
++    "version": "8.3.1.3",
++    "hash": "sha256-feWOna/8ncvmrq7CxnDczv1facV2poZV5R+OyCtocpU="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.macOS",
++    "version": "8.3.1.3",
++    "hash": "sha256-6WKsJ/jF9pHnaWcQvaezc5AV6flu3XsOxQs7i4BGYJs="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.WebAssembly",
++    "version": "8.3.1.3",
++    "hash": "sha256-arBiI82fXPjAqftqnG7Wc3BRzZ6+vKd7b58vQSWJVk0="
++  },
++  {
++    "pname": "HarfBuzzSharp.NativeAssets.Win32",
++    "version": "8.3.1.3",
++    "hash": "sha256-WNUQmLWVFSwBKT9x7UdhSz9T2FA7wibvwjuPew/3yUM="
++  },
++  {
++    "pname": "KdTree",
++    "version": "1.4.1",
++    "hash": "sha256-R4+L26pJoliLiwMuxmJDoa3Vf16gBq417fN+iNCy7Yc="
++  },
++  {
++    "pname": "Markdig",
++    "version": "1.4.0",
++    "hash": "sha256-vdhDU6P0mfmJ8xEbM6zuvZQ0+KBpyos9oqBl8iMOe68="
++  },
++  {
++    "pname": "MarkView.Avalonia",
++    "version": "12.3.0",
++    "hash": "sha256-djroD4U5MNOnxZIYFPAed5Wq9YvH713QH0aMZ3Eiq/Q="
++  },
++  {
++    "pname": "Material.Icons",
++    "version": "3.0.2",
++    "hash": "sha256-BP1fQLsidpNpiyG87V6oNnuO8CKo8hcf6405AScb2Cs="
++  },
++  {
++    "pname": "Material.Icons.Avalonia",
++    "version": "3.0.2",
++    "hash": "sha256-1FHaifgw3P/holj2QcXH+1U4Mrga5qKsUrYgkYNuXXU="
++  },
++  {
++    "pname": "MicroCom.Runtime",
++    "version": "0.11.6",
++    "hash": "sha256-RTr200R3sZuyxi0XQ25ox2p1kVt5R1CbH/YBs21+eNg="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.App.Ref",
++    "version": "8.0.31",
++    "hash": "sha256-vMnNfXlEkZq5fpys8z5SnCn9q/BYXLw+CXcEdGeD6hg="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.App.Ref",
++    "version": "9.0.20",
++    "hash": "sha256-ZMaHC0MFs2YvW/fHGsxuXZnS74rcS9GJ1LGaMuscdMo="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
++    "version": "8.0.31",
++    "hash": "sha256-gPPxKQRPdKXBKlGyLe4jg/gNZ4vYa3iCwshiRPmkH4s="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
++    "version": "9.0.20",
++    "hash": "sha256-fAcTgHdWUgQ1Q6gO1WfHzrcmdxyCNxosYyRgP0nnlt0="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
++    "version": "8.0.31",
++    "hash": "sha256-0sAwUHBaAhI2vIRlSD/HtNBrJHa132JTzfnWIDaPJXY="
++  },
++  {
++    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
++    "version": "9.0.20",
++    "hash": "sha256-ll6isPNcUHbChwtBEh+vIi6AI1DMf+cRaxk/q+d5Iyg="
++  },
++  {
++    "pname": "Microsoft.Build.Tasks.Git",
++    "version": "10.0.401",
++    "hash": "sha256-nGvkY1TljHYGP8Bsx2s1RCti0S1DMSZZcIi9eq6cp9o="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Analyzers",
++    "version": "5.9.0-1.26328.17",
++    "hash": "sha256-p+9Mmyz0A79U5LUuuPuJ6UaiholPFI7L51Fdgcew9hI="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Common",
++    "version": "5.9.0",
++    "hash": "sha256-d+/UcVwkyM1rNvm5KYCi9ahuSntTZI1PHKO3mjkzpCk="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.CSharp",
++    "version": "5.9.0",
++    "hash": "sha256-dgLD26oSImjzsmxswN0C65Ik3qlELtJ69cP+VtZDmT8="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.CSharp.Scripting",
++    "version": "5.9.0",
++    "hash": "sha256-Yf+EY8Hev0S/xMpLwxpqdNu8tExhY/3hsF3bhREUqnk="
++  },
++  {
++    "pname": "Microsoft.CodeAnalysis.Scripting.Common",
++    "version": "5.9.0",
++    "hash": "sha256-BYd3o3nivWsATri8jYGq6yXwlEPYCXnyukZ5T0NLU0U="
++  },
++  {
++    "pname": "Microsoft.CodeCoverage",
++    "version": "18.10.1",
++    "hash": "sha256-j6kLSrn2sJA6sUf+tcDAfwI9maDTjU5+xZl7qd+5pEA="
++  },
++  {
++    "pname": "Microsoft.DotNet.PlatformAbstractions",
++    "version": "3.1.6",
++    "hash": "sha256-RfM2qXiqdiamPkXr4IDkNc0IZSF9iTZv4uou/E7zNS0="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "10.0.12",
++    "hash": "sha256-RmT6sKxLVriTUzP1nunngByKuW3nxXyztuuBkqWmHFU="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-75KzEGWjbRELczJpCiJub+ltNUMMbz5A/1KQU+5dgP8="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyModel",
++    "version": "9.0.9",
++    "hash": "sha256-0ygY8JLOIKuYFwwdVCtDl8/8fV5IC9JgivfzXsjXXsI="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "10.0.12",
++    "hash": "sha256-NOqqYK+2HtPYbi4maergxpDQ4jfopwZrpb20WjhnCec="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-Jmddjeg8U5S+iBTwRlVAVLeIHxc4yrrNgqVMOB7EjM4="
++  },
++  {
++    "pname": "Microsoft.IO.RecyclableMemoryStream",
++    "version": "3.0.1",
++    "hash": "sha256-unFg/5EcU/XKJbob4GtQC43Ydgi5VjeBGs7hfhj4EYo="
++  },
++  {
++    "pname": "Microsoft.NET.Test.Sdk",
++    "version": "18.10.1",
++    "hash": "sha256-12rO5bWnSE7xdrZg4zgRxu8/M4vUdR46ov0xiz2y/P4="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
++    "version": "8.0.31",
++    "hash": "sha256-2FWhduT40HVnt18J46uxhF5RxK9kdUojw8w24s+77zU="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
++    "version": "9.0.20",
++    "hash": "sha256-LQDhn3AD6gIiBSf8Je+rdwLjtssNx8NR7Zt3u9G1+GM="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Host.linux-x64",
++    "version": "8.0.31",
++    "hash": "sha256-MGH8ZnjM4fZFp63mbLNpkojI2T7TvpvNgvpjOGfrTIE="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Host.linux-x64",
++    "version": "9.0.20",
++    "hash": "sha256-lsqBpxZyE13FPNsQrSEXDyjTpXnF6PX/hnUx4a+IikM="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Ref",
++    "version": "8.0.31",
++    "hash": "sha256-oChiwq8Hnb0R+Fx61PlO1VMFUw4M8Gcd4nnxoSlPIMY="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Ref",
++    "version": "9.0.20",
++    "hash": "sha256-6FQ6u7gCcf0IabmnZZ2jUU2TpYNQHzcPtqT1BaoaMkI="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
++    "version": "8.0.31",
++    "hash": "sha256-yIr6s/EZUrzm1k3H0CImh1vtcomBgECs37q4B3hnQwI="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
++    "version": "9.0.20",
++    "hash": "sha256-QO3vk6l6ONBC4MfeppSIKbFJWXhxcl18jKePoBWHT6w="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
++    "version": "8.0.31",
++    "hash": "sha256-J6iRM18YDWcyxaU7SEd5B1O276obx8P4FAE6qWjWqjY="
++  },
++  {
++    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
++    "version": "9.0.20",
++    "hash": "sha256-hCPvae3q8+fSnPqVWWXkziZsrkATUy2bcLEGjUKC5ik="
++  },
++  {
++    "pname": "Microsoft.SourceLink.Common",
++    "version": "10.0.401",
++    "hash": "sha256-pMxNSTNnCuTGDP9BW1hz9Z/9iStpGEqu7+T4SX/tpJo="
++  },
++  {
++    "pname": "Microsoft.SourceLink.GitHub",
++    "version": "10.0.401",
++    "hash": "sha256-uKCLYg1Nh6g4AkwCkrN8PS6dmKxvzXDsGKQN1KXp7QM="
++  },
++  {
++    "pname": "Microsoft.TestPlatform.ObjectModel",
++    "version": "18.10.1",
++    "hash": "sha256-rtEsNPmOjjL1VCi6CRCLROMsbIia6sv6rGYciKUkbW8="
++  },
++  {
++    "pname": "Microsoft.TestPlatform.TestHost",
++    "version": "18.10.1",
++    "hash": "sha256-1lLjkHDqSCMGjopGg0KwaNnztQrh/aP7V7E+ydtkgiw="
++  },
++  {
++    "pname": "NativeCompressions",
++    "version": "1.0.1",
++    "hash": "sha256-h3516RMy+TiG03vHvuCb1I5o6CFEp7v7LxyzmhgKGxY="
++  },
++  {
++    "pname": "NativeCompressions.LZ4",
++    "version": "1.0.1",
++    "hash": "sha256-ugD5M4rp2nVbQhCt83SzQHyHw34FxeLKrKZX3tIFc+E="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Core",
++    "version": "1.0.1",
++    "hash": "sha256-frzycQX1Y/xtiA9obwgHqtEvl2FB53SZdG4sy8Sy6pw="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime",
++    "version": "1.0.1",
++    "hash": "sha256-05TPLEaG8STqzzKBrJCQDWLmFLBgln+LYXcC6mWKYJI="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.android-arm",
++    "version": "1.0.1",
++    "hash": "sha256-Lq85qQzgOOyaMzIQvbwQECU6bCoHLfR8HBMn/kE4TEI="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.android-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-91xJ8bqT6UE398E7ShwLVdSxx2NtoAwc4tMUc+GZPOM="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.android-x64",
++    "version": "1.0.1",
++    "hash": "sha256-oeoeNcD/bzJxE3Sl5j5oeiR9meZcPA5ih2p3gcRAhuU="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.ios-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-JN1rnIzUPkI0xyyTNJ/MtuggQbuWJ9IMWtJ6+1NVX8s="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.ios-x64",
++    "version": "1.0.1",
++    "hash": "sha256-zq4rvRDFyTXUJ9zHseQdNi6StGs6JwHL5zhaIBnIezY="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.linux-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-oMySWDaOe2VLk8C8icFz44UIVx12Nf3aWx0nbyuiok8="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.linux-x64",
++    "version": "1.0.1",
++    "hash": "sha256-uUqH0000dQHKtKVF5/xa71LTiDwQ3+yrc8c1aa2tXdc="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.maccatalyst-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-AF4QnDbt0WFqFiKaFhGTjONZPRkJC6K2uR4HuisAiJ4="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.maccatalyst-x64",
++    "version": "1.0.1",
++    "hash": "sha256-xvA25D+AZKAgayCS7JxyKsgj1jDIYlbSBygoBDLYX7E="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.osx-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-LN20o7PtzSlMLm7ROCCMxXo8KQX2RcZ7td3JrnQn7fg="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.osx-x64",
++    "version": "1.0.1",
++    "hash": "sha256-iHpqeJcPMzMHPgyyRlQoeReeNUns6heViPOW9Pm0mtI="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.win-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-26cuWHvUKW5fLyEx9lVSr8UrRvdsyt2L3wy3QB7XX38="
++  },
++  {
++    "pname": "NativeCompressions.LZ4.Runtime.win-x64",
++    "version": "1.0.1",
++    "hash": "sha256-YLvSMTpV89Z8CFxO8cfVCgtXM9wcv/8UFWXIC/ZhVVQ="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard",
++    "version": "1.0.1",
++    "hash": "sha256-Qh+DHZkWXu3WRwofOhU4MGNTzSRZrc5IzsIfLq4+2bk="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Core",
++    "version": "1.0.1",
++    "hash": "sha256-rr7QciyyI8A2qAL2xzd6BOb5DnB4rG/IeaEEXXbzZeM="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime",
++    "version": "1.0.1",
++    "hash": "sha256-IqvFqNn43C/DGQNFr/qDDq0f8imyH5Nc1+9CNwaJ8sU="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.android-arm",
++    "version": "1.0.1",
++    "hash": "sha256-Jq9zjLgADx9G07KXQV+JDsB/RpqF+MgIaH4hgT68yNo="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.android-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-Ly/2ZbZZIdXmf9F+wwV+pB57s7wP11L+qmKTmpogr6E="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.android-x64",
++    "version": "1.0.1",
++    "hash": "sha256-z6d8ud+KT8Kba+NnFSb6Pu4IjuGOMQ6RRaGT8L4DfCg="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.ios-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-cbb0A6GI6iwXdr8tMF8fPsrM5/IESdJw6sq58aeh2Y8="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.ios-x64",
++    "version": "1.0.1",
++    "hash": "sha256-mRmgadnHcSgubS4M+g5UVQZrpRqPcPcXX/NiC63BwkE="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.linux-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-QFwYSnk3SshCtem7gfrS669oxy4j9Cjr4Ls4VXDof+k="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.linux-x64",
++    "version": "1.0.1",
++    "hash": "sha256-bj/LranyzemQE8IBCn8cYGQL65vU5ywtW5+4o33iXOo="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.maccatalyst-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-yBgp77+TxXz+Zl9FlgXcL1SOBZUVf1hLLlUMut1ys88="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.maccatalyst-x64",
++    "version": "1.0.1",
++    "hash": "sha256-5WyMjUS19C/ePFtS972a5A6+F3Mpi+84xofMSq8Nvj0="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.osx-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-ZSlln6PWjeieC3yI+uYS0r8KwljTBcDJ6Y8TPk/Rsc8="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.osx-x64",
++    "version": "1.0.1",
++    "hash": "sha256-7j5E10aZrn63b1Azv1QT98JgUxvND77gv260fHxpf1I="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.win-arm64",
++    "version": "1.0.1",
++    "hash": "sha256-e5nB0dd6KXbrnfv0PKOr3y/kIuiXTPDw6GIxaUD9uao="
++  },
++  {
++    "pname": "NativeCompressions.Zstandard.Runtime.win-x64",
++    "version": "1.0.1",
++    "hash": "sha256-TgKqeZdUF+MuDv6YsFnBzk2S5WlwJBpWy3Tkj2vuEQQ="
++  },
++  {
++    "pname": "ObservableCollections",
++    "version": "3.3.4",
++    "hash": "sha256-/4SPmTazrQcF5IW/kT0ZYyDwOCWAPGmFUVywCrvDgxs="
++  },
++  {
++    "pname": "Octokit",
++    "version": "14.0.0",
++    "hash": "sha256-pTSI7Tz5VFd4Ydx1laE+VkZfhsl7Rbgw42PBqhyVvyI="
++  },
++  {
++    "pname": "Portable.BouncyCastle",
++    "version": "1.9.0",
++    "hash": "sha256-GOXM4TdTTodWlGzEfbMForTfTQI/ObJGnFZMSD6X8E4="
++  },
++  {
++    "pname": "ShimSkiaSharp",
++    "version": "5.2.3",
++    "hash": "sha256-ByxOSD1i8uqeHu/yBl9g12Hx2HBeDVm3Yrce96b5+lg="
++  },
++  {
++    "pname": "Silk.NET.Core",
++    "version": "2.23.0",
++    "hash": "sha256-LgrnZcux09Vx7JUlfH4+ycJZO5Iv6PSy+5kV+I6owwE="
++  },
++  {
++    "pname": "Silk.NET.Maths",
++    "version": "2.23.0",
++    "hash": "sha256-bEcetJ2bWXsQ4VvgsktjurRFI975SA4zGOCPvAFxz0o="
++  },
++  {
++    "pname": "Silk.NET.OpenGL",
++    "version": "2.23.0",
++    "hash": "sha256-zK9TzX0EP2awNepYSc8xskel/M7YKiFGlQAxTij/Wkw="
++  },
++  {
++    "pname": "SixLabors.ImageSharp",
++    "version": "4.1.2",
++    "hash": "sha256-vAvrIqy5gwkhrjHb75PjHg+P7iYbcLqv8AuW5p7JKKM="
++  },
++  {
++    "pname": "SkiaSharp",
++    "version": "3.119.4",
++    "hash": "sha256-4ypEnTGUXAudFp61vGduHj9YmqtpiI5J1wP9wcOEwXY="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Linux",
++    "version": "3.119.4",
++    "hash": "sha256-+uBVQFmxEH73iI5GwgvftUhAHvenpvc5GtT63HQy1Qo="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.macOS",
++    "version": "3.119.4",
++    "hash": "sha256-9/L1Oc5bujN6pKjW6sJcr1jL3RLt8/Mt3MmClOcwzyw="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.WebAssembly",
++    "version": "3.119.4",
++    "hash": "sha256-xLfsWBsFFpv5Qg79GIMi+5CM6YDfcg//oywNlB5Y3J0="
++  },
++  {
++    "pname": "SkiaSharp.NativeAssets.Win32",
++    "version": "3.119.4",
++    "hash": "sha256-WlaYsbTh/cn/6YaN9odNtfpp8hpN52unGgGlQum0M5E="
++  },
++  {
++    "pname": "StageKit",
++    "version": "0.4.1",
++    "hash": "sha256-DpQVwzVoxSRgtQF7DYICmlxWwStduZRC/ZC31qMekHw="
++  },
++  {
++    "pname": "StageKit.Primitives",
++    "version": "0.4.1",
++    "hash": "sha256-treNF8PPMYGa2EH2tc2U3mP3ikwwuoExqF0FmR49zso="
++  },
++  {
++    "pname": "StageKit.Runtime",
++    "version": "0.4.1",
++    "hash": "sha256-ggX9Xojd5+V8y+2/O/cPXuuMgedhC9XJK8phDTYWXj8="
++  },
++  {
++    "pname": "StageKit.Updatum",
++    "version": "0.4.1",
++    "hash": "sha256-+waSFjua1T9q4e6mqx/Btey348OSnFupkCt4wRJ42Ak="
++  },
++  {
++    "pname": "SukiUI",
++    "version": "7.0.2-nightly20260902.445",
++    "hash": "sha256-cSIdNGBgh+x77wHI+A5pNOYmz4OW/Dqis0bZjM5NBBo="
++  },
++  {
++    "pname": "Svg.Controls.Avalonia",
++    "version": "12.0.0.17",
++    "hash": "sha256-6X3UYHJa7Sl4QR581JvsuVGmNf51O33uJ9e2KF3BhJQ="
++  },
++  {
++    "pname": "Svg.Custom",
++    "version": "5.2.3",
++    "hash": "sha256-fbcYHwIGagcAkrf2c2l1YX+Q0Un/lOSg9S3yoegQowc="
++  },
++  {
++    "pname": "Svg.Model",
++    "version": "5.2.3",
++    "hash": "sha256-YSZVS1/IO+ek/VKuIZ39DqEZsJMHZEDWN4WbuC+VfKU="
++  },
++  {
++    "pname": "Svg.SceneGraph",
++    "version": "5.2.3",
++    "hash": "sha256-0g3/jeSZpN1JQapVCQuCmwQVBk5oB/zvqFG5GQkZpu4="
++  },
++  {
++    "pname": "System.CommandLine",
++    "version": "2.0.12",
++    "hash": "sha256-SUCaKOYrCvfw3JjQcJhyXryXaa8ao7BmctGfYoR7zuk="
++  },
++  {
++    "pname": "System.IO.Hashing",
++    "version": "10.0.12",
++    "hash": "sha256-2RjeBEFopI4UinPoTG22+P6lcJY4SNxMA2MarZeVjdE="
++  },
++  {
++    "pname": "System.IO.Hashing",
++    "version": "8.0.0",
++    "hash": "sha256-szOGt0TNBo6dEdC3gf6H+e9YW3Nw0woa6UnCGGGK5cE="
++  },
++  {
++    "pname": "System.Linq.Dynamic.Core",
++    "version": "1.7.3",
++    "hash": "sha256-wLyfZQJPwnUiSFrztXxBrEgvHlrQs4FUgXOeFWsWWZI="
++  },
++  {
++    "pname": "System.Reflection.TypeExtensions",
++    "version": "4.7.0",
++    "hash": "sha256-GEtCGXwtOnkYejSV+Tfl+DqyGq5jTUaVyL9eMupMHBM="
++  },
++  {
++    "pname": "Tmds.DBus.Protocol",
++    "version": "0.94.1",
++    "hash": "sha256-T3HQasQOcl/7zxt5hT3ZMhhpWoTyPTb6/IX0d6TJWA8="
++  },
++  {
++    "pname": "xunit",
++    "version": "2.9.3",
++    "hash": "sha256-BPrpSbjlIB7PoH+ocCusqMDrMZgRQZSzeTeJzHK/I9c="
++  },
++  {
++    "pname": "xunit.abstractions",
++    "version": "2.0.3",
++    "hash": "sha256-0D1y/C34iARI96gb3bAOG8tcGPMjx+fMabTPpydGlAM="
++  },
++  {
++    "pname": "xunit.analyzers",
++    "version": "1.18.0",
++    "hash": "sha256-DOgamLnfi9Ua5IDm3JVm9MaOFbSSbmq5l8j2NPO3qd0="
++  },
++  {
++    "pname": "xunit.assert",
++    "version": "2.9.3",
++    "hash": "sha256-vHYOde8bd10pOmr7iTAYNtPlqHzsJl4x3t1DDuYdDCA="
++  },
++  {
++    "pname": "xunit.core",
++    "version": "2.9.3",
++    "hash": "sha256-qkVQ8Jw/LZWmxirkPOwiry7bvZn3IuaRzu/sp2H8anw="
++  },
++  {
++    "pname": "xunit.extensibility.core",
++    "version": "2.9.3",
++    "hash": "sha256-mcpVX+m0R7F0ev9CaBnbai9gtu4GVcqijEuRqe89D0g="
++  },
++  {
++    "pname": "xunit.extensibility.execution",
++    "version": "2.9.3",
++    "hash": "sha256-2rxMs2Dt4cAcmOFMwP5Yd3RpP0BnmiL8cXlKysXY0jw="
++  },
++  {
++    "pname": "xunit.runner.visualstudio",
++    "version": "4.0.0",
++    "hash": "sha256-1CY2ZY7UEnMdeTFXW4dX4xHD1mB4VWuU1Rsa8ROHcQE="
++  },
++  {
++    "pname": "ZLinq",
++    "version": "1.5.6",
++    "hash": "sha256-Bn1Ua50XlAxyrgbkfUghlFAcpvnTsxeJRGRv+tLJ4so="
++  }
++]
+diff --git a/pkgs/by-name/uv/uvtools/package.nix b/pkgs/by-name/uv/uvtools/package.nix
+new file mode 100644
+index 000000000000..927be9e78301
+--- /dev/null
++++ b/pkgs/by-name/uv/uvtools/package.nix
+@@ -0,0 +1,152 @@
 +{
 +  lib,
 +  stdenv,
++  buildDotnetModule,
++  dotnetCorePackages,
 +  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  eigen,
-+  libgeotiff,
-+  libjpeg,
-+  libpng,
-+  libtiff,
-+  libwebp,
-+  openjpeg,
++  nix-update-script,
++  versionCheckHook,
++  autoPatchelfHook,
++  copyDesktopItems,
++  makeDesktopItem,
++  emgucv,
++  fontconfig,
++  freetype,
++  icu,
++  krb5,
++  openssl,
 +  zlib,
-+  common-updater-scripts,
-+  coreutils,
-+  gitMinimal,
-+  gnugrep,
-+  writeShellScript,
++  lttng-ust_2_12,
++  dbus,
++  libGL,
++  libx11,
++  libice,
++  libsm,
++  libxcursor,
++  libxext,
++  libxi,
++  libxrandr,
 +}:
 +
-+let
-+  # Emgu CV builds OpenCV in its own tree: the root CMakeLists.txt pulls the
-+  # opencv submodule in with ADD_SUBDIRECTORY and Emgu.CV.Extern links against
-+  # the targets it defines, so the system opencv cannot be substituted here.
-+  # The submodule points at Emgu's fork, which carries their own patches. It is
-+  # pinned to the revision the tag below records; passthru.updateScript moves
-+  # the two together.
-+  opencv = fetchFromGitHub {
-+    owner = "emgucv";
-+    repo = "opencv";
-+    rev = "156f87e379445f631f646ebb26b566114fa5074c";
-+    hash = "sha256-JftBAzHsnk3U+6PZhk0/Q+5E8KHLNaYx69R+SE+Lr8U=";
-+  };
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "emgucv";
-+  version = "4.13.0";
++buildDotnetModule (finalAttrs: {
++  pname = "uvtools";
++  version = "7.0.3";
 +
 +  __structuredAttrs = true;
 +  strictDeps = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "emgucv";
-+    repo = "emgucv";
-+    tag = finalAttrs.version;
-+    hash = "sha256-SDI+QWAK4bNtto4WkC7ii48MW9qlhJUdlfR50hhuk5Y=";
++    owner = "sn4k3";
++    repo = "UVtools";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ViCOAgKHOCWSBhknXgPnJnL6rxqS7bM+7NB1Hshp9UQ=";
 +  };
 +
-+  postUnpack = ''
-+    cp -rT ${opencv} source/opencv
-+    chmod -R u+w source/opencv
-+  '';
-+
++  # UVtools.Core reaches OpenCV through Emgu.CV, whose native half upstream
++  # vendors in build/platforms and also pulls in as Emgu.CV.runtime.mini.*
++  # NuGet packages. Drop both and use the libcvextern.so built from source
 +  postPatch = ''
-+    # Only the native library is built here, so the C# toolchain that the
-+    # managed assemblies need is not a configure-time requirement.
-+    substituteInPlace CMakeLists.txt \
-+      --replace-fail "FIND_PACKAGE(CSharp REQUIRED)" "FIND_PACKAGE(CSharp)"
++    # libcvextern.so and the managed Emgu.CV assembly have to come from the
++    # same Emgu CV release to be compatible
++    if ! grep -q 'Include="Emgu.CV" Version="${emgucv.version}\.' UVtools.Core/UVtools.Core.csproj; then
++      echo "Emgu.CV does not match emgucv ${emgucv.version}; the emgucv package needs updating alongside this one." >&2
++      exit 1
++    fi
 +
-+    # Don't let the build look at which distribution the host runs. It probes
-+    # /etc/os-release, lsb_release and uname, and on Ubuntu or RHEL hosts
-+    # and moves the output directory somewhere else
-+    substituteInPlace cmake/modules/CheckPlatform.cmake \
-+      --replace-fail "IF (UNIX AND NOT APPLE)" \
-+        "IF (FALSE)"
++    find build/platforms '(' -name 'libcvextern.*' -o -name 'cvextern.dll' ')' -delete
++    install -Dm444 ${lib.getLib emgucv}/lib/libcvextern.so \
++      build/platforms/${dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system}/libcvextern.so
++
++    sed -i '/Emgu\.CV\.runtime\.mini/d' UVtools.Core/UVtools.Core.csproj
 +  '';
++
++  projectFile = [
++    "UVtools.UI/UVtools.UI.csproj"
++    "UVtools.Cmd/UVtools.Cmd.csproj"
++  ];
++  nugetDeps = ./deps.json;
++
++  doCheck = true;
++  testProjectFile = "tests/UVtools.Tests/UVtools.Tests.csproj";
++
++  dotnet-sdk = dotnetCorePackages.sdk_10_0;
++  dotnet-runtime = dotnetCorePackages.runtime_10_0;
++
++  executables = [
++    "UVtools"
++    "UVtoolsCmd"
++  ];
 +
 +  nativeBuildInputs = [
-+    cmake
-+    pkg-config
++    autoPatchelfHook
++    copyDesktopItems
 +  ];
 +
 +  buildInputs = [
-+    eigen
-+    libgeotiff
-+    libjpeg
-+    libpng
-+    libtiff
-+    libwebp
-+    openjpeg
++    fontconfig
++    freetype
++    icu
++    krb5
++    openssl
 +    zlib
++    lttng-ust_2_12
++    (lib.getLib stdenv.cc.cc)
 +  ];
 +
-+  # Follows platforms/ubuntu/24.04/cmake_configure's "mini" profile, the one
-+  # upstream publishes as the Emgu.CV.runtime.mini.* NuGet packages.
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" false)
-+    (lib.cmakeBool "CMAKE_POSITION_INDEPENDENT_CODE" true)
-+    (lib.cmakeFeature "CMAKE_CXX_STANDARD" "17")
-+    (lib.cmakeBool "EMGU_CV_WITH_FREETYPE" false)
-+    (lib.cmakeBool "EMGU_CV_WITH_TESSERACT" false)
-+    # Skip the managed assemblies, which are consumed from NuGet instead
-+    (lib.cmakeBool "EMGU_CV_BUILD" false)
-+    (lib.cmakeBool "EMGU_CV_EXAMPLE_BUILD" false)
-+
-+    # mini profile
-+    (lib.cmakeBool "BUILD_opencv_dnn" false)
-+    (lib.cmakeBool "BUILD_opencv_features2d" false)
-+    (lib.cmakeBool "BUILD_opencv_flann" false)
-+    (lib.cmakeBool "BUILD_opencv_gapi" false)
-+    (lib.cmakeBool "BUILD_opencv_ml" false)
-+    (lib.cmakeBool "BUILD_opencv_photo" false)
-+    (lib.cmakeBool "BUILD_opencv_video" false)
-+
-+    (lib.cmakeBool "BUILD_DOCS" false)
-+    (lib.cmakeBool "BUILD_JAVA" false)
-+    (lib.cmakeBool "BUILD_PERF_TESTS" false)
-+    (lib.cmakeBool "BUILD_TESTS" false)
-+    (lib.cmakeBool "BUILD_opencv_apps" false)
-+    (lib.cmakeBool "BUILD_opencv_python2" false)
-+    (lib.cmakeBool "BUILD_opencv_python3" false)
-+    (lib.cmakeBool "BUILD_opencv_ts" false)
-+
-+    # Link the image codecs from Nixpkgs rather than building OpenCV's vendored copies
-+    (lib.cmakeBool "BUILD_JPEG" false)
-+    (lib.cmakeBool "BUILD_OPENJPEG" false)
-+    (lib.cmakeBool "BUILD_PNG" false)
-+    (lib.cmakeBool "BUILD_TIFF" false)
-+    (lib.cmakeBool "BUILD_WEBP" false)
-+    (lib.cmakeBool "BUILD_ZLIB" false)
-+    (lib.cmakeBool "WITH_JPEG" true)
-+    (lib.cmakeBool "WITH_OPENJPEG" true)
-+    (lib.cmakeBool "WITH_PNG" true)
-+    (lib.cmakeBool "WITH_TIFF" true)
-+    (lib.cmakeBool "WITH_WEBP" true)
-+    (lib.cmakeBool "WITH_EIGEN" true)
-+
-+    # OpenCV falls back to a vendored copy of Jasper when OpenJPEG is disabled.
-+    (lib.cmakeBool "WITH_JASPER" false)
-+    # Only used by the dnn module, which the mini profile leaves out
-+    (lib.cmakeBool "WITH_PROTOBUF" false)
-+    # Would be fetched during the build.
-+    (lib.cmakeBool "WITH_IPP" false)
-+    # No consumer of libcvextern.so goes through OpenCV's own capture or
-+    # window backends, so none of them are wired up.
-+    (lib.cmakeBool "WITH_1394" false)
-+    (lib.cmakeBool "WITH_FFMPEG" false)
-+    (lib.cmakeBool "WITH_GSTREAMER" false)
-+    (lib.cmakeBool "WITH_GTK" false)
-+    (lib.cmakeBool "WITH_LAPACK" false)
-+    (lib.cmakeBool "WITH_OPENEXR" false)
-+    (lib.cmakeBool "WITH_V4L" false)
-+    (lib.cmakeBool "WITH_CUDA" false)
++  runtimeDeps = [
++    # Avalonia X11 backend
++    fontconfig
++    libice
++    libsm
++    libx11
++    libxcursor
++    libxext
++    libxi
++    libxrandr
++    # GPU-accelerated 3D viewer; dlopens libGL.so.1 and libEGL.so.1
++    libGL
++    # FreeDesktop integration: portals, file dialogs, theme detection
++    dbus
 +  ];
 +
-+  buildFlags = [ "cvextern" ];
-+
-+  # The build writes into libs/, under a subdirectory named after the detected
-+  # target on some architectures, so look the artifacts up by name.
-+  doCheck = true;
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    make -j$NIX_BUILD_CORES cvextern_test
-+    "$(find ../libs -type f -name cvextern_test)"
-+
-+    runHook postCheck
++  postInstall = ''
++    install -Dm444 UVtools.CAD/UVtools.svg \
++      $out/share/icons/hicolor/scalable/apps/uvtools.svg
 +  '';
 +
-+  installPhase = ''
-+    runHook preInstall
++  desktopItems = [
++    (makeDesktopItem {
++      name = "uvtools";
++      desktopName = "UVtools";
++      comment = "MSLA/DLP file analysis, calibration, repair and conversion";
++      exec = "UVtools %f";
++      icon = "uvtools";
++      categories = [
++        "Graphics"
++        "3DGraphics"
++        "Engineering"
++      ];
++    })
++  ];
 +
-+    install -Dm555 "$(find ../libs -type f -name libcvextern.so)" -t $out/lib
++  # meta.mainProgram is the GUI, which needs a display; check the CLI instead.
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/UVtoolsCmd";
++  versionCheckProgramArg = "--version";
 +
-+    runHook postInstall
-+  '';
-+
-+  passthru = {
-+    # Exposed so that the update script can rewrite the pinned revision.
-+    opencvSrc = opencv;
-+
-+    updateScript = writeShellScript "update-emgucv" ''
-+      set -euo pipefail
-+
-+      export PATH="${
-+        lib.makeBinPath [
-+          common-updater-scripts
-+          coreutils
-+          gitMinimal
-+          gnugrep
-+        ]
-+      }:$PATH"
-+
-+      repo=https://github.com/emgucv/emgucv.git
-+
-+      # Upstream also carries one tag that is not a version number.
-+      version=$(
-+        git ls-remote --tags --sort v:refname --refs "$repo" |
-+          cut --delimiter=/ --fields=3 |
-+          grep --extended-regexp '^[0-9]+(\.[0-9]+)*$' |
-+          tail --lines=1
-+      )
-+
-+      update-source-version emgucv "$version"
-+
-+      checkout=$(mktemp --directory)
-+      trap 'rm -rf "$checkout"' EXIT
-+      git clone --quiet --filter=blob:none --no-checkout --depth 1 \
-+        --branch "$version" "$repo" "$checkout"
-+
-+      oldRev=$(nix-instantiate --eval --strict -A emgucv.opencvSrc.rev | tr -d '"')
-+      newRev=$(git -C "$checkout" rev-parse HEAD:opencv)
-+
-+      if [[ "$newRev" != "$oldRev" ]]; then
-+        update-source-version emgucv \
-+          --ignore-same-version \
-+          --source-key=opencvSrc \
-+          --rev="$newRev"
-+      fi
-+    '';
-+  };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Cross platform .NET wrapper for OpenCV";
-+    longDescription = ''
-+      Emgu CV is a .NET wrapper for OpenCV. This package provides only
-+      libcvextern.so, the native half of the wrapper; the managed assemblies
-+      are distributed as NuGet packages.
-+    '';
-+    homepage = "https://www.emgu.com/";
-+    changelog = "https://github.com/emgucv/emgucv/releases/tag/${finalAttrs.version}";
-+    # Dual licensed: GPL-3.0 for open source use, commercial otherwise.
-+    # OpenCV, statically linked in, is Apache-2.0.
-+    license = with lib.licenses; [
-+      gpl3Only
-+      asl20
-+    ];
++    description = "MSLA/DLP file analysis, calibration, repair and conversion tool";
++    homepage = "https://github.com/sn4k3/UVtools";
++    changelog = "https://github.com/sn4k3/UVtools/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.agpl3Plus;
++    mainProgram = "UVtools";
 +    maintainers = with lib.maintainers; [ kanagawamarcos ];
-+    platforms = lib.platforms.linux;
++    platforms = [
++      "x86_64-linux"
++      "aarch64-linux"
++    ];
 +  };
 +})
