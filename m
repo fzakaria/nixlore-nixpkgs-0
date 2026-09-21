@@ -1,52 +1,107 @@
-From: "zendo" <zendo@users.noreply.github.com>
+From: "zendo" <linzway@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helixnotes: init at 1.3.6
-Date: Mon, 21 Sep 2026 08:39:01 +0000
-Message-ID: <565459@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helixnotes: init at 1.3.6
+Date: Mon, 21 Sep 2026 08:39:02 +0000
+Message-ID: <565459.patch.b4710854dd24@nixpkgs.nixlore.dev>
+In-Reply-To: <565459@nixpkgs.nixlore.dev>
+References: <565459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565459
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565459/commits/b4710854dd24ca468294fdee3be57bd1486ab67b
 X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://helixnotes.com/
-
-The packaging is mostly copied from upstream.
-https://gitlab.com/ArkHost/HelixNotes/-/blob/main/flake.nix?ref_type=heads
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565459
-base-commit: e6c05b4deac55efe9fe95cbaf74fef74f9a3ea6d
+ pkgs/by-name/he/helixnotes/package.nix | 82 ++++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/he/helixnotes/package.nix
+
+diff --git a/pkgs/by-name/he/helixnotes/package.nix b/pkgs/by-name/he/helixnotes/package.nix
+new file mode 100644
+index 000000000000..2231538eeb10
+--- /dev/null
++++ b/pkgs/by-name/he/helixnotes/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  fetchFromGitLab,
++  rustPlatform,
++  fetchPnpmDeps,
++  cargo-tauri,
++  pnpmConfigHook,
++  pnpm,
++  nodejs,
++  pkg-config,
++  jq,
++  moreutils,
++  wrapGAppsHook3,
++  webkitgtk_4_1,
++  glib-networking,
++  libayatana-appindicator,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "helixnotes";
++  version = "1.3.6";
++  __structuredAttrs = true;
++
++  src = fetchFromGitLab {
++    owner = "ArkHost";
++    repo = "HelixNotes";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-06U9404JTZju1fjMtzkncWjf2zuww1P+oDLcZak5XkA=";
++  };
++
++  cargoHash = "sha256-t03bO221qKv0EL3h2e12G2qfKfaRW7BMYqTgKcYRYp8=";
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    fetcherVersion = 4;
++    hash = "sha256-mwM4439o+j8C9XhSHh9QB3nMSVObxmQmbdoTeMs1bVc=";
++  };
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    pnpmConfigHook
++    pnpm
++    nodejs
++    pkg-config
++    jq
++    moreutils
++    wrapGAppsHook3
++  ];
++
++  buildInputs = [
++    webkitgtk_4_1
++    glib-networking
++    libayatana-appindicator
++  ];
++
++  cargoRoot = "src-tauri";
++  buildAndTestSubdir = finalAttrs.cargoRoot;
++
++  postPatch = ''
++    # Disable upstream updates.
++    jq '
++      .bundle.createUpdaterArtifacts = false |
++      .plugins.updater = {"active": false, "pubkey": "", "endpoints": []}
++    ' \
++    src-tauri/tauri.conf.json | sponge src-tauri/tauri.conf.json
++
++    # Fix the hardcoded library path in libappindicator-sys.
++    substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
++      --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
++  '';
++
++  meta = {
++    description = "Clean notes app with rich editing and plain Markdown files on your own disk";
++    homepage = "https://helixnotes.com";
++    downloadPage = "https://gitlab.com/ArkHost/HelixNotes";
++    changelog = "https://gitlab.com/ArkHost/HelixNotes/-/releases/v${finalAttrs.version}";
++    license = lib.licenses.agpl3Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ zendo ];
++    mainProgram = "helixnotes";
++  };
++})
