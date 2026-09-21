@@ -1,70 +1,38 @@
 From: "uku" <hi@uku.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firefoxpwa-unwrapped: switch to finalAttrs
-Date: Mon, 21 Sep 2026 08:27:04 +0000
-Message-ID: <565454.patch.8aea7c492e97@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] firefoxpwa-unwrapped: 2.19.0 -> 2.20.0
+Date: Mon, 21 Sep 2026 08:27:05 +0000
+Message-ID: <565454.patch.72de51ae86ed@nixpkgs.nixlore.dev>
 In-Reply-To: <565454@nixpkgs.nixlore.dev>
 References: <565454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565454/commits/8aea7c492e97e8b1bb66f1359e90595c84662924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565454/commits/72de51ae86ed8648b739e8f0633e5ead27b7fa52
 X-GitHub-Login: uku3lig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+ pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-index 29438dd2bf95..ff4c55693236 100644
+index ff4c55693236..ceec2b951ac8 100644
 --- a/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
 +++ b/pkgs/by-name/fi/firefoxpwa-unwrapped/package.nix
-@@ -14,26 +14,26 @@
-   stdenv,
- }:
+@@ -16,13 +16,13 @@
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
+ rustPlatform.buildRustPackage (finalAttrs: {
    pname = "firefoxpwa-unwrapped";
-   version = "2.19.0";
+-  version = "2.19.0";
++  version = "2.20.0";
  
    src = fetchFromGitHub {
      owner = "filips123";
      repo = "PWAsForFirefox";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-T3VtyPmPz9u4sS9tgQxyks2w7VFLuyTjThDYFapiPOc=";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-T3VtyPmPz9u4sS9tgQxyks2w7VFLuyTjThDYFapiPOc=";
++    hash = "sha256-4Gbwfx/Gv21dvCEeS6HE1zHflD7xABRX3rAJdHWIsHU=";
    };
  
--  sourceRoot = "${src.name}/native";
-+  sourceRoot = "${finalAttrs.src.name}/native";
-   buildFeatures = [ "immutable-runtime" ];
- 
-   cargoHash = "sha256-Uxi/ujhtRK8TbRZTj7cQB9P7hD5Qao7K2rqeNXWLhXQ=";
- 
-   preConfigure = ''
--    sed -i 's;version = "0.0.0";version = "${version}";' Cargo.toml
--    sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "${version}";' Cargo.lock
--    sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${version}\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
-+    sed -i 's;version = "0.0.0";version = "${finalAttrs.version}";' Cargo.toml
-+    sed -zi 's;name = "firefoxpwa"\nversion = "0.0.0";name = "firefoxpwa"\nversion = "${finalAttrs.version}";' Cargo.lock
-+    sed -i $'s;DISTRIBUTION_VERSION = \'0.0.0\';DISTRIBUTION_VERSION = \'${finalAttrs.version}\';' userchrome/profile/chrome/pwa/chrome.sys.mjs
-   '';
- 
-   nativeBuildInputs = [
-@@ -137,7 +137,7 @@ rustPlatform.buildRustPackage rec {
-       possible for the extension to detect and use it.
-     '';
-     homepage = "https://pwasforfirefox.filips.si/";
--    changelog = "https://github.com/filips123/PWAsForFirefox/releases/tag/v${version}";
-+    changelog = "https://github.com/filips123/PWAsForFirefox/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mpl20;
-     platforms = lib.platforms.linux;
-     maintainers = with lib.maintainers; [
-@@ -146,4 +146,4 @@ rustPlatform.buildRustPackage rec {
-     ];
-     mainProgram = "firefoxpwa";
-   };
--}
-+})
+   sourceRoot = "${finalAttrs.src.name}/native";
