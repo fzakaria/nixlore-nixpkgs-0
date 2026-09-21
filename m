@@ -1,47 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-cli: 2026.8.0 -> 2026.9.0
-Date: Mon, 21 Sep 2026 18:20:42 +0000
-Message-ID: <565618.patch.7f2935169a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <565618@nixpkgs.nixlore.dev>
-References: <565618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport 26.05] linuxPackages.evdi: 1.14.15 -> 1.15.1
+Date: Mon, 21 Sep 2026 18:21:12 +0000
+Message-ID: <565617.c5765389395@nixpkgs.nixlore.dev>
+In-Reply-To: <565617@nixpkgs.nixlore.dev>
+References: <565617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565618/commits/7f2935169a7b040e46627aab543f2cf9b861591a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565617#issuecomment-5765389395
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bitwarden-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bi/bitwarden-cli/package.nix b/pkgs/by-name/bi/bitwarden-cli/package.nix
-index d508ee02db98..360317e13b72 100644
---- a/pkgs/by-name/bi/bitwarden-cli/package.nix
-+++ b/pkgs/by-name/bi/bitwarden-cli/package.nix
-@@ -14,13 +14,13 @@
- 
- buildNpmPackage (finalAttrs: {
-   pname = "bitwarden-cli";
--  version = "2026.8.0";
-+  version = "2026.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "bitwarden";
-     repo = "clients";
-     tag = "cli-v${finalAttrs.version}";
--    hash = "sha256-Kz7vy3mt4uLGA6wGtH527P5vY55UYSZtq6e8IyNJvc4=";
-+    hash = "sha256-YL1sYO+roK4Jin7IYYCUd9vJALV8bfELKXIAWYen1m8=";
-   };
- 
-   postPatch = ''
-@@ -31,7 +31,7 @@ buildNpmPackage (finalAttrs: {
-   nodejs = nodejs_22;
-   npmDepsFetcherVersion = 2;
- 
--  npmDepsHash = "sha256-5i6/TlqBhPLv00tN0sxFA/iRQ8QRyUxhCqYkhVBLz3w=";
-+  npmDepsHash = "sha256-6sFt+415Valu8ZhoHb4maACGY5o3YurTMNn9fqnGVl4=";
- 
-   nativeBuildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-     perl
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 565617`
+Commit: [`7ab8216164104a05683db8721a1f186384708f18`](https://github.com/NixOS/nixpkgs/commit/7ab8216164104a05683db8721a1f186384708f18) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ab8216164104a05683db8721a1f186384708f18..pull/565617/head))
+Merge: [`72d1d12d7b778ede78c2c6d00bb251fad0d906a3`](https://github.com/NixOS/nixpkgs/commit/72d1d12d7b778ede78c2c6d00bb251fad0d906a3)
+
+Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/35636439196/attempts/2
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- linuxKernel.packages.linux_5_10.evdi
+- linuxKernel.packages.linux_5_15.evdi
+- linuxKernel.packages.linux_6_1.evdi
+- linuxKernel.packages.linux_6_12.evdi
+- linuxPackages.evdi (linuxKernel.packages.linux_6_18.evdi)
+- linuxKernel.packages.linux_6_6.evdi
+- linuxPackages_latest.evdi (linuxKernel.packages.linux_7_2.evdi)
+- linuxPackages_xanmod.evdi (linuxKernel.packages.linux_xanmod.evdi)
+- linuxPackages_xanmod_latest.evdi (linuxKernel.packages.linux_xanmod_latest.evdi, linuxPackages_xanmod_stable.evdi)
+- linuxPackages_zen.evdi (linuxKernel.packages.linux_zen.evdi)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- linuxKernel.packages.linux_5_10.evdi
+- linuxKernel.packages.linux_5_15.evdi
+- linuxKernel.packages.linux_6_1.evdi
+- linuxKernel.packages.linux_6_12.evdi
+- linuxPackages.evdi (linuxKernel.packages.linux_6_18.evdi)
+- linuxKernel.packages.linux_6_6.evdi
+- linuxPackages_latest.evdi (linuxKernel.packages.linux_7_2.evdi)
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
