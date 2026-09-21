@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steampipePackages.steampipe-plugin-aws: 1.32.0 -> 1.33.0
-Date: Mon, 21 Sep 2026 21:24:30 +0000
-Message-ID: <564988.r5271997204@nixpkgs.nixlore.dev>
-In-Reply-To: <564988@nixpkgs.nixlore.dev>
-References: <564988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sift: 0.9.0 -> 0.9.2
+Date: Mon, 21 Sep 2026 21:25:46 +0000
+Message-ID: <564992.r5272006324@nixpkgs.nixlore.dev>
+In-Reply-To: <564992@nixpkgs.nixlore.dev>
+References: <564992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564988#pullrequestreview-5271997204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564992#pullrequestreview-5272006324
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
