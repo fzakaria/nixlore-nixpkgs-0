@@ -1,15 +1,19 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "airone01" <airone01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmaware: 2.8.1 -> 2.8.2
-Date: Mon, 21 Sep 2026 09:30:59 +0000
-Message-ID: <564716.c5758325763@nixpkgs.nixlore.dev>
-In-Reply-To: <564716@nixpkgs.nixlore.dev>
-References: <564716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad{,vpn}: 2026.4 -> 2026.5, nixos/mullvad-vpn: update systemd services
+Date: Mon, 21 Sep 2026 09:38:02 +0000
+Message-ID: <564877.r5265073761@nixpkgs.nixlore.dev>
+In-Reply-To: <564877@nixpkgs.nixlore.dev>
+References: <564877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564716#issuecomment-5758325763
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564877#pullrequestreview-5265073761
+X-GitHub-Login: airone01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Sorry for the wait. Good changes, thanks for the work.
+
+Reviewed-by: airone01 <airone01@users.noreply.github.com>
