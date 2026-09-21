@@ -1,27 +1,17 @@
-From: "LunNova" <LunNova@users.noreply.github.com>
+From: "pseudocc" <pseudocc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rocmPackages.aotriton: 0.11.1b -> 0.12b (fix rocm torch builds)
-Date: Sun, 20 Sep 2026 16:58:07 +0000
-Message-ID: <562330.rc4057490163@nixpkgs.nixlore.dev>
-In-Reply-To: <562330.rc3991256651@nixpkgs.nixlore.dev>
-References: <562330@nixpkgs.nixlore.dev> <562330.rc3991256651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-npu-driver: 1.35.0 -> 1.38.0
+Date: Mon, 21 Sep 2026 01:45:07 +0000
+Message-ID: <562304.r5262510708@nixpkgs.nixlore.dev>
+In-Reply-To: <562304@nixpkgs.nixlore.dev>
+References: <562304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562330#discussion_r4057490163
-X-GitHub-Login: LunNova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562304#pullrequestreview-5262510708
+X-GitHub-Login: pseudocc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/aotriton/default.nix b/pkgs/development/rocm-modules/aotriton/default.nix
-> @@ -37,13 +37,13 @@ let
-> [...]
->      owner = "ROCm";
->      repo = "aotriton";
->      tag = finalAttrs.version;
-> -    hash = "sha256-F7JjyS+6gMdCpOFLldTsNJdVzzVwd6lwW7+V8ZOZfig=";
-> +    hash = "sha256-zH4hsUczFpaok3CXCjhgFt7kDmvfPRHUBf2kpUegeOc=";
->      leaveDotGit = true;
->      # fetch all submodules except unused triton submodule that is ~500MB
->      postFetch = ''
+Approved.
 
-yeah if that works i'd prefer it
+Reviewed-by: pseudocc <pseudocc@users.noreply.github.com>
