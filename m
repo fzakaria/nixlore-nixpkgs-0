@@ -1,85 +1,59 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/44] sweethome3d: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:53 +0000
-Message-ID: <565437.patch.6aea393b9763@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/44] a-keys-path: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:54 +0000
+Message-ID: <565437.patch.a12190bd1d33@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/6aea393b9763984bdf73ca5da82c200eaec1f010
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/a12190bd1d33c1941e5f73ad954cb510383bb1d7
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/misc/sweethome3d/editors.nix | 32 ++++++++++++-------
- 1 file changed, 20 insertions(+), 12 deletions(-)
+ pkgs/by-name/a-/a-keys-path/package.nix | 23 +++++++++++------------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/misc/sweethome3d/editors.nix b/pkgs/applications/misc/sweethome3d/editors.nix
-index 8a9959832da7..4ae8fd62e9d4 100644
---- a/pkgs/applications/misc/sweethome3d/editors.nix
-+++ b/pkgs/applications/misc/sweethome3d/editors.nix
-@@ -4,6 +4,7 @@
-   fetchzip,
-   makeWrapper,
-   makeDesktopItem,
-+  copyDesktopItems,
-   jdk,
-   ant,
-   stripJavaArchivesHook,
-@@ -38,21 +39,25 @@ let
-         description
-         ;
-       exec = sweetExec module;
--      editorItem = makeDesktopItem {
--        inherit exec desktopName;
--        name = pname;
--        comment = description;
--        genericName = "Computer Aided (Interior) Design";
--        categories = [
--          "Graphics"
--          "2DGraphics"
--          "3DGraphics"
--        ];
--      };
-+
-+      desktopItems = [
-+        (makeDesktopItem {
-+          inherit exec desktopName;
-+          name = pname;
-+          comment = description;
-+          genericName = "Computer Aided (Interior) Design";
-+          categories = [
-+            "Graphics"
-+            "2DGraphics"
-+            "3DGraphics"
-+          ];
-+        })
-+      ];
+diff --git a/pkgs/by-name/a-/a-keys-path/package.nix b/pkgs/by-name/a-/a-keys-path/package.nix
+index ef202b520e1b..2d2389794c4a 100644
+--- a/pkgs/by-name/a-/a-keys-path/package.nix
++++ b/pkgs/by-name/a-/a-keys-path/package.nix
+@@ -51,15 +51,17 @@ stdenv.mkDerivation (finalAttrs: {
+     libglvnd
+   ];
  
-       nativeBuildInputs = [
-         makeWrapper
-         stripJavaArchivesHook
-+        copyDesktopItems
-       ];
-       buildInputs = [
-         ant
-@@ -78,13 +83,16 @@ let
-       '';
+-  desktopItem = makeDesktopItem {
+-    name = "a-keys-path";
+-    exec = "a-keys-path";
+-    icon = "a-keys-path";
+-    desktopName = "a-keys-path";
+-    comment = "A game where you build your way with your keys";
+-    genericName = "A Key's Path";
+-    categories = [ "Game" ];
+-  };
++  desktopItems = [
++    (makeDesktopItem {
++      name = "a-keys-path";
++      exec = "a-keys-path";
++      icon = "a-keys-path";
++      desktopName = "a-keys-path";
++      comment = "A game where you build your way with your keys";
++      genericName = "A Key's Path";
++      categories = [ "Game" ];
++    })
++  ];
  
-       installPhase = ''
-+        runHook preInstall
-+
-         mkdir -p $out/bin
-         mkdir -p $out/share/{java,applications}
-         cp ${module}-${version}.jar $out/share/java/.
--        cp "${editorItem}/share/applications/"* $out/share/applications
-         makeWrapper ${jdk}/bin/java $out/bin/$exec \
-           --prefix XDG_DATA_DIRS : "$XDG_ICON_DIRS:${gtk3.out}/share:${gsettings-desktop-schemas}/share:$out/share:$GSETTINGS_SCHEMAS_PATH" \
-           --add-flags "-jar $out/share/java/${module}-${version}.jar -d${toString stdenv.hostPlatform.parsed.cpu.bits}"
-+
-+        runHook postInstall
-       '';
+   buildPhase = ''
+     runHook preBuild
+@@ -95,9 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
  
-       dontStrip = true;
+     install -D icon.png $out/share/icons/hicolor/256x256/apps/a-keys-path.png
+ 
+-    install -Dm644 ${finalAttrs.desktopItem}/share/applications/a-keys-path.desktop \
+-      $out/share/applications/a-keys-path.desktop
+-
+     runHook postInstall
+   '';
+ 
