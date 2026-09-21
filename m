@@ -1,60 +1,87 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport 26.05] linuxPackages.evdi: 1.14.15 -> 1.15.1
-Date: Mon, 21 Sep 2026 18:21:12 +0000
-Message-ID: <565617.c5765389395@nixpkgs.nixlore.dev>
-In-Reply-To: <565617@nixpkgs.nixlore.dev>
-References: <565617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: 5.8.6 -> 5.8.7
+Date: Mon, 21 Sep 2026 18:25:09 +0000
+Message-ID: <565564.c5765439011@nixpkgs.nixlore.dev>
+In-Reply-To: <565564@nixpkgs.nixlore.dev>
+References: <565564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565617#issuecomment-5765389395
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565564#issuecomment-5765439011
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+## :x: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Command: `nixpkgs-review pr 565617`
-Commit: [`7ab8216164104a05683db8721a1f186384708f18`](https://github.com/NixOS/nixpkgs/commit/7ab8216164104a05683db8721a1f186384708f18) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ab8216164104a05683db8721a1f186384708f18..pull/565617/head))
-Merge: [`72d1d12d7b778ede78c2c6d00bb251fad0d906a3`](https://github.com/NixOS/nixpkgs/commit/72d1d12d7b778ede78c2c6d00bb251fad0d906a3)
+Command: `nixpkgs-review pr 565564`
+Commit: [`ff1ca372cd2408f946a54151a43d85487e712de3`](https://github.com/NixOS/nixpkgs/commit/ff1ca372cd2408f946a54151a43d85487e712de3) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ff1ca372cd2408f946a54151a43d85487e712de3..pull/565564/head))
+Merge: [`bf1eb8d89e0399cb0e2cc5e6d465335c7b82dc0d`](https://github.com/NixOS/nixpkgs/commit/bf1eb8d89e0399cb0e2cc5e6d465335c7b82dc0d)
 
-Logs: https://github.com/JuliusFreudenberger/nixpkgs-review-gha/actions/runs/35636439196/attempts/2
+Logs: https://github.com/drupol/nixpkgs-review-gha/actions/runs/35635583437/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 10 packages built:
+  :x: 1 package failed to build:
 
-- linuxKernel.packages.linux_5_10.evdi
-- linuxKernel.packages.linux_5_15.evdi
-- linuxKernel.packages.linux_6_1.evdi
-- linuxKernel.packages.linux_6_12.evdi
-- linuxPackages.evdi (linuxKernel.packages.linux_6_18.evdi)
-- linuxKernel.packages.linux_6_6.evdi
-- linuxPackages_latest.evdi (linuxKernel.packages.linux_7_2.evdi)
-- linuxPackages_xanmod.evdi (linuxKernel.packages.linux_xanmod.evdi)
-- linuxPackages_xanmod_latest.evdi (linuxKernel.packages.linux_xanmod_latest.evdi, linuxPackages_xanmod_stable.evdi)
-- linuxPackages_zen.evdi (linuxKernel.packages.linux_zen.evdi)
+- glances
+
+  :white_check_mark: 12 packages built:
+
+- apx
+- ansible-builder
+- apx-gui
+- out-of-tree
+- podman
+- ansible-navigator
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- python313Packages.ansible-builder
+- snouty
+- podman-desktop
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 7 packages built:
+  :x: 2 packages failed to build:
 
-- linuxKernel.packages.linux_5_10.evdi
-- linuxKernel.packages.linux_5_15.evdi
-- linuxKernel.packages.linux_6_1.evdi
-- linuxKernel.packages.linux_6_12.evdi
-- linuxPackages.evdi (linuxKernel.packages.linux_6_18.evdi)
-- linuxKernel.packages.linux_6_6.evdi
-- linuxPackages_latest.evdi (linuxKernel.packages.linux_7_2.evdi)
+- glances
+- snouty
+
+  :white_check_mark: 11 packages built:
+
+- apx
+- ansible-builder
+- ansible-navigator
+- out-of-tree
+- podman
+- apx-gui
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- python313Packages.ansible-builder
+- podman-desktop
 
 ---
 ### `x86_64-darwin`
 :white_check_mark: *No rebuilds*
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 10 packages built:
+
+- ansible-builder
+- ansible-navigator
+- out-of-tree
+- podman
+- podman-desktop
+- python313Packages.ansible-builder
+- python314Packages.ansible-builder
+- ramalama
+- sh4d0wup
+- snouty
