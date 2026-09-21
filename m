@@ -1,15 +1,23 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] all-the-package-names: 2.0.2558 -> 2.0.2568
-Date: Mon, 21 Sep 2026 14:59:36 +0000
-Message-ID: <565070.merged.1790002776@nixpkgs.nixlore.dev>
-In-Reply-To: <565070@nixpkgs.nixlore.dev>
-References: <565070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/systemd-shutdown: Test pre-exitrd shutdown scripts
+Date: Mon, 21 Sep 2026 15:14:16 +0000
+Message-ID: <565136.rc4063513967@nixpkgs.nixlore.dev>
+In-Reply-To: <565136.rc4061348979@nixpkgs.nixlore.dev>
+References: <565136@nixpkgs.nixlore.dev> <565136.rc4061348979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565070
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565136#discussion_r4063513967
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7673a1aa77358b38c8b1d368547a3ed3d69d4c2.
+> diff --git a/nixos/lib/test-driver/src/test_driver/machine/__init__.py b/nixos/lib/test-driver/src/test_driver/machine/__init__.py
+> @@ -1061,7 +1061,7 @@ def console_interact(self) -> None:
+>                  break
+>              self.send_console(char.decode())
+>  
+> -    def wait_for_shutdown(self) -> None:
+> +    def wait_for_shutdown(self, timeout: Duration | None = None) -> None:
+
+Done
