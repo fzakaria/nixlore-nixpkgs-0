@@ -1,20 +1,21 @@
-From: "staticdev" <staticdev@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aurral: run unit and integration tests; add passthru.tests
-Date: Mon, 21 Sep 2026 11:45:49 +0000
-Message-ID: <564755.r5266189852@nixpkgs.nixlore.dev>
-In-Reply-To: <564755@nixpkgs.nixlore.dev>
-References: <564755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cppcheck: 2.21.1 -> 2.22.0
+Date: Mon, 21 Sep 2026 12:09:27 +0000
+Message-ID: <565012.c5760244826@nixpkgs.nixlore.dev>
+In-Reply-To: <565012@nixpkgs.nixlore.dev>
+References: <565012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564755#pullrequestreview-5266189852
-X-GitHub-Login: staticdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565012#issuecomment-5760244826
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> How / What did you test?
 
-Looks good, thanks a lot @booxter 
-Hope they will fix the ports on aurral soon =)
+At the PR creation time, only build tested cppcheck itself. Now I've ran `cppcheck --version` (PASS) and built all reverse dependencies with nixpkgs-review (PASS).
 
-Reviewed-by: staticdev <staticdev@users.noreply.github.com>
+> Also I learned the last two checkboxes are not optional please look at the documents and check them off if you done that
+
+Checked.
