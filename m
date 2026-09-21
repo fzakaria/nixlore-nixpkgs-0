@@ -1,52 +1,35 @@
 From: "EchoDelfino" <echodelfino@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] wgephemeralpeer: init at 1.0.6
-Date: Mon, 21 Sep 2026 05:56:05 +0000
-Message-ID: <565422.patch.df6b088509f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add EchoDelfino
+Date: Mon, 21 Sep 2026 05:56:06 +0000
+Message-ID: <565422.patch.de30de064452@nixpkgs.nixlore.dev>
 In-Reply-To: <565422@nixpkgs.nixlore.dev>
 References: <565422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565422/commits/df6b088509f2f557b08b95a22f413f9616bdf585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565422/commits/de30de06445215f466076896fc36f0ac5f46b6eb
 X-GitHub-Login: EchoDelfino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wg/wgephemeralpeer/package.nix | 27 +++++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 pkgs/by-name/wg/wgephemeralpeer/package.nix
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/wg/wgephemeralpeer/package.nix b/pkgs/by-name/wg/wgephemeralpeer/package.nix
-new file mode 100644
-index 000000000000..793b50f6ea81
---- /dev/null
-+++ b/pkgs/by-name/wg/wgephemeralpeer/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  fetchFromGitHub,
-+  buildGoModule,
-+  lib,
-+}:
-+
-+buildGoModule rec {
-+  pname = "wgephemeralpeer";
-+  version = "1.0.6";
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mullvad";
-+    repo = "wgephemeralpeer";
-+    rev = "v${version}";
-+    hash = "sha256-Dut6XnWWjtrmuuCxqwdLN4rnicXp1+MgZLkmmnCaZUc=";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 181c14975699..de3452a3e867 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8044,6 +8044,12 @@
+     name = "Daniel Ebbert";
+     keys = [ { fingerprint = "E765 FCA3 D9BF 7FDB 856E  AD73 47BC 1559 27CB B9C7"; } ];
+   };
++  EchoDelfino = {
++    email = "echodelfino@proton.me";
++    github = "EchoDelfino";
++    githubId = 270178292;
++    name = "EchoDelfino";
 +  };
-+
-+  vendorHash = null;
-+
-+  meta = {
-+    description = "Mullvad Post-Quantum-secure WireGuard tunnels for vanilla WireGuard and custom integrations";
-+    homepage = "https://github.com/mullvad/wgephemeralpeer";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ EchoDelfino ];
-+  };
-+}
+   ecklf = {
+     email = "ecklf@icloud.com";
+     github = "ecklf";
