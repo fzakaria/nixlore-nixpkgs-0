@@ -1,49 +1,60 @@
-From: "imcvampire" <imcvampire@users.noreply.github.com>
+From: "Quoc Anh Nguyen" <nguyen@qa.id.vn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beads: fix build
-Date: Mon, 21 Sep 2026 09:53:29 +0000
-Message-ID: <565480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beads: fix build
+Date: Mon, 21 Sep 2026 09:53:30 +0000
+Message-ID: <565480.patch.5bd8a2e6975f@nixpkgs.nixlore.dev>
+In-Reply-To: <565480@nixpkgs.nixlore.dev>
+References: <565480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565480/commits/5bd8a2e6975f9a0e57320d84e7e5c1c2f15d1ca8
 X-GitHub-Login: imcvampire
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Close https://github.com/NixOS/nixpkgs/issues/565349
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565480
-base-commit: 3396d0584677afd0e6ce20ac2474eab0adf0fb2b
+ pkgs/by-name/be/beads/package.nix | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/be/beads/package.nix b/pkgs/by-name/be/beads/package.nix
+index 8e2fd11e58e0..05b606e354b6 100644
+--- a/pkgs/by-name/be/beads/package.nix
++++ b/pkgs/by-name/be/beads/package.nix
+@@ -63,12 +63,35 @@ buildGoModule (finalAttrs: {
+       ++ lib.optionals stdenv.hostPlatform.isDarwin [
+         # Checks for /etc/passwd which isn't available in sandbox
+         "TestCleanupMergeArtifacts_CommandInjectionPrevention"
++        # Test-harness hygiene: reaps leaked `dolt sql-server` processes by
++        # shelling out to `ps`, whose exec the Darwin build sandbox denies, so
++        # the sweep finds nothing and the fake server outlives the assertion.
++        # Nothing outside _test.go calls the swept code; `bd` is unaffected.
++        "TestRunTestsAndSweepReapsOrphanedServer"
++        # Both pin a proxied-server root at a literal /tmp path, so the workspace
++        # gate they open lands in the host /tmp that Darwin builds share (it is
++        # a sandbox-path, unlike the private /tmp a Linux build gets). The 0600
++        # lock files outlive the build and belong to whichever _nixbld user ran
++        # it, so the next build under a different user is denied.
++        "TestMigrateToProxiedServer_AlreadyProxiedRejectsBadSidecar"
++        "TestMigrateToProxiedServer_AlreadyProxiedRefusalsAreTyped"
+       ];
+     in
+-    [ "-skip=^(${lib.concatStringsSep "|" skippedTests})$" ];
++    [
++      # cmd/bd is a ~1500-test, largely serial suite: most cases spawn a bd
++      # subprocess backed by an embedded Dolt instance, so Go's 10m default
++      # deadline expires mid-run and panics without naming a failing test.
++      # 25m matches upstream's own per-package deadline in scripts/test.sh.
++      "-timeout=25m"
++      "-skip=^(${lib.concatStringsSep "|" skippedTests})$"
++    ];
+ 
+   preCheck = ''
+-    export PATH="$out/bin:$PATH"
++    # Subprocess tests build their own bd binary (~45s each) unless pointed at
++    # a prebuilt one. $out is not populated until installPhase, so hand them
++    # the binary buildPhase just produced.
++    export BEADS_TEST_BD_BINARY="$GOPATH/bin/bd"
++    export PATH="$GOPATH/bin:$PATH"
+   '';
+ 
+   postInstall = ''
