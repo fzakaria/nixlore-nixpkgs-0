@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-leptos: 0.3.8 -> 0.3.9
-Date: Mon, 21 Sep 2026 17:40:58 +0000
-Message-ID: <565614.patch.8e2bdfa3d9de@nixpkgs.nixlore.dev>
-In-Reply-To: <565614@nixpkgs.nixlore.dev>
-References: <565614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains-toolbox: 3.7.2.87231 -> 3.8.1.88030
+Date: Mon, 21 Sep 2026 17:43:19 +0000
+Message-ID: <565594.c5764906577@nixpkgs.nixlore.dev>
+In-Reply-To: <565594@nixpkgs.nixlore.dev>
+References: <565594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565614/commits/8e2bdfa3d9de72da8b5879735372c5938895f88b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565594#issuecomment-5764906577
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-leptos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@fabiob wants to merge this PR.
 
-diff --git a/pkgs/by-name/ca/cargo-leptos/package.nix b/pkgs/by-name/ca/cargo-leptos/package.nix
-index dd2533cbe56d..31143e3aae67 100644
---- a/pkgs/by-name/ca/cargo-leptos/package.nix
-+++ b/pkgs/by-name/ca/cargo-leptos/package.nix
-@@ -8,16 +8,16 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "cargo-leptos";
--  version = "0.3.8";
-+  version = "0.3.9";
- 
-   src = fetchFromGitHub {
-     owner = "leptos-rs";
-     repo = "cargo-leptos";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-SP/jnyUU+mqwL9dpfEi8ZM1/O6LGyMYoQ5puU51aMIw=";
-+    hash = "sha256-W2A55uZhuPtQsKSd9Hvf1IXUVhfPiaj2idWCmj30hQs=";
-   };
- 
--  cargoHash = "sha256-mvximFXCtpEDBVhlwcY1zVeQXahgjWPuRmmv52z1Vv0=";
-+  cargoHash = "sha256-o9E1sQPtbvTkgpeuZusUmaN7Xv18JTZpmayurhu8+H4=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: fabiob is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: fabiob is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
