@@ -1,60 +1,42 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "Gerhard Schwanzer" <geri@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.soupsieve: 2.8.4 -> 2.9.2
-Date: Mon, 21 Sep 2026 11:51:35 +0000
-Message-ID: <565515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.soupsieve: 2.8.4 -> 2.9.2
+Date: Mon, 21 Sep 2026 11:51:36 +0000
+Message-ID: <565515.patch.672ed0cc7670@nixpkgs.nixlore.dev>
+In-Reply-To: <565515@nixpkgs.nixlore.dev>
+References: <565515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565515/commits/672ed0cc76702c6cb419f596bf5b33f8cc569b0a
 X-GitHub-Login: geri1701
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates Soup Sieve to 2.9.2. This fixes the selector-parsing denial-of-service vulnerabilities CVE-2026-85999 and CVE-2026-86000 while retaining the 2.8.4 protections for CVE-2026-49476 and CVE-2026-49477.
+Fixes CVE-2026-85999 and CVE-2026-86000.
 
-Upstream changelog: https://facelessuser.github.io/soupsieve/about/changelog/
-
-Addresses #544159
-Addresses #544164
-Addresses #564514
-Addresses #564526
-
-A manual `release-26.05` backport is required before these issues can be closed.
+Changelog: https://facelessuser.github.io/soupsieve/about/changelog/
 
 Assisted-by: pi coding agent / Mika (OpenAI gpt-5.6-sol)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565515
-base-commit: 3a69921b0ab2fcefae56a43005f88f22bdbf7d70
+ pkgs/development/python-modules/soupsieve/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/soupsieve/default.nix b/pkgs/development/python-modules/soupsieve/default.nix
+index c0f30c8e2380..c528e5086e85 100644
+--- a/pkgs/development/python-modules/soupsieve/default.nix
++++ b/pkgs/development/python-modules/soupsieve/default.nix
+@@ -7,12 +7,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "soupsieve";
+-  version = "2.8.4";
++  version = "2.9.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-4SH9Aul1xpXk6eh3Sl7jXXRxS1kweGjcxTGa0tnjMo4=";
++    hash = "sha256-SlXYzxWKnC5Yf6SSLxu7kdaKyCni1vJUA6hXR8cdr3Q=";
+   };
+ 
+   nativeBuildInputs = [ hatchling ];
