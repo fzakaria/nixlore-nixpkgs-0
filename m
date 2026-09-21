@@ -1,59 +1,72 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/44] a-keys-path: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:54 +0000
-Message-ID: <565437.patch.a12190bd1d33@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/44] onlykey: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:55 +0000
+Message-ID: <565437.patch.031400209c07@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/a12190bd1d33c1941e5f73ad954cb510383bb1d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/031400209c0723daa2b8c1f52bc18f82e69651af
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/a-/a-keys-path/package.nix | 23 +++++++++++------------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ pkgs/by-name/on/onlykey/package.nix | 29 ++++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/a-/a-keys-path/package.nix b/pkgs/by-name/a-/a-keys-path/package.nix
-index ef202b520e1b..2d2389794c4a 100644
---- a/pkgs/by-name/a-/a-keys-path/package.nix
-+++ b/pkgs/by-name/a-/a-keys-path/package.nix
-@@ -51,15 +51,17 @@ stdenv.mkDerivation (finalAttrs: {
-     libglvnd
+diff --git a/pkgs/by-name/on/onlykey/package.nix b/pkgs/by-name/on/onlykey/package.nix
+index 98220dd8dd2d..fe0cd92560a3 100644
+--- a/pkgs/by-name/on/onlykey/package.nix
++++ b/pkgs/by-name/on/onlykey/package.nix
+@@ -4,6 +4,7 @@
+   fetchpatch2,
+   lib,
+   makeDesktopItem,
++  copyDesktopItems,
+   nix-update-script,
+   nwjs,
+ }:
+@@ -27,17 +28,21 @@ buildNpmPackage (finalAttrs: {
+     })
    ];
  
 -  desktopItem = makeDesktopItem {
--    name = "a-keys-path";
--    exec = "a-keys-path";
--    icon = "a-keys-path";
--    desktopName = "a-keys-path";
--    comment = "A game where you build your way with your keys";
--    genericName = "A Key's Path";
--    categories = [ "Game" ];
+-    name = "onlykey";
+-    exec = "onlykey";
+-    icon = "onlykey";
+-    desktopName = "OnlyKey";
+-    comment = finalAttrs.meta.description;
+-    categories = [
+-      "Utility"
+-    ];
+-    terminal = false;
 -  };
++  nativeBuildInputs = [ copyDesktopItems ];
++
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "a-keys-path";
-+      exec = "a-keys-path";
-+      icon = "a-keys-path";
-+      desktopName = "a-keys-path";
-+      comment = "A game where you build your way with your keys";
-+      genericName = "A Key's Path";
-+      categories = [ "Game" ];
++      name = "onlykey";
++      exec = "onlykey";
++      icon = "onlykey";
++      desktopName = "OnlyKey";
++      comment = finalAttrs.meta.description;
++      categories = [
++        "Utility"
++      ];
++      terminal = false;
 +    })
 +  ];
  
-   buildPhase = ''
-     runHook preBuild
-@@ -95,9 +97,6 @@ stdenv.mkDerivation (finalAttrs: {
+   npmDepsHash = "sha256-DpjB95KEHfAc4GBxY40uUjlN7ifBMUncufVTmTXqDo8=";
  
-     install -D icon.png $out/share/icons/hicolor/256x256/apps/a-keys-path.png
+@@ -84,8 +89,6 @@ buildNpmPackage (finalAttrs: {
+     cp -r build "$out/share/onlykey"
+     cp -r node_modules "$out/share/onlykey/node_modules"
  
--    install -Dm644 ${finalAttrs.desktopItem}/share/applications/a-keys-path.desktop \
--      $out/share/applications/a-keys-path.desktop
+-    ln -s "${finalAttrs.desktopItem}/share/applications" "$out/share/applications"
 -
-     runHook postInstall
-   '';
+     mkdir -p "$out/share/icons/hicolor/128x128/apps"
+     install -D resources/onlykey_logo_128.png "$out/share/icons/hicolor/128x128/apps/onlykey.png"
  
