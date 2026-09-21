@@ -1,83 +1,92 @@
 From: =?utf-8?q?=E5=A4=9C=E5=9D=82=E9=9B=85?= <23130178+ShadowRZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/44] mlterm: use copyDesktopItems for desktop entry installation
-Date: Mon, 21 Sep 2026 07:20:38 +0000
-Message-ID: <565437.patch.36c684142947@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/44] rxvt-unicode-unwrapped: use copyDesktopItems for desktop entry installation
+Date: Mon, 21 Sep 2026 07:20:39 +0000
+Message-ID: <565437.patch.07821c7df829@nixpkgs.nixlore.dev>
 In-Reply-To: <565437@nixpkgs.nixlore.dev>
 References: <565437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/36c684142947858c955b6223c9324a5a42bb99f6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565437/commits/07821c7df829424887d8c9007c318f16c15a36a2
 X-GitHub-Login: ShadowRZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ml/mlterm/package.nix | 33 ++++++++++++++++--------------
- 1 file changed, 18 insertions(+), 15 deletions(-)
+ .../rx/rxvt-unicode-unwrapped/package.nix     | 35 +++++++++++--------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/ml/mlterm/package.nix b/pkgs/by-name/ml/mlterm/package.nix
-index a6232340a0b6..07b0031577ac 100644
---- a/pkgs/by-name/ml/mlterm/package.nix
-+++ b/pkgs/by-name/ml/mlterm/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   autoconf,
+diff --git a/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix b/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix
+index c324140ab2ed..8c0807777fed 100644
+--- a/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix
++++ b/pkgs/by-name/rx/rxvt-unicode-unwrapped/package.nix
+@@ -4,6 +4,7 @@
+   fetchurl,
+   fetchpatch,
    makeDesktopItem,
 +  copyDesktopItems,
-   nixosTests,
-   vte,
-   harfbuzz, # can be replaced with libotf
-@@ -124,6 +125,7 @@ stdenv.mkDerivation (finalAttrs: {
-   nativeBuildInputs = [
-     pkg-config
-     autoconf
-+    copyDesktopItems
-   ]
-   ++ lib.optionals enableTools.mlconfig [
-     wrapGAppsHook3
-@@ -197,7 +199,6 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall = ''
-     install -D contrib/icon/mlterm-icon.svg "$out/share/icons/hicolor/scalable/apps/mlterm.svg"
-     install -D contrib/icon/mlterm-icon-gnome2.png "$out/share/icons/hicolor/48x48/apps/mlterm.png"
--    install -D -t $out/share/applications $desktopItem/share/applications/*
-   ''
-   + lib.optionalString stdenv.hostPlatform.isDarwin ''
-     mkdir -p $out/Applications/
-@@ -205,20 +206,22 @@ stdenv.mkDerivation (finalAttrs: {
-     install $out/bin/mlterm -Dt $out/Applications/mlterm.app/Contents/MacOS/
-   '';
+   libx11,
+   libxt,
+   libxft,
+@@ -28,19 +29,6 @@ let
+   version = "9.31";
+   description = "Clone of the well-known terminal emulator rxvt";
  
 -  desktopItem = makeDesktopItem {
--    name = "mlterm";
--    exec = "${desktopBinary} %U";
--    icon = "mlterm";
--    type = "Application";
--    comment = "Multi Lingual TERMinal emulator";
--    desktopName = "mlterm";
--    genericName = "Terminal emulator";
+-    name = pname;
+-    exec = "urxvt";
+-    icon = "utilities-terminal";
+-    comment = description;
+-    desktopName = "URxvt";
+-    genericName = pname;
 -    categories = [
 -      "System"
 -      "TerminalEmulator"
 -    ];
--    startupNotify = false;
 -  };
+-
+   fetchPatchFromAUR =
+     {
+       package,
+@@ -64,7 +52,10 @@ stdenv.mkDerivation {
+     sha256 = "qqE/y8FJ/g8/OR+TMnlYD3Spb9MS1u0GuP8DwtRmcug=";
+   };
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  nativeBuildInputs = [
++    pkg-config
++    copyDesktopItems
++  ];
+   buildInputs = [
+     libx11
+     libxt
+@@ -81,6 +72,21 @@ stdenv.mkDerivation {
+   ]
+   ++ lib.optional gdkPixbufSupport gdk-pixbuf;
+ 
 +  desktopItems = [
 +    (makeDesktopItem {
-+      name = "mlterm";
-+      exec = "${desktopBinary} %U";
-+      icon = "mlterm";
-+      type = "Application";
-+      comment = "Multi Lingual TERMinal emulator";
-+      desktopName = "mlterm";
-+      genericName = "Terminal emulator";
++      name = pname;
++      exec = "urxvt";
++      icon = "utilities-terminal";
++      comment = description;
++      desktopName = "URxvt";
++      genericName = pname;
 +      categories = [
 +        "System"
 +        "TerminalEmulator"
 +      ];
-+      startupNotify = false;
 +    })
 +  ];
++
+   outputs = [
+     "out"
+     "terminfo"
+@@ -160,7 +166,6 @@ stdenv.mkDerivation {
+   postInstall = ''
+     mkdir -p $out/nix-support
+     echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
+-    cp -r ${desktopItem}/share/applications/ $out/share/
+   '';
  
-   passthru = {
-     tests.test = nixosTests.terminal-emulators.mlterm;
+   passthru.tests.test = nixosTests.terminal-emulators.urxvt;
