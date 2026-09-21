@@ -1,49 +1,48 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rnar_Hausken?= <bjornar.hausken@groupm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wprs: 0-unstable-2025-09-05 -> 0-unstable-2026-08-31
-Date: Mon, 21 Sep 2026 08:46:31 +0000
-Message-ID: <565461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wprs: 0-unstable-2025-09-05 -> 0-unstable-2026-08-31
+Date: Mon, 21 Sep 2026 08:46:32 +0000
+Message-ID: <565461.patch.b2d0c2f5cfc4@nixpkgs.nixlore.dev>
+In-Reply-To: <565461@nixpkgs.nixlore.dev>
+References: <565461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565461/commits/b2d0c2f5cfc496252bdafceffa17da61655b5dfb
 X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump package to latest available
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565461
-base-commit: 846c892282c1a688ffb5249af1cf33559843b10a
+ pkgs/by-name/wp/wprs/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/wp/wprs/package.nix b/pkgs/by-name/wp/wprs/package.nix
+index dd349cca0c22..858f902228bb 100644
+--- a/pkgs/by-name/wp/wprs/package.nix
++++ b/pkgs/by-name/wp/wprs/package.nix
+@@ -10,13 +10,13 @@
+ }:
+ rustPlatform.buildRustPackage {
+   pname = "wprs";
+-  version = "0-unstable-2025-09-05";
++  version = "0-unstable-2026-08-31";
+ 
+   src = fetchFromGitHub {
+     owner = "wayland-transpositor";
+     repo = "wprs";
+-    rev = "1eb482e0f80cc84a3ee55f7cda99df9bea6573af";
+-    hash = "sha256-+m0gXQQa2NkUFNXfGPCwHTlyTFOw1nfjrUBgSD5iGMo=";
++    rev = "12b864dc5b308e63edede4714f664afa88507fce";
++    hash = "sha256-fWJlXMY0tKGmpdG/9vcz7Kc0ckucWHLS2kcUU7r3fwc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage {
+     (python3.withPackages (pp: with pp; [ psutil ]))
+   ];
+ 
+-  cargoHash = "sha256-krrVgdoCcW3voSiQAoWsG+rPf1HYKbuGhplhn21as2c=";
++  cargoHash = "sha256-khU7SfEfEIlRqI0bFxP57cVUxoIBRso7o0Rw+i2MtSc=";
+ 
+   env.RUSTFLAGS = "-C target-feature=+avx2"; # only works on x86 systems supporting AVX2
+ 
