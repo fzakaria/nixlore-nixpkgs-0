@@ -1,12 +1,12 @@
 From: "novalkun" <novalkun@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] typical: adopt
-Date: Mon, 21 Sep 2026 12:49:20 +0000
-Message-ID: <565527.patch.64b0a4027d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] skate: adopt
+Date: Mon, 21 Sep 2026 12:49:21 +0000
+Message-ID: <565527.patch.4cbdf0e38639@nixpkgs.nixlore.dev>
 In-Reply-To: <565527@nixpkgs.nixlore.dev>
 References: <565527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565527/commits/64b0a4027d9f0c367afae3804d81c06093c07b11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565527/commits/4cbdf0e38639885404483e5615166d0097854252
 X-GitHub-Login: novalkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,34 +16,34 @@ Adopt the package as part of #458096. Add novalkun to maintainers and wire up ni
 
 Assisted-by: opencode (deepseek-flash)
 ---
- pkgs/by-name/ty/typical/package.nix | 5 ++++-
+ pkgs/by-name/sk/skate/package.nix | 5 ++++-
  1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ty/typical/package.nix b/pkgs/by-name/ty/typical/package.nix
-index 2d24e2b207d6..c202891339a5 100644
---- a/pkgs/by-name/ty/typical/package.nix
-+++ b/pkgs/by-name/ty/typical/package.nix
-@@ -5,6 +5,7 @@
-   installShellFiles,
-   stdenv,
-   versionCheckHook,
+diff --git a/pkgs/by-name/sk/skate/package.nix b/pkgs/by-name/sk/skate/package.nix
+index 89e99bd37929..d56a71467bb6 100644
+--- a/pkgs/by-name/sk/skate/package.nix
++++ b/pkgs/by-name/sk/skate/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
 +  nix-update-script,
  }:
  
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -39,12 +40,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   doInstallCheck = true;
+ buildGoModule (finalAttrs: {
+@@ -24,12 +25,14 @@ buildGoModule (finalAttrs: {
+     "-X=main.Version=${finalAttrs.version}"
+   ];
  
 +  passthru.updateScript = nix-update-script { };
 +
    meta = {
-     description = "Data interchange with algebraic data types";
-     mainProgram = "typical";
-     homepage = "https://github.com/stepchowfun/typical";
-     changelog = "https://github.com/stepchowfun/typical/blob/${finalAttrs.src.rev}/CHANGELOG.md";
+     description = "Personal multi-machine syncable key value store";
+     homepage = "https://github.com/charmbracelet/skate";
+     changelog = "https://github.com/charmbracelet/skate/releases/tag/${finalAttrs.src.rev}";
      license = lib.licenses.mit;
 -    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ novalkun ];
+     mainProgram = "skate";
    };
  })
