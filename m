@@ -1,15 +1,28 @@
-From: "tristan957" <tristan957@users.noreply.github.com>
+From: "mads256h" <mads256h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mjmap: 1.0.1 -> 1.1.1
-Date: Mon, 21 Sep 2026 04:02:24 +0000
-Message-ID: <549306.c5755216445@nixpkgs.nixlore.dev>
-In-Reply-To: <549306@nixpkgs.nixlore.dev>
-References: <549306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: further systemd unit hardening
+Date: Mon, 21 Sep 2026 08:46:33 +0000
+Message-ID: <549463.c5757786084@nixpkgs.nixlore.dev>
+In-Reply-To: <549463@nixpkgs.nixlore.dev>
+References: <549463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549306#issuecomment-5755216445
-X-GitHub-Login: tristan957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/549463#issuecomment-5757786084
+X-GitHub-Login: mads256h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd like to become a maintainer of mjmap because I use pretty extensively as a Fastmail user that sends quite a few patches via git-send-email.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 549463`
+Commit: `0d8ee6dbfe45928965086d0de003b4ff3008f91f`
+
+---
+### `x86_64-linux`
+
+  ⏩ 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
