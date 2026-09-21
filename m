@@ -1,17 +1,15 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams/gaming: init
-Date: Mon, 21 Sep 2026 13:41:26 +0000
-Message-ID: <565441.r5267309751@nixpkgs.nixlore.dev>
-In-Reply-To: <565441@nixpkgs.nixlore.dev>
-References: <565441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] teams-for-linux: change electron used to 43
+Date: Mon, 21 Sep 2026 13:43:31 +0000
+Message-ID: <565551.merged.1789998211@nixpkgs.nixlore.dev>
+In-Reply-To: <565551@nixpkgs.nixlore.dev>
+References: <565551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565441#pullrequestreview-5267309751
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565551
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+Merged into release-26.05 as fadd41837f961b8ef611f7906b0590cc707814a2.
