@@ -1,42 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.tencentcloud-sdk-python: 3.1.177 -> 3.1.178
-Date: Mon, 21 Sep 2026 06:43:25 +0000
-Message-ID: <565431.patch.2e8bafa0e517@nixpkgs.nixlore.dev>
-In-Reply-To: <565431@nixpkgs.nixlore.dev>
-References: <565431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: 2.12.5 -> 2.12.6
+Date: Mon, 21 Sep 2026 06:44:48 +0000
+Message-ID: <565428.c5756471065@nixpkgs.nixlore.dev>
+In-Reply-To: <565428@nixpkgs.nixlore.dev>
+References: <565428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565431/commits/2e8bafa0e5171583aa7cb0fb44926b3bb5d7288e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565428#issuecomment-5756471065
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/3.1.177...3.1.178
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.1.178/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`def992f`](https://github.com/Defelo/nixpkgs-review-gha/commit/def992fc38d6c7fc93598c8af7c0ab519b547460))
+
+Command: `nixpkgs-review pr 565428`
+Commit: [`ce4aa327988d5f6209373abaec17db0bd0544c78`](https://github.com/NixOS/nixpkgs/commit/ce4aa327988d5f6209373abaec17db0bd0544c78) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ce4aa327988d5f6209373abaec17db0bd0544c78..pull/565428/head))
+Merge: [`07e16eec10b915df23e4d825deaf14eeaa518745`](https://github.com/NixOS/nixpkgs/commit/07e16eec10b915df23e4d825deaf14eeaa518745)
+
+Logs: https://github.com/StarryReverie/nixpkgs-review-gha/actions/runs/35569204691/attempts/1
+
 ---
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index 5b4df132bda6..db78c8c2bf39 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "tencentcloud-sdk-python";
--  version = "3.1.177";
-+  version = "3.1.178";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     tag = finalAttrs.version;
--    hash = "sha256-tRrMVZow4kc0Ge869pOCJaN8VNvR7+Dffw4t2oLTP6U=";
-+    hash = "sha256-WduJ/tyGRr0wDOouNEQHkYG4uytNLBrYwkjMhbuBUhY=";
-   };
- 
-   build-system = [ setuptools ];
+  :white_check_mark: 1 package built:
+
+- lx-music-desktop
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lx-music-desktop
