@@ -1,32 +1,30 @@
-From: "Talles Coelho" <talles.hoc@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] megasync: fix launch at login
-Date: Tue, 22 Sep 2026 00:55:02 +0000
-Message-ID: <565685.patch.ab03fac70bca@nixpkgs.nixlore.dev>
-In-Reply-To: <565685@nixpkgs.nixlore.dev>
-References: <565685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 6.5.1.0 -> 6.6.2.0
+Date: Tue, 22 Sep 2026 00:57:00 +0000
+Message-ID: <565649.c5769728037@nixpkgs.nixlore.dev>
+In-Reply-To: <565649@nixpkgs.nixlore.dev>
+References: <565649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565685/commits/ab03fac70bca1b185c606834ccfced5d2ec03d52
-X-GitHub-Login: tallesCoelho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565649#issuecomment-5769728037
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/megasync/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+@tallesCoelho wants to merge this PR.
 
-diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
-index ebe590af1e0b..a5eaa76737df 100644
---- a/pkgs/by-name/me/megasync/package.nix
-+++ b/pkgs/by-name/me/megasync/package.nix
-@@ -79,6 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
-     substituteInPlace cmake/modules/desktopapp_options.cmake \
-       --replace-fail "ENABLE_ISOLATED_GFX ON" "ENABLE_ISOLATED_GFX OFF"
- 
-+    substituteInPlace src/MEGASync/platform/linux/PlatformImplementation.cpp \
-+      --replace-fail "/usr/share/applications/megasync.desktop" "$out/share/applications/megasync.desktop"
-+
-     for file in $(find src/ -type f \( -iname configure -o -iname \*.sh \) ); do
-       substituteInPlace "$file" --replace-warn "/bin/bash" "${stdenv.shell}"
-     done
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tallesCoelho is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tallesCoelho is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
