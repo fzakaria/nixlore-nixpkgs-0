@@ -1,27 +1,33 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rubyPackages.rbtrace: fix riscv64-linux build
-Date: Tue, 22 Sep 2026 08:23:07 +0000
-Message-ID: <565242.c5773379101@nixpkgs.nixlore.dev>
-In-Reply-To: <565242@nixpkgs.nixlore.dev>
-References: <565242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] iwd: add patchset to fix exploitable memory-safety bugs
+Date: Tue, 22 Sep 2026 08:26:41 +0000
+Message-ID: <565279.r5275709824@nixpkgs.nixlore.dev>
+In-Reply-To: <565279@nixpkgs.nixlore.dev>
+References: <565279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565242#issuecomment-5773379101
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565279#pullrequestreview-5275709824
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+
+Approved.
+
+Looks good, let's merge
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 565242 --package gitlab`
-Commit: `479c2cf64fe05272bb9902c8c5cad45a2b65921c`
+Command: `nixpkgs-review pr 565279`
+Commit: `b350561da27fb410454661f05c26d4efdfee0993`
 
 ---
-### `riscv64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+  ✅ 1 package built:
 
-- gitlab
+- iwd
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
