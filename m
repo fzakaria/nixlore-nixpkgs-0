@@ -1,15 +1,17 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ci: point documentation PRs at the styleguide
-Date: Tue, 22 Sep 2026 13:39:13 +0000
-Message-ID: <565839.merged.1790084353@nixpkgs.nixlore.dev>
-In-Reply-To: <565839@nixpkgs.nixlore.dev>
-References: <565839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scipp: 26.8.0 -> 26.9.0
+Date: Tue, 22 Sep 2026 13:39:35 +0000
+Message-ID: <565829.r5278859727@nixpkgs.nixlore.dev>
+In-Reply-To: <565829@nixpkgs.nixlore.dev>
+References: <565829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565839
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565829#pullrequestreview-5278859727
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as f087b42c39872ad1c0c89489dc31913df776999a.
+Approved.
+
+Reviewed-by: MiniHarinn <MiniHarinn@users.noreply.github.com>
