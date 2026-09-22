@@ -1,191 +1,157 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/19] llvm: vendor upstream TextAPI patch
-Date: Tue, 22 Sep 2026 02:26:07 +0000
-Message-ID: <565702.patch.79d365f2de5b@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/19] swiftPackages.prefetch-swiftpm-deps: init
+Date: Tue, 22 Sep 2026 02:26:08 +0000
+Message-ID: <565702.patch.021268748fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/79d365f2de5b2f38b9e0d1756cb8fc61874d63da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/021268748fbbb01d6715cdfc35e48b83409d92ef
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While this patch applies cleanly to upstream LLVM and the fork of LLVM
-used by Swift 6.2, it fails to apply to the fork used by Swift 6.3
-because that version already includes the changes in this patch.
-
-Moving the patch to `getVersionFile` will allow Swift to override it or
-drop it (by replacing it with an empty patch).
+This is based on the logic used by `fetchSwiftPMDeps`. Its interface and
+intended use is similar to `prefetch-npm-deps`.
 ---
- ...extapi-separate-arch-name-enum-label.patch | 123 ++++++++++++++++++
- .../compilers/llvm/common/llvm/default.nix    |   7 +-
- .../compilers/llvm/common/patches.nix         |   6 +
- 3 files changed, 130 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/development/compilers/llvm/18/llvm/llvm-textapi-separate-arch-name-enum-label.patch
+ doc/languages-frameworks/swift.section.md     | 20 +++++-
+ doc/redirects.json                            |  3 +
+ .../pr/prefetch-swiftpm-deps/package.nix      | 63 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 4 files changed, 86 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/swift/by-name/pr/prefetch-swiftpm-deps/package.nix
 
-diff --git a/pkgs/development/compilers/llvm/18/llvm/llvm-textapi-separate-arch-name-enum-label.patch b/pkgs/development/compilers/llvm/18/llvm/llvm-textapi-separate-arch-name-enum-label.patch
+diff --git a/doc/languages-frameworks/swift.section.md b/doc/languages-frameworks/swift.section.md
+index eb826246613f..d1e0d8496ee6 100644
+--- a/doc/languages-frameworks/swift.section.md
++++ b/doc/languages-frameworks/swift.section.md
+@@ -78,7 +78,7 @@ Otherwise, set `swiftpmDeps` as follows:
+ ```
+ 
+ The `src` attribute is required as is the `hash`.
+-The first time you build your  package, you will need to set `hash` to an empty value by using `lib.fakeHash` to get the hash for your dependencies.
++The hash in most cases can be calculated using [`prefetch-swiftpm-deps`](#ssec-swiftpm-prefetch-dependencies).
+ The following optional attributes can also be used:
+ 
+ - `name`: Sets the name of the vendored dependencies fixed-output derivation.
+@@ -165,6 +165,24 @@ stdenv.mkDerivation (finalAttrs: {
+ })
+ ```
+ 
++#### prefetch-swiftpm-deps {#ssec-swiftpm-prefetch-dependencies}
++
++`prefetch-swiftpm-deps` is a package in Nixpkgs that calculates the hash required by `fetchSwiftPMDeps`.
++It is intended for use in update scripts.
++If you perform non-trivial manipulations of or apply patches to `Package.resolved` in `fetchSwiftPMDeps`, you must perform the same manipulations in your update script before passing it to `prefetch-swiftpm-deps`.
++
++```console
++$ ls
++Package.resolved  Package.swift  Sources
++$ prefetch-swiftpm-deps Package.resolved
++...
++sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
++```
++
++Note: `prefetch-swiftpm-deps` takes an optional third argument for where to save the dependencies.
++This is used in the implementation of `fetchSwiftPMDeps` and is not intended for general use.
++You can (and should) omit it in your update scripts.
++
+ #### Patching dependencies {#ssec-swiftpm-patching-dependencies}
+ 
+ In some cases, it may be necessary to patch a SwiftPM dependency.
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 5f3f797e7c3a..035f28d2efe4 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -4597,6 +4597,9 @@
+   "ssec-swift-packaging-with-swiftpm2nix": [
+     "index.html#ssec-swift-packaging-with-swiftpm2nix"
+   ],
++  "ssec-swiftpm-prefetch-dependencies": [
++    "index.html#ssec-swiftpm-prefetch-dependencies"
++  ],
+   "ssec-swiftpm-patching-dependencies": [
+     "index.html#ssec-swiftpm-patching-dependencies"
+   ],
+diff --git a/pkgs/development/compilers/swift/by-name/pr/prefetch-swiftpm-deps/package.nix b/pkgs/development/compilers/swift/by-name/pr/prefetch-swiftpm-deps/package.nix
 new file mode 100644
-index 000000000000..887d5859a3d2
+index 000000000000..dde9aeed75b4
 --- /dev/null
-+++ b/pkgs/development/compilers/llvm/18/llvm/llvm-textapi-separate-arch-name-enum-label.patch
-@@ -0,0 +1,123 @@
-+--- llvm/include/llvm/TextAPI/Architecture.def
-++++ llvm/include/llvm/TextAPI/Architecture.def
-+@@ -13,33 +13,33 @@
-+ ///
-+ /// X86 architectures sorted by cpu type and sub type id.
-+ ///
-+-ARCHINFO(i386, MachO::CPU_TYPE_I386, MachO::CPU_SUBTYPE_I386_ALL, 32)
-+-ARCHINFO(x86_64, MachO::CPU_TYPE_X86_64, MachO::CPU_SUBTYPE_X86_64_ALL, 64)
-+-ARCHINFO(x86_64h, MachO::CPU_TYPE_X86_64, MachO::CPU_SUBTYPE_X86_64_H, 64)
-++ARCHINFO(i386, i386, MachO::CPU_TYPE_I386, MachO::CPU_SUBTYPE_I386_ALL, 32)
-++ARCHINFO(x86_64, x86_64, MachO::CPU_TYPE_X86_64, MachO::CPU_SUBTYPE_X86_64_ALL, 64)
-++ARCHINFO(x86_64h, x86_64h, MachO::CPU_TYPE_X86_64, MachO::CPU_SUBTYPE_X86_64_H, 64)
-+ 
-+ 
-+ ///
-+ /// ARM architectures sorted by cpu sub type id.
-+ ///
-+-ARCHINFO(armv4t, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V4T, 32)
-+-ARCHINFO(armv6, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V6, 32)
-+-ARCHINFO(armv5, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V5TEJ, 32)
-+-ARCHINFO(armv7, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7, 32)
-+-ARCHINFO(armv7s, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7S, 32)
-+-ARCHINFO(armv7k, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7K, 32)
-+-ARCHINFO(armv6m, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V6M, 32)
-+-ARCHINFO(armv7m, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7M, 32)
-+-ARCHINFO(armv7em, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7EM, 32)
-++ARCHINFO(armv4t, armv4t, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V4T, 32)
-++ARCHINFO(armv6, armv6, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V6, 32)
-++ARCHINFO(armv5, armv5, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V5TEJ, 32)
-++ARCHINFO(armv7, armv7, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7, 32)
-++ARCHINFO(armv7s, armv7s, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7S, 32)
-++ARCHINFO(armv7k, armv7k, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7K, 32)
-++ARCHINFO(armv6m, armv6m, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V6M, 32)
-++ARCHINFO(armv7m, armv7m, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7M, 32)
-++ARCHINFO(armv7em, armv7em, MachO::CPU_TYPE_ARM, MachO::CPU_SUBTYPE_ARM_V7EM, 32)
-+ 
-+ 
-+ ///
-+ /// ARM64 architectures sorted by cpu sub type id.
-+ ///
-+-ARCHINFO(arm64, MachO::CPU_TYPE_ARM64, MachO::CPU_SUBTYPE_ARM64_ALL, 64)
-+-ARCHINFO(arm64e, MachO::CPU_TYPE_ARM64, MachO::CPU_SUBTYPE_ARM64E, 64)
-++ARCHINFO(arm64, arm64, MachO::CPU_TYPE_ARM64, MachO::CPU_SUBTYPE_ARM64_ALL, 64)
-++ARCHINFO(arm64e, arm64e, MachO::CPU_TYPE_ARM64, MachO::CPU_SUBTYPE_ARM64E, 64)
-+ 
-+ 
-+ ///
-+ /// ARM64_32 architectures sorted by cpu sub type id
-+ ///
-+-ARCHINFO(arm64_32, MachO::CPU_TYPE_ARM64_32, MachO::CPU_SUBTYPE_ARM64_32_V8, 32)
-++ARCHINFO(arm64_32, arm64_32, MachO::CPU_TYPE_ARM64_32, MachO::CPU_SUBTYPE_ARM64_32_V8, 32)
-+--- llvm/include/llvm/TextAPI/Architecture.h
-++++ llvm/include/llvm/TextAPI/Architecture.h
-+@@ -26,7 +26,7 @@
-+ 
-+ /// Defines the architecture slices that are supported by Text-based Stub files.
-+ enum Architecture : uint8_t {
-+-#define ARCHINFO(Arch, Type, SubType, NumBits) AK_##Arch,
-++#define ARCHINFO(Arch, Name, Type, SubType, NumBits) AK_##Arch,
-+ #include "llvm/TextAPI/Architecture.def"
-+ #undef ARCHINFO
-+   AK_unknown, // this has to go last.
-+--- llvm/lib/TextAPI/Architecture.cpp
-++++ llvm/lib/TextAPI/Architecture.cpp
-+@@ -21,7 +21,7 @@
-+ namespace MachO {
-+ 
-+ Architecture getArchitectureFromCpuType(uint32_t CPUType, uint32_t CPUSubType) {
-+-#define ARCHINFO(Arch, Type, Subtype, NumBits)                                 \
-++#define ARCHINFO(Arch, Name, Type, Subtype, NumBits)                           \
-+   if (CPUType == (Type) &&                                                     \
-+       (CPUSubType & ~MachO::CPU_SUBTYPE_MASK) == (Subtype))                    \
-+     return AK_##Arch;
-+@@ -33,7 +33,7 @@
-+ 
-+ Architecture getArchitectureFromName(StringRef Name) {
-+   return StringSwitch<Architecture>(Name)
-+-#define ARCHINFO(Arch, Type, Subtype, NumBits) .Case(#Arch, AK_##Arch)
-++#define ARCHINFO(Arch, Name, Type, Subtype, NumBits) .Case(#Name, AK_##Arch)
-+ #include "llvm/TextAPI/Architecture.def"
-+ #undef ARCHINFO
-+       .Default(AK_unknown);
-+@@ -41,9 +41,9 @@
-+ 
-+ StringRef getArchitectureName(Architecture Arch) {
-+   switch (Arch) {
-+-#define ARCHINFO(Arch, Type, Subtype, NumBits)                                 \
-++#define ARCHINFO(Arch, Name, Type, Subtype, NumBits)                           \
-+   case AK_##Arch:                                                              \
-+-    return #Arch;
-++    return #Name;
-+ #include "llvm/TextAPI/Architecture.def"
-+ #undef ARCHINFO
-+   case AK_unknown:
-+@@ -57,7 +57,7 @@
-+ 
-+ std::pair<uint32_t, uint32_t> getCPUTypeFromArchitecture(Architecture Arch) {
-+   switch (Arch) {
-+-#define ARCHINFO(Arch, Type, Subtype, NumBits)                                 \
-++#define ARCHINFO(Arch, Name, Type, Subtype, NumBits)                           \
-+   case AK_##Arch:                                                              \
-+     return std::make_pair(Type, Subtype);
-+ #include "llvm/TextAPI/Architecture.def"
-+@@ -77,7 +77,7 @@
-+ 
-+ bool is64Bit(Architecture Arch) {
-+   switch (Arch) {
-+-#define ARCHINFO(Arch, Type, Subtype, NumBits)                                 \
-++#define ARCHINFO(Arch, Name, Type, Subtype, NumBits)                           \
-+   case AK_##Arch:                                                              \
-+     return NumBits == 64;
-+ #include "llvm/TextAPI/Architecture.def"
-+--- llvm/lib/TextAPI/TextStubCommon.cpp
-++++ llvm/lib/TextAPI/TextStubCommon.cpp
-+@@ -133,7 +133,7 @@
-+ 
-+ void ScalarBitSetTraits<ArchitectureSet>::bitset(IO &IO,
-+                                                  ArchitectureSet &Archs) {
-+-#define ARCHINFO(arch, type, subtype, numbits)                                 \
-++#define ARCHINFO(arch, name, type, subtype, numbits)                           \
-+   IO.bitSetCase(Archs, #arch, 1U << static_cast<int>(AK_##arch));
-+ #include "llvm/TextAPI/Architecture.def"
-+ #undef ARCHINFO
-diff --git a/pkgs/development/compilers/llvm/common/llvm/default.nix b/pkgs/development/compilers/llvm/common/llvm/default.nix
-index 8466291f9f5b..60f90362e3af 100644
---- a/pkgs/development/compilers/llvm/common/llvm/default.nix
-+++ b/pkgs/development/compilers/llvm/common/llvm/default.nix
-@@ -275,12 +275,7 @@ stdenv.mkDerivation (
-       ]
-       ++ lib.optionals (lib.versionOlder release_version "22") [
-         # Needed to add arm64e.x1 support, as the enum name differs from the architecture name
--        (fetchpatch {
--          name = "llvm-textapi-separate-arch-name-enum-label.patch";
--          url = "https://github.com/llvm/llvm-project/commit/477a65a051ce151895193f8dede1262fdc251132.patch";
--          stripLen = 1;
--          hash = "sha256-XXteX2zK5TzFQX+XhLzUtikY4PkCWF1f8l5MshelzX4=";
--        })
-+        (getVersionFile "llvm/llvm-textapi-separate-arch-name-enum-label.patch")
-       ]
-       ++ lib.optionals (lib.versionOlder release_version "23") [
-         # Needed to link with the macOS 27 sdk, as it has libraries linked for arm64e.x1
-diff --git a/pkgs/development/compilers/llvm/common/patches.nix b/pkgs/development/compilers/llvm/common/patches.nix
-index 6e4e8531605a..c482d32441d6 100644
---- a/pkgs/development/compilers/llvm/common/patches.nix
-+++ b/pkgs/development/compilers/llvm/common/patches.nix
-@@ -113,6 +113,12 @@
-       path = ../18;
-     }
-   ];
-+  "llvm/llvm-textapi-separate-arch-name-enum-label.patch" = [
-+    {
-+      before = "22";
-+      path = ../18;
-+    }
-+  ];
-   "llvm/lit-shell-script-runner-set-dyld-library-path.patch" = [
-     {
-       after = "22";
++++ b/pkgs/development/compilers/swift/by-name/pr/prefetch-swiftpm-deps/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  coreutils,
++  jq,
++  nix,
++  nix-prefetch-git,
++  writeShellScriptBin,
++}:
++
++writeShellScriptBin "prefetch-swiftpm-deps" ''
++  set -eu -o pipefail
++
++  resolved=''${1-}
++  dest=''${2-}
++
++  if [ -z "$resolved" ]; then
++      echo "usage: $0 <path/to/Package.resolved>" >&2
++      echo >&2
++      echo "Prefetches SwiftPM dependencies for use by fetchSwiftPMDeps." >&2
++      exit 1
++  fi
++  resolved=$(realpath "$resolved")
++
++  if [ -z "''${2-}" ]; then
++    dest=$(${lib.escapeShellArg (lib.getExe' coreutils "mktemp")} -d)
++    trap '${lib.escapeShellArg (lib.getExe' nix "nix-hash")} --sri --type sha256 "$dest"; rm -rf -- "$dest"' EXIT
++  fi
++  dest=$(realpath "$dest")
++
++  stagingResolved=$dest/Package.resolved
++
++  # Convert version 1 to version 2 because its pins `schema` differs.
++  # Version 3 has the same pins schema, so it is already compatible.
++  if [ "$(${lib.escapeShellArg (lib.getExe jq)} --raw-output '.version' < "$resolved")" = "1" ]; then
++    ${lib.escapeShellArg (lib.getExe jq)} '
++       {
++           pins: [
++               .object.pins[] | {
++                   identity: .package,
++                   kind: "remoteSourceControl",
++                   location: .repositoryURL,
++                   state: .state
++               }
++           ],
++           version: 2
++       }
++    ' < "$resolved" > "$stagingResolved"
++  else
++    cp "$resolved" "$stagingResolved"
++  fi
++
++  if [ -n "$(${lib.escapeShellArg (lib.getExe jq)} --raw-output '.pins[] | select(.kind != "remoteSourceControl")' < "$stagingResolved")" ]; then
++    echo "Only Git-based dependencies are supported by fetchSwiftPMDeps"
++    exit 1
++  fi
++
++  ${lib.escapeShellArg (lib.getExe jq)} --raw-output0 '.pins[] | select(.kind == "remoteSourceControl")' < "$stagingResolved" | while IFS= read -d "" pin; do
++    url=$(${lib.escapeShellArg (lib.getExe jq)} --raw-output '.location' <<< "$pin")
++    name=$(basename "$url" .git)
++    rev=$(${lib.escapeShellArg (lib.getExe jq)} --raw-output '.state.revision' <<< "$pin")
++    ${lib.escapeShellArg (lib.getExe nix-prefetch-git)} --builder --quiet --fetch-submodules --url "$url" --rev "$rev" --out "$dest/Packages/$name"
++  done
++''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1ce5cbcb1678..0b9d4ef53a3f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4068,6 +4068,7 @@ with pkgs;
+   swiftPackages = recurseIntoAttrs (callPackage ./swift-packages.nix { });
+   inherit (swiftPackages)
+     fetchSwiftPMDeps
++    prefetch-swiftpm-deps
+     sourcekit-lsp
+     swift
+     swift-corelibs-libdispatch
