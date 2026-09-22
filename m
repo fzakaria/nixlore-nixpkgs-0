@@ -1,27 +1,26 @@
-From: "lisanna-dettwyler" <lisanna-dettwyler@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] devShell interface
-Date: Tue, 22 Sep 2026 16:19:58 +0000
-Message-ID: <509697.rc4073876799@nixpkgs.nixlore.dev>
-In-Reply-To: <509697.rc4025990355@nixpkgs.nixlore.dev>
-References: <509697@nixpkgs.nixlore.dev> <509697.rc4025990355@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2026 16:20:38 +0000
+Message-ID: <509697.r5280752699@nixpkgs.nixlore.dev>
+In-Reply-To: <509697@nixpkgs.nixlore.dev>
+References: <509697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509697#discussion_r4073876799
-X-GitHub-Login: lisanna-dettwyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/509697#pullrequestreview-5280752699
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/get-env.sh b/pkgs/stdenv/get-env.sh
-> @@ -0,0 +1,306 @@
-> [...]
-> +    printf '\n'
-> +
-> +    for var in "${__saved_vars[@]}"; do
-> +        printf '%s="$%s${nix_saved_%s:+:$nix_saved_%s}"\n' "$var" "$var" "$var" "$var"
-> +    done
-> +    printf '\n'
-> +
-> +    printf '%s\n'   'if [[ -z "${NIX_BUILD_TOP:-}" ]]; then'
+Thanks for contributing to the documentation
 
-Great catch, thank you! Fixed.
+Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+
+- Show, don't tell: lead with a minimal working example; explanation follows the code.
+- No meta-commentary: don't write "This section explains how to…", just do it.
+- Imperative mood and active voice: "Run the command", not "The user should run the following command".
+- Present tense: "This creates a folder", not "This will create a folder".
+- Be confident: no hedging with "should", "might", "typically", "usually".
+- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+
+For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
