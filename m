@@ -1,48 +1,86 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/19] swiftPackages.swiftc: build backtracing support in the stage 1 compiler
-Date: Tue, 22 Sep 2026 02:26:20 +0000
-Message-ID: <565702.patch.ecef0a41dd8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/19] what: init at 329
+Date: Tue, 22 Sep 2026 02:26:21 +0000
+Message-ID: <565702.patch.ec921fc78c78@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/ecef0a41dd8f1e758dbe32c6ae16006ae55bf6b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/ec921fc78c788517336428139c05e4aafb7f9033
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will be needed to build the Swift 6.3 stage 1 compiler with the
-Swift 6.2.4 stage 2 bootstrap compiler.
 ---
- .../compilers/swift/by-name/sw/swiftc/package.nix      | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/wh/what/package.nix | 61 ++++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/wh/what/package.nix
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-index 3e237e12ae2d..74c61c0300b0 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-@@ -267,6 +267,15 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_STRING_PROCESSING" true)
-     # Synchronization is required to build Foundation.
-     (lib.cmakeBool "SWIFT_ENABLE_SYNCHRONIZATION" true)
-+    # The stage 1 compiler needs to support backtracing to link against a stdlib with backtracing support.
-+    #
-+    # When building the stdlib, Swift first builds itself using the stdlib from the bootstrap compiler, then it builds
-+    # the stdlib using that compiler. This is necessary because Swift does not support building the stdlib with a
-+    # different compiler version than the stdlib version.
-+    #
-+    # This isn’t necessary when building the stage 1 compiler for Swift 6.2.4 because it uses the stage 0 C++ bootstrap
-+    # compiler, but newer versions of Swift use a fully-featured Swift 6.2.4 to build their stage 1 compilers.
-+    (lib.cmakeBool "SWIFT_ENABLE_BACKTRACING" true)
-   ]
-   ++ lib.optionals (bootstrapStage >= 2) (
-     [
-@@ -275,7 +284,6 @@ stdenv.mkDerivation (finalAttrs: {
-       # LTO is slow with ld64. Only use it for targets that benefit from LTO.
-       (lib.cmakeBool "SWIFT_TOOLS_LD64_LTO_CODEGEN_ONLY_FOR_SUPPORTING_TARGETS" stdenv.hostPlatform.isDarwin)
-       # Enable the remaining features.
--      (lib.cmakeBool "SWIFT_ENABLE_BACKTRACING" true)
-       (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_CXX_INTEROP" true)
-       (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_DIFFERENTIABLE_PROGRAMMING" true)
-       (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_DISTRIBUTED" true)
+diff --git a/pkgs/by-name/wh/what/package.nix b/pkgs/by-name/wh/what/package.nix
+new file mode 100644
+index 000000000000..99ecc00d760d
+--- /dev/null
++++ b/pkgs/by-name/wh/what/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  darwin,
++  stdenv,
++}:
++
++# Building all of shell_cmds on non-Darwin platforms is too much work, but `what` may be useful.
++# In particular, it’s (theoretically) needed by Swift Build.
++stdenv.mkDerivation (
++  {
++    pname = "what";
++    version = lib.getVersion darwin.shell_cmds;
++
++    outputs = [
++      "out"
++      "man"
++    ];
++
++    strictDeps = true;
++    __structuredAttrs = true;
++
++    meta = {
++      description = "Show what versions were used to construct an object file";
++      platforms = lib.platforms.unix;
++      inherit (darwin.shell_cmds.meta) homepage license teams;
++    };
++  }
++  // (
++    if stdenv.hostPlatform.isDarwin then
++      {
++        buildCommand = ''
++          mkdir -p "$out/bin" "$man/share/man/man1"
++          ln -s ${lib.getExe' darwin.shell_cmds "what"} "$out/bin/what"
++          ln -s ${lib.getMan darwin.shell_cmds}/share/man/man1/what.1.gz "$man/share/man/man1/what.1.gz"
++        '';
++      }
++    else
++      {
++        inherit (darwin.shell_cmds) src;
++
++        configurePhase = ''
++          runHook preConfigure
++          mkdir build
++          runHook postConfigure
++        '';
++
++        buildPhase = ''
++          runHook preBuild
++          $CC -O3 -D__FBSDID\(n\)= what/what.c -o build/what
++          runHook postBuild
++        '';
++
++        installPhase = ''
++          runHook preInstall
++          install -m755 -D build/what "$out/bin/what"
++          install -m755 -D what/what.1 "$man/share/man/man1/what.1"
++          runHook postInstall
++        '';
++      }
++  )
++)
