@@ -1,49 +1,42 @@
-From: "alliumm" <alliumm@users.noreply.github.com>
+From: "alliumm" <33610620+alliumm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lms: 3.80.0 -> 3.81.0
-Date: Tue, 22 Sep 2026 19:34:52 +0000
-Message-ID: <565984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lms: pin boost to 1.90
+Date: Tue, 22 Sep 2026 19:34:53 +0000
+Message-ID: <565984.patch.7e73ac2afdd9@nixpkgs.nixlore.dev>
+In-Reply-To: <565984@nixpkgs.nixlore.dev>
+References: <565984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565984/commits/7e73ac2afdd9c7c07349e1aecd44755c752fab23
 X-GitHub-Login: alliumm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pinned boost to 1.90 to avoid a segfault with 1.91
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+avoids a segfault with boost 1.91
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565984
-base-commit: 4c90c0de0690e2454c4b3190e349969ecfa63226
+ pkgs/by-name/lm/lms/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/lm/lms/package.nix b/pkgs/by-name/lm/lms/package.nix
+index 322d11f5457c..f765cb1072c5 100644
+--- a/pkgs/by-name/lm/lms/package.nix
++++ b/pkgs/by-name/lm/lms/package.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   pkg-config,
+   gtest,
+-  boost,
++  boost190,
+   wt,
+   taglib,
+   libconfig,
+@@ -20,6 +20,9 @@
+   onnxruntime,
+ }:
+ 
++let
++  boost = boost190;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lms";
+   version = "3.80.0";
