@@ -1,17 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/{etc-overlay, avahi}: avahi does not start under immutable /etc
-Date: Sat, 19 Sep 2026 21:00:49 +0000
-Message-ID: <539763.c5745269366@nixpkgs.nixlore.dev>
-In-Reply-To: <539763@nixpkgs.nixlore.dev>
-References: <539763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocp: init at 3.5.0, ancient: init at 2.3.0
+Date: Tue, 22 Sep 2026 16:19:02 +0000
+Message-ID: <539709.c5780010914@nixpkgs.nixlore.dev>
+In-Reply-To: <539709@nixpkgs.nixlore.dev>
+References: <539709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/539763#issuecomment-5745269366
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/539709#issuecomment-5780010914
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That is of course all under the assumption that avahi actually does require `/etc/avahi` to be writeable at runtime. Otherwise the `.keep` hack is probably a cleaner fix
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The .keep hack sadly doesn't work. I get the same errors.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/7614
