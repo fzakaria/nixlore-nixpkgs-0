@@ -1,49 +1,42 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "Antonis Kotronakis" <mail@akotro.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/beszel-agent: enable zfs monitoring support
-Date: Tue, 22 Sep 2026 21:16:00 +0000
-Message-ID: <566007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/beszel-agent: enable zfs monitoring support
+Date: Tue, 22 Sep 2026 21:16:01 +0000
+Message-ID: <566007.patch.e2497c3a5262@nixpkgs.nixlore.dev>
+In-Reply-To: <566007@nixpkgs.nixlore.dev>
+References: <566007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566007/commits/e2497c3a5262687ff7aada0707bc754cca66396f
 X-GitHub-Login: akotro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds zfs monitoring support which was added in v0.19 ([docs](https://www.beszel.dev/guide/storage-pools#zfs)).
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566007
-base-commit: e812ab65aa98d89c4accf1345fa0470f1b6ee760
+ nixos/modules/services/monitoring/beszel-agent.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/beszel-agent.nix b/nixos/modules/services/monitoring/beszel-agent.nix
+index e1ac8ffe25f6..756d729f8cef 100644
+--- a/nixos/modules/services/monitoring/beszel-agent.nix
++++ b/nixos/modules/services/monitoring/beszel-agent.nix
+@@ -136,6 +136,7 @@ in
+       path =
+         cfg.extraPath
+         ++ lib.optionals cfg.smartmon.enable [ cfg.smartmon.package ]
++        ++ lib.optionals config.boot.zfs.enabled [ config.boot.zfs.package ]
+         ++ lib.optionals (builtins.elem "nvidia" config.services.xserver.videoDrivers) [
+           (lib.getBin config.hardware.nvidia.package)
+         ]
+@@ -182,9 +183,9 @@ in
+ 
+         LockPersonality = true;
+         NoNewPrivileges = !cfg.smartmon.enable;
+-        PrivateDevices = !cfg.smartmon.enable;
++        PrivateDevices = !cfg.smartmon.enable && !config.boot.zfs.enabled;
+         PrivateTmp = true;
+-        PrivateUsers = !cfg.smartmon.enable && !cfg.environment.SKIP_SYSTEMD;
++        PrivateUsers = !cfg.smartmon.enable && !config.boot.zfs.enabled && !cfg.environment.SKIP_SYSTEMD;
+         ProtectClock = true;
+         ProtectControlGroups = "strict";
+         ProtectHome = "read-only";
