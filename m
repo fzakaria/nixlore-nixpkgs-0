@@ -1,39 +1,21 @@
-From: "Xesxen" <wouter@xesxen.nl>
+From: "lynatic1337" <lynatic1337@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: 1.26.0 -> 1.26.1
-Date: Tue, 22 Sep 2026 14:26:53 +0000
-Message-ID: <565869.patch.8ec0ae1d4006@nixpkgs.nixlore.dev>
-In-Reply-To: <565869@nixpkgs.nixlore.dev>
-References: <565869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] linuxPackages.{tsme-test,acer-wmi-battery,msi-ec,mbp2018-bridge-drv}: restrict to x86
+Date: Tue, 22 Sep 2026 14:30:37 +0000
+Message-ID: <565822.r5279504330@nixpkgs.nixlore.dev>
+In-Reply-To: <565822@nixpkgs.nixlore.dev>
+References: <565822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565869/commits/8ec0ae1d40066d21d3023e967bff4c7ae87f6ea1
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565822#pullrequestreview-5279504330
+X-GitHub-Login: lynatic1337
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 102ab2b7932aa494ccacd0e7be28741641f8486d)
----
- pkgs/by-name/un/unbound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index 2dba1d12c66d..a2fecbd1921d 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -63,13 +63,13 @@ assert lib.assertMsg (
- ) "unbound: withDoQ requires OpenSSL with QUIC support (OpenSSL >= 3.5)";
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.26.0";
-+  version = "1.26.1";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = "unbound";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-ESRboc5vwsNZ/Yynl2JGRWhH1QEYZumoTzgSvN3NbSU=";
-+    hash = "sha256-gf4vASdB6XzSGhJ2GKbUhgs0wpR32Du2ARx4bBQ+vJA=";
-   };
- 
-   outputs = [
+lgtm!
+
+btw just for the record, mem-encryption-tests upstream was broken for newer kernels last time I checked, so until I find time to build a patch tsme-test might not build at all.
+
+Reviewed-by: lynatic1337 <lynatic1337@users.noreply.github.com>
