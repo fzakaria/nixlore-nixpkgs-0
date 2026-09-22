@@ -1,17 +1,91 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "CrimsonFez" <CrimsonFez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Tue, 22 Sep 2026 03:57:45 +0000
-Message-ID: <565635.rc4068330823@nixpkgs.nixlore.dev>
-In-Reply-To: <565635.rc4067759667@nixpkgs.nixlore.dev>
-References: <565635@nixpkgs.nixlore.dev> <565635.rc4067759667@nixpkgs.nixlore.dev>
+Subject: nixos/hddfancontrol: dynamically build list of drives is broken
+Date: Tue, 22 Sep 2026 04:05:14 +0000
+Message-ID: <565714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#discussion_r4068330823
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565714
+X-GitHub-Login: CrimsonFez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+### Nixpkgs version
 
-(Nope, the issues encountered above mean this isn't redundant after all)
+- Stable (26.05)
+
+### Describe the bug
+
+In #469112, the ability to execute commands for disk discovery was broken.
+When trying to use the modules example it will fail to build due to SC2016.
+```
+services.hddfancontrol.settings.hdd.disks = [
+"`find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \"`"
+];
+```
+
+On further investigation, because all strings in `disks` are now fully escaped, they cannot be interpreted at runtime.
+
+### Steps to reproduce
+
+```
+services.hddfancontrol.enable = true;
+services.hddfancontrol.settings.hdd.disks = [
+"`find /dev/disk/by-id -name \"scsi*\" -and -not -name \"*-part*\" -printf \"%p \"`"
+];
+```
+
+### Expected behaviour
+
+the result of find should be put into realpath, not the whole find string
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.18.40, NixOS, 26.05 (Yarara), 26.05.20260921.1e8bc65`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.34.8`
+ - nixpkgs: `/nix/store/0c7qm6wkgdg9dd3ws34vvg9xacdwa0dq-source`
+```
+
+### Notify maintainers
+
+@jadewilk 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/565714
