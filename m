@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] mkvtoolnix: 99.0 -> 100.0
-Date: Tue, 22 Sep 2026 14:10:15 +0000
-Message-ID: <565863.patch.d514e69a65e6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] mkvtoolnix-cli: fix build
+Date: Tue, 22 Sep 2026 14:10:16 +0000
+Message-ID: <565863.patch.b320d4516415@nixpkgs.nixlore.dev>
 In-Reply-To: <565863@nixpkgs.nixlore.dev>
 References: <565863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565863/commits/d514e69a65e6ecb3d780be306ca7523d6614a881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565863/commits/b320d451641544f1fbb1655c63d64e2a23088991
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a6d4cc5f26c40f110768974bcfd7d30749c6d3a5)
+(cherry picked from commit 55dc0d634c4d66611c5243900155a375cf15006d)
 ---
- pkgs/by-name/mk/mkvtoolnix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mk/mkvtoolnix/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/mk/mkvtoolnix/package.nix b/pkgs/by-name/mk/mkvtoolnix/package.nix
-index f596eea0c2cd..229479be51de 100644
+index 229479be51de..2419af49df28 100644
 --- a/pkgs/by-name/mk/mkvtoolnix/package.nix
 +++ b/pkgs/by-name/mk/mkvtoolnix/package.nix
-@@ -49,13 +49,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mkvtoolnix";
--  version = "99.0";
-+  version = "100.0";
+@@ -98,10 +98,13 @@ stdenv.mkDerivation (finalAttrs: {
+   ++ optionals withGUI [ cmark ]
+   ++ optionals stdenv.hostPlatform.isLinux [ qt6.qtwayland ];
  
-   src = fetchFromCodeberg {
-     owner = "mbunkus";
-     repo = "mkvtoolnix";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-re4z0ZseuOP/P1HW3qdWLIo+YhLlSRBuqefewRm6KEI=";
-+    hash = "sha256-85mL3/x7SoTgOxU/YCFh58vcGzHLG3qPbbG4MD5dB9o=";
-   };
+-  # autoupdate is not needed but it silences a ton of pointless warnings
+   postPatch = ''
++    # autoupdate is not needed but it silences a ton of pointless warnings
+     patchShebangs . > /dev/null
+     autoupdate configure.ac ac/*.m4
++
++    # fix unit tests with GUI disabled
++    sed -i '5i$gtest_apps.delete("gui") if !$build_mkvtoolnix_gui' rake.d/gtest.rb
+   '';
  
-   passthru = {
+   configureFlags = [
