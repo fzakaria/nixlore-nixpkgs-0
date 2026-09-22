@@ -1,52 +1,30 @@
-From: "Zachary Arnaise" <121795280+zacharyarnaise@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tilt: 0.37.6 -> 0.37.7
-Date: Tue, 22 Sep 2026 10:19:27 +0000
-Message-ID: <565806.patch.b54d71d88f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <565806@nixpkgs.nixlore.dev>
-References: <565806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-llvm: 7.1.0 -> 7.1.1
+Date: Tue, 22 Sep 2026 10:24:40 +0000
+Message-ID: <565783.c5774867548@nixpkgs.nixlore.dev>
+In-Reply-To: <565783@nixpkgs.nixlore.dev>
+References: <565783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565806/commits/b54d71d88f0bbc78caecdc29d99cac05fc4c6a4a
-X-GitHub-Login: zacharyarnaise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565783#issuecomment-5774867548
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tilt/assets.nix  | 2 +-
- pkgs/by-name/ti/tilt/package.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+@kilyanni wants to merge this PR.
 
-diff --git a/pkgs/by-name/ti/tilt/assets.nix b/pkgs/by-name/ti/tilt/assets.nix
-index 12b145261390..d7faa7a741b5 100644
---- a/pkgs/by-name/ti/tilt/assets.nix
-+++ b/pkgs/by-name/ti/tilt/assets.nix
-@@ -77,7 +77,7 @@ stdenvNoCC.mkDerivation {
-     dontInstall = true;
- 
-     outputHashAlgo = "sha256";
--    outputHash = "sha256-MOEf6LZuHoOMX6OWqTn9j7AKIyC2lzt4SUXKWfE8B5A=";
-+    outputHash = "sha256-Sxk4iXhf94F71rSzIuzapry0itf7IAkzJrfdFSHS4Ww=";
-     outputHashMode = "recursive";
-   };
- 
-diff --git a/pkgs/by-name/ti/tilt/package.nix b/pkgs/by-name/ti/tilt/package.nix
-index 1a126ed6927c..f57a60c9befd 100644
---- a/pkgs/by-name/ti/tilt/package.nix
-+++ b/pkgs/by-name/ti/tilt/package.nix
-@@ -9,13 +9,13 @@ let
-       running in development environment and try to serve assets from the
-       source tree, which is not there once build completes.
-     */
--    version = "0.37.6";
-+    version = "0.37.7";
- 
-     src = fetchFromGitHub {
-       owner = "tilt-dev";
-       repo = "tilt";
-       tag = "v${version}";
--      hash = "sha256-tMP3EYgwulyqmuL3yE3CtCBIs2QhoWzW8PnYF+//bgs=";
-+      hash = "sha256-VoPTJDbg17xd20Ja8MT53H5+fuWJg5dJum8T3vt9ubY=";
-     };
-   };
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: kilyanni is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: kilyanni is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
