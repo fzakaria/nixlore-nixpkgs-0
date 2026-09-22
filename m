@@ -1,83 +1,56 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/19] swiftPackages.fetchSwiftPMDeps: delegate to `prefetch-swiftpm-deps`
-Date: Tue, 22 Sep 2026 02:26:09 +0000
-Message-ID: <565702.patch.928f13c3eaaf@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/19] swiftPackages: read `swift_release` from a file
+Date: Tue, 22 Sep 2026 02:26:10 +0000
+Message-ID: <565702.patch.41880671f372@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/928f13c3eaaf3190f6e2086e33d98a3e63d03fe6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/41880671f37271fb619cc1cdae10db73dcb250ef
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Make it easier to implement an update script by removing the need to
+write or manpiulate Nix code from a Bash script.
 ---
- .../by-name/fe/fetchSwiftPMDeps/package.nix   | 40 ++-----------------
- 1 file changed, 3 insertions(+), 37 deletions(-)
+ pkgs/development/compilers/swift/swift-version | 1 +
+ pkgs/top-level/swift-packages.nix              | 9 ++++++++-
+ 2 files changed, 9 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/compilers/swift/swift-version
 
-diff --git a/pkgs/development/compilers/swift/by-name/fe/fetchSwiftPMDeps/package.nix b/pkgs/development/compilers/swift/by-name/fe/fetchSwiftPMDeps/package.nix
-index 945f7dea168e..3a6301fa0203 100644
---- a/pkgs/development/compilers/swift/by-name/fe/fetchSwiftPMDeps/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/fe/fetchSwiftPMDeps/package.nix
-@@ -4,7 +4,7 @@
-   cacert,
-   jq,
-   nix,
--  nix-prefetch-git,
-+  prefetch-swiftpm-deps,
-   runCommand,
-   stdenvNoCC,
- }:
-@@ -36,49 +36,15 @@ let
-       nativeBuildInputs = [
-         cacert
-         jq
--        nix-prefetch-git
-+        prefetch-swiftpm-deps
-       ]
-       ++ nativeBuildInputs;
+diff --git a/pkgs/development/compilers/swift/swift-version b/pkgs/development/compilers/swift/swift-version
+new file mode 100644
+index 000000000000..42cc526d6ca7
+--- /dev/null
++++ b/pkgs/development/compilers/swift/swift-version
+@@ -0,0 +1 @@
++6.2.4
+diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
+index 5f3bab8c48ab..adb2edcf0bd6 100644
+--- a/pkgs/top-level/swift-packages.nix
++++ b/pkgs/top-level/swift-packages.nix
+@@ -1,6 +1,13 @@
+ let
+   autoCalledPackages = import ./by-name-overlay.nix ../development/compilers/swift/by-name;
  
-       buildPhase = ''
-         runHook preBuild
- 
--        resolved=$PWD/Package.resolved
--        stagingResolved=$out/Package.resolved
--
-         mkdir -p "$out"
--
--        # Convert version 1 to version 2 because its pins `schema` differs.
--        # Version 3 has the same pins schema, so it is already compatible.
--        if [ "$(jq --raw-output '.version' < "$resolved")" = "1" ]; then
--          jq '
--             {
--                 pins: [
--                     .object.pins[] | {
--                         identity: .package,
--                         kind: "remoteSourceControl",
--                         location: .repositoryURL,
--                         state: .state
--                     }
--                 ],
--                 version: 2
--             }
--          ' < "$resolved" > "$stagingResolved"
--        else
--          cp "$resolved" "$stagingResolved"
--        fi
--
--        if [ -n "$(jq --raw-output '.pins[] | select(.kind != "remoteSourceControl")' < "$stagingResolved")" ]; then
--          echo "Only Git-based dependencies are supported by fetchSwiftPMDeps"
--          exit 1
--        fi
--
--        jq --raw-output0 '.pins[] | select(.kind == "remoteSourceControl")' < "$stagingResolved" | while IFS= read -d "" pin; do
--          url=$(jq --raw-output '.location' <<< "$pin")
--          name=$(basename "$url" .git)
--          rev=$(jq --raw-output '.state.revision' <<< "$pin")
--          nix-prefetch-git --builder --quiet --fetch-submodules --url "$url" --rev "$rev" --out "$out/Packages/$name"
--        done
-+        prefetch-swiftpm-deps Package.resolved "$out"
- 
-         runHook postBuild
-       '';
++  swift_release =
++    let
++      raw_release = builtins.readFile ../development/compilers/swift/swift-version;
++      len = builtins.stringLength raw_release;
++    in
++    builtins.substring 0 (len - 1) raw_release; # Drop the trailing newline.
++
+   swift_sources_6_2 = builtins.fromJSON (
+     builtins.readFile ../development/compilers/swift/sources-6.2.json
+   );
+@@ -111,7 +118,7 @@ makeScopeWithSplicing' {
+     self:
+     {
+       stdenv = clangStdenv;
+-      swift_release = "6.2.4";
++      inherit swift_release;
+     }
+     // lib.optionalAttrs config.allowAliases {
+       # Compatibility aliases for the old Swift packaging.
