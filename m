@@ -1,30 +1,21 @@
-From: "bartoostveen" <bartoostveen@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wordpress: 7.1.1 -> 7.1.2, 6.9.8 -> 6.9.9, 7.0.5 -> 7.0.6
-Date: Tue, 22 Sep 2026 15:01:56 +0000
-Message-ID: <565880.c5778846943@nixpkgs.nixlore.dev>
-In-Reply-To: <565880@nixpkgs.nixlore.dev>
-References: <565880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/tree: remove empty title files
+Date: Tue, 22 Sep 2026 15:07:42 +0000
+Message-ID: <565872.rc4073181390@nixpkgs.nixlore.dev>
+In-Reply-To: <565872.patch.0f7941ac7d7f@nixpkgs.nixlore.dev>
+References: <565872@nixpkgs.nixlore.dev> <565872.patch.0f7941ac7d7f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565880#issuecomment-5778846943
-X-GitHub-Login: bartoostveen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565872#discussion_r4073181390
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/doc/getting-started/getting-started.part.md b/doc/getting-started/getting-started.part.md
+> @@ -1 +0,0 @@
+> -# Getting started {#getting-started}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Those files served as major headlines in the continuous html of the manual. Removing them also broke the current html manual since its one big document which you can continuously scoll. This is missing some of its headlines now.
 
-Command: `nixpkgs-review pr 565880 --additional-package wordpress.tests`
-Commit: `c72f0cd411693c6b8a74a381bb57f5239afca6bd`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- wordpress (wordpress_7_1)
-- wordpress.tests.wordpress
-- wordpress_6_9
-- wordpress_7_0
+https://github.com/user-attachments/assets/8f24d886-9dad-4d71-ba43-e0ea6c155d53
