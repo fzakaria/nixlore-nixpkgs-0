@@ -1,37 +1,45 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [release-26.05] wordpress: 7.1.1 -> 7.1.2, 6.9.8 -> 6.9.9, 7.0.5 -> 7.0.6, 6.8.9 -> 6.8.10, 6.7.8 -> 6.7.9
-Date: Tue, 22 Sep 2026 18:37:33 +0000
-Message-ID: <565881.r5282133564@nixpkgs.nixlore.dev>
-In-Reply-To: <565881@nixpkgs.nixlore.dev>
-References: <565881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: Fix compilation and module test
+Date: Tue, 22 Sep 2026 18:38:00 +0000
+Message-ID: <565943.c5781928387@nixpkgs.nixlore.dev>
+In-Reply-To: <565943@nixpkgs.nixlore.dev>
+References: <565943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565881#pullrequestreview-5282133564
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565943#issuecomment-5781928387
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :white_check_mark: `nixpkgs-review` result
 
-Seems fine, tests are passing.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-## `nixpkgs-review` result
+Command: `nixpkgs-review pr 565943`
+Commit: [`898595d709a7109de20d38fcd85c0b0bfeaf5cdf`](https://github.com/NixOS/nixpkgs/commit/898595d709a7109de20d38fcd85c0b0bfeaf5cdf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/898595d709a7109de20d38fcd85c0b0bfeaf5cdf..pull/565943/head))
+Merge: [`3cca2c36c62cc929856ceaa0fed3438a9541f51a`](https://github.com/NixOS/nixpkgs/commit/3cca2c36c62cc929856ceaa0fed3438a9541f51a)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35763251379/attempts/1
 
-Command: `nixpkgs-review pr 565881`
-Commit: `792fe716a673cbc23109529fb9d735329c980dd2`
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- weblate
 
 ---
 ### `aarch64-linux`
 
-  ✅ 5 packages built:
+  :white_check_mark: 1 package built:
 
-- wordpress (wordpress_6_9)
-- wordpress_6_7
-- wordpress_6_8
-- wordpress_7_0
-- wordpress_7_1
+- weblate
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin`
+:white_check_mark: *No rebuilds*
