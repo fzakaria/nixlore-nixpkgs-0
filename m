@@ -1,51 +1,43 @@
-From: "mccurdyc" <mccurdyc@users.noreply.github.com>
+From: "Colton J. McCurdy" <mccurdyc22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitrs: bumped to v0.4.1
-Date: Tue, 22 Sep 2026 16:25:21 +0000
-Message-ID: <565915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitrs: bumped to v0.4.1
+Date: Tue, 22 Sep 2026 16:25:22 +0000
+Message-ID: <565915.patch.2042c1c1123d@nixpkgs.nixlore.dev>
+In-Reply-To: <565915@nixpkgs.nixlore.dev>
+References: <565915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565915/commits/2042c1c1123d043da273b502748050b6b3173315
 X-GitHub-Login: mccurdyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mccurdyc/gitrs/compare/v0.3.6...v0.4.1
-
-Adds better support for SSH auth.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Colton J. McCurdy <mccurdyc22@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565915
-base-commit: fe2d45125e57a0f82a5a18f20a2ed7296b129e9d
+ pkgs/by-name/gi/gitrs/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/gi/gitrs/package.nix b/pkgs/by-name/gi/gitrs/package.nix
+index 20126a27fd01..356744ae8b69 100644
+--- a/pkgs/by-name/gi/gitrs/package.nix
++++ b/pkgs/by-name/gi/gitrs/package.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "gitrs";
+-  version = "v0.3.6";
++  version = "v0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "mccurdyc";
+     repo = "gitrs";
+     rev = finalAttrs.version;
+-    hash = "sha256-+43XJroPNWmdUC6FDL84rZWrJm5fzuUXfpDkAMyVQQg=";
++    hash = "sha256-YxojhqcP5Jj+GUhZxwyz1WXpRrTc4mZKxJbJdbnEZ48=";
+   };
+ 
+-  cargoHash = "sha256-uDDk1wztXdINPSVF6MvDy+lHIClMLp13HZSTpIgLypM=";
++  cargoHash = "sha256-uxK7HSP7rTPsnSwgj8pJRdXR2N9xqx21TycTRCjdAGo=";
+ 
+   nativeBuildInputs = [
+     pkg-config # for openssl
