@@ -1,92 +1,37 @@
-From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pyfa: 2.68.0 -> 2.69.0
-Date: Tue, 22 Sep 2026 19:31:13 +0000
-Message-ID: <565982.patch.ac79975ecfb5@nixpkgs.nixlore.dev>
-In-Reply-To: <565982@nixpkgs.nixlore.dev>
-References: <565982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.12.8 -> 0.12.10
+Date: Tue, 22 Sep 2026 19:31:30 +0000
+Message-ID: <565952.c5782694111@nixpkgs.nixlore.dev>
+In-Reply-To: <565952@nixpkgs.nixlore.dev>
+References: <565952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565982/commits/ac79975ecfb56f80d3bf99436ea423466e4cd579
-X-GitHub-Login: Daholli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565952#issuecomment-5782694111
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../pyfa/dark-theme-wxpython-4.2-compat.patch | 19 +++++++++++++++++++
- pkgs/by-name/py/pyfa/package.nix              | 11 +++++++----
- 2 files changed, 26 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch b/pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch
-new file mode 100644
-index 000000000000..1827b8cebc22
---- /dev/null
-+++ b/pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch
-@@ -0,0 +1,19 @@
-+--- a/gui/utils/dark.py
-++++ b/gui/utils/dark.py
-+@@ -45,12 +45,12 @@
-+         return False
-+ 
-+     theme = ThemeSettings.getInstance().get('theme')
-+-    appearance = {
-+-        ThemeSettings.SYSTEM: wx.App.Appearance.System,
-+-        ThemeSettings.DARK: wx.App.Appearance.Dark,
-+-    }.get(theme, wx.App.Appearance.Light)
-+ 
-+     try:
-++        appearance = {
-++            ThemeSettings.SYSTEM: wx.App.Appearance.System,
-++            ThemeSettings.DARK: wx.App.Appearance.Dark,
-++        }.get(theme, wx.App.Appearance.Light)
-+         if 'wxMSW' in wx.PlatformInfo and theme != ThemeSettings.BRIGHT:
-+             flags = wx.App.DarkMode_Always if theme == ThemeSettings.DARK else wx.App.DarkMode_Auto
-+             if not app.MSWEnableDarkMode(flags):
-diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
-index 3a75269e3d9d..ecf1c552f170 100644
---- a/pkgs/by-name/py/pyfa/package.nix
-+++ b/pkgs/by-name/py/pyfa/package.nix
-@@ -11,7 +11,7 @@
-   copyDesktopItems,
- }:
- let
--  version = "2.68.0";
-+  version = "2.69.0";
- in
- python3Packages.buildPythonApplication rec {
-   inherit version;
-@@ -22,9 +22,11 @@ python3Packages.buildPythonApplication rec {
-     owner = "pyfa-org";
-     repo = "Pyfa";
-     tag = "v${version}";
--    hash = "sha256-obx4YG75XxpdlaFlmFmkXdkazHERhm5boOzSx7zDRQs=";
-+    hash = "sha256-sLZ5907hsiYerYDKOWrBfnoNueqg7lbff0e1Eh4ia0g=";
-   };
- 
-+  patches = [ ./dark-theme-wxpython-4.2-compat.patch ];
-+
-   desktopItems = [
-     (makeDesktopItem {
-       name = "pyfa";
-@@ -43,9 +45,10 @@ python3Packages.buildPythonApplication rec {
-     matplotlib
-     python-dateutil
-     requests
--    sqlalchemy_1_4
-+    sqlalchemy
-     cryptography
-     markdown2
-+    packaging
-     beautifulsoup4
-     pyaml
-     roman
-@@ -72,7 +75,7 @@ python3Packages.buildPythonApplication rec {
-   #
-   # upstream does not include setup.py
-   #
--  patchPhase = ''
-+  postPatch = ''
-     cat > setup.py <<EOF
-       from setuptools import setup
-       setup(
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565952`
+Commit: [`be736d3d1d08c9f60da8b368586d4ef6d373aee0`](https://github.com/NixOS/nixpkgs/commit/be736d3d1d08c9f60da8b368586d4ef6d373aee0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/be736d3d1d08c9f60da8b368586d4ef6d373aee0..pull/565952/head))
+Merge: [`4e45ebe653e83a7fc8b043d5446766ea5f3cbad3`](https://github.com/NixOS/nixpkgs/commit/4e45ebe653e83a7fc8b043d5446766ea5f3cbad3)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/35770555333/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
