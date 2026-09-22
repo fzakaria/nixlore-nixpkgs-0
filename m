@@ -1,19 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.onvif-python: 0.2.11 -> 0.4.0
-Date: Tue, 22 Sep 2026 22:59:11 +0000
-Message-ID: <565726.r5284866607@nixpkgs.nixlore.dev>
-In-Reply-To: <565726@nixpkgs.nixlore.dev>
-References: <565726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtool_1_5: drop
+Date: Tue, 22 Sep 2026 22:59:26 +0000
+Message-ID: <565940.r5284868589@nixpkgs.nixlore.dev>
+In-Reply-To: <565940@nixpkgs.nixlore.dev>
+References: <565940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565726#pullrequestreview-5284866607
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565940#pullrequestreview-5284868589
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Change looks good to me.
+No idea why it was pinned to this old version back then.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Reviewed-by: lluchs <lluchs@users.noreply.github.com>
