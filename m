@@ -1,55 +1,41 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "Yarny0" <41838844+Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/printers: fix shellcheck issue again (permit shell-expressions in lpadmin arguments)
-Date: Tue, 22 Sep 2026 18:00:45 +0000
-Message-ID: <565959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/printers: fix shellcheck issue again
+Date: Tue, 22 Sep 2026 18:00:46 +0000
+Message-ID: <565959.patch.f6e1bf7fd3bd@nixpkgs.nixlore.dev>
+In-Reply-To: <565959@nixpkgs.nixlore.dev>
+References: <565959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565959/commits/f6e1bf7fd3bd83a2c0656886c77433dcbaef12e6
 X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/565864 and permit `lpadmin` argument to contain shell-like expressions by reapplying https://github.com/NixOS/nixpkgs/pull/370909 after its effect got dropped in https://github.com/NixOS/nixpkgs/pull/558981 .
+Some arguments to `lpadmin` might look like shell expressions,
+triggering shellcheck warnings.
 
-Notifying author of original fix @l0b0
-
-Notifying author of pull request that dropped the fix @h7x4
-
-Notifying author of the issue that made me aware of the problem @SandaruKasa
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [x] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+This was fixed earlier already, in
+https://github.com/NixOS/nixpkgs/pull/370909/commits/6bb5aa2d26b12f984d9d35840a064268d4530c8e ,
+but the fix got lost later, in
+https://github.com/NixOS/nixpkgs/pull/558981/commits/85e3dd1d485aa149371a81bd7055380cd19edf3b .
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565959
-base-commit: 7fd6b3400f82e746525e9bbb81aab4706885fda8
+ nixos/modules/hardware/printers.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/hardware/printers.nix b/nixos/modules/hardware/printers.nix
+index ce63a9a98980..7af7db9e3630 100644
+--- a/nixos/modules/hardware/printers.nix
++++ b/nixos/modules/hardware/printers.nix
+@@ -318,7 +318,10 @@ in
+                 "x"
+               ];
+             in
+-            "lpadmin ${toLpadminArgs argsDpx} ${toLpadminArgs argsWoDpx}";
++            ''
++              # shellcheck disable=SC2016
++              lpadmin ${toLpadminArgs argsDpx} ${toLpadminArgs argsWoDpx}
++            '';
+ 
+         in
+         ''
