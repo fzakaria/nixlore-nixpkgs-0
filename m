@@ -1,54 +1,47 @@
-From: "Pratham Patel" <prathampatel@thefossguy.com>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.buildRedist: match major.minor CUDA variants
-Date: Tue, 22 Sep 2026 18:26:22 +0000
-Message-ID: <565967.patch.e07059bcdad1@nixpkgs.nixlore.dev>
-In-Reply-To: <565967@nixpkgs.nixlore.dev>
-References: <565967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.278 -> 2.1.280
+Date: Tue, 22 Sep 2026 18:28:22 +0000
+Message-ID: <565936.c5781798340@nixpkgs.nixlore.dev>
+In-Reply-To: <565936@nixpkgs.nixlore.dev>
+References: <565936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565967/commits/e07059bcdad1a5553648bc50b2958c8b21c95e98
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565936#issuecomment-5781798340
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cuda-modules/buildRedist/default.nix       | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/cuda-modules/buildRedist/default.nix b/pkgs/development/cuda-modules/buildRedist/default.nix
-index dba14cd7c27c..6adf16fbc119 100644
---- a/pkgs/development/cuda-modules/buildRedist/default.nix
-+++ b/pkgs/development/cuda-modules/buildRedist/default.nix
-@@ -70,7 +70,10 @@ let
- 
-   getSupportedReleases =
-     let
--      desiredCudaVariant = _mkCudaVariant cudaMajorVersion;
-+      desiredCudaVariants = [
-+        (_mkCudaVariant cudaMajorVersion)
-+        "cuda${cudaMajorMinorVersion}"
-+      ];
-     in
-     release:
-     # Always show preference to the "source", then "linux-all" redistSystem if they are available, as they are
-@@ -92,9 +95,16 @@ let
-         acc
-         # If the value is an attribute, and when hasCudaVariants is true it has the relevant CUDA variant,
-         # then add it to the set.
--        // optionalAttrs (isAttrs value && (hasCudaVariants -> hasAttr desiredCudaVariant value)) {
--          ${name} = value.${desiredCudaVariant} or value;
--        }
-+        // (
-+          let
-+            desiredCudaVariant = findFirst (
-+              variant: isAttrs value && hasAttr variant value
-+            ) null desiredCudaVariants;
-+          in
-+          optionalAttrs (isAttrs value && (hasCudaVariants -> desiredCudaVariant != null)) {
-+            ${name} = if desiredCudaVariant == null then value else value.${desiredCudaVariant};
-+          }
-+        )
-       ) { } release;
- 
-   getPreferredRelease =
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565936`
+Commit: [`ece1ef61e70aeb885f17a1609e09739907453bab`](https://github.com/NixOS/nixpkgs/commit/ece1ef61e70aeb885f17a1609e09739907453bab) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ece1ef61e70aeb885f17a1609e09739907453bab..pull/565936/head))
+Merge: [`1ef9c94d0e435d74af911e8f34ba3779bb437640`](https://github.com/NixOS/nixpkgs/commit/1ef9c94d0e435d74af911e8f34ba3779bb437640)
+
+Logs: https://github.com/markus1189/nixpkgs-review-gha/actions/runs/35766841682/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- claude-code
+- claude-agent-acp
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- claude-agent-acp
+- claude-code
