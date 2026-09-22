@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caelestia-cli: 1.1.2 -> 1.1.3
-Date: Tue, 22 Sep 2026 14:34:05 +0000
-Message-ID: <565845.merged.1790087645@nixpkgs.nixlore.dev>
-In-Reply-To: <565845@nixpkgs.nixlore.dev>
-References: <565845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.17.1 -> 2026.18
+Date: Tue, 22 Sep 2026 14:35:57 +0000
+Message-ID: <565843.merged.1790087757@nixpkgs.nixlore.dev>
+In-Reply-To: <565843@nixpkgs.nixlore.dev>
+References: <565843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565845
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565843
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39ce11b50407c4c0f4b22c31cebef34a34e908f9.
+Merged into master as f5a60bda983409930b3ce5a8b858f6abcfc7eaa4.
