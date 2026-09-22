@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] ghgrab: 2.0.2 -> 2.1.0
-Date: Tue, 22 Sep 2026 16:24:57 +0000
-Message-ID: <565700.c5780091305@nixpkgs.nixlore.dev>
-In-Reply-To: <565700@nixpkgs.nixlore.dev>
-References: <565700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghgrab: disable test which needs internet
+Date: Tue, 22 Sep 2026 16:24:58 +0000
+Message-ID: <565906.c5780091514@nixpkgs.nixlore.dev>
+In-Reply-To: <565906@nixpkgs.nixlore.dev>
+References: <565906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565700#issuecomment-5780091305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565906#issuecomment-5780091514
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
