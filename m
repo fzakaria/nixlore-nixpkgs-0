@@ -1,15 +1,15 @@
-From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 153.0.8010.{52,53} -> 154.0.8037.{57,58}
-Date: Tue, 22 Sep 2026 21:42:40 +0000
-Message-ID: <566009.merged.1790113360@nixpkgs.nixlore.dev>
-In-Reply-To: <566009@nixpkgs.nixlore.dev>
-References: <566009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jtdx: fix invalid unstable version scheme
+Date: Tue, 22 Sep 2026 21:43:06 +0000
+Message-ID: <565856.r5284134622@nixpkgs.nixlore.dev>
+In-Reply-To: <565856@nixpkgs.nixlore.dev>
+References: <565856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566009
-X-GitHub-Login: mdaniels5757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565856#pullrequestreview-5284134622
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as b86cfec5a6bc012d754541d623893b0e296474c0.
+Isn't this just [version 159](https://github.com/jtdx-project/jtdx/releases/tag/159)?
