@@ -1,19 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wordpress: 7.1.1 -> 7.1.2, 6.9.8 -> 6.9.9, 7.0.5 -> 7.0.6
-Date: Tue, 22 Sep 2026 18:29:38 +0000
-Message-ID: <565880.r5282057185@nixpkgs.nixlore.dev>
-In-Reply-To: <565880@nixpkgs.nixlore.dev>
-References: <565880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] matrix-hookshot: 7.4.0 -> 7.5.0
+Date: Tue, 22 Sep 2026 18:29:50 +0000
+Message-ID: <565968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565880#pullrequestreview-5282057185
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565968
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-26.05`, triggered by a label in #565474.
 
-Builds, tests pass. Let's merge.
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565968
+base-commit: c789e0482e1ea141d66bf996ff8b20fcfdfd721b
