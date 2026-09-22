@@ -1,15 +1,27 @@
-From: "OlivierNicole" <OlivierNicole@users.noreply.github.com>
+From: "eljojo" <eljojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ocamlPackages.linol: fix compatibility with yojson 3.0.0
-Date: Tue, 22 Sep 2026 14:48:43 +0000
-Message-ID: <535238.c5778642586@nixpkgs.nixlore.dev>
-In-Reply-To: <535238@nixpkgs.nixlore.dev>
-References: <535238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
+Date: Tue, 22 Sep 2026 16:00:03 +0000
+Message-ID: <535319.rc4073689480@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.rc4069740493@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.rc4069740493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535238#issuecomment-5778642586
-X-GitHub-Login: OlivierNicole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4073689480
+X-GitHub-Login: eljojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
+> diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
+> @@ -496,490 +666,347 @@ in
+> [...]
+> 
+>        warnings =
+>          [ ]
+> -        ++ lib.optionals (cfg.localConfig.profiles == [ ]) [
+> -          "By not specifying profiles in services.crowdsec.localConfig.profiles, CrowdSec will not react to any alert by default."
+> +        ++ lib.optionals (cfg.showDataDirBreakingChange) [
+> +          "BREAKING CHANGE: If there are any errors from `crowdsec-setup`, please remove its data directory (`rm -rf /var/lib/crowdsec`) and try rebuilding your nixos config then."
+> +        ]
+
+maybe worth adding to nixos changelog?
