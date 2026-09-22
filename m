@@ -1,51 +1,32 @@
-From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
+From: "Talles Coelho" <talles.hoc@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] megasync: fix launch at login
-Date: Tue, 22 Sep 2026 00:55:01 +0000
-Message-ID: <565685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] megasync: fix launch at login
+Date: Tue, 22 Sep 2026 00:55:02 +0000
+Message-ID: <565685.patch.ab03fac70bca@nixpkgs.nixlore.dev>
+In-Reply-To: <565685@nixpkgs.nixlore.dev>
+References: <565685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565685/commits/ab03fac70bca1b185c606834ccfced5d2ec03d52
 X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The "Launch at login" toggle currently has no effect. As shown in the [upstream implementation](https://github.com/meganz/MEGAsync/blob/22e72f5ac548d5024b13eef773fb31dceab99332/src/MEGASync/platform/linux/PlatformImplementation.cpp#L95), MEGAsync enables the option by copying its `.desktop` file out of `/usr/share/applications`, where it isn't installed on NixOS, so the copy silently fails.
-
-This patches the lookup to use `$out/share/applications` instead.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565685
-base-commit: 3c709b5b29cf5a8623067c6c51bf6d9b676887dc
+ pkgs/by-name/me/megasync/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/by-name/me/megasync/package.nix b/pkgs/by-name/me/megasync/package.nix
+index ebe590af1e0b..a5eaa76737df 100644
+--- a/pkgs/by-name/me/megasync/package.nix
++++ b/pkgs/by-name/me/megasync/package.nix
+@@ -79,6 +79,9 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace cmake/modules/desktopapp_options.cmake \
+       --replace-fail "ENABLE_ISOLATED_GFX ON" "ENABLE_ISOLATED_GFX OFF"
+ 
++    substituteInPlace src/MEGASync/platform/linux/PlatformImplementation.cpp \
++      --replace-fail "/usr/share/applications/megasync.desktop" "$out/share/applications/megasync.desktop"
++
+     for file in $(find src/ -type f \( -iname configure -o -iname \*.sh \) ); do
+       substituteInPlace "$file" --replace-warn "/bin/bash" "${stdenv.shell}"
+     done
