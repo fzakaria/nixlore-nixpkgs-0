@@ -1,22 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.dask-glm: fixes
-Date: Tue, 22 Sep 2026 21:14:02 +0000
-Message-ID: <565343.rc4076565161@nixpkgs.nixlore.dev>
-In-Reply-To: <565343.rc4074918376@nixpkgs.nixlore.dev>
-References: <565343@nixpkgs.nixlore.dev> <565343.rc4074918376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/github-script/bot: label PRs for unmaintained packages
+Date: Tue, 22 Sep 2026 21:52:23 +0000
+Message-ID: <565394.r5284230480@nixpkgs.nixlore.dev>
+In-Reply-To: <565394@nixpkgs.nixlore.dev>
+References: <565394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#discussion_r4076565161
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565394#pullrequestreview-5284230480
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
-> @@ -51,7 +54,12 @@ buildPythonPackage rec {
->    ]
->    ++ dask.optional-dependencies.array;
->  
-> +  preCheck = ''
+Approved.
 
-Oops, sorry. Fixed.
+Reviewed-by: zowoq <zowoq@users.noreply.github.com>
