@@ -1,17 +1,15 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "mdaniels5757" <mdaniels5757@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobby: fix license, homepage
-Date: Tue, 22 Sep 2026 21:39:39 +0000
-Message-ID: <565886.r5284102345@nixpkgs.nixlore.dev>
-In-Reply-To: <565886@nixpkgs.nixlore.dev>
-References: <565886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 153.0.8010.{52,53} -> 154.0.8037.{57,58}
+Date: Tue, 22 Sep 2026 21:42:40 +0000
+Message-ID: <566009.merged.1790113360@nixpkgs.nixlore.dev>
+In-Reply-To: <566009@nixpkgs.nixlore.dev>
+References: <566009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565886#pullrequestreview-5284102345
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566009
+X-GitHub-Login: mdaniels5757
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: coolcuber <coolcuber@users.noreply.github.com>
+Merged into release-26.05 as b86cfec5a6bc012d754541d623893b0e296474c0.
