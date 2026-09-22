@@ -1,257 +1,61 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/19] swift: 6.2.4 -> 6.3.3
-Date: Tue, 22 Sep 2026 02:26:22 +0000
-Message-ID: <565702.patch.161ba1a623f9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_17/19]_swiftPackages.swiftc:_don=E2=80=99t_build_static_?= =?utf-8?q?libs_for_LLDB_for_6.2?=
+Date: Tue, 22 Sep 2026 02:26:23 +0000
+Message-ID: <565702.patch.3a899039e622@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/161ba1a623f946eb022df78eb05dc02ba3b07e36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/3a899039e6221975826c0b92c943cb9190669882
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.swift.org/blog/swift-6.3-released/
-
-This is, unfortunately, a large update because most packages in the
-Swift toolchain expect to be versioned together.
+LLDB is not needed to bootstrap Swift. Building and saving the static
+libs from the bootstrap compiler to build LLDB is a waste of time and
+storage. These libs should only built for the final Swift compiler.
 ---
- .../swift/by-name/ll/llvmPackages/package.nix |   27 +-
- .../0002-Link-lldb-server-to-swiftCore.patch  |   28 +
- ...follow-symlinks-when-finding-liblldb.patch |   92 ++
- .../backport-minimal-arm64e_x1-support.patch  |  205 ++++
- .../0002-Link-lldb-server-to-swiftCore.patch  |   28 +
- ...follow-symlinks-when-finding-liblldb.patch |   91 ++
- ...B-executable-path-to-find-the-stdlib.patch |   33 +
- .../backport-minimal-arm64e_x1-support.patch  |  231 ++++
- .../patches/21/llvm/gnu-install-dirs.patch    |  139 +++
- ...extapi-separate-arch-name-enum-label.patch |    0
- .../0002-Link-lldb-server-to-swiftCore.patch  |   28 -
- ...follow-symlinks-when-finding-liblldb.patch |   92 --
- .../backport-minimal-arm64e_x1-support.patch  |  205 ----
- .../by-name/so/sourcekit-lsp/Package.resolved |   87 +-
- .../0002-Load-IndexStore-from-the-store.patch |   16 +-
- .../swift/by-name/sw/swift-build/package.nix  |   34 +-
- .../patches/0001-replace-impure-paths.patch   | 1083 ++++-------------
- .../0002-treat-nixpkgs-sdk-as-xcode.patch     |   26 +-
- .../patches/0003-find-bundles-in-store.patch  |   10 +-
- .../sw/swift-corelibs-libdispatch/package.nix |   16 +-
- .../patches/0001-gnu-install-dirs.patch       |   60 -
- ...0002-Don-t-include-sys-cdefs-on-Musl.patch |   32 -
- .../patches/6.2/0001-gnu-install-dirs.patch   |   60 +
- ...0002-Don-t-include-sys-cdefs-on-Musl.patch |   32 +
- .../patches/6.2/default.nix                   |   12 +
- .../patches/6.3/0001-gnu-install-dirs.patch   |   55 +
- .../patches/6.3/default.nix                   |    7 +
- .../by-name/sw/swift-docc-render/package.nix  |    2 +-
- .../swift/by-name/sw/swift-docc/package.nix   |    9 +-
- .../patches/disable-DocCHTMLTests.patch       |   31 +
- .../by-name/sw/swift-format/Package.resolved  |    9 +-
- .../by-name/sw/swift-foundation/package.nix   |   11 +-
- .../patches/0001-gnu-install-dirs.patch       |   40 -
- .../0002-Devendor-SwiftFoundationICU.patch    |   48 -
- .../patches/0003-Add-missing-imports.patch    |   68 --
- .../patches/6.2/0001-gnu-install-dirs.patch   |   40 +
- .../0002-Devendor-SwiftFoundationICU.patch    |   48 +
- .../6.2/0003-Add-missing-imports.patch        |   68 ++
- .../swift-foundation/patches/6.2/default.nix  |    8 +
- .../0002-Devendor-SwiftFoundationICU.patch    |   48 +
- .../swift-foundation/patches/6.3/default.nix  |    8 +
- .../by-name/sw/swift-llbuild/package.nix      |    6 +-
- .../patches/0001-gnu-install-dirs.patch       |   61 -
- .../patches/6.2/0001-gnu-install-dirs.patch   |   61 +
- .../sw/swift-llbuild/patches/6.2/default.nix  |    3 +
- .../patches/6.3/0001-gnu-install-dirs.patch   |   61 +
- .../sw/swift-llbuild/patches/6.3/default.nix  |    3 +
- .../swift/by-name/sw/swift-syntax/package.nix |    3 +-
- .../files/SwiftToolsProtocolsConfig.cmake     |   17 +
- .../sw/swift-tools-protocols/package.nix      |   83 ++
- .../sw/swift-tools-support-core/package.nix   |    2 -
- .../swift/by-name/sw/swiftc/package.nix       |  181 ++-
- ...dlib-flags-from-the-wrapped-compiler.patch |  196 ---
- ...-and-C-stdlib-paths-in-ClangImporter.patch |   62 -
- .../patches/0003-cmark-build-revamp.patch     |   58 -
- .../patches/0004-sil-missing-headers.patch    |   29 -
- .../patches/0005-specify-liblto-path.patch    |   44 -
- .../0006-use-nixpkgs-libdispatch.patch        |   70 --
- ...ind-the-separate-stdlib-and-framewor.patch |   49 -
- .../0008-revert-optimizer-changes.patch       |  981 ---------------
- ...09-siloptimizer-bootstrap-workaround.patch |   34 -
- ...y-on-_StringProcessing-during-stage-.patch |   59 -
- ...dlib-flags-from-the-wrapped-compiler.patch |  196 +++
- ...-and-C-stdlib-paths-in-ClangImporter.patch |   62 +
- .../patches/6.2/0003-cmark-build-revamp.patch |   58 +
- .../6.2/0004-sil-missing-headers.patch        |   29 +
- .../6.2/0005-specify-liblto-path.patch        |   44 +
- .../6.2/0006-use-nixpkgs-libdispatch.patch    |   70 ++
- ...ind-the-separate-stdlib-and-framewor.patch |   49 +
- .../6.2/0008-revert-optimizer-changes.patch   |  981 +++++++++++++++
- ...09-siloptimizer-bootstrap-workaround.patch |   34 +
- ...y-on-_StringProcessing-during-stage-.patch |   59 +
- .../by-name/sw/swiftc/patches/6.2/default.nix |   54 +
- .../by-name/sw/swiftc/patches/6.3/default.nix |   36 +
- .../swift/by-name/sw/swiftpm/package.nix      |    6 +
- .../patches/0001-gnu-install-dirs.patch       |   28 +-
- .../0002-darwin-swift-corelibs-xctest.patch   |    2 +-
- .../patches/0004-fix-backdeploy-rpath.patch   |   56 +
- .../patches/0005-fix-manifest-path.patch      |    4 +-
- .../patches/0008-set-compiler-vendor.patch    |    4 +-
- .../patches/0009-add-missing-libraries.patch  |   18 +-
- .../0010-Load-IndexStore-from-the-store.patch |    2 +-
- ...1-Always-find-Clang-in-the-toolchain.patch |    4 +-
- pkgs/development/compilers/swift/sources.json |   76 ++
- .../development/compilers/swift/swift-version |    2 +-
- pkgs/top-level/swift-packages.nix             |   28 +-
- 86 files changed, 3814 insertions(+), 3318 deletions(-)
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0002-Link-lldb-server-to-swiftCore.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/llvm/backport-minimal-arm64e_x1-support.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0002-Link-lldb-server-to-swiftCore.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/backport-minimal-arm64e_x1-support.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/llvm-textapi-separate-arch-name-enum-label.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0002-Link-lldb-server-to-swiftCore.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/llvm/backport-minimal-arm64e_x1-support.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/0001-gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/0002-Don-t-include-sys-cdefs-on-Musl.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/0001-gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/0002-Don-t-include-sys-cdefs-on-Musl.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/default.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.3/0001-gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.3/default.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-docc/patches/disable-DocCHTMLTests.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0001-gnu-install-dirs.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0002-Devendor-SwiftFoundationICU.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0003-Add-missing-imports.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0001-gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0002-Devendor-SwiftFoundationICU.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0003-Add-missing-imports.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/default.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.3/0002-Devendor-SwiftFoundationICU.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.3/default.nix
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.2/0001-gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.2/default.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.3/0001-gnu-install-dirs.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.3/default.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/files/SwiftToolsProtocolsConfig.cmake
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0001-Read-C-and-C-stdlib-flags-from-the-wrapped-compiler.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0002-Use-Nixpkgs-C-and-C-stdlib-paths-in-ClangImporter.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0003-cmark-build-revamp.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0004-sil-missing-headers.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0005-specify-liblto-path.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0006-use-nixpkgs-libdispatch.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0007-Help-Swift-JIT-find-the-separate-stdlib-and-framewor.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0008-revert-optimizer-changes.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0009-siloptimizer-bootstrap-workaround.patch
- delete mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0010-Remove-dependency-on-_StringProcessing-during-stage-.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0001-Read-C-and-C-stdlib-flags-from-the-wrapped-compiler.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0002-Use-Nixpkgs-C-and-C-stdlib-paths-in-ClangImporter.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0003-cmark-build-revamp.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0004-sil-missing-headers.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0005-specify-liblto-path.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0006-use-nixpkgs-libdispatch.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0007-Help-Swift-JIT-find-the-separate-stdlib-and-framewor.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0008-revert-optimizer-changes.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0009-siloptimizer-bootstrap-workaround.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0010-Remove-dependency-on-_StringProcessing-during-stage-.patch
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/default.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.3/default.nix
- create mode 100644 pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0004-fix-backdeploy-rpath.patch
- create mode 100644 pkgs/development/compilers/swift/sources.json
+ .../compilers/swift/by-name/sw/swiftc/package.nix         | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-[nixlore: this patch is 441227 bytes, so its hunks are left out. The file headers below are complete.]
-
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0002-Link-lldb-server-to-swiftCore.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0002-Link-lldb-server-to-swiftCore.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/llvm/backport-minimal-arm64e_x1-support.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/19/llvm/backport-minimal-arm64e_x1-support.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0002-Link-lldb-server-to-swiftCore.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0002-Link-lldb-server-to-swiftCore.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/lldb/0004-Use-the-LLDB-executable-path-to-find-the-stdlib.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/backport-minimal-arm64e_x1-support.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/backport-minimal-arm64e_x1-support.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/llvm-textapi-separate-arch-name-enum-label.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/21/llvm/llvm-textapi-separate-arch-name-enum-label.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0002-Link-lldb-server-to-swiftCore.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0002-Link-lldb-server-to-swiftCore.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/lldb/0003-Don-t-follow-symlinks-when-finding-liblldb.patch
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/llvm/backport-minimal-arm64e_x1-support.patch b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/patches/llvm/backport-minimal-arm64e_x1-support.patch
-diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/Package.resolved b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/Package.resolved
-diff --git a/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-Load-IndexStore-from-the-store.patch b/pkgs/development/compilers/swift/by-name/so/sourcekit-lsp/patches/0002-Load-IndexStore-from-the-store.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0001-replace-impure-paths.patch b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0001-replace-impure-paths.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0002-treat-nixpkgs-sdk-as-xcode.patch b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0002-treat-nixpkgs-sdk-as-xcode.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0003-find-bundles-in-store.patch b/pkgs/development/compilers/swift/by-name/sw/swift-build/patches/0003-find-bundles-in-store.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/0002-Don-t-include-sys-cdefs-on-Musl.patch b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/0002-Don-t-include-sys-cdefs-on-Musl.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/0002-Don-t-include-sys-cdefs-on-Musl.patch b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/0002-Don-t-include-sys-cdefs-on-Musl.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.2/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.3/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.3/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.3/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-corelibs-libdispatch/patches/6.3/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-docc-render/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-docc-render/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-docc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-docc/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-docc/patches/disable-DocCHTMLTests.patch b/pkgs/development/compilers/swift/by-name/sw/swift-docc/patches/disable-DocCHTMLTests.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-format/Package.resolved b/pkgs/development/compilers/swift/by-name/sw/swift-format/Package.resolved
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0002-Devendor-SwiftFoundationICU.patch b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0002-Devendor-SwiftFoundationICU.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0003-Add-missing-imports.patch b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/0003-Add-missing-imports.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0002-Devendor-SwiftFoundationICU.patch b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0002-Devendor-SwiftFoundationICU.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0003-Add-missing-imports.patch b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/0003-Add-missing-imports.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.2/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.3/0002-Devendor-SwiftFoundationICU.patch b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.3/0002-Devendor-SwiftFoundationICU.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.3/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-foundation/patches/6.3/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.2/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.2/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.2/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.2/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.3/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.3/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.3/default.nix b/pkgs/development/compilers/swift/by-name/sw/swift-llbuild/patches/6.3/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/files/SwiftToolsProtocolsConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/files/SwiftToolsProtocolsConfig.cmake
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-tools-protocols/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-tools-support-core/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-tools-support-core/package.nix
 diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0001-Read-C-and-C-stdlib-flags-from-the-wrapped-compiler.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0001-Read-C-and-C-stdlib-flags-from-the-wrapped-compiler.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0002-Use-Nixpkgs-C-and-C-stdlib-paths-in-ClangImporter.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0002-Use-Nixpkgs-C-and-C-stdlib-paths-in-ClangImporter.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0003-cmark-build-revamp.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0003-cmark-build-revamp.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0004-sil-missing-headers.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0004-sil-missing-headers.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0005-specify-liblto-path.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0005-specify-liblto-path.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0006-use-nixpkgs-libdispatch.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0006-use-nixpkgs-libdispatch.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0007-Help-Swift-JIT-find-the-separate-stdlib-and-framewor.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0007-Help-Swift-JIT-find-the-separate-stdlib-and-framewor.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0008-revert-optimizer-changes.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0008-revert-optimizer-changes.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0009-siloptimizer-bootstrap-workaround.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0009-siloptimizer-bootstrap-workaround.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0010-Remove-dependency-on-_StringProcessing-during-stage-.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/0010-Remove-dependency-on-_StringProcessing-during-stage-.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0001-Read-C-and-C-stdlib-flags-from-the-wrapped-compiler.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0001-Read-C-and-C-stdlib-flags-from-the-wrapped-compiler.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0002-Use-Nixpkgs-C-and-C-stdlib-paths-in-ClangImporter.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0002-Use-Nixpkgs-C-and-C-stdlib-paths-in-ClangImporter.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0003-cmark-build-revamp.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0003-cmark-build-revamp.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0004-sil-missing-headers.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0004-sil-missing-headers.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0005-specify-liblto-path.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0005-specify-liblto-path.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0006-use-nixpkgs-libdispatch.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0006-use-nixpkgs-libdispatch.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0007-Help-Swift-JIT-find-the-separate-stdlib-and-framewor.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0007-Help-Swift-JIT-find-the-separate-stdlib-and-framewor.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0008-revert-optimizer-changes.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0008-revert-optimizer-changes.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0009-siloptimizer-bootstrap-workaround.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0009-siloptimizer-bootstrap-workaround.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0010-Remove-dependency-on-_StringProcessing-during-stage-.patch b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/0010-Remove-dependency-on-_StringProcessing-during-stage-.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/default.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.2/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.3/default.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/patches/6.3/default.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftpm/package.nix
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0001-gnu-install-dirs.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0001-gnu-install-dirs.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0002-darwin-swift-corelibs-xctest.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0002-darwin-swift-corelibs-xctest.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0004-fix-backdeploy-rpath.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0004-fix-backdeploy-rpath.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0005-fix-manifest-path.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0005-fix-manifest-path.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0008-set-compiler-vendor.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0008-set-compiler-vendor.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0009-add-missing-libraries.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0009-add-missing-libraries.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0010-Load-IndexStore-from-the-store.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0010-Load-IndexStore-from-the-store.patch
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0011-Always-find-Clang-in-the-toolchain.patch b/pkgs/development/compilers/swift/by-name/sw/swiftpm/patches/0011-Always-find-Clang-in-the-toolchain.patch
-diff --git a/pkgs/development/compilers/swift/sources.json b/pkgs/development/compilers/swift/sources.json
-diff --git a/pkgs/development/compilers/swift/swift-version b/pkgs/development/compilers/swift/swift-version
-diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
-
-The whole patch: https://github.com/NixOS/nixpkgs/commit/161ba1a623f946eb022df78eb05dc02ba3b07e36.patch
+index c205dbe9d494..f51fcec45e89 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
+@@ -96,6 +96,8 @@ let
+ 
+   swiftComponents' = lib.filter isNotSwiftSyntax swiftComponents;
+ 
++  withStaticLibsForLLDB = bootstrapStage == 2 && lib.versions.majorMinor swift_release != "6.2";
++
+   swiftPlatform = stdenv.hostPlatform.swift.platform;
+ 
+   srcs = {
+@@ -131,7 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "doc"
+     "man"
+   ]
+-  ++ lib.optionals (bootstrapStage == 2) [
++  ++ lib.optionals withStaticLibsForLLDB [
+     # Static libs from the compiler build (needed to build LLDB).
+     "static"
+   ];
+@@ -378,7 +380,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ln -s swift-frontend "''${!outputBin}/bin/swift"
+       ln -s swift-frontend "''${!outputBin}/bin/swiftc"
+     ''
+-    + lib.optionalString (bootstrapStage == 2) (
++    + lib.optionalString withStaticLibsForLLDB (
+       ''
+         mkdir -p "$static/lib"
+ 
+@@ -449,7 +451,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # The Swift fork of LLDB needs several internal headers and build artifacts. These are copied in `postFixup` instead
+     # of in `postInstall` to prevent the multiple outputs hook from moving them to $dev. We don’t want them in
+     # $dev to keep the closure size down when using `swiftc` outside of buidling LLDB.
+-    lib.optionalString (bootstrapStage == 2) ''
++    lib.optionalString withStaticLibsForLLDB ''
+       staticLibExt=${stdenv.hostPlatform.extensions.staticLibrary}
+       sharedLibExt=${stdenv.hostPlatform.extensions.sharedLibrary}
+ 
