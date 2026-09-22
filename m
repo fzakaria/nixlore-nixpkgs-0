@@ -1,31 +1,30 @@
-From: "Ketan Vijayvargiya" <vijayvar@amazon.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] dufs: add font44 as maintainer
-Date: Tue, 22 Sep 2026 01:28:28 +0000
-Message-ID: <565692.patch.4916c37bb38a@nixpkgs.nixlore.dev>
-In-Reply-To: <565692@nixpkgs.nixlore.dev>
-References: <565692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] megasync: 6.5.1.0 -> 6.6.2.0
+Date: Tue, 22 Sep 2026 01:29:19 +0000
+Message-ID: <565690.c5769949242@nixpkgs.nixlore.dev>
+In-Reply-To: <565690@nixpkgs.nixlore.dev>
+References: <565690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565692/commits/4916c37bb38a6d1b3dd791feabb43a61d6907fea
-X-GitHub-Login: font44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565690#issuecomment-5769949242
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assisted-by: Kiro CLI (gpt-5.6-sol)
----
- pkgs/by-name/du/dufs/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+@tallesCoelho wants to merge this PR.
 
-diff --git a/pkgs/by-name/du/dufs/package.nix b/pkgs/by-name/du/dufs/package.nix
-index e5328d19f7a9..0e5de62bad63 100644
---- a/pkgs/by-name/du/dufs/package.nix
-+++ b/pkgs/by-name/du/dufs/package.nix
-@@ -53,6 +53,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       mit
-     ];
-     maintainers = with lib.maintainers; [
-+      font44
-       holymonson
-     ];
-   };
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tallesCoelho is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tallesCoelho is a maintainer of all touched packages on the release-26.05 branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/release-26.05) for merge (#306934)
