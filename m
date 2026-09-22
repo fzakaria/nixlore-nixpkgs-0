@@ -1,50 +1,88 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustinel: init at 1.8.0
-Date: Tue, 22 Sep 2026 19:02:53 +0000
-Message-ID: <565978@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustinel: init at 1.8.0
+Date: Tue, 22 Sep 2026 19:02:54 +0000
+Message-ID: <565978.patch.08dcf774a8b9@nixpkgs.nixlore.dev>
+In-Reply-To: <565978@nixpkgs.nixlore.dev>
+References: <565978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565978/commits/08dcf774a8b9a9c2319edd140e762f068ecbe504
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-Sponsored by exa.ai
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565978
-base-commit: 58a20b0a882fffd508ca4dad73836d76632792a3
+ pkgs/by-name/ru/rustinel/package.nix | 62 ++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rustinel/package.nix
+
+diff --git a/pkgs/by-name/ru/rustinel/package.nix b/pkgs/by-name/ru/rustinel/package.nix
+new file mode 100644
+index 000000000000..fa959ea278f6
+--- /dev/null
++++ b/pkgs/by-name/ru/rustinel/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  stdenv,
++  rustPlatform,
++  fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "rustinel";
++  version = "1.8.0";
++
++  __structuredAttrs = true;
++  __darwinAllowLocalNetworking = true;
++
++  src = fetchFromGitHub {
++    owner = "Karib0u";
++    repo = "rustinel";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-mQmuAkzhQ7F3sIYCdPclQmIADaBCFY7IWC6eeiuqx9I=";
++  };
++
++  cargoHash = "sha256-KsHlay9LUWAlAKeeTEP82Sa8yzsrwcKB64qdOdS8HE8=";
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++  ];
++
++  env = {
++    RUSTC_BOOTSTRAP = 1;
++    RUSTINEL_EBPF_STUB = 1;
++  };
++
++  # stateful tests that try and interact with OS
++  checkFlags = [
++    "--skip=normalizer::tests::populated_never_field_fails_and_increments_telemetry"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    "--skip=update::tests::replaces_bundle_and_preserves_adjacent_data"
++    "--skip=utils::process::macos_identity_tests::exited_process_identity_is_rejected"
++    "--skip=utils::user::tests::lookup_current_effective_uid_returns_username"
++    "--skip=test_reload_poller_handles_rule_tree_with_many_directories"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    "--skip=sensor::linux::abi::tests::embedded_object_declares_expected_abi"
++  ];
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Endpoint detection for Windows, Linux, and macOS with Sigma, YARA, and IOC rules on native telemetry";
++    homepage = "https://github.com/Karib0u/rustinel";
++    changelog = "https://github.com/Karib0u/rustinel/releases/tag/${finalAttrs.src.tag}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ethancedwards8 ];
++    mainProgram = "rustinel";
++  };
++})
