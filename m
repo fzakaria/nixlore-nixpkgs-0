@@ -1,47 +1,56 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] remind: 06.02.10 -> 06.03.04; Replace gitUpdate with custom update script
-Date: Tue, 22 Sep 2026 12:06:47 +0000
-Message-ID: <565824@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] remind: Replace gitUpdate with custom update script
+Date: Tue, 22 Sep 2026 12:06:48 +0000
+Message-ID: <565824.patch.1b4622190777@nixpkgs.nixlore.dev>
+In-Reply-To: <565824@nixpkgs.nixlore.dev>
+References: <565824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565824/commits/1b46221907777e6023c03bc56589a89b8f5430e6
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565824
-base-commit: b764615d4183a03c1f1e911deea83744b4b12576
+ pkgs/by-name/re/remind/package.nix | 5 +----
+ pkgs/by-name/re/remind/update.sh   | 7 +++++++
+ 2 files changed, 8 insertions(+), 4 deletions(-)
+ create mode 100755 pkgs/by-name/re/remind/update.sh
+
+diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
+index 567713b94e5b..58acae52a5a6 100644
+--- a/pkgs/by-name/re/remind/package.nix
++++ b/pkgs/by-name/re/remind/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchzip,
+-  gitUpdater,
+   bashNonInteractive,
+   tk,
+   tclPackages,
+@@ -51,9 +50,7 @@ tcl.mkTclDerivation (finalAttrs: {
+     ];
+   };
+ 
+-  passthru.updateScript = gitUpdater {
+-    ignoredVersions = "-BETA";
+-  };
++  passthru.updateScript = ./update.sh;
+ 
+   meta = {
+     homepage = "https://dianne.skoll.ca/projects/remind/";
+diff --git a/pkgs/by-name/re/remind/update.sh b/pkgs/by-name/re/remind/update.sh
+new file mode 100755
+index 000000000000..bee41e15f04c
+--- /dev/null
++++ b/pkgs/by-name/re/remind/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p coreutils gnused nix-update
++
++updateUrl="https://dianne.skoll.ca/projects/remind/"
++version=$(curl -sL "${updateUrl}" \
++  | sed -nEe '/(BETA|\.sig)/q;/>remind/s/.*>remind-([^<]*).tar.gz<.*/\1/p')
++nix-update --version="$version" remind
