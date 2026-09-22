@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "stepbrobd" <stepbrobd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] pdns-recursor: 5.4.5 -> 5.4.6
-Date: Tue, 22 Sep 2026 19:20:00 +0000
-Message-ID: <565918.merged.1790104800@nixpkgs.nixlore.dev>
-In-Reply-To: <565918@nixpkgs.nixlore.dev>
-References: <565918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] colmena: 0.4.0 -> 0.5.0
+Date: Tue, 22 Sep 2026 19:20:32 +0000
+Message-ID: <565946.c5782544748@nixpkgs.nixlore.dev>
+In-Reply-To: <565946@nixpkgs.nixlore.dev>
+References: <565946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565918
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565946#issuecomment-5782544748
+X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-26.05 as 8dbcf6b14719b0ec44dfd98936d45587b5092ea3.
+https://github.com/nix-community/colmena/releases/tag/v0.5.0
