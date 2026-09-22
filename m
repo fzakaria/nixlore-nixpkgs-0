@@ -1,87 +1,42 @@
-From: =?utf-8?q?Richard_Tich=C3=BD?= <richard@tichy.io>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.tp_smapi: patch strncpy
-Date: Tue, 22 Sep 2026 12:07:55 +0000
-Message-ID: <565825.patch.9d917ede31ef@nixpkgs.nixlore.dev>
-In-Reply-To: <565825@nixpkgs.nixlore.dev>
-References: <565825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pi-coding-agent: 0.86.1 -> 0.87.0
+Date: Tue, 22 Sep 2026 12:10:07 +0000
+Message-ID: <565622.c5776224322@nixpkgs.nixlore.dev>
+In-Reply-To: <565622@nixpkgs.nixlore.dev>
+References: <565622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565825/commits/9d917ede31ef834b6792608bd7e12c77bb24006e
-X-GitHub-Login: ArtifyCZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565622#issuecomment-5776224322
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package is using the `strncpy` function that has been removed in
-Linux v7.2. Because the function has been removed, the package has been
-failing to build ever since.
+## :white_check_mark: `nixpkgs-review` result
 
-The Hydra builds have been failing since the release of v7.2, including
-`linux_latest`, `linux_7_2`, `linux_zen`, and other kernels.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
 
-Once the upstream merges the required changes, we should update the
-package.
+Command: `nixpkgs-review pr 565622`
+Commit: [`453f0604fc96a114ba8429525a758e565e240fef`](https://github.com/NixOS/nixpkgs/commit/453f0604fc96a114ba8429525a758e565e240fef) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/453f0604fc96a114ba8429525a758e565e240fef..pull/565622/head))
+Merge: [`7103c1b20a729b144e125791b69a03ef2d0f6604`](https://github.com/NixOS/nixpkgs/commit/7103c1b20a729b144e125791b69a03ef2d0f6604)
 
-Hydra -
-https://hydra.nixos.org/eval/1829382?filter=tp_smapi&compare=1829373&full=1#tabs-still-fail
+Triggered by @Prince213 (25235514)
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/35725001609/attempts/1
 
-nixpkgs issue - https://github.com/NixOS/nixpkgs/issues/565795
-
-upstream issue - https://github.com/linux-thinkpad/tp_smapi/issues/82
 ---
- .../0001-use-strscpy-instead-of-strncpy.patch | 23 +++++++++++++++++++
- pkgs/os-specific/linux/tp_smapi/default.nix   | 11 +++++++++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/os-specific/linux/tp_smapi/0001-use-strscpy-instead-of-strncpy.patch
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/os-specific/linux/tp_smapi/0001-use-strscpy-instead-of-strncpy.patch b/pkgs/os-specific/linux/tp_smapi/0001-use-strscpy-instead-of-strncpy.patch
-new file mode 100644
-index 000000000000..0b37fb5031cd
---- /dev/null
-+++ b/pkgs/os-specific/linux/tp_smapi/0001-use-strscpy-instead-of-strncpy.patch
-@@ -0,0 +1,23 @@
-+From 0483993a64f6d922d71dddd8f7f353d8bc22d1bf Mon Sep 17 00:00:00 2001
-+From: Evgeni Golov <evgeni@golov.de>
-+Date: Sat, 29 Aug 2026 19:30:32 +0200
-+Subject: [PATCH] use strscpy instead of strncpy
-+
-+strncpy was removed in Linux 7.2
-+---
-+ tp_smapi.c | 2 +-
-+ 1 file changed, 1 insertion(+), 1 deletion(-)
-+
-+diff --git a/tp_smapi.c b/tp_smapi.c
-+index 39ac601..cb01212 100644
-+--- a/tp_smapi.c
-++++ b/tp_smapi.c
-+@@ -669,7 +669,7 @@ static ssize_t show_tp_ec_bat_str(u8 arg0, int offset, int maxlen,
-+ 	ret = read_tp_ec_row(arg0, bat, 0, row);
-+ 	if (ret)
-+ 		return ret;
-+-	strncpy(buf, (char *)row+offset, maxlen);
-++	strscpy(buf, (char *)row+offset, maxlen);
-+ 	buf[maxlen] = 0;
-+ 	strcat(buf, "\n");
-+ 	return strlen(buf);
-diff --git a/pkgs/os-specific/linux/tp_smapi/default.nix b/pkgs/os-specific/linux/tp_smapi/default.nix
-index 799c252a684f..c89c8a02a619 100644
---- a/pkgs/os-specific/linux/tp_smapi/default.nix
-+++ b/pkgs/os-specific/linux/tp_smapi/default.nix
-@@ -17,6 +17,17 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-rB+DNgWUXd1oQBbDgVEAJVJ16nKCaKDtWGAmpcFsx+A=";
-   };
- 
-+  patches = [
-+    # Linux v7.2 removed function strncpy, have to use strscpy instead.
-+    # This is an open issue in upstream, patching with upstream PR's commit.
-+    # This patch should be removed once the PR is merged in upstream.
-+    #
-+    # Upstream issue: https://github.com/linux-thinkpad/tp_smapi/issues/82
-+    # Upstream pull request: https://github.com/linux-thinkpad/tp_smapi/pull/81
-+    # Upstream commit: https://github.com/linux-thinkpad/tp_smapi/commit/0483993a64f6d922d71dddd8f7f353d8bc22d1bf
-+    ./0001-use-strscpy-instead-of-strncpy.patch
-+  ];
-+
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-   hardeningDisable = [ "pic" ];
+- pi-coding-agent
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- pi-coding-agent
