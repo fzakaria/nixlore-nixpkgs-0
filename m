@@ -1,61 +1,105 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_17/19]_swiftPackages.swiftc:_don=E2=80=99t_build_static_?= =?utf-8?q?libs_for_LLDB_for_6.2?=
-Date: Tue, 22 Sep 2026 02:26:23 +0000
-Message-ID: <565702.patch.3a899039e622@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/19] swiftPackages: drop hashes for unused 6.2 sources
+Date: Tue, 22 Sep 2026 02:26:24 +0000
+Message-ID: <565702.patch.cdd45e48233c@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/3a899039e6221975826c0b92c943cb9190669882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/cdd45e48233c1bf39e8cf95ce1083fd481762d05
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LLDB is not needed to bootstrap Swift. Building and saving the static
-libs from the bootstrap compiler to build LLDB is a waste of time and
-storage. These libs should only built for the final Swift compiler.
 ---
- .../compilers/swift/by-name/sw/swiftc/package.nix         | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../compilers/swift/sources-6.2.json          | 37 -------------------
+ pkgs/top-level/swift-packages.nix             |  2 +
+ 2 files changed, 2 insertions(+), 37 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-index c205dbe9d494..f51fcec45e89 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
-@@ -96,6 +96,8 @@ let
+diff --git a/pkgs/development/compilers/swift/sources-6.2.json b/pkgs/development/compilers/swift/sources-6.2.json
+index 6d78b3718f52..87d0e53f4e5a 100644
+--- a/pkgs/development/compilers/swift/sources-6.2.json
++++ b/pkgs/development/compilers/swift/sources-6.2.json
+@@ -2,52 +2,21 @@
+   "llvm-project": {
+     "hash": "sha256-5Nb8rQmk6onrc4wKW/kT38FsYsWTqMBWtsHYZLA/0Po="
+   },
+-  "sourcekit-lsp": {
+-    "hash": "sha256-vDMZJSIeM+oIheeJCEfP0+FAJn+RyNYDDdWrHJDRcyE=",
+-    "swiftpmDeps": {
+-      "hash": "sha256-xpvXcm2qtCd2xhClbR6BLwmaupSHg1H25uJd7Thgd/4="
+-    }
+-  },
+   "swift": {
+     "hash": "sha256-apbBe/TMzq0+1XLkaTOj5NaYzLQ81i+vU+O7VSEJrKo="
+   },
+-  "swift-build": {
+-    "hash": "sha256-uwxnn9B/79mCyceKDIdM+iqxKoCHh8dgEijU4NM2MnM="
+-  },
+   "swift-corelibs-foundation": {
+     "hash": "sha256-Ytxiu80su2jnF/xLcLVEaHXYvI4spLO8d+qEhDxqAdQ="
+   },
+   "swift-corelibs-libdispatch": {
+     "hash": "sha256-Tu2G9FAP4q1xgM1n9q17T6VrqJ3tv8RezyUex38yNds="
+   },
+-  "swift-corelibs-xctest": {
+-    "hash": "sha256-BbzY1kZUaHu7O29c8J7xDuelik6lhqmfSSskvvPZ7R4="
+-  },
+-  "swift-docc": {
+-    "hash": "sha256-zu70RyYvnfhW3DdovSeLFXTNmdHrhdnSYCN8RisSkt8=",
+-    "swiftpmDeps": {
+-      "hash": "sha256-kJFuNw/pRn2A4UMvGcX3j04Faz44mriSz90u8hLdaZc="
+-    }
+-  },
+-  "swift-docc-render": {
+-    "hash": "sha256-uikFKvbjdU2BW3G0hCLah5Dt86DfAJ0etirX2nYVD+8=",
+-    "npmDeps": {
+-      "hash": "sha256-10RbVbf8lA4Glqw9NZGRCFmpE660UfbTBllIKJYQ+U8="
+-    },
+-    "rev": "1eb260c405bea1a57d843563e1085baa632262c6"
+-  },
+   "swift-driver": {
+     "hash": "sha256-CZYqUadpAsAUnCTZElobZS9nlMfCuHiMnac3o0k7hnI="
+   },
+   "swift-experimental-string-processing": {
+     "hash": "sha256-WtLLqdvYTmLWSS5q42b8yXFrJcC+dUy4uTuCeIflRFs="
+   },
+-  "swift-format": {
+-    "hash": "sha256-01lnZFaFAcjWN9Hn0y60gEANz7RbYRvjESysYqB9iSo=",
+-    "swiftpmDeps": {
+-      "hash": "sha256-UAvKJKEN32FVILwdADqXAZ7opS3Tf3e7Qp+RhD4R4QE="
+-    }
+-  },
+   "swift-foundation": {
+     "hash": "sha256-otE5EGG53zadZVZ0P67rr+4h4x/c3rWWEdZyL23Mxio="
+   },
+@@ -57,15 +26,9 @@
+   "swift-llbuild": {
+     "hash": "sha256-nZdiFXYrUiTSlSl6lxNFVpD2x8KGC4OVUUvJSOqH7gU="
+   },
+-  "swift-package-manager": {
+-    "hash": "sha256-RIJLOoyDWWseBdDbJ5fluoZVq11jOdlV1yjq+m5xIws="
+-  },
+   "swift-syntax": {
+     "hash": "sha256-DMMVJQj590RGGBkTgA89u01ZP2B8kbJTmfu+oxzYPds="
+   },
+-  "swift-testing": {
+-    "hash": "sha256-HgvwoAbUeFTVnrOTNVIgFRLOpGyCQHRgQqulHQ1LYnQ="
+-  },
+   "swift-tools-support-core": {
+     "hash": "sha256-mV+z5sdG/maUzXUhK1vMtsnLCclcjqyXSMO6J2FjBEg="
+   }
+diff --git a/pkgs/top-level/swift-packages.nix b/pkgs/top-level/swift-packages.nix
+index 520f371b62f0..5bfebf059d07 100644
+--- a/pkgs/top-level/swift-packages.nix
++++ b/pkgs/top-level/swift-packages.nix
+@@ -9,6 +9,8 @@ let
+     builtins.substring 0 (len - 1) raw_release; # Drop the trailing newline.
  
-   swiftComponents' = lib.filter isNotSwiftSyntax swiftComponents;
- 
-+  withStaticLibsForLLDB = bootstrapStage == 2 && lib.versions.majorMinor swift_release != "6.2";
-+
-   swiftPlatform = stdenv.hostPlatform.swift.platform;
- 
-   srcs = {
-@@ -131,7 +133,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "doc"
-     "man"
-   ]
--  ++ lib.optionals (bootstrapStage == 2) [
-+  ++ lib.optionals withStaticLibsForLLDB [
-     # Static libs from the compiler build (needed to build LLDB).
-     "static"
-   ];
-@@ -378,7 +380,7 @@ stdenv.mkDerivation (finalAttrs: {
-       ln -s swift-frontend "''${!outputBin}/bin/swift"
-       ln -s swift-frontend "''${!outputBin}/bin/swiftc"
-     ''
--    + lib.optionalString (bootstrapStage == 2) (
-+    + lib.optionalString withStaticLibsForLLDB (
-       ''
-         mkdir -p "$static/lib"
- 
-@@ -449,7 +451,7 @@ stdenv.mkDerivation (finalAttrs: {
-     # The Swift fork of LLDB needs several internal headers and build artifacts. These are copied in `postFixup` instead
-     # of in `postInstall` to prevent the multiple outputs hook from moving them to $dev. We don’t want them in
-     # $dev to keep the closure size down when using `swiftc` outside of buidling LLDB.
--    lib.optionalString (bootstrapStage == 2) ''
-+    lib.optionalString withStaticLibsForLLDB ''
-       staticLibExt=${stdenv.hostPlatform.extensions.staticLibrary}
-       sharedLibExt=${stdenv.hostPlatform.extensions.sharedLibrary}
+   swift_sources_6_2 = builtins.fromJSON (
++    # Contains only the hashes for the packages used to build the bootstrap compiler.
++    # Hashes for other packages (like SwiftPM) are omitted.
+     builtins.readFile ../development/compilers/swift/sources-6.2.json
+   );
  
