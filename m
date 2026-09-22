@@ -1,33 +1,79 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] beam27Packages.erlang: 27.3.4.17 -> 27.3.4.18
-Date: Tue, 22 Sep 2026 17:51:25 +0000
-Message-ID: <565953.patch.4b382aa2edb6@nixpkgs.nixlore.dev>
-In-Reply-To: <565953@nixpkgs.nixlore.dev>
-References: <565953@nixpkgs.nixlore.dev>
+Subject: Build failure: obliteratus
+Date: Tue, 22 Sep 2026 17:52:09 +0000
+Message-ID: <565954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565953/commits/4b382aa2edb6fe8f1a4149f9ba247477b4c7a898
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565954
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/erlang/otp/releases/tag/OTP-27.3.4.18
-(cherry picked from commit 4738fbb187527a339bc3a37ab4876fb9de78bdae)
----
- pkgs/development/interpreters/erlang/27.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/interpreters/erlang/27.nix b/pkgs/development/interpreters/erlang/27.nix
-index ca19a264f12b..5ae686415e80 100644
---- a/pkgs/development/interpreters/erlang/27.nix
-+++ b/pkgs/development/interpreters/erlang/27.nix
-@@ -1,6 +1,6 @@
- genericBuilder:
- 
- genericBuilder {
--  version = "27.3.4.17";
--  hash = "sha256-os1xGN+3boKGehVKtuM0Buetb56IGhn8SRuoHlJg5bA=";
-+  version = "27.3.4.18";
-+  hash = "sha256-KEnZ9UL/yOERn+CjTk+7tu0yR4RHwYwJOhnDj5nKfFs=";
- }
+- Unstable
+
+### Steps to reproduce
+
+1. Run `nix-build -A obliteratus`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/346515392
+
+### Relevant log output
+
+```console
+
+Please see Hydra logs
+
+```
+
+### Additional context
+
+
+
+### System metadata
+
+```console
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.18.51, NixOS, 26.11 (Zokor)`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.34.8`
+- channels(root): `"home-manager, nixos"`
+- nixpkgs: `/nix/store/jr0crp0if9q7yxisyzx7nzx53ay7p2bz-source`
+
+```
+
+### Notify maintainers
+
+@fabaff
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/565954
