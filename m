@@ -1,15 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenroom: 5.37.2 -> 5.38.1
-Date: Tue, 22 Sep 2026 17:37:24 +0000
-Message-ID: <565679.merged.1790098644@nixpkgs.nixlore.dev>
-In-Reply-To: <565679@nixpkgs.nixlore.dev>
-References: <565679@nixpkgs.nixlore.dev>
+Subject: Re: ntopng: security issues < 6.7.260718
+Date: Tue, 22 Sep 2026 17:37:53 +0000
+Message-ID: <565751.c5781114917@nixpkgs.nixlore.dev>
+In-Reply-To: <565751@nixpkgs.nixlore.dev>
+References: <565751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565679
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565751#issuecomment-5781114917
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 42567461b64dd32b2ca7a7c7c5db944bd5512f80.
+For master: https://github.com/NixOS/nixpkgs/pull/565944
+
+For release-26.05: I don't have capacity for that right now. Patches welcome.
