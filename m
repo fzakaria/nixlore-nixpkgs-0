@@ -1,12 +1,12 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] beamPackages.mixRelease: refactor phases into hooks
-Date: Tue, 22 Sep 2026 14:13:49 +0000
-Message-ID: <563431.c5778101225@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2026 14:34:38 +0000
+Message-ID: <563431.c5778421496@nixpkgs.nixlore.dev>
 In-Reply-To: <563431@nixpkgs.nixlore.dev>
 References: <563431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563431#issuecomment-5778101225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563431#issuecomment-5778421496
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,7 +17,7 @@ Content-Transfer-Encoding: 8bit
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
 Command: `nixpkgs-review pr 563431`
-Commit: `392d5220015f553dacc84d79c25d807162959e00`
+Commit: `6dd5adf4e7153735be369a6aedf8a4785d499e71`
 
 ---
 ### `aarch64-darwin`
@@ -75,16 +75,16 @@ Commit: `392d5220015f553dacc84d79c25d807162959e00`
 - beamMinimal29Packages.expert
 - beamMinimal29Packages.lfe
 - beamMinimal29Packages.livebook
+- beam27Packages.lfe
 - beamMinimal29Packages.pc
 - beamMinimal29Packages.rebar3-nix
 - beamMinimal29Packages.rebar3-proper
-- beam27Packages.lfe
 - beam27Packages.elvis-erlang
+- paseo-relay
 - beam27Packages.ex_doc
 - beam27Packages.expert
-- paseo-relay
 - protoc-gen-elixir
 - plausible
 - pleroma
-- mobilizon
 - pinchflat
+- mobilizon
