@@ -1,23 +1,27 @@
-From: "fabiob" <fabiob@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/_1password-gui: add 1Password Environments MCP server support
-Date: Tue, 22 Sep 2026 17:00:42 +0000
-Message-ID: <565408.rc4074241725@nixpkgs.nixlore.dev>
-In-Reply-To: <565408.rc4065029771@nixpkgs.nixlore.dev>
-References: <565408@nixpkgs.nixlore.dev> <565408.rc4065029771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dask-glm: fixes
+Date: Tue, 22 Sep 2026 17:20:11 +0000
+Message-ID: <565343.rc4074416063@nixpkgs.nixlore.dev>
+In-Reply-To: <565343.rc4066101486@nixpkgs.nixlore.dev>
+References: <565343@nixpkgs.nixlore.dev> <565343.rc4066101486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565408#discussion_r4074241725
-X-GitHub-Login: fabiob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#discussion_r4074416063
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/_1password-gui.nix b/nixos/modules/programs/_1password-gui.nix
-> @@ -54,6 +64,14 @@ in
->          setuid = false;
->          setgid = true;
->        };
-> +      "1password-mcp" = {
-> +        source = "${cfg.package}/share/1password/1password-mcp";
+> diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
+> @@ -17,29 +23,39 @@
+> [...]
+> +  build-system = [
+> +    setuptools_80
+> +    setuptools-scm
+> +  ];
+>  
+> -  build-system = [ setuptools-scm ];
+> +  nativeBuildInputs = [
+> +    writableTmpDirAsHomeHook
 
-Thanks, will fix it!
+That works. Thank you.
