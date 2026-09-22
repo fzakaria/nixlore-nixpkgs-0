@@ -1,39 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cookidoo-api: 0.18.3 -> 0.18.4
-Date: Tue, 22 Sep 2026 09:22:27 +0000
-Message-ID: <565791.patch.910f638a1b54@nixpkgs.nixlore.dev>
-In-Reply-To: <565791@nixpkgs.nixlore.dev>
-References: <565791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oxlint: 1.82.0 -> 1.85.0
+Date: Tue, 22 Sep 2026 09:25:17 +0000
+Message-ID: <565669.c5774132497@nixpkgs.nixlore.dev>
+In-Reply-To: <565669@nixpkgs.nixlore.dev>
+References: <565669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565791/commits/910f638a1b54c5ef55c1e0c1e8563cadbc5bcfe2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565669#issuecomment-5774132497
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/cookidoo-api/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/cookidoo-api/default.nix b/pkgs/development/python-modules/cookidoo-api/default.nix
-index 9d9de1ebbdcd..578a94ddcd0d 100644
---- a/pkgs/development/python-modules/cookidoo-api/default.nix
-+++ b/pkgs/development/python-modules/cookidoo-api/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "cookidoo-api";
--  version = "0.18.3";
-+  version = "0.18.4";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "miaucl";
-     repo = "cookidoo-api";
-     tag = finalAttrs.version;
--    hash = "sha256-mMMtapn5LLdGyVhU7jdaKm/ulC3YUoRhM32xgsIQiqU=";
-+    hash = "sha256-YZdJ5myaVS+Hcj5LpsHwpoAyTEY2KRgczzJdIp9Nuck=";
-   };
- 
-   build-system = [ setuptools ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565669`
+Commit: [`60ffbe398d2c6fc213c7a2d5d22342ebd8878c26`](https://github.com/NixOS/nixpkgs/commit/60ffbe398d2c6fc213c7a2d5d22342ebd8878c26) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/60ffbe398d2c6fc213c7a2d5d22342ebd8878c26..pull/565669/head))
+Merge: [`8fd9fade9c0efe27c3975ae0df468bf2042623c0`](https://github.com/NixOS/nixpkgs/commit/8fd9fade9c0efe27c3975ae0df468bf2042623c0)
+
+Triggered by @iamanaws (78835633)
+Logs: https://github.com/iamanaws/nixpkgs-review-gha/actions/runs/35708763371/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 2 packages built:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-linux`
+:white_check_mark: 2 packages built:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
+
+---
+### `aarch64-darwin` (sandbox = false)
+:white_check_mark: 2 packages built:
+
+- oxlint
+- vscode-extensions.oxc.oxc-vscode
