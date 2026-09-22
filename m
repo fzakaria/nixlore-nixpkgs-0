@@ -1,46 +1,30 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tilt: add update script, update 0.37.6 -> 0.37.7
-Date: Tue, 22 Sep 2026 10:38:18 +0000
-Message-ID: <565806.c5775030758@nixpkgs.nixlore.dev>
-In-Reply-To: <565806@nixpkgs.nixlore.dev>
-References: <565806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-mig-parted: 0.15.0 -> 0.15.1
+Date: Tue, 22 Sep 2026 10:38:34 +0000
+Message-ID: <565772.c5775033674@nixpkgs.nixlore.dev>
+In-Reply-To: <565772@nixpkgs.nixlore.dev>
+References: <565772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565806#issuecomment-5775030758
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565772#issuecomment-5775033674
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+@jherland wants to merge this PR.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: jherland is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: jherland is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 565806`
-Commit: [`b54d71d88f0bbc78caecdc29d99cac05fc4c6a4a`](https://github.com/NixOS/nixpkgs/commit/b54d71d88f0bbc78caecdc29d99cac05fc4c6a4a) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b54d71d88f0bbc78caecdc29d99cac05fc4c6a4a..pull/565806/head))
-Merge: [`dc317eecad77cc3a9866d39fbb700a6fe74f8b17`](https://github.com/NixOS/nixpkgs/commit/dc317eecad77cc3a9866d39fbb700a6fe74f8b17)
-
-Triggered by @zacharyarnaise (121795280)
-Logs: https://github.com/zacharyarnaise/nixpkgs-review-gha/actions/runs/35715506861/attempts/2
-
----
-### `x86_64-linux`
-:white_check_mark: 1 package built:
-
-- tilt
-
----
-### `aarch64-linux`
-:white_check_mark: 1 package built:
-
-- tilt
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-:white_check_mark: 1 package built:
-
-- tilt
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
