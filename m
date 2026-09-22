@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-lovelace-modules.sankey-chart: 6.3.0 -> 6.4.0
-Date: Tue, 22 Sep 2026 07:33:34 +0000
-Message-ID: <565767.patch.463b95401c4d@nixpkgs.nixlore.dev>
-In-Reply-To: <565767@nixpkgs.nixlore.dev>
-References: <565767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: 0.9.0 -> 0.10.0
+Date: Tue, 22 Sep 2026 07:33:49 +0000
+Message-ID: <565766.c5772799837@nixpkgs.nixlore.dev>
+In-Reply-To: <565766@nixpkgs.nixlore.dev>
+References: <565766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565767/commits/463b95401c4da1098c27e50270e5b02401cf69ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565766#issuecomment-5772799837
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../custom-lovelace-modules/sankey-chart/package.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-index f499ae3ca86e..71644d87057d 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/sankey-chart/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "sankey-chart";
--  version = "6.3.0";
-+  version = "6.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "MindFreeze";
-     repo = "ha-sankey-chart";
-     rev = "v${version}";
--    hash = "sha256-W14fU3qM98QtNDPzfILAoHJiwGhGK39i/LTJyriKLcE=";
-+    hash = "sha256-PBPFZw2TNOzcSM6D7g43DrmlYV9ETQQh6HXlkgPTTys=";
-   };
- 
--  npmDepsHash = "sha256-are6FGTk5woHbtqAyZQ34FWN9+uB6n66k71ZM+w6t70=";
-+  npmDepsHash = "sha256-uKPKlJwaiVlUyCmLzD3mIl8T5OCHn2o9Yo9oBVQ/Zuk=";
- 
-   installPhase = ''
-     runHook preInstall
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565766`
+Commit: [`4245e69e7b1e50b009c0f112599fe2f6038b1460`](https://github.com/NixOS/nixpkgs/commit/4245e69e7b1e50b009c0f112599fe2f6038b1460) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/4245e69e7b1e50b009c0f112599fe2f6038b1460..pull/565766/head))
+Merge: [`b0e7fcf805183f044218af5af015455d927036a4`](https://github.com/NixOS/nixpkgs/commit/b0e7fcf805183f044218af5af015455d927036a4)
+
+Logs: https://github.com/yvnth/nixpkgs-review-gha-fork/actions/runs/35699798431/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miru
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- miru
