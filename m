@@ -1,51 +1,39 @@
-From: "Holiu618" <Holiu618@users.noreply.github.com>
+From: "Holiu618" <165534185+Holiu618@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] notepad-next: 0.14 -> 0.15
-Date: Tue, 22 Sep 2026 10:18:21 +0000
-Message-ID: <565805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] notepad-next: 0.14 -> 0.15
+Date: Tue, 22 Sep 2026 10:18:22 +0000
+Message-ID: <565805.patch.47d6856d9b26@nixpkgs.nixlore.dev>
+In-Reply-To: <565805@nixpkgs.nixlore.dev>
+References: <565805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565805/commits/47d6856d9b262385a33375536020990158d5df8a
 X-GitHub-Login: Holiu618
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-notepad-next: 0.14 -> 0.15
 Diff: https://github.com/dail8859/NotepadNext/compare/v0.14...v0.15
-Changelog: https://github.com/dail8859/NotepadNext/releases/tag/v0.15
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565805
-base-commit: aecc82882bcb7e82f9f07fad6643cf3c3e696c9c
+ pkgs/by-name/no/notepad-next/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/no/notepad-next/package.nix b/pkgs/by-name/no/notepad-next/package.nix
+index 7dff6f6b78ac..414a53a0aece 100644
+--- a/pkgs/by-name/no/notepad-next/package.nix
++++ b/pkgs/by-name/no/notepad-next/package.nix
+@@ -37,13 +37,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "notepad-next";
+-  version = "0.14";
++  version = "0.15";
+ 
+   src = fetchFromGitHub {
+     owner = "dail8859";
+     repo = "NotepadNext";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XVwB8y3SrVmw0/PhvkpUDirm4QZ4ltKjDcyJOdS+1CU=";
++    hash = "sha256-FqmeB8hEL4STgOoaJD7uZOXNAwiuk/PK+0+UW8eBNAM=";
+     # External dependencies - https://github.com/dail8859/NotepadNext/issues/135
+     fetchSubmodules = true;
+   };
