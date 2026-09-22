@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tmuxPlugins.tmux-tpad: 0.3.0 -> 0.3.1
-Date: Tue, 22 Sep 2026 21:19:22 +0000
-Message-ID: <566010.patch.1829c7079c83@nixpkgs.nixlore.dev>
-In-Reply-To: <566010@nixpkgs.nixlore.dev>
-References: <566010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] daktari: 0.0.354 -> 0.0.355
+Date: Tue, 22 Sep 2026 21:20:16 +0000
+Message-ID: <565903.c5784347954@nixpkgs.nixlore.dev>
+In-Reply-To: <565903@nixpkgs.nixlore.dev>
+References: <565903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566010/commits/1829c7079c838a1168685c1fdaae0463ebaed39e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565903#issuecomment-5784347954
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/tmux-plugins/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@tymscar wants to merge this PR.
 
-diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
-index 3212694eaa01..58f45056242f 100644
---- a/pkgs/misc/tmux-plugins/default.nix
-+++ b/pkgs/misc/tmux-plugins/default.nix
-@@ -1366,12 +1366,12 @@ in
-   tmux-tpad = mkTmuxPlugin {
-     pluginName = "tmux-tpad";
-     rtpFilePath = "tpad.tmux";
--    version = "0.3.0";
-+    version = "0.3.1";
-     src = fetchFromGitHub {
-       owner = "Subbeh";
-       repo = "tmux-tpad";
--      rev = "v0.3.0";
--      hash = "sha256-w1eNg6n5JEWcKT7hCr3nFPe01kW3PwGBx8sdtfFojvk=";
-+      rev = "v0.3.1";
-+      hash = "sha256-+D0BGqzofyw7fzTB/1XVfFB5nSzBuv+XIUz8x1Uvhf4=";
-     };
-     meta = {
-       homepage = "https://github.com/Subbeh/tmux-tpad";
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: tymscar is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: tymscar is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
