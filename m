@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keyleds: fix invalid unstable version scheme
-Date: Tue, 22 Sep 2026 17:26:16 +0000
-Message-ID: <565928.r5281428733@nixpkgs.nixlore.dev>
-In-Reply-To: <565928@nixpkgs.nixlore.dev>
-References: <565928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slurm: 25.11.6 -> 25.11.8
+Date: Tue, 22 Sep 2026 17:27:47 +0000
+Message-ID: <565865.r5281442732@nixpkgs.nixlore.dev>
+In-Reply-To: <565865@nixpkgs.nixlore.dev>
+References: <565865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565928#pullrequestreview-5281428733
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565865#pullrequestreview-5281442732
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
