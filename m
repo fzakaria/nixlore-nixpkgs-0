@@ -1,15 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "marius851000" <marius851000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rio: 0.5.27 -> 0.5.28
-Date: Tue, 22 Sep 2026 16:56:46 +0000
-Message-ID: <565891.merged.1790096206@nixpkgs.nixlore.dev>
-In-Reply-To: <565891@nixpkgs.nixlore.dev>
-References: <565891@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: weblate
+Date: Tue, 22 Sep 2026 16:59:31 +0000
+Message-ID: <565921.c5780586725@nixpkgs.nixlore.dev>
+In-Reply-To: <565921@nixpkgs.nixlore.dev>
+References: <565921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565891
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565921#issuecomment-5780586725
+X-GitHub-Login: marius851000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11c5b8ca8bc89dd7b329e18db479e2871f8c77d3.
+Surface analysis:
+
+- weblate/fonts/models.py have the FONT_STORAGE that presumably have its root (from data_dir("fonts")) set to /build/source/data-test/xdist-kxczyp2_/fonts
+- weblate/utils/data.py define data_dir, joining settings.DATA_DIR and the path ("fonts")
+- weblate/settings_test.py seems to define the DATA_DIR for the path as DATA_DIR = os.path.join(BASE_DIR, "data-test")
+
+Conclusion: where does this xdist-kxczyp2_ come from?
