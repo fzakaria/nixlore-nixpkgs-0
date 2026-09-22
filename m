@@ -1,15 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "LuckShiba" <LuckShiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: python: show how to select the interpreter version
-Date: Tue, 22 Sep 2026 10:06:00 +0000
-Message-ID: <556445.merged.1790071560@nixpkgs.nixlore.dev>
-In-Reply-To: <556445@nixpkgs.nixlore.dev>
-References: <556445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dankcalendar: init at 1.6.1
+Date: Tue, 22 Sep 2026 15:02:33 +0000
+Message-ID: <556440.r5279890849@nixpkgs.nixlore.dev>
+In-Reply-To: <556440@nixpkgs.nixlore.dev>
+References: <556440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556445
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556440#pullrequestreview-5279890849
+X-GitHub-Login: LuckShiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9dba4029d0b927fa3ab97fca5449af7dfd504178.
+Approved.
+
+Reviewed-by: LuckShiba <LuckShiba@users.noreply.github.com>
