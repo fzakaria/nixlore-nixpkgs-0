@@ -1,49 +1,32 @@
-From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
+From: "Harinn" <prinn.dev@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libusbgx: fix invalid unstable version scheme
-Date: Tue, 22 Sep 2026 13:49:42 +0000
-Message-ID: <565854@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libusbgx: fix invalid unstable version scheme
+Date: Tue, 22 Sep 2026 13:49:43 +0000
+Message-ID: <565854.patch.6d17971ab21c@nixpkgs.nixlore.dev>
+In-Reply-To: <565854@nixpkgs.nixlore.dev>
+References: <565854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565854/commits/6d17971ab21cc9e1f3b9b63e337feae5d6876733
 X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 As part of https://github.com/NixOS/nixpkgs/issues/541820
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565854
-base-commit: d4bff64ad63ff84484ef2204c1328924725c1c82
+ pkgs/by-name/li/libusbgx/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/libusbgx/package.nix b/pkgs/by-name/li/libusbgx/package.nix
+index 81f68f5b28c4..bdec752d21f2 100644
+--- a/pkgs/by-name/li/libusbgx/package.nix
++++ b/pkgs/by-name/li/libusbgx/package.nix
+@@ -8,7 +8,7 @@
+ }:
+ stdenv.mkDerivation {
+   pname = "libusbgx";
+-  version = "unstable-2021-10-31";
++  version = "0-unstable-2021-10-31";
+   src = fetchFromGitHub {
+     owner = "linux-usb-gadgets";
+     repo = "libusbgx";
