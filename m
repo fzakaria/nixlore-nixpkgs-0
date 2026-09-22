@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xk6: 1.4.12 -> 1.4.14
-Date: Tue, 22 Sep 2026 15:12:49 +0000
-Message-ID: <565877.merged.1790089969@nixpkgs.nixlore.dev>
-In-Reply-To: <565877@nixpkgs.nixlore.dev>
-References: <565877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-ext-applet-weather: 0-unstable-2026-09-03 -> 0-unstable-2026-09-12
+Date: Tue, 22 Sep 2026 15:18:13 +0000
+Message-ID: <565719.merged.1790090293@nixpkgs.nixlore.dev>
+In-Reply-To: <565719@nixpkgs.nixlore.dev>
+References: <565719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565877
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565719
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd4f8fd9f0f2ffd24dc7e7904b44cd27bc89170a.
+Merged into master as b4d57397ffc8dfeaa0954f6bc0030445d834d54c.
