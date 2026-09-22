@@ -1,10 +1,12 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] modal: install agent skills
-Date: Tue, 22 Sep 2026 19:46:58 +0000
-Message-ID: <565988@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] modal: install agent skills
+Date: Tue, 22 Sep 2026 19:46:59 +0000
+Message-ID: <565988.patch.7b8efda46972@nixpkgs.nixlore.dev>
+In-Reply-To: <565988@nixpkgs.nixlore.dev>
+References: <565988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565988/commits/7b8efda46972271c8c953f745072b5e25a505ed6
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,38 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 Work sponsored by exa.ai.
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565988
-base-commit: 41365dfebd25a5d113e47442889953912974a52f
+ pkgs/development/python-modules/modal/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/modal/default.nix b/pkgs/development/python-modules/modal/default.nix
+index 9a0ecd7c3562..e2d7fe04538a 100644
+--- a/pkgs/development/python-modules/modal/default.nix
++++ b/pkgs/development/python-modules/modal/default.nix
+@@ -11,6 +11,7 @@
+   grpcio-tools,
+   grpclib,
+   httpx,
++  installAgentSkills,
+   invoke,
+   ipython,
+   mypy,
+@@ -64,6 +65,7 @@ buildPythonPackage (finalAttrs: {
+   ];
+ 
+   nativeBuildInputs = [
++    installAgentSkills
+     invoke
+     ipython
+     grpcio-tools
+@@ -111,6 +113,10 @@ buildPythonPackage (finalAttrs: {
+     versionCheckHook
+   ];
+ 
++  preInstall = ''
++    rm -rf build/lib/modal/skills
++  '';
++
+   disabledTestPaths = [
+     # Fail due to not finding /bin/bash
+     "test/app_composition_test.py"
