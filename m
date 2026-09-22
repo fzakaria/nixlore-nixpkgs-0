@@ -1,49 +1,75 @@
-From: "Lunkentuss" <Lunkentuss@users.noreply.github.com>
+From: "Peter Hansson" <peter.hansson17@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kftray: 0.27.30 -> 0.27.33
-Date: Tue, 22 Sep 2026 21:49:49 +0000
-Message-ID: <566014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kftray: 0.27.30 -> 0.27.33
+Date: Tue, 22 Sep 2026 21:49:50 +0000
+Message-ID: <566014.patch.fa6368b2f1bb@nixpkgs.nixlore.dev>
+In-Reply-To: <566014@nixpkgs.nixlore.dev>
+References: <566014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566014/commits/fa6368b2f1bbba3eb0cf9220b1d31d09cced8eef
 X-GitHub-Login: Lunkentuss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumps kftray from 0.27.30 -> 0.27.33 and sets updateScript to `nix-update-script` with the passthru so that next time the version bump is done automatically with nixpkgs-update.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566014
-base-commit: 58407eef631fdc9d9571193ac30c2d57202bdc40
+ pkgs/by-name/kf/kftray/package.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/kf/kftray/package.nix b/pkgs/by-name/kf/kftray/package.nix
+index 378d2a28466d..055222b8c6c3 100644
+--- a/pkgs/by-name/kf/kftray/package.nix
++++ b/pkgs/by-name/kf/kftray/package.nix
+@@ -18,6 +18,7 @@
+   rustPlatform,
+   stdenv,
+   webkitgtk_4_1,
++  nix-update-script,
+ }:
+ let
+   pnpm = pnpm_10;
+@@ -25,7 +26,7 @@ in
+ stdenv.mkDerivation (
+   finalAttrs:
+   let
+-    cargoHash = finalAttrs.cargoDeps.hash or "sha256-08k5hhMV2YRKNz/Zp+b0WhUVHYRlX7Rhb3xFQefOTw0=";
++    cargoHash = finalAttrs.cargoDeps.hash or "sha256-cbNTUQ7HkpEjWYGyzrcFXtwzEc+uAMWxzxEhqlXuCUs=";
+     kftrayBinaries = rustPlatform.buildRustPackage {
+       pname = "kftray-binaries";
+       cargoBuildFlags = [
+@@ -54,13 +55,13 @@ stdenv.mkDerivation (
+   in
+   {
+     pname = "kftray";
+-    version = "0.27.30";
++    version = "0.27.33";
+ 
+     src = fetchFromGitHub {
+       owner = "hcavarsan";
+       repo = "kftray";
+       tag = "v${finalAttrs.version}";
+-      hash = "sha256-PELLoATb8T2jXhiUItVhX+cOd1JCXFRgLUagRa8LOFo=";
++      hash = "sha256-1lVTrtiM/P27GlU5jQ7GcLOUEmXU2T/O7grx4c0MJNY=";
+     };
+ 
+     cargoRoot = "./";
+@@ -78,7 +79,7 @@ stdenv.mkDerivation (
+       inherit (finalAttrs) pname version src;
+       inherit pnpm;
+       fetcherVersion = 4;
+-      hash = "sha256-LdhXmxdorRsMrX+hMtAbt9NiBW1opO2424bpj+J/c8E=";
++      hash = "sha256-FIfQZ5OknSFvaDZ3MbW8+36aAsjJrU+5irN2vaLpS54=";
+     };
+ 
+     buildInputs = [
+@@ -160,6 +161,10 @@ stdenv.mkDerivation (
+     strictDeps = true;
+     __structuredAttrs = true;
+ 
++    passthru = {
++      updateScript = nix-update-script { };
++    };
++
+     meta = {
+       description = "Kubectl port-forward manager";
+       homepage = "https://github.com/hcavarsan/kftray";
