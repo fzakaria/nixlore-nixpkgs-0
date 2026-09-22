@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloud-client: 34.0.3 -> 34.0.4
-Date: Tue, 22 Sep 2026 14:52:42 +0000
-Message-ID: <565867.merged.1790088762@nixpkgs.nixlore.dev>
-In-Reply-To: <565867@nixpkgs.nixlore.dev>
-References: <565867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fooyin: 0.12.6 -> 0.13.1
+Date: Tue, 22 Sep 2026 14:54:17 +0000
+Message-ID: <565675.r5279793661@nixpkgs.nixlore.dev>
+In-Reply-To: <565675@nixpkgs.nixlore.dev>
+References: <565675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565867
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565675#pullrequestreview-5279793661
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9c0ece3dc2086e85434c5d2477eb6bc118d20ff8.
+Approved.
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
