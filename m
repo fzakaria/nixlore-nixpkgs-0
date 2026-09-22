@@ -1,17 +1,79 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ntopng: security issues < 6.7.260718
-Date: Tue, 22 Sep 2026 17:37:53 +0000
-Message-ID: <565751.c5781114917@nixpkgs.nixlore.dev>
-In-Reply-To: <565751@nixpkgs.nixlore.dev>
-References: <565751@nixpkgs.nixlore.dev>
+Subject: Build failure: dbqn-native
+Date: Tue, 22 Sep 2026 17:41:28 +0000
+Message-ID: <565945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565751#issuecomment-5781114917
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565945
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For master: https://github.com/NixOS/nixpkgs/pull/565944
+### Nixpkgs version
 
-For release-26.05: I don't have capacity for that right now. Patches welcome.
+- Unstable
+
+### Steps to reproduce
+
+1. Run `nix-build -A dbqn-native`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/346525785
+
+### Relevant log output
+
+```console
+
+Please see Hydra logs
+
+```
+
+### Additional context
+
+
+
+### System metadata
+
+```console
+
+- system: `"x86_64-linux"`
+- host os: `Linux 6.18.51, NixOS, 26.11 (Zokor), 26.11.20260911.eaad089`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.34.8`
+- channels(root): `"home-manager, nixos"`
+- nixpkgs: `/nix/store/jr0crp0if9q7yxisyzx7nzx53ay7p2bz-source`
+
+```
+
+### Notify maintainers
+
+@sternenseemann
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/565945
