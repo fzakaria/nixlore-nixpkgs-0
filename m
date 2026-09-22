@@ -1,47 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bom: 0.7.1 -> 0.8.0
-Date: Tue, 22 Sep 2026 12:49:26 +0000
-Message-ID: <565834.patch.01e9c9775315@nixpkgs.nixlore.dev>
-In-Reply-To: <565834@nixpkgs.nixlore.dev>
-References: <565834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bookorbit: 2.10.0 -> 3.0.0
+Date: Tue, 22 Sep 2026 12:51:34 +0000
+Message-ID: <565802.c5776837927@nixpkgs.nixlore.dev>
+In-Reply-To: <565802@nixpkgs.nixlore.dev>
+References: <565802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565834/commits/01e9c9775315550458c2cdc3d73f5f18f2c30406
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565802#issuecomment-5776837927
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/bom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@iv-nn wants to merge this PR.
 
-diff --git a/pkgs/by-name/bo/bom/package.nix b/pkgs/by-name/bo/bom/package.nix
-index fc5ed6a28752..6873ee5f0020 100644
---- a/pkgs/by-name/bo/bom/package.nix
-+++ b/pkgs/by-name/bo/bom/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "bom";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes-sigs";
-     repo = "bom";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-OLbzk1Ix8N2R+od3NQg0JviEcnw6Sw1+wrak26ZWYFw=";
-+    hash = "sha256-iZ5GnAgBKESiR3ywSpGfjcuO51tsQiF+cEt4O9bnBrs=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-     leaveDotGit = true;
-@@ -27,7 +27,7 @@ buildGoModule (finalAttrs: {
-     '';
-   };
- 
--  vendorHash = "sha256-gHlrpseovxAv+YdHipUwuIhUDoK05oizMfUpQTHqi6M=";
-+  vendorHash = "sha256-YslhQjHBpFDfNyI5TW8XmxPwK3HhwSmsvNtGzqVFDOw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :x: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: iv-nn is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: iv-nn is a maintainer of all touched packages on the master branch.
+
+:x: Pull Request could not be merged (#305350)
