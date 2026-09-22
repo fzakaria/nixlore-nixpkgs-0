@@ -1,35 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.mypy-boto3-*: updates
-Date: Tue, 22 Sep 2026 00:14:46 +0000
-Message-ID: <565673.c5769409317@nixpkgs.nixlore.dev>
-In-Reply-To: <565673@nixpkgs.nixlore.dev>
-References: <565673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 6.5.1.0 -> 6.6.2.0
+Date: Tue, 22 Sep 2026 00:21:44 +0000
+Message-ID: <565649.r5273104113@nixpkgs.nixlore.dev>
+In-Reply-To: <565649@nixpkgs.nixlore.dev>
+References: <565649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565673#issuecomment-5769409317
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565649#pullrequestreview-5273104113
+X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 565673`
-Commit: `f2ab9848bb47647722fa115cf4a68663074bd10a`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- aws-sam-cli
-- python313Packages.boto3-stubs
-- python313Packages.mypy-boto3-billingconductor
-- python313Packages.mypy-boto3-docdb
-- python313Packages.mypy-boto3-sagemaker
-- python314Packages.boto3-stubs
-- python314Packages.mypy-boto3-billingconductor
-- python314Packages.mypy-boto3-docdb
-- python314Packages.mypy-boto3-sagemaker
+Reviewed-by: tallesCoelho <tallesCoelho@users.noreply.github.com>
