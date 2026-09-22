@@ -1,51 +1,15 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] ngit-grasp: init at 3.1.1; ngit: init at 3.1.0
-Date: Tue, 22 Sep 2026 09:09:44 +0000
-Message-ID: <564621.c5773939849@nixpkgs.nixlore.dev>
-In-Reply-To: <564621@nixpkgs.nixlore.dev>
-References: <564621@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libreoffice
+Date: Tue, 22 Sep 2026 11:30:12 +0000
+Message-ID: <564963.c5775645755@nixpkgs.nixlore.dev>
+In-Reply-To: <564963@nixpkgs.nixlore.dev>
+References: <564963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564621#issuecomment-5773939849
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564963#issuecomment-5775645755
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
-
-Command: `nixpkgs-review pr 564621`
-Commit: [`df7694c70a2281afd3ff1a85fbfedc5a4e8f1079`](https://github.com/NixOS/nixpkgs/commit/df7694c70a2281afd3ff1a85fbfedc5a4e8f1079) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/df7694c70a2281afd3ff1a85fbfedc5a4e8f1079..pull/564621/head))
-Merge: [`4f358331dbf9589e026eebd3b2c596df85a0dfb4`](https://github.com/NixOS/nixpkgs/commit/4f358331dbf9589e026eebd3b2c596df85a0dfb4)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35703608509/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ngit-grasp
-- ngit
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- ngit-grasp
-- ngit
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 2 packages built:
-
-- ngit
-- ngit-grasp
+I hope that #562239 fixes that
