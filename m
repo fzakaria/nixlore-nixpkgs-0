@@ -1,13 +1,13 @@
-From: "GraysonTinker" <GraysonTinker@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Tue, 22 Sep 2026 02:44:22 +0000
-Message-ID: <565635.c5770478736@nixpkgs.nixlore.dev>
-In-Reply-To: <565635@nixpkgs.nixlore.dev>
-References: <565635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: 0.64.0 -> 0.64.1
+Date: Tue, 22 Sep 2026 02:45:52 +0000
+Message-ID: <565703.c5770491053@nixpkgs.nixlore.dev>
+In-Reply-To: <565703@nixpkgs.nixlore.dev>
+References: <565703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#issuecomment-5770478736
-X-GitHub-Login: GraysonTinker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565703#issuecomment-5770491053
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,27 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 565635 --additional-package pkgsCross.aarch64-multiplatform.goverview --additional-package pkgsCross.aarch64-multiplatform.treefmt`
-Commit: `3c462bf0e85abbbe03ae1f4dc635b46017f28d73`
+Command: `nixpkgs-review pr 565703 --additional-package navidrome.passthru.tests`
+Commit: `e0189fd0a3143e01838ef9c73afeae28435af518`
 
 ---
 ### `x86_64-linux`
 
-  ✅ 3 packages built:
+  ✅ 1 test built:
 
-- pkgsCross.aarch64-multiplatform.goverview
-- pkgsCross.aarch64-multiplatform.treefmt
-- winboat
+- navidrome.passthru.tests.navidrome
 
-(treefmt chosen as a random CGo-enabled package)
+  ✅ 1 package built:
+
+- navidrome
+
+---
+### `aarch64-linux`
+
+  ✅ 1 test built:
+
+- navidrome.passthru.tests.navidrome
+
+  ✅ 1 package built:
+
+- navidrome
