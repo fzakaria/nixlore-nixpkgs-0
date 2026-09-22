@@ -1,59 +1,49 @@
-From: "en" <54501296+2hexed@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] services/netdata: Improve descriptions in netdata configuration options
-Date: Tue, 22 Sep 2026 16:00:48 +0000
-Message-ID: <565907.patch.b35cd7370038@nixpkgs.nixlore.dev>
-In-Reply-To: <565907@nixpkgs.nixlore.dev>
-References: <565907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libheif: 1.23.4 -> 1.23.5
+Date: Tue, 22 Sep 2026 16:00:54 +0000
+Message-ID: <565908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565907/commits/b35cd7370038dd9fad47f1a63a3b7a152290da07
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565908
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/monitoring/netdata.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+https://github.com/strukturag/libheif/releases/tag/v1.23.5
 
-diff --git a/nixos/modules/services/monitoring/netdata.nix b/nixos/modules/services/monitoring/netdata.nix
-index e80650df3965..25d7db8fd15d 100644
---- a/nixos/modules/services/monitoring/netdata.nix
-+++ b/nixos/modules/services/monitoring/netdata.nix
-@@ -76,7 +76,7 @@ in
- {
-   options = {
-     services.netdata = {
--      enable = lib.mkEnableOption "netdata";
-+      enable = lib.mkEnableOption "Netdata";
- 
-       package = lib.mkPackageOption pkgs "netdata" { };
- 
-@@ -180,7 +180,7 @@ in
-       config = lib.mkOption {
-         type = lib.types.attrsOf lib.types.attrs;
-         default = { };
--        description = "netdata.conf configuration as nix attributes. cannot be combined with configText.";
-+        description = "Configuration for `netdata.conf` as Nix attributes, cannot be combined with `configText`.";
-         example = lib.literalExpression ''
-           global = {
-             "debug log" = "syslog";
-@@ -194,13 +194,15 @@ in
-         type = lib.types.attrsOf lib.types.path;
-         default = { };
-         description = ''
--          Complete netdata config directory except netdata.conf.
-+          Complete netdata config directory except `netdata.conf`.
-           The default configuration is merged with changes
-           defined in this option.
-+
-           Each top-level attribute denotes a path in the configuration
--          directory as in environment.etc.
-+          directory as in `environment.etc`.
-+
-           Its value is the absolute path and must be readable by netdata.
--          Cannot be combined with configText.
-+          Cannot be combined with `configText`.
-         '';
-         example = lib.literalExpression ''
-           "health_alarm_notify.conf" = pkgs.writeText "health_alarm_notify.conf" '''
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565908
+base-commit: 18229a2de64849fdba452ae76ea02a5eb66b9add
