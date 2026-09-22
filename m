@@ -1,15 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "ap-1" <ap-1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/OWNERS: add CI team as owner for GitHub team syncing-related files
-Date: Mon, 21 Sep 2026 23:22:10 +0000
-Message-ID: <563403.merged.1790032930@nixpkgs.nixlore.dev>
-In-Reply-To: <563403@nixpkgs.nixlore.dev>
-References: <563403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonshine: 0.16.0 -> 0.16.1
+Date: Tue, 22 Sep 2026 01:28:43 +0000
+Message-ID: <563172.r5273381866@nixpkgs.nixlore.dev>
+In-Reply-To: <563172@nixpkgs.nixlore.dev>
+References: <563172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563403
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563172#pullrequestreview-5273381866
+X-GitHub-Login: ap-1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cebe93d25f5e7de873ae4be07bdb81e110ac51d.
+Approved.
+
+works for me
+
+Reviewed-by: ap-1 <ap-1@users.noreply.github.com>
