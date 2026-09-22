@@ -1,19 +1,49 @@
-From: "66-firebat" <66-firebat@users.noreply.github.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nodejs_22
-Date: Tue, 22 Sep 2026 13:42:44 +0000
-Message-ID: <565667.c5777617457@nixpkgs.nixlore.dev>
-In-Reply-To: <565667@nixpkgs.nixlore.dev>
-References: <565667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jpegexiforient: fix invalid unstable version scheme
+Date: Tue, 22 Sep 2026 13:44:21 +0000
+Message-ID: <565844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565667#issuecomment-5777617457
-X-GitHub-Login: 66-firebat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565844
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I was wondering if the fix is as simple as building the `nodejs` with `hardeningDisable = [ "zerocallusedregs" ]`
-> 
-> Did you try that?
+As part of https://github.com/NixOS/nixpkgs/issues/541820
 
-Hey @aduh95 , thanks so much for getting back to me. I did in fact try this. This had a MASSIVE cascading effect of influencing all the node-dependent applications. I saw the ffmpeg, blender, and other large applications were recompiling. I thought the build was going to finish in "nix-time" (meaning the build would complete at a reasonable rate), but when I had come back from running errands nearly 8 hours later, the build was still running, and so I canceled it. It seems that there is too much of a blast-radius to deal with a customized node package that effects so many other things in the nix ecosystem. If you have any other ideas, I'm all ears, but for now I think I will just pull the node source from github, recompile that to work with the deepseek-harness, and use it explicitly when I need to invoke deepseek...
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565844
+base-commit: d4bff64ad63ff84484ef2204c1328924725c1c82
