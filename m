@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncterm: 1.6 -> 1.8
-Date: Sat, 15 Aug 2026 12:51:47 +0000
-Message-ID: <451330.closed.1786798307@nixpkgs.nixlore.dev>
-In-Reply-To: <451330@nixpkgs.nixlore.dev>
-References: <451330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dwl: fix extraSessionCommands
+Date: Tue, 22 Sep 2026 15:13:08 +0000
+Message-ID: <451077.c5779017551@nixpkgs.nixlore.dev>
+In-Reply-To: <451077@nixpkgs.nixlore.dev>
+References: <451077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451330
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/451077#issuecomment-5779017551
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+https://github.com/NixOS/nixpkgs/pull/563341 seems like a much simpler approach, but does not yet touch `extraSessionCommands`. Would it make sense to move `extraSessionCommands` into `dwl -s`?
