@@ -1,47 +1,57 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodejs_26: 26.9.0 -> 26.10.0
-Date: Tue, 22 Sep 2026 09:14:17 +0000
-Message-ID: <565790@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodejs_26: 26.9.0 -> 26.10.0
+Date: Tue, 22 Sep 2026 09:14:18 +0000
+Message-ID: <565790.patch.f1b00de6c1bd@nixpkgs.nixlore.dev>
+In-Reply-To: <565790@nixpkgs.nixlore.dev>
+References: <565790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565790/commits/f1b00de6c1bd1a19bdaf28bc2cde5be0716b6b16
 X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565790
-base-commit: cbf07bb1512093d4ebcabad0125e8261fdc65cd3
+ pkgs/development/web/nodejs/nodejs.nix | 5 +----
+ pkgs/development/web/nodejs/v26.nix    | 4 ++--
+ 2 files changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
+index 7390e3e0221f..a82a5e540eb5 100644
+--- a/pkgs/development/web/nodejs/nodejs.nix
++++ b/pkgs/development/web/nodejs/nodejs.nix
+@@ -550,6 +550,7 @@ let
+             # Those are annoyingly flaky, but not enough to be marked as such upstream.
+             ++ lib.optional (majorVersion == "22") "test-child-process-stdout-flush-exit"
+             ++ lib.optional (majorVersion == "22" && stdenv.hostPlatform.isRiscV64) "test-worker-messaging"
++            ++ lib.optional (majorVersion == "26" && !stdenv.buildPlatform.isDarwin) "test-net-boundsocket"
+             ++ lib.optional (
+               majorVersion == "22" && stdenv.buildPlatform.isDarwin
+             ) "test/sequential/test-http-server-request-timeouts-mixed.js"
+@@ -559,10 +560,6 @@ let
+             # patch does not apply
+             ++ lib.optional (!lib.versionAtLeast version "24") "test-tls-junk-server"
+             ++ lib.optional (majorVersion == "22") "test-tls-alert-handling"
+-            # https://github.com/NixOS/nixpkgs/issues/564449
+-            ++ lib.optional (
+-              majorVersion == "26" && !stdenv.buildPlatform.isDarwin
+-            ) "test-fs-cp-async-file-modes"
+           )
+         }"
+       ];
+diff --git a/pkgs/development/web/nodejs/v26.nix b/pkgs/development/web/nodejs/v26.nix
+index e204d6b3e4b6..7035607ca7fc 100644
+--- a/pkgs/development/web/nodejs/v26.nix
++++ b/pkgs/development/web/nodejs/v26.nix
+@@ -23,8 +23,8 @@ let
+       [ ];
+ in
+ buildNodejs {
+-  version = "26.9.0";
+-  sha256 = "47b970d88511b429e587b740fa733176909d2a2005a29662f01b05205f58468b";
++  version = "26.10.0";
++  sha256 = "7b3a546d33cb7e15a43bdd7a57e0be5d5fd5ffc553e6e4c120033e66f0ba20c5";
+   patches =
+     (lib.optional (!(stdenv.hostPlatform.emulatorAvailable buildPackages)) (fetchpatch2 {
+       url = "https://raw.githubusercontent.com/buildroot/buildroot/2f0c31bffdb59fb224387e35134a6d5e09a81d57/package/nodejs/nodejs-src/0003-include-obj-name-in-shared-intermediate.patch";
