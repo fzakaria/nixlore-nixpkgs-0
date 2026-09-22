@@ -1,15 +1,15 @@
-From: "qweered" <qweered@users.noreply.github.com>
+From: "sinavir" <sinavir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dash: set as default shell for /bin/sh
-Date: Wed, 19 Aug 2026 11:12:55 +0000
-Message-ID: <474951.closed.1787137975@nixpkgs.nixlore.dev>
-In-Reply-To: <474951@nixpkgs.nixlore.dev>
-References: <474951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lappverk: init at 0.1.0
+Date: Tue, 22 Sep 2026 11:14:54 +0000
+Message-ID: <474975.c5775454808@nixpkgs.nixlore.dev>
+In-Reply-To: <474975@nixpkgs.nixlore.dev>
+References: <474975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474951
-X-GitHub-Login: qweered
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/474975#issuecomment-5775454808
+X-GitHub-Login: sinavir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've rebased and applied suggestions
