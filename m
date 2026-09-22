@@ -1,15 +1,15 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-cli: 2.0.7 -> 2.0.8
-Date: Tue, 22 Sep 2026 12:00:54 +0000
-Message-ID: <565526.c5776096220@nixpkgs.nixlore.dev>
-In-Reply-To: <565526@nixpkgs.nixlore.dev>
-References: <565526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinta: fix support for webp images
+Date: Tue, 22 Sep 2026 12:04:05 +0000
+Message-ID: <565353.merged.1790078645@nixpkgs.nixlore.dev>
+In-Reply-To: <565353@nixpkgs.nixlore.dev>
+References: <565353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565526#issuecomment-5776096220
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565353
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as b764615d4183a03c1f1e911deea83744b4b12576.
