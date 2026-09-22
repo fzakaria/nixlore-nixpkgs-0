@@ -1,38 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lonerOrz" <lonerOrz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bubblewrap: 0.12.0 -> 0.13.0
-Date: Tue, 22 Sep 2026 15:25:21 +0000
-Message-ID: <565894.patch.c4d8a2c27cb0@nixpkgs.nixlore.dev>
-In-Reply-To: <565894@nixpkgs.nixlore.dev>
-References: <565894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.7.1 -> 0.7.2
+Date: Tue, 22 Sep 2026 15:26:31 +0000
+Message-ID: <565793.c5779218259@nixpkgs.nixlore.dev>
+In-Reply-To: <565793@nixpkgs.nixlore.dev>
+References: <565793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565894/commits/c4d8a2c27cb0e5e58c31d482d5ce781a799f4d96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565793#issuecomment-5779218259
+X-GitHub-Login: lonerOrz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/bubblewrap/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/bu/bubblewrap/package.nix b/pkgs/by-name/bu/bubblewrap/package.nix
-index 542cf9db780e..c0d9a67901e2 100644
---- a/pkgs/by-name/bu/bubblewrap/package.nix
-+++ b/pkgs/by-name/bu/bubblewrap/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bubblewrap";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "bubblewrap";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-VnhJ5bej3/GTHcU8+AkyR7f3J0KKDuoc94SFxo4grhk=";
-+    hash = "sha256-lR9ii3Dhwpy/s7RZglbJkHyfhzZNEl3t0tXf03YGBfI=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`e0d2b2c`](https://github.com/Defelo/nixpkgs-review-gha/commit/e0d2b2c865dc4857463528bee23df7ba60e2ade8))
+
+Command: `nixpkgs-review pr 565793`
+Commit: [`b971890f26a12bf351ebd753bec52955dd773129`](https://github.com/NixOS/nixpkgs/commit/b971890f26a12bf351ebd753bec52955dd773129) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/b971890f26a12bf351ebd753bec52955dd773129..pull/565793/head))
+Merge: [`1a2dbfd8d9d640fda94d84c50be61fcf0cf4dc2d`](https://github.com/NixOS/nixpkgs/commit/1a2dbfd8d9d640fda94d84c50be61fcf0cf4dc2d)
+
+Logs: https://github.com/lonerOrz/nixpkgs-review-gha/actions/runs/35746975463/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- neowall
