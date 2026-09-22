@@ -1,15 +1,19 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] claude-code: 2.1.278 -> 2.1.280
-Date: Tue, 22 Sep 2026 20:57:51 +0000
-Message-ID: <565929.merged.1790110671@nixpkgs.nixlore.dev>
-In-Reply-To: <565929@nixpkgs.nixlore.dev>
-References: <565929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libheif: 1.23.4 -> 1.23.5
+Date: Tue, 22 Sep 2026 20:58:22 +0000
+Message-ID: <565908.c5784054678@nixpkgs.nixlore.dev>
+In-Reply-To: <565908@nixpkgs.nixlore.dev>
+References: <565908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565929
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565908#issuecomment-5784054678
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13da634cb61b95a1877ef0abf66d7358b4a8d25c.
+> (I'm doing testing with 1.23.5 atop the current nixpkgs master.)
+
+Did the package tests on master and found no problems. A cursory look at the diff suggests that they only added tests to the cmake and lots of checks in the code.
+
+LGTM
