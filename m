@@ -1,49 +1,31 @@
-From: "marcelhas" <marcelhas@users.noreply.github.com>
+From: "marhas" <marhas@noreply.codeberg.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obsidian: Fix desktop icon
-Date: Tue, 22 Sep 2026 14:46:43 +0000
-Message-ID: <565878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obsidian: Fix desktop icon
+Date: Tue, 22 Sep 2026 14:46:44 +0000
+Message-ID: <565878.patch.53e853e52716@nixpkgs.nixlore.dev>
+In-Reply-To: <565878@nixpkgs.nixlore.dev>
+References: <565878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565878/commits/53e853e52716e577f390a892e04d0c8f44f25924
 X-GitHub-Login: marcelhas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix desktop icon in KDE Plasma 6 (maybe other DEs), because the mapping between Obsidian and its desktop file didn' work. Fixed by matching the name of the desktop file with the window class name.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [X] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565878
-base-commit: 1cde9e49ff7cf068b418b30524d838bc8be89056
+ pkgs/by-name/ob/obsidian/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+index e4982edfa1aa..cde212b75b04 100644
+--- a/pkgs/by-name/ob/obsidian/package.nix
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -63,7 +63,7 @@ let
+   };
+ 
+   desktopItem = makeDesktopItem {
+-    name = "obsidian";
++    name = "md.obsidian.Obsidian";
+     desktopName = "Obsidian";
+     startupWMClass = "md.obsidian.Obsidian";
+     comment = "Knowledge base";
