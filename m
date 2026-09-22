@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "PaulGrandperrin" <PaulGrandperrin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvdplusrwtools: fix src and homepage
-Date: Tue, 22 Sep 2026 16:36:02 +0000
-Message-ID: <565368.merged.1790094962@nixpkgs.nixlore.dev>
-In-Reply-To: <565368@nixpkgs.nixlore.dev>
-References: <565368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/gaming: init
+Date: Tue, 22 Sep 2026 16:37:14 +0000
+Message-ID: <565441.c5780265746@nixpkgs.nixlore.dev>
+In-Reply-To: <565441@nixpkgs.nixlore.dev>
+References: <565441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565368
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565441#issuecomment-5780265746
+X-GitHub-Login: PaulGrandperrin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7230c65bc0e55c4192c60bfc3c4382bd52c1afea.
+Hi!
+
+I'm personally mostly interested in games decompiled and ported to Linux, so it feels like too big of a category for me.
+
+However, if that's ok, I'm still interested in trying out to be part of the team, but I might leave later if I feel that the stream of mails is too much for me.
