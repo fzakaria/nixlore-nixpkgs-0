@@ -1,40 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yvnth" <yvnth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.braintree: 4.46.0 -> 4.47.0
-Date: Tue, 22 Sep 2026 20:41:59 +0000
-Message-ID: <565998.patch.7b726cdc312e@nixpkgs.nixlore.dev>
-In-Reply-To: <565998@nixpkgs.nixlore.dev>
-References: <565998@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mango: 0.17.2 -> 0.17.3, add yvnth to maintainers
+Date: Tue, 22 Sep 2026 20:46:01 +0000
+Message-ID: <565999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565998/commits/7b726cdc312e132bfa00ddef83110759a386d570
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565999
+X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/braintree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Change log: https://github.com/mangowm/mango/releases/tag/0.17.3
+Diff: https://github.com/mangowm/mango/compare/0.17.2...0.17.3
 
-diff --git a/pkgs/development/python-modules/braintree/default.nix b/pkgs/development/python-modules/braintree/default.nix
-index 193ee8d14868..629fb8bfd999 100644
---- a/pkgs/development/python-modules/braintree/default.nix
-+++ b/pkgs/development/python-modules/braintree/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage (finalAttrs: {
-   pname = "braintree";
--  version = "4.46.0";
-+  version = "4.47.0";
-   pyproject = true;
- 
-   __structuredAttrs = true;
-@@ -18,7 +18,7 @@ buildPythonPackage (finalAttrs: {
-     owner = "braintree";
-     repo = "braintree_python";
-     tag = finalAttrs.version;
--    hash = "sha256-n2l0c62BhHKgxNko66aPZVKrzi2w5qXIrqBbJknkhkE=";
-+    hash = "sha256-Bpa6X9O/MbGNiV/WmUZJ9jA58PRWqjRPANxi6ERGNf4=";
-   };
- 
-   build-system = [ setuptools ];
+Also adding myself as a package maintainer as I use/test this package regularly and if it's fine with the current maintainers
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565999
+base-commit: 5b554b377b1768142e5608190a9e250353de726f
