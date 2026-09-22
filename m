@@ -1,17 +1,56 @@
-From: "markus1189" <markus1189@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.1.278 -> 2.1.280
-Date: Tue, 22 Sep 2026 18:18:54 +0000
-Message-ID: <565936.r5281952352@nixpkgs.nixlore.dev>
-In-Reply-To: <565936@nixpkgs.nixlore.dev>
-References: <565936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libtool_1_5: drop
+Date: Tue, 22 Sep 2026 18:22:26 +0000
+Message-ID: <565940.c5781717285@nixpkgs.nixlore.dev>
+In-Reply-To: <565940@nixpkgs.nixlore.dev>
+References: <565940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565936#pullrequestreview-5281952352
-X-GitHub-Login: markus1189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565940#issuecomment-5781717285
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also update the vscode plugin in lockstep (see previous prs)
+## :white_check_mark: `nixpkgs-review` result
 
-That makes backports easier as well ;)
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565940`
+Commit: [`57f812e51ecee87ba4948b5a5744adeaf03318c0`](https://github.com/NixOS/nixpkgs/commit/57f812e51ecee87ba4948b5a5744adeaf03318c0) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/57f812e51ecee87ba4948b5a5744adeaf03318c0..pull/565940/head))
+Merge: [`401f1bdf532b3bd4f717998c28268e09aa678fe8`](https://github.com/NixOS/nixpkgs/commit/401f1bdf532b3bd4f717998c28268e09aa678fe8)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35766040715/attempts/1
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- libtool_1_5
+
+  :white_check_mark: 1 package built:
+
+- canon-cups-ufr2
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- libtool_1_5
+
+  :white_check_mark: 1 package built:
+
+- canon-cups-ufr2
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 1 package present in ofBorgs evaluation, but not found in the checkout:
+
+- libtool_1_5
