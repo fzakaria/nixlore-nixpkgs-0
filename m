@@ -1,32 +1,48 @@
-From: "Tom Oostveen" <tomoostveen.06@gmail.com>
+From: "MiniHarinn" <MiniHarinn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] pandora-launcher-unwrapped: fix darwin build
-Date: Tue, 22 Sep 2026 13:55:44 +0000
-Message-ID: <565858.patch.d6b8d7cb81f9@nixpkgs.nixlore.dev>
-In-Reply-To: <565858@nixpkgs.nixlore.dev>
-References: <565858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] l2md: fix invalid unstable version scheme
+Date: Tue, 22 Sep 2026 13:57:28 +0000
+Message-ID: <565848.c5777838369@nixpkgs.nixlore.dev>
+In-Reply-To: <565848@nixpkgs.nixlore.dev>
+References: <565848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565858/commits/d6b8d7cb81f91ef1530adec376bdc49601ead56e
-X-GitHub-Login: MythbladeStudios
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565848#issuecomment-5777838369
+X-GitHub-Login: MiniHarinn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a86ce673d4a245803c71c833016a823f95c5622)
----
- pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-index 456ed37110c6..7a55fa624702 100644
---- a/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-+++ b/pkgs/by-name/pa/pandora-launcher-unwrapped/package.nix
-@@ -76,8 +76,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     apple-sdk_15
-   ];
- 
--  buildFeatures = lib.optionals stdenv.hostPlatform.isDarwin [ "gpui/runtime_shaders" ];
--
-   doCheck = false; # there aren't any tests
- 
-   env.OPENSSL_NO_VENDOR = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`da739d6`](https://github.com/Defelo/nixpkgs-review-gha/commit/da739d6f8aa042c58076aabe30a01639b6ded021))
+
+Command: `nixpkgs-review pr 565848`
+Commit: [`c02265c2d539ea90d9aa7b389b5fc5b9ff48eedc`](https://github.com/NixOS/nixpkgs/commit/c02265c2d539ea90d9aa7b389b5fc5b9ff48eedc) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/c02265c2d539ea90d9aa7b389b5fc5b9ff48eedc..pull/565848/head))
+Merge: [`6fd30cb539cb5de4ef75f26cbdf57443822010b3`](https://github.com/NixOS/nixpkgs/commit/6fd30cb539cb5de4ef75f26cbdf57443822010b3)
+
+Logs: https://github.com/MiniHarinn/nixpkgs-review-gha/actions/runs/35735711106/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- l2md
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- l2md
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- l2md
