@@ -1,18 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "t-monaghan" <t-monaghan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memos: 0.30.0 -> 0.31.0
-Date: Tue, 22 Sep 2026 21:23:19 +0000
-Message-ID: <565011.c5784389035@nixpkgs.nixlore.dev>
-In-Reply-To: <565011@nixpkgs.nixlore.dev>
-References: <565011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-mockery{,_2}: use buildGo127Module
+Date: Tue, 22 Sep 2026 23:21:20 +0000
+Message-ID: <565040.c5785961912@nixpkgs.nixlore.dev>
+In-Reply-To: <565040@nixpkgs.nixlore.dev>
+References: <565040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565011#issuecomment-5784389035
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565040#issuecomment-5785961912
+X-GitHub-Login: t-monaghan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update:
-I have been informed of the following 2 CVE's:
-CVE-2026-84203: Missing auth token revocation
-CVE-2026-82476: SSRF
+I'd assume that it is idiomatic for go mockery to build with nixpkgs default version of golang, and where consuming packages need a newer version they can bump the build like I have in sesh. I'm not confident of this, and would be eager to hear from someone on this.
+
+I'd also be curious to know if packages still building with go 1.26 can consume mockery built with 1.27.
