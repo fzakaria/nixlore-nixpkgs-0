@@ -1,49 +1,49 @@
-From: "dstengele" <dstengele@users.noreply.github.com>
+From: "Dennis Stengele" <dennis@stengele.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bookorbit: 2.10.0 -> 3.0.0
-Date: Tue, 22 Sep 2026 10:12:54 +0000
-Message-ID: <565802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bookorbit: 2.10.0 -> 3.0.0
+Date: Tue, 22 Sep 2026 10:12:55 +0000
+Message-ID: <565802.patch.1bf575e8a3ed@nixpkgs.nixlore.dev>
+In-Reply-To: <565802@nixpkgs.nixlore.dev>
+References: <565802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565802/commits/1bf575e8a3ed415ac5218e11fd6a4c4edf38d730
 X-GitHub-Login: dstengele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatic update with nix-update, test will follow.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565802
-base-commit: 9dba4029d0b927fa3ab97fca5449af7dfd504178
+ pkgs/by-name/bo/bookorbit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bo/bookorbit/package.nix b/pkgs/by-name/bo/bookorbit/package.nix
+index 1e8dd969b48d..85973909e2ce 100644
+--- a/pkgs/by-name/bo/bookorbit/package.nix
++++ b/pkgs/by-name/bo/bookorbit/package.nix
+@@ -16,7 +16,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "bookorbit";
+-  version = "2.10.0";
++  version = "3.0.0";
+   __structuredAttrs = true;
+   strictDeps = true;
+ 
+@@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "bookorbit";
+     repo = "bookorbit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Hczdvkv0p17qbsg0ZKczpFFZwMLasX5QC/yZQ5BOzA4=";
++    hash = "sha256-+1yTDRnq8gHWHJY2q24+EpkPjvZFLgzzUkfa/XQS55g=";
+   };
+ 
+   pnpmWorkspaces = [
+@@ -41,7 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-v/SVAGwDyBGdHdrbk0H3cpnF+w2/TLOcVfLFXe8kr8Y=";
++    hash = "sha256-A+qKEHVLKn/tvYOk+h+drjWx59nVTh0wnrBxwf+uGx0=";
+   };
+ 
+   nativeBuildInputs = [
