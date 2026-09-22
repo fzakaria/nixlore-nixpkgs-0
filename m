@@ -1,12 +1,12 @@
 From: "Akira Komamura" <akira.komamura@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ocamlPackages.capnp-rpc-net: init at 2.1.2-unstable-2026-09-13
-Date: Tue, 22 Sep 2026 13:04:54 +0000
-Message-ID: <565838.patch.dd6cdf39477e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ocamlPackages.capnp-rpc-unix: init at 2.1.2-unstable-2026-09-13
+Date: Tue, 22 Sep 2026 13:04:55 +0000
+Message-ID: <565838.patch.0d996e3d247a@nixpkgs.nixlore.dev>
 In-Reply-To: <565838@nixpkgs.nixlore.dev>
 References: <565838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565838/commits/dd6cdf39477ed517698af51ca6316cfb67c972e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565838/commits/0d996e3d247a86ce58536618d4d02a505b549068
 X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,79 +14,91 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: StepBroBD <ysun@duck.com>
 ---
- .../ocaml-modules/capnp-rpc/net.nix           | 53 +++++++++++++++++++
+ .../ocaml-modules/capnp-rpc/unix.nix          | 65 +++++++++++++++++++
  pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/capnp-rpc/net.nix
+ 2 files changed, 67 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/capnp-rpc/unix.nix
 
-diff --git a/pkgs/development/ocaml-modules/capnp-rpc/net.nix b/pkgs/development/ocaml-modules/capnp-rpc/net.nix
+diff --git a/pkgs/development/ocaml-modules/capnp-rpc/unix.nix b/pkgs/development/ocaml-modules/capnp-rpc/unix.nix
 new file mode 100644
-index 000000000000..5e799c439ac5
+index 000000000000..f65db1a13e5a
 --- /dev/null
-+++ b/pkgs/development/ocaml-modules/capnp-rpc/net.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/ocaml-modules/capnp-rpc/unix.nix
+@@ -0,0 +1,65 @@
 +{
 +  buildDunePackage,
-+  asn1-combinators,
++  alcotest,
 +  astring,
 +  base64,
 +  capnp,
 +  capnp-rpc,
++  capnp-rpc-net,
 +  capnproto,
++  cmdliner,
 +  cstruct,
++  eio,
++  eio_main,
 +  fmt,
++  ipaddr,
 +  logs,
-+  mirage-crypto,
++  mdx,
 +  mirage-crypto-rng,
-+  prometheus,
-+  ptime,
-+  tls-eio,
-+  uri,
-+  x509,
 +}:
 +
 +buildDunePackage {
-+  pname = "capnp-rpc-net";
++  pname = "capnp-rpc-unix";
 +
 +  minimalOCamlVersion = "5.2";
 +
 +  inherit (capnp-rpc) src version;
 +
 +  nativeBuildInputs = [
++    capnp
 +    capnproto
 +  ];
 +
 +  propagatedBuildInputs = [
-+    asn1-combinators
 +    astring
 +    base64
-+    capnp
 +    capnp-rpc
++    capnp-rpc-net
++    cmdliner
 +    cstruct
++    eio
 +    fmt
++    ipaddr
 +    logs
-+    mirage-crypto
 +    mirage-crypto-rng
-+    prometheus
-+    ptime
-+    tls-eio
-+    uri
-+    x509
 +  ];
 +
++  checkInputs = [
++    alcotest
++    eio_main
++    (mdx.override { inherit logs; })
++  ];
++
++  nativeCheckInputs = [ mdx.bin ];
++
++  doCheck = true;
++  __darwinAllowLocalNetworking = true;
++
++  preCheck = ''
++    export XDG_CACHE_HOME="$TMPDIR/cache"
++  '';
++
 +  meta = capnp-rpc.meta // {
-+    description = "Network and TLS support for Cap'n Proto RPC services";
++    description = "Unix helpers for Cap'n Proto RPC services";
 +  };
 +}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 20e3a8008bc6..c5c7d106d0e9 100644
+index c5c7d106d0e9..f8e7f16a1d61 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -219,6 +219,8 @@ let
+@@ -221,6 +221,8 @@ let
  
-         capnp-rpc = callPackage ../development/ocaml-modules/capnp-rpc { };
+         capnp-rpc-net = callPackage ../development/ocaml-modules/capnp-rpc/net.nix { };
  
-+        capnp-rpc-net = callPackage ../development/ocaml-modules/capnp-rpc/net.nix { };
++        capnp-rpc-unix = callPackage ../development/ocaml-modules/capnp-rpc/unix.nix { };
 +
          caqti = callPackage ../development/ocaml-modules/caqti { };
  
