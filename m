@@ -1,53 +1,91 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/19] swiftPackages.stdlib: change bitcode compilation method
-Date: Tue, 22 Sep 2026 02:26:18 +0000
-Message-ID: <565702.patch.16292472ae0c@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/19] swiftPackages.swift-syntax: make the CMake modules configurable
+Date: Tue, 22 Sep 2026 02:26:19 +0000
+Message-ID: <565702.patch.1e5da112f882@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/16292472ae0c9218c6af8027c280e1a702d27aa8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/1e5da112f882f15497518db1854241cedbdeaef9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Splitting the compilation this way works better with newer versions of
-the Swift LLVM fork (i.e., `llc` crashes while this approach doesn’t).
+Newer versions of Swift Syntax have additional modules. We would
+hardcode them, but we need Swift Syntax in the bootstrap toolchain.
 ---
- .../compilers/swift/by-name/st/stdlib/package.nix     | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ .../files/SwiftSyntaxConfig.cmake             | 15 +------------
+ .../swift/by-name/sw/swift-syntax/package.nix | 21 +++++++++++++++++++
+ 2 files changed, 22 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix b/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
-index be9c1cf8fdd5..e25b0241e6c7 100644
---- a/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/st/stdlib/package.nix
-@@ -1,8 +1,10 @@
- {
-   lib,
-+  llvmPackages,
-   llvmPackages_upstream,
-   stdenv,
-   swiftc,
-+  swift_release,
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
+index e388c685d3fe..a4f5c843f0fd 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
+@@ -1,18 +1,5 @@
+ set(SyntaxModules
+-    SwiftBasicFormat
+-    SwiftCompilerPlugin
+-    SwiftCompilerPluginMessageHandling
+-    SwiftDiagnostics
+-    SwiftIDEUtils
+-    SwiftIfConfig
+-    SwiftLexicalLookup
+-    SwiftOperators
+-    SwiftParser
+-    SwiftParserDiagnostics
+-    SwiftSyntax
+-    SwiftSyntaxBuilder
+-    SwiftSyntaxMacroExpansion
+-    SwiftSyntaxMacros
++    @syntaxModules@
+ )
+ 
+ foreach(SyntaxModule ${SyntaxModules})
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
+index 374874b08c7e..ab0fed88a91f 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
+@@ -12,6 +12,25 @@
+   useToolchainLibraries ? true,
  }:
  
- let
-@@ -70,10 +72,15 @@ in
-       moveToOutput lib/swift/${swiftPlatform}/${stdenv.hostPlatform.swift.arch} "''${!outputDev}"
-     ''
-     # Convert LLVM bitcode files into native code to avoid requiring LTO for C++ interop.
-+    # Note: This could be done with llc, but it crashes when converting object files from the Swift 6.3.3 stdlib.
-     + lib.optionalString stdenv.hostPlatform.isElf ''
--      ${lib.escapeShellArg (lib.getExe' llvmPackages_upstream.llvm "llc")} stdlib/public/Cxx/${lib.toUpper stdenv.hostPlatform.swift.platform}/${stdenv.hostPlatform.swift.arch}/Cxx.o -o Cxx.o -filetype=obj
-+      LLVM_DIS=${lib.escapeShellArg (lib.getExe' llvmPackages.llvm "llvm-dis")}
-+      CLANG=${lib.escapeShellArg (lib.getExe' llvmPackages.clang.cc "clang")}
-+      "$LLVM_DIS" stdlib/public/Cxx/${lib.toUpper stdenv.hostPlatform.swift.platform}/${stdenv.hostPlatform.swift.arch}/Cxx.o -o Cxx.ll
-+      "$CLANG" -c Cxx.ll -o Cxx.o
-       "$AR" Drs "''${!outputDev}/lib/libswiftCxx.a" Cxx.o
--      ${lib.escapeShellArg (lib.getExe' llvmPackages_upstream.llvm "llc")} stdlib/public/Cxx/std/${lib.toUpper stdenv.hostPlatform.swift.platform}/${stdenv.hostPlatform.swift.arch}/CxxStdlib.o -o CxxStdlib.o -filetype=obj
-+      "$LLVM_DIS" stdlib/public/Cxx/std/${lib.toUpper stdenv.hostPlatform.swift.platform}/${stdenv.hostPlatform.swift.arch}/CxxStdlib.o -o CxxStdlib.ll
-+      "$CLANG" -c CxxStdlib.ll -o CxxStdlib.o
-       "$AR" Drs "''${!outputDev}/lib/libswiftCxxStdlib.a" CxxStdlib.o
-     ''
-     + lib.optionalString stdenv.hostPlatform.isDarwin ''
++let
++  syntaxModules = [
++    "SwiftBasicFormat"
++    "SwiftCompilerPlugin"
++    "SwiftCompilerPluginMessageHandling"
++    "SwiftDiagnostics"
++    "SwiftIDEUtils"
++    "SwiftIfConfig"
++    "SwiftLexicalLookup"
++    "SwiftOperators"
++    "SwiftParser"
++    "SwiftParserDiagnostics"
++    "SwiftSyntax"
++    "SwiftSyntaxBuilder"
++    "SwiftSyntaxMacroExpansion"
++    "SwiftSyntaxMacros"
++  ];
++in
++
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "swift-syntax";
+   version = swift_release;
+@@ -65,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
+         # from the compiler.
+         mkdir -p "''${!outputDev}/lib/cmake/SwiftSyntax"
+         substitute ${./files/SwiftSyntaxConfig.cmake} "''${!outputDev}/lib/cmake/SwiftSyntax/SwiftSyntaxConfig.cmake" \
++          --replace-fail '@syntaxModules@' ${lib.escapeShellArg syntaxModules} \
+           --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
+           --replace-fail '@dev@' ${lib.escapeShellArg swift.swiftc.out} \
+           --replace-fail '@lib@' ${lib.escapeShellArg swift.swiftc.out}
+@@ -76,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
+         # Install CMake config file for Swift Syntax.
+         mkdir -p "''${!outputDev}/lib/cmake/SwiftSyntax"
+         substitute ${./files/SwiftSyntaxConfig.cmake} "''${!outputDev}/lib/cmake/SwiftSyntax/SwiftSyntaxConfig.cmake" \
++          --replace-fail '@syntaxModules@' ${lib.escapeShellArg syntaxModules} \
+           --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
+           --replace-fail '@dev@' "''${!outputDev}" \
+           --replace-fail '@lib@/lib/swift/host' "''${!outputLib}/lib"
