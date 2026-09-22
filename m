@@ -1,30 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-enum: 0.9.4 -> 0.9.5
-Date: Tue, 22 Sep 2026 06:37:47 +0000
-Message-ID: <565725.c5772230456@nixpkgs.nixlore.dev>
-In-Reply-To: <565725@nixpkgs.nixlore.dev>
-References: <565725@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cri-o-unwrapped: 1.36.0 -> 1.36.6
+Date: Tue, 22 Sep 2026 06:39:24 +0000
+Message-ID: <565755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565725#issuecomment-5772230456
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565755
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Nadim147c wants to merge this PR.
+Backport to release-26.05. Bumps CRI-O from 1.36.0 to 1.36.6, fixing:
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: Nadim147c is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: Nadim147c is a maintainer of all touched packages on the master branch.
+- CVE-2026-92574: checkpoint restore bypasses destination security context (CVSS 8.8)
+- CVE-2026-15801: insufficient validation during container checkpoint restore (CVSS 8.0)
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Fixes https://github.com/NixOS/nixpkgs/issues/565745
+Fixes https://github.com/NixOS/nixpkgs/issues/565741
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565755
+base-commit: 09bfd35a7856c47052d938dab3dfca0f4be6422d
