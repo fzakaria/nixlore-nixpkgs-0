@@ -1,19 +1,19 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libtool_1_5: drop
-Date: Tue, 22 Sep 2026 22:59:26 +0000
-Message-ID: <565940.r5284868589@nixpkgs.nixlore.dev>
-In-Reply-To: <565940@nixpkgs.nixlore.dev>
-References: <565940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.credsweeper: 1.18.4 -> 1.18.5
+Date: Tue, 22 Sep 2026 22:59:42 +0000
+Message-ID: <565693.r5284870658@nixpkgs.nixlore.dev>
+In-Reply-To: <565693@nixpkgs.nixlore.dev>
+References: <565693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565940#pullrequestreview-5284868589
-X-GitHub-Login: lluchs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565693#pullrequestreview-5284870658
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-No idea why it was pinned to this old version back then.
+Change looks good to me.
 
-Reviewed-by: lluchs <lluchs@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
