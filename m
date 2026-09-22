@@ -1,27 +1,27 @@
 From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] python3Packages.dask-glm: fixes
-Date: Tue, 22 Sep 2026 03:57:16 +0000
-Message-ID: <565343.rc4068329174@nixpkgs.nixlore.dev>
-In-Reply-To: <565343.rc4066085731@nixpkgs.nixlore.dev>
-References: <565343@nixpkgs.nixlore.dev> <565343.rc4066085731@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2026 03:57:25 +0000
+Message-ID: <565343.rc4068329668@nixpkgs.nixlore.dev>
+In-Reply-To: <565343.rc4066093576@nixpkgs.nixlore.dev>
+References: <565343@nixpkgs.nixlore.dev> <565343.rc4066093576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#discussion_r4068329174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#discussion_r4068329668
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
-> @@ -17,29 +23,39 @@
+> @@ -66,15 +83,100 @@ buildPythonPackage rec {
 > [...]
-> -      --replace-fail "if arr:" "if (arr is not None) and (arr.size > 0):"
-> -  '';
-> +  # # ValueError: The truth value of an empty array is ambiguous. Use `array.size > 0` to check that an array is not empty.
-> +  # postPatch = ''
-> +  #   substituteInPlace dask_glm/utils.py \
-> +  #     --replace-fail "if arr:" "if (arr is not None) and (arr.size > 0):"
-> +  # '';
-> +
+> +    "dask_glm/tests/test_algos_families.py::test_methods[dask-95-6-70605-lbfgs]"
+> +    "dask_glm/tests/test_algos_families.py::test_methods[numpy-100-2-20009-lbfgs]"
+> +    "dask_glm/tests/test_algos_families.py::test_methods[numpy-250-12-90210-lbfgs]"
+> +    "dask_glm/tests/test_algos_families.py::test_methods[numpy-95-6-70605-lbfgs]"
+> +  ]
+> +  ++ lib.optionals (!cudaSupport) [
+> +    # cupy_backends.cuda.api.runtime.CUDARuntimeError: cudaErrorInsufficientDrive...
+> +    "dask_glm/tests/test_algos_families.py::test_basic_reg_descent[cupy-reg0-0.01-Logistic-1-1000-proximal_grad-kwargs1]"
 
 Done
