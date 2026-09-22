@@ -1,19 +1,27 @@
-From: "DavidPD" <DavidPD@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obsidian: Appears as "electron" After Launch
-Date: Thu, 17 Sep 2026 17:29:12 +0000
-Message-ID: <505078.c5718582721@nixpkgs.nixlore.dev>
-In-Reply-To: <505078@nixpkgs.nixlore.dev>
-References: <505078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] gz-sim: init Gazebo robotics simulator ecosystem
+Date: Tue, 22 Sep 2026 04:35:23 +0000
+Message-ID: <505237.rc4068476095@nixpkgs.nixlore.dev>
+In-Reply-To: <505237.patch.0d31df23a3d4@nixpkgs.nixlore.dev>
+References: <505237@nixpkgs.nixlore.dev> <505237.patch.0d31df23a3d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/505078#issuecomment-5718582721
-X-GitHub-Login: DavidPD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r4068476095
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@vacy](https://github.com/vacy) [@DavidPD](https://github.com/DavidPD) does [#561709](https://github.com/NixOS/nixpkgs/pull/561709) fix the issue?
+> diff --git a/pkgs/by-name/gz/gz-common/package.nix b/pkgs/by-name/gz/gz-common/package.nix
+> @@ -0,0 +1,122 @@
+> [...]
+> +    "UNIT_SignalHandler_TEST"
+> +  ];
+> +
+> +  doCheck = true;
+> +
+> +  preCheck = ''
+> +    # Some test cases use $HOME
+> +    export HOME=$(mktemp -d)
 
-Yup, it's working fine again after another update. Thank you guys for all the work keeping on top of this stuff!
-
-Edit: Oh, I _do_ also see the wayland icon when alt-tabbing even though it's the obsidian icon in my dock.
+Why not use `writableTmpDirAsHomeHook`?
