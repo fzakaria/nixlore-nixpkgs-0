@@ -1,10 +1,12 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-authentication-service: 1.24.0 -> 1.25.1
-Date: Tue, 22 Sep 2026 23:36:36 +0000
-Message-ID: <566037@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-authentication-service: 1.24.0 -> 1.25.1
+Date: Tue, 22 Sep 2026 23:36:37 +0000
+Message-ID: <566037.patch.04d964df09ca@nixpkgs.nixlore.dev>
+In-Reply-To: <566037@nixpkgs.nixlore.dev>
+References: <566037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566037/commits/04d964df09caf58310d4b1c57edfb37adcc92fe7
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,79 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/element-hq/matrix-authentication-service/compare/v1.24.0...v1.25.1
 
 Changelog: https://github.com/element-hq/matrix-authentication-service/releases/tag/v1.25.1
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566037
-base-commit: f992359594466a7a9ce965b81eb593c602b6f8eb
+ .../matrix-authentication-service/package.nix | 17 +++++++++----
+ .../remove-runtime.patch                      | 25 +++++++++++++++++++
+ 2 files changed, 37 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/ma/matrix-authentication-service/remove-runtime.patch
+
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/package.nix b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+index 1030f3947e8a..2db3feb73d02 100644
+--- a/pkgs/by-name/ma/matrix-authentication-service/package.nix
++++ b/pkgs/by-name/ma/matrix-authentication-service/package.nix
+@@ -23,22 +23,29 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-authentication-service";
+-  version = "1.24.0";
++  version = "1.25.1";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "matrix-authentication-service";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-LWGnfM7os9GT6fa/Vk1wAEp9m1L5rEL7tSPmgEKMNfQ=";
++    hash = "sha256-crgPUarH69AEbrRtBBHg4CeYXdSupxeEcjgh17bCdIk=";
+   };
+ 
+-  cargoHash = "sha256-jAJuRwhc+0IAikLyqctHuCQcS61iNj7iKWHJdRAqsAk=";
++  patches = [ ./remove-runtime.patch ];
++
++  cargoHash = "sha256-Y7IlfHRkn5a5+IOa0R1OA3sDVF+5NxiYsZnREWYNAyo=";
+ 
+   pnpmDeps = fetchPnpmDeps {
+-    inherit (finalAttrs) pname version src;
++    inherit (finalAttrs)
++      pname
++      version
++      src
++      patches
++      ;
+     inherit pnpm;
+     fetcherVersion = 4;
+-    hash = "sha256-DxEjMhYqZGbnobQ/F0WFXq7qaxSkWDcoZ0kmWJsdxEQ=";
++    hash = "sha256-nF0e88a4SJtZOZAc62sGp192GjM/gJJ7r5NbrCgJ1es=";
+   };
+ 
+   pnpmRoot = "frontend";
+diff --git a/pkgs/by-name/ma/matrix-authentication-service/remove-runtime.patch b/pkgs/by-name/ma/matrix-authentication-service/remove-runtime.patch
+new file mode 100644
+index 000000000000..5fec4d945b30
+--- /dev/null
++++ b/pkgs/by-name/ma/matrix-authentication-service/remove-runtime.patch
+@@ -0,0 +1,25 @@
++diff --git a/package.json b/package.json
++--- a/package.json
+++++ b/package.json
++@@ -5,8 +5 @@
++-  "devEngines": {
++-    "runtime": {
++-      "name": "node",
++-      "version": "24.15.0",
++-      "onFail": "download"
++-    }
++-  },
++   "devDependencies": {
++diff --git a/pnpm-lock.yaml b/pnpm-lock.yaml
++--- a/pnpm-lock.yaml
+++++ b/pnpm-lock.yaml
++@@ -14,9 +14,6 @@ importers:
++       '@localazy/cli':
++         specifier: ^2.0.11
++         version: 2.0.11
++-      node:
++-        specifier: runtime:24.15.0
++-        version: runtime:24.15.0
++       semver:
++         specifier: ^7.8.5
++         version: 7.8.5
