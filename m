@@ -1,30 +1,27 @@
 From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] gz-sim: init Gazebo robotics simulator ecosystem
-Date: Tue, 22 Sep 2026 11:08:08 +0000
-Message-ID: <505237.rc4070936251@nixpkgs.nixlore.dev>
-In-Reply-To: <505237.patch.aa145dfd74e9@nixpkgs.nixlore.dev>
-References: <505237@nixpkgs.nixlore.dev> <505237.patch.aa145dfd74e9@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2026 11:09:20 +0000
+Message-ID: <505237.rc4070944762@nixpkgs.nixlore.dev>
+In-Reply-To: <505237.patch.170eac969cb9@nixpkgs.nixlore.dev>
+References: <505237@nixpkgs.nixlore.dev> <505237.patch.170eac969cb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r4070936251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/505237#discussion_r4070944762
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gz/gz-physics/package.nix b/pkgs/by-name/gz/gz-physics/package.nix
-> @@ -0,0 +1,130 @@
+> diff --git a/pkgs/by-name/gz/gz-sim/package.nix b/pkgs/by-name/gz/gz-sim/package.nix
+> @@ -0,0 +1,275 @@
 > [...]
-> +    updateScript = nix-update-script {
-> +      extraArgs = [ "--version-regex=${versionPrefix}_([\\d\\.]+)" ];
-> +    };
-> +  };
-> +
-> +  meta = {
-> +    description = "Abstract physics interface designed for robot simulation";
-> +    homepage = "https://github.com/gazebosim/gz-physics";
+> +  # --set-default allows user overrides (e.g., nixGL for hardware GL/Vulkan).
+> +  #
+> +  # Joined into a single string as a workaround for wrap-qt6-apps-hook: its
+> +  # setup-hook does `qtWrapperArgs=(${qtWrapperArgs-})`, which under
+> +  # __structuredAttrs=true sees qtWrapperArgs as a bash array and truncates
+> +  # it to element 0.  Pre-joining into one whitespace-separated string makes
+> +  # the re-split reproduce the full token list.  Safe because no arg value
+> +  # contains whitespace.
 
-```suggestion
-    downloadPage = "https://github.com/gazebosim/gz-physics";
-    homepage = "https://gazebosim.org/home";
-```
+Seems like a comment from a AI. not needed in this extense.
