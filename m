@@ -1,54 +1,92 @@
-From: "Daholli" <Daholli@users.noreply.github.com>
+From: "Christoph Hollizeck" <christoph.hollizeck@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyfa: 2.68.0 -> 2.69.0
-Date: Tue, 22 Sep 2026 19:31:12 +0000
-Message-ID: <565982@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyfa: 2.68.0 -> 2.69.0
+Date: Tue, 22 Sep 2026 19:31:13 +0000
+Message-ID: <565982.patch.ac79975ecfb5@nixpkgs.nixlore.dev>
+In-Reply-To: <565982@nixpkgs.nixlore.dev>
+References: <565982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565982
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565982/commits/ac79975ecfb56f80d3bf99436ea423466e4cd579
 X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to the new pyfa version https://github.com/pyfa-org/Pyfa/releases/tag/v2.69.0
-
-include packaging as new dependecy.
-add patch, so we can still build while we wait for nixpkgs to get wxPython 4.3.1 this will disable theme switching in pyfa
-
-Resolves pyfas part of https://github.com/NixOS/nixpkgs/issues/541099.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565982
-base-commit: 4c90c0de0690e2454c4b3190e349969ecfa63226
+ .../pyfa/dark-theme-wxpython-4.2-compat.patch | 19 +++++++++++++++++++
+ pkgs/by-name/py/pyfa/package.nix              | 11 +++++++----
+ 2 files changed, 26 insertions(+), 4 deletions(-)
+ create mode 100644 pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch
+
+diff --git a/pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch b/pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch
+new file mode 100644
+index 000000000000..1827b8cebc22
+--- /dev/null
++++ b/pkgs/by-name/py/pyfa/dark-theme-wxpython-4.2-compat.patch
+@@ -0,0 +1,19 @@
++--- a/gui/utils/dark.py
+++++ b/gui/utils/dark.py
++@@ -45,12 +45,12 @@
++         return False
++ 
++     theme = ThemeSettings.getInstance().get('theme')
++-    appearance = {
++-        ThemeSettings.SYSTEM: wx.App.Appearance.System,
++-        ThemeSettings.DARK: wx.App.Appearance.Dark,
++-    }.get(theme, wx.App.Appearance.Light)
++ 
++     try:
+++        appearance = {
+++            ThemeSettings.SYSTEM: wx.App.Appearance.System,
+++            ThemeSettings.DARK: wx.App.Appearance.Dark,
+++        }.get(theme, wx.App.Appearance.Light)
++         if 'wxMSW' in wx.PlatformInfo and theme != ThemeSettings.BRIGHT:
++             flags = wx.App.DarkMode_Always if theme == ThemeSettings.DARK else wx.App.DarkMode_Auto
++             if not app.MSWEnableDarkMode(flags):
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+index 3a75269e3d9d..ecf1c552f170 100644
+--- a/pkgs/by-name/py/pyfa/package.nix
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -11,7 +11,7 @@
+   copyDesktopItems,
+ }:
+ let
+-  version = "2.68.0";
++  version = "2.69.0";
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit version;
+@@ -22,9 +22,11 @@ python3Packages.buildPythonApplication rec {
+     owner = "pyfa-org";
+     repo = "Pyfa";
+     tag = "v${version}";
+-    hash = "sha256-obx4YG75XxpdlaFlmFmkXdkazHERhm5boOzSx7zDRQs=";
++    hash = "sha256-sLZ5907hsiYerYDKOWrBfnoNueqg7lbff0e1Eh4ia0g=";
+   };
+ 
++  patches = [ ./dark-theme-wxpython-4.2-compat.patch ];
++
+   desktopItems = [
+     (makeDesktopItem {
+       name = "pyfa";
+@@ -43,9 +45,10 @@ python3Packages.buildPythonApplication rec {
+     matplotlib
+     python-dateutil
+     requests
+-    sqlalchemy_1_4
++    sqlalchemy
+     cryptography
+     markdown2
++    packaging
+     beautifulsoup4
+     pyaml
+     roman
+@@ -72,7 +75,7 @@ python3Packages.buildPythonApplication rec {
+   #
+   # upstream does not include setup.py
+   #
+-  patchPhase = ''
++  postPatch = ''
+     cat > setup.py <<EOF
+       from setuptools import setup
+       setup(
