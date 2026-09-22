@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] materia-theme: reinit without gtk-engine-murrine
-Date: Mon, 21 Sep 2026 18:28:41 +0000
-Message-ID: <556957.c5765486632@nixpkgs.nixlore.dev>
-In-Reply-To: <556957@nixpkgs.nixlore.dev>
-References: <556957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ejsonkms: 0.3.3 -> 0.3.4
+Date: Tue, 22 Sep 2026 06:24:54 +0000
+Message-ID: <556612.merged.1790058294@nixpkgs.nixlore.dev>
+In-Reply-To: <556612@nixpkgs.nixlore.dev>
+References: <556612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556957#issuecomment-5765486632
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556612
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits need to be squashed
+Merged into master as 7ac3537e225d0f8195434e28f829eb441d2a51d9.
