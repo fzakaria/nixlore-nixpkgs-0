@@ -1,57 +1,58 @@
 From: "nixpkgs-security-tracker" <nixpkgs-security-tracker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Cri-o: cri-o checkpoint restore bypasses destination security context
-Date: Tue, 22 Sep 2026 06:28:53 +0000
-Message-ID: <565745@nixpkgs.nixlore.dev>
+Subject: Fetchmail: fetchmail: stack-based buffer overflow in ntlm authentication (fetchmail-sa-2026-01)
+Date: Tue, 22 Sep 2026 06:29:02 +0000
+Message-ID: <565746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565746
 X-GitHub-Login: nixpkgs-security-tracker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2709)
+[Nixpkgs security tracker issue](https://tracker.security.nixos.org/issues/NIXPKGS-2026-2710)
 
-## [CVE-2026-92574](https://nvd.nist.gov/vuln/detail/CVE-2026-92574)
+## [CVE-2026-94184](https://nvd.nist.gov/vuln/detail/CVE-2026-94184)
 
-**8.8 HIGH** | CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H
+**8.1 HIGH** | CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H
 - CVSS version (CVSS): 3.1
 - Attack Vector (AV): Network (N)
-- Attack Complexity (AC): Low (L)
-- Privileges Required (PR): Low (L)
+- Attack Complexity (AC): High (H)
+- Privileges Required (PR): None (N)
 - User Interaction (UI): None (N)
 - Scope (S): Unchanged (U)
 - Confidentiality (C): High (H)
 - Integrity (I): High (H)
 - Availability (A): High (H)
 - Modified Attack Vector (MAV): Network (N)
-- Modified Attack Complexity (MAC): Low (L)
-- Modified Privileges Required (MPR): Low (L)
+- Modified Attack Complexity (MAC): High (H)
+- Modified Privileges Required (MPR): None (N)
 - Modified User Interaction (MUI): None (N)
 - Modified Confidentiality (MC): High (H)
 - Modified Scope (MS): Unchanged (U)
 - Modified Integrity (MI): High (H)
 - Modified Availability (MA): High (H)
 
-**Cri-o: cri-o checkpoint restore bypasses destination security context**
-A vulnerability in CRI-O checkpoint restore allows a user who can create a pod from a malicious checkpointed container to bypass the destination Kubernetes security context. The restored process may retain credentials, Linux capabilities, no_new_privs, and seccomp state from the checkpoint instead of enforcing the destination configuration. This can allow execution with elevated privileges across the container security boundary.
-Affected upstream supported versions are CRI-O 1.34 and later. Downstream Red Hat products are affected from OCP 4.17 onward. Fixes have been applied to supported branches but are not yet released.
-Exploitation requires permission to create a pod from a malicious checkpoint image and checkpoint restore functionality to be available.
+**Fetchmail: fetchmail: stack-based buffer overflow in ntlm authentication (fetchmail-sa-2026-01)**
+A stack-based buffer overflow flaw was found in fetchmail when built with NTLM support. A malicious or compromised mail server advertising NTLM authentication can send a crafted Type 2 challenge that causes fetchmail to write past a fixed stack buffer while building the NTLM authenticate response. This may lead to remote code execution depending on stack-frame layout, or to authentication failure or process termination under memory hardening.
+
+Affects v5.0.8 through v6.6.6.
 
 ### References
 
-- https://access.redhat.com/security/cve/CVE-2026-92574 (`vdb-entry`, `x_refsource_REDHAT`)
-- [RHBZ#2535436](https://bugzilla.redhat.com/show_bug.cgi?id=2535436) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://access.redhat.com/security/cve/CVE-2026-94184 (`vdb-entry`, `x_refsource_REDHAT`)
+- [RHBZ#2537395](https://bugzilla.redhat.com/show_bug.cgi?id=2537395) (`issue-tracking`, `x_refsource_REDHAT`)
+- https://gitlab.com/fetchmail/fetchmail/-/commit/cb5be5c38471eec19e519ace0bc569176317ea92
+- https://www.fetchmail.info/fetchmail-SA-2026-01.txt
+- https://www.openwall.com/lists/oss-security/2026/06/27/8
 
 ### Affected packages
 
-- `cri-o` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cri-o+in%3Atitle+-%3E+in%3Atitle))
-- `cri-o-unwrapped` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+cri-o-unwrapped+in%3Atitle+-%3E+in%3Atitle))
-Affected package maintainers: cc @vdemeester, @saschagrunert
+- `fetchmail` ([pull requests](https://github.com/NixOS/nixpkgs/pulls?q=sort%3Aupdated-desc+is%3Apr+fetchmail+in%3Atitle+-%3E+in%3Atitle))
 
 ### Additional comment
 ```
-Fix in 1.36.0 (and maybe 1.37.1?)
+Needs port to stable
 ```
 # Next steps
 
@@ -59,4 +60,4 @@ Fix in 1.36.0 (and maybe 1.37.1?)
 - Backports are usually needed: [Backporting security fixes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-backport-pull-requests)
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/565745
+GitHub: https://github.com/NixOS/nixpkgs/issues/565746
