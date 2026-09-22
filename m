@@ -1,45 +1,53 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "rhousand" <rhousand@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: Fix compilation and module test
-Date: Tue, 22 Sep 2026 18:38:00 +0000
-Message-ID: <565943.c5781928387@nixpkgs.nixlore.dev>
-In-Reply-To: <565943@nixpkgs.nixlore.dev>
-References: <565943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gagit: init at 4
+Date: Tue, 22 Sep 2026 18:41:01 +0000
+Message-ID: <565810.r5282169611@nixpkgs.nixlore.dev>
+In-Reply-To: <565810@nixpkgs.nixlore.dev>
+References: <565810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565943#issuecomment-5781928387
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565810#pullrequestreview-5282169611
+X-GitHub-Login: rhousand
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
+
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-Command: `nixpkgs-review pr 565943`
-Commit: [`898595d709a7109de20d38fcd85c0b0bfeaf5cdf`](https://github.com/NixOS/nixpkgs/commit/898595d709a7109de20d38fcd85c0b0bfeaf5cdf) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/898595d709a7109de20d38fcd85c0b0bfeaf5cdf..pull/565943/head))
-Merge: [`3cca2c36c62cc929856ceaa0fed3438a9541f51a`](https://github.com/NixOS/nixpkgs/commit/3cca2c36c62cc929856ceaa0fed3438a9541f51a)
+Command: `nixpkgs-review pr 565810`
+Commit: [`5233168301422e64777638ad790bcc2483e0ae90`](https://github.com/NixOS/nixpkgs/commit/5233168301422e64777638ad790bcc2483e0ae90) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5233168301422e64777638ad790bcc2483e0ae90..pull/565810/head))
+Merge: [`b4a7257f4629b8ac7f8fbb1359995ed58c915f1c`](https://github.com/NixOS/nixpkgs/commit/b4a7257f4629b8ac7f8fbb1359995ed58c915f1c)
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35763251379/attempts/1
+Logs: https://github.com/rhousand/nixpkgs-review-gha/actions/runs/35756334218/attempts/1
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 1 package built:
 
-- weblate
+- gagit
 
 ---
 ### `aarch64-linux`
 
   :white_check_mark: 1 package built:
 
-- weblate
+- gagit
 
 ---
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+### `aarch64-darwin` (sandbox = true)
+
+  :white_check_mark: 1 package built:
+
+- gagit
 
 ---
-### `aarch64-darwin`
-:white_check_mark: *No rebuilds*
+
+Built on x86_64-linux, aarch64-linux, and aarch64-darwin with a real sandbox.
+Everything looks good to me.
+
+Reviewed-by: rhousand <rhousand@users.noreply.github.com>
