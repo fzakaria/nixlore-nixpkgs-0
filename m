@@ -1,19 +1,24 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromium-hsts-preload-list: 155.0.8053.3 -> 156.0.8068.1
-Date: Tue, 22 Sep 2026 08:48:45 +0000
-Message-ID: <565647.r5275920528@nixpkgs.nixlore.dev>
-In-Reply-To: <565647@nixpkgs.nixlore.dev>
-References: <565647@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] memcached: 1.6.42 -> 1.6.45
+Date: Tue, 22 Sep 2026 08:48:49 +0000
+Message-ID: <565784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565647#pullrequestreview-5275920528
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565784
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `staging-26.05`, triggered by a label in #538111.
 
-Approved automatically on behalf of @schembriaiden (81376423) following the successful run of `nixpkgs-review` ([Logs](https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/35700610575/attempts/1))
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
 
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565784
+base-commit: 1a0c0fe8ff37b1673b8666d6a9d89663dc71420c
