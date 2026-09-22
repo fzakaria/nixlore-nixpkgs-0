@@ -1,15 +1,15 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyan-skillfish-governor-smu: 0.4.12 -> 0.4.13
-Date: Tue, 22 Sep 2026 16:27:56 +0000
-Message-ID: <565674.c5780134058@nixpkgs.nixlore.dev>
-In-Reply-To: <565674@nixpkgs.nixlore.dev>
-References: <565674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] ghgrab: 2.0.2 -> 2.1.0
+Date: Tue, 22 Sep 2026 16:29:59 +0000
+Message-ID: <565700.merged.1790094599@nixpkgs.nixlore.dev>
+In-Reply-To: <565700@nixpkgs.nixlore.dev>
+References: <565700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565674#issuecomment-5780134058
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565700
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as bdfd7f769713a8ef5104fbec706d8337d4deea25.
