@@ -1,44 +1,27 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "KangaZero" <KangaZero@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zenroom: 5.37.2 -> 5.38.1
-Date: Tue, 22 Sep 2026 02:28:55 +0000
-Message-ID: <565679.c5770361546@nixpkgs.nixlore.dev>
-In-Reply-To: <565679@nixpkgs.nixlore.dev>
-References: <565679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.undo-glow-nvim: init at v1.13.0
+Date: Tue, 22 Sep 2026 02:29:18 +0000
+Message-ID: <565595.rc4068000639@nixpkgs.nixlore.dev>
+In-Reply-To: <565595.rc4064940341@nixpkgs.nixlore.dev>
+References: <565595@nixpkgs.nixlore.dev> <565595.rc4064940341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565679#issuecomment-5770361546
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565595#discussion_r4068000639
+X-GitHub-Login: KangaZero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -18656,6 +18656,20 @@ final: prev: {
+> [...]
+> +    src = fetchFromGitHub {
+> +      owner = "y3owk1n";
+> +      repo = "undo-glow.nvim";
+> +      tag = "v1.13.0";
+> +      hash = "sha256-TpZlObtK+tasaGEDuQBcs7QdHzcM7LAnKD2oficFEF0=";
+> +    };
+> +    meta.homepage = "https://github.com/y3owk1n/undo-glow.nvim";
+> +    meta.license = lib.meta.getLicenseFromSpdxId "Apache-2.0";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`5f60c00`](https://github.com/Defelo/nixpkgs-review-gha/commit/5f60c005cbf4fa124091567bfe7aa21cedc453a6))
-
-Command: `nixpkgs-review pr 565679`
-Commit: [`7b7aa7524295803f176110eb7a925f51aa4f23ec`](https://github.com/NixOS/nixpkgs/commit/7b7aa7524295803f176110eb7a925f51aa4f23ec) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7b7aa7524295803f176110eb7a925f51aa4f23ec..pull/565679/head))
-Merge: [`986e297af72cf246b64ecfa20f2d41f8b13449e3`](https://github.com/NixOS/nixpkgs/commit/986e297af72cf246b64ecfa20f2d41f8b13449e3)
-
-Logs: https://github.com/phanirithvij/nixpkgs-review-gha/actions/runs/35678987490/attempts/1
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zenroom
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zenroom
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :white_check_mark: 1 package built:
-
-- zenroom
+My bad. I took it from my NVF config and forgot to replace the license attrs. Fix applied
