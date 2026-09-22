@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libreoffice
-Date: Tue, 22 Sep 2026 11:30:12 +0000
-Message-ID: <564963.c5775645755@nixpkgs.nixlore.dev>
-In-Reply-To: <564963@nixpkgs.nixlore.dev>
-References: <564963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Unbound: 1.26.0 -> 1.26.1
+Date: Tue, 22 Sep 2026 14:26:09 +0000
+Message-ID: <564725.merged.1790087169@nixpkgs.nixlore.dev>
+In-Reply-To: <564725@nixpkgs.nixlore.dev>
+References: <564725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/564963#issuecomment-5775645755
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564725
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope that #562239 fixes that
+Merged into staging as e951f968cfafc46effc9a914c64c831fc1d43df5.
