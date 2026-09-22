@@ -1,39 +1,46 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.matplotlib: 3.11.1 -> 3.11.2
-Date: Tue, 22 Sep 2026 09:59:35 +0000
-Message-ID: <565799.patch.a9162e9e0bc0@nixpkgs.nixlore.dev>
-In-Reply-To: <565799@nixpkgs.nixlore.dev>
-References: <565799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-llvm: 7.1.0 -> 7.1.1
+Date: Tue, 22 Sep 2026 10:02:54 +0000
+Message-ID: <565783.c5774597131@nixpkgs.nixlore.dev>
+In-Reply-To: <565783@nixpkgs.nixlore.dev>
+References: <565783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565799/commits/a9162e9e0bc09515c14db0741c18fc1f424edc55
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565783#issuecomment-5774597131
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/matplotlib/matplotlib/releases/tag/v3.11.2
----
- pkgs/development/python-modules/matplotlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index ca9677848d91..c9076c972d19 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -69,13 +69,13 @@ let
- in
- 
- buildPythonPackage (finalAttrs: {
--  version = "3.11.1";
-+  version = "3.11.2";
-   pname = "matplotlib";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit (finalAttrs) pname version;
--    hash = "sha256-aWR9tXRpQceT1uRFpM00kyP/uH2cyVjCrYSmWbSDLTA=";
-+    hash = "sha256-zsWWMWZA8rOUuPDaoOphqOroLQF7YgufICvvuXKlnqQ=";
-   };
- 
-   env.XDG_RUNTIME_DIR = "/tmp";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565783 --additional-package pkgsRocm.intel-llvm.tests.onedpl --additional-package pkgsCuda.intel-llvm.tests.sycl-compile-native_cpu --additional-package intel-llvm.tests.sycl-compile-spir64 --additional-package intel-llvm --additional-package pkgsRocm.intel-llvm --additional-package pkgsCuda.intel-llvm.tests.sycl-compile-spir64 --additional-package intel-llvm.tests.sycl-compile-native_cpu --additional-package pkgsRocm.intel-llvm.tests.sycl-compile-native_cpu --additional-package pkgsRocm.intel-llvm.tests.sycl-compile-spir64 --additional-package pkgsCuda.intel-llvm.tests.onedpl --additional-package pkgsCuda.intel-llvm --additional-package intel-llvm.tests.onedpl --additional-package pkgsCuda.intel-llvm.tests.sycl-compile-nvptx64-nvidia-cuda --additional-package pkgsRocm.intel-llvm.tests.sycl-compile-amdgcn-amd-amdhsa`
+Commit: `c01fafd5bd387e6998c78a9616b6dd5f3d735f3d`
+
+---
+### `x86_64-linux`
+
+  ✅ 10 tests built:
+
+- intel-llvm.tests.sycl-compile-spir64
+- intel-llvm.tests.sycl-compile-native_cpu
+- pkgsCuda.intel-llvm.tests.onedpl
+- pkgsCuda.intel-llvm.tests.sycl-compile-nvptx64-nvidia-cuda
+- pkgsCuda.intel-llvm.tests.sycl-compile-native_cpu
+- pkgsCuda.intel-llvm.tests.sycl-compile-spir64
+- pkgsRocm.intel-llvm.tests.sycl-compile-amdgcn-amd-amdhsa
+- pkgsRocm.intel-llvm.tests.sycl-compile-spir64
+- pkgsRocm.intel-llvm.tests.sycl-compile-native_cpu
+- pkgsRocm.intel-llvm.tests.onedpl
+
+  ✅ 7 packages built:
+
+- intel-llvm
+- generic-sycl-components
+- intelLlvmStdenv
+- oneMath
+- onedpl (intel-llvm.tests.onedpl)
+- pkgsCuda.intel-llvm
+- pkgsRocm.intel-llvm
