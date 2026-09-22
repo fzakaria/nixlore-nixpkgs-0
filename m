@@ -1,15 +1,24 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2026-09-21
-Date: Tue, 22 Sep 2026 21:16:59 +0000
-Message-ID: <565937.merged.1790111819@nixpkgs.nixlore.dev>
-In-Reply-To: <565937@nixpkgs.nixlore.dev>
-References: <565937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-09-21
+Date: Tue, 22 Sep 2026 21:17:39 +0000
+Message-ID: <566008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565937
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566008
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2ae71eb812764852cf4673168f45fdcb0cb62cc.
+Bot-based backport to `release-26.05`, triggered by a label in #565937.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566008
+base-commit: c8065c22330d926a22a8eabf3a3850b05fb7a30c
