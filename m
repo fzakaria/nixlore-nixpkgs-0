@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-enter: fix homepage link
-Date: Tue, 22 Sep 2026 13:24:43 +0000
-Message-ID: <565830.r5278689407@nixpkgs.nixlore.dev>
-In-Reply-To: <565830@nixpkgs.nixlore.dev>
-References: <565830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: remove optional fields from giomf
+Date: Tue, 22 Sep 2026 13:25:23 +0000
+Message-ID: <565800.r5278697764@nixpkgs.nixlore.dev>
+In-Reply-To: <565800@nixpkgs.nixlore.dev>
+References: <565800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565830#pullrequestreview-5278689407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565800#pullrequestreview-5278697764
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
