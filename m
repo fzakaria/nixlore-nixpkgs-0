@@ -1,34 +1,36 @@
-From: "Perchun Pak" <git@perchun.it>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] t3code: fix png icon location
-Date: Tue, 22 Sep 2026 17:30:53 +0000
-Message-ID: <565942.patch.712fda6f0cf9@nixpkgs.nixlore.dev>
-In-Reply-To: <565942@nixpkgs.nixlore.dev>
-References: <565942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-mail: 5.3.8 -> 5.3.9
+Date: Tue, 22 Sep 2026 17:30:55 +0000
+Message-ID: <565922.c5781013845@nixpkgs.nixlore.dev>
+In-Reply-To: <565922@nixpkgs.nixlore.dev>
+References: <565922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565942/commits/712fda6f0cf9117ccbf685c2bce7a22ccc2bb66a
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565922#issuecomment-5781013845
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/t3/t3code/unwrapped.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/t3/t3code/unwrapped.nix b/pkgs/by-name/t3/t3code/unwrapped.nix
-index cc16e960801f..3625ca8b46cb 100644
---- a/pkgs/by-name/t3/t3code/unwrapped.nix
-+++ b/pkgs/by-name/t3/t3code/unwrapped.nix
-@@ -182,9 +182,9 @@ stdenv.mkDerivation (
-     ''
-     + ''
-       mkdir --parents \
--        "$out"/share/icons/hicolor/scalable/apps
-+        "$out"/share/icons/hicolor/{1024x1024,scalable}/apps
-       install --mode=444 ${desktopIcon} \
--        "$out"/share/icons/t3code.png
-+        "$out"/share/icons/hicolor/1024x1024/apps/t3code.png
-       install --mode=444 assets/prod/logo.svg \
-         "$out"/share/icons/hicolor/scalable/apps/t3code.svg
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d38b08f`](https://github.com/Defelo/nixpkgs-review-gha/commit/d38b08f110875ab5d71a2c3f9f316e7c28d16c40))
+
+Command: `nixpkgs-review pr 565922`
+Commit: [`efb96ca76bb679dcb3b3b362c6d5cd4b9f5d8d62`](https://github.com/NixOS/nixpkgs/commit/efb96ca76bb679dcb3b3b362c6d5cd4b9f5d8d62) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/efb96ca76bb679dcb3b3b362c6d5cd4b9f5d8d62..pull/565922/head))
+Merge: [`cb2b3df21a9b9ac9f7d320d0ceaa298461163632`](https://github.com/NixOS/nixpkgs/commit/cb2b3df21a9b9ac9f7d320d0ceaa298461163632)
+
+Triggered by @BatteredBunny (52951851)
+Logs: https://github.com/BatteredBunny/nixpkgs-review-gha/actions/runs/35760521462/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- electron-mail
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- electron-mail
