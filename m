@@ -1,53 +1,59 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.orbax-checkpoint: 0.12.3 -> 0.12.5
-Date: Tue, 22 Sep 2026 08:38:21 +0000
-Message-ID: <565779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.orbax-checkpoint: 0.12.3 -> 0.12.5
+Date: Tue, 22 Sep 2026 08:38:22 +0000
+Message-ID: <565779.patch.2b5df9eee692@nixpkgs.nixlore.dev>
+In-Reply-To: <565779@nixpkgs.nixlore.dev>
+References: <565779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565779/commits/2b5df9eee69286f5356cb66e7e5cbecb59aba7d7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
 Diff: https://github.com/google/orbax/compare/v0.12.3...v0.12.5
+
 Changelog: https://github.com/google/orbax/blob/v0.12.5/checkpoint/CHANGELOG.md
-
-cc @fabaff
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565779
-base-commit: cbf07bb1512093d4ebcabad0125e8261fdc65cd3
+ .../development/python-modules/orbax-checkpoint/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+index 273d79ada312..634ac53be3fa 100644
+--- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
++++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
+@@ -27,6 +27,7 @@
+   # tests
+   aiosqlite,
+   chex,
++  cloudpickle,
+   fastapi,
+   google-cloud-logging,
+   greenlet,
+@@ -42,7 +43,7 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "orbax-checkpoint";
+-  version = "0.12.3";
++  version = "0.12.5";
+   pyproject = true;
+   __structuredAttrs = true;
+ 
+@@ -50,7 +51,7 @@ buildPythonPackage (finalAttrs: {
+     owner = "google";
+     repo = "orbax";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-uyObu0UdXRN5KgJhTTdkL2vJEjF9Lh0oOjMZENH4zck=";
++    hash = "sha256-Lw1GXim5N1DjRfcZQ1lnUTaQ98RdaftMyqCPuSIBd8E=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/checkpoint";
+@@ -80,6 +81,7 @@ buildPythonPackage (finalAttrs: {
+   nativeCheckInputs = [
+     aiosqlite
+     chex
++    cloudpickle
+     fastapi
+     google-cloud-logging
+     greenlet
