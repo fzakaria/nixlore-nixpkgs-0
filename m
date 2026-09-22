@@ -1,48 +1,47 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unciv: update to 4.22.11 and add Darwin app bundle support
-Date: Sun, 13 Sep 2026 20:29:56 +0000
-Message-ID: <521745.c5655919900@nixpkgs.nixlore.dev>
-In-Reply-To: <521745@nixpkgs.nixlore.dev>
-References: <521745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libaom: 3.12.1 -> 3.15.0
+Date: Tue, 22 Sep 2026 14:22:37 +0000
+Message-ID: <521697.c5778237821@nixpkgs.nixlore.dev>
+In-Reply-To: <521697@nixpkgs.nixlore.dev>
+References: <521697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521745#issuecomment-5655919900
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/521697#issuecomment-5778237821
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Unfortunately libheif still breaks for me (this PR picked atop nixpkgs master):
+```
+Call Stack (most recent call first):
+  cmake/modules/FindOpenH264.cmake:19 (libfind_process)
+  CMakeLists.txt:213 (find_package)
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`07e0eb6`](https://github.com/Defelo/nixpkgs-review-gha/commit/07e0eb6c90413a67075ba425b609066fb7c5cc55))
 
-Command: `nixpkgs-review pr 521745`
-Commit: [`5a66fdeb0ebb3eeeb129c4253ee970e38f03e363`](https://github.com/NixOS/nixpkgs/commit/5a66fdeb0ebb3eeeb129c4253ee970e38f03e363) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/5a66fdeb0ebb3eeeb129c4253ee970e38f03e363..pull/521745/head))
-Merge: [`cd57975d4cf9e166b432f10b89c5a87424f370d9`](https://github.com/NixOS/nixpkgs/commit/cd57975d4cf9e166b432f10b89c5a87424f370d9)
+-- Could NOT find OpenH264 (missing: OpenH264_INCLUDE_DIR OpenH264_LIBRARIES) 
+CMake Error at /nix/store/9srk1dvhmcrlvp8hwxkcm69zbx8hd3gk-libaom-3.15.0-dev/lib/cmake/AOM/AOMTargets.cmake:9>
+  The imported target "AOM::aom_static" references the file
 
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/34780495535/attempts/1
+     "/nix/store/i9iq10a056vxbipljs4phgdsx7g561d3-libaom-3.15.0/lib/libaom.a"
 
----
-### `x86_64-linux`
+  but this file does not exist.  Possible reasons include:
 
-  :white_check_mark: 1 package built:
+  * The file was deleted, renamed, or moved to another location.
 
-- unciv
+  * An install or uninstall procedure did not complete successfully.
 
----
-### `aarch64-linux`
+  * The installation package was faulty and contained
 
-  :white_check_mark: 1 package built:
+     "/nix/store/9srk1dvhmcrlvp8hwxkcm69zbx8hd3gk-libaom-3.15.0-dev/lib/cmake/AOM/AOMTargets.cmake"
 
-- unciv
+  but not all the files it references.
 
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
+Call Stack (most recent call first):
+  /nix/store/9srk1dvhmcrlvp8hwxkcm69zbx8hd3gk-libaom-3.15.0-dev/lib/cmake/AOM/AOMConfig.cmake:33 (include)
+  cmake/modules/FindAOM.cmake:1 (find_package)
+  CMakeLists.txt:239 (find_package)
 
----
-### `aarch64-darwin` (sandbox = false)
 
-  :white_check_mark: 1 package built:
-
-- unciv
+-- Configuring incomplete, errors occurred!
+```
