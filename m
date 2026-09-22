@@ -1,15 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] daktari: 0.0.354 -> 0.0.355
-Date: Tue, 22 Sep 2026 21:26:05 +0000
-Message-ID: <565903.merged.1790112365@nixpkgs.nixlore.dev>
-In-Reply-To: <565903@nixpkgs.nixlore.dev>
-References: <565903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-26.05] linux_xanmod, linux_xanmod_latest: 2026-09-21
+Date: Tue, 22 Sep 2026 21:29:01 +0000
+Message-ID: <566008.merged.1790112541@nixpkgs.nixlore.dev>
+In-Reply-To: <566008@nixpkgs.nixlore.dev>
+References: <566008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565903
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566008
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c9db1a5400a7b832cfc898abe27000ad129b9be.
+Merged into release-26.05 as 2cf3bfa65fa1b036ddba28aa0d1708e967dd505b.
