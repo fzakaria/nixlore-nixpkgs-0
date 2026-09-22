@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages_13_3.cccl: don't patch 13.3+
-Date: Tue, 22 Sep 2026 17:32:00 +0000
-Message-ID: <565934.merged.1790098320@nixpkgs.nixlore.dev>
-In-Reply-To: <565934@nixpkgs.nixlore.dev>
-References: <565934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.caldav: 3.3.0 -> 3.3.1
+Date: Tue, 22 Sep 2026 17:32:17 +0000
+Message-ID: <565926.merged.1790098337@nixpkgs.nixlore.dev>
+In-Reply-To: <565926@nixpkgs.nixlore.dev>
+References: <565926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565934
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565926
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 067cb4d3326a041de36dbf7178f0d86d90381e64.
+Merged into master as 17a58500f4a369f9eb9798d16d903e3156a21da3.
