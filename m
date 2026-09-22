@@ -1,17 +1,15 @@
-From: "moonpiedumplings" <moonpiedumplings@users.noreply.github.com>
+From: "TheWanderingCrow" <TheWanderingCrow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarto: Patch to ensure compatibility with pandoc <3.8
-Date: Mon, 21 Sep 2026 23:24:30 +0000
-Message-ID: <557907.c5768913693@nixpkgs.nixlore.dev>
-In-Reply-To: <557907@nixpkgs.nixlore.dev>
-References: <557907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mudlet: 4.22.0 -> 5.1.0
+Date: Tue, 22 Sep 2026 13:44:18 +0000
+Message-ID: <557802.c5777641042@nixpkgs.nixlore.dev>
+In-Reply-To: <557802@nixpkgs.nixlore.dev>
+References: <557802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557907#issuecomment-5768913693
-X-GitHub-Login: moonpiedumplings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557802#issuecomment-5777641042
+X-GitHub-Login: TheWanderingCrow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, @SuperSandro2000 @kashw2 @MrTarantoga 
-
-I have implemented the suggested changes, is the PR ready to merge now?
+Just tested on x86_64 and it is working as expected for me
