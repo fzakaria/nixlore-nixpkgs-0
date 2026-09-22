@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cups: patch CVE-2026-87875 and CVE-2026-87876
-Date: Tue, 22 Sep 2026 08:33:07 +0000
-Message-ID: <563047.c5773496148@nixpkgs.nixlore.dev>
-In-Reply-To: <563047@nixpkgs.nixlore.dev>
-References: <563047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/jellyfin: fix qsv device path written to encoding.xml
+Date: Tue, 22 Sep 2026 08:36:47 +0000
+Message-ID: <562643.c5773546140@nixpkgs.nixlore.dev>
+In-Reply-To: <562643@nixpkgs.nixlore.dev>
+References: <562643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563047#issuecomment-5773496148
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562643#issuecomment-5773546140
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #565778
+Should this be backported? (If so, that's actually a reason to not involve the release notes.)
