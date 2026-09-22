@@ -1,26 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Xesxen" <wouter@xesxen.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] Unbound: 1.26.0 -> 1.26.1
-Date: Tue, 22 Sep 2026 14:26:52 +0000
-Message-ID: <565869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unbound: 1.26.0 -> 1.26.1
+Date: Tue, 22 Sep 2026 14:26:53 +0000
+Message-ID: <565869.patch.8ec0ae1d4006@nixpkgs.nixlore.dev>
+In-Reply-To: <565869@nixpkgs.nixlore.dev>
+References: <565869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565869/commits/8ec0ae1d40066d21d3023e967bff4c7ae87f6ea1
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #564154
-
-Bot-based backport to `staging-26.05`, triggered by a label in #564725.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 102ab2b7932aa494ccacd0e7be28741641f8486d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565869
-base-commit: 1a0c0fe8ff37b1673b8666d6a9d89663dc71420c
+ pkgs/by-name/un/unbound/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
+index 2dba1d12c66d..a2fecbd1921d 100644
+--- a/pkgs/by-name/un/unbound/package.nix
++++ b/pkgs/by-name/un/unbound/package.nix
+@@ -63,13 +63,13 @@ assert lib.assertMsg (
+ ) "unbound: withDoQ requires OpenSSL with QUIC support (OpenSSL >= 3.5)";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "unbound";
+-  version = "1.26.0";
++  version = "1.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "NLnetLabs";
+     repo = "unbound";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-ESRboc5vwsNZ/Yynl2JGRWhH1QEYZumoTzgSvN3NbSU=";
++    hash = "sha256-gf4vASdB6XzSGhJ2GKbUhgs0wpR32Du2ARx4bBQ+vJA=";
+   };
+ 
+   outputs = [
