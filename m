@@ -1,50 +1,40 @@
-From: "yvnth" <yvnth@users.noreply.github.com>
+From: "yvnth" <yashupress@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] miru: 0.9.0 -> 0.10.0
-Date: Tue, 22 Sep 2026 07:28:17 +0000
-Message-ID: <565766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] miru: 0.9.0 -> 0.10.0
+Date: Tue, 22 Sep 2026 07:28:18 +0000
+Message-ID: <565766.patch.4245e69e7b1e@nixpkgs.nixlore.dev>
+In-Reply-To: <565766@nixpkgs.nixlore.dev>
+References: <565766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565766/commits/4245e69e7b1e50b009c0f112599fe2f6038b1460
 X-GitHub-Login: yvnth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change log: https://codeberg.org/Vaishnav-Sabari-Girish/miru/releases/tag/v0.10.0
-Diff: https://codeberg.org/Vaishnav-Sabari-Girish/miru/compare/v0.9.0...v0.10.0
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565766
-base-commit: 618ef1642b43ccb377423446a0ff3861e1d72259
+ pkgs/by-name/mi/miru/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mi/miru/package.nix b/pkgs/by-name/mi/miru/package.nix
+index 2a06817ab54f..2dfef6495eb6 100644
+--- a/pkgs/by-name/mi/miru/package.nix
++++ b/pkgs/by-name/mi/miru/package.nix
+@@ -16,7 +16,7 @@
+ stdenv.mkDerivation (finalAttrs: {
+ 
+   pname = "miru";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   __structuredAttrs = true;
+   strictDeps = true;
+@@ -25,7 +25,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "Vaishnav-Sabari-Girish";
+     repo = "miru";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-XisZviSoahwkMV93wR+/3qmGSBa8BXbcmbwgeRdLiTE=";
++    hash = "sha256-B36ghkX+8w008ZVZ5XOQcu928mVHHK8CTQ+KUdpa5Pc=";
+   };
+ 
+   nativeBuildInputs = [
