@@ -1,37 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] metee: 6.2.5 -> 6.2.6
-Date: Tue, 22 Sep 2026 15:01:32 +0000
-Message-ID: <565884.patch.f7e197bc7900@nixpkgs.nixlore.dev>
-In-Reply-To: <565884@nixpkgs.nixlore.dev>
-References: <565884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wordpress: 7.1.1 -> 7.1.2, 6.9.8 -> 6.9.9, 7.0.5 -> 7.0.6
+Date: Tue, 22 Sep 2026 15:01:56 +0000
+Message-ID: <565880.c5778846943@nixpkgs.nixlore.dev>
+In-Reply-To: <565880@nixpkgs.nixlore.dev>
+References: <565880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565884/commits/f7e197bc79006db24cc5a4726c027497d7093f12
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565880#issuecomment-5778846943
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/metee/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/me/metee/package.nix b/pkgs/by-name/me/metee/package.nix
-index 2c2aaf5c03ea..6e91a67abbdf 100644
---- a/pkgs/by-name/me/metee/package.nix
-+++ b/pkgs/by-name/me/metee/package.nix
-@@ -7,12 +7,12 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "metee";
--  version = "6.2.5";
-+  version = "6.2.6";
-   src = fetchFromGitHub {
-     owner = "intel";
-     repo = "metee";
-     tag = finalAttrs.version;
--    hash = "sha256-ecI6XmIM3VK9+xcbvc5mB22Yg0f/mcUwNpFtJSoP4Gk=";
-+    hash = "sha256-oBXc+wcCDw6+PVHKMnhU+4fZYNb1EQ1yUyDYfZzSPaI=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565880 --additional-package wordpress.tests`
+Commit: `c72f0cd411693c6b8a74a381bb57f5239afca6bd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- wordpress (wordpress_7_1)
+- wordpress.tests.wordpress
+- wordpress_6_9
+- wordpress_7_0
