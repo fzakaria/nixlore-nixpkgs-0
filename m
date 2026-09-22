@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rayforge: init at 1.11.2
-Date: Tue, 22 Sep 2026 18:45:11 +0000
-Message-ID: <565514.c5782032590@nixpkgs.nixlore.dev>
-In-Reply-To: <565514@nixpkgs.nixlore.dev>
-References: <565514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dask-glm: fixes
+Date: Tue, 22 Sep 2026 21:14:02 +0000
+Message-ID: <565343.rc4076565161@nixpkgs.nixlore.dev>
+In-Reply-To: <565343.rc4074918376@nixpkgs.nixlore.dev>
+References: <565343@nixpkgs.nixlore.dev> <565343.rc4074918376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565514#issuecomment-5782032590
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#discussion_r4076565161
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
+> @@ -51,7 +54,12 @@ buildPythonPackage rec {
+>    ]
+>    ++ dask.optional-dependencies.array;
+>  
+> +  preCheck = ''
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/7616
+Oops, sorry. Fixed.
