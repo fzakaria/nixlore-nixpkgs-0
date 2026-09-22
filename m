@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tektoncd-cli: 0.46.0 -> 0.46.1
-Date: Tue, 22 Sep 2026 08:53:22 +0000
-Message-ID: <565785.patch.94e9f12128ba@nixpkgs.nixlore.dev>
-In-Reply-To: <565785@nixpkgs.nixlore.dev>
-References: <565785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpstan: 2.2.13 -> 2.2.14
+Date: Tue, 22 Sep 2026 08:53:35 +0000
+Message-ID: <565777.c5773745149@nixpkgs.nixlore.dev>
+In-Reply-To: <565777@nixpkgs.nixlore.dev>
+References: <565777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565785/commits/94e9f12128ba5d61c2f4f599fd30ed83724dd612
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565777#issuecomment-5773745149
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/tektoncd-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@patka-123 wants to merge this PR.
 
-diff --git a/pkgs/by-name/te/tektoncd-cli/package.nix b/pkgs/by-name/te/tektoncd-cli/package.nix
-index 1b5359ca6ccc..c0ebf1cf41cb 100644
---- a/pkgs/by-name/te/tektoncd-cli/package.nix
-+++ b/pkgs/by-name/te/tektoncd-cli/package.nix
-@@ -14,13 +14,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "tektoncd-cli";
--  version = "0.46.0";
-+  version = "0.46.1";
- 
-   src = fetchFromGitHub {
-     owner = "tektoncd";
-     repo = "cli";
-     tag = "v${finalAttrs.version}";
--    sha256 = "sha256-BEYwvGi/Mt/DkHRR2TU42ItLC57CVKnb7ZBy3TKBoZs=";
-+    sha256 = "sha256-YZN6Oprt9Rjg5EBRmaQR/N5wc4oVaK4Tr9Tx4d+UemY=";
-   };
- 
-   vendorHash = null;
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: patka-123 is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: patka-123 is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
