@@ -1,41 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcc14: backport patch to fix an ICE on aarch64
-Date: Tue, 22 Sep 2026 16:18:24 +0000
-Message-ID: <565912.patch.db3cf2071036@nixpkgs.nixlore.dev>
-In-Reply-To: <565912@nixpkgs.nixlore.dev>
-References: <565912@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] services/hylafax: Refine descriptions for Hylafax options
+Date: Tue, 22 Sep 2026 16:22:42 +0000
+Message-ID: <565913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565912/commits/db3cf207103617ed58a3ad34dfd60f2c887fa98d
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565913
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 99bb9193fbeac47d8b1de1fb3e260428c7a0aa6c)
----
- pkgs/development/compilers/gcc/patches/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+Updated descriptions and examples for userAccessFile and faxcron options.
 
-diff --git a/pkgs/development/compilers/gcc/patches/default.nix b/pkgs/development/compilers/gcc/patches/default.nix
-index e5f9bc270382..e7772a60017d 100644
---- a/pkgs/development/compilers/gcc/patches/default.nix
-+++ b/pkgs/development/compilers/gcc/patches/default.nix
-@@ -107,6 +107,17 @@ optionals noSysDirs (
- 
- ## 2. Patches relevant on specific platforms ####################################
- 
-+## AArch64
-+
-+# Fix an ICE when a function type carries a C++11 attribute without a namespace.
-+# Fixed in GCC 15, never backported to the GCC 14 branch:
-+# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=116598
-+++ optional (is14 && targetPlatform.isAarch64) (fetchpatch {
-+  name = "aarch64-fix-ice-in-lookup-shared-state-flags.patch";
-+  url = "https://github.com/gcc-mirror/gcc/commit/1247fa6e95cdf4a6422ec802f733f1f7ecaa3557.patch";
-+  hash = "sha256-p8fyIcAx8CvLtQboXPevw/J3LsvkSZp36bHtGHjxsiQ=";
-+})
-+
- ## Darwin
- 
- # Fix detection of bootstrap compiler Ada support (cctools as) on Nix Darwin
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565913
+base-commit: 146f261f1dcd1c980d07fb7a3a34413efd369f08
