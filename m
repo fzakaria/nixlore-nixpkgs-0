@@ -1,39 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bartoostveen" <bartoostveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] volatility3: 2.28.0 -> 2.28.2
-Date: Tue, 22 Sep 2026 15:08:06 +0000
-Message-ID: <565885.patch.ab1e06076787@nixpkgs.nixlore.dev>
-In-Reply-To: <565885@nixpkgs.nixlore.dev>
-References: <565885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [release-26.05] wordpress: 7.1.1 -> 7.1.2, 6.9.8 -> 6.9.9, 7.0.5 -> 7.0.6, 6.8.9 -> 6.8.10, 6.7.8 -> 6.7.9
+Date: Tue, 22 Sep 2026 15:09:08 +0000
+Message-ID: <565881.c5778956218@nixpkgs.nixlore.dev>
+In-Reply-To: <565881@nixpkgs.nixlore.dev>
+References: <565881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565885/commits/ab1e060767878f38b622d135598b9662c73ef3ca
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565881#issuecomment-5778956218
+X-GitHub-Login: bartoostveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vo/volatility3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vo/volatility3/package.nix b/pkgs/by-name/vo/volatility3/package.nix
-index 8c7fc6eca9e0..59e2f10d4d91 100644
---- a/pkgs/by-name/vo/volatility3/package.nix
-+++ b/pkgs/by-name/vo/volatility3/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication (finalAttrs: {
-   pname = "volatility3";
--  version = "2.28.0";
-+  version = "2.28.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "volatilityfoundation";
-     repo = "volatility3";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QO3rwGlVRBWEjReIGRDTK0LPVFN+4omkvxITaFC+5e0=";
-+    hash = "sha256-UQgWJhxu7ETnVvd2Q1owiSsgi7+sIISgEcu/Zn+tny0=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565881 --additional-package wordpress.tests`
+Commit: `792fe716a673cbc23109529fb9d735329c980dd2`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- wordpress (wordpress_6_9)
+- wordpress.tests.wordpress
+- wordpress_6_7
+- wordpress_6_8
+- wordpress_7_0
+- wordpress_7_1
