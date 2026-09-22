@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.manifestoo-core: 1.15.5 -> 1.16.1
-Date: Tue, 22 Sep 2026 10:46:36 +0000
-Message-ID: <565811.patch.f923b2431e0a@nixpkgs.nixlore.dev>
-In-Reply-To: <565811@nixpkgs.nixlore.dev>
-References: <565811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloud{33,34,35}.packages.apps.onlyoffice: add missing hash
+Date: Tue, 22 Sep 2026 10:47:12 +0000
+Message-ID: <565798.c5775134345@nixpkgs.nixlore.dev>
+In-Reply-To: <565798@nixpkgs.nixlore.dev>
+References: <565798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565811/commits/f923b2431e0ab959bf8e6410f5c224a901468eef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565798#issuecomment-5775134345
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/manifestoo-core/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/manifestoo-core/default.nix b/pkgs/development/python-modules/manifestoo-core/default.nix
-index 4176c5d4c337..feb8879ebcf9 100644
---- a/pkgs/development/python-modules/manifestoo-core/default.nix
-+++ b/pkgs/development/python-modules/manifestoo-core/default.nix
-@@ -8,13 +8,13 @@
- 
- buildPythonPackage rec {
-   pname = "manifestoo-core";
--  version = "1.15.5";
-+  version = "1.16.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "manifestoo_core";
--    hash = "sha256-K1STpYG4m6JojWEAevB/VkP0fkSbbE5eaxINL0UfxPg=";
-+    hash = "sha256-T1yE+ydFvuUVek0fLwnBvt6nrXSEnUKvj+4dsgBFLs8=";
-   };
- 
-   nativeBuildInputs = [ hatch-vcs ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565798`
+Commit: `e473cbf98ecca634b4620fd4d6a3cf157be97a14`
+
+---
+### `x86_64-linux`
+
+
+---
+### `aarch64-linux`
+
+
+---
+### `aarch64-darwin`
