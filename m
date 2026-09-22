@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calceph: 5.0.0 -> 5.0.1
-Date: Tue, 22 Sep 2026 00:59:25 +0000
-Message-ID: <565688.patch.0049e8c7edf1@nixpkgs.nixlore.dev>
-In-Reply-To: <565688@nixpkgs.nixlore.dev>
-References: <565688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fooyin: 0.12.6 -> 0.13.1
+Date: Tue, 22 Sep 2026 00:59:45 +0000
+Message-ID: <565675.c5769744657@nixpkgs.nixlore.dev>
+In-Reply-To: <565675@nixpkgs.nixlore.dev>
+References: <565675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565688/commits/0049e8c7edf1a49d98a888cd77b07697bcc5265a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565675#issuecomment-5769744657
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calceph/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/calceph/package.nix b/pkgs/by-name/ca/calceph/package.nix
-index 9d36197cd626..0556f3038167 100644
---- a/pkgs/by-name/ca/calceph/package.nix
-+++ b/pkgs/by-name/ca/calceph/package.nix
-@@ -7,13 +7,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calceph";
--  version = "5.0.0";
-+  version = "5.0.1";
-   src = fetchFromGitLab {
-     domain = "gitlab.obspm.fr";
-     owner = "imcce_calceph";
-     repo = "calceph";
-     tag = "calceph_${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
--    hash = "sha256-bSgHRVPo0M8SIlw5uqZ0nyt5cVyg3WmxcHistV1FugY=";
-+    hash = "sha256-UZ7u+T00b3CcmLPmOqqHMm4jJ2Ik6lM13fNIBJpdYXY=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 565675`
+Commit: [`6f983779b25a35e6a4c2d8efbadd63dd803cab1e`](https://github.com/NixOS/nixpkgs/commit/6f983779b25a35e6a4c2d8efbadd63dd803cab1e) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/6f983779b25a35e6a4c2d8efbadd63dd803cab1e..pull/565675/head))
+Merge: [`65ba40413f7d8d3ff4819542359c6e550d0f0b19`](https://github.com/NixOS/nixpkgs/commit/65ba40413f7d8d3ff4819542359c6e550d0f0b19)
+
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/35672817292/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- fooyin
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- fooyin
