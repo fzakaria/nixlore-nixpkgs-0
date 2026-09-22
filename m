@@ -1,39 +1,55 @@
-From: "akotro" <akotro@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/beszel-agent: enable zfs monitoring support
-Date: Tue, 22 Sep 2026 21:22:47 +0000
-Message-ID: <566007.c5784381678@nixpkgs.nixlore.dev>
-In-Reply-To: <566007@nixpkgs.nixlore.dev>
-References: <566007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] google-chrome: 153.0.8010.{52,53} -> 154.0.8037.{57,58}
+Date: Tue, 22 Sep 2026 21:25:04 +0000
+Message-ID: <566009.c5784412784@nixpkgs.nixlore.dev>
+In-Reply-To: <566009@nixpkgs.nixlore.dev>
+References: <566009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566007#issuecomment-5784381678
-X-GitHub-Login: akotro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566009#issuecomment-5784412784
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## :white_check_mark: `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-Command: `nixpkgs-review pr 566007`
-Commit: [`e2497c3a5262687ff7aada0707bc754cca66396f`](https://github.com/NixOS/nixpkgs/commit/e2497c3a5262687ff7aada0707bc754cca66396f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/e2497c3a5262687ff7aada0707bc754cca66396f..pull/566007/head))
-Merge: [`21130043479241193bd1b92a39d10daaa4682ef4`](https://github.com/NixOS/nixpkgs/commit/21130043479241193bd1b92a39d10daaa4682ef4)
+Command: `nixpkgs-review pr 566009`
+Commit: [`32f9be4045d2fb845c18908be9cb3b665cf4c30f`](https://github.com/NixOS/nixpkgs/commit/32f9be4045d2fb845c18908be9cb3b665cf4c30f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/32f9be4045d2fb845c18908be9cb3b665cf4c30f..pull/566009/head))
+Merge: [`94599127b5aa79e7034783f9066ec00aa19b74ac`](https://github.com/NixOS/nixpkgs/commit/94599127b5aa79e7034783f9066ec00aa19b74ac)
 
-Logs: https://github.com/akotro/nixpkgs-review-gha/actions/runs/35785595798/attempts/1
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35785985642/attempts/1
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 2 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- google-chrome
+- netflix
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 2 packages built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- google-chrome
+- netflix
+
+---
+### `x86_64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix
