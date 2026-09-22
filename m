@@ -1,17 +1,27 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
-Date: Tue, 22 Sep 2026 03:36:29 +0000
-Message-ID: <565236.c5770843913@nixpkgs.nixlore.dev>
-In-Reply-To: <565236@nixpkgs.nixlore.dev>
-References: <565236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.dask-glm: fixes
+Date: Tue, 22 Sep 2026 03:57:16 +0000
+Message-ID: <565343.rc4068329174@nixpkgs.nixlore.dev>
+In-Reply-To: <565343.rc4066085731@nixpkgs.nixlore.dev>
+References: <565343@nixpkgs.nixlore.dev> <565343.rc4066085731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#issuecomment-5770843913
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565343#discussion_r4068329174
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I prefer to add it in the module, like xwayland. 
+> diff --git a/pkgs/development/python-modules/dask-glm/default.nix b/pkgs/development/python-modules/dask-glm/default.nix
+> @@ -17,29 +23,39 @@
+> [...]
+> -      --replace-fail "if arr:" "if (arr is not None) and (arr.size > 0):"
+> -  '';
+> +  # # ValueError: The truth value of an empty array is ambiguous. Use `array.size > 0` to check that an array is not empty.
+> +  # postPatch = ''
+> +  #   substituteInPlace dask_glm/utils.py \
+> +  #     --replace-fail "if arr:" "if (arr is not None) and (arr.size > 0):"
+> +  # '';
+> +
 
-Nope, I _strongly_ prefer that this not be done. A user should be able to provide any `cosmic-comp` like package (even one they made themselves!) and pass it to the module and it should use that package as-is without trying to do anything to it. Also, it can (and if my memory serves me, _has_) introduce(d) latent failures where a package builds on hydra but doesn't with the option that gets set by the module. Finally, it can trigger an expensive recompilation on hardware that's ill-suited for it unexpectedly. I don't know if this is an official rule anywhere, but I see `.override`/`.overrideAttrs` in modules as an anti-pattern.
+Done
