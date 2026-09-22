@@ -1,27 +1,27 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "TornaxO7" <TornaxO7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/crowdsec: refactor sprint
-Date: Tue, 22 Sep 2026 16:14:25 +0000
-Message-ID: <535319.rc4073826516@nixpkgs.nixlore.dev>
-In-Reply-To: <535319.rc4069740493@nixpkgs.nixlore.dev>
-References: <535319@nixpkgs.nixlore.dev> <535319.rc4069740493@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2026 16:39:44 +0000
+Message-ID: <535319.rc4074049885@nixpkgs.nixlore.dev>
+In-Reply-To: <535319.rc3921776147@nixpkgs.nixlore.dev>
+References: <535319@nixpkgs.nixlore.dev> <535319.rc3921776147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4073826516
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/535319#discussion_r4074049885
+X-GitHub-Login: TornaxO7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/security/crowdsec/default.nix b/nixos/modules/services/security/crowdsec/default.nix
-> @@ -496,490 +666,347 @@ in
+> @@ -63,18 +94,286 @@ in
 > [...]
-> 
->        warnings =
->          [ ]
-> -        ++ lib.optionals (cfg.localConfig.profiles == [ ]) [
-> -          "By not specifying profiles in services.crowdsec.localConfig.profiles, CrowdSec will not react to any alert by default."
-> +        ++ lib.optionals (cfg.showDataDirBreakingChange) [
-> +          "BREAKING CHANGE: If there are any errors from `crowdsec-setup`, please remove its data directory (`rm -rf /var/lib/crowdsec`) and try rebuilding your nixos config then."
-> +        ]
+> +                    description = "The path to the database file (only if the type of database is `sqlite`) or path to socket file (only if the type of database is `mysql|pgx`)";
+> +                  };
+> +                  type = lib.mkOption {
+> +                    type = lib.types.enum [
+> +                      "sqlite"
+> +                      "mysql"
+> +                      "pgx"
+> +                    ];
 
-Is this a change we're introducing here as in, is this a scenario that could not happen before? Then yes, otherwise it does not belong in the changelog.
+huh, I guess I overlooked it or it got added?
