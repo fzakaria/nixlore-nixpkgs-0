@@ -1,67 +1,49 @@
-From: "PandapipBot" <PandapipBot@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {cosmic-launcher,xdg-desktop-portal-cosmic}: add support for configuring HW accel
-Date: Tue, 22 Sep 2026 04:08:43 +0000
-Message-ID: <565709.c5771068866@nixpkgs.nixlore.dev>
-In-Reply-To: <565709@nixpkgs.nixlore.dev>
-References: <565709@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-26.05] ovn: 26.03.1 -> 26.03.3
+Date: Tue, 22 Sep 2026 04:23:58 +0000
+Message-ID: <565716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565709#issuecomment-5771068866
-X-GitHub-Login: PandapipBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565716
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :white_check_mark: `nixpkgs-review` result
+Master has 26.09.0 -> not a real backport.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+## Things done
 
-Command: `nixpkgs-review pr 565709`
-Commit: [`7ea79ee5e5c6a230f305ad392f82470b3c1ffa2f`](https://github.com/NixOS/nixpkgs/commit/7ea79ee5e5c6a230f305ad392f82470b3c1ffa2f) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/7ea79ee5e5c6a230f305ad392f82470b3c1ffa2f..pull/565709/head))
-Merge: [`eb6d13c54100b9e60d9fcf89ebbb1ee879b3bcb7`](https://github.com/NixOS/nixpkgs/commit/eb6d13c54100b9e60d9fcf89ebbb1ee879b3bcb7)
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
 
-Logs: https://github.com/PandapipBot/nixpkgs-review-gha/actions/runs/35682735913/attempts/1
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
 
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://pandapipbot.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    pandapipbot.cachix.org-1:KoP8jkkE4Imi5PWXZMCqLgbp++61etXQItI4bcZVBNo=
-  ' \
-  /nix/store/x97h4pylfpssxarmjnxrrxnnh2zsr1np-cosmic-launcher-1.8.0 \
-  /nix/store/h1s8vacqdkwfla102kvh74zgssddnv06-cosmic-launcher-1.8.0-debug \
-  /nix/store/wv98g75n2w7kmwzj4jmxrxbv72l5ibgx-xdg-desktop-portal-cosmic-1.8.0-debug \
-  /nix/store/vca36apy7l28k1q53512n634iirrfclq-xdg-desktop-portal-cosmic-1.8.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r \
-  --option binary-caches 'https://cache.nixos.org/ https://pandapipbot.cachix.org' \
-  --option trusted-public-keys '
-    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-    pandapipbot.cachix.org-1:KoP8jkkE4Imi5PWXZMCqLgbp++61etXQItI4bcZVBNo=
-  ' \
-  /nix/store/8mc6nczxq08p3n2yqhd0k7ynp5bvn2dy-cosmic-launcher-1.8.0 \
-  /nix/store/v8jbqvznq0dr2hrb301jbmbzm46nzs95-xdg-desktop-portal-cosmic-1.8.0 \
-  /nix/store/xf1dz5pzx3bds3g1bfnc17a47hdzr1qx-cosmic-launcher-1.8.0-debug \
-  /nix/store/a61k77m9152m7fkkfnwkx8jd52lzck03-xdg-desktop-portal-cosmic-1.8.0-debug
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-launcher
-- xdg-desktop-portal-cosmic
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-launcher
-- xdg-desktop-portal-cosmic
+GitHub: https://github.com/NixOS/nixpkgs/pull/565716
+base-commit: 4563c53b12ac6152f2c63ec2d719c531466d4a6a
