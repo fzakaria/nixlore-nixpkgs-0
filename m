@@ -1,30 +1,17 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "markus1189" <markus1189@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] delayarchitect: fix license
-Date: Tue, 22 Sep 2026 18:17:40 +0000
-Message-ID: <565965.patch.2eef2f328f95@nixpkgs.nixlore.dev>
-In-Reply-To: <565965@nixpkgs.nixlore.dev>
-References: <565965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.278 -> 2.1.280
+Date: Tue, 22 Sep 2026 18:18:54 +0000
+Message-ID: <565936.r5281952352@nixpkgs.nixlore.dev>
+In-Reply-To: <565936@nixpkgs.nixlore.dev>
+References: <565936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565965/commits/2eef2f328f95ebc57af8a0e78f9bf322f606110a
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565936#pullrequestreview-5281952352
+X-GitHub-Login: markus1189
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/de/delayarchitect/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Please also update the vscode plugin in lockstep (see previous prs)
 
-diff --git a/pkgs/by-name/de/delayarchitect/package.nix b/pkgs/by-name/de/delayarchitect/package.nix
-index 0646e77ffd3a..886b79da89a2 100644
---- a/pkgs/by-name/de/delayarchitect/package.nix
-+++ b/pkgs/by-name/de/delayarchitect/package.nix
-@@ -60,6 +60,6 @@ stdenv.mkDerivation {
-     description = "Visual, musical editor for delay effects";
-     maintainers = [ lib.maintainers.magnetophon ];
-     platforms = lib.platforms.all;
--    license = lib.licenses.gpl3Plus;
-+    license = lib.licenses.bsd2;
-   };
- }
+That makes backports easier as well ;)
