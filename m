@@ -1,49 +1,39 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [26.05] mkvtoolnix 98.0 -> 102.0
-Date: Tue, 22 Sep 2026 14:10:13 +0000
-Message-ID: <565863@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] mkvtoolnix-cli: 98.0 -> 99.0
+Date: Tue, 22 Sep 2026 14:10:14 +0000
+Message-ID: <565863.patch.573aa81399e9@nixpkgs.nixlore.dev>
+In-Reply-To: <565863@nixpkgs.nixlore.dev>
+References: <565863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565863/commits/573aa81399e9d8d777ee0b122addf4e435d611c5
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix https://github.com/NixOS/nixpkgs/issues/563489 for NixOS 26.05
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+(cherry picked from commit 51540bca85e6b8a8dfd4a4218faf47bcca907b1d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565863
-base-commit: f087b42c39872ad1c0c89489dc31913df776999a
+ pkgs/by-name/mk/mkvtoolnix/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/mk/mkvtoolnix/package.nix b/pkgs/by-name/mk/mkvtoolnix/package.nix
+index ead5f5734f45..f596eea0c2cd 100644
+--- a/pkgs/by-name/mk/mkvtoolnix/package.nix
++++ b/pkgs/by-name/mk/mkvtoolnix/package.nix
+@@ -49,13 +49,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mkvtoolnix";
+-  version = "98.0";
++  version = "99.0";
+ 
+   src = fetchFromCodeberg {
+     owner = "mbunkus";
+     repo = "mkvtoolnix";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-gLs2+hbWFhhpabdknwoozH8WHgVNSR0VjnrmwQA7xrc=";
++    hash = "sha256-re4z0ZseuOP/P1HW3qdWLIo+YhLlSRBuqefewRm6KEI=";
+   };
+ 
+   passthru = {
