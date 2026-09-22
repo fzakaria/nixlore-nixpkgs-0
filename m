@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evtx: 0.12.2 -> 0.12.3
-Date: Tue, 22 Sep 2026 22:58:41 +0000
-Message-ID: <565764.r5284862782@nixpkgs.nixlore.dev>
-In-Reply-To: <565764@nixpkgs.nixlore.dev>
-References: <565764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.onvif-python: 0.2.11 -> 0.4.0
+Date: Tue, 22 Sep 2026 22:59:11 +0000
+Message-ID: <565726.r5284866607@nixpkgs.nixlore.dev>
+In-Reply-To: <565726@nixpkgs.nixlore.dev>
+References: <565726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565764#pullrequestreview-5284862782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565726#pullrequestreview-5284866607
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
