@@ -1,42 +1,38 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Curious-r" <Curious-r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] epson-escpr2: 1.2.37 -> 1.2.42
-Date: Tue, 22 Sep 2026 19:41:00 +0000
-Message-ID: <565986.patch.e70585216507@nixpkgs.nixlore.dev>
-In-Reply-To: <565986@nixpkgs.nixlore.dev>
-References: <565986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ntsc-rs: init at 0.9.6
+Date: Tue, 22 Sep 2026 19:43:33 +0000
+Message-ID: <565615.rc4075725576@nixpkgs.nixlore.dev>
+In-Reply-To: <565615.rc4074481032@nixpkgs.nixlore.dev>
+References: <565615@nixpkgs.nixlore.dev> <565615.rc4074481032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565986/commits/e705852165077f1606cb7c4e42c4840c33f15e97
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565615#discussion_r4075725576
+X-GitHub-Login: Curious-r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ep/epson-escpr2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/nt/ntsc-rs/package.nix b/pkgs/by-name/nt/ntsc-rs/package.nix
+> @@ -0,0 +1,139 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Analog video and VHS effect for images and videos";
+> +    homepage = "https://ntsc.rs/";
+> +    changelog = "https://github.com/ntsc-rs/ntsc-rs/releases/tag/v${finalAttrs.version}";
+> +    # The standalone GUI in crates/gui is GPL-3.0; the ntscrs library it builds
+> +    # on is tri-licensed MIT/ISC/Apache-2.0.
+> +    license = lib.licenses.gpl3Only;
 
-diff --git a/pkgs/by-name/ep/epson-escpr2/package.nix b/pkgs/by-name/ep/epson-escpr2/package.nix
-index 65c10aef7fd6..93645e37b8f6 100644
---- a/pkgs/by-name/ep/epson-escpr2/package.nix
-+++ b/pkgs/by-name/ep/epson-escpr2/package.nix
-@@ -8,7 +8,7 @@
- 
- stdenv.mkDerivation {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.37";
-+  version = "1.2.42";
- 
-   src = fetchurl {
-     # To find the most recent version go to
-@@ -16,8 +16,8 @@ stdenv.mkDerivation {
-     # and retrieve the download link for source package for arm CPU for the tar.gz (the x86 link targets to rpm source files)
-     # or check https://download-center.epson.com/api/v1/modules/?device_id=XP-970%20Series&os=DEBARM32&region=US&language=en
-     curlOpts = "--user-agent ''";
--    url = "https://download-center.epson.com/f/module/1316b6b0-77cd-438c-95e1-c71e760a7579/epson-inkjet-printer-escpr2-1.2.37-1.tar.gz";
--    hash = "sha256-jSh2HVb490CYJ/C+Eh1T5TmnBF7hmBmsGHuVbiWTHQ0=";
-+    url = "https://download-center.epson.com/f/module/4d70b84a-1686-4134-8ce0-4ac8a838f31c/epson-inkjet-printer-escpr2-1.2.42-1.tar.gz";
-+    hash = "sha256-/gj4K6VPouXwS6p0Bc7dgF/j9Vl6YRVqH8pym1E/Tf4=";
-   };
- 
-   buildInputs = [ cups ];
+Would this be more accurate?
+
+```nix
+license = with lib.licenses; AND [
+  gpl3Only
+  (OR [
+    mit
+    isc
+    asl20
+  ])
+];
+```
