@@ -1,16 +1,28 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Unbound: 1.26.0 -> 1.26.1
-Date: Tue, 22 Sep 2026 14:26:55 +0000
-Message-ID: <564725.c5778304210@nixpkgs.nixlore.dev>
-In-Reply-To: <564725@nixpkgs.nixlore.dev>
-References: <564725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apache-airflow: 3.3.1 -> 3.3.2
+Date: Tue, 22 Sep 2026 15:36:10 +0000
+Message-ID: <564891.c5779364845@nixpkgs.nixlore.dev>
+In-Reply-To: <564891@nixpkgs.nixlore.dev>
+References: <564891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564725#issuecomment-5778304210
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564891#issuecomment-5779364845
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-26.05`:
-- #565869
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 564891`
+Commit: `7fab5b517750878ca9408cba2d31ce2ea60c7309`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- apache-airflow
+- apache-airflow.dist
