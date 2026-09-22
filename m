@@ -1,41 +1,17 @@
-From: "Kiskae" <Kiskae@users.noreply.github.com>
+From: "m0nhawk" <m0nhawk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.nvidiaPackages.production: 595.99.02 -> 595.104.02
-Date: Tue, 22 Sep 2026 18:23:20 +0000
-Message-ID: <565966.patch.0535feaeed12@nixpkgs.nixlore.dev>
-In-Reply-To: <565966@nixpkgs.nixlore.dev>
-References: <565966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 2.1.278 -> 2.1.280
+Date: Tue, 22 Sep 2026 18:24:06 +0000
+Message-ID: <565936.c5781739166@nixpkgs.nixlore.dev>
+In-Reply-To: <565936@nixpkgs.nixlore.dev>
+References: <565936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565966/commits/0535feaeed12aa0702b29163c3f8db606443f191
-X-GitHub-Login: Kiskae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565936#issuecomment-5781739166
+X-GitHub-Login: m0nhawk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+@markus1189 you've create yours first, I'm closing mine.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index cd657064ff4e..54ff60842f3c 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -71,12 +71,12 @@ rec {
-   bleeding_edge = selectHighestVersion latest beta;
- 
-   production = generic {
--    version = "595.99.02";
--    sha256_64bit = "sha256-6HR3lYv3YwcFSTJL1a1slI66btIQ5EAFs+/4SUD24ew=";
--    sha256_aarch64 = "sha256-CCqHZTN2KNOZ4yZp2rDcuRJp9pHfRw47k4m4dWnS/2w=";
--    openSha256 = "sha256-T36x/jx8yQ8l3LFp1rZIrTfcSwbGy8YSAvXOUSptpb4=";
--    settingsSha256 = "sha256-GYCcnxfKPrTCrsmd25sMyzfC5cqJQJx0c31haooyTYM=";
--    persistencedSha256 = "sha256-VyKtF/HdHPQrHHK6opSO69M72LmnGZtauuchj9uuje8=";
-+    version = "595.104.02";
-+    sha256_64bit = "sha256-5CHCAuTHn1jDx/MWG75xRU67PYiTb4ggWg4yfNBMWco=";
-+    sha256_aarch64 = "sha256-PafStmwNMufeDp3VtpTGGCoW+53Gor/mieO1m1pI7gI=";
-+    openSha256 = "sha256-FWk5ra2yjz8VAxAA8GXrSoeBj/XC1BKvsKsBKR09joE=";
-+    settingsSha256 = "sha256-4Kxro6tvI5aX4nu2RspgyBsW+Jq3/VYjSAS5UGdzTCU=";
-+    persistencedSha256 = "sha256-JsMLPqJuZwAtHngsQODMsmgO7F2tVkQ2arc7fYa2bwo=";
-   };
- 
-   new_feature = generic {
+Closed as duplicate of https://github.com/NixOS/nixpkgs/pull/565929
