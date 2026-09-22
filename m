@@ -1,17 +1,19 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
-Date: Tue, 22 Sep 2026 07:56:22 +0000
-Message-ID: <565236.c5773045805@nixpkgs.nixlore.dev>
+Date: Tue, 22 Sep 2026 08:08:24 +0000
+Message-ID: <565236.c5773185889@nixpkgs.nixlore.dev>
 In-Reply-To: <565236@nixpkgs.nixlore.dev>
 References: <565236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#issuecomment-5773045805
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#issuecomment-5773185889
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> latent failures where a package builds on hydra but doesn't with the option that gets set by the module. Finally, it can trigger an expensive recompilation on hardware that's ill-suited for it unexpectedly.
+> I think it was the better way.
+> 
+> I prefer to add it in the module, like xwayland. Or [patching it](https://github.com/NixOS/nixpkgs/blob/71ee2b1b00f7c02db57d30cae4e020cd27d06ef7/pkgs/by-name/co/cosmic-greeter/package.nix#L34) if you'd rather keep it in the package
 
-That's what NixOS tests are for. Add them to the package's passthru tests, hydra will build and cache them.
+My opinion is that my fix was bad and that the default XWayland flag within the package and module should be the same so that Hydra builds the correct package. Tests could cover the situations where XWayland is disabled.
