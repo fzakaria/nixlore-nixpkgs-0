@@ -1,45 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-llvm: 7.1.0 -> 7.1.1
-Date: Tue, 22 Sep 2026 08:46:19 +0000
-Message-ID: <565783.patch.c01fafd5bd38@nixpkgs.nixlore.dev>
-In-Reply-To: <565783@nixpkgs.nixlore.dev>
-References: <565783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium-hsts-preload-list: 155.0.8053.3 -> 156.0.8068.1
+Date: Tue, 22 Sep 2026 08:48:44 +0000
+Message-ID: <565647.c5773689033@nixpkgs.nixlore.dev>
+In-Reply-To: <565647@nixpkgs.nixlore.dev>
+References: <565647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565783/commits/c01fafd5bd387e6998c78a9616b6dd5f3d735f3d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565647#issuecomment-5773689033
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/intel-llvm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/in/intel-llvm/package.nix b/pkgs/by-name/in/intel-llvm/package.nix
-index cfbf5d932b9e..babdca5d404e 100644
---- a/pkgs/by-name/in/intel-llvm/package.nix
-+++ b/pkgs/by-name/in/intel-llvm/package.nix
-@@ -49,19 +49,19 @@ let
- 
-     llvmMajorVersion = "22";
- 
--    version = "7.1.0";
-+    version = "7.1.1";
- 
-     src = fetchFromGitHub {
-       owner = "intel";
-       repo = "llvm";
-       tag = "v${self.version}";
--      hash = "sha256-dz/3oOzumEBq3FQgsPoxMLv4rxnw09orpbuc7kyvn6s=";
-+      hash = "sha256-XVfLWx7lsjS1m+w/T2x0kGg2k51r7jCmKX2ZcR2aAHg=";
-     };
- 
-     # The commit date of the release tag above, kept in sync by `updateScript`.
-     # If you override src, you'll probably also want to override this,
-     # as some packages check for this date to decide what features the compiler supports.
--    commitDate = "20260831";
-+    commitDate = "20260915";
- 
-     vc-intrinsics-src = fetchFromGitHub {
-       owner = "intel";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565647`
+Commit: [`8fc4142119a8063db22a2aaae5ce7923d9405da1`](https://github.com/NixOS/nixpkgs/commit/8fc4142119a8063db22a2aaae5ce7923d9405da1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/8fc4142119a8063db22a2aaae5ce7923d9405da1..pull/565647/head))
+Merge: [`dd3976a06668d2a8388192d5ca05be98958c70e4`](https://github.com/NixOS/nixpkgs/commit/dd3976a06668d2a8388192d5ca05be98958c70e4)
+
+Triggered by @schembriaiden (81376423)
+Logs: https://github.com/schembriaiden/nixpkgs-review-gha/actions/runs/35700610575/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 4 packages built:
+
+- chromium-hsts-preload-list
+- libhsts
+- wget2
+- ladybird
+
+---
+### `aarch64-linux`
+:white_check_mark: 4 packages built:
+
+- chromium-hsts-preload-list
+- libhsts
+- wget2
+- ladybird
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 4 packages built:
+
+- chromium-hsts-preload-list
+- ladybird
+- libhsts
+- wget2
