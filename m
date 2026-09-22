@@ -1,91 +1,48 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/19] swiftPackages.swift-syntax: make the CMake modules configurable
-Date: Tue, 22 Sep 2026 02:26:19 +0000
-Message-ID: <565702.patch.1e5da112f882@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/19] swiftPackages.swiftc: build backtracing support in the stage 1 compiler
+Date: Tue, 22 Sep 2026 02:26:20 +0000
+Message-ID: <565702.patch.ecef0a41dd8f@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/1e5da112f882f15497518db1854241cedbdeaef9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/ecef0a41dd8f1e758dbe32c6ae16006ae55bf6b2
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Newer versions of Swift Syntax have additional modules. We would
-hardcode them, but we need Swift Syntax in the bootstrap toolchain.
+This will be needed to build the Swift 6.3 stage 1 compiler with the
+Swift 6.2.4 stage 2 bootstrap compiler.
 ---
- .../files/SwiftSyntaxConfig.cmake             | 15 +------------
- .../swift/by-name/sw/swift-syntax/package.nix | 21 +++++++++++++++++++
- 2 files changed, 22 insertions(+), 14 deletions(-)
+ .../compilers/swift/by-name/sw/swiftc/package.nix      | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
-index e388c685d3fe..a4f5c843f0fd 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/files/SwiftSyntaxConfig.cmake
-@@ -1,18 +1,5 @@
- set(SyntaxModules
--    SwiftBasicFormat
--    SwiftCompilerPlugin
--    SwiftCompilerPluginMessageHandling
--    SwiftDiagnostics
--    SwiftIDEUtils
--    SwiftIfConfig
--    SwiftLexicalLookup
--    SwiftOperators
--    SwiftParser
--    SwiftParserDiagnostics
--    SwiftSyntax
--    SwiftSyntaxBuilder
--    SwiftSyntaxMacroExpansion
--    SwiftSyntaxMacros
-+    @syntaxModules@
- )
- 
- foreach(SyntaxModule ${SyntaxModules})
-diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
-index 374874b08c7e..ab0fed88a91f 100644
---- a/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/sw/swift-syntax/package.nix
-@@ -12,6 +12,25 @@
-   useToolchainLibraries ? true,
- }:
- 
-+let
-+  syntaxModules = [
-+    "SwiftBasicFormat"
-+    "SwiftCompilerPlugin"
-+    "SwiftCompilerPluginMessageHandling"
-+    "SwiftDiagnostics"
-+    "SwiftIDEUtils"
-+    "SwiftIfConfig"
-+    "SwiftLexicalLookup"
-+    "SwiftOperators"
-+    "SwiftParser"
-+    "SwiftParserDiagnostics"
-+    "SwiftSyntax"
-+    "SwiftSyntaxBuilder"
-+    "SwiftSyntaxMacroExpansion"
-+    "SwiftSyntaxMacros"
-+  ];
-+in
-+
- stdenv.mkDerivation (finalAttrs: {
-   pname = "swift-syntax";
-   version = swift_release;
-@@ -65,6 +84,7 @@ stdenv.mkDerivation (finalAttrs: {
-         # from the compiler.
-         mkdir -p "''${!outputDev}/lib/cmake/SwiftSyntax"
-         substitute ${./files/SwiftSyntaxConfig.cmake} "''${!outputDev}/lib/cmake/SwiftSyntax/SwiftSyntaxConfig.cmake" \
-+          --replace-fail '@syntaxModules@' ${lib.escapeShellArg syntaxModules} \
-           --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
-           --replace-fail '@dev@' ${lib.escapeShellArg swift.swiftc.out} \
-           --replace-fail '@lib@' ${lib.escapeShellArg swift.swiftc.out}
-@@ -76,6 +96,7 @@ stdenv.mkDerivation (finalAttrs: {
-         # Install CMake config file for Swift Syntax.
-         mkdir -p "''${!outputDev}/lib/cmake/SwiftSyntax"
-         substitute ${./files/SwiftSyntaxConfig.cmake} "''${!outputDev}/lib/cmake/SwiftSyntax/SwiftSyntaxConfig.cmake" \
-+          --replace-fail '@syntaxModules@' ${lib.escapeShellArg syntaxModules} \
-           --replace-fail '@buildType@' ${if stdenv.hostPlatform.isStatic then "STATIC" else "SHARED"} \
-           --replace-fail '@dev@' "''${!outputDev}" \
-           --replace-fail '@lib@/lib/swift/host' "''${!outputLib}/lib"
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
+index 3e237e12ae2d..74c61c0300b0 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swiftc/package.nix
+@@ -267,6 +267,15 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_STRING_PROCESSING" true)
+     # Synchronization is required to build Foundation.
+     (lib.cmakeBool "SWIFT_ENABLE_SYNCHRONIZATION" true)
++    # The stage 1 compiler needs to support backtracing to link against a stdlib with backtracing support.
++    #
++    # When building the stdlib, Swift first builds itself using the stdlib from the bootstrap compiler, then it builds
++    # the stdlib using that compiler. This is necessary because Swift does not support building the stdlib with a
++    # different compiler version than the stdlib version.
++    #
++    # This isn’t necessary when building the stage 1 compiler for Swift 6.2.4 because it uses the stage 0 C++ bootstrap
++    # compiler, but newer versions of Swift use a fully-featured Swift 6.2.4 to build their stage 1 compilers.
++    (lib.cmakeBool "SWIFT_ENABLE_BACKTRACING" true)
+   ]
+   ++ lib.optionals (bootstrapStage >= 2) (
+     [
+@@ -275,7 +284,6 @@ stdenv.mkDerivation (finalAttrs: {
+       # LTO is slow with ld64. Only use it for targets that benefit from LTO.
+       (lib.cmakeBool "SWIFT_TOOLS_LD64_LTO_CODEGEN_ONLY_FOR_SUPPORTING_TARGETS" stdenv.hostPlatform.isDarwin)
+       # Enable the remaining features.
+-      (lib.cmakeBool "SWIFT_ENABLE_BACKTRACING" true)
+       (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_CXX_INTEROP" true)
+       (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_DIFFERENTIABLE_PROGRAMMING" true)
+       (lib.cmakeBool "SWIFT_ENABLE_EXPERIMENTAL_DISTRIBUTED" true)
