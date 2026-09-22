@@ -1,24 +1,38 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] memcached: 1.6.42 -> 1.6.45
-Date: Tue, 22 Sep 2026 08:48:49 +0000
-Message-ID: <565784@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] memcached: 1.6.42 -> 1.6.45
+Date: Tue, 22 Sep 2026 08:48:50 +0000
+Message-ID: <565784.patch.22f8def6ad97@nixpkgs.nixlore.dev>
+In-Reply-To: <565784@nixpkgs.nixlore.dev>
+References: <565784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565784/commits/22f8def6ad973528213870b8fe71b9684411a487
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #538111.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 9c06a6653d95e38ad3cd5bbecc7f0891963e137e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565784
-base-commit: 1a0c0fe8ff37b1673b8666d6a9d89663dc71420c
+ pkgs/by-name/me/memcached/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/me/memcached/package.nix b/pkgs/by-name/me/memcached/package.nix
+index e0b63e959ece..60dbfce191c3 100644
+--- a/pkgs/by-name/me/memcached/package.nix
++++ b/pkgs/by-name/me/memcached/package.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "1.6.42";
++  version = "1.6.45";
+   pname = "memcached";
+ 
+   src = fetchurl {
+     url = "https://memcached.org/files/memcached-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-UPCLh51PnTbeqdkF6eqt4Vxwjjjbfppz/CHci0U5Xec=";
++    sha256 = "sha256-02LGTm2NUocVNQHqv3yFtKdhQy+/U/XXsIXQuxZTwd0=";
+   };
+ 
+   configureFlags = [
