@@ -1,38 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lobster: 2026.6 -> 2026.7
-Date: Tue, 22 Sep 2026 20:13:33 +0000
-Message-ID: <565992.patch.e1dd93d9c068@nixpkgs.nixlore.dev>
-In-Reply-To: <565992@nixpkgs.nixlore.dev>
-References: <565992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-chrome: 153.0.8010.{52,53} -> 154.0.8037.{57,58}
+Date: Tue, 22 Sep 2026 20:16:10 +0000
+Message-ID: <565993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565992/commits/e1dd93d9c068cb83bb9bea1535caabfc6f285917
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565993
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lobster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Release note: https://chromereleases.googleblog.com/2026/09/stable-channel-update-for-desktop_0856730748.html
 
-diff --git a/pkgs/by-name/lo/lobster/package.nix b/pkgs/by-name/lo/lobster/package.nix
-index d924f933dbc3..662a7f3afd19 100644
---- a/pkgs/by-name/lo/lobster/package.nix
-+++ b/pkgs/by-name/lo/lobster/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lobster";
--  version = "2026.6";
-+  version = "2026.7";
- 
-   src = fetchFromGitHub {
-     owner = "aardappel";
-     repo = "lobster";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-EvbuvVpNlCLu+PjhHL+bP02zjz52mwIVfT600pK0ga8=";
-+    hash = "sha256-R9S69gwtAd3U9MKUqHuxx6+G0ufQWr9o38/t4z/9ARo=";
-   };
- 
-   nativeBuildInputs = [
+Linux: 153.0.8010.52 -> 154.0.8037.57
+Darwin:  153.0.8010.53 -> 154.0.8037.58
+
+(154 stable arrived fast, here I go updating repology devel rules again!)
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565993
+base-commit: 06beeaa820e1869b49381d9340f65d48dd9342ff
