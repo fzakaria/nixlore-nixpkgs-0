@@ -1,17 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slurm: 25.11.6 -> 25.11.8
-Date: Tue, 22 Sep 2026 17:27:47 +0000
-Message-ID: <565865.r5281442732@nixpkgs.nixlore.dev>
-In-Reply-To: <565865@nixpkgs.nixlore.dev>
-References: <565865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zenroom: 5.37.2 -> 5.38.1
+Date: Tue, 22 Sep 2026 17:27:48 +0000
+Message-ID: <565679.r5281442844@nixpkgs.nixlore.dev>
+In-Reply-To: <565679@nixpkgs.nixlore.dev>
+References: <565679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565865#pullrequestreview-5281442732
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565679#pullrequestreview-5281442844
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>
