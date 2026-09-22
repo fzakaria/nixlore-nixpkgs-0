@@ -1,50 +1,42 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libdeltachat: 2.61.0 -> 2.62.0
-Date: Tue, 22 Sep 2026 18:53:44 +0000
-Message-ID: <565974.patch.eed83c4347b8@nixpkgs.nixlore.dev>
-In-Reply-To: <565974@nixpkgs.nixlore.dev>
-References: <565974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapitester: only build with udev on Linux
+Date: Tue, 22 Sep 2026 18:54:18 +0000
+Message-ID: <565973.c5782175070@nixpkgs.nixlore.dev>
+In-Reply-To: <565973@nixpkgs.nixlore.dev>
+References: <565973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565974/commits/eed83c4347b8f78d2b8d417bab7a4435559af508
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565973#issuecomment-5782175070
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/chatmail/core/compare/v2.61.0...v2.62.0
+## :white_check_mark: `nixpkgs-review` result
 
-Changelog: https://github.com/chatmail/core/blob/v2.62.0/CHANGELOG.md
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 565973`
+Commit: [`635d9185e7e195df6a87a71aa8402410c4c5e0ba`](https://github.com/NixOS/nixpkgs/commit/635d9185e7e195df6a87a71aa8402410c4c5e0ba) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/635d9185e7e195df6a87a71aa8402410c4c5e0ba..pull/565973/head))
+Merge: [`aaab15b21e174080184853d10fe82cc18e838711`](https://github.com/NixOS/nixpkgs/commit/aaab15b21e174080184853d10fe82cc18e838711)
+
+Triggered by @ytausch (25906270)
+Logs: https://github.com/ytausch/nixpkgs-review-gha/actions/runs/35769676148/attempts/1
+
 ---
- pkgs/by-name/li/libdeltachat/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### `x86_64-linux`
+:white_check_mark: 1 package built:
 
-diff --git a/pkgs/by-name/li/libdeltachat/package.nix b/pkgs/by-name/li/libdeltachat/package.nix
-index e0fdff5fb4e8..e7d1c3d07b90 100644
---- a/pkgs/by-name/li/libdeltachat/package.nix
-+++ b/pkgs/by-name/li/libdeltachat/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libdeltachat";
--  version = "2.61.0";
-+  version = "2.62.0";
- 
-   src = fetchFromGitHub {
-     owner = "chatmail";
-     repo = "core";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-lePHfmq4bUxb1reQe2BOMC0WUDdH7cZ33Fu8TLkb+xs=";
-+    hash = "sha256-qjbxxcOvHkb8g4IMWXYXmnYhbEx3G5ptiysOvpTcCCI=";
-   };
- 
-   patches = [
-@@ -36,7 +36,7 @@ stdenv.mkDerivation (finalAttrs: {
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     pname = "chatmail-core";
-     inherit (finalAttrs) version src;
--    hash = "sha256-VZkrewx54/M1XXs9j9asLdLNEez+XIUvFfgAjo8w09c=";
-+    hash = "sha256-ceXhO8/k3+dphPQ74S+ZgEZzUWjgqBm6wcePvTqxHrE=";
-   };
- 
-   nativeBuildInputs = [
+- hidapitester
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- hidapitester
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- hidapitester
