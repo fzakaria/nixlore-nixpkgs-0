@@ -1,24 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-26.05] cups: patch CVE-2026-87875 and CVE-2026-87876
-Date: Tue, 22 Sep 2026 08:33:04 +0000
-Message-ID: <565778@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cups: patch CVE-2026-87875 and CVE-2026-87876
+Date: Tue, 22 Sep 2026 08:33:05 +0000
+Message-ID: <565778.patch.e178b0a9d394@nixpkgs.nixlore.dev>
+In-Reply-To: <565778@nixpkgs.nixlore.dev>
+References: <565778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565778
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565778/commits/e178b0a9d394f1b3620ca11fd6b2b862f33d88ae
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #563047.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 721870b2a6b45718df1c52ae2b4fb8595d3a394a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565778
-base-commit: fdfd9b144192e96c4cc4efe4b570b7560d39919a
+ pkgs/by-name/cu/cups/package.nix | 24 ++++++++++++++++++++++++
+ 1 file changed, 24 insertions(+)
+
+diff --git a/pkgs/by-name/cu/cups/package.nix b/pkgs/by-name/cu/cups/package.nix
+index dd12a5dcef57..bc7e13d02f1f 100644
+--- a/pkgs/by-name/cu/cups/package.nix
++++ b/pkgs/by-name/cu/cups/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  fetchpatch,
+   pkg-config,
+   removeReferencesTo,
+   zlib,
+@@ -42,6 +43,29 @@ stdenv.mkDerivation (finalAttrs: {
+     "man"
+   ];
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2026-87875.patch";
++      url = "https://github.com/OpenPrinting/cups/commit/2b1dc178a2d2325135b855142e384f4e8c42d8e4.patch";
++      excludes = [ "CHANGES.md" ];
++      hash = "sha256-WHw/UWyUuYEBC6TRADpw+BBCaCts9Nd0jS9qsQHTBMo=";
++    })
++    (fetchpatch {
++      url = "https://github.com/OpenPrinting/cups/commit/76b515154ce6264dae6d7cc44915d85e0e5fa0f4.patch";
++      hash = "sha256-KtwcB4KrFmsLbtAz6u593qxbnozW2Vb/I9yX36gZTd0=";
++    })
++    (fetchpatch {
++      url = "https://github.com/OpenPrinting/cups/commit/526adb34fe87f7f0cf5f63ae26751c1afa36a5d6.patch";
++      hash = "sha256-Pg2xbCXalbvDvv5iI19MrjpOTW03XLKfEHN+lhImG1U=";
++    })
++    (fetchpatch {
++      name = "CVE-2026-87876.patch";
++      url = "https://github.com/OpenPrinting/cups/commit/88e67c00c130a45f3a1edf36686f7a0b2982fef8.patch";
++      excludes = [ "CHANGES.md" ];
++      hash = "sha256-gohcRO93JE2ldF5uPbR0re9NYxb13AeVn4b/qYsQGaE=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace cups/testfile.c \
+       --replace 'cupsFileFind("cat", "/bin' 'cupsFileFind("cat", "${coreutils}/bin'
