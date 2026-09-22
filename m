@@ -1,16 +1,29 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lx-music-desktop: 2.12.5 -> 2.12.6
-Date: Tue, 22 Sep 2026 01:34:58 +0000
-Message-ID: <565428.c5769989083@nixpkgs.nixlore.dev>
-In-Reply-To: <565428@nixpkgs.nixlore.dev>
-References: <565428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams/gaming: init
+Date: Tue, 22 Sep 2026 01:38:19 +0000
+Message-ID: <565441.c5770011810@nixpkgs.nixlore.dev>
+In-Reply-To: <565441@nixpkgs.nixlore.dev>
+References: <565441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565428#issuecomment-5769989083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565441#issuecomment-5770011810
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #565695
+Messaging some people I've worked with on game stuff in the past. If you have any interest in joining this effort, please let us know!
+
+@RoGreat 
+@powerofthe69
+@DrymarchonShaun 
+@carlossless 
+@liberodark 
+@TomaSajt 
+@PaulGrandperrin 
+@dwt 
+@pbsds 
+@PopeRigby
+@qubitnano 
+@marcin-serwin 
+@whovian9369
