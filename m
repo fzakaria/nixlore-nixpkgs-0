@@ -1,15 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Quentin Frey" <51170829+Limosine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] embedxpl: 3.8.8 -> 3.9.0
+Subject: [PATCH 1/1] matrix-tuwunel: 1.9.1 -> 1.9.2
 Date: Tue, 22 Sep 2026 23:02:44 +0000
-Message-ID: <566023.merged.1790118164@nixpkgs.nixlore.dev>
-In-Reply-To: <566023@nixpkgs.nixlore.dev>
-References: <566023@nixpkgs.nixlore.dev>
+Message-ID: <566029.patch.a2ba7fc1270c@nixpkgs.nixlore.dev>
+In-Reply-To: <566029@nixpkgs.nixlore.dev>
+References: <566029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566023
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566029/commits/a2ba7fc1270c21ac3cbbd2d0d2bf42f3df67c367
+X-GitHub-Login: Limosine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b10b59c488d77f4bf3f5589257d9779d6c07b1c1.
+---
+ pkgs/by-name/ma/matrix-tuwunel/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+index b57e8297ec56..00c932c732b6 100644
+--- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
++++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
+@@ -89,13 +89,13 @@ let
+ in
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "matrix-tuwunel";
+-  version = "1.9.1";
++  version = "1.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "matrix-construct";
+     repo = "tuwunel";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-MBHChIMNLrP7u8ECRroGiniRGtZGArrpRPfAdkOaOXg=";
++    hash = "sha256-5X43mZamOaqRyyMChwJ966kpfCbNYBks4O8KM+3h2L4=";
+   };
+ 
+   # Integration tests require networking. Only run the unit tests.
+@@ -104,7 +104,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     "--bins"
+   ];
+ 
+-  cargoHash = "sha256-NDjFv0iKDfkKwOQ3RZ4gO9eQufGf/dmFaGLTcFWH5uw=";
++  cargoHash = "sha256-Jt03Xy2i0GZJcpgm35AvI+8huhidYG3FyDS1YOY2Rmw=";
+ 
+   nativeBuildInputs = [
+     pkg-config
