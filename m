@@ -1,72 +1,399 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/19] swiftPackages.llvmPackages: work around the Darwin stdenv bootstrap
-Date: Tue, 22 Sep 2026 02:26:15 +0000
-Message-ID: <565702.patch.ba5337ab12e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/19] darwin.graphics_cmds: split out of swiftPackages.swift-build
+Date: Tue, 22 Sep 2026 02:26:16 +0000
+Message-ID: <565702.patch.83c0c9ef3995@nixpkgs.nixlore.dev>
 In-Reply-To: <565702@nixpkgs.nixlore.dev>
 References: <565702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/ba5337ab12e33614aa476db32771f177ecedee33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565702/commits/83c0c9ef3995ee388b1962ecf2e4581dab6b4245
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin overlays LLVM in the last stage of its stdenv bootstrap. It tries
-to do this in a way that works with overrides, but it’s not perfect.
-
-To make sure it uses the correct version of compiler-rt and libclang
-with the Clang wrapper in the Swift bootstrap, replace the old versions
-from the stdenv with those from the Swift LLVM fork’s package set.
-
-This is ugly, but we can’t use `wrapCCWith` because it would require
-duplicating a bunch of the logic of the LLVM derivation. This seems like
-a less bad solution to doing that.
 ---
- .../swift/by-name/ll/llvmPackages/package.nix | 19 ++++++++++++++++++-
- 1 file changed, 18 insertions(+), 1 deletion(-)
+ .../by-name/sw/swift-build/extra-bins/copypng | 64 ---------------
+ .../sw/swift-build/extra-bins/tiffutil        | 77 -------------------
+ .../swift/by-name/sw/swift-build/package.nix  | 14 +---
+ .../gr/graphics_cmds/extra-bins/copypng       | 64 +++++++++++++++
+ .../gr/graphics_cmds/extra-bins/tiffutil      | 77 +++++++++++++++++++
+ .../by-name/gr/graphics_cmds/package.nix      | 27 +++++++
+ 6 files changed, 169 insertions(+), 154 deletions(-)
+ delete mode 100755 pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/copypng
+ delete mode 100755 pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/tiffutil
+ create mode 100755 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/copypng
+ create mode 100755 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil
+ create mode 100644 pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix
 
-diff --git a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
-index 0bab45a0b06d..488cd90cb21c 100644
---- a/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
-+++ b/pkgs/development/compilers/swift/by-name/ll/llvmPackages/package.nix
-@@ -10,6 +10,7 @@
-   generateSplicesForMkScope,
-   libuuid,
-   lld,
-+  llvmPackages,
-   llvmPackages_19, # Needs to match the `llvmVersion` of the fork.
-   python3,
-   stdenv,
-@@ -79,7 +80,8 @@ let
-       patchesFn = patches: patches // patchOverrides;
-     }).overrideScope
-       (
--        final: prev: {
-+        final: prev:
-+        {
-           version = swiftLlvmVersion;
-           release_version = llvmVersion;
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/copypng b/pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/copypng
+deleted file mode 100755
+index 634c339ef173..000000000000
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/copypng
++++ /dev/null
+@@ -1,64 +0,0 @@
+-#!/usr/bin/env bash
+-
+-set -eu -o pipefail
+-
+-compress=false
+-optimize=""
+-
+-declare -a files=()
+-
+-echo "All args: $@"
+-
+-for arg in "${@}"; do
+-  echo "Got arg: $arg"
+-  test -n "$arg" && continue # Sometimes xcbuild passes empty arguments
+-  case "$arg" in
+-    -strip-PNG-text)
+-      echo "Removing text chunks"
+-      optimize="--strip tEXt,iTXt,zTXt"
+-      ;;
+-    -skip-PNGs)
+-      echo "Not actually compressing"
+-      compress=false
+-      ;;
+-    -compress)
+-      echo "Actually in fact compressing"
+-      compress=true
+-      ;;
+-    -*)
+-      echo "warning: unrecognized option $1." >&2
+-      ;;
+-    *)
+-      echo "Adding $1 to files"
+-      files+=("$(realpath "$1")")
+-      ;;
+-  esac
+-done
+-
+-echo "Got: ${files[@]} with length ${#files[@]}"
+-
+-case "${#files[@]}" in
+-  0)
+-    echo "error: missing source and destination files" >&2
+-    exit 1
+-    ;;
+-  1)
+-    echo "error: missing destination files" >&2
+-    exit 1
+-    ;;
+-  2)
+-    source=${files[0]}
+-    dest=${files[1]}
+-    ;;
+-  *)
+-    echo "warning: ignoring extra files passed to \`copypng\`"
+-    source=${files[0]}
+-    dest=${files[1]}
+-    ;;
+-esac
+-
+-if $compress; then
+-  oxipng $optimize "$source" --force --out "$dest"
+-else
+-  @coreutils@/bin/cp "$source" "$dest"
+-fi
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/tiffutil b/pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/tiffutil
+deleted file mode 100755
+index b987913d59f1..000000000000
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-build/extra-bins/tiffutil
++++ /dev/null
+@@ -1,77 +0,0 @@
+-#!/usr/bin/env bash
+-
+-set -eux -o pipefail
+-
+-compression=""
+-cmd=copy
+-outfile=""
+-
+-declare -a files=()
+-
+-while [ "$#" -gt 0 ]; do
+-  test -z "$1" && continue # Sometimes xcbuild passes empty arguments
+-  case "$1" in
+-    -none)
+-      compression=""
+-      ;;
+-    -lzw)
+-      compression="-c lzw"
+-      ;;
+-    -packbits)
+-      compression="-c packbits"
+-      ;;
+-    -cat)
+-      cmd=cat
+-      ;;
+-    -catnosizecheck)
+-      echo "warning: size checks are not implemented" >&2
+-      cmd=cat
+-      ;;
+-    -cathidpicheck)
+-      echo "warning: DPI guidelines checks are not implemented" >&2
+-      cmd=cat
+-      ;;
+-    -extract)
+-      shift
+-      index=$1
+-      shift
+-      file=$(realpath "$1")
+-      files+=("$file,$index")
+-      ;;
+-    -info|-verboseinfo|-dump)
+-      cmd=info
+-      ;;
+-    -out)
+-      shift
+-      outfile=$(realpath "$1")
+-      ;;
+-    *)
+-      files+=("$(realpath "$1")")
+-      ;;
+-  esac
+-  shift
+-done
+-
+-echo "Files: ${files[@]}"
+-case "${#files[@]},$cmd" in
+-  0,*)
+-    echo "error: missing source and destination files" >&2
+-    exit 1
+-    ;;
+-  1,*)
+-    echo "Got one file, yay"
+-    ;;
+-  *,copy|*,info)
+-    echo "error: too many input files specified"
+-    exit 1
+-    ;;
+-esac
+-
+-case $cmd in
+-  cat|copy)
+-    tiffcp $compression "${files[@]}" "$outfile"
+-    ;;
+-  info)
+-    tiffinfo "${files[@]}"
+-    ;;
+-esac
+diff --git a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
+index e13b8b65de2f..5138db933155 100644
+--- a/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
++++ b/pkgs/development/compilers/swift/by-name/sw/swift-build/package.nix
+@@ -28,18 +28,6 @@
+ }:
  
-@@ -196,6 +198,21 @@ let
-             # The stdenv passed in from the package set arguments is the Clang-based stdenv from `swift-packages.nix`.
-             final.callPackage swiftLLDB.override { inherit stdenv; };
-         }
-+        // lib.optionalAttrs (lib.systems.equals stdenv.buildPlatform stdenv.hostPlatform) {
-+          # Darwin overlays `systemLibcxxClang` when not cross-compiling, which captures compiler-rt from the bootstrap.
-+          # That’s expected and necessary, but it makes replacing the compiler-rt used in the wrapper messy.
-+          systemLibcxxClang = prev.systemLibcxxClang.override (old: {
-+            extraPackages = [ final.compiler-rt-libc ];
-+            extraBuildCommands =
-+              let
-+                darwinCompilerRt = lib.head old.extraPackages;
-+              in
-+              lib.replaceStrings
-+                [ "${lib.getLib llvmPackages.libclang}" darwinCompilerRt.out.outPath ]
-+                [ "${lib.getLib final.libclang}" "${final.compiler-rt-libc}" ]
-+                old.extraBuildCommands;
-+          });
-+        }
-       );
+ let
+-  graphics_cmds = stdenvNoCC.mkDerivation {
+-    pname = "graphics_cmds";
+-    version = "1";
+-
+-    # Note: These depend on oxipng and tools from libtiff, but we don’t want to pull them into the Swift Build
+-    # closure unnecessarily. Packages using those commands will have to add them themselves.
+-    buildCommand = ''
+-      install -m755 -D ${replaceVars ./extra-bins/copypng { inherit coreutils; }} "$out/bin/copypng"
+-      install -m755 -D ${replaceVars ./extra-bins/tiffutil { }} "$out/bin/tiffutil"
+-    '';
+-  };
+-
+   swiftPlatform = stdenv.hostPlatform.swift.platform;
  in
- llvmPackages_swift
+ 
+@@ -65,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # Remove as many impure paths as possible.
+     (replaceVars ./patches/0001-replace-impure-paths.patch {
+       xcrun = if stdenv.hostPlatform.isDarwin then xcbuild.xcrun else "/not-supported";
+-      inherit graphics_cmds;
++      inherit (darwin) graphics_cmds;
+       coreutils = lib.getBin coreutils;
+       diffutils = lib.getBin diffutils;
+       gnused = lib.getBin gnused;
+diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/copypng b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/copypng
+new file mode 100755
+index 000000000000..e62fa08a4642
+--- /dev/null
++++ b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/copypng
+@@ -0,0 +1,64 @@
++#!/usr/bin/env bash
++
++set -eu -o pipefail
++
++compress=false
++optimize=""
++
++declare -a files=()
++
++echo "All args: $@"
++
++for arg in "${@}"; do
++  echo "Got arg: $arg"
++  test -n "$arg" && continue # Sometimes xcbuild passes empty arguments
++  case "$arg" in
++    -strip-PNG-text)
++      echo "Removing text chunks"
++      optimize="--strip tEXt,iTXt,zTXt"
++      ;;
++    -skip-PNGs)
++      echo "Not actually compressing"
++      compress=false
++      ;;
++    -compress)
++      echo "Actually in fact compressing"
++      compress=true
++      ;;
++    -*)
++      echo "warning: unrecognized option $1." >&2
++      ;;
++    *)
++      echo "Adding $1 to files"
++      files+=("$(realpath "$1")")
++      ;;
++  esac
++done
++
++echo "Got: ${files[@]} with length ${#files[@]}"
++
++case "${#files[@]}" in
++  0)
++    echo "error: missing source and destination files" >&2
++    exit 1
++    ;;
++  1)
++    echo "error: missing destination files" >&2
++    exit 1
++    ;;
++  2)
++    source=${files[0]}
++    dest=${files[1]}
++    ;;
++  *)
++    echo "warning: ignoring extra files passed to \`copypng\`"
++    source=${files[0]}
++    dest=${files[1]}
++    ;;
++esac
++
++if $compress; then
++  @oxipng@/bin/oxipng $optimize "$source" --force --out "$dest"
++else
++  @coreutils@/bin/cp "$source" "$dest"
++fi
+diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil
+new file mode 100755
+index 000000000000..86bdb10641db
+--- /dev/null
++++ b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/extra-bins/tiffutil
+@@ -0,0 +1,77 @@
++#!/usr/bin/env bash
++
++set -eux -o pipefail
++
++compression=""
++cmd=copy
++outfile=""
++
++declare -a files=()
++
++while [ "$#" -gt 0 ]; do
++  test -z "$1" && continue # Sometimes xcbuild passes empty arguments
++  case "$1" in
++    -none)
++      compression=""
++      ;;
++    -lzw)
++      compression="-c lzw"
++      ;;
++    -packbits)
++      compression="-c packbits"
++      ;;
++    -cat)
++      cmd=cat
++      ;;
++    -catnosizecheck)
++      echo "warning: size checks are not implemented" >&2
++      cmd=cat
++      ;;
++    -cathidpicheck)
++      echo "warning: DPI guidelines checks are not implemented" >&2
++      cmd=cat
++      ;;
++    -extract)
++      shift
++      index=$1
++      shift
++      file=$(realpath "$1")
++      files+=("$file,$index")
++      ;;
++    -info|-verboseinfo|-dump)
++      cmd=info
++      ;;
++    -out)
++      shift
++      outfile=$(realpath "$1")
++      ;;
++    *)
++      files+=("$(realpath "$1")")
++      ;;
++  esac
++  shift
++done
++
++echo "Files: ${files[@]}"
++case "${#files[@]},$cmd" in
++  0,*)
++    echo "error: missing source and destination files" >&2
++    exit 1
++    ;;
++  1,*)
++    echo "Got one file, yay"
++    ;;
++  *,copy|*,info)
++    echo "error: too many input files specified"
++    exit 1
++    ;;
++esac
++
++case $cmd in
++  cat|copy)
++    @libtiff@/bin/tiffcp $compression "${files[@]}" "$outfile"
++    ;;
++  info)
++    @libtiff@/bin/tiffinfo "${files[@]}"
++    ;;
++esac
+diff --git a/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix
+new file mode 100644
+index 000000000000..40423cdf0e08
+--- /dev/null
++++ b/pkgs/os-specific/darwin/by-name/gr/graphics_cmds/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  coreutils,
++  libtiff,
++  oxipng,
++  replaceVars,
++  stdenvNoCC,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "graphics_cmds";
++  version = "1";
++
++  buildCommand = ''
++    install -m755 -D ${
++      replaceVars ./extra-bins/copypng { inherit coreutils oxipng; }
++    } "$out/bin/copypng"
++    install -m755 -D ${replaceVars ./extra-bins/tiffutil { inherit libtiff; }} "$out/bin/tiffutil"
++  '';
++
++  meta = {
++    description = "Mostly compatible replacements for copypng and tiffutil";
++    platforms = lib.platforms.unix;
++    license = lib.licenses.mit;
++    teams = [ lib.teams.darwin ];
++  };
++}
