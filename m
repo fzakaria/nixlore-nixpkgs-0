@@ -1,15 +1,15 @@
-From: "CodeF53" <CodeF53@users.noreply.github.com>
+From: "cl0vrfi3ld" <cl0vrfi3ld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readium: init at 0.10.1
-Date: Sun, 20 Sep 2026 17:42:32 +0000
-Message-ID: <546525.reopened.1789926152@nixpkgs.nixlore.dev>
-In-Reply-To: <546525@nixpkgs.nixlore.dev>
-References: <546525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init tbs agent desktop at 4.5.1
+Date: Tue, 22 Sep 2026 13:56:57 +0000
+Message-ID: <546375.c5777829824@nixpkgs.nixlore.dev>
+In-Reply-To: <546375@nixpkgs.nixlore.dev>
+References: <546375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546525
-X-GitHub-Login: CodeF53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546375#issuecomment-5777829824
+X-GitHub-Login: cl0vrfi3ld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Just checking in on this as the package has since been updated to 4.5.4.
