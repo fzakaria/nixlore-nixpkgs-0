@@ -1,38 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zenroom: 5.37.2 -> 5.38.1
-Date: Tue, 22 Sep 2026 00:11:36 +0000
-Message-ID: <565679.patch.7b7aa7524295@nixpkgs.nixlore.dev>
-In-Reply-To: <565679@nixpkgs.nixlore.dev>
-References: <565679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.mypy-boto3-*: updates
+Date: Tue, 22 Sep 2026 00:14:46 +0000
+Message-ID: <565673.c5769409317@nixpkgs.nixlore.dev>
+In-Reply-To: <565673@nixpkgs.nixlore.dev>
+References: <565673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565679/commits/7b7aa7524295803f176110eb7a925f51aa4f23ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565673#issuecomment-5769409317
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zenroom/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ze/zenroom/package.nix b/pkgs/by-name/ze/zenroom/package.nix
-index ad212d45432a..7982964b1d0b 100644
---- a/pkgs/by-name/ze/zenroom/package.nix
-+++ b/pkgs/by-name/ze/zenroom/package.nix
-@@ -30,13 +30,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "zenroom";
--  version = "5.37.2";
-+  version = "5.38.1";
- 
-   src = fetchFromGitHub {
-     owner = "dyne";
-     repo = "Zenroom";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gNUclaXF7C2yBywo1TAwHOfB9Pe17g6fCLhEcFq8JL0=";
-+    hash = "sha256-FDGIMeWzhHSLsVUAH/y3cgJbkXzzX3yiHjXeSL2xnto=";
-     postFetch = ''
-       # conflict on case-insensitive filesystems
-       pushd $out/docs/examples/zencode_cookbook/cookbook_when
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565673`
+Commit: `f2ab9848bb47647722fa115cf4a68663074bd10a`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-billingconductor
+- python313Packages.mypy-boto3-docdb
+- python313Packages.mypy-boto3-sagemaker
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-billingconductor
+- python314Packages.mypy-boto3-docdb
+- python314Packages.mypy-boto3-sagemaker
