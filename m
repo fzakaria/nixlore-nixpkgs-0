@@ -1,42 +1,27 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] macdown-se: init at 1.0.0
-Date: Tue, 22 Sep 2026 09:19:04 +0000
-Message-ID: <565297.c5774055910@nixpkgs.nixlore.dev>
-In-Reply-To: <565297@nixpkgs.nixlore.dev>
-References: <565297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-comp: add xrdb to PATH
+Date: Tue, 22 Sep 2026 09:32:26 +0000
+Message-ID: <565236.rc4070222517@nixpkgs.nixlore.dev>
+In-Reply-To: <565236.patch.d04cdd859c37@nixpkgs.nixlore.dev>
+References: <565236@nixpkgs.nixlore.dev> <565236.patch.d04cdd859c37@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565297#issuecomment-5774055910
-X-GitHub-Login: iedame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565236#discussion_r4070222517
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## :x: `nixpkgs-review` result
+> diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
+> @@ -60,6 +62,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>  
+> +  # With Xwayland, cosmic-comp calls out to `xrdb -merge` to set
+> +  # `Xcursor.size` and `Xcursor.theme` for X11 clients (src/xwayland.rs,
+> +  # upstream pop-os/cosmic-comp#1976). Without it on PATH it logs
+> +  # "`xrdb` not found, cannot update Xresources." and X11 clients fall back
+> +  # to libXcursor's screen-derived default cursor size.
+> +  preFixup = lib.optionalString withXWayland ''
+> +    libcosmicAppWrapperArgs+=(--prefix PATH : ${lib.makeBinPath [ xrdb ]})
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
-
-Command: `nixpkgs-review pr 565297`
-Commit: [`90c93ca5fd88e1267a1ece756bcac1af0c0489eb`](https://github.com/NixOS/nixpkgs/commit/90c93ca5fd88e1267a1ece756bcac1af0c0489eb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/90c93ca5fd88e1267a1ece756bcac1af0c0489eb..pull/565297/head))
-Merge: [`8768b98e56a899b413a5525f9a5195dd3916efda`](https://github.com/NixOS/nixpkgs/commit/8768b98e56a899b413a5525f9a5195dd3916efda)
-
-Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35709296722/attempts/1
-
----
-### `x86_64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-linux`
-:white_check_mark: *No rebuilds*
-
----
-### `x86_64-darwin`
-:white_check_mark: *No rebuilds*
-
----
-### `aarch64-darwin` (sandbox = relaxed)
-
-  :x: 1 package failed to build:
-
-- macdown-se
+If all the `withXWayland` override does is add `xrdb` to the package wrapper and not `xwayland`, it seems like a misnomer
