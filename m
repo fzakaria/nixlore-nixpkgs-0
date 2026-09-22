@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-26.05] nextcloud{33,34,35}.packages.apps.onlyoffice: add missing hash
-Date: Tue, 22 Sep 2026 22:23:41 +0000
-Message-ID: <566019.r5284544239@nixpkgs.nixlore.dev>
-In-Reply-To: <566019@nixpkgs.nixlore.dev>
-References: <566019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weave: 0.3.6 -> 0.5.4
+Date: Tue, 22 Sep 2026 22:26:57 +0000
+Message-ID: <565684.c5785240135@nixpkgs.nixlore.dev>
+In-Reply-To: <565684@nixpkgs.nixlore.dev>
+References: <565684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566019#pullrequestreview-5284544239
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565684#issuecomment-5785240135
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://r.ryantm.com/log/weave/2026-09-14.log
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+that's why
