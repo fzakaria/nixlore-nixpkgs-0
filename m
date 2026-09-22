@@ -1,21 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "eiskasten" <eiskasten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bb-launcher: init at 16.12
-Date: Mon, 21 Sep 2026 23:08:14 +0000
-Message-ID: <553579.r5272668415@nixpkgs.nixlore.dev>
-In-Reply-To: <553579@nixpkgs.nixlore.dev>
-References: <553579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/acme: Add renewal fail config option
+Date: Tue, 22 Sep 2026 13:33:58 +0000
+Message-ID: <553704.c5777486174@nixpkgs.nixlore.dev>
+In-Reply-To: <553704@nixpkgs.nixlore.dev>
+References: <553704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553579#pullrequestreview-5272668415
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/553704#issuecomment-5777486174
+X-GitHub-Login: eiskasten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-https://github.com/user-attachments/assets/58098a4a-cd5c-4df1-8b9d-5ff6eb570078
-
-Patches and mods working.
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+no worries. but i guess this pr needs some workflow approvals in order to run the remaining build checks, right?
