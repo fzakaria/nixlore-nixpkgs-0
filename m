@@ -1,106 +1,19 @@
-From: "SandaruKasa" <SandaruKasa@users.noreply.github.com>
+From: "samestep" <samestep@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/printing: `cups-pdf` fails with `systemd.enableStrictShellChecks`
-Date: Tue, 22 Sep 2026 14:10:33 +0000
-Message-ID: <565864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shader-slang: 2026.17.1 -> 2026.18
+Date: Tue, 22 Sep 2026 14:12:13 +0000
+Message-ID: <565843.r5279279698@nixpkgs.nixlore.dev>
+In-Reply-To: <565843@nixpkgs.nixlore.dev>
+References: <565843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/565864
-X-GitHub-Login: SandaruKasa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565843#pullrequestreview-5279279698
+X-GitHub-Login: samestep
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Approved.
 
-- Unstable (26.11)
+@NixOS/nixpkgs-merge-bot merge
 
-### Describe the bug
-
-`services.printing.cups-pdf.enable = true;` causes system to fail to build if `systemd.enableStrictShellChecks = true;`
-
-### Steps to reproduce
-
-
-```nix
-{
-  # Mandatory
-  system.stateVersion = "25.11";
-  nixpkgs.hostPlatform = "x86_64-linux";
-  fileSystems."/" = {
-    device = "/dev/sda";
-    fsType = "ext4";
-  };
-  boot.loader = {
-    systemd-boot.enable = true;
-  };
-
-  # The issue
-  systemd.enableStrictShellChecks = true;
-  services.printing = {
-    enable = true;
-    cups-pdf.enable = true;
-  };
-
-  # Shrink closure
-  appstream.enable = false;
-  documentation.enable = false;
-  nix.channel.enable = false;
-  system.disableInstallerTools = true;
-}
-```
-+ nixpkgs 35e212742ceab4ae1dcfbfd9039a39215c816e8e
-
-### Expected behaviour
-
-Builds fine
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-> In /nix/store/q57kfv3cnf9c476p08n1hzhw79zk0nnz-unit-script-cups-post-start/bin/cups-post-start line 9:
-> lpadmin -ppdf '-Dvirtual printer for cups-pdf instance pdf' -E '-L/var/spool/cups-pdf-pdf/users/${USER}' -mCUPS-PDF_opt.ppd -vcups-pdf:/pdf
->                                                                ^-- SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 7.2.6, NixOS, 26.11 (Zokor), 26.11.20260921.35e2127`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.35.2`
- - nixpkgs: `/nix/store/r7za33s0jhp3k9v5z63p2hp3zhni0zbk-source`
-
-### Notify maintainers
-
-@Yarny0
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-- [x] I assert that I have read the [automation/AI policy](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy) and that this issue report complies with it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/565864
+Reviewed-by: samestep <samestep@users.noreply.github.com>
