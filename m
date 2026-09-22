@@ -1,17 +1,51 @@
-From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
+From: "tallesCoelho" <tallesCoelho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] go_1_{26,27}: stop misusing build script environment variables
-Date: Tue, 22 Sep 2026 00:54:35 +0000
-Message-ID: <565635.rc4067650104@nixpkgs.nixlore.dev>
-In-Reply-To: <565635.patch.fee211b582c3@nixpkgs.nixlore.dev>
-References: <565635@nixpkgs.nixlore.dev> <565635.patch.fee211b582c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] megasync: fix launch at login
+Date: Tue, 22 Sep 2026 00:55:01 +0000
+Message-ID: <565685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565635#discussion_r4067650104
-X-GitHub-Login: whispersofthedawn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565685
+X-GitHub-Login: tallesCoelho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/go/1.26.nix b/pkgs/development/compilers/go/1.26.nix
+The "Launch at login" toggle currently has no effect. As shown in the [upstream implementation](https://github.com/meganz/MEGAsync/blob/22e72f5ac548d5024b13eef773fb31dceab99332/src/MEGASync/platform/linux/PlatformImplementation.cpp#L95), MEGAsync enables the option by copying its `.desktop` file out of `/usr/share/applications`, where it isn't installed on NixOS, so the copy silently fails.
 
-[minor] this seems out of place now. i can't see anything that would need a c compiler to provide something here (other than the old `CXX_FOR_TARGET`, but even that used an explicit path). we've traced the addition of this back to f4033eeeafc0c180a45c9e17b9577e6ce2c93681, but with the explicit compiler paths provided in `CC_FOR_TARGET`/`CXX_FOR_TARGET`, we think this can be removed?
+This patches the lookup to use `$out/share/applications` instead.
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/565685
+base-commit: 3c709b5b29cf5a8623067c6c51bf6d9b676887dc
