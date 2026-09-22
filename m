@@ -1,39 +1,68 @@
 From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.exllamav3: clean up
-Date: Tue, 22 Sep 2026 17:12:41 +0000
-Message-ID: <565935.patch.ee17d72f63ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] tabbyapi: clean up
+Date: Tue, 22 Sep 2026 17:12:42 +0000
+Message-ID: <565935.patch.68bb64de3f99@nixpkgs.nixlore.dev>
 In-Reply-To: <565935@nixpkgs.nixlore.dev>
 References: <565935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565935/commits/ee17d72f63ca0919c1059a58f175cefc3b7105be
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565935/commits/68bb64de3f999576c7b2beb08e980c6a70bc7261
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/exllamav3/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/by-name/ta/tabbyapi/package.nix | 18 +-----------------
+ 1 file changed, 1 insertion(+), 17 deletions(-)
 
-diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
-index 94d9fdd225d2..09c46b21784b 100644
---- a/pkgs/development/python-modules/exllamav3/default.nix
-+++ b/pkgs/development/python-modules/exllamav3/default.nix
-@@ -7,7 +7,6 @@
- 
-   setuptools,
- 
--  flash-linear-attention,
-   llguidance,
-   marisa-trie,
-   ninja,
-@@ -68,7 +67,7 @@ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+diff --git a/pkgs/by-name/ta/tabbyapi/package.nix b/pkgs/by-name/ta/tabbyapi/package.nix
+index ca112bb2b11d..6fcdb67bc8cd 100644
+--- a/pkgs/by-name/ta/tabbyapi/package.nix
++++ b/pkgs/by-name/ta/tabbyapi/package.nix
+@@ -23,10 +23,6 @@ python3Packages.buildPythonApplication {
+     wheel
    ];
  
-   dependencies = [
--    flash-linear-attention # Upstream vendors it instead
-+    # Upstream has a vendored modified flash-linear-attention
-     llguidance
-     marisa-trie
-     numpy
+-  nativeBuildInputs = with python3Packages; [
+-    pythonRelaxDepsHook
+-  ];
+-
+   pythonRelaxDeps = [
+     "pydantic"
+   ];
+@@ -53,7 +49,6 @@ python3Packages.buildPythonApplication {
+       httptools
+       pillow
+       requests
+-      numpy
+       setuptools
+ 
+       exllamav3
+@@ -67,17 +62,6 @@ python3Packages.buildPythonApplication {
+   '';
+ 
+   optional-dependencies = with python3Packages; {
+-    amd = [
+-      pytorch-triton-rocm
+-      torch
+-    ];
+-    cu118 = [
+-      torch
+-    ];
+-    cu121 = [
+-      flash-attn
+-      torch
+-    ];
+     dev = [
+       ruff
+     ];
+@@ -104,7 +88,7 @@ python3Packages.buildPythonApplication {
+ 
+   passthru = {
+     cudaSupport = python3Packages.torch.cudaSupport;
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
+   };
+ 
+   meta = {
