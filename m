@@ -1,18 +1,18 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pce-fast: 0-unstable-2026-08-28 -> 0-unstable-2026-09-18
-Date: Tue, 22 Sep 2026 16:39:35 +0000
-Message-ID: <565701.c5780302108@nixpkgs.nixlore.dev>
-In-Reply-To: <565701@nixpkgs.nixlore.dev>
-References: <565701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-collector: 3.0.0 -> 3.1.0
+Date: Tue, 22 Sep 2026 16:39:36 +0000
+Message-ID: <565870.c5780302339@nixpkgs.nixlore.dev>
+In-Reply-To: <565870@nixpkgs.nixlore.dev>
+References: <565870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565701#issuecomment-5780302108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565870#issuecomment-5780302339
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@igorcafe wants to merge this PR.
+@paepckehh wants to merge this PR.
 
 Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
 - :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
@@ -24,7 +24,7 @@ Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
   - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
 - :white_check_mark: PR is not a draft
 - :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: igorcafe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: igorcafe is a maintainer of all touched packages on the master branch.
+- :white_check_mark: paepckehh is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: paepckehh is a maintainer of all touched packages on the master branch.
 
 :heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
