@@ -1,51 +1,150 @@
-From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
+From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] git-bug: 0.10.1 -> 0.11.0
-Date: Tue, 22 Sep 2026 17:22:40 +0000
-Message-ID: <565938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] git-bug: 0.10.1 -> 0.11.0
+Date: Tue, 22 Sep 2026 17:22:41 +0000
+Message-ID: <565938.patch.d347ac79db8d@nixpkgs.nixlore.dev>
+In-Reply-To: <565938@nixpkgs.nixlore.dev>
+References: <565938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565938/commits/d347ac79db8d907323f376858a93a00c96b5cfb8
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Includes the webui, which now has to be built through pnpm, as a separate step. Opting not to use the upstream makefile here, but the build should otherwise be equivalent.
-
-Supersedes #565871 (and borrows the new hashes from there)
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+https://github.com/git-bug/git-bug/releases/tag/v0.11.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565938
-base-commit: 5250320b28505e19835af2d930604bb2c938376c
+ pkgs/by-name/gi/git-bug/package.nix | 94 ++++++++++++++++++++++++-----
+ 1 file changed, 79 insertions(+), 15 deletions(-)
+
+diff --git a/pkgs/by-name/gi/git-bug/package.nix b/pkgs/by-name/gi/git-bug/package.nix
+index a426932eb317..6488329ca83b 100644
+--- a/pkgs/by-name/gi/git-bug/package.nix
++++ b/pkgs/by-name/gi/git-bug/package.nix
+@@ -1,30 +1,103 @@
+ {
+   lib,
+   buildGoModule,
++  stdenvNoCC,
+   fetchFromGitHub,
+   gitMinimal,
+   installShellFiles,
++  pnpm_10,
++  pnpmConfigHook,
++  pnpmBuildHook,
++  fetchPnpmDeps,
++  nodejs,
+ }:
+-
++let
++  pnpm = pnpm_10;
++in
+ buildGoModule (finalAttrs: {
+   pname = "git-bug";
+-  version = "0.10.1";
++  version = "0.11.0";
++
++  __structuredAttrs = true;
+ 
+   src = fetchFromGitHub {
+     owner = "git-bug";
+     repo = "git-bug";
+     rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-iLYhVv6QMZStuNtxvvIylFSVb1zLfC58NU2QJChFfug=";
++    hash = "sha256-lyQy6P929SQcmXZ1GI+5MtXoYD0b0xr69X9/y+1xCUs=";
++  };
++
++  webui = stdenvNoCC.mkDerivation {
++    inherit (finalAttrs) version src;
++    pname = "${finalAttrs.pname}-webui";
++
++    pnpmDeps = fetchPnpmDeps {
++      inherit (finalAttrs)
++        pname
++        version
++        src
++        ;
++      inherit pnpm;
++
++      sourceRoot = "${finalAttrs.src.name}/webui";
++      fetcherVersion = 4;
++      hash = "sha256-CQC+VWv9HwEiDQlS7t03k8zkqQLMGG7sX8qL3boFlhQ=";
++    };
++
++    nativeBuildInputs = [
++      pnpm
++      nodejs
++      pnpmConfigHook
++      pnpmBuildHook
++    ];
++
++    pnpmRoot = "webui";
++
++    installPhase = ''
++      runHook preInstall
++
++      cp -r webui/ $out
++
++      runHook postInstall
++    '';
+   };
+ 
+-  vendorHash = "sha256-qztAkP+CHhryhfv1uKHEpDutofMwHGun7Vr30BHWAOE=";
++  vendorHash = "sha256-TwAgpdlitF3O68wA+jyagifrLSRG7WCCZvJ1XJjP/pI=";
+ 
+-  nativeBuildInputs = [ installShellFiles ];
++  overrideModAttrs = _: {
++    # prevent `go mod vendor` from finding Go stuff in webui's node_modules
++    preBuild = "";
++  };
++
++  nativeBuildInputs = [
++    installShellFiles
++  ];
+ 
+   nativeCheckInputs = [
+     gitMinimal
+   ];
+ 
++  excludedPackages = [
++    "./webui/node_modules"
++    "cmd"
++    "doc"
++    "completion"
++  ];
++
++  tags = [
++    "webui"
++  ];
++
++  ldflags = [
++    "-X main.version=${finalAttrs.version}"
++  ];
++
++  preBuild = ''
++    rm -rf webui
++    cp -r ${finalAttrs.webui} webui
++    CC="$CC_FOR_BUILD" LD="$CC_FOR_BUILD" GOOS= GOARCH= go generate
++  '';
++
+   checkFlags =
+     let
+       integrationTests = [
+@@ -40,16 +113,7 @@ buildGoModule (finalAttrs: {
+       "-skip=^${lib.concatStringsSep "$|^" integrationTests}$"
+     ];
+ 
+-  excludedPackages = [
+-    "doc"
+-    "misc"
+-  ];
+-
+-  ldflags = [
+-    "-X github.com/git-bug/git-bug/commands.GitCommit=v${finalAttrs.version}"
+-    "-X github.com/git-bug/git-bug/commands.GitLastTag=${finalAttrs.version}"
+-    "-X github.com/git-bug/git-bug/commands.GitExactTag=${finalAttrs.version}"
+-  ];
++  __darwinAllowLocalNetworking = true;
+ 
+   postInstall = ''
+     installShellCompletion \
