@@ -1,89 +1,181 @@
-From: "betaboon" <betaboon@users.noreply.github.com>
+From: "betaboon" <betaboon@0x80.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mise: 2026.8.6 -> 2026.9.18
-Date: Tue, 22 Sep 2026 18:11:22 +0000
-Message-ID: <565961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mise: 2026.8.6 -> 2026.9.13
+Date: Tue, 22 Sep 2026 18:11:23 +0000
+Message-ID: <565961.patch.6feafd9c75fd@nixpkgs.nixlore.dev>
+In-Reply-To: <565961@nixpkgs.nixlore.dev>
+References: <565961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565961/commits/6feafd9c75fd396726b93cfc44356dba5a013cfe
 X-GitHub-Login: betaboon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jdx/mise/releases/tag/v2026.9.13
-https://github.com/jdx/mise/releases/tag/v2026.9.14
-https://github.com/jdx/mise/releases/tag/v2026.9.15
-https://github.com/jdx/mise/releases/tag/v2026.9.16
-https://github.com/jdx/mise/releases/tag/v2026.9.17
-https://github.com/jdx/mise/releases/tag/v2026.9.18
+Changelog: https://github.com/jdx/mise/releases/tag/v2026.9.13
 
-Five commits: the 2026.9.13 update, which moves the check phase onto nextest; a follow-up to 2026.9.15, which adapts to upstream's workspace split; and small bumps to 2026.9.16, 2026.9.17 and 2026.9.18.
+Run the test suite under cargo-nextest, the runner it is written for
+(upstream CI and .config/nextest.toml): tests move or unlink the process
+working directory, which under cargo test's single shared process strands
+every later current_dir() call and fails ~23 unrelated tests on darwin.
+Process-per-test makes that structural problem disappear, and the previous
+dontUseCargoParallelTests workaround was already chasing it.
 
-### 2026.8.6 -> 2026.9.13
+- NEXTEST_PROFILE=ci-shared is upstream's profile for shared runners: no
+  250ms slow-timeout terminations, no retries.
+- checkFlags use `--skip PATTERN`; nextest's libtest emulation rejects
+  `--skip=`.
+- Helpers spawned with PATH=/usr/bin:/bin get coreutils prepended, and the
+  age-plugin-se test fixture's env shebang is substituted.
+- The usage substitutions in postInstall no longer apply: completions call
+  `mise __complete_word__` now.
 
-The mise commit also moves the check phase onto `cargo nextest`, the runner the suite is written for (upstream CI runs it exclusively; the repo ships `.config/nextest.toml`). Tests move or unlink the process cwd, so under `cargo test`'s single shared process every later `env::current_dir()` fails with ENOENT once one test has done so — ~23 unrelated tests fail on darwin. Process-per-test makes the class disappear. `dontUseCargoParallelTests` stays: the tests share one fixed fixture `$HOME`, and without it the hook's `-j $NIX_BUILD_CORES` would override upstream's `test-threads = 1`.
-
-- `NEXTEST_PROFILE=ci-shared` is upstream's profile for shared runnersslow-timeout kills, no retrie
-- `checkFlags` switch to `--skip PATTERN` (two list elements); nextestemulation rejects `--skip=`.
-- `dont-reset-fixtures-when-listing.patch` is dropped — submitted upstjdx/mise#13455 and contained
-- coreutils prepended for helpers spawned with `PATH=/usr/bin:/bin`; `fixture shebang substituted.
-- `postInstall` `usage` substitutions dropped: completions call `mise __complete_word__` now.
-- Four Linux-only skips — upstream runs unit tests on macOS/Windows only, so these   never ran on Linux anywhere: diutil`, the spm probe symlinks `/bin/cp` (upstream's own `default.nix` skips it too), and `archive_boundary` chmods setuid.
-
-Overlaps #561305 (2026.8.6 → ` substitution breaks the spmassertion on darwin and doesn't help on Linux (the `sh` canary fires first). Under nextest the test passes unmodpped on Linux.
-
-### 2026.9.13 -> 2026.9.15
-
-Upstream split mise into a lis (jdx/mise#13647 andpredecessors); most of the code we patch, and its tests, moved to `crates/mise-util`.
-
-- The `git`, `env_diff`, `cmd`, `inline_command` and `age-plugin-se` substitutifollow the code into `crates/ng one moves to`src/testing.rs`.                                                              - `mise-util` is tested alongse --package mise-util`).Otherwise the tests for the patched runtime code (`git`, `env_diff`) and the tesubstitutions would silently test:unit-ci` runs every other workspace member in a second pass with default features; we don't — those cratearen't patched here, and a sech of the dependency tree witha different feature set. Running `mise-util` in the same pass costs no extra   compilation: `mise --all-featof `mise-util`'s features.
-- `mise-util`'s own tests keep caches under the real `$HOME` (only mise's test constructor isolates it), so t a temp dir.
-- Two new darwin skips, both new in 2026.9.15 and both needing a running cfprefsd like the `system::defaults` skips(`test_host_uuid_names_core_foundation_byhost_files`, `test_sandboxed_round_trip_wr
-
-### 2026.9.15 -> 2026.9.16
-
-- Upstream moved the `cmd` teil/src/cmd.rs` into`crates/mise-util/src/cmd/tests.rs`; the `PATH=/usr/bin:/bin` substitution follows
-them. All other substitutions
-
-### 2026.9.16 -> 2026.9.17
-
-- Version and hash bump only;ps still apply unchanged.
-
-### 2026.9.17 -> 2026.9.18
-
-- Version and hash bump only;ps still apply unchanged. The62 new tests (among them additions to `crates/mise-util/src/cmd/tests.rs`) pass on
-darwin without new skips.
-
-aarch64-darwin, 2026.9.18:
-
-```
-Summary [ 153.563s] 4658 tests run: 4658 passed, 356 skipped
-```
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux (passed at 2026.9.12; not re-run since — `mise-util`'s tests have
-never run on Linux)
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-  - [ ] x86_64-darwin
-- Tested, as applicable:
-  - [x] [Package tests] at `passthru.tests` (`mise.tests.version`, `mise.tests.usageCompat`; aar
-- [ ] Ran `nixpkgs-review` on this PR.
-- [x] Tested basic functionalsually in `./result/bin/`).
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other
-READMEs.
-- [x] Follows the [automation/AI policy] (AI-assisted: Claude Code; models:
-anthropic/claude-fable-5, antropic/claude-opus-5-5;disclosed on all five mise commits via `Co-Authored-by:` trailers. This PR description
-was also drafted with Claude
-
-[CONTRIBUTING.md]: https://gib/master/CONTRIBUTING.md
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[maintainers/README.md]:https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[automation/AI policy]:https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[Package tests]:https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-
+Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565961
-base-commit: 5368937fa890390c4db533b8af5e48583cab0c43
+ pkgs/by-name/mi/mise/package.nix | 82 ++++++++++++++++++++++++++------
+ 1 file changed, 68 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/by-name/mi/mise/package.nix b/pkgs/by-name/mi/mise/package.nix
+index 39253c125873..6db9b3e738c6 100644
+--- a/pkgs/by-name/mi/mise/package.nix
++++ b/pkgs/by-name/mi/mise/package.nix
+@@ -14,6 +14,7 @@
+   cmake,
+   cacert,
+   tzdata,
++  python3,
+   usage,
+   testers,
+   runCommand,
+@@ -22,16 +23,16 @@
+ 
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "mise";
+-  version = "2026.8.6";
++  version = "2026.9.13";
+ 
+   src = fetchFromGitHub {
+     owner = "jdx";
+     repo = "mise";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-dm+cIb6i+npYSIUfxaEi3ohumeT9lXXlQwYREndwZFE=";
++    hash = "sha256-kl576zWsww9cOOX41e14uDkr5Zcig7Pp/iXmNqBR+lI=";
+   };
+ 
+-  cargoHash = "sha256-VzRNo2fa4n4oOw27itjFebKpIhSdm8UmI/xdBBJIh9g=";
++  cargoHash = "sha256-QgoMmPXsKCdNnepfYusJza+7z0zQNmaNVzKTw36qesk=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+@@ -59,13 +60,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     substituteInPlace ./src/cli/direnv/exec.rs \
+       --replace-fail '"env"' '"${lib.getExe' coreutils "env"}"' \
+       --replace-fail 'cmd!("direnv"' 'cmd!("${lib.getExe direnv}"'
++
++    # tests spawn helpers with PATH=/usr/bin:/bin, which is near-empty here
++    substituteInPlace ./src/cmd.rs \
++      --replace-fail '.env("PATH", "/usr/bin:/bin")' '.env("PATH", "${lib.getBin coreutils}/bin:/usr/bin:/bin")'
++
++    substituteInPlace ./src/inline_command.rs \
++      --replace-fail '.env("PATH", "/usr/bin:/bin")' '.env("PATH", "${lib.getBin coreutils}/bin:/usr/bin:/bin")' \
++      --replace-fail 'Command::new("/bin/sh")' 'Command::new("${lib.getExe' bash "sh"}")'
++
++    substituteInPlace ./src/agecrypt/fixtures/age-plugin-se.py \
++      --replace-fail '#!/usr/bin/env python3' '#!${lib.getExe python3}'
+   '';
+ 
+   nativeCheckInputs = [
+     cacert
+     cmake
++    coreutils
+     # gix spawns git-upload-pack by name in file:// clone tests.
+     git
++    python3
+     rustPlatform.bindgenHook
+   ];
+ 
+@@ -74,33 +88,73 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     NIX_CFLAGS_COMPILE = "-Wno-error";
+     # tera date helper tests look up timezone data via TZDIR.
+     TZDIR = "${tzdata}/share/zoneinfo";
++    # the other profiles' 250ms slow-timeout kills tests on loaded builders
++    NEXTEST_PROFILE = "ci-shared";
+   };
+ 
++  # the suite assumes nextest's process-per-test model: tests move or unlink
++  # the process cwd, which strands later tests in a shared `cargo test` process
++  useNextest = true;
++
++  # nextest's libtest emulation takes `--skip PATTERN`, not `--skip=`
+   checkFlags = [
+     # last_modified will always be different in nix
+-    "--skip=tera::tests::test_last_modified"
++    "--skip"
++    "tera::tests::test_last_modified"
++    # bootstrapping node-gyp through aube requires network access
++    "--skip"
++    "mise_binary_services_aube_node_gyp_bootstrap_trampoline"
++    # we don't care about brew tests and a lot of them fails here
++    "--skip"
++    "system::packages::brew::cask::tests::"
+   ]
+-  ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     # shell out to macOS system binaries that the darwin sandbox refuses to exec
+-    "--skip=system::defaults::tests::test_status_missing_keys_are_unset"
+-    # we don't care about brew tests and a lot of them fails here
+-    "--skip=system::packages::brew::cask::tests::"
++    "--skip"
++    "system::defaults::tests::test_status_missing_keys_are_unset"
++    # need a running cfprefsd
++    "--skip"
++    "system::defaults::tests::test_dock_apps_native_round_trip"
++    "--skip"
++    "system::defaults::tests::test_host_scopes_are_independent"
++    "--skip"
++    "system::defaults::tests::test_nested_value_round_trip"
++    "--skip"
++    "system::defaults::tests::test_patch_native_round_trip_and_preflight"
++    # sandbox-exec is unavailable in the sandbox
++    "--skip"
++    "sandbox::macos::tests::"
++    "--skip"
++    "cmd::tests::test_macos_sandbox_preserves_piped_stdin"
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    # un_dmg shells out to hdiutil
++    "--skip"
++    "file::tests::un_dmg_accepts_license_and_extracts_app"
++    "--skip"
++    "file::tests::un_dmg_extracts_app_without_license"
++    # the copy probe symlinks /bin/cp, which the sandbox does not provide
++    "--skip"
++    "backend::spm::tests::test_inline_install_command_uses_install_environment"
++    # chmods setuid, which the sandbox refuses
++    "--skip"
++    "system_install::tests::archive_boundary"
+   ];
+ 
+-  cargoTestFlags = [ "--all-features" ];
+-  # some tests access the same folders, don't test in parallel to avoid race conditions
++  # every test process resets the same fixed $HOME/cwd
+   dontUseCargoParallelTests = true;
+ 
++  cargoTestFlags = [
++    "--all-features"
++    "--no-fail-fast"
++  ];
++
+   # HTTP tests use mock servers that bind to localhost. Without this, darwin builds fail.
+   __darwinAllowLocalNetworking = true;
+ 
+   postInstall = ''
+     installManPage ./man/man1/mise.1
+ 
+-    substituteInPlace ./completions/{mise.bash,mise.fish,_mise}  \
+-      --replace-fail 'usage &> /dev/null' '${lib.getExe usage} &> /dev/null' \
+-      --replace-fail 'usage complete-word' '${lib.getExe usage} complete-word'
+-
+     installShellCompletion \
+       --bash ./completions/mise.bash \
+       --fish ./completions/mise.fish \
