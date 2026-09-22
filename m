@@ -1,47 +1,42 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.microsoft-kiota-*: 1.12.3 -> 1.14.0
-Date: Tue, 22 Sep 2026 23:01:36 +0000
-Message-ID: <566028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.microsoft-kiota-abstractions: 1.12.3 -> 1.14.0
+Date: Tue, 22 Sep 2026 23:01:37 +0000
+Message-ID: <566028.patch.c95f998eac09@nixpkgs.nixlore.dev>
+In-Reply-To: <566028@nixpkgs.nixlore.dev>
+References: <566028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566028/commits/c95f998eac09b9db31e2ef6482caefb823f6e21a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+Diff: https://github.com/microsoft/kiota-python/compare/microsoft-kiota-abstractions-v1.12.3...microsoft-kiota-abstractions-v1.14.0
 
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Changelog: https://github.com/microsoft/kiota-python/releases/tag/microsoft-kiota-abstractions-v1.14.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566028
-base-commit: 1c8bf38ae9f58d4441ec258b44e6d6aca019336d
+ .../python-modules/microsoft-kiota-abstractions/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
+index 670f872f8108..1898c3cd4c3d 100644
+--- a/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
++++ b/pkgs/development/python-modules/microsoft-kiota-abstractions/default.nix
+@@ -14,14 +14,14 @@
+ 
+ buildPythonPackage (finalAttrs: {
+   pname = "microsoft-kiota-abstractions";
+-  version = "1.12.3";
++  version = "1.14.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "microsoft";
+     repo = "kiota-python";
+     tag = "microsoft-kiota-abstractions-v${finalAttrs.version}";
+-    hash = "sha256-kzpOKvPw8D19Go1wnNYZLR5NUbsr9aZyCQNCUim1tUw=";
++    hash = "sha256-vA1kD+ye+IOYwDKRYAr/Y+M9sLOdXbzTx6lijaqpq4M=";
+   };
+ 
+   sourceRoot = "${finalAttrs.src.name}/packages/abstractions/";
