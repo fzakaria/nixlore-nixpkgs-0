@@ -1,49 +1,50 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] amnezia-vpn: 5.0.1.5 -> 5.0.3.0
-Date: Tue, 22 Sep 2026 19:43:50 +0000
-Message-ID: <565987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] amnezia-vpn: 5.0.1.5 -> 5.0.3.0
+Date: Tue, 22 Sep 2026 19:43:51 +0000
+Message-ID: <565987.patch.f9cb3540a88b@nixpkgs.nixlore.dev>
+In-Reply-To: <565987@nixpkgs.nixlore.dev>
+References: <565987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565987/commits/f9cb3540a88bcd2a92220e0ab49f3b5d74a9dbcc
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also use new cmake option to disable update checks.
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565987
-base-commit: 41365dfebd25a5d113e47442889953912974a52f
+ pkgs/by-name/am/amnezia-vpn/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
+index e67578db1b82..73de41bbe6eb 100644
+--- a/pkgs/by-name/am/amnezia-vpn/package.nix
++++ b/pkgs/by-name/am/amnezia-vpn/package.nix
+@@ -84,7 +84,7 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "amnezia-vpn";
+-  version = "5.0.1.5";
++  version = "5.0.3.0";
+ 
+   __structuredAttrs = true;
+ 
+@@ -92,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "amnezia-vpn";
+     repo = "amnezia-client";
+     tag = finalAttrs.version;
+-    hash = "sha256-pSuKAv/Vy4k9kCotIzN1g5NbnyUG/6hDeuQQcGOt5Ow=";
++    hash = "sha256-ryKvEy4Oj6PP0WTs+XWqHSVInrVhP0tZcQqgs7gHOls=";
+     fetchSubmodules = true;
+     # Preserve VCS metadata needed by the build before .git is removed.
+     postCheckout = ''
+@@ -204,6 +204,8 @@ stdenv.mkDerivation (finalAttrs: {
+     export PREM_V1_ENDPOINT="${prem-v1-endpoint}"
+   '';
+ 
++  cmakeFlags = [ "-DCLIENT_ENABLE_APP_UPDATES=0" ];
++
+   installPhase = ''
+     runHook preInstall
+ 
