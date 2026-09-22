@@ -1,15 +1,15 @@
-From: "m0nhawk" <m0nhawk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 2.1.278 -> 2.1.280
-Date: Tue, 22 Sep 2026 18:24:06 +0000
-Message-ID: <565936.closed.1790101446@nixpkgs.nixlore.dev>
-In-Reply-To: <565936@nixpkgs.nixlore.dev>
-References: <565936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.panasonic-viera: 0.4.4 -> 0.4.6
+Date: Tue, 22 Sep 2026 18:25:46 +0000
+Message-ID: <565960.merged.1790101546@nixpkgs.nixlore.dev>
+In-Reply-To: <565960@nixpkgs.nixlore.dev>
+References: <565960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565936
-X-GitHub-Login: m0nhawk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565960
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d90f29de97bddda687a5f682fd4ecfcd7ff0b69e.
