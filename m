@@ -1,15 +1,29 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "akirak" <akirak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 11.24.0 -> 11.24.1
-Date: Tue, 22 Sep 2026 13:11:45 +0000
-Message-ID: <565818.c5777136398@nixpkgs.nixlore.dev>
-In-Reply-To: <565818@nixpkgs.nixlore.dev>
-References: <565818@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.capnp-rpc{,-net,-unix}: init at 2.1.2
+Date: Tue, 22 Sep 2026 13:12:35 +0000
+Message-ID: <565838.c5777149964@nixpkgs.nixlore.dev>
+In-Reply-To: <565838@nixpkgs.nixlore.dev>
+References: <565838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565818#issuecomment-5777136398
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565838#issuecomment-5777149964
+X-GitHub-Login: akirak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565838`
+Commit: `1ba26dd6bf6b535b95efd49f7a71fbdf9552ebeb`
+
+---
+### `x86_64-linux`
+
+  ✅ 3 packages built:
+
+- ocamlPackages.capnp-rpc (ocamlPackages_latest.capnp-rpc)
+- ocamlPackages.capnp-rpc-net (ocamlPackages_latest.capnp-rpc-net)
+- ocamlPackages.capnp-rpc-unix (ocamlPackages_latest.capnp-rpc-unix)
