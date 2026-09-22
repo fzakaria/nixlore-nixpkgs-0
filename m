@@ -1,53 +1,47 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python3Packages.exllamav3: 1.5.0 -> 1.5.4; tabbyapi: 0-unstable-2026-09-14 -> 0-unstable-2026-09-28
-Date: Tue, 22 Sep 2026 17:12:37 +0000
-Message-ID: <565935@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.exllamav3: 1.5.0 -> 1.5.4
+Date: Tue, 22 Sep 2026 17:12:38 +0000
+Message-ID: <565935.patch.85896a2b31d5@nixpkgs.nixlore.dev>
+In-Reply-To: <565935@nixpkgs.nixlore.dev>
+References: <565935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565935/commits/85896a2b31d5cd5c19f71b47933efde72f548019
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tabbyapi diff: https://github.com/theroyallab/tabbyAPI/compare/53da7919d4e45c63f4acbcbbc00cbe0f60a1ce65...be74bf0a00bcb3a518e6feb7606f150c189be637
-Exllamav3 release: https://github.com/turboderp-org/exllamav3/releases/tag/v1.5.1 https://github.com/turboderp-org/exllamav3/releases/tag/v1.5.2 https://github.com/turboderp-org/exllamav3/releases/tag/v1.5.3 https://github.com/turboderp-org/exllamav3/releases/tag/v1.5.4
-Exllamav3 diff: https://github.com/turboderp-org/exllamav3/compare/v1.5.0...v1.5.4
-
-Tested in tabbyapi
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565935
-base-commit: fde8680b3186f211f2c4ba715998edc37b45f481
+ pkgs/development/python-modules/exllamav3/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/exllamav3/default.nix b/pkgs/development/python-modules/exllamav3/default.nix
+index 59301c5686e0..94d9fdd225d2 100644
+--- a/pkgs/development/python-modules/exllamav3/default.nix
++++ b/pkgs/development/python-modules/exllamav3/default.nix
+@@ -26,6 +26,7 @@ let
+   # https://github.com/turboderp-org/exllamav3/issues/44
+   # Using unsupported platforms the build will fail
+   cudaCapabilities = lib.intersectLists torch.cudaCapabilities [
++    "7.5"
+     "8.0"
+     "8.6"
+     "8.9"
+@@ -36,14 +37,14 @@ let
+ in
+ buildPythonPackage.override { inherit (torch) stdenv; } (finalAttrs: {
+   pname = "exllamav3";
+-  version = "1.5.0";
++  version = "1.5.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "turboderp-org";
+     repo = "exllamav3";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gW6A2nWx3lumnJz7r7vxQyC1qM9Agqdr0DiL68yJvAI=";
++    hash = "sha256-0oHiNJkMhWPM0+FQIGJ5SBiiqtJkn9okRlmyjtaL3t0=";
+   };
+ 
+   pythonRelaxDeps = [
