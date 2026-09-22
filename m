@@ -1,52 +1,57 @@
-From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
+From: "BatteredBunny" <ayes2022@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] electron-mail: 5.3.8 -> 5.3.9
-Date: Tue, 22 Sep 2026 16:49:39 +0000
-Message-ID: <565922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] electron-mail: 5.3.8 -> 5.3.9
+Date: Tue, 22 Sep 2026 16:49:40 +0000
+Message-ID: <565922.patch.80053abd47c7@nixpkgs.nixlore.dev>
+In-Reply-To: <565922@nixpkgs.nixlore.dev>
+References: <565922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565922/commits/80053abd47c71b574d33f7bbfebf73a0dc864d75
 X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/vladimiry/ElectronMail/releases/tag/v5.3.9
-Diff: https://github.com/vladimiry/ElectronMail/compare/v5.3.8...v5.3.9
-
-Tested basic usage on x86_64-linux and aarch64-darwin
-
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/565922
-base-commit: 2aa2d116fb1445ec15fde00c43b22af75f413d0a
+ pkgs/by-name/el/electron-mail/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/el/electron-mail/package.nix b/pkgs/by-name/el/electron-mail/package.nix
+index c394024677f8..793d7bf2064e 100644
+--- a/pkgs/by-name/el/electron-mail/package.nix
++++ b/pkgs/by-name/el/electron-mail/package.nix
+@@ -5,21 +5,21 @@
+   nix-update-script,
+   stdenvNoCC,
+   makeWrapper,
+-  undmg,
++  _7zz,
+ }:
+ 
+ let
+   pname = "electron-mail";
+-  version = "5.3.8";
++  version = "5.3.9";
+ 
+   sources = {
+     x86_64-linux = fetchurl {
+       url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-linux-x86_64.AppImage";
+-      hash = "sha256-twqB1D3zLlZJuxQWD4dGF70w57yYv6i3abGBidERsss=";
++      hash = "sha256-hZxcodnfQ4iyLaXE04QgIjOJs+3NJ7Ukckk71DqnRy0=";
+     };
+     aarch64-darwin = fetchurl {
+       url = "https://github.com/vladimiry/ElectronMail/releases/download/v${version}/electron-mail-${version}-mac-arm64.dmg";
+-      hash = "sha256-V32Wi0oCU9dLfzqxg3OdseiILX7wPiBGNz7KuG0vlZY=";
++      hash = "sha256-2CRUEif7UMsZgDWw3HiUEip68wXd0AUPPHdo712ZnYc=";
+     };
+   };
+ 
+@@ -78,7 +78,7 @@ let
+ 
+     sourceRoot = ".";
+     nativeBuildInputs = [
+-      undmg
++      _7zz
+       makeWrapper
+     ];
+ 
