@@ -1,15 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "whispers" <whispersofthedawn@duck.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_040/100]_file:_add_self_as_co-maintainer,_add_test,_use_?= =?utf-8?q?versionCheckHook_(#565=E2=80=A6?=
-Date: Wed, 23 Sep 2026 07:02:51 +0000
-Message-ID: <566094.patch.05f5a3586fcf@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] minimal-bootstrap.gcc-latest: 15.3.0 -> 16.2.0
+Date: Wed, 23 Sep 2026 07:02:52 +0000
+Message-ID: <566094.patch.188f6b434adf@nixpkgs.nixlore.dev>
 In-Reply-To: <566094@nixpkgs.nixlore.dev>
 References: <566094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/05f5a3586fcfef2d183a9fedcb41b7be84aac600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/188f6b434adf468f419c598c6ab3a99300c00e0f
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 05f5a3586fcfef2d183a9fedcb41b7be84aac600 is a merge and has no patch of its own.]
+https://gcc.gnu.org/gcc-16/changes.html
+---
+ pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+index 0489f9ceb125..568ca57936bd 100644
+--- a/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
++++ b/pkgs/os-specific/linux/minimal-bootstrap/gcc/latest.nix
+@@ -21,11 +21,11 @@
+ }:
+ let
+   pname = "gcc";
+-  version = "15.3.0";
++  version = "16.2.0";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/gcc/gcc-${version}/gcc-${version}.tar.xz";
+-    hash = "sha256-+lnBvu+JlfJ8TXHB3yJ1hxiTFdPm+v8btDBuYbDFMOs=";
++    hash = "sha256-5nOOKVl/czJwcxqpBgDzf/3ARQed/CfsfoGSzIEIXD4=";
+   };
+ 
+   gmpVersion = "6.3.0";
