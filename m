@@ -1,47 +1,54 @@
-From: "c2fc2f" <c2fc2f@users.noreply.github.com>
+From: "c2fc2f" <contact@c2fc2f.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] neo4j: bump to java 25 & add update script
-Date: Wed, 23 Sep 2026 07:45:01 +0000
-Message-ID: <566103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] neo4j: use openjdk 25 Java SE 21 will be drop in the future (cf. https://neo4j.com/release-notes/database/neo4j-2026-08-0/). Neo4J team "strongly encourage" migrating to Java SE 25
+Date: Wed, 23 Sep 2026 07:45:02 +0000
+Message-ID: <566103.patch.5151dcac82ba@nixpkgs.nixlore.dev>
+In-Reply-To: <566103@nixpkgs.nixlore.dev>
+References: <566103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566103/commits/5151dcac82ba2316a828199f5d6417cc7bc5e3f2
 X-GitHub-Login: c2fc2f
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566103
-base-commit: 494ce7fd23ff6a5dff39e1fb11e9b6f2ac74bf25
+ pkgs/by-name/ne/neo4j/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ne/neo4j/package.nix b/pkgs/by-name/ne/neo4j/package.nix
+index 596b9e2e7cb9..9e1a95b0bdfe 100644
+--- a/pkgs/by-name/ne/neo4j/package.nix
++++ b/pkgs/by-name/ne/neo4j/package.nix
+@@ -4,12 +4,14 @@
+   fetchurl,
+   nixosTests,
+   makeWrapper,
+-  openjdk21,
++  openjdk25,
+   which,
+   gawk,
+   bashNonInteractive,
+ }:
+-
++let
++  java = openjdk25;
++in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "neo4j";
+   version = "2026.09.0";
+@@ -35,12 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
+             "$out/bin/$NEO4J_SCRIPT" \
+             --prefix PATH : "${
+               lib.makeBinPath [
+-                openjdk21
++                java
+                 which
+                 gawk
+               ]
+             }" \
+-            --set JAVA_HOME "${openjdk21}"
++            --set JAVA_HOME "${java}"
+     done
+ 
+     patchShebangs $out/share/neo4j/bin/neo4j-admin
