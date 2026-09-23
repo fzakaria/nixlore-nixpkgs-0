@@ -1,15 +1,17 @@
-From: "cl0vrfi3ld" <cl0vrfi3ld@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] init tbs agent desktop at 4.5.1
-Date: Tue, 22 Sep 2026 13:56:57 +0000
-Message-ID: <546375.c5777829824@nixpkgs.nixlore.dev>
-In-Reply-To: <546375@nixpkgs.nixlore.dev>
-References: <546375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: 1.147.0 -> 1.160.0
+Date: Wed, 23 Sep 2026 13:57:53 +0000
+Message-ID: <546434.rc4083248802@nixpkgs.nixlore.dev>
+In-Reply-To: <546434.patch.e050f0f8dab6@nixpkgs.nixlore.dev>
+References: <546434@nixpkgs.nixlore.dev> <546434.patch.e050f0f8dab6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546375#issuecomment-5777829824
-X-GitHub-Login: cl0vrfi3ld
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/546434#discussion_r4083248802
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checking in on this as the package has since been updated to 4.5.4.
+> diff --git a/pkgs/by-name/ci/circt/update.sh b/pkgs/by-name/ci/circt/update.sh
+
+This file assumes `experimental-features = nix-command` in `nix.conf`, which is not a given.
