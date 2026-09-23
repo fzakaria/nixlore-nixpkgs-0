@@ -1,27 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jan: modernize, remove `cudatoolkit`
-Date: Wed, 23 Sep 2026 03:25:25 +0000
-Message-ID: <565737.c5788445761@nixpkgs.nixlore.dev>
-In-Reply-To: <565737@nixpkgs.nixlore.dev>
-References: <565737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsonschema-cli: 0.56.0 -> 0.57.0
+Date: Wed, 23 Sep 2026 03:26:10 +0000
+Message-ID: <566047.r5286568711@nixpkgs.nixlore.dev>
+In-Reply-To: <566047@nixpkgs.nixlore.dev>
+References: <566047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565737#issuecomment-5788445761
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566047#pullrequestreview-5286568711
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I already used same crate version in a project.
 
-Command: `nixpkgs-review pr 565737 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }'`
-Commit: `b17c7ffe55aeb6a874c2b6b46c3ae1608b84a323`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- jan
+Reviewed-by: kachick <kachick@users.noreply.github.com>
