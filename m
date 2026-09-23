@@ -1,15 +1,23 @@
-From: "marius851000" <marius851000@users.noreply.github.com>
+From: "coolcuber" <coolcuber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: Fix compilation and module test
-Date: Wed, 23 Sep 2026 20:27:25 +0000
-Message-ID: <565943.c5802383470@nixpkgs.nixlore.dev>
-In-Reply-To: <565943@nixpkgs.nixlore.dev>
-References: <565943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfoundry-cli: Add install check
+Date: Wed, 23 Sep 2026 20:30:01 +0000
+Message-ID: <565873.rc4086993578@nixpkgs.nixlore.dev>
+In-Reply-To: <565873.patch.40edd9e09f77@nixpkgs.nixlore.dev>
+References: <565873@nixpkgs.nixlore.dev> <565873.patch.40edd9e09f77@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565943#issuecomment-5802383470
-X-GitHub-Login: marius851000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565873#discussion_r4086993578
+X-GitHub-Login: coolcuber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(and about the error I have... I suspect it’s an issue with encoding auto-detection of CSV. Which is documented. I’ll move everything to json, will be easier to handle. Nothing specific to the new version, it was already an issue before.)
+> diff --git a/pkgs/by-name/cl/cloudfoundry-cli/package.nix b/pkgs/by-name/cl/cloudfoundry-cli/package.nix
+
+```suggestion
+"-X code.cloudfoundry.org/cli/v8/version.binaryBuildDate=1970-01-01"
+"-X code.cloudfoundry.org/cli/v8/version.binaryVersion=${finalAttrs.version}"
+```
+I believe this is why the nixpkgs-gha build failed.  The `cf` program is actually outputing an incorrect version.
+
+Note: This is addressed in another PR (see my comment).
