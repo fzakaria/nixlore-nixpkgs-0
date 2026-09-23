@@ -1,40 +1,52 @@
-From: "Ivan Tarasov" <Ivan.Tarasov@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sioyek: install Darwin resources into Contents/Resources
-Date: Wed, 23 Sep 2026 07:10:44 +0000
-Message-ID: <566097.patch.db04b896dba4@nixpkgs.nixlore.dev>
-In-Reply-To: <566097@nixpkgs.nixlore.dev>
-References: <566097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cudaPackages.cudnn-frontend: 1.29.0 -> 1.30.0
+Date: Wed, 23 Sep 2026 07:12:53 +0000
+Message-ID: <566098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566097/commits/db04b896dba43edd0cbe14547750255134320c18
-X-GitHub-Login: ivant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-MacOS version looks up shaders, prefs.config, keys.config, and
-tutorial.pdf in Contents/Resources since ahrm/sioyek@178f30a. The
-Darwin install used to copy these files next to the binary, so after the
-upstream change the window started to open with a blank document.
+## Things done
 
-Assisted-by: grok 1.0.41 (4220f3b224a6) [alpha] / Grok 4.6
+Diff: https://github.com/NVIDIA/cudnn-frontend/compare/v1.29.0...v1.30.0
+Changelog: https://github.com/NVIDIA/cudnn-frontend/releases/tag/v1.30.0
+
+cc @ConnorBaker @SomeoneSerge @YorikSar @samuela @ethancedwards8 @prusnak
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [x] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [ ] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
 ---
- pkgs/by-name/si/sioyek/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/si/sioyek/package.nix b/pkgs/by-name/si/sioyek/package.nix
-index 7a2ae8c010b5..72648fcbdb3e 100644
---- a/pkgs/by-name/si/sioyek/package.nix
-+++ b/pkgs/by-name/si/sioyek/package.nix
-@@ -58,8 +58,9 @@ stdenv.mkDerivation (finalAttrs: {
-   postInstall =
-     if stdenv.hostPlatform.isDarwin then
-       ''
--        cp -r pdf_viewer/shaders sioyek.app/Contents/MacOS/shaders
--        cp pdf_viewer/{prefs,prefs_user,keys,keys_user}.config tutorial.pdf sioyek.app/Contents/MacOS/
-+        mkdir -p sioyek.app/Contents/Resources
-+        cp -r pdf_viewer/shaders sioyek.app/Contents/Resources/shaders
-+        cp pdf_viewer/{prefs,prefs_user,keys,keys_user}.config tutorial.pdf sioyek.app/Contents/Resources/
- 
-         mkdir -p $out/Applications $out/bin
-         cp -r sioyek.app $out/Applications
+GitHub: https://github.com/NixOS/nixpkgs/pull/566098
+base-commit: d3ecdece1c84636479c4e7f92aec750f779faefc
