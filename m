@@ -1,17 +1,15 @@
-From: "b1tflyyyy" <b1tflyyyy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: linuxKernel.packages.linux_7_2.nvidia_x11
-Date: Tue, 22 Sep 2026 06:18:06 +0000
-Message-ID: <554125.c5772049355@nixpkgs.nixlore.dev>
-In-Reply-To: <554125@nixpkgs.nixlore.dev>
-References: <554125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oxide-rs: 0.16.0+2026032500.0.0 -> 0.17.0+2026060800.0.0
+Date: Wed, 23 Sep 2026 14:32:53 +0000
+Message-ID: <554475.merged.1790173973@nixpkgs.nixlore.dev>
+In-Reply-To: <554475@nixpkgs.nixlore.dev>
+References: <554475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/554125#issuecomment-5772049355
-X-GitHub-Login: b1tflyyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/554475
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like the fix would be to update nvidia-open to 610.57.04 or higher on NixOS 26.05: https://github.com/NVIDIA/open-gpu-kernel-modules/pull/1227#issuecomment-5181065697
-
-Yes, nvidia-open 610.57.04 has the fixes.
+Merged into master as 841eae8a43aa6cafebbcd030274c3e78ecab531d.
