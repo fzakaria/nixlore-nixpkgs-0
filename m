@@ -1,48 +1,30 @@
-From: "iedame" <iedame@users.noreply.github.com>
+From: "Rafael Ieda" <git@ieda.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obliteratus: mark as broken on aarch64-{linux,darwin}
-Date: Wed, 23 Sep 2026 11:58:55 +0000
-Message-ID: <566163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obliteratus: mark as broken on aarch64-{linux,darwin}
+Date: Wed, 23 Sep 2026 11:58:56 +0000
+Message-ID: <566163.patch.5f85d5854cb3@nixpkgs.nixlore.dev>
+In-Reply-To: <566163@nixpkgs.nixlore.dev>
+References: <566163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566163/commits/5f85d5854cb3a5d3bee87ae40c6a80bb37666e7d
 X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking as broken as per https://github.com/NixOS/nixpkgs/pull/566034#issuecomment-5794032892
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566163
-base-commit: c69a353227c63e1ca914d4a182842bed039cf92f
+ pkgs/by-name/ob/obliteratus/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/ob/obliteratus/package.nix b/pkgs/by-name/ob/obliteratus/package.nix
+index 3640e4482178..d3417b2f7446 100644
+--- a/pkgs/by-name/ob/obliteratus/package.nix
++++ b/pkgs/by-name/ob/obliteratus/package.nix
+@@ -104,5 +104,7 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     license = lib.licenses.agpl3Only;
+     maintainers = with lib.maintainers; [ fab ];
+     mainProgram = "obliteratus";
++    # currently broken on aarch64-linux and aarch64-darwin, see https://hydra.nixos.org/build/346387789
++    broken = stdenv.hostPlatform.isAarch64;
+   };
+ })
