@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.mypy-boto3-quicksight: 1.43.84 -> 1.43.100
-Date: Wed, 23 Sep 2026 11:25:20 +0000
-Message-ID: <566154.patch.419487f1188e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.mypy-boto3-sso-admin: 1.43.64 -> 1.43.100
+Date: Wed, 23 Sep 2026 11:25:21 +0000
+Message-ID: <566154.patch.50841807affc@nixpkgs.nixlore.dev>
 In-Reply-To: <566154@nixpkgs.nixlore.dev>
 References: <566154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566154/commits/419487f1188eb91a0f5456b4db0f966a1b004349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566154/commits/50841807affc2fd4c7cdeb77ba56d973ec8b38af
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index dbcac78f6892..aa0162bffece 100644
+index aa0162bffece..56bfeb34fc7d 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1070,8 +1070,8 @@ in
-       "sha256-YrrEKl3aGz//5Z5JGapHhWtk6hBXQ4cuRQmLqGYztzg=";
+@@ -1310,8 +1310,8 @@ in
+       "sha256-V1og1LY/ORrXbfFVs4vF8LYe30/kvG71F3rWwXmNSJ4=";
  
-   mypy-boto3-quicksight =
--    buildMypyBoto3Package "quicksight" "1.43.84"
--      "sha256-8HQGvA7/CTOtOwi3H4zyfM9CugpMPrAsoGq+2LoRgKs=";
-+    buildMypyBoto3Package "quicksight" "1.43.100"
-+      "sha256-BNMNYphV2CZ4PgNGFGJv8l4Kh3WFMl/Xru9fXeB+YGQ=";
+   mypy-boto3-sso-admin =
+-    buildMypyBoto3Package "sso-admin" "1.43.64"
+-      "sha256-wesA1gX4AOwwJs5LKmr6O+MZV8mJFpGh/Gh1wluUvgk=";
++    buildMypyBoto3Package "sso-admin" "1.43.100"
++      "sha256-F1PtwXlgC9MOK6SskXVeqlQAw7xSwFxlSNTRHBafFDw=";
  
-   mypy-boto3-ram =
-     buildMypyBoto3Package "ram" "1.43.0"
+   mypy-boto3-sso-oidc =
+     buildMypyBoto3Package "sso-oidc" "1.43.0"
