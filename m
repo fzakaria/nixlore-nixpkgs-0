@@ -1,61 +1,30 @@
 From: "sempiternal-aurora" <78790545+sempiternal-aurora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 069/100] multiple-outputs.sh: fix with structuredAttrs
-Date: Wed, 23 Sep 2026 07:03:20 +0000
-Message-ID: <566094.patch.009b2db5bb2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 070/100] gnucobol: enable __structuredAttrs
+Date: Wed, 23 Sep 2026 07:03:21 +0000
+Message-ID: <566094.patch.7d32cab9b4e9@nixpkgs.nixlore.dev>
 In-Reply-To: <566094@nixpkgs.nixlore.dev>
 References: <566094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/009b2db5bb2a86efe729c805ce6ba455536b9bb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/7d32cab9b4e9ece9070e901c3cae97681330a718
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The variable `propagatedBuildOutputs` was only allowed to be a string,
-so when `__structuredAttrs = true` was set, it was incorrectly detected,
-especially for empty arrays. Refactor the code to allow it to be either
-an array or string.
-
-Closes: #323126
 ---
- .../setup-hooks/multiple-outputs.sh              | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+ pkgs/by-name/gn/gnucobol/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-index cc3ab4816fa2..b744550ea350 100644
---- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
-+++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-@@ -192,23 +192,25 @@ _multioutPropagateDev() {
-         propagaterOutput="$outputFirst"
-     fi
+diff --git a/pkgs/by-name/gn/gnucobol/package.nix b/pkgs/by-name/gn/gnucobol/package.nix
+index 70931643a432..2e422c7e571b 100644
+--- a/pkgs/by-name/gn/gnucobol/package.nix
++++ b/pkgs/by-name/gn/gnucobol/package.nix
+@@ -32,6 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "gnucobol";
+   version = "3.2";
  
--    # Default value: propagate binaries, includes and libraries
--    if [ -z "${propagatedBuildOutputs+1}" ]; then
-+    local outputsToPropagate=()
-+    if declare -p propagatedBuildOutputs &>/dev/null; then
-+        concatTo outputsToPropagate propagatedBuildOutputs
-+    else
-         local po_dirty="$outputBin $outputInclude $outputLib"
-         set +o pipefail
--        propagatedBuildOutputs=`echo "$po_dirty" \
-+        readarray -t outputsToPropagate < <(echo "$po_dirty" \
-             | tr -s ' ' '\n' | grep -v -F "$propagaterOutput" \
--            | sort -u | tr '\n' ' ' `
-+            | sort -u )
-         set -o pipefail
-     fi
++  __structuredAttrs = true;
+   strictDeps = true;
  
--    # The variable was explicitly set to empty or we resolved it so
--    if [ -z "$propagatedBuildOutputs" ]; then
-+    # Check whether we actually have any outputs to propagate
-+    if [[ "${#outputsToPropagate[@]}" -eq 0 ]]; then
-         return
-     fi
- 
-     mkdir -p "${!propagaterOutput}"/nix-support
--    for output in $propagatedBuildOutputs; do
-+    for output in "${outputsToPropagate[@]}"; do
-         echo -n " ${!output}" >> "${!propagaterOutput}"/nix-support/propagated-build-inputs
-     done
- }
+   src = fetchurl {
