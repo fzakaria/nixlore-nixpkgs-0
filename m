@@ -1,36 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchmail: 6.6.7 -> 6.6.10
-Date: Wed, 23 Sep 2026 12:43:45 +0000
-Message-ID: <566181.patch.ce69f15b6a3c@nixpkgs.nixlore.dev>
-In-Reply-To: <566181@nixpkgs.nixlore.dev>
-References: <566181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.80.0 -> 0.81.0
+Date: Wed, 23 Sep 2026 12:43:56 +0000
+Message-ID: <566121.c5795042098@nixpkgs.nixlore.dev>
+In-Reply-To: <566121@nixpkgs.nixlore.dev>
+References: <566121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566181/commits/ce69f15b6a3c933eff78bba3d1f1109cb152ae4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566121#issuecomment-5795042098
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fe/fetchmail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fe/fetchmail/package.nix b/pkgs/by-name/fe/fetchmail/package.nix
-index 8b4e96b3494d..457c9b1742de 100644
---- a/pkgs/by-name/fe/fetchmail/package.nix
-+++ b/pkgs/by-name/fe/fetchmail/package.nix
-@@ -9,11 +9,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "fetchmail";
--  version = "6.6.7";
-+  version = "6.6.10";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/fetchmail/fetchmail-${finalAttrs.version}.tar.xz";
--    hash = "sha256-vs6KqqaOAp7tn9Vf/9Ktx91s1elXTVv5Li2SCL2XqIE=";
-+    hash = "sha256-8y8ez9uZokO29/710bX1rqwrsKRc4BYlUtYGPbO0gHM=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
+
+Command: `nixpkgs-review pr 566121`
+Commit: [`d0c6f66dc6eb221f2dcf81e303a408d0e1cc6fcb`](https://github.com/NixOS/nixpkgs/commit/d0c6f66dc6eb221f2dcf81e303a408d0e1cc6fcb) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/d0c6f66dc6eb221f2dcf81e303a408d0e1cc6fcb..pull/566121/head))
+Merge: [`5912c6d654da62e3be41ecd5c30d336ed1dbf6f1`](https://github.com/NixOS/nixpkgs/commit/5912c6d654da62e3be41ecd5c30d336ed1dbf6f1)
+
+Triggered by @esteve (33620)
+Logs: https://github.com/esteve/nixpkgs-review-gha/actions/runs/35859075591/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- pixi
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- pixi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- pixi
