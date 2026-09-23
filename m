@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gregl83" <gregl83@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci: enforce Automation/AI policy for commit attribution
-Date: Wed, 23 Sep 2026 23:53:16 +0000
-Message-ID: <566358.c5804893519@nixpkgs.nixlore.dev>
-In-Reply-To: <566358@nixpkgs.nixlore.dev>
-References: <566358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paq: add gregl83 as maintainer
+Date: Wed, 23 Sep 2026 23:54:07 +0000
+Message-ID: <566352.c5804901239@nixpkgs.nixlore.dev>
+In-Reply-To: <566352@nixpkgs.nixlore.dev>
+References: <566352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566358#issuecomment-5804893519
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566352#issuecomment-5804901239
+X-GitHub-Login: gregl83
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Merci beaucoup @lafrenierejm!
 
-https://discourse.nixos.org/t/should-we-add-ai-tool-co-authored-by-linting-to-ci/80177/6
+I have some plans for improvements coming in paq v2.0.0 and some other packages in development that can be listed in nixpkgs.
+
+Also, I've really been enjoying omarchy and hope to see that progress with nix!
