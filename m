@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jc: 1.25.7 -> 1.26.0
-Date: Wed, 23 Sep 2026 19:33:10 +0000
-Message-ID: <565226.merged.1790191990@nixpkgs.nixlore.dev>
-In-Reply-To: <565226@nixpkgs.nixlore.dev>
-References: <565226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-loki: 3.7.7 -> 3.7.8
+Date: Wed, 23 Sep 2026 21:46:08 +0000
+Message-ID: <565153.r5297160205@nixpkgs.nixlore.dev>
+In-Reply-To: <565153@nixpkgs.nixlore.dev>
+References: <565153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565226
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565153#pullrequestreview-5297160205
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd7c82fe6767717d57a3810226468345162c49a2.
+Approved.
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>
