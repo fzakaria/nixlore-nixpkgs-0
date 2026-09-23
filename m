@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colcon: 0.21.1 -> 0.21.3
-Date: Wed, 23 Sep 2026 17:08:59 +0000
-Message-ID: <564897.merged.1790183339@nixpkgs.nixlore.dev>
-In-Reply-To: <564897@nixpkgs.nixlore.dev>
-References: <564897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docfx: 2.78.5 -> 2.80.1
+Date: Wed, 23 Sep 2026 17:13:54 +0000
+Message-ID: <564666.merged.1790183634@nixpkgs.nixlore.dev>
+In-Reply-To: <564666@nixpkgs.nixlore.dev>
+References: <564666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564897
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564666
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 309fe93cdc235271eb952744bf5c2a3826317db7.
+Merged into master as fd0ecf498db200e7ea54b10e36ceffd6ccae7cd0.
