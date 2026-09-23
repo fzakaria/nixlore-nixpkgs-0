@@ -1,26 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] parsedmarc: Update, unbreak and switch to OpenSearch
-Date: Wed, 23 Sep 2026 18:15:20 +0000
-Message-ID: <566282.r5294973948@nixpkgs.nixlore.dev>
-In-Reply-To: <566282@nixpkgs.nixlore.dev>
-References: <566282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fff-c: init at 0.11.0
+Date: Wed, 23 Sep 2026 18:19:02 +0000
+Message-ID: <566135.c5800428191@nixpkgs.nixlore.dev>
+In-Reply-To: <566135@nixpkgs.nixlore.dev>
+References: <566135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566282#pullrequestreview-5294973948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566135#issuecomment-5800428191
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation.
+## :white_check_mark: `nixpkgs-review` result
 
-Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
 
-- Show, don’t tell. Start with a minimal working example. Explain after the code.
-- Avoid meta-commentary. Don’t write "This section explains how to…".
-- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
-- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
-- Be direct. Avoid "should", "might", "typically", and "usually".
-- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+Command: `nixpkgs-review pr 566135`
+Commit: [`ffc3afacb62db9dce86f1b7d26d5fb9128f928b6`](https://github.com/NixOS/nixpkgs/commit/ffc3afacb62db9dce86f1b7d26d5fb9128f928b6) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/ffc3afacb62db9dce86f1b7d26d5fb9128f928b6..pull/566135/head))
+Merge: [`074a385ac2901720438b9c14701ab1608c37dde4`](https://github.com/NixOS/nixpkgs/commit/074a385ac2901720438b9c14701ab1608c37dde4)
 
-For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35898962928/attempts/1
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fff-c
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fff-c
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- fff-c
