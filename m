@@ -1,15 +1,15 @@
-From: "AndrewBastin" <AndrewBastin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-09-10 -> 0-unstable-2026-09-18
-Date: Wed, 23 Sep 2026 15:38:09 +0000
-Message-ID: <566151.c5797828051@nixpkgs.nixlore.dev>
-In-Reply-To: <566151@nixpkgs.nixlore.dev>
-References: <566151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] pyfa: 2.68.0 -> 2.69.0
+Date: Wed, 23 Sep 2026 15:39:02 +0000
+Message-ID: <566216.merged.1790177942@nixpkgs.nixlore.dev>
+In-Reply-To: <566216@nixpkgs.nixlore.dev>
+References: <566216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566151#issuecomment-5797828051
-X-GitHub-Login: AndrewBastin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566216
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 917d3e8481de076642093b0046f4bae97d8573e3.
