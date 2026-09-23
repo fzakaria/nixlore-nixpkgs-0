@@ -1,66 +1,60 @@
 From: "Dom Rodriguez" <shymega@shymega.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] buildstream: fix tests/internals/cascache.py sandbox shebang
-Date: Wed, 23 Sep 2026 19:27:40 +0000
-Message-ID: <566297.patch.7752322ed0e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] buildstream: install sample-plugins fixture for pip mirror test
+Date: Wed, 23 Sep 2026 19:27:41 +0000
+Message-ID: <566297.patch.a3ac5fcc7e01@nixpkgs.nixlore.dev>
 In-Reply-To: <566297@nixpkgs.nixlore.dev>
 References: <566297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566297/commits/7752322ed0e09b55e68c7435fd82aed7872915dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566297/commits/a3ac5fcc7e0168afef21e461af9b30e5bcbf899b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The dummy buildbox-casd scripts these tests spawn use a
-`#!/usr/bin/env sh` shebang. `/usr/bin/env` doesn't exist inside the
-Nix build sandbox (no FHS paths), so exec of the script fails with
-FileNotFoundError before it ever runs. Rewrite the shebang to an
-absolute store path via runtimeShell in postPatch, and drop the
-disabledTestPaths exclusion for the whole file now that all four
-tests pass.
+test_source_mirror_plugin[pip] loads a source-mirror plugin via a
+`pip` origin, which resolves the plugin package through
+importlib.metadata. Build the `sample-plugins` test fixture package
+(shipped in buildstream's own tests/plugins/sample-plugins) and add
+it to nativeCheckInputs so its entry-point metadata is visible.
+
+Note: pyproject = true; build-system = [ setuptools ]; is required
+here even though the fixture only has a setup.py — setuptools
+synthesizes the PEP 517 backend for legacy projects. pyproject =
+false without a Makefile silently no-ops the build and install
+phases, producing an empty package.
 
 Assisted-by: Claude Code (claude-sonnet-5)
-(cherry picked from commit 82468e01a35b4ad6624e9ceb2d96ff6f86032d2c)
+(cherry picked from commit 559968897f162beef3f61776d97bdace8b65b3c2)
 ---
- pkgs/by-name/bu/buildstream/package.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/by-name/bu/buildstream/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-index 926eec159f9a..fe78cdc75321 100644
+index fe78cdc75321..e079326e77b1 100644
 --- a/pkgs/by-name/bu/buildstream/package.nix
 +++ b/pkgs/by-name/bu/buildstream/package.nix
-@@ -3,6 +3,7 @@
-   python3Packages,
-   fetchFromGitHub,
-   gitUpdater,
-+  runtimeShell,
- 
-   # buildInputs
-   buildbox,
-@@ -72,6 +73,13 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     patch
-   ];
- 
-+  # The dummy buildbox-casd scripts spawned by tests/internals/cascache.py use
-+  # an `/usr/bin/env sh` shebang, which doesn't exist in the Nix build sandbox.
-+  postPatch = ''
-+    substituteInPlace tests/internals/cascache.py \
-+      --replace-fail '#!/usr/bin/env sh' '#!${runtimeShell}'
-+  '';
+@@ -94,12 +94,20 @@ python3Packages.buildPythonApplication (finalAttrs: {
+     python3Packages.pytest-xdist
+     python3Packages.pytestCheckHook
+     versionCheckHook
 +
-   pythonImportsCheck = [ "buildstream" ];
- 
-   nativeCheckInputs = [
-@@ -99,11 +107,6 @@ python3Packages.buildPythonApplication (finalAttrs: {
-     "test_custom_transform_source"
++    # Test fixture plugin package used by test_source_mirror_plugin[pip]; upstream
++    # normally installs this via tox before running the pip-origin plugin loading test.
++    (python3Packages.buildPythonPackage {
++      pname = "sample-plugins";
++      version = "1.2.3";
++      pyproject = true;
++      build-system = [ python3Packages.setuptools ];
++      src = "${finalAttrs.src}/tests/plugins/sample-plugins";
++      dontCheck = true;
++    })
    ];
  
--  disabledTestPaths = [
--    # FileNotFoundError: [Errno 2] No such file or directory: '/build/source/tmp/popen-gw1/test_report_when_cascache_exit0/buildbox-casd'
--    "tests/internals/cascache.py"
--  ];
+   disabledTests = [
+-    # Error loading project: project.conf [line 37 column 2]: Failed to load source-mirror plugin 'mirror': No package metadata was found for sample-plugins
+-    "test_source_mirror_plugin"
 -
-   postInstall = ''
-     installShellCompletion --cmd bst \
-       --bash src/buildstream/data/bst \
+     # Runtime error: The FUSE stager child process unexpectedly died with exit code 2
+     "test_patch_sources_cached_1"
+     "test_patch_sources_cached_2"
