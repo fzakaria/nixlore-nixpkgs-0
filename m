@@ -1,16 +1,26 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/yopass: init service
-Date: Wed, 23 Sep 2026 06:39:26 +0000
-Message-ID: <557242.c5790277605@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 11:42:09 +0000
+Message-ID: <557242.r5290477767@nixpkgs.nixlore.dev>
 In-Reply-To: <557242@nixpkgs.nixlore.dev>
 References: <557242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557242#issuecomment-5790277605
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/557242#pullrequestreview-5290477767
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just an FYI, your commit message needs to follow the commit conventions outlined in https://github.com/NixOS/nixpkgs/blob/master/nixos/README.md
-You should change the title to match that as well
+Thanks for contributing to the documentation.
+
+Follow the [documentation style guide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), especially:
+
+- Show, don’t tell. Start with a minimal working example. Explain after the code.
+- Avoid meta-commentary. Don’t write "This section explains how to…".
+- Use present tense, imperative mood, and active voice. For example: "Run the command," not "The user should run the following command."
+- Avoid vague references like "this" when the referent is unclear. Write "This command creates a folder," not "This will create a folder."
+- Be direct. Avoid "should", "might", "typically", and "usually".
+- Cut filler words like "simply", "just", "easily", and "basically". Use "to" instead of "in order to".
+
+For larger changes, such as adding or removing whole sections, ask the NixOS documentation team for review.
