@@ -1,17 +1,46 @@
-From: "coolcuber" <coolcuber@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plenty: init at 0.1.0
-Date: Wed, 23 Sep 2026 20:11:17 +0000
-Message-ID: <566012.r5296220225@nixpkgs.nixlore.dev>
-In-Reply-To: <566012@nixpkgs.nixlore.dev>
-References: <566012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudfoundry-cli: Add install check
+Date: Wed, 23 Sep 2026 20:12:31 +0000
+Message-ID: <565873.c5802174463@nixpkgs.nixlore.dev>
+In-Reply-To: <565873@nixpkgs.nixlore.dev>
+References: <565873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566012#pullrequestreview-5296220225
-X-GitHub-Login: coolcuber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565873#issuecomment-5802174463
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## :x: `nixpkgs-review` result
 
-Is this ready to be packaged in Nixpkgs yet?  It only has 4 stars on GitHub as of me writing this.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
+
+Command: `nixpkgs-review pr 565873`
+Commit: [`40edd9e09f77c8570e8e426a01fe910d353c3c2c`](https://github.com/NixOS/nixpkgs/commit/40edd9e09f77c8570e8e426a01fe910d353c3c2c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/40edd9e09f77c8570e8e426a01fe910d353c3c2c..pull/565873/head))
+Merge: [`87bef7ac577e06552dc4c0036e0dcc1e25ee8fb6`](https://github.com/NixOS/nixpkgs/commit/87bef7ac577e06552dc4c0036e0dcc1e25ee8fb6)
+
+Triggered by @coolcuber (35880825)
+Logs: https://github.com/coolcuber/nixpkgs-review-gha/actions/runs/35913650024/attempts/1
+
+---
+### `x86_64-linux`
+:x: 1 package failed to build:
+
+- cloudfoundry-cli
+
+---
+### `aarch64-linux`
+:x: 1 package failed to build:
+
+- cloudfoundry-cli
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:x: 1 package failed to build:
+
+- cloudfoundry-cli
