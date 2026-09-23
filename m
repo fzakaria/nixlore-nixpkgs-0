@@ -1,36 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iedame" <iedame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flix: 0.76.0 -> 0.76.2
-Date: Wed, 23 Sep 2026 16:09:26 +0000
-Message-ID: <566248.patch.0ebd6d6b8148@nixpkgs.nixlore.dev>
-In-Reply-To: <566248@nixpkgs.nixlore.dev>
-References: <566248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xonotic-{dedicated,sdl}-unwrapped: restric to linux platform
+Date: Wed, 23 Sep 2026 16:10:51 +0000
+Message-ID: <566246.c5798340998@nixpkgs.nixlore.dev>
+In-Reply-To: <566246@nixpkgs.nixlore.dev>
+References: <566246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566248/commits/0ebd6d6b814805747b3dd55f6739c2dc6ed70c54
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566246#issuecomment-5798340998
+X-GitHub-Login: iedame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flix/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fl/flix/package.nix b/pkgs/by-name/fl/flix/package.nix
-index 286af5696c67..25b5267532b7 100644
---- a/pkgs/by-name/fl/flix/package.nix
-+++ b/pkgs/by-name/fl/flix/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "flix";
--  version = "0.76.0";
-+  version = "0.76.2";
- 
-   src = fetchurl {
-     url = "https://github.com/flix/flix/releases/download/v${version}/flix.jar";
--    sha256 = "sha256-2Nmjhw4ZnAPtY2TqlDD1b2e/04wzLEEWKKany4iysLQ=";
-+    sha256 = "sha256-vgbYwMw6/fZ2mB9I10M1QVHHBg9v6OaJcgImaCqAyK4=";
-   };
- 
-   dontUnpack = true;
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 566246`
+Commit: [`623f73f8edeb2ea39674de688c9562bc4c8642d1`](https://github.com/NixOS/nixpkgs/commit/623f73f8edeb2ea39674de688c9562bc4c8642d1) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/623f73f8edeb2ea39674de688c9562bc4c8642d1..pull/566246/head))
+Merge: [`3355608a96c61bace90c70776920593f8fc89d1b`](https://github.com/NixOS/nixpkgs/commit/3355608a96c61bace90c70776920593f8fc89d1b)
+
+Logs: https://github.com/iedame/nixpkgs-review-gha/actions/runs/35886236413/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-linux`
+:white_check_mark: *No rebuilds*
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- xonotic-dedicated-unwrapped
+- xonotic-sdl-unwrapped
