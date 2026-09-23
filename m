@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "srieger1" <srieger1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bulwark: 1.9.2 -> 1.10.0
-Date: Wed, 23 Sep 2026 19:15:22 +0000
-Message-ID: <564700.merged.1790190922@nixpkgs.nixlore.dev>
-In-Reply-To: <564700@nixpkgs.nixlore.dev>
-References: <564700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pumpkin: install whitelist.json into the data subdirectory pumpkin reads
+Date: Wed, 23 Sep 2026 19:25:34 +0000
+Message-ID: <564671.c5801419751@nixpkgs.nixlore.dev>
+In-Reply-To: <564671@nixpkgs.nixlore.dev>
+References: <564671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564700
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/564671#issuecomment-5801419751
+X-GitHub-Login: srieger1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ae7f5c6689dfc5bbd19d69a91fc5ce41ce45367.
+Found it "accentially" as I need the whitelist and didn't want to specify it imperatively and loose it on rebuilding my pumpkin VM image. 
+
+Regarding test you mean before creating the directory? Otherwise your test is still in place.
