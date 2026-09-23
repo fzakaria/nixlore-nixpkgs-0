@@ -1,58 +1,80 @@
-From: "Zorgosto" <Zorgosto@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codex: 0.155.1 -> 0.156.1
-Date: Wed, 23 Sep 2026 01:27:07 +0000
-Message-ID: <565991.c5787380432@nixpkgs.nixlore.dev>
-In-Reply-To: <565991@nixpkgs.nixlore.dev>
-References: <565991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustinel: init at 1.8.0
+Date: Wed, 23 Sep 2026 01:29:36 +0000
+Message-ID: <565978.c5787399521@nixpkgs.nixlore.dev>
+In-Reply-To: <565978@nixpkgs.nixlore.dev>
+References: <565978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565991#issuecomment-5787380432
-X-GitHub-Login: Zorgosto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565978#issuecomment-5787399521
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The error seems to be another one of the recursion limit errors:
-```
-error: Cannot build '/nix/store/szgqyhzrhs7zc9zi2nlskl6whj5y34sy-codex-0.156.0.drv'.
-       Reason: builder failed with exit code 101.
-       Output paths:
-         /nix/store/cyxjnr5fpzb9qn3ljph8vh4c14m4vz4c-codex-0.156.0
-       Last 25 log lines:
-       >    Compiling codex-code-mode-runtime v0.156.0 (/build/source/codex-rs/code-mode-runtime)
-       >    Compiling codex-otel-trace-websocket v0.156.0 (/build/source/codex-rs/otel-trace-websocket)
-       >    Compiling codex-code-mode-host v0.156.0 (/build/source/codex-rs/code-mode-host)
-       >    Compiling codex-memories-write v0.156.0 (/build/source/codex-rs/memories/write)
-       >    Compiling codex-app-server-transport v0.156.0 (/build/source/codex-rs/app-server-transport)
-       >    Compiling codex-image-generation-extension v0.156.0 (/build/source/codex-rs/ext/image-generation)
-       >    Compiling codex-goal-extension v0.156.0 (/build/source/codex-rs/ext/goal)
-       >    Compiling codex-memories-extension v0.156.0 (/build/source/codex-rs/ext/memories)
-       >    Compiling codex-chatgpt v0.156.0 (/build/source/codex-rs/chatgpt)
-       >    Compiling codex-mcp-extension v0.156.0 (/build/source/codex-rs/ext/mcp)
-       >    Compiling codex-guardian-v2 v0.156.0 (/build/source/codex-rs/ext/guardian-v2)
-       >    Compiling codex-web-search-extension v0.156.0 (/build/source/codex-rs/ext/web-search)
-       >    Compiling codex-agent-extension v0.156.0 (/build/source/codex-rs/ext/agent)
-       >    Compiling codex-history-notes-extension v0.156.0 (/build/source/codex-rs/ext/history-notes)
-       >    Compiling codex-queue-extension v0.156.0 (/build/source/codex-rs/ext/queue)
-       >    Compiling codex-ollama v0.156.0 (/build/source/codex-rs/ollama)
-       >    Compiling codex-lmstudio v0.156.0 (/build/source/codex-rs/lmstudio)
-       >    Compiling codex-app-server-test-client v0.156.0 (/build/source/codex-rs/app-server-test-client)
-       > error: queries overflow the depth limit!
-       >   |
-       >   = help: consider increasing the recursion limit by adding a `#![recursion_limit = "256"]` attribute to your crate (`codex_chatgpt`)
-       >   = note: query depth increased by 130 when computing layout of `{async fn body of connectors::list_connectors()}`
-       >
-       > error: could not compile `codex-chatgpt` (lib) due to 1 previous error
-       > warning: build failed, waiting for other jobs to finish...
-```
+## :white_check_mark: `nixpkgs-review` result
 
-With adding this 'sed' to postPatch I was able to build it.
-```
-postPatch = ''
-    substituteInPlace Cargo.toml \
-      --replace-fail 'lto = "thin"' "" \
-      --replace-fail 'codegen-units = 4' ""
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`85fc054`](https://github.com/Defelo/nixpkgs-review-gha/commit/85fc0549658e31285fa30c00900130eb054e9e58))
 
-    sed -i '1i#![recursion_limit = "256"]' chatgpt/src/lib.rs
-  '';
+Command: `nixpkgs-review pr 565978`
+Commit: [`9381446384058754b0a6ca58fea85abe003bf303`](https://github.com/NixOS/nixpkgs/commit/9381446384058754b0a6ca58fea85abe003bf303) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/9381446384058754b0a6ca58fea85abe003bf303..pull/565978/head))
+Merge: [`6c4d40d6caa81596d2d7a99d3bfe4d910dced9b7`](https://github.com/NixOS/nixpkgs/commit/6c4d40d6caa81596d2d7a99d3bfe4d910dced9b7)
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/35805616609/attempts/1
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/jbzngn4i239dxs7f3wy1bg6cnlq9rhv9-rustinel-1.8.0
 ```
+- `aarch64-linux`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/dnjhm3hpihivx61iwr8f2wcbz0fyv4ir-rustinel-1.8.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+    cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+    ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/7jwhxhgbpsacjp5zyk4qa397yrrcd7cl-rustinel-1.8.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustinel
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rustinel
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+
+  :white_check_mark: 1 package built:
+
+- rustinel
