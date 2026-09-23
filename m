@@ -1,13 +1,13 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nvidia: consolidate hardware.nvidiaOptimus into hardware.nvidia
-Date: Wed, 23 Sep 2026 19:12:03 +0000
-Message-ID: <558870.rc4086274182@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 19:37:34 +0000
+Message-ID: <558870.rc4086514714@nixpkgs.nixlore.dev>
 In-Reply-To: <558870.rc4085733403@nixpkgs.nixlore.dev>
 References: <558870@nixpkgs.nixlore.dev> <558870.rc4085733403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558870#discussion_r4086274182
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558870#discussion_r4086514714
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +            {
 > +              assertion = cfg.disable -> !cfg.enabled;
 
-hello i'm not sure if I understand you correctly but `mkEnableOption` by default sets itself to `false`, so we shouldn't have any issues.
+The problem is that `cfg.enabled` is implicit. So why not define add `!cfg.disable` to the definition so using this automatically forces off the driver rather than force the user to hunt down the other options.
