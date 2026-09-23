@@ -1,15 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "whispersofthedawn" <whispersofthedawn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gobject-introspection: don't pollute LD_LIBRARY_PATH of emulator
-Date: Mon, 21 Sep 2026 14:02:57 +0000
-Message-ID: <528844.merged.1789999377@nixpkgs.nixlore.dev>
-In-Reply-To: <528844@nixpkgs.nixlore.dev>
-References: <528844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20260107.1 -> 20260526.0
+Date: Wed, 23 Sep 2026 22:10:08 +0000
+Message-ID: <528855.c5803790697@nixpkgs.nixlore.dev>
+In-Reply-To: <528855@nixpkgs.nixlore.dev>
+References: <528855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528844
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/528855#issuecomment-5803790697
+X-GitHub-Login: whispersofthedawn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9edddeeb9ab1355cb66550200a0d15eb660e7868.
+superseded by #559122, which is now merged
