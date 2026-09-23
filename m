@@ -1,19 +1,27 @@
-From: "BerriJ" <BerriJ@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] arf: init at 0.6.0
-Date: Wed, 23 Sep 2026 12:30:09 +0000
-Message-ID: <507808.r5290955315@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 20:05:35 +0000
+Message-ID: <507808.c5802074026@nixpkgs.nixlore.dev>
 In-Reply-To: <507808@nixpkgs.nixlore.dev>
 References: <507808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507808#pullrequestreview-5290955315
-X-GitHub-Login: BerriJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/507808#issuecomment-5802074026
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Manually tested `arf` and `arfWrapper` with a couple of `rPackages` on x86 and everything works as expected. Many thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: BerriJ <BerriJ@users.noreply.github.com>
+Command: `nixpkgs-review pr 507808`
+Commit: `d42a84c95292fc7e875e49d9834ed8235877dce6`
+
+---
+### `aarch64-darwin`
+
+  ✅ 1 package built:
+
+- arf
