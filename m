@@ -1,38 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rime-wanxiang: 17.10.0 -> 18.0.10
-Date: Wed, 23 Sep 2026 17:09:18 +0000
-Message-ID: <566267.patch.076e55543c6b@nixpkgs.nixlore.dev>
-In-Reply-To: <566267@nixpkgs.nixlore.dev>
-References: <566267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.mypy-boto3-*: updates
+Date: Wed, 23 Sep 2026 17:10:21 +0000
+Message-ID: <566154.c5799295534@nixpkgs.nixlore.dev>
+In-Reply-To: <566154@nixpkgs.nixlore.dev>
+References: <566154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566267/commits/076e55543c6bee3655e664bb11ce775746892713
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566154#issuecomment-5799295534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/rime-wanxiang/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ri/rime-wanxiang/package.nix b/pkgs/by-name/ri/rime-wanxiang/package.nix
-index 29c4cb41465f..86536a90d5cf 100644
---- a/pkgs/by-name/ri/rime-wanxiang/package.nix
-+++ b/pkgs/by-name/ri/rime-wanxiang/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "rime-wanxiang";
--  version = "17.10.0";
-+  version = "18.0.10";
- 
-   src = fetchFromGitHub {
-     owner = "amzxyz";
-     repo = "rime-wanxiang";
-     tag = "v" + finalAttrs.version;
--    hash = "sha256-BB+KvPLjtigiJwmS+lRSlIGhDZrKimGG3t/Q5fA4Rck=";
-+    hash = "sha256-9vWo8bxYFFhDAc5ZISwZB6u43zNFmkoB+WuZFPDvr6E=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566154`
+Commit: `730b4026cc0cf90d1fad7e79854fca91bae8979b`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- aws-sam-cli
+- python313Packages.boto3-stubs
+- python313Packages.mypy-boto3-apigateway
+- python313Packages.mypy-boto3-ec2
+- python313Packages.mypy-boto3-glue
+- python313Packages.mypy-boto3-quicksight
+- python313Packages.mypy-boto3-sso-admin
+- python314Packages.boto3-stubs
+- python314Packages.mypy-boto3-apigateway
+- python314Packages.mypy-boto3-ec2
+- python314Packages.mypy-boto3-glue
+- python314Packages.mypy-boto3-quicksight
+- python314Packages.mypy-boto3-sso-admin
