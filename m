@@ -1,60 +1,15 @@
-From: "Will Fancher" <elvishjerricco@gmail.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] systemd: 261.2 -> 261.3
-Date: Wed, 23 Sep 2026 07:02:45 +0000
-Message-ID: <566094.patch.2bae9f4d18cd@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge master into staging-next
+Date: Wed, 23 Sep 2026 07:02:46 +0000
+Message-ID: <566094.patch.bb7535f58651@nixpkgs.nixlore.dev>
 In-Reply-To: <566094@nixpkgs.nixlore.dev>
 References: <566094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/2bae9f4d18cd3253c31881e3fb6cadab050a9672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566094/commits/bb7535f58651f660703feffd4655df7dc1424de0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/systemd/default.nix | 12 ++----------
- 1 file changed, 2 insertions(+), 10 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index b187c1d4b54e..958c424ba30e 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -5,7 +5,6 @@
-   pkgsCross,
-   testers,
-   fetchFromGitHub,
--  fetchpatch,
-   buildPackages,
-   makeBinaryWrapper,
-   ninja,
-@@ -204,13 +203,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   inherit pname;
--  version = "261.2";
-+  version = "261.3";
- 
-   src = fetchFromGitHub {
-     owner = "systemd";
-     repo = "systemd";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-w0Fxx+zYBs806whyaKBytGwSgn89ARdukAm6Hp+XlQQ=";
-+    hash = "sha256-W3E6QUxr+x5jt4KJlHWbP4unyQCI7yA5oymgz6la1ng=";
-   };
- 
-   # PATCH POLICY
-@@ -240,13 +239,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ./0003-add-rootprefix-to-lookup-dir-paths.patch
-     ./0004-path-util.h-add-placeholder-for-DEFAULT_PATH_NORMAL.patch
-     ./0005-core-don-t-taint-on-unmerged-usr.patch
--    # Remove this with v262
--    # Fixes an issue for switch-to-configuration
--    (fetchpatch {
--      name = "postpone-d-bus-queue-dispatch.patch";
--      url = "https://github.com/systemd/systemd/commit/266b3e50218e2b27cd67d2371c165bf53ad3bf00.patch";
--      hash = "sha256-dEEzZUqicnmgDuXVBV1y0BxzgKbb6Q47Dmxj+O71bFE=";
--    })
-   ]
-   ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
-     ./0006-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch
+[nixlore: commit bb7535f58651f660703feffd4655df7dc1424de0 is a merge and has no patch of its own.]
