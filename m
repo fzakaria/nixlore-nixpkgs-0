@@ -1,15 +1,18 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype-cli: modernize
-Date: Wed, 23 Sep 2026 22:01:00 +0000
-Message-ID: <566213.merged.1790200860@nixpkgs.nixlore.dev>
-In-Reply-To: <566213@nixpkgs.nixlore.dev>
-References: <566213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] various: modernize
+Date: Wed, 23 Sep 2026 22:06:29 +0000
+Message-ID: <566078.c5803745422@nixpkgs.nixlore.dev>
+In-Reply-To: <566078@nixpkgs.nixlore.dev>
+References: <566078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566213
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566078#issuecomment-5803745422
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e34992b26aede4794fae5fb2b2e6452a487961b.
+looks like the failures are also failures on master, a few:
+- https://hydra.nixos.org/build/345357251
+- https://hydra.nixos.org/build/345757490
+- https://hydra.nixos.org/build/345892279
