@@ -1,49 +1,101 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ytmdesktop: remove yauzl patch
-Date: Wed, 23 Sep 2026 09:54:11 +0000
-Message-ID: <566130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ytmdesktop: remove yauzl patch
+Date: Wed, 23 Sep 2026 09:54:12 +0000
+Message-ID: <566130.patch.7dac2b1a17bb@nixpkgs.nixlore.dev>
+In-Reply-To: <566130@nixpkgs.nixlore.dev>
+References: <566130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566130/commits/7dac2b1a17bbaecb26442057e078f579365a337b
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original extract-zip is no longer depended upon, so no need to bump yauzl
-
-## Things done
-
-- Built on platform:
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [ ] [Package tests] at `passthru.tests`.
-  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [ ] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566130
-base-commit: 00d0932da488f1e7f5dca4ef2f08a005d0fd35e0
+ pkgs/by-name/yt/ytmdesktop/bump-yauzl.patch | 51 ---------------------
+ pkgs/by-name/yt/ytmdesktop/package.nix      |  6 +--
+ 2 files changed, 1 insertion(+), 56 deletions(-)
+ delete mode 100644 pkgs/by-name/yt/ytmdesktop/bump-yauzl.patch
+
+diff --git a/pkgs/by-name/yt/ytmdesktop/bump-yauzl.patch b/pkgs/by-name/yt/ytmdesktop/bump-yauzl.patch
+deleted file mode 100644
+index 705807420f82..000000000000
+--- a/pkgs/by-name/yt/ytmdesktop/bump-yauzl.patch
++++ /dev/null
+@@ -1,51 +0,0 @@
+-diff --git a/yarn.lock b/yarn.lock
+-index baa6475..4ff4481 100644
+---- a/yarn.lock
+-+++ b/yarn.lock
+-@@ -2952,13 +2952,6 @@ __metadata:
+-   languageName: node
+-   linkType: hard
+- 
+--"buffer-crc32@npm:~0.2.3":
+--  version: 0.2.13
+--  resolution: "buffer-crc32@npm:0.2.13"
+--  checksum: 10c0/cb0a8ddf5cf4f766466db63279e47761eb825693eeba6a5a95ee4ec8cb8f81ede70aa7f9d8aeec083e781d47154290eb5d4d26b3f7a465ec57fb9e7d59c47150
+--  languageName: node
+--  linkType: hard
+--
+- "buffer-from@npm:^1.0.0":
+-   version: 1.1.2
+-   resolution: "buffer-from@npm:1.1.2"
+-@@ -4750,15 +4743,6 @@ __metadata:
+-   languageName: node
+-   linkType: hard
+- 
+--"fd-slicer@npm:~1.1.0":
+--  version: 1.1.0
+--  resolution: "fd-slicer@npm:1.1.0"
+--  dependencies:
+--    pend: "npm:~1.2.0"
+--  checksum: 10c0/304dd70270298e3ffe3bcc05e6f7ade2511acc278bc52d025f8918b48b6aa3b77f10361bddfadfe2a28163f7af7adbdce96f4d22c31b2f648ba2901f0c5fc20e
+--  languageName: node
+--  linkType: hard
+--
+- "fdir@npm:^6.4.4":
+-   version: 6.4.5
+-   resolution: "fdir@npm:6.4.5"
+-@@ -9915,12 +9899,11 @@ __metadata:
+-   linkType: hard
+- 
+- "yauzl@npm:^2.10.0":
+--  version: 2.10.0
+--  resolution: "yauzl@npm:2.10.0"
+-+  version: 3.4.0
+-+  resolution: "yauzl@npm:3.4.0"
+-   dependencies:
+--    buffer-crc32: "npm:~0.2.3"
+--    fd-slicer: "npm:~1.1.0"
+--  checksum: 10c0/f265002af7541b9ec3589a27f5fb8f11cf348b53cc15e2751272e3c062cd73f3e715bc72d43257de71bbaecae446c3f1b14af7559e8ab0261625375541816422
+-+    pend: "npm:~1.2.0"
+-+  checksum: 10c0/17a98c42c0065e8af429eb8a61f7a0e4562181ed54080366b838f34f741b6829f167f804787c86b7646bb042707f35871739f053de0548285e405a2eae4da025
+-   languageName: node
+-   linkType: hard
+- 
+diff --git a/pkgs/by-name/yt/ytmdesktop/package.nix b/pkgs/by-name/yt/ytmdesktop/package.nix
+index 044aa6a8c6eb..e4d5df984329 100644
+--- a/pkgs/by-name/yt/ytmdesktop/package.nix
++++ b/pkgs/by-name/yt/ytmdesktop/package.nix
+@@ -47,10 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
+     # Remove after upstream updates to Yarn 4.14
+     # https://github.com/ytmdesktop/ytmdesktop/blob/v2.0.11/package.json#L77
+     ./yarn-4.14-support.patch
+-
+-    # zip extraction fails on newer nodejs versions without this fix
+-    # generated by running `yarn set resolution yauzl@npm:^2.10.0 npm:^3.3.1`
+-    ./bump-yauzl.patch
+   ];
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+@@ -65,7 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   yarnOfflineCache = yarn-berry.fetchYarnBerryDeps {
+     inherit (finalAttrs) src missingHashes patches;
+-    hash = "sha256-fpvBE4QZcDaWGgqU3jQlOe+bOLtnDEVNR4IuKBo35BQ=";
++    hash = "sha256-G/ASfWCR9euEs76TWV3DUbvwVjpb73gjdPngAiDHL+w=";
+   };
+ 
+   nativeBuildInputs = [
