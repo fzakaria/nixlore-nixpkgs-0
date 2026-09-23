@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-webui: 0.11.3 -> 0.11.4
-Date: Wed, 23 Sep 2026 14:08:50 +0000
-Message-ID: <565660.c5796352114@nixpkgs.nixlore.dev>
-In-Reply-To: <565660@nixpkgs.nixlore.dev>
-References: <565660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neowall: 0.7.1 -> 0.7.2
+Date: Wed, 23 Sep 2026 14:09:17 +0000
+Message-ID: <565793.merged.1790172557@nixpkgs.nixlore.dev>
+In-Reply-To: <565793@nixpkgs.nixlore.dev>
+References: <565793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565660#issuecomment-5796352114
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565793
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-26.05`:
-- #566211
+Merged into master as 36cfb21350e3cd69d5849d28d15f10c2c92d408b.
