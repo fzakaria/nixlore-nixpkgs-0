@@ -1,48 +1,51 @@
-From: "Quentin Frey" <51170829+Limosine@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-tuwunel: 1.9.1 -> 1.9.2
-Date: Wed, 23 Sep 2026 14:47:48 +0000
-Message-ID: <566224.patch.0ea51010821c@nixpkgs.nixlore.dev>
-In-Reply-To: <566224@nixpkgs.nixlore.dev>
-References: <566224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] nixos/miniupnpd: enable systemd support
+Date: Wed, 23 Sep 2026 14:48:41 +0000
+Message-ID: <566225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566224/commits/0ea51010821c5ee42e1d846a658ebbd59b2a33b5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566225
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a2ba7fc1270c21ac3cbbd2d0d2bf42f3df67c367)
----
- pkgs/by-name/ma/matrix-tuwunel/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+miniupnpd gained support for systemd `Startup=notify` in [2.3.8](https://github.com/miniupnp/miniupnp/blob/b2b496a65b79a17ec25fc60a4cf2b352464c682d/miniupnpd/Changelog.txt#L109-L137), so might take advantage of that.
 
-diff --git a/pkgs/by-name/ma/matrix-tuwunel/package.nix b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-index b57e8297ec56..00c932c732b6 100644
---- a/pkgs/by-name/ma/matrix-tuwunel/package.nix
-+++ b/pkgs/by-name/ma/matrix-tuwunel/package.nix
-@@ -89,13 +89,13 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "matrix-tuwunel";
--  version = "1.9.1";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "matrix-construct";
-     repo = "tuwunel";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-MBHChIMNLrP7u8ECRroGiniRGtZGArrpRPfAdkOaOXg=";
-+    hash = "sha256-5X43mZamOaqRyyMChwJ966kpfCbNYBks4O8KM+3h2L4=";
-   };
- 
-   # Integration tests require networking. Only run the unit tests.
-@@ -104,7 +104,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     "--bins"
-   ];
- 
--  cargoHash = "sha256-NDjFv0iKDfkKwOQ3RZ4gO9eQufGf/dmFaGLTcFWH5uw=";
-+  cargoHash = "sha256-Jt03Xy2i0GZJcpgm35AvI+8huhidYG3FyDS1YOY2Rmw=";
- 
-   nativeBuildInputs = [
-     pkg-config
+The miniupnpd.tests.upnp.nftables test passes, but the bittorrent and iptables variants do not. There’s a fix for bittorrent in #495821, which is just enabling nftables. So maybe the iptables test should just be dropped?
+
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [x] [Package tests] at `passthru.tests`.
+  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566225
+base-commit: d59e97f567f508ed1f2f7ac964f84de8cf957917
