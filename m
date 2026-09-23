@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hatch-sphinx: 0.0.4 -> 0.0.5
-Date: Wed, 23 Sep 2026 19:43:50 +0000
-Message-ID: <565715.r5295931662@nixpkgs.nixlore.dev>
-In-Reply-To: <565715@nixpkgs.nixlore.dev>
-References: <565715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] thunderbird-latest-bin-unwrapped: 155.0.1 -> 156.0
+Date: Wed, 23 Sep 2026 19:43:57 +0000
+Message-ID: <565985.merged.1790192637@nixpkgs.nixlore.dev>
+In-Reply-To: <565985@nixpkgs.nixlore.dev>
+References: <565985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565715#pullrequestreview-5295931662
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565985
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into release-26.05 as 2aa3d1f60ea4864ff8f3baf63102d434fa3d4e45.
