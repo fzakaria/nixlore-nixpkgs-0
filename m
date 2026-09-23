@@ -1,15 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildbox: 1.4.21 -> 1.4.26
-Date: Wed, 23 Sep 2026 16:38:28 +0000
-Message-ID: <562607.c5798757309@nixpkgs.nixlore.dev>
-In-Reply-To: <562607@nixpkgs.nixlore.dev>
-References: <562607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [26.05] pnpm_12: init at 12.3.4
+Date: Wed, 23 Sep 2026 16:41:16 +0000
+Message-ID: <562923.merged.1790181676@nixpkgs.nixlore.dev>
+In-Reply-To: <562923@nixpkgs.nixlore.dev>
+References: <562923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562607#issuecomment-5798757309
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/562923
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into release-26.05 as 88822dee7d9945cf454ee2099bb76e946db874e1.
