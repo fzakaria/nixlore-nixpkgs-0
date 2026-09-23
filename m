@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tflint-plugins.tflint-ruleset-google: 0.39.0 -> 0.40.0
-Date: Wed, 23 Sep 2026 15:46:09 +0000
-Message-ID: <566240.patch.4991b9bffdae@nixpkgs.nixlore.dev>
-In-Reply-To: <566240@nixpkgs.nixlore.dev>
-References: <566240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cursor-cli: 0-unstable-2026-09-10 -> 0-unstable-2026-09-18
+Date: Wed, 23 Sep 2026 15:46:33 +0000
+Message-ID: <566151.c5797964744@nixpkgs.nixlore.dev>
+In-Reply-To: <566151@nixpkgs.nixlore.dev>
+References: <566151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566240/commits/4991b9bffdae26f3a011e87602b4b47230cd1bad
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566151#issuecomment-5797964744
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/analysis/tflint-plugins/tflint-ruleset-google.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+@AndrewBastin wants to merge this PR.
 
-diff --git a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
-index 54462770cd6d..6df1b1b1d81a 100644
---- a/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
-+++ b/pkgs/development/tools/analysis/tflint-plugins/tflint-ruleset-google.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "tflint-ruleset-google";
--  version = "0.39.0";
-+  version = "0.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "terraform-linters";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Lzre5IMgf1K0S+932R8GqZHdrLp0eElvpxPpy93zNyo=";
-+    hash = "sha256-/O/Ganbn64gs9sM3UmVtZWLBzFA91bCS/+hDsLUi9jM=";
-   };
- 
--  vendorHash = "sha256-mR9EBeADVFMpykd+CV0tjX95Mn8hJbszLFqNL204IuQ=";
-+  vendorHash = "sha256-cWeVazeFPSuPqlwV5vvZbwk+Fjzmo+B4ju383NwF/mA=";
- 
-   # upstream Makefile also does a go test $(go list ./... | grep -v integration)
-   preCheck = ''
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: AndrewBastin is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: AndrewBastin is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
