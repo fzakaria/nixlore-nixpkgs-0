@@ -1,24 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport staging-26.05] thrift: 0.22.0 -> 0.24.0
-Date: Wed, 23 Sep 2026 06:16:54 +0000
-Message-ID: <566086@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] thrift: 0.22.0 -> 0.24.0
+Date: Wed, 23 Sep 2026 06:16:55 +0000
+Message-ID: <566086.patch.494eebc257e7@nixpkgs.nixlore.dev>
+In-Reply-To: <566086@nixpkgs.nixlore.dev>
+References: <566086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566086/commits/494eebc257e7ae02684dc4cc721df77c2b43ba49
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `staging-26.05`, triggered by a label in #514296.
-
-**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
-
-Even as a non-committer, if you find that it is not acceptable, leave a comment.
-
-> [!TIP]
-> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
-
+(cherry picked from commit 77e36bcb9d326eb05c9d25a2d8cdd9580450c5f9)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566086
-base-commit: d1434fd9a0e6d27d994a69e361ea4fa7c220859b
+ pkgs/by-name/th/thrift/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/th/thrift/package.nix b/pkgs/by-name/th/thrift/package.nix
+index 319c2413d96a..187720580203 100644
+--- a/pkgs/by-name/th/thrift/package.nix
++++ b/pkgs/by-name/th/thrift/package.nix
+@@ -17,13 +17,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "thrift";
+-  version = "0.22.0";
++  version = "0.24.0";
+ 
+   src = fetchFromGitHub {
+     owner = "apache";
+     repo = "thrift";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-gGAO+D0A/hEoHMm6OvRBc1Mks9y52kfd0q/Sg96pdW4=";
++    hash = "sha256-+o/2exHsunjQBGjXrNQ1pQ5TKV53++qCxIMeVyOh5QY=";
+   };
+ 
+   # Workaround to make the Python wrapper not drop this package:
