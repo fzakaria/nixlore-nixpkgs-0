@@ -1,17 +1,27 @@
-From: "geri1701" <geri1701@users.noreply.github.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vtherm-api: 0.3.0 -> 0.5.0
-Date: Wed, 23 Sep 2026 05:31:15 +0000
-Message-ID: <566038.r5287263745@nixpkgs.nixlore.dev>
-In-Reply-To: <566038@nixpkgs.nixlore.dev>
-References: <566038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gildas: add cube to the binaries
+Date: Wed, 23 Sep 2026 06:09:48 +0000
+Message-ID: <565890.c5789987957@nixpkgs.nixlore.dev>
+In-Reply-To: <565890@nixpkgs.nixlore.dev>
+References: <565890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566038#pullrequestreview-5287263745
-X-GitHub-Login: geri1701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565890#issuecomment-5789987957
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: geri1701 <geri1701@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 565890`
+Commit: `ae4203822a27c039c4f7a711d178697c1c111850`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gildas
