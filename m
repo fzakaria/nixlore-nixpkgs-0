@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiodukeenergy: 1.1.0 -> 1.1.1
-Date: Wed, 23 Sep 2026 06:22:30 +0000
-Message-ID: <566076.merged.1790144550@nixpkgs.nixlore.dev>
-In-Reply-To: <566076@nixpkgs.nixlore.dev>
-References: <566076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] xdg-dbus-proxy: 0.1.7 -> 0.1.8
+Date: Wed, 23 Sep 2026 06:37:02 +0000
+Message-ID: <566087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566076
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566087
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47cda3c51b2dfe4f3cbfcfe23101e8a405e00f8e.
+Bot-based backport to `staging-26.05`, triggered by a label in #551476.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566087
+base-commit: d1434fd9a0e6d27d994a69e361ea4fa7c220859b
