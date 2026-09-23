@@ -1,44 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivify: 0.14.0 -> 0.15.0
-Date: Wed, 23 Sep 2026 23:11:32 +0000
-Message-ID: <566351.patch.31a6c8190050@nixpkgs.nixlore.dev>
-In-Reply-To: <566351@nixpkgs.nixlore.dev>
-References: <566351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.plugwise: 1.14.6 -> 1.14.7
+Date: Wed, 23 Sep 2026 23:16:15 +0000
+Message-ID: <566350.c5804523969@nixpkgs.nixlore.dev>
+In-Reply-To: <566350@nixpkgs.nixlore.dev>
+References: <566350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566351/commits/31a6c8190050b7de6d66a4968cdf9481609b662f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566350#issuecomment-5804523969
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vi/vivify/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vi/vivify/package.nix b/pkgs/by-name/vi/vivify/package.nix
-index ecb079677dc5..cfa5c6d23b4b 100644
---- a/pkgs/by-name/vi/vivify/package.nix
-+++ b/pkgs/by-name/vi/vivify/package.nix
-@@ -13,18 +13,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "vivify";
--  version = "0.14.0";
-+  version = "0.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "jannis-baum";
-     repo = "Vivify";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-CszMG+c0bNHfXWqcI3b4iGpeFJ+FmzHDzxflPS+wEe0=";
-+    hash = "sha256-ZrSqwj40fOctN6folsN2/2z+o/PyAABjGgAgp4jcDOM=";
-   };
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = "sha256-svgEanFiBSQn0TdTuB0CnLR71lkANABEaDiKB+Vc0Rc=";
-+    hash = "sha256-evi/sKbQXF90HdcVKzfSnu5PYD3UaQ7xuMsnh2TAE+U=";
-   };
- 
-   installPhase = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566350`
+Commit: `a986f9ef8428ea68d6e433929395da55e39a63cc`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- python313Packages.plugwise
+- python314Packages.plugwise
+- tests.home-assistant-components.plugwise
