@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libndtypes: fix invalid unstable version scheme
-Date: Wed, 23 Sep 2026 19:45:02 +0000
-Message-ID: <565853.merged.1790192702@nixpkgs.nixlore.dev>
-In-Reply-To: <565853@nixpkgs.nixlore.dev>
-References: <565853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcursor-viewer: 0-unstable-2026-07-26 -> 0-unstable-2026-09-20
+Date: Wed, 23 Sep 2026 19:45:25 +0000
+Message-ID: <565630.r5295951304@nixpkgs.nixlore.dev>
+In-Reply-To: <565630@nixpkgs.nixlore.dev>
+References: <565630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565630#pullrequestreview-5295951304
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb2d028f26d07676483b7f95b90b926a1a8b9942.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
