@@ -1,15 +1,24 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renode-bin: mark as broken
-Date: Wed, 23 Sep 2026 12:59:06 +0000
-Message-ID: <566183.c5795277743@nixpkgs.nixlore.dev>
-In-Reply-To: <566183@nixpkgs.nixlore.dev>
-References: <566183@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-26.05] spidermonkey_140: 140.14.0 -> 140.16.0
+Date: Wed, 23 Sep 2026 13:01:07 +0000
+Message-ID: <566184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566183#issuecomment-5795277743
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566184
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-First failing build on hydra was 2026-07-08  https://hydra.nixos.org/job/nixpkgs/unstable/renode-bin.x86_64-linux/all
+Bot-based backport to `staging-26.05`, triggered by a label in #562862.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566184
+base-commit: d1434fd9a0e6d27d994a69e361ea4fa7c220859b
