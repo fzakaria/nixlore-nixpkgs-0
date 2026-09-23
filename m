@@ -1,19 +1,15 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] davmail: 6.8.1 -> 7.0.0
-Date: Wed, 23 Sep 2026 13:33:42 +0000
-Message-ID: <566084.r5291680494@nixpkgs.nixlore.dev>
-In-Reply-To: <566084@nixpkgs.nixlore.dev>
-References: <566084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: remove yauzl patch
+Date: Wed, 23 Sep 2026 13:33:53 +0000
+Message-ID: <566130.merged.1790170433@nixpkgs.nixlore.dev>
+In-Reply-To: <566130@nixpkgs.nixlore.dev>
+References: <566130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566084#pullrequestreview-5291680494
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566130
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: shymega <shymega@users.noreply.github.com>
+Merged into master as cf39579c66ce8d9ac7e1ba0a8099d281ba37362c.
