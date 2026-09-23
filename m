@@ -1,40 +1,28 @@
-From: "HigherOrderLogic" <73709188+HigherOrderLogic@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] niri: use `systemdLibs`
-Date: Wed, 23 Sep 2026 08:38:58 +0000
-Message-ID: <566118.patch.ada55e09eadc@nixpkgs.nixlore.dev>
-In-Reply-To: <566118@nixpkgs.nixlore.dev>
-References: <566118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bluezero: patch version
+Date: Wed, 23 Sep 2026 08:41:28 +0000
+Message-ID: <566114.c5791752385@nixpkgs.nixlore.dev>
+In-Reply-To: <566114@nixpkgs.nixlore.dev>
+References: <566114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566118/commits/ada55e09eadc8a3beaf9506497ce77b9527af0f9
-X-GitHub-Login: HigherOrderLogic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566114#issuecomment-5791752385
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ni/niri/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-index ad8cdcf83753..7f3c7feab8eb 100644
---- a/pkgs/by-name/ni/niri/package.nix
-+++ b/pkgs/by-name/ni/niri/package.nix
-@@ -17,7 +17,7 @@
-   rustPlatform,
-   seatd,
-   stdenv,
--  systemd,
-+  systemdLibs,
-   wayland,
-   withDbus ? true,
-   withDinit ? false,
-@@ -69,7 +69,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   ]
-   ++ lib.optional (withDbus || withScreencastSupport || withSystemd) dbus
-   ++ lib.optional withScreencastSupport pipewire
--  ++ lib.optional withSystemd systemd # Includes libudev
-+  ++ lib.optional withSystemd systemdLibs # Includes libudev
-   ++ lib.optional (!withSystemd) eudev; # Use an alternative libudev implementation when building w/o systemd
- 
-   buildFeatures =
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 566114`
+Commit: `9dd8e0ffa72f896116de70f31ef9f7a8dd94b91c`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python313Packages.bluezero
+- python314Packages.bluezero
