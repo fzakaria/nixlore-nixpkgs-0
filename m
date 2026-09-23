@@ -1,42 +1,50 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pcsc-cyberjack: 3.99.5_SP15 -> 3.99.5_SP17
-Date: Wed, 23 Sep 2026 08:08:04 +0000
-Message-ID: <566108.patch.65d06631c261@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pcsc-cyberjack: add udev rules to account for non-root pcscd
+Date: Wed, 23 Sep 2026 08:08:05 +0000
+Message-ID: <566108.patch.f516de391e45@nixpkgs.nixlore.dev>
 In-Reply-To: <566108@nixpkgs.nixlore.dev>
 References: <566108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566108/commits/65d06631c26194a7fbb4c196126e9fee705ca566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566108/commits/f516de391e451529e7d645f30ab3949389674c2f
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #565927
+Closes #538378
 ---
- pkgs/by-name/pc/pcsc-cyberjack/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pc/pcsc-cyberjack/package.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/pc/pcsc-cyberjack/package.nix b/pkgs/by-name/pc/pcsc-cyberjack/package.nix
-index 8fe7d8722d0a..0a10bc03b4a2 100644
+index 0a10bc03b4a2..46a4b405b7e7 100644
 --- a/pkgs/by-name/pc/pcsc-cyberjack/package.nix
 +++ b/pkgs/by-name/pc/pcsc-cyberjack/package.nix
-@@ -10,7 +10,7 @@
- 
- let
-   version = "3.99.5";
--  suffix = "SP15";
-+  suffix = "SP17";
+@@ -13,6 +13,13 @@ let
+   suffix = "SP17";
    tarBall = "${version}final.${suffix}";
  
++  # upstream doesn't ship this udev file, but it's necessary for pcscd to be able to open the device,
++  # as we don't run pcscd as root anymore.
++  udevFile = fetchurl {
++    url = "https://src.fedoraproject.org/rpms/pcsc-cyberjack/raw/a32e58b6e3d124a1fc28648b01a0d62013d96aa1/f/libifd-cyberjack6.udev";
++    hash = "sha256-JnPc8xqCcbbriEeCjFCL/nQsXLg47NIuniba7vVtj2Y=";
++  };
++
  in
-@@ -19,8 +19,8 @@ stdenv.mkDerivation rec {
-   inherit version;
+ stdenv.mkDerivation rec {
+   pname = "pcsc-cyberjack";
+@@ -47,7 +54,10 @@ stdenv.mkDerivation rec {
+     "--bindir=${placeholder "tools"}/bin"
+   ];
  
-   src = fetchurl {
--    url = "https://support.reiner-sct.de/downloads/LINUX/V${version}_${suffix}/pcsc-cyberjack_${tarBall}.tar.bz2";
--    sha256 = "sha256-rLfCgyRQcYdWcTdnxLPvUAgy1lLtUbNRELkQsR69Rno=";
-+    url = "https://support.reiner-sct.de/downloads/LINUX/V${version}_${suffix}/pcsc-cyberjack-${tarBall}.tar.bz2";
-+    sha256 = "sha256-8ajhXbOkJosNecMqdhlbNNeVGLuJFoVEPiUzEfnp0wo=";
-   };
+-  postInstall = "make -C tools/cjflash install";
++  postInstall = ''
++    make -C tools/cjflash install
++    install -Dm644 ${udevFile} $out/lib/udev/rules.d/93-cyberjack.rules
++  '';
  
-   outputs = [
+   meta = {
+     description = "REINER SCT cyberJack USB chipcard reader user space driver";
