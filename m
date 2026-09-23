@@ -1,12 +1,12 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] got: 0.127 -> 0.128
-Date: Wed, 23 Sep 2026 17:16:22 +0000
-Message-ID: <560491.c5799400574@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 17:17:00 +0000
+Message-ID: <560491.c5799412186@nixpkgs.nixlore.dev>
 In-Reply-To: <560491@nixpkgs.nixlore.dev>
 References: <560491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560491#issuecomment-5799400574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/560491#issuecomment-5799412186
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
