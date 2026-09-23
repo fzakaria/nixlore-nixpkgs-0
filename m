@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: fix process metrics
-Date: Wed, 23 Sep 2026 19:12:12 +0000
-Message-ID: <566289.merged.1790190732@nixpkgs.nixlore.dev>
-In-Reply-To: <566289@nixpkgs.nixlore.dev>
-References: <566289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] nixos/matrix-synapse: fix process metrics
+Date: Wed, 23 Sep 2026 19:12:36 +0000
+Message-ID: <566292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566289
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566292
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76043f7b7a89abd1ec754f0689dfb66e0194086c.
+Bot-based backport to `release-26.05`, triggered by a label in #566289.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566292
+base-commit: 3a7e91a6c9eda7f3350571ccac2d12ca7e1c56ea
