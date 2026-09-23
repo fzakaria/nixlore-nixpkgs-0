@@ -1,13 +1,13 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "v3rm1n0" <v3rm1n0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firebase-tools: 15.30.0 -> 15.30.2
-Date: Wed, 23 Sep 2026 16:20:21 +0000
-Message-ID: <566244.c5798488440@nixpkgs.nixlore.dev>
-In-Reply-To: <566244@nixpkgs.nixlore.dev>
-References: <566244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoat-desktop: 1.5.3 -> 1.5.4, fix darwin build
+Date: Wed, 23 Sep 2026 16:21:32 +0000
+Message-ID: <566249.c5798506556@nixpkgs.nixlore.dev>
+In-Reply-To: <566249@nixpkgs.nixlore.dev>
+References: <566249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566244#issuecomment-5798488440
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566249#issuecomment-5798506556
+X-GitHub-Login: v3rm1n0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566244 --checkout commit`
-Commit: `19c0bcc2525c27d22761fb6900f1c7bfbc44dc2c`
+Command: `nixpkgs-review pr 566249`
+Commit: `f8bdce48220aac2c7f1699f0693842aefaae8277`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
   ✅ 1 package built:
 
-- firebase-tools
+- stoat-desktop
