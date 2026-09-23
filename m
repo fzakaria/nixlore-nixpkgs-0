@@ -1,51 +1,35 @@
 From: "Samuel Silva" <samuel@ossystems.com.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] renode: 1.16.1 -> 1.17.0
-Date: Wed, 23 Sep 2026 20:15:37 +0000
-Message-ID: <566308.patch.34bf91e86e22@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] renode-unstable: 1.16.1-unstable-2026-04-29 -> 1.17.0-unstable-2026-09-23
+Date: Wed, 23 Sep 2026 20:15:38 +0000
+Message-ID: <566308.patch.1611c644e4cd@nixpkgs.nixlore.dev>
 In-Reply-To: <566308@nixpkgs.nixlore.dev>
 References: <566308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566308/commits/34bf91e86e22b6073acc5e7ae48f54ad7d909e69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566308/commits/1611c644e4cd73de40079e29ee166563890582af
 X-GitHub-Login: znaniye
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/renode/renode/blob/v1.17.0/CHANGELOG.rst
+Inherit the whole build from renode and only override version, src
+and the NuGet dependencies. The AssemblyInfo.template sed is gone; the
+version is now passed by renode through dotnetFlags from finalAttrs.
 
-The build system changed in 1.17, port the derivation to it:
-
-- Renode_NET.sln was renamed to Renode.sln; build and publish only
-  src/Renode/Renode.csproj (as build.sh does for portable packages),
-  since publishing the whole solution into one --output directory
-  yields a Renode.deps.json without the project references.
-- src/Renode/Properties/AssemblyInfo.template is gone (deterministic
-  versioning). Pass Version and InformationalVersion via dotnetFlags
-  instead of sed'ing the template, derived from finalAttrs so that
-  overrides (renode-unstable) get the right values.
-- Follow build.sh: generate Directory.Build.targets with the
-  TargetFrameworks, run check_weak_implementations.sh, build the tlib
-  cores (now including arm-experimental) and, on x86, the KVM core into
-  src/Infrastructure/src/Emulator/Cores/bin/Release/$RID and install
-  them together with libllvm-disas into platform-lib/$RID.
-- Bump renode-resources to the current master, which 1.17 requires
-  (GtkSharp libraries, ...).
-- Rework renode-test.patch for the new renode-test and point it at the
-  published Renode.dll instead of output/bin/Release.
-- Add telnetlib3 from tests/requirements.txt.
+`nugetDeps` set through overrideAttrs is ignored by buildDotnetModule,
+so the locked packages are swapped in buildInputs instead, and
+passthru.fetch-deps defaults to this package's deps.json.
 
 Assisted-by: Claude Code (Claude Opus 5.5)
 ---
- pkgs/by-name/re/renode/deps.json         | 810 ++---------------------
- pkgs/by-name/re/renode/package.nix       | 127 ++--
- pkgs/by-name/re/renode/renode-test.patch |  18 +-
- 3 files changed, 121 insertions(+), 834 deletions(-)
+ pkgs/by-name/re/renode-unstable/deps.json   | 810 +-------------------
+ pkgs/by-name/re/renode-unstable/package.nix |  55 +-
+ 2 files changed, 66 insertions(+), 799 deletions(-)
 
-diff --git a/pkgs/by-name/re/renode/deps.json b/pkgs/by-name/re/renode/deps.json
+diff --git a/pkgs/by-name/re/renode-unstable/deps.json b/pkgs/by-name/re/renode-unstable/deps.json
 index 7dd406f27405..2a4242b5dc03 100644
---- a/pkgs/by-name/re/renode/deps.json
-+++ b/pkgs/by-name/re/renode/deps.json
+--- a/pkgs/by-name/re/renode-unstable/deps.json
++++ b/pkgs/by-name/re/renode-unstable/deps.json
 @@ -14,11 +14,6 @@
      "version": "3.24.24.95",
      "hash": "sha256-ycdgmQyQ1uSshI/9uMaqn5OBxRF8RADf4Tn/TptE2BU="
@@ -1191,265 +1175,72 @@ index 7dd406f27405..2a4242b5dc03 100644
 +    "hash": "sha256-fzWnaRBCDuoq3hQsGIi0PvCEJN7yGaaJvlU6pq4052A="
    }
  ]
-diff --git a/pkgs/by-name/re/renode/package.nix b/pkgs/by-name/re/renode/package.nix
-index 4cb8dfde6d62..e44e28a260f6 100644
---- a/pkgs/by-name/re/renode/package.nix
-+++ b/pkgs/by-name/re/renode/package.nix
-@@ -22,12 +22,19 @@ let
-       "aarch64"
-     else
-       throw "renode: unsupported host architecture ${stdenv.hostPlatform.system}";
-+  rid = dotnetCorePackages.systemToDotnetRid stdenv.hostPlatform.system;
-+  llvmDisasLib =
-+    if stdenv.hostPlatform.isAarch64 then "libllvm-disas-aarch64.so" else "libllvm-disas.so";
+diff --git a/pkgs/by-name/re/renode-unstable/package.nix b/pkgs/by-name/re/renode-unstable/package.nix
+index 5d3a6ad533e9..d79aafca72cf 100644
+--- a/pkgs/by-name/re/renode-unstable/package.nix
++++ b/pkgs/by-name/re/renode-unstable/package.nix
+@@ -1,38 +1,35 @@
+ {
++  dotnetCorePackages,
+   fetchFromGitHub,
+-  renode,
+   lib,
++  renode,
++  writeShellScript,
+ }:
 +
-+  targetFramework = "net10.0";
-+  dotnet-sdk = dotnetCorePackages.sdk_10_0;
-+  dotnet-runtime = dotnetCorePackages.runtime_10_0;
- 
-   resources = fetchFromGitHub {
-     owner = "renode";
-     repo = "renode-resources";
--    rev = "d3d69f8f17ed164ee23e46f0c06844a69bf4c004";
--    hash = "sha256-wR3heL58NOQLENwCzL4lPM4KuvT/ON7dlc/KUqrlRjg=";
-+    rev = "14b80cde0a136b684f316eb7f6a31aeaae0684bf";
-+    hash = "sha256-OdRNcvFnpAMGnxIYH9brmHKREVp3gICqGjM3sJC1SEI=";
-   };
- 
-   pythonLibs =
-@@ -38,6 +45,7 @@ let
-       pyyaml
-       requests
-       tkinter
-+      telnetlib3
- 
-       # from tools/csv2resd/requirements.txt
-       construct
-@@ -65,15 +73,15 @@ let
-     ];
- 
+ let
+-  normalizedVersion =
+-    v:
+-    let
+-      parts = lib.splitString "-" v;
+-      result = builtins.head parts;
+-    in
+-    result;
++  nugetDeps = map dotnetCorePackages.fetchNupkg (lib.importJSON ./deps.json);
  in
--buildDotnetModule rec {
-+buildDotnetModule (finalAttrs: {
-   pname = "renode";
--  version = "1.16.1";
-+  version = "1.17.0";
+-renode.overrideAttrs (old: rec {
+-  pname = "renode-unstable";
+-  version = "1.16.1-unstable-2026-04-29";
+-
+-  src = fetchFromGitHub {
+-    owner = "renode";
+-    repo = "renode";
+-    rev = "67b2b9ce5e6162e60b4b46a21e0e5b696a3cdb45";
+-    hash = "sha256-MPcSEijyfC49l96G7y220eljpEdz03uv9LrDm/LXHA0=";
+-    fetchSubmodules = true;
+-  };
++renode.overrideAttrs (
++  finalAttrs: old: {
++    pname = "renode-unstable";
++    version = "1.17.0-unstable-2026-09-23";
  
-   src = fetchFromGitHub {
-     owner = "renode";
-     repo = "renode";
--    rev = "d66b0c2aa3d420408eccecfd1d3bab0fd702a6db";
--    hash = "sha256-HQaMo3qsZvD4uBIsGzyKpTO7gaxjVvurI91pm1UXvjc=";
-+    rev = "ab721d88e135a1bcb8ed2ecc5a38f51cbe61fdd2";
-+    hash = "sha256-vVd1ZTz5+iuKjZh7gxgVvX496+FrTxVSV+3neWUy9/Y=";
-     fetchSubmodules = true;
-   };
- 
-@@ -83,43 +91,51 @@ buildDotnetModule rec {
-     dotnet-sdk
-   ];
- 
--  projectFile = "Renode_NET.sln";
-+  projectFile = "src/Renode/Renode.csproj";
- 
--  dotnet-sdk = dotnetCorePackages.sdk_10_0;
--  dotnet-runtime = dotnetCorePackages.runtime_10_0;
-+  inherit dotnet-sdk dotnet-runtime;
- 
-   nugetDeps = ./deps.json;
- 
-   patches = [ ./renode-test.patch ];
- 
--  dotnetFlags = [ "-p:TargetFrameworks=net10.0" ];
-+  dotnetFlags = [
-+    "-p:Architecture=${hostArch}"
-+    "-p:Version=${lib.head (lib.splitString "-" finalAttrs.version)}"
-+    "-p:InformationalVersion=${finalAttrs.version}+git${finalAttrs.src.rev}"
-+  ];
+-  nugetDeps = ./deps.json;
++    src = fetchFromGitHub {
++      owner = "renode";
++      repo = "renode";
++      rev = "c69f1a823e565d8f713ad669e48cc1e2ae7a2680";
++      hash = "sha256-la+xH6a0sJPIPdqGQwPAH9TyW/NAo/CU3B0lyTrmlL0=";
++      fetchSubmodules = true;
++    };
  
 -  prePatch = ''
--    sed -i 's/AssemblyVersion("%VERSION%.*")/AssemblyVersion("${version}.0")/g' src/Renode/Properties/AssemblyInfo.template
+-    sed -i 's/AssemblyVersion("%VERSION%.*")/AssemblyVersion("${normalizedVersion version}.0")/g' src/Renode/Properties/AssemblyInfo.template
 -    sed -i 's/AssemblyInformationalVersion("%INFORMATIONAL_VERSION%")/AssemblyInformationalVersion("${src.rev}")/g' src/Renode/Properties/AssemblyInfo.template
 -    mv src/Renode/Properties/AssemblyInfo.template src/Renode/Properties/AssemblyInfo.cs
 -  '';
-+  dotnetInstallFlags = [ "-p:TargetFramework=${targetFramework}" ];
-+
-+  installPath = "${placeholder "out"}/lib/renode";
++    buildInputs = lib.subtractLists old.passthru.nugetDeps old.buildInputs ++ nugetDeps;
  
-   postPatch = ''
-     # https://github.com/dotnet/roslyn/issues/37379#issuecomment-513371985
--    cat << EOF > Directory.Build.props
-+    cat << 'EOF' > Directory.Build.props
-     <Project>
-       <ItemGroup>
-         <SourceRoot Include="$(MSBuildThisFileDirectory)/"/>
--    </ItemGroup>
-+      </ItemGroup>
-     </Project>
-     EOF
- 
--    patchShebangs build.sh tools/
-+    cat << EOF > Directory.Build.targets
-+    <Project>
-+      <PropertyGroup>
-+        <TargetFrameworks>${targetFramework}</TargetFrameworks>
-+        <EnableWindowsTargeting>true</EnableWindowsTargeting>
-+      </PropertyGroup>
-+    </Project>
-+    EOF
- 
--    # Fixes determinism build error
--    sed -i 's/AssemblyVersion("1.0.*")/AssemblyVersion("1.0.0.0")/g' lib/AntShell/AntShell/Properties/AssemblyInfo.cs lib/CxxDemangler/CxxDemangler/Properties/AssemblyInfo.cs
-+    patchShebangs build.sh tools/
-   '';
- 
-   nativeBuildInputs = [
-     cmake
-     gcc
-   ];
-+
-   runtimeDeps = [
-     gtk3
-   ];
-@@ -132,50 +148,61 @@ buildDotnetModule rec {
-     mkdir -p lib/resources
-     ln -s ${resources}/* lib/resources/
- 
--    mkdir output
--    mv src/Infrastructure/src/Emulator/Cores/linux-properties.csproj output/properties.csproj
--    sed -i "s#/usr/bin/gcc#${gcc}/bin/gcc#g" output/properties.csproj
--    sed -i "s#/usr/bin/ar#${gcc}/bin/ar#g" output/properties.csproj
--
--    # To fix value "" error in element <Import>
--    rm -rf src/Directory.Build.targets
--
--    CORES=(arm.le arm.be arm64.le arm-m.le arm-m.be ppc.le ppc.be ppc64.le ppc64.be i386.le x86_64.le riscv.le riscv64.le sparc.le sparc.be xtensa.le)
--    for core_config in ''${CORES[@]}
--    do
-+    pushd tools/building
-+    ./check_weak_implementations.sh
-+    popd
-+
-+    CORES_PATH="$PWD/src/Infrastructure/src/Emulator/Cores"
-+    NATIVE_CORES_BUILD_PATH="$CORES_PATH/obj/Release/${rid}"
-+    NATIVE_CORES_BIN_PATH="$CORES_PATH/bin/Release/${rid}"
-+    mkdir -p "$NATIVE_CORES_BIN_PATH"
-+
-+  ''
-+  + lib.optionalString (hostArch == "i386") ''
-+    mkdir -p "$NATIVE_CORES_BUILD_PATH/virt"
-+    pushd "$NATIVE_CORES_BUILD_PATH/virt"
-+    cmake -DCMAKE_BUILD_TYPE=Release "$CORES_PATH/virt"
-+    cmake --build . -j$NIX_BUILD_CORES
-+    cp -v *.so "$NATIVE_CORES_BIN_PATH/"
-+    popd
-+
-+  ''
-+  + ''
-+    CORES=(arm.le arm.be arm64.le arm-m.le arm-m.be ppc.le ppc.be ppc64.le ppc64.be i386.le x86_64.le riscv.le riscv64.le sparc.le sparc.be xtensa.le arm-experimental.le)
-+    for core_config in "''${CORES[@]}"; do
-       CORE="$(echo $core_config | cut -d '.' -f 1)"
-       ENDIAN="$(echo $core_config | cut -d '.' -f 2)"
-       BITS=32
--
--      if [[ $CORE =~ "64" ]]; then
-+      if [[ $CORE =~ "64" || $CORE =~ ^arm-experimental ]]; then
-         BITS=64
-       fi
- 
--      SOURCE="${src}/src/Infrastructure/src/Emulator/Cores"
--      CMAKE_CONF_FLAGS="-DTARGET_ARCH=$CORE -DTARGET_WORD_SIZE=$BITS -DCMAKE_BUILD_TYPE=Release -DCMAKE_LIBRARY_OUTPUT_DIRECTORY=$out/lib"
--      CORE_DIR=build/$CORE/$ENDIAN
--      mkdir -p $CORE_DIR
--      pushd $CORE_DIR
--
-+      CMAKE_CONF_FLAGS="-DTARGET_ARCH=$CORE -DTARGET_WORD_SIZE=$BITS -DCMAKE_BUILD_TYPE=Release"
-       if [[ $ENDIAN == "be" ]]; then
--          CMAKE_CONF_FLAGS+=" -DTARGET_WORDS_BIGENDIAN=1"
-+        CMAKE_CONF_FLAGS+=" -DTARGET_WORDS_BIGENDIAN=1"
-       fi
- 
--      cmake $CMAKE_CONF_FLAGS -DHOST_ARCH=${hostArch} $SOURCE
-+      CORE_DIR="$NATIVE_CORES_BUILD_PATH/$CORE/$ENDIAN"
-+      mkdir -p "$CORE_DIR"
-+      pushd "$CORE_DIR"
-+      cmake $CMAKE_CONF_FLAGS -DHOST_ARCH=${hostArch} "$CORES_PATH"
-       cmake --build . -j$NIX_BUILD_CORES
-+      cp -v tlib/*.so "$NATIVE_CORES_BIN_PATH/"
-       popd
-     done
- 
--    mkdir -p src/Infrastructure/src/Emulator/Cores/bin/Release/lib
--    ln -s $out/lib/*.so src/Infrastructure/src/Emulator/Cores/bin/Release/lib
--  '';
-+    mkdir -p output/bin/Release/platform-lib
-+    cp -r "$CORES_PATH/bin/Release/." output/bin/Release/platform-lib
-+    cp lib/resources/llvm/${llvmDisasLib} output/bin/Release/platform-lib/${rid}/libllvm-disas.so
- 
--  dotnetInstallFlags = [ "-p:TargetFramework=net10.0" ];
-+    unset version versionForDotnet
-+  '';
- 
-   postInstall = ''
--    rm -rf build output/properties.csproj
--    find . -type d -name obj -exec rm -rf {} +
--    mkdir -p $out/lib/renode
-+    cp -r output/bin/Release/platform-lib $out/lib/renode/
-+
-+    rm -rf output
-+    find . -type d \( -name bin -o -name obj \) -prune -exec rm -rf {} +
-     mv * .renode-root $out/lib/renode
- 
-     makeWrapper "$out/lib/renode/renode-test" "$out/bin/renode-test" \
-@@ -195,7 +222,7 @@ buildDotnetModule rec {
-   passthru.updateScript = ./update.sh;
- 
-   meta = {
--    changelog = "https://github.com/renode/renode/blob/${version}/CHANGELOG.rst";
-+    changelog = "https://github.com/renode/renode/blob/${finalAttrs.src.rev}/CHANGELOG.rst";
-     description = "Virtual development framework for complex embedded systems";
-     downloadPage = "https://github.com/renode/renode";
-     homepage = "https://renode.io";
-@@ -209,4 +236,4 @@ buildDotnetModule rec {
-       "aarch64-linux"
-     ];
-   };
--}
-+})
-diff --git a/pkgs/by-name/re/renode/renode-test.patch b/pkgs/by-name/re/renode/renode-test.patch
-index 2b902218e903..8cbc44a78d11 100644
---- a/pkgs/by-name/re/renode/renode-test.patch
-+++ b/pkgs/by-name/re/renode/renode-test.patch
-@@ -1,28 +1,18 @@
--diff --git a/renode-test b/renode-test
--index 0f8f8d0..1fdfe23 100755
- --- a/renode-test
- +++ b/renode-test
--@@ -5,22 +5,17 @@ set -u
-+@@ -5,14 +5,11 @@
-  # this is to support running renode-test from an external directory and via a symlink
-  ROOT_PATH="$(cd $(dirname $(readlink -f $0 2>/dev/null || echo $0)); echo $PWD)"
-  
- -TESTS_FILE="$ROOT_PATH/tests/tests.yaml"
- -TESTS_RESULTS="$ROOT_PATH/output/tests"
-- 
-+-
-  . "${ROOT_PATH}/tools/common.sh"
-  
-  set +e
-  STTY_CONFIG=`stty -g 2>/dev/null`
---$PYTHON_RUNNER -u "`get_path "$ROOT_PATH/tests/run_tests.py"`" --exclude "skip_${DETECTED_OS}" --exclude "skip_host_${DETECTED_ARCH}" --properties-file "`get_path "$ROOT_PATH/output/properties.csproj"`" -r "`get_path "$TESTS_RESULTS"`" -t "`get_path "$TESTS_FILE"`" "$@"
--+$PYTHON_RUNNER -u "`get_path "$ROOT_PATH/tests/run_tests.py"`" --exclude "skip_${DETECTED_OS}" -r $(pwd) --runner=dotnet "$@"
-+-$PYTHON_RUNNER -u "`get_path "$ROOT_PATH/tests/run_tests.py"`" --exclude "exclude_${DETECTED_OS}" --exclude "exclude_host_${DETECTED_ARCH}" --skip "skip_${DETECTED_OS}" -r "`get_path "$TESTS_RESULTS"`" -t "`get_path "$TESTS_FILE"`" "$@"
-++$PYTHON_RUNNER -u "`get_path "$ROOT_PATH/tests/run_tests.py"`" --exclude "exclude_${DETECTED_OS}" --exclude "exclude_host_${DETECTED_ARCH}" --skip "skip_${DETECTED_OS}" --robot-framework-remote-server-full-directory "`get_path "$ROOT_PATH"`" -r "`get_path "$PWD"`" "$@"
-  RESULT_CODE=$?
-  
-  set -e
-- if [ -n "${STTY_CONFIG:-}" ]
-- then
---    # SIGTTOU might be sent when trying to change the terminal settings when "renode-test" runs in the background so trap the signal.
---    trap "" SIGTTOU
--     stty "$STTY_CONFIG"
---    trap - SIGTTOU
-- fi
-- exit $RESULT_CODE
+-  passthru = old.passthru // {
+-    updateScript = ./update.sh;
+-  };
+-})
++    passthru = old.passthru // {
++      inherit nugetDeps;
++      fetch-deps = writeShellScript "${finalAttrs.finalPackage.name}-fetch-deps" ''
++        exec ${old.passthru.fetch-deps} "''${1:-${toString ./deps.json}}"
++      '';
++      updateScript = ./update.sh;
++    };
++  }
++)
