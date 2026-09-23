@@ -1,15 +1,24 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.2.8 -> 18.2.10
-Date: Wed, 23 Sep 2026 14:08:05 +0000
-Message-ID: <566072.c5796340230@nixpkgs.nixlore.dev>
-In-Reply-To: <566072@nixpkgs.nixlore.dev>
-References: <566072@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-26.05] open-webui: 0.11.3 -> 0.11.4
+Date: Wed, 23 Sep 2026 14:08:47 +0000
+Message-ID: <566211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566072#issuecomment-5796340230
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566211
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I don't want to bump manually, but also don't want to wait for the ryantm bot to cycle. More automation is welcome. I've had my own ideas on some, but haven't implemented.
+Bot-based backport to `release-26.05`, triggered by a label in #565660.
+
+**Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).**
+
+Even as a non-committer, if you find that it is not acceptable, leave a comment.
+
+> [!TIP]
+> If you maintain all packages touched by this pull request, and they are all located under `pkgs/by-name/*`, you can comment **`@NixOS/nixpkgs-merge-bot merge`** to automatically merge this PR using the [`nixpkgs-merge-bot`](https://github.com/NixOS/nixpkgs/blob/master/ci/README.md#nixpkgs-merge-bot).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566211
+base-commit: 2cc89aa2dd6d2990d2232e95b9778938651ebe67
