@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.uiprotect: 16.10.0 -> 16.14.1
-Date: Wed, 23 Sep 2026 23:16:24 +0000
-Message-ID: <566348.c5804525417@nixpkgs.nixlore.dev>
-In-Reply-To: <566348@nixpkgs.nixlore.dev>
-References: <566348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyfritzhome: 0.6.20 -> 0.6.21
+Date: Wed, 23 Sep 2026 23:16:28 +0000
+Message-ID: <566347.c5804526034@nixpkgs.nixlore.dev>
+In-Reply-To: <566347@nixpkgs.nixlore.dev>
+References: <566347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566348#issuecomment-5804525417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566347#issuecomment-5804526034
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,16 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 566348`
-Commit: `d03f4defc3c0756bdb964f2f72c986279cc177ec`
+Command: `nixpkgs-review pr 566347`
+Commit: `022418d9c3ed4a44ee9dd9f89dacbcc9fde22255`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 3 packages built:
 
-- python313Packages.uiprotect
-- python314Packages.uiprotect
-- tests.home-assistant-components.unifi_discovery
-- tests.home-assistant-components.unifiprotect
-- unifi-protect-backup
+- python313Packages.pyfritzhome
+- python314Packages.pyfritzhome
+- tests.home-assistant-components.fritzbox
