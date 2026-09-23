@@ -1,42 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-nuke: 3.66.0 -> 3.68.2
-Date: Wed, 23 Sep 2026 17:40:10 +0000
-Message-ID: <566275.patch.e259c729c564@nixpkgs.nixlore.dev>
-In-Reply-To: <566275@nixpkgs.nixlore.dev>
-References: <566275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-26.05] matrix-tuwunel: 1.9.1 -> 1.9.2
+Date: Wed, 23 Sep 2026 17:45:06 +0000
+Message-ID: <566224.c5799914387@nixpkgs.nixlore.dev>
+In-Reply-To: <566224@nixpkgs.nixlore.dev>
+References: <566224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566275/commits/e259c729c5640baae522b0694645a6c4ee10f2cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566224#issuecomment-5799914387
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/aw/aws-nuke/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The changes are fine and I already did the backport manually and tested that it works.
 
-diff --git a/pkgs/by-name/aw/aws-nuke/package.nix b/pkgs/by-name/aw/aws-nuke/package.nix
-index 08dc434e2a7b..a5a2b0f2cb55 100644
---- a/pkgs/by-name/aw/aws-nuke/package.nix
-+++ b/pkgs/by-name/aw/aws-nuke/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "aws-nuke";
--  version = "3.66.0";
-+  version = "3.68.2";
- 
-   src = fetchFromGitHub {
-     owner = "ekristen";
-     repo = "aws-nuke";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-usVPWopc+sNu1YcalVfHzJ+sN13yuOXbS+KAEISgaiU=";
-+    hash = "sha256-i2tT/f3ugXLdn7tSWRbXwyEAqNFWMlPRxbc7iZMwgDc=";
-   };
- 
--  vendorHash = "sha256-Cm6cevKjg7nsWKtZKSMDZGrjRE7VimBVoX8gfBWf1cM=";
-+  vendorHash = "sha256-DpgtvgU6IIWQKc6BWmJ7uAoNumuaqPqRLZG3tetl1qk=";
- 
-   subPackages = [ "." ];
- 
+NeoChat works fine as a client, but Element X on Android is triggering the below bug.  
+This only affects servers with a state carried forward from the original conduit.  Other clients continue to work fine and Element X can even send messages, but it no longer receives new messages.
+
+https://github.com/matrix-construct/tuwunel/issues/598
+
+I don't know what to do here.  I think this is fine to have in unstable because that should just track upstream, but I'm hesitant to break people running on 26.05.
