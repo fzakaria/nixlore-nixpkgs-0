@@ -1,277 +1,59 @@
-From: "Anton Tetov Johansson" <anton@tetov.se>
+From: "juacamole" <juacamole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblzf: provide cmake config, add bin output
-Date: Wed, 23 Sep 2026 11:24:13 +0000
-Message-ID: <566152.patch.8c2e42e91f27@nixpkgs.nixlore.dev>
-In-Reply-To: <566152@nixpkgs.nixlore.dev>
-References: <566152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tapioca: init at 1.2.0
+Date: Wed, 23 Sep 2026 11:25:01 +0000
+Message-ID: <566153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566152/commits/8c2e42e91f270d16216a6b56c45d4e1842086dc7
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566153
+X-GitHub-Login: juacamole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds CMakeLists.txt from Debian, and switches from autoconf to CMake-based build.
+Adds [tapioca](https://github.com/juacamole/tapioca), an agentic coding TUI written in Go: it gives a model file-editing and shell tools behind a permission prompt, and works against a local Ollama or llama.cpp server as well as hosted providers. MIT licensed. I am the upstream author.
 
-This is to provide a CMake config, expose the headers in the same way as Debian does (<liblzf/liblzf.h>) and with a symlink to not break any existing includes.
+It installs two binaries from the same build. Upstream ships `tapio` alongside `tapioca` because Shopify's `tapioca` Ruby gem claims the same command name; `meta.mainProgram` is `tapioca`.
 
-Debian CMakeLists.txt patched to provide lzf executables, which now go in the bin output.
+The upstream Go test suite runs in `checkPhase` — it needs `git` (it drives real repositories) and a writable `$HOME`, both provided. All 18 test packages pass in the sandbox.
+
+## Things done
+
+- Built on platform:
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [ ] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+Notes on the above:
+
+- I have not run `nixpkgs-review`; this is a new leaf package that nothing else depends on, so it rebuilds nothing but itself. Happy to run it if a reviewer would like it.
+- Only `aarch64-linux` is tested — that is the hardware I have. `meta.platforms` is `unix`; the code is portable Go and upstream CI cross-builds for `darwin/arm64`, `darwin/amd64`, `linux/amd64`, `linux/arm64` and `windows/amd64`, but I have not run the Darwin build myself.
+- Both `./result/bin/tapioca` and `./result/bin/tapio` were run and report `1.2.0`.
+
+## Automation disclosure
+
+Per the [automation/AI policy], and separately from the `Assisted-by:` trailers on the commits: this contribution was prepared with LLM assistance — Claude Code, models `claude-fable-5-1` and `claude-opus-5`. The package expression, the build and test runs, and this pull request summary were produced with that assistance and reviewed by me before submission. The build was verified by actually building the derivation from the v1.2.0 tag against nixos-unstable and running the resulting binaries.
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+
 ---
- pkgs/by-name/li/liblzf/cmake.patch |  65 ++++++++++++++++++
- pkgs/by-name/li/liblzf/lib_test.c  |   2 +-
- pkgs/by-name/li/liblzf/package.nix | 102 ++++++++++++++++++-----------
- 3 files changed, 129 insertions(+), 40 deletions(-)
- create mode 100644 pkgs/by-name/li/liblzf/cmake.patch
-
-diff --git a/pkgs/by-name/li/liblzf/cmake.patch b/pkgs/by-name/li/liblzf/cmake.patch
-new file mode 100644
-index 000000000000..a2b27f0ab260
---- /dev/null
-+++ b/pkgs/by-name/li/liblzf/cmake.patch
-@@ -0,0 +1,65 @@
-+diff --git a/CMakeLists.txt b/CMakeLists.txt
-+index e1944f4564..f360948c1b 100644
-+--- a/CMakeLists.txt
-++++ b/CMakeLists.txt
-+@@ -45,7 +45,7 @@
-+ add_library(${PROJECT_NAME} lzf_c.c lzf_d.c lzf.h lzfP.h)
-+ target_include_directories(${PROJECT_NAME} PUBLIC
-+ 	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-+-	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}>
-++	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-+ )
-+ set_target_properties(${PROJECT_NAME} PROPERTIES
-+ 	VERSION ${API_VERSION}
-+@@ -57,7 +57,7 @@
-+ add_library(embed INTERFACE)
-+ target_include_directories(embed INTERFACE
-+ 	$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-+-	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/${PROJECT_NAME}>
-++	$<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
-+ )
-+ target_sources(embed INTERFACE
-+ 	$<BUILD_INTERFACE:lzf_c.c> $<BUILD_INTERFACE:lzf_d.c>
-+@@ -95,3 +95,21 @@
-+ 	${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}-config-version.cmake
-+ 	DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/${PROJECT_NAME}
-+ )
-++
-++include(CheckIncludeFile)
-++include(CheckFunctionExists)
-++
-++check_include_file(getopt.h HAVE_GETOPT_H)
-++check_function_exists(getopt_long HAVE_GETOPT_LONG)
-++
-++configure_file(config.h.cmake.in config.h)
-++
-++add_executable(lzf-bin lzf.c)
-++set_target_properties(lzf-bin PROPERTIES OUTPUT_NAME lzf)
-++target_include_directories(lzf-bin PRIVATE "${CMAKE_CURRENT_BINARY_DIR}")
-++target_link_libraries(lzf-bin PRIVATE liblzf)
-++
-++install(
-++  TARGETS lzf-bin
-++  RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-++)
-+diff --git a/config.h.cmake.in b/config.h.cmake.in
-+new file mode 100644
-+index 0000000000..854a88f142
-+--- /dev/null
-++++ b/config.h.cmake.in
-+@@ -0,0 +1,2 @@
-++#cmakedefine HAVE_GETOPT_H 1
-++#cmakedefine HAVE_GETOPT_LONG 1
-+diff --git a/liblzf.pc.in b/liblzf.pc.in
-+index 1da19e3eeb..619287c82f 100644
-+--- a/liblzf.pc.in
-++++ b/liblzf.pc.in
-+@@ -1,6 +1,6 @@
-+ prefix=@CMAKE_INSTALL_PREFIX@
-+-includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@/@PROJECT_NAME@
-+-libdir=${prefix}/@CMAKE_INSTALL_LIBDIR@
-++includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@
-++libdir=@CMAKE_INSTALL_FULL_LIBDIR@
-+ 
-+ Name: @PROJECT_NAME@
-+ Description: A very small data compression library
-diff --git a/pkgs/by-name/li/liblzf/lib_test.c b/pkgs/by-name/li/liblzf/lib_test.c
-index 04655d35a1e4..7f5137146cb7 100644
---- a/pkgs/by-name/li/liblzf/lib_test.c
-+++ b/pkgs/by-name/li/liblzf/lib_test.c
-@@ -1,4 +1,4 @@
--#include "lzf.h"
-+#include <liblzf/lzf.h>
- #include <stdio.h>
- #include <string.h>
- 
-diff --git a/pkgs/by-name/li/liblzf/package.nix b/pkgs/by-name/li/liblzf/package.nix
-index b75d4013d2ef..46c75dbd7124 100644
---- a/pkgs/by-name/li/liblzf/package.nix
-+++ b/pkgs/by-name/li/liblzf/package.nix
-@@ -2,76 +2,98 @@
-   lib,
-   stdenv,
-   fetchDebianPatch,
--  fetchpatch,
-   fetchurl,
--  pkg-config,
-   testers,
-   validatePkgConfig,
--  autoconf,
--  automake,
--  libtool,
-+
-+  cmake,
-+  pkg-config,
- }:
-+let
-+  debianRevision = toString 4;
-+in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "liblzf";
-   version = "3.6";
- 
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-   src = fetchurl {
-     url = "https://dist.schmorp.de/liblzf/liblzf-${finalAttrs.version}.tar.gz";
-     hash = "sha256-nF3gH3ucyuQMP2GdJqer7JmGwGw20mDBec7dBLiftGo=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "bin"
-+    "dev"
-+  ];
-+
-+  prePatch =
-+    let
-+      debianBaseUrl = "https://sources.debian.org/data/main/libl/liblzf/${finalAttrs.version}-${debianRevision}/debian";
-+
-+      debianCmakeLists = fetchurl {
-+        url = "${debianBaseUrl}/extras/CMakeLists.txt";
-+        hash = "sha256-QlgWq7xLhgvhBvtZ1e2ngMTpA/Dp6USdVgN+RfgO5x4=";
-+      };
-+
-+      debianCmakeConfig = fetchurl {
-+        url = "${debianBaseUrl}/extras/liblzf-config.cmake.in";
-+        hash = "sha256-WvQ+QAFGxaPCz80ne3OA4L5cc/vUp5iMQe/2wGfoTMw=";
-+      };
-+
-+      debianPkgConfig = fetchurl {
-+        url = "${debianBaseUrl}/extras/liblzf.pc.in";
-+        hash = "sha256-0KBA1duW420/DgaXQiyNlKBkQpVBH6LPucf11e4b8go=";
-+      };
-+    in
-+    ''
-+      cp --no-preserve=mode ${debianCmakeLists} CMakeLists.txt
-+      cp --no-preserve=mode ${debianCmakeConfig} liblzf-config.cmake.in
-+      cp --no-preserve=mode ${debianPkgConfig} liblzf.pc.in
-+    '';
-+
-   patches = [
-     (fetchDebianPatch {
-       inherit (finalAttrs) pname version;
--      debianRevision = "4";
-+      inherit debianRevision;
-       patch = "0001-Make-sure-that-the-library-is-linked-with-C-symbols.patch";
-       hash = "sha256-Rgfp/TysRcEJaogOo/Xno+G4HZzj9Loa69DL43Bp1Ok=";
-     })
--    (
--      let
--        name = "liblzf-3.6-autoconf-20140314.patch";
--      in
--      fetchpatch {
--        inherit name;
--        url = "https://src.fedoraproject.org/rpms/liblzf/raw/53da654eead51a24ac81a28e1b1c531eb1afab28/f/${name}";
--        hash = "sha256-rkhI8w0HV3fGiDfHiXBzrnxqGDE/Yo5ntePrsscMiyg=";
--      }
--    )
-+    ./cmake.patch
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" true)
-   ];
- 
-   nativeBuildInputs = [
--    autoconf
--    automake
--    libtool
-+    cmake
-     pkg-config
-     validatePkgConfig
-   ];
- 
--  preConfigure = ''
--    sh ./bootstrap.sh
--  '';
--
-   postInstall = ''
--    pushd $out/bin
--    ln -s lzf unlzf
--    popd
-+    ln -s lzf $bin/bin/unlzf
-+    ln -s liblzf/lzf.h $dev/include/lzf.h
-   '';
- 
--  outputs = [
--    "out"
--    "dev"
--  ];
--
-   passthru.tests = {
-+    cmakeConfigTest = testers.hasCmakeConfigModules {
-+      package = finalAttrs.finalPackage;
-+      moduleNames = [ "liblzf" ];
-+    };
-+
-     pkgConfigTest = testers.hasPkgConfigModules {
-       package = finalAttrs.finalPackage;
--      version = "${finalAttrs.version}.0";
-       versionCheck = true;
-     };
- 
-     exeTest = testers.runCommand {
-       name = "${finalAttrs.pname}-exe-test";
--      buildInputs = [ finalAttrs.finalPackage ];
-+      buildInputs = [ finalAttrs.finalPackage.bin ];
-       script = ''
-         lzf -h 2> /dev/null
- 
-@@ -89,8 +111,6 @@ stdenv.mkDerivation (finalAttrs: {
-           exit 1
-         fi
- 
--        echo "Decompressed output matches test string (lzf & unlzf)"
--
-         touch $out
-       '';
-     };
-@@ -101,16 +121,20 @@ stdenv.mkDerivation (finalAttrs: {
-       nativeBuildInputs = [ pkg-config ];
-       buildInputs = [
-         finalAttrs.finalPackage.dev
--        finalAttrs.finalPackage
-       ];
--      # tests both the library and pkg-config file
-       script = ''
--        $CC -g ${./lib_test.c} -o lib_test \
-+        substitute ${./lib_test.c} lib_test.c \
-+          --replace-fail '#include <liblzf/lzf.h>' '#include <lzf.h>'
-+        $CC -g lib_test.c -o lib_test \
-           $(pkg-config --cflags --libs liblzf)
- 
-         ./lib_test >/dev/null
- 
--        echo "Built and tested file linked against liblzf using pkg-config"
-+        $CC -g ${./lib_test.c} -o lib_test-namespaced \
-+          $(pkg-config --cflags --libs liblzf)
-+
-+        ./lib_test-namespaced >/dev/null
-+
-         touch $out
-       '';
-     };
+GitHub: https://github.com/NixOS/nixpkgs/pull/566153
+base-commit: 754a8cbdb46e786cc85188cfa59bed5c2cf94093
