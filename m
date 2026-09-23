@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvlc: 3.0.23-2 -> 3.0.24
-Date: Wed, 23 Sep 2026 09:45:07 +0000
-Message-ID: <566126.patch.601187e09c29@nixpkgs.nixlore.dev>
-In-Reply-To: <566126@nixpkgs.nixlore.dev>
-References: <566126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefly-iii-data-importer: 2.3.4 -> 2.3.5
+Date: Wed, 23 Sep 2026 09:47:36 +0000
+Message-ID: <566127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566126/commits/601187e09c29e16d0de5c197e2ed24224d41f12c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566127
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vl/vlc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/firefly-iii/data-importer/compare/v2.3.4...v2.3.5
 
-diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
-index 9924f98000ee..3148af6652b2 100644
---- a/pkgs/by-name/vl/vlc/package.nix
-+++ b/pkgs/by-name/vl/vlc/package.nix
-@@ -101,14 +101,14 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "${optionalString onlyLibVLC "lib"}vlc";
--  version = "3.0.23-2";
-+  version = "3.0.24";
- 
-   src = fetchFromGitLab {
-     domain = "code.videolan.org";
-     owner = "videolan";
-     repo = "vlc";
-     rev = finalAttrs.version;
--    hash = "sha256-vg/kKNrIpGF7Olz8EiA1ZsW5SB4iHlvFbREDp4JokB0=";
-+    hash = "sha256-WzgWspA1Jpc6FZ3kaEsxNEOI3Xj37Zp43NNbn6LamXg=";
-   };
- 
-   depsBuildBuild = optionals waylandSupport [ pkg-config ];
+## Things done
+
+- Built on platform:
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] aarch64-darwin
+- Tested, as applicable:
+  - [x] [NixOS tests] in [nixos/tests].
+  - [ ] [Package tests] at `passthru.tests`.
+  - [ ] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
+- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
+- [x] Tested basic functionality of all binary files, usually in `./result/bin/`.
+- Nixpkgs Release Notes
+  - [ ] Package update: when the change is major or breaking.
+- NixOS Release Notes
+  - [ ] Module addition: when adding a new NixOS module.
+  - [ ] Module update: when the change is significant.
+- [x] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
+- [x] Follows the [automation/AI policy].
+
+[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
+[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
+[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
+
+[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
+[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
+[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
+[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
+[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
+[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/566127
+base-commit: 3e8990d05c25e98b289da95c1e800bb9cb1d3547
