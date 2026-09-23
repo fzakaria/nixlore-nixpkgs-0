@@ -1,44 +1,27 @@
-From: "Jonas Heinrich" <onny@project-insanity.org>
+From: "kilyanni" <kilyanni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] stalwart_0_16: 0.16.22 -> 0.16.23
-Date: Wed, 23 Sep 2026 10:46:03 +0000
-Message-ID: <566142.patch.2d7a50d7b18d@nixpkgs.nixlore.dev>
-In-Reply-To: <566142@nixpkgs.nixlore.dev>
-References: <566142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkl-gnulibs: use libmkl_gf_lp64.so.2, not libmkl_intel_lp64.so.2
+Date: Wed, 23 Sep 2026 10:46:13 +0000
+Message-ID: <566136.rc4081574284@nixpkgs.nixlore.dev>
+In-Reply-To: <566136.patch.76ce413cbfa4@nixpkgs.nixlore.dev>
+References: <566136@nixpkgs.nixlore.dev> <566136.patch.76ce413cbfa4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566142/commits/2d7a50d7b18dda3a38caa8b989d984677ab47df4
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566136#discussion_r4081574284
+X-GitHub-Login: kilyanni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stalwart_0_16/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mk/mkl-gnulibs/package.nix b/pkgs/by-name/mk/mkl-gnulibs/package.nix
+> @@ -33,18 +33,27 @@ mkl.overrideAttrs (
+> [...]
+> +      # We must use the "gf" (GNU Fortran) LP64 layer here, not "intel": MKL
+> +      # ships two ABI-incompatible variants of functions that return complex
+> +      # scalars (e.g. cdotc/zdotc) - libmkl_intel_lp64.so uses the Intel
+> +      # Fortran convention (return via registers), while gfortran-compiled
+> +      # consumers (like scipy) expect the GNU Fortran convention (return via
+> +      # hidden pointer argument). Using libmkl_intel_lp64.so here caused
+> +      # segfaults in gfortran-compiled callers of complex-valued BLAS
+> +      # functions.
 
-diff --git a/pkgs/by-name/st/stalwart_0_16/package.nix b/pkgs/by-name/st/stalwart_0_16/package.nix
-index 396ed215f62a..6d9ad308b841 100644
---- a/pkgs/by-name/st/stalwart_0_16/package.nix
-+++ b/pkgs/by-name/st/stalwart_0_16/package.nix
-@@ -51,7 +51,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "stalwart" + (lib.optionalString stalwartEnterprise "-enterprise");
--  version = "0.16.22";
-+  version = "0.16.23";
- 
-   __structuredAttrs = true;
- 
-@@ -59,10 +59,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "stalwartlabs";
-     repo = "stalwart";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-GQprWpJ+/QyiZvshBL+TSDOhj+1RDIxMzVNN8OWCw1A=";
-+    hash = "sha256-L6Z1MU/WSC5pOFbTi1hGOjlj5P93uAOHoo0lBOPFqSI=";
-   };
- 
--  cargoHash = "sha256-qgVCMnaUFLw+q7kTB8ZV0nNc58/9Dq7Q6CwdsMluRX8=";
-+  cargoHash = "sha256-c0egLrYBiq+28Roqeq1L9QShtSHz+zJ3zisrm+Ekjdk=";
- 
-   env = {
-     # https://docs.rs/openssl/latest/openssl/#manual
+(nit) this comment is becoming quite long, maybe this could be a bit more concise?
