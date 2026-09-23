@@ -1,37 +1,30 @@
-From: "Joachim Ernst" <joachim.ernst@helsinki-systems.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flexoptix-app: 5.57.0-latest -> 5.68.0-latest
-Date: Wed, 23 Sep 2026 12:34:16 +0000
-Message-ID: <566178.patch.09ad01139512@nixpkgs.nixlore.dev>
-In-Reply-To: <566178@nixpkgs.nixlore.dev>
-References: <566178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.80.0 -> 0.81.0
+Date: Wed, 23 Sep 2026 12:35:08 +0000
+Message-ID: <566121.c5794909609@nixpkgs.nixlore.dev>
+In-Reply-To: <566121@nixpkgs.nixlore.dev>
+References: <566121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566178/commits/09ad0113951219719b779973557bb468dd481abe
-X-GitHub-Login: helsinki-Jo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566121#issuecomment-5794909609
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flexoptix-app/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@xiaoxiangmoe wants to merge this PR.
 
-diff --git a/pkgs/by-name/fl/flexoptix-app/package.nix b/pkgs/by-name/fl/flexoptix-app/package.nix
-index 4ab964d27674..13f3472feb4a 100644
---- a/pkgs/by-name/fl/flexoptix-app/package.nix
-+++ b/pkgs/by-name/fl/flexoptix-app/package.nix
-@@ -7,12 +7,12 @@
- }:
- let
-   pname = "flexoptix-app";
--  version = "5.57.0-latest";
-+  version = "5.68.0-latest";
- 
-   src = fetchurl {
-     name = "${pname}-${version}.AppImage";
-     url = "https://flexbox.reconfigure.me/download/electron/linux/x64/FLEXOPTIX%20App.${version}.AppImage";
--    hash = "sha256-wTrvteIXiCMk4y2JnXodn5o89XJrLGHxOpHmma4SQXY=";
-+    hash = "sha256-YHAn1ebD1VWCnQedfoh/IU95j1vUPe2nA/x9ZUNm6Ww=";
-   };
- 
-   udevRules = fetchurl {
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_large_square: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_check_mark: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: xiaoxiangmoe is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: xiaoxiangmoe is a maintainer of all touched packages on the master branch.
+
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
