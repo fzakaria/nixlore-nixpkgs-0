@@ -1,56 +1,60 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] octomap: fix build with gcc 16
-Date: Wed, 23 Sep 2026 23:07:39 +0000
-Message-ID: <566300.r5297812984@nixpkgs.nixlore.dev>
-In-Reply-To: <566300@nixpkgs.nixlore.dev>
-References: <566300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.selectolax: 0.4.11 -> 0.4.12
+Date: Wed, 23 Sep 2026 23:10:39 +0000
+Message-ID: <566342.c5804466334@nixpkgs.nixlore.dev>
+In-Reply-To: <566342@nixpkgs.nixlore.dev>
+References: <566342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566300#pullrequestreview-5297812984
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566342#issuecomment-5804466334
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## :x: `nixpkgs-review` result
 
-Thanks for catching this !
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`25f82fc`](https://github.com/Defelo/nixpkgs-review-gha/commit/25f82fc95ba922d5f59e31796567a510b87d7682))
 
-I ran a nixpkgs-review of a cherry-pick of this on master, and without surprise everything is still fine:
+Command: `nixpkgs-review pr 566342`
+Commit: [`1368ed4964ae0e97685e5af7643a018d40bd3f76`](https://github.com/NixOS/nixpkgs/commit/1368ed4964ae0e97685e5af7643a018d40bd3f76) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/1368ed4964ae0e97685e5af7643a018d40bd3f76..pull/566342/head))
+Merge: [`2fc2eeee6923c14a2a53552d1a469058d08013a2`](https://github.com/NixOS/nixpkgs/commit/2fc2eeee6923c14a2a53552d1a469058d08013a2)
 
+Triggered by @NickCao (15247171)
+Logs: https://github.com/NickCao/nixpkgs-review-gha/actions/runs/35931411479/attempts/1
+
+---
 ### `x86_64-linux`
+:white_check_mark: 5 packages built:
 
-  ✅ 30 packages built:
+- lexbor
+- python313Packages.mkdocs-glightbox
+- python313Packages.selectolax
+- python314Packages.mkdocs-glightbox
+- python314Packages.selectolax
 
-- octomap
-- fcl
-- dartsim
-- python313Packages.dartsim
-- coal
-- python313Packages.coal
-- pinocchio
-- crocoddyl
-- mim-solvers
-- aligator
-- ndcurves
-- python314Packages.coal
-- python314Packages.example-robot-data
-- python314Packages.pinocchio
-- python314Packages.crocoddyl
-- python314Packages.aligator
-- toppra
-- python313Packages.pinocchio
-- python313Packages.example-robot-data
-- python313Packages.ndcurves
-- tsid
-- python314Packages.tsid
-- python314Packages.ndcurves
-- python313Packages.crocoddyl
-- python313Packages.aligator
-- python314Packages.dartsim
-- python313Packages.tsid
-- python314Packages.mim-solvers
-- rtabmap
-- python313Packages.mim-solvers
+---
+### `aarch64-linux`
+:x: 2 packages failed to build:
 
-Reviewed-by: nim65s <nim65s@users.noreply.github.com>
+- python313Packages.mkdocs-glightbox
+- python313Packages.selectolax
+:white_check_mark: 3 packages built:
+
+- lexbor
+- python314Packages.mkdocs-glightbox
+- python314Packages.selectolax
+
+---
+### `x86_64-darwin`
+:white_check_mark: *No rebuilds*
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- lexbor
+- python313Packages.mkdocs-glightbox
+- python313Packages.selectolax
+- python314Packages.mkdocs-glightbox
+- python314Packages.selectolax
