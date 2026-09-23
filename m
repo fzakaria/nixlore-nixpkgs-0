@@ -1,38 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] croc: 11.5.2 -> 11.5.3
-Date: Wed, 23 Sep 2026 10:59:34 +0000
-Message-ID: <566147.patch.b20c32513b2d@nixpkgs.nixlore.dev>
-In-Reply-To: <566147@nixpkgs.nixlore.dev>
-References: <566147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass: 1.16.1 -> 1.17.3
+Date: Wed, 23 Sep 2026 11:00:30 +0000
+Message-ID: <566141.c5793638576@nixpkgs.nixlore.dev>
+In-Reply-To: <566141@nixpkgs.nixlore.dev>
+References: <566141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566147/commits/b20c32513b2d030148a0f5bd2ea70c5dbf2f34c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566141#issuecomment-5793638576
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cr/croc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## :white_check_mark: `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/croc/package.nix b/pkgs/by-name/cr/croc/package.nix
-index 10d9ba89b232..865a49bb0cd0 100644
---- a/pkgs/by-name/cr/croc/package.nix
-+++ b/pkgs/by-name/cr/croc/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGo127Module (finalAttrs: {
-   pname = "croc";
--  version = "11.5.2";
-+  version = "11.5.3";
- 
-   src = fetchFromGitHub {
-     owner = "schollz";
-     repo = "croc";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-1qUwvMazz3bvkaIEDuI/SeDazINsh1EQgg+vfj/R5kU=";
-+    hash = "sha256-Q+1KK+HA3SC9Kl7YV+ZfIMLUJMu+wjnIknRqn+l6cdM=";
-   };
- 
-   vendorHash = "sha256-6B7KZd0Y/RvV9q9U8kHFnKqkDX7uA1tCW2vaFnfeQZ0=";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`d5406bd`](https://github.com/Defelo/nixpkgs-review-gha/commit/d5406bd898086f9664e811afd875cd573ad6f860))
+
+Command: `nixpkgs-review pr 566141`
+Commit: [`899a095590c6f0420fc3bfd64de79c72003e1f8c`](https://github.com/NixOS/nixpkgs/commit/899a095590c6f0420fc3bfd64de79c72003e1f8c) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/899a095590c6f0420fc3bfd64de79c72003e1f8c..pull/566141/head))
+Merge: [`56d5a2c7c9549112e939d2ac4e21e103711b3afc`](https://github.com/NixOS/nixpkgs/commit/56d5a2c7c9549112e939d2ac4e21e103711b3afc)
+
+Triggered by @sikmir (688044)
+Logs: https://github.com/sikmir/nixpkgs-review-gha/actions/runs/35851189265/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 5 packages built:
+
+- gopass
+- git-credential-gopass
+- gopass-jsonapi
+- gopass-hibp
+- gopass-summon-provider
+
+---
+### `aarch64-linux`
+:white_check_mark: 5 packages built:
+
+- gopass
+- git-credential-gopass
+- gopass-summon-provider
+- gopass-hibp
+- gopass-jsonapi
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 5 packages built:
+
+- git-credential-gopass
+- gopass
+- gopass-hibp
+- gopass-jsonapi
+- gopass-summon-provider
