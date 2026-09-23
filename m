@@ -1,15 +1,15 @@
-From: "Michael-D-Hart" <Michael-D-Hart@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: linux-firmware: Power management, thermal throttling, performance degradation
-Date: Wed, 23 Sep 2026 15:46:02 +0000
-Message-ID: <556260.closed.1790178362@nixpkgs.nixlore.dev>
-In-Reply-To: <556260@nixpkgs.nixlore.dev>
-References: <556260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager_dmenu: 2.6.3 -> 2.7.1
+Date: Wed, 23 Sep 2026 17:25:14 +0000
+Message-ID: <556232.merged.1790184314@nixpkgs.nixlore.dev>
+In-Reply-To: <556232@nixpkgs.nixlore.dev>
+References: <556232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/556260
-X-GitHub-Login: Michael-D-Hart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/556232
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as f427e611c0abf357a5a4055b556f63e5db9de439.
