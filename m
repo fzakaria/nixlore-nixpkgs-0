@@ -1,26 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTest.gitlab.runner: remove podman-executor from tests as too complicated
-Date: Wed, 23 Sep 2026 12:24:37 +0000
-Message-ID: <566173.r5290895266@nixpkgs.nixlore.dev>
-In-Reply-To: <566173@nixpkgs.nixlore.dev>
-References: <566173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uzdoom: 5.0.1 -> 5.0.2
+Date: Wed, 23 Sep 2026 12:27:45 +0000
+Message-ID: <566122.c5794796169@nixpkgs.nixlore.dev>
+In-Reply-To: <566122@nixpkgs.nixlore.dev>
+References: <566122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566173#pullrequestreview-5290895266
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566122#issuecomment-5794796169
+X-GitHub-Login: nixpkgs-review-gha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for contributing to the documentation
+## :white_check_mark: `nixpkgs-review` result
 
-Make sure you follow the [documentation styleguide](https://github.com/NixOS/nixpkgs/blob/master/doc/styleguide.md), most notably:
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha) ([`05be241`](https://github.com/Defelo/nixpkgs-review-gha/commit/05be2410ba6775b612fe733127703ec71b3b3425))
 
-- Show, don't tell: lead with a minimal working example; explanation follows the code.
-- No meta-commentary: don't write "This section explains how to…", just do it.
-- Imperative mood and active voice: "Run the command", not "The user should run the following command".
-- Present tense: "This creates a folder", not "This will create a folder".
-- Be confident: no hedging with "should", "might", "typically", "usually".
-- Cut filler words: "simply", "just", "easily", "basically"; "to", not "in order to".
+Command: `nixpkgs-review pr 566122`
+Commit: [`eb11c751f019cd97cd3c7f954e25cd444e798794`](https://github.com/NixOS/nixpkgs/commit/eb11c751f019cd97cd3c7f954e25cd444e798794) ([subsequent changes](https://github.com/NixOS/nixpkgs/compare/eb11c751f019cd97cd3c7f954e25cd444e798794..pull/566122/head))
+Merge: [`1ee31420b1cb1aadc264b389c2b824f1629e414c`](https://github.com/NixOS/nixpkgs/commit/1ee31420b1cb1aadc264b389c2b824f1629e414c)
 
-For larger changes, like adding or removing whole sections, ask the NixOS documentation team for a review.
+Triggered by @keenanweaver (37268985)
+Logs: https://github.com/keenanweaver/nixpkgs-review-gha/actions/runs/35858940394/attempts/1
+
+---
+### `x86_64-linux`
+:white_check_mark: 1 package built:
+
+- uzdoom
+
+---
+### `aarch64-linux`
+:white_check_mark: 1 package built:
+
+- uzdoom
+
+---
+### `aarch64-darwin` (sandbox = relaxed)
+:white_check_mark: 1 package built:
+
+- uzdoom
