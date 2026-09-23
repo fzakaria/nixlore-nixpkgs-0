@@ -1,27 +1,30 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omp: 18.2.10 -> 18.2.11
-Date: Wed, 23 Sep 2026 13:28:09 +0000
-Message-ID: <566189.c5795716640@nixpkgs.nixlore.dev>
-In-Reply-To: <566189@nixpkgs.nixlore.dev>
-References: <566189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: remove yauzl patch
+Date: Wed, 23 Sep 2026 13:28:24 +0000
+Message-ID: <566130.c5795720582@nixpkgs.nixlore.dev>
+In-Reply-To: <566130@nixpkgs.nixlore.dev>
+References: <566130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566189#issuecomment-5795716640
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566130#issuecomment-5795720582
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+@cjshearer wants to merge this PR.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
+- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
+- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
+- :white_check_mark: PR is at least one of:
+  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Backported via label.
+  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
+- :white_check_mark: PR is not a draft
+- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
+- :white_check_mark: cjshearer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
+- :white_check_mark: cjshearer is a maintainer of all touched packages on the master branch.
 
-Command: `nixpkgs-review pr 566189`
-Commit: `ac4543fe80be73f12c4b45ac191f8c01d03359a8`
-
----
-### `x86_64-linux`
-
-  ✅ 1 package built:
-
-- omp
+:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
