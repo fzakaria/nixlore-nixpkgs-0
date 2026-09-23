@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "OulipianSummer" <OulipianSummer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido-desktop: install icon at correct hicolor size
-Date: Wed, 23 Sep 2026 00:24:10 +0000
-Message-ID: <563812.merged.1790123050@nixpkgs.nixlore.dev>
-In-Reply-To: <563812@nixpkgs.nixlore.dev>
-References: <563812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
+Date: Wed, 23 Sep 2026 04:48:36 +0000
+Message-ID: <563730.rc4079118096@nixpkgs.nixlore.dev>
+In-Reply-To: <563730.rc4076364025@nixpkgs.nixlore.dev>
+References: <563730@nixpkgs.nixlore.dev> <563730.rc4076364025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563812
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#discussion_r4079118096
+X-GitHub-Login: OulipianSummer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c59f92245251e5093574f296c014b4e173afa58.
+> diff --git a/pkgs/by-name/rh/rhine/package.nix b/pkgs/by-name/rh/rhine/package.nix
+> @@ -0,0 +1,88 @@
+> [...]
+> +  passthru = {
+> +    providedSessions = [ "rhine" ];
+> +  };
+> +
+> +  meta = {
+> +    homepage = "https://codeberg.org/sivecano/rhine";
+> +    description = "window manager for river supporting multiple layouts and awesome animations";
+> +    maintainers = with lib.maintainers; [ OulipianSummer ];
+
+Oh sweet, thanks! Will do.
