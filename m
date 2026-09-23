@@ -1,27 +1,27 @@
 From: "mhdask" <mhdask@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cachetools-async: init at 0.0.5
-Date: Wed, 23 Sep 2026 19:31:11 +0000
-Message-ID: <558047.rc4086450228@nixpkgs.nixlore.dev>
-In-Reply-To: <558047.rc4066155436@nixpkgs.nixlore.dev>
-References: <558047@nixpkgs.nixlore.dev> <558047.rc4066155436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.lunr: init at 0.8.0
+Date: Wed, 23 Sep 2026 20:05:50 +0000
+Message-ID: <558050.rc4086781608@nixpkgs.nixlore.dev>
+In-Reply-To: <558050.rc4066163127@nixpkgs.nixlore.dev>
+References: <558050@nixpkgs.nixlore.dev> <558050.rc4066163127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558047#discussion_r4086450228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/558050#discussion_r4086781608
 X-GitHub-Login: mhdask
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cachetools-async/default.nix b/pkgs/development/python-modules/cachetools-async/default.nix
-> @@ -0,0 +1,27 @@
+> diff --git a/pkgs/development/python-modules/lunr/default.nix b/pkgs/development/python-modules/lunr/default.nix
+> @@ -0,0 +1,31 @@
 > [...]
-> +  buildPythonPackage,
-> +  hatchling,
-> +  cachetools,
+> +  typing-extensions,
+> +  importlib-metadata,
+> +  hatch-fancy-pypi-readme,
 > +}:
 > +buildPythonPackage (finalAttrs: {
-> +  pname = "cachetools-async";
-> +  version = "0.0.5";
+> +  pname = "lunr";
+> +  version = "0.8.0";
 > +  pyproject = true;
 
-Should be fixed now :)
+Should be fixed now
