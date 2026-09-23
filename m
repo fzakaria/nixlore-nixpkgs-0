@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emaiax" <emaiax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rufin: 0.15.4 -> 0.16.0
-Date: Wed, 23 Sep 2026 14:36:07 +0000
-Message-ID: <565990.merged.1790174167@nixpkgs.nixlore.dev>
-In-Reply-To: <565990@nixpkgs.nixlore.dev>
-References: <565990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iterm2: update to 3.7.2
+Date: Wed, 23 Sep 2026 14:40:10 +0000
+Message-ID: <565866.c5796877529@nixpkgs.nixlore.dev>
+In-Reply-To: <565866@nixpkgs.nixlore.dev>
+References: <565866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565990
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/565866#issuecomment-5796877529
+X-GitHub-Login: emaiax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf755fb1f86ea5441d96859367bc99d8634f5c88.
+superseded by iterm2 3.7.3.
