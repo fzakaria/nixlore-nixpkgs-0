@@ -1,30 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ytmdesktop: remove yauzl patch
-Date: Wed, 23 Sep 2026 13:28:24 +0000
-Message-ID: <566130.c5795720582@nixpkgs.nixlore.dev>
-In-Reply-To: <566130@nixpkgs.nixlore.dev>
-References: <566130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omp: 18.2.8 -> 18.2.10
+Date: Wed, 23 Sep 2026 13:29:03 +0000
+Message-ID: <566072.c5795730617@nixpkgs.nixlore.dev>
+In-Reply-To: <566072@nixpkgs.nixlore.dev>
+References: <566072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566130#issuecomment-5795720582
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566072#issuecomment-5795730617
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@cjshearer wants to merge this PR.
+I can do this to your commits indeed given
 
-Requirements to merge this PR with `@NixOS/nixpkgs-merge-bot merge`:
-- :white_check_mark: PR targets a [development branch](https://github.com/NixOS/nixpkgs/blob/-/ci/README.md#branch-classification).
-- :white_check_mark: PR touches only files of packages in `pkgs/by-name/`.
-- :white_check_mark: PR is at least one of:
-  - :white_large_square: Approved by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Backported via label.
-  - :white_check_mark: Opened by a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-  - :white_large_square: Opened by [@r-ryantm](https://nix-community.github.io/nixpkgs-update/r-ryantm/).
-- :white_check_mark: PR is not a draft
-- :white_check_mark: PR is not blocked by a "changes requested" review from a [committer](https://github.com/orgs/NixOS/teams/nixpkgs-committers).
-- :white_check_mark: cjshearer is a member of [@NixOS/nixpkgs-maintainers](https://github.com/orgs/NixOS/teams/nixpkgs-maintainers).
-- :white_check_mark: cjshearer is a maintainer of all touched packages on the master branch.
+> the PR author should be @r-ryantm or a Nixpkgs committer;
 
-:heavy_check_mark: [Queued](https://github.com/NixOS/nixpkgs/queue/master) for merge (#306934)
+Since you are a nixpkgs committer, but I'm not
+
+And since you're not self-merging, I'm figuring you might potentially not want me to do that
