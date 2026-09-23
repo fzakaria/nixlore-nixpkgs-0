@@ -1,27 +1,15 @@
-From: "agustinmista" <agustinmista@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mtp-mount: init at 0.5.0
-Date: Wed, 23 Sep 2026 18:20:16 +0000
-Message-ID: <566277.c5800445251@nixpkgs.nixlore.dev>
-In-Reply-To: <566277@nixpkgs.nixlore.dev>
-References: <566277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stoat-desktop: 1.5.3 -> 1.5.4, fix darwin build
+Date: Wed, 23 Sep 2026 18:21:11 +0000
+Message-ID: <566249.c5800458463@nixpkgs.nixlore.dev>
+In-Reply-To: <566249@nixpkgs.nixlore.dev>
+References: <566249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566277#issuecomment-5800445251
-X-GitHub-Login: agustinmista
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566249#issuecomment-5800458463
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 566277`
-Commit: `ff13d3b49cfddbafa5341f6007fbf54245787174`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mtp-mount
+Yeah I have no Darwin machines to verify with either
