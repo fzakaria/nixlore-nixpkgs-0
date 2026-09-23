@@ -1,19 +1,15 @@
-From: "nixpkgs-review-gha" <nixpkgs-review-gha@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rhine: init at 0.4.1, river-channel: init at 0.4.1
-Date: Wed, 23 Sep 2026 06:46:14 +0000
-Message-ID: <563730.r5287742248@nixpkgs.nixlore.dev>
-In-Reply-To: <563730@nixpkgs.nixlore.dev>
-References: <563730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic-unwrapped: 2.22.1 -> 2.22.3; add updateScript, drop upstreamed patch
+Date: Wed, 23 Sep 2026 08:48:24 +0000
+Message-ID: <563635.merged.1790153304@nixpkgs.nixlore.dev>
+In-Reply-To: <563635@nixpkgs.nixlore.dev>
+References: <563635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563730#pullrequestreview-5287742248
-X-GitHub-Login: nixpkgs-review-gha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/563635
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Approved automatically on behalf of @stefanboca (45266795) following the successful run of `nixpkgs-review` ([Logs](https://github.com/stefanboca/nixpkgs-review-gha/actions/runs/35827869983/attempts/1))
-
-Reviewed-by: nixpkgs-review-gha <nixpkgs-review-gha@users.noreply.github.com>
+Merged into master as 5bacb6c43c4f82f7265acab8e1437660cc752a97.
