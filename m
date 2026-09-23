@@ -1,15 +1,15 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-tuwunel: 1.9.1 -> 1.9.2
-Date: Wed, 23 Sep 2026 12:59:47 +0000
-Message-ID: <566029.c5795287380@nixpkgs.nixlore.dev>
-In-Reply-To: <566029@nixpkgs.nixlore.dev>
-References: <566029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warpinator: 2.0.4 -> 2.0.5
+Date: Wed, 23 Sep 2026 13:01:41 +0000
+Message-ID: <566005.merged.1790168501@nixpkgs.nixlore.dev>
+In-Reply-To: <566005@nixpkgs.nixlore.dev>
+References: <566005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566029#issuecomment-5795287380
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566005
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Limosine Thank you for the PR!
+Merged into master as e4f6ead9085dcd10d3ce38e7eb2830972d4eb01a.
