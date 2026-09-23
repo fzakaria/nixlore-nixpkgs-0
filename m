@@ -1,39 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.aiormq: add pyprojectVersionPatchHook
-Date: Wed, 23 Sep 2026 08:35:25 +0000
-Message-ID: <566115.patch.97645ecc8766@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.aio-pika: relax aiormq
+Date: Wed, 23 Sep 2026 08:35:26 +0000
+Message-ID: <566115.patch.eb0f1683901d@nixpkgs.nixlore.dev>
 In-Reply-To: <566115@nixpkgs.nixlore.dev>
 References: <566115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566115/commits/97645ecc87660b341a44c86d70f130965d081cae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566115/commits/eb0f1683901d36f27b36b4d8de0b1f43d41739db
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiormq/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/aio-pika/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiormq/default.nix b/pkgs/development/python-modules/aiormq/default.nix
-index 31e7a30b6fa2..189c07b708a7 100644
---- a/pkgs/development/python-modules/aiormq/default.nix
-+++ b/pkgs/development/python-modules/aiormq/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pamqp,
-   uv-build,
-+  pyprojectVersionPatchHook,
-   yarl,
- }:
+diff --git a/pkgs/development/python-modules/aio-pika/default.nix b/pkgs/development/python-modules/aio-pika/default.nix
+index c795828767e3..49270719d255 100644
+--- a/pkgs/development/python-modules/aio-pika/default.nix
++++ b/pkgs/development/python-modules/aio-pika/default.nix
+@@ -24,6 +24,8 @@ buildPythonPackage rec {
+       --replace-fail "uv_build>=0.9.26,<0.10.0" uv_build
+   '';
  
-@@ -28,6 +29,8 @@ buildPythonPackage rec {
- 
++  pythonRelaxDeps = [ "aiormq" ];
++
    build-system = [ uv-build ];
  
-+  nativeBuildInputs = [ pyprojectVersionPatchHook ];
-+
    dependencies = [
-     pamqp
-     yarl
