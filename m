@@ -1,84 +1,159 @@
-From: "Princemachiavelli" <Princemachiavelli@users.noreply.github.com>
+From: "Josh Hoffer" <jhoffer@sansorgan.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustPlatform: make linker type explicit and correct missing target platforms
-Date: Wed, 23 Sep 2026 23:58:44 +0000
-Message-ID: <566361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustPlatform: Select explicit compiler linker drivers
+Date: Wed, 23 Sep 2026 23:58:45 +0000
+Message-ID: <566361.patch.76363e9025e4@nixpkgs.nixlore.dev>
+In-Reply-To: <566361@nixpkgs.nixlore.dev>
+References: <566361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566361/commits/76363e9025e4706ac02f2d70085678a7ea3eeb46
 X-GitHub-Login: Princemachiavelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
+rustc infers whether a configured linker is a compiler driver from its executable name. It recognizes GCC and Clang names, but a target-prefixed "cc" is ambiguous.
 
-Rust cross compilation currently has two related problems:
+For targets such as aarch64-unknown-none, that ambiguity leaves the target rust-lld defaults in effect. rustc then passes direct-linker flags such as "-flavor" to GCC. Select the GCC or Clang wrapper explicitly and add a bare-metal cross-link regression test.
 
-1. Cargo configuration points rustc at target-prefixed `cc` wrappers. Rust infers linker behavior from the executable name, but does not recognize an ambiguous `*-cc` name as a GCC or Clang driver. Bare-metal targets that default to `rust-lld` semantics can therefore pass direct-linker arguments such as `-flavor` and `--gc-sections` to GCC.
-2. The supported platform lists in `rust/binary.nix` are maintained manually. They have become stale and omit supported targets such as `aarch64-unknown-none`, while retaining Nix systems whose inferred Rust target names do not correspond to built-in rustc targets.
+Rust linker inference:
+https://github.com/rust-lang/rust/blob/48a229ceaefd4985c50990b14116b6d856af0985/compiler/rustc_target/src/spec/mod.rs#L286-L345
 
-## Changes
+AArch64 target defaults:
+https://github.com/rust-lang/rust/blob/48a229ceaefd4985c50990b14116b6d856af0985/compiler/rustc_target/src/spec/targets/aarch64_unknown_none.rs#L13-L25
 
-### Select explicit linker drivers
-
-The Rust Cargo setup hook now selects the target-prefixed `gcc` or `clang` executable based on the compiler wrapper metadata, falling back to `cc` for unknown compiler types. This gives rustc enough information to select GCC or Clang linker semantics instead of retaining the target's `rust-lld` defaults.
-
-This is applied to both host and target Cargo linker configuration. A no-std AArch64 bare-metal test was added to the existing Rust hook test project to cover the previously broken GCC link invocation.
-
-Relevant upstream Rust behavior:
-
-- [Linker-flavor inference from executable names](https://github.com/rust-lang/rust/blob/48a229ceaefd4985c50990b14116b6d856af0985/compiler/rustc_target/src/spec/mod.rs#L286-L345)
-- [AArch64 bare-metal linker defaults](https://github.com/rust-lang/rust/blob/48a229ceaefd4985c50990b14116b6d856af0985/compiler/rustc_target/src/spec/targets/aarch64_unknown_none.rs#L13-L25)
-
-### Generate supported Rust platforms
-
-`rust/binary.nix` now reads its target lists from `platforms.json`. The accompanying `platforms.sh` queries the checkout's prebuilt rustc with `--print all-target-specs-json`, maps Nix system doubles to their `rustcTargetSpec`, and generates sorted lists based on Rust's tier and `host_tools` metadata.
-
-Some Nix system doubles do not directly produce a valid built-in Rust target. `lib.systems` now canonicalizes the Solaris naming mismatch and supplies documented defaults for underspecified ARM NetBSD, MIPS64 and bare-metal RISC-V systems. Explicit `rust.rustcTarget` values continue to take precedence when a different ABI or ISA is required.
-
-Keeping this mapping in `lib.systems`, rather than only in the generator, ensures Cargo and rustc receive the same valid target name advertised by the generated platform lists.
-
-## Testing
-
-- Evaluated `lib/tests/systems.nix`, including new canonicalization and explicit-override tests.
-- Regenerated `platforms.json` and verified a second run produces no changes.
-- Verified the generated lists remain sorted.
-- Verified `pkgsCross.riscv32-embedded` resolves to `riscv32imac-unknown-none-elf`.
-- Verified rustc recognizes `riscv32imac-unknown-none-elf`.
-- Added an AArch64 bare-metal no-std regression test for the linker-driver selection.
-
-Assisted-by: OpenAI Codex
-
-- Built on platform:
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] aarch64-darwin
-- Tested, as applicable:
-  - [ ] [NixOS tests] in [nixos/tests].
-  - [x] [Package tests] at `passthru.tests`.
-  - [x] Tests in [lib/tests] or [pkgs/test] for functions and "core" functionality.
-- [ ] Ran `nixpkgs-review` on this PR. See [nixpkgs-review usage].
-- [ ] Tested basic functionality of all binary files, usually in `./result/bin/`.
-- Nixpkgs Release Notes
-  - [ ] Package update: when the change is major or breaking.
-- NixOS Release Notes
-  - [ ] Module addition: when adding a new NixOS module.
-  - [ ] Module update: when the change is significant.
-- [ ] Fits [CONTRIBUTING.md], [pkgs/README.md], [maintainers/README.md] and other READMEs.
-- [x] Follows the [automation/AI policy].
-
-[NixOS tests]: https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests
-[Package tests]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests
-[nixpkgs-review usage]: https://github.com/Mic92/nixpkgs-review#usage
-
-[CONTRIBUTING.md]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md
-[automation/AI policy]: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#automationai-policy
-[lib/tests]: https://github.com/NixOS/nixpkgs/blob/master/lib/tests
-[maintainers/README.md]: https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
-[nixos/tests]: https://github.com/NixOS/nixpkgs/blob/master/nixos/tests
-[pkgs/README.md]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md
-[pkgs/test]: https://github.com/NixOS/nixpkgs/blob/master/pkgs/test
-
+Assisted-by: OpenAI Codex (GPT-5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/566361
-base-commit: b3556016d740fc966584078cba77133e8ba98132
+ pkgs/build-support/rust/hooks/default.nix     | 18 +++++++++++++--
+ .../build-support/rust/hooks/test/default.nix | 22 +++++++++++++++++++
+ .../test/example-rust-project/Cargo.toml      |  8 +++++++
+ .../example-rust-project/src/bin/no_std.rs    | 14 ++++++++++++
+ .../test/example-rust-project/src/lib.rs      |  2 ++
+ 5 files changed, 62 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/build-support/rust/hooks/test/example-rust-project/src/bin/no_std.rs
+
+diff --git a/pkgs/build-support/rust/hooks/default.nix b/pkgs/build-support/rust/hooks/default.nix
+index d57f1b09c40a..b723785cb749 100644
+--- a/pkgs/build-support/rust/hooks/default.nix
++++ b/pkgs/build-support/rust/hooks/default.nix
+@@ -16,6 +16,18 @@
+   tests,
+   pkgsCross,
+ }:
++let
++  linkerFor =
++    cc:
++    "${cc}/bin/${cc.targetPrefix}${
++      if cc.isGNU or false then
++        "gcc"
++      else if cc.isClang or false then
++        "clang"
++      else
++        "cc"
++    }";
++in
+ {
+   cargoBuildHook = makeSetupHook {
+     name = "cargo-build-hook.sh";
+@@ -85,7 +97,7 @@
+       cargoConfig =
+         lib.optionalString (stdenv.hostPlatform.config != stdenv.targetPlatform.config) ''
+           [target."${stdenv.targetPlatform.rust.rustcTarget}"]
+-          "linker" = "${pkgsTargetTarget.stdenv.cc}/bin/${pkgsTargetTarget.stdenv.cc.targetPrefix}cc"
++          "linker" = "${linkerFor pkgsTargetTarget.stdenv.cc}"
+           "rustflags" = [ ${
+             lib.concatStringsSep ", " (
+               [
+@@ -97,7 +109,7 @@
+         ''
+         + ''
+           [target."${stdenv.hostPlatform.rust.rustcTarget}"]
+-          "linker" = "${stdenv.cc}/bin/${stdenv.cc.targetPrefix}cc"
++          "linker" = "${linkerFor stdenv.cc}"
+           "rustflags" = [ ${
+             lib.optionalString (!stdenv.hostPlatform.isx86_32) ''"-Cforce-frame-pointers=yes"''
+           } ]
+@@ -108,6 +120,8 @@
+       test = tests.rust-hooks.cargoSetupHook;
+       ${if stdenv.hostPlatform.isLinux then "testCross" else null} =
+         pkgsCross.riscv64.tests.rust-hooks.cargoSetupHook;
++      ${if stdenv.hostPlatform.isLinux then "testAarch64Embedded" else null} =
++        pkgsCross.aarch64-embedded.tests.rust-hooks.cargoSetupHookNoStd;
+     };
+     meta.license = lib.licenses.mit;
+   } ./cargo-setup-hook.sh;
+diff --git a/pkgs/build-support/rust/hooks/test/default.nix b/pkgs/build-support/rust/hooks/test/default.nix
+index 505c3edd577a..8d667596a8d2 100644
+--- a/pkgs/build-support/rust/hooks/test/default.nix
++++ b/pkgs/build-support/rust/hooks/test/default.nix
+@@ -101,4 +101,26 @@
+     cargoCheckType = "release";
+     doCheck = true;
+   };
++
++  cargoSetupHookNoStd = stdenv.mkDerivation {
++    name = "test-cargoSetupHook-no-std";
++    src = ./example-rust-project;
++    cargoVendorDir = "hello";
++    nativeBuildInputs = [
++      rustPlatform.cargoSetupHook
++      cargo
++    ];
++    env.RUSTFLAGS = "-C link-arg=-nostartfiles";
++    buildPhase = ''
++      cargo build \
++        --profile release \
++        --target ${stdenv.hostPlatform.rust.rustcTarget} \
++        --features no-std-test \
++        --bin no_std
++    '';
++    installPhase = ''
++      mkdir -p $out/bin
++      mv target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/no_std $out/bin/
++    '';
++  };
+ }
+diff --git a/pkgs/build-support/rust/hooks/test/example-rust-project/Cargo.toml b/pkgs/build-support/rust/hooks/test/example-rust-project/Cargo.toml
+index fe619478a68c..f615f1d0634d 100644
+--- a/pkgs/build-support/rust/hooks/test/example-rust-project/Cargo.toml
++++ b/pkgs/build-support/rust/hooks/test/example-rust-project/Cargo.toml
+@@ -4,3 +4,11 @@ version = "0.1.0"
+ edition = "2021"
+ 
+ [dependencies]
++
++[features]
++no-std-test = []
++
++[[bin]]
++name = "no_std"
++path = "src/bin/no_std.rs"
++required-features = [ "no-std-test" ]
+diff --git a/pkgs/build-support/rust/hooks/test/example-rust-project/src/bin/no_std.rs b/pkgs/build-support/rust/hooks/test/example-rust-project/src/bin/no_std.rs
+new file mode 100644
+index 000000000000..b989aa9e7bb9
+--- /dev/null
++++ b/pkgs/build-support/rust/hooks/test/example-rust-project/src/bin/no_std.rs
+@@ -0,0 +1,14 @@
++#![no_main]
++#![no_std]
++
++use core::panic::PanicInfo;
++
++#[panic_handler]
++fn panic(_info: &PanicInfo<'_>) -> ! {
++    loop {}
++}
++
++#[unsafe(no_mangle)]
++pub extern "C" fn _start() -> ! {
++    loop {}
++}
+diff --git a/pkgs/build-support/rust/hooks/test/example-rust-project/src/lib.rs b/pkgs/build-support/rust/hooks/test/example-rust-project/src/lib.rs
+index 152adf1c8a0a..363d74f5a183 100644
+--- a/pkgs/build-support/rust/hooks/test/example-rust-project/src/lib.rs
++++ b/pkgs/build-support/rust/hooks/test/example-rust-project/src/lib.rs
+@@ -1 +1,3 @@
++#![no_std]
++
+ pub mod hello;
