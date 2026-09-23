@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datadog: 0.53.0 -> 0.54.0
-Date: Wed, 23 Sep 2026 22:47:51 +0000
-Message-ID: <566283.merged.1790203671@nixpkgs.nixlore.dev>
-In-Reply-To: <566283@nixpkgs.nixlore.dev>
-References: <566283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotmplfmt-hugo: 0.4.1 -> 0.5.0
+Date: Wed, 23 Sep 2026 22:47:57 +0000
+Message-ID: <566265.r5297673946@nixpkgs.nixlore.dev>
+In-Reply-To: <566265@nixpkgs.nixlore.dev>
+References: <566265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/566265#pullrequestreview-5297673946
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca138396f84a7a1354ff6da616e62edb25140c03.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>
