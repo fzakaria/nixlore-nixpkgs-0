@@ -1,44 +1,19 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.dirsearch: 0.4.3 -> 0.5.0, add top level alias (with toPythonApplication)
-Date: Wed, 23 Sep 2026 01:55:22 +0000
-Message-ID: <552696.c5787627037@nixpkgs.nixlore.dev>
+Date: Wed, 23 Sep 2026 01:55:23 +0000
+Message-ID: <552696.r5286022834@nixpkgs.nixlore.dev>
 In-Reply-To: <552696@nixpkgs.nixlore.dev>
 References: <552696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#issuecomment-5787627037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/552696#pullrequestreview-5286022834
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 552696`
-Commit: `370ec8abde117e04ed1107421e7b763b5657f39f`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dirsearch
-- python314Packages.dirsearch
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- dirsearch
-- python314Packages.dirsearch
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- dirsearch
-- python314Packages.dirsearch
+Reviewed-by: booxter <booxter@users.noreply.github.com>
